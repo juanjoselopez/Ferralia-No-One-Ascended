@@ -4,6 +4,8 @@ Todas las conversaciones de la historia principal, en orden. **Contiene todos lo
 
 Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en adelante se afinará al construir cada zona.
 
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 1 a 6. Al construir cada uno hay que darle líneas, memorias y poderes. También hay que ajustar C1-06, porque Miri ya reveló su apellido y los cinco años en P-12.
+
 ### Cómo leerlo
 
 - Cada escena tiene un código, como `P-06`, que usa también el código del juego.
@@ -37,6 +39,7 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 | Pip | Fenec | Mensajera. Busca a su hermana Nela |
 | Predicador Olmo | Cabra | Enseña que los Hacedores ascendieron |
 | Lía | Zorra | Niña de Cogsend. Tose y pregunta demasiado |
+| Eco | Dron de los Hacedores | Guarda sus voces y recuerda de a poco. Acompaña a Rook |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -283,15 +286,57 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Sigue arriba. Y Miri también.
 
+### P-10A · Eco
+
+*Más allá del primer rayo hay un dron pequeño, gastado, tirado contra un pilar. Se enciende.*
+
+**ECO:** Hola. Hola. Hola. …Perdón. Llevo mucho tiempo practicando.
+
+**ROOK:** La chatarra me habla.
+
+**ECO:** Unidad de memoria ECO. Guardo las voces de los Hacedores.
+
+**ROOK:** ¿Y qué dicen?
+
+**ECO:** Casi todo se borró. Si encuentro sus terminales, puedo recordar.
+
+**ROOK:** Yo solo quiero subir. Hay alguien arriba.
+
+**ECO:** Volver por alguien. Eso sí lo recuerdo. Te ayudo.
+
+> **Poder elemental: Chispa.** *Eco enciende nodos y paraliza máquinas.*
+
+### Memorias recuperadas *(la 1 y la 2 son opcionales)*
+
+> **Memoria 1, una mujer:** «Día 340. Medio litro por persona. La fila ya no cabe en el andén.»
+
+**ROOK:** Medio litro. En la plaza dan más o menos lo mismo.
+
+> **Memoria 2, un hombre:** «Nos dicen que arriba hay lugar para todos. Nadie ha bajado a confirmarlo.»
+
+**ROOK:** Eso no suena a subir al cielo.
+
 ### P-10B · Pozo de evacuación
 
 *Un pozo vertical sube hasta el andén. Cada tanto, GARM-7 ruge arriba y cae polvo.*
 
 **VOZ:** Salida de emergencia: nivel superior. Mantengan la fila.
 
-**ROOK:** Una escalera. Por fin algo normal.
+**ROOK:** ¿La fila de quién?
 
-*Rook trepa y sale por el mismo boquete por donde cayó.*
+**ECO:** De todos. Eso dice mi registro: «de todos».
+
+*A media subida, Eco se detiene.*
+
+**ECO:** Memoria encontrada. Voz: una niña.
+
+> **Memoria 3, una niña:** «Mi papá maneja al perro grande. Dice que cuida la fila, y que vuelve en la noche.»
+
+**ROOK:** El perro grande.
+
+**ECO:** Unidad GARM. Antes no cazaba. Antes cuidaba.
+
+*Rook sale por el mismo boquete por donde cayó.*
 
 ### P-11 · Andén en llamas
 
@@ -307,35 +352,70 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Se me quedó la chatarra aquí.
 
-*Al caer GARM-7, su voz cambia. Ya no es la de una máquina.*
+*GARM-7 cae. Del núcleo sale una voz vieja, llena de estática. No es de la máquina.*
 
-**GARM-7:** …evacuen… no queda agua… díganle a mi hija que…
+**GRABACIÓN:** …aquí, operador de GARM. Último turno. Evacúen. Ya no queda agua.
 
-*Se apaga.*
+**GRABACIÓN:** Si alguien oye esto, díganle a mi hija que papá cuidó la fila hasta el final.
 
-**MIRI:** Esa no es una voz nuestra.
+**MIRI:** Por un segundo pensé que era mi padre.
 
-**ROOK:** Es de los Hacedores.
+**ECO:** No es de esta época. Es la voz de un Hacedor, grabada en el núcleo hace miles de años.
 
-**MIRI:** Pero ellos ascendieron. ¿Por qué pedirían evacuar?
+**MIRI:** ¿Y eso que flota?
 
-**ROOK:** …Buena pregunta.
+**ROOK:** Eco. Estaba abajo. Guarda voces.
+
+**ROOK:** También oí a la niña. Lo esperaba esa noche.
+
+**MIRI:** …Vámonos de aquí. Por favor.
 
 ### P-12 · Abismo
 
-*Cruzan el vacío con el Impulso. En el horizonte, ocho columnas de humo.*
+*Cruzan el vacío. En el horizonte, ocho columnas de humo.*
 
-*Miri le muestra el documento.*
+**MIRI:** Estuviste mucho rato ahí abajo. ¿Qué viste?
 
-**MIRI:** Ocho complejos. Cinco años. Después, no hay agua para nadie.
+**ROOK:** La gente del mural. Pero no subía. Hacía fila.
 
-**ROOK:** Alguien debería hacer algo.
+**ROOK:** Esperaban agua. Medio litro por persona.
 
-**MIRI:** Sí. Alguien.
+**MIRI:** A mí me enseñaron que salvaron su mundo y ascendieron.
 
-*Se miran.*
+**ECO:** Destino final de la fila: sin datos. Lo siento.
 
-**ROOK:** Te dejo en un lugar seguro. Nada más.
+*Miri respira hondo.*
+
+**MIRI:** Te debo una verdad. Me llamo Miri Vantorre. Aldric es mi padre.
+
+**ROOK:** El de la pantalla.
+
+**MIRI:** Esas ocho columnas de humo son suyas. Algún día serían mías.
+
+**MIRI:** Robé sus informes. Cinco años, Rook. Después no habrá agua para nadie.
+
+- ▸ «Igual huiste. Eso cuenta.» **[Vínculo +5]**
+  - **MIRI:** Gracias. No sabía cuánto necesitaba oír eso.
+- ▸ «Podrías haberlo dicho antes.»
+  - **MIRI:** Tenía miedo de que me dejaras en el callejón. Perdón.
+
+**MIRI:** En el Subsuelo hay alguien que desvía el agua de Cogsend. Quiero saber quién le paga.
+
+**MIRI:** No puedo hacerlo sola. Ayúdame.
+
+**ROOK:** No. Yo junto chatarra. No salvo mundos.
+
+**MIRI:** No te pido el mundo. Te pido un túnel.
+
+**ROOK:** …Esa fila. Quiero saber adónde iba.
+
+**MIRI:** ¿Eso es un sí?
+
+**ROOK:** Es curiosidad. Y en la plaza hay una niña que tose mucho.
+
+**MIRI:** Eres buena persona, Rook.
+
+**ROOK:** No lo repitas. Un túnel, y después te dejo en un lugar seguro.
 
 **MIRI:** Claro. ¿Y dónde queda eso?
 
@@ -343,15 +423,43 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 > **FERRALIA** · *Nadie ascendió*
 
-### P-13 · Escena posterior
+### P-13 · Lo que les preocupa
 
-*Un despacho en penumbra. Varro lee el informe de la noche. Tacha «pruebas robadas». Escribe «hija secuestrada». Entra al salón contiguo.*
+*Un despacho en penumbra. Varro corrige el informe de la noche.*
+
+**VARRO:** «Pruebas robadas»… No. «Hija secuestrada». Mucho mejor.
+
+*Entra Aldric.*
 
 **ALDRIC:** ¿La encontraron?
 
 **VARRO:** Se la llevaron, señor. Lo lamento muchísimo.
 
-*Aldric se sienta despacio. Varro guarda la tiza en el bolsillo.*
+**ALDRIC:** Es lo único que me queda, Varro.
+
+**ALDRIC:** Si un complejo se detiene, tres ciudades se quedan a oscuras. Y las reservas bajan cada mes.
+
+**ALDRIC:** Ella decía que mis informes eran falsos. ¿Lo son?
+
+**VARRO:** Los reviso yo mismo, señor. Cada cifra.
+
+**ALDRIC:** Entonces dobla los turnos. Y tráela a casa. Que nadie la toque.
+
+*Aldric sale. De la sombra aparece un Tasador.*
+
+**TASADOR:** ¿Doblamos los turnos, Senescal?
+
+**VARRO:** Y cierra el agua de Cogsend. Un pueblo con sed no hace preguntas: busca culpables.
+
+**VARRO:** La heredera irá al Subsuelo. Avísale a Rattigan. A ella la quiero viva.
+
+**TASADOR:** ¿Y quien la acompaña?
+
+**VARRO:** Eso es lo que me preocupa. Algo despertó bajo el andén, y recuerda.
+
+**VARRO:** Si alguien averigua cómo terminaron los Hacedores, la cuenta no cierra.
+
+*Dibuja cuatro rayas de tiza en la pared. Las cruza con una quinta.*
 
 ---
 

@@ -210,6 +210,10 @@ export class UiScene extends Phaser.Scene {
     this.tweens.add({ targets: this.curtain, x: -x * VIEW_W, y: -y * VIEW_H, alpha, duration: CURTAIN_MS + 60, delay: 60, ease: 'Sine.inOut' });
   }
 
+  get talking(): boolean {
+    return this.dialogue.open;
+  }
+
   talk(id: string): Promise<void> {
     return this.dialogue.play(id);
   }

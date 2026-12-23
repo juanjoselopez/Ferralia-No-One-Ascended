@@ -26,6 +26,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | Saltar | Z o Espacio |
 | Golpear / disparar | X / C, con arriba para apuntar alto |
 | Impulso | Shift |
+| Chispa de Eco | V |
 | Hablar o usar | Enter o E |
 | Mapa / pausa | M / Esc |
 

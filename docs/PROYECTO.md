@@ -86,6 +86,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 
 ## Preguntas abiertas
 
+- [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
+- [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
 - [ ] ¿Conviene el Impulso a mitad del jefe o como premio al final?
 - [ ] ¿Qué nombre legal va en el aviso de derechos de autor?
@@ -115,6 +117,15 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-23 · Eco y el nuevo final
+
+- **Eco**, dron de memoria de los Hacedores, acompaña a Rook desde la Cámara. Da información mediante grabaciones y obtiene poderes elementales para resolver acertijos. El primero es la **Chispa**.
+- **La voz de GARM-7 se explica:** es la grabación de su operador humano. Antes, Rook oye a la hija que lo esperaba. Miri dice en voz alta la confusión que tuvo el autor al jugar.
+- **P-12:** Rook cuenta lo que vio; Miri revela quién es y pide ayuda; Rook se resiste, admite curiosidad y acepta.
+- **P-13:** Aldric y Varro muestran qué les preocupa y qué harán: doblar turnos, cerrar el agua de Cogsend y avisar a Rattigan.
+- **Eco muestra caritas** al azar: contento en calma, enfadado en combate, sorprendido o pensativo en diálogos.
+- **Primera partida medida del autor:** 9:18, 16 golpes, 0 muertes. El Mercado concentró 7 golpes. La dificultad parece amable; conviene confirmarlo con más personas.
 
 ### 2026-12-23 · Mochila de Miri
 

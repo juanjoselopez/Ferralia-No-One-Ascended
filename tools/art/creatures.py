@@ -209,6 +209,117 @@ def glow(size, color, power=2.0):
     return Image.fromarray(out, "RGBA")
 
 
+def eco(i, spark=False):
+    """Eco: dron de memoria de los Hacedores. Pequeño, gastado y curioso."""
+    c = Canvas(28, 28)
+    bob = (0, .6, 1, .6)[i]
+    c.part([cap(5, 14 + bob, 2, 10 + bob - i % 2, 1.6, 1)], "#A8BCBA", shade=1)
+    c.part([cap(23, 14 + bob, 26, 10 + bob - i % 2, 1.6, 1)], "#A8BCBA", shade=1)
+    c.part([ell(14, 14 + bob, 8.4, 7.6)], "#D8E8E2", shade=3)
+    c.part([ell(15.5, 14 + bob, 5, 4.6)], "#1E3A44", shade=0)
+    c.flat([ell(16, 14 + bob, 2.8, 3)], "#FFF6C0" if spark else "#4FE0C8")
+    c.dot(16, 12 + bob, "#FFFFFF", 2, 2)
+    c.part([cap(14, 6 + bob, 15, 2 + bob, .9)], "#A8BCBA", shade=0)
+    c.flat([ell(15, 2 + bob, 1.6)], "#FFD24A" if spark else "#4FC7B4")
+    c.dot(9, 17 + bob, "#8A9A98", 3, 1)
+    return c.outline().image()
+
+
+def emotes() -> dict:
+    """Globos con caritas para Eco: contento, enfadado y pensativo o sorprendido."""
+    INK, GOLD, RED, BLUE = "#2A1A20", "#FFD24A", "#E8505A", "#5AA8E8"
+
+    def bubble(paint):
+        c = Canvas(24, 24)
+        c.flat([poly((3, 1), (21, 1), (23, 3), (23, 17), (21, 19), (10, 19), (7, 23), (7, 19), (3, 19), (1, 17), (1, 3))], "#FFF8EC")
+        paint(c)
+        return c.outline().image()
+
+    def face(color, paint):
+        def draw(c):
+            c.part([ell(12, 10, 7.4)], color, shade=2, line=.4)
+            paint(c)
+        return bubble(draw)
+
+    def eyes(c, y=8, h=3):
+        c.dot(9, y, INK, 2, h)
+        c.dot(14, y, INK, 2, h)
+
+    def smile(c):
+        eyes(c)
+        for x, y in ((8, 12), (9, 13), (10, 14), (11, 14), (12, 14), (13, 14), (14, 13), (15, 12)):
+            c.dot(x, y, INK)
+
+    def laugh(c):
+        for x in (8, 13):   # Ojos cerrados de risa.
+            for dx, dy in ((0, 9), (1, 8), (2, 8), (3, 9)):
+                c.dot(x + dx, dy, INK)
+        c.flat([poly((8, 11), (16, 11), (14, 15), (10, 15))], INK)
+        c.dot(10, 14, RED, 4, 1)
+
+    def wink(c):
+        smile(c)
+        c.dot(14, 8, GOLD, 2, 3)
+        c.dot(13, 9, INK, 4, 1)
+
+    def heart(c):
+        c.part([poly((12, 17), (5, 10), (5, 6), (8, 4), (12, 7), (16, 4), (19, 6), (19, 10))], RED, shade=2, line=.4)
+
+    def note(c):
+        c.flat([cap(9, 14, 9, 14, 2.2), cap(16, 12, 16, 12, 2.2), cap(10.5, 14, 10.5, 5, .8), cap(17.5, 12, 17.5, 3.6, .8), cap(10.5, 5, 17.5, 3.6, 1)], "#7A5AA8")
+
+    def frown(c, brows=True):
+        eyes(c, 9, 2)
+        if brows:
+            for i in range(4):
+                c.dot(7 + i, 6 + i // 2, INK, 1, 2)
+                c.dot(16 - i, 6 + i // 2, INK, 1, 2)
+        for x, y in ((9, 14), (10, 13), (11, 13), (12, 13), (13, 13), (14, 14)):
+            c.dot(x, y, INK)
+
+    def growl(c):
+        frown(c)
+        c.flat([poly((8, 12), (16, 12), (16, 15), (8, 15))], "#FFFFFF")
+        for x in (8, 10, 12, 14, 16):
+            c.dot(x, 12, INK, 1, 3)
+        c.dot(8, 12, INK, 9, 1)
+
+    def vein(c):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                c.flat([cap(12 + sx * 2, 10 + sy * 6, 12 + sx * 2, 10 + sy * 3, .9), cap(12 + sx * 2, 10 + sy * 2, 12 + sx * 6, 10 + sy * 2, .9)], RED)
+
+    def bolt(c):
+        c.part([poly((14, 2), (6, 11), (11, 11), (9, 18), (18, 8), (13, 8), (16, 2))], GOLD, shade=1, line=.4)
+
+    def wow(c):
+        eyes(c, 7, 4)
+        c.flat([ell(12.5, 14, 2, 2.2)], INK)
+
+    def ponder(c):
+        eyes(c, 7, 2)
+        c.dot(8, 5, INK, 3, 1)
+        c.dot(10, 13, INK, 5, 1)
+        c.dot(14, 12, INK, 2, 1)
+
+    def mark(c):
+        c.flat([cap(12, 4, 12, 11, 1.8, 1.2), ell(12, 16, 1.6)], RED)
+
+    def ask(c):
+        c.flat([cap(8.5, 6.5, 11, 4, 1.2), cap(11, 4, 15, 5.4, 1.2), cap(15, 5.4, 14, 9, 1.2), cap(14, 9, 12, 11.6, 1.2), ell(12, 16, 1.5)], BLUE)
+
+    def dots(c):
+        for x in (6, 12, 18):
+            c.flat([ell(x, 10.5, 1.9)], "#6A6078")
+
+    sets = {
+        "happy": [face(GOLD, smile), face(GOLD, laugh), face(GOLD, wink), bubble(heart), bubble(note)],
+        "angry": [face("#F0702A", frown), face(RED, growl), bubble(vein), bubble(bolt)],
+        "wonder": [face(GOLD, wow), face("#BFD8F0", ponder), bubble(mark), bubble(ask), bubble(dots)],
+    }
+    return {f"emote/{mood}/{i}": image for mood, images in sets.items() for i, image in enumerate(images)}
+
+
 def small(w, h, *parts):
     c = Canvas(w, h)
     for shapes, color in parts:
@@ -252,6 +363,11 @@ def creature_frames() -> dict:
     out["item/wrench/0"] = small(16, 16, ([cap(4, 12, 10, 6, 1.5)], "#8C94A4"), ([poly((8, 5), (10, 2), (11, 5), (14, 6), (11, 9), (8, 8))], "#A8B0BC"))
     out["item/gauntlet/0"] = small(16, 16, ([cap(3, 9, 8, 8, 3)], "#6A4636"), ([ell(9.5, 8, 2.8)], "#B8863B"), ([cap(12, 8, 13, 8, 1.8)], "#4FC7B4"))
     out["item/dash/0"] = small(16, 16, ([poly((2, 4), (6, 8), (2, 12), (5, 12), (9, 8), (5, 4))], "#4FC7B4"), ([poly((7, 4), (11, 8), (7, 12), (10, 12), (14, 8), (10, 4))], "#BFFFF0"))
+    out.update(emotes())
+    for i in range(4):
+        out[f"eco/idle/{i}"] = eco(i)
+    out["eco/spark/0"], out["eco/spark/1"] = eco(0, True), eco(2, True)
+    out["item/spark/0"] = small(16, 16, ([poly((9, 1), (3, 9), (7, 9), (6, 15), (13, 6), (8, 6), (11, 1))], "#FFD24A"))
     gear = [ell(10, 10, 5.6)] + [cap(10, 10, 10 + cos(k * pi / 4) * 7.4, 10 + sin(k * pi / 4) * 7.4, 1.4) for k in range(8)]
     out["item/gear/0"] = small(20, 20, (gear, "#D8A03C"), ([poly((10, 14), (6, 9), (8, 6.6), (10, 8), (12, 6.6), (14, 9))], "#E8505A"))
     return out

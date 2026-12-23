@@ -11,6 +11,7 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Llave de chatarra | X | X | Botón |
 | Guantelete | C | B | Botón |
 | Impulso | Shift | RB | Botón |
+| Chispa de Eco | V o F | LB | Botón |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
 | Pausa | Esc | Start | Ícono |
@@ -52,6 +53,17 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
 Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Celdas** (más energía) y **Reliquias Hacedoras** (notas de historia).
+
+### Poderes elementales de Eco
+
+Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos, pero no hacen daño. Los que siguen a la Chispa son una propuesta.
+
+| Poder | Dónde | Para qué sirve |
+| --- | --- | --- |
+| Chispa | Prólogo | Enciende nodos: compuertas y plataformas de luz. Paraliza máquinas y baja escudos |
+| Brasa | Fundición Crisol | Quema raíces y funde sellos |
+| Escarcha | Bombas Anegadas | Congela agua para pisarla |
+| Viento | Aserradero Caída Verde | Mueve plataformas colgantes y despeja humo |
 
 ### Vínculo con Miri
 
@@ -182,6 +194,8 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 | Noche de los Faroles | Lantern Night |
 | Faro de Señal | Signal Beacon |
 | Impulso | Dash |
+| Eco | Echo |
+| Chispa | Spark |
 | Archivo Hundido | Sunken Archive |
 | Cumbres Aurelia | Aurelian Heights |
 

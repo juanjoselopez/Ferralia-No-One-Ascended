@@ -171,6 +171,23 @@ def garm() -> Canvas:
     return c
 
 
+def eco() -> Canvas:
+    c = Canvas(S, S)
+    c.part([cap(12, 38, 3, 26, 5, 2.4)], "#A8BCBA", shade=2)
+    c.part([cap(60, 38, 69, 26, 5, 2.4)], "#A8BCBA", shade=2)
+    c.part([ell(36, 39, 25, 23)], "#D8E8E2", shade=5)
+    c.part([ell(39, 38, 16, 14.5)], "#16323C", shade=0)
+    c.part([ell(41, 38, 9, 10)], "#4FE0C8", shade=3)
+    c.flat([ell(41, 39, 4, 5.4)], "#16323C")
+    c.dot(42, 31, "#FFFFFF", 5, 5)
+    c.dot(35, 43, "#CFFFF4", 2, 2)
+    c.part([cap(35, 17, 37, 7, 1.6)], "#A8BCBA", shade=1)
+    c.part([ell(37, 6, 3.4)], "#4FC7B4", shade=1)
+    for x, y in ((17, 48), (21, 52), (26, 56)):   # Grietas: es muy viejo.
+        c.dot(x, y, "#7A8E8C", 4, 1)
+    return c
+
+
 def voice() -> Canvas:
     """La voz de los Hacedores: una onda en una pantalla gastada."""
     c = Canvas(S, S)
@@ -186,5 +203,5 @@ def voice() -> Canvas:
 
 def portrait_frames() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice())
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco())
     return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}

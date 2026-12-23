@@ -67,6 +67,14 @@ const SOUNDS = {
     { wave: 'sine', from: 120, to: 32, time: 0.5, gain: 0.7 },
   ],
   missile: [{ wave: 'noise', from: 900, to: 2400, time: 0.3, gain: 0.4 }],
+  spark: [
+    { wave: 'sawtooth', from: 1800, to: 300, time: 0.16, gain: 0.2 },
+    { wave: 'noise', from: 5000, to: 1500, time: 0.2, gain: 0.4 },
+  ],
+  eco: [
+    { wave: 'sine', from: 880, to: 1320, time: 0.12, gain: 0.2 },
+    { wave: 'sine', from: 1320, to: 990, time: 0.18, gain: 0.2, delay: 0.12 },
+  ],
   jet: [{ wave: 'noise', from: 300, to: 1100, time: 0.28, gain: 0.22 }],
   lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
 } satisfies Record<string, Layer[]>;

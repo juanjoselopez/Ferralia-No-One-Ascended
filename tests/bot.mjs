@@ -7,6 +7,7 @@ export function installBot({ immortal }) {
   const held = new Map();
   const log = { hurts: 0, rooms: [] };
   let frame = 0;
+  let anchor = { x: 0, y: 0, frame: 0 };
   let lastHp = state.data.hp;
 
   const press = (action, on) => {
@@ -24,9 +25,13 @@ export function installBot({ immortal }) {
 
   /** Puntos de paso del pozo: columna y fila donde pisar, en orden. */
   const CLIMB = [[11.5, 57], [19.5, 54], [30, 51], [20, 48], [16.5, 45], [8, 42], [25, 42], [36, 42], [36, 39], [36, 36], [36, 33], [29, 30],
-    [16, 30], [6.5, 27], [13.5, 24], [6.5, 21], [14.5, 18], [23.5, 15], [35, 12]];
+    [16, 30], [6.5, 27], [13.5, 24], [6.5, 21], [14.5, 18], [23.5, 15], [31, 12]];
 
   function climb({ player }) {
+    // Enciende los nodos al pasar junto a ellos.
+    const row = Math.round(player.y / 16);
+    const byNode = player.grounded && ((row === 30 && player.x < 12 * 16) || row === 18 || row === 12);
+    press('spark', byNode && frame % 20 < 6);
     if (player.grounded) {
       // El punto más cercano de la fila que pisa indica por dónde va.
       const here = CLIMB.map(([column, row], i) => ({ i, off: Math.abs(player.x - column * 16), same: Math.abs(player.y - row * 16) < 3 }))
@@ -36,7 +41,7 @@ export function installBot({ immortal }) {
     }
     const goal = CLIMB[climb.goal ?? 0];
     if (!goal) {
-      walk(Math.abs(player.x - 35 * 16) < 8 ? 0 : Math.sign(35 * 16 - player.x));
+      walk(Math.abs(player.x - 36.4 * 16) < 8 ? 0 : Math.sign(36.4 * 16 - player.x));
       return pulse('interact', 20);
     }
     const dx = goal[0] * 16 - player.x;
@@ -72,6 +77,11 @@ export function installBot({ immortal }) {
       walk(0);
       return pulse('interact', 20);
     }
+    if (room.def.id === 'chamber' && state.can('spark') && !state.has('chamber.gate') && player.x > 70 * 16) {
+      walk(0);
+      return pulse('spark', 20);
+    }
+    press('spark', false);
     press('up', false);
     // Durante la defensa de Miri no se aleja de ella.
     const guarding = scene.miri?.mode === 'hack';
@@ -116,7 +126,7 @@ export function installBot({ immortal }) {
     walk(1);
     const wall = room.isSolid(player.x + 16, player.y - 6);
     const gap = player.grounded && !ground(12) && !room.isSolid(player.x + 12, player.y + 40);
-    const beam = room.def.id === 'chamber' && [48, 75, 98].some((column) => column * 16 - player.x > 12 && column * 16 - player.x < 44);
+    const beam = room.def.id === 'chamber' && [48, 98].some((column) => column * 16 - player.x > 12 && column * 16 - player.x < 44);
     if (beam && player.grounded) {
       press('jump', false);
       return pulse('dash', 6);
@@ -184,6 +194,8 @@ export function installBot({ immortal }) {
     if (state.data.hp < lastHp) log.hurts += lastHp - state.data.hp;
     if (immortal) state.data.hp = state.data.maxHp;
     lastHp = state.data.hp;
+    // Un tropiezo no es un bloqueo: si lleva mucho en el mismo sitio, se abre paso.
+    if (Math.abs(scene.player.x - anchor.x) > 60 || Math.abs(scene.player.y - anchor.y) > 60) anchor = { x: scene.player.x, y: scene.player.y, frame };
     if (ui.dialogue.open || ui.card) {
       release();
       return pulse('interact', 8);
@@ -191,6 +203,14 @@ export function installBot({ immortal }) {
     press('interact', false);
     if (scene.player.frozen) return release();
     const boss = scene.combat.enemies.find((enemy) => enemy.phase);
+    const idle = frame - anchor.frame;
+    if (!boss && id === 'market' && idle > 900 && !scene.miri?.mode.startsWith('hack')) {
+      release();
+      walk(1);
+      press('jump', frame % 50 < 25);
+      if (idle > 1000) anchor.frame = frame;
+      return;
+    }
     if (boss) fight(scene, boss);
     else travel(scene);
   };

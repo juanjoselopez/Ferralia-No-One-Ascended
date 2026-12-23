@@ -11,6 +11,7 @@ import { state } from '../core/state';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
 import type { Actor } from '../entities/actor';
+import { Eco } from '../entities/eco';
 import { type Enemy, spawnEnemy } from '../entities/enemy';
 import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
@@ -44,6 +45,7 @@ export class GameScene extends Phaser.Scene {
   room!: Room;
   player!: Player;
   miri?: Miri;
+  eco?: Eco;
   fx!: Effects;
   combat!: Combat;
   things!: Interactions;
@@ -75,6 +77,7 @@ export class GameScene extends Phaser.Scene {
     this.locked = false;
     this.look = 0;
     delete this.miri;
+    delete this.eco;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
@@ -85,6 +88,7 @@ export class GameScene extends Phaser.Scene {
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
 
+    if (state.can('spark')) this.eco = new Eco(this, this.player.x, this.player.y - 50);
     this.things = new Interactions(this);
     for (const [kind, ex, ey] of def.enemies ?? []) this.spawn(kind, ex, ey);
 
@@ -108,6 +112,7 @@ export class GameScene extends Phaser.Scene {
     if (this.combat.frozen(dt)) return;
     this.player.tick(dt);
     this.miri?.tick(dt);
+    this.eco?.tick(dt);
     this.combat.tick(dt);
     this.things.tick();
     this.checkFalls();

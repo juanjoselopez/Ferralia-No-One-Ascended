@@ -4,7 +4,8 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
-import { overlaps } from '../core/types';
+import { state } from '../core/state';
+import { overlaps, type TileStrip } from '../core/types';
 import type { GameScene } from '../scenes/game';
 
 export interface Gate {
@@ -52,6 +53,76 @@ export function addSwitch(game: GameScene, x: number, y: number, onHit: () => vo
       game.fx.spark(x, y + 6);
       audio.sfx('clank');
       onHit();
+    },
+  });
+}
+
+export interface Node {
+  lit: boolean;
+}
+
+/** Nodo que Eco enciende con su Chispa. Si `ms` es finito, se apaga solo. */
+export function addNode(game: GameScene, column: number, row: number, ms: number, onChange: (lit: boolean) => void): Node {
+  const x = column * TILE;
+  const y = row * TILE;
+  const image = game.add.image(x, y, ATLAS, 'prop/node/0').setDepth(DEPTH.prop + 5);
+  const glow = game.fx.glow(x, y, 0.6).setVisible(false);
+  const node: Node = { lit: false };
+  let left = 0;
+  const set = (lit: boolean) => {
+    if (node.lit === lit) return;
+    node.lit = lit;
+    image.setFrame(lit ? 'prop/node/1' : 'prop/node/0').setAlpha(1);
+    glow.setVisible(lit);
+    onChange(lit);
+  };
+  game.eco?.conductors.push({ x, y, energize: () => {
+    left = ms;
+    set(true);
+  } });
+  listen(game, 'update', () => {
+    if (!node.lit || ms === Infinity || game.player.frozen) return;
+    left -= game.game.loop.delta;
+    // Parpadea cuando está por apagarse.
+    if (left < 2000) image.setAlpha(Math.floor(left / 140) % 2 ? 0.5 : 1);
+    if (left <= 0) set(false);
+  });
+  return node;
+}
+
+/** Plataformas de luz sólida: solo existen mientras su nodo está encendido. */
+export function addLightPlatforms(game: GameScene, strips: readonly TileStrip[]): (on: boolean) => void {
+  const pieces = strips.map(([x, y, w]) => {
+    const piece = game.physics.add.staticImage(x * TILE, y * TILE, ATLAS, 'prop/light').setOrigin(0).setDepth(DEPTH.tiles + 1);
+    piece.setDisplaySize(w * TILE, 10).refreshBody();
+    piece.body.checkCollision.down = false;
+    piece.body.checkCollision.left = false;
+    piece.body.checkCollision.right = false;
+    game.physics.add.collider(game.player, piece);
+    return piece;
+  });
+  const set = (on: boolean) => {
+    for (const piece of pieces) {
+      piece.body.enable = on;
+      piece.setAlpha(on ? 0.9 : 0.14);
+    }
+  };
+  set(false);
+  return set;
+}
+
+/** Terminal con una grabación que Eco sabe leer. */
+export function addMemory(game: GameScene, column: number, row: number, talk: string): void {
+  const x = column * TILE;
+  const y = row * TILE;
+  game.add.image(x, y + 1, ATLAS, 'prop/terminal').setOrigin(0.5, 1).setDepth(DEPTH.prop + 5);
+  game.fx.glow(x, y - 28, 0.4, true);
+  game.things.add({
+    x, y, range: 24, label: 'ui.recall',
+    run: async () => {
+      audio.sfx('eco');
+      state.set(talk);
+      await game.talk(talk);
     },
   });
 }

@@ -5,6 +5,7 @@ import { openGame } from './browser.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study'];
 const STUCK_MS = 60_000;
+const BOSS_ROOMS = ['dock', 'dockfire'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
@@ -24,7 +25,7 @@ while (!failure) {
     since = Date.now();
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
-  if (Date.now() - since > (info.boss ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
+  if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
 }
 if (failure) await g.shot('atasco');
 else await g.shot('credits');

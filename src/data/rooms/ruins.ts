@@ -21,7 +21,7 @@ export const RUIN_ROOMS: RoomDef[] = [
     id: 'chamber', name: 'room.chamber', theme: 'maker', backdrop: 'chamber', music: 'chamber',
     width: 108, height: 23, map: [30, 3, 6, 1],
     solids: [
-      [0, 0, 1, 23], [1, 19, 53, 4], [10, 0, 98, 6], [63, 19, 17, 4], [90, 19, 18, 4],
+      [0, 0, 1, 23], [1, 19, 53, 4], [10, 0, 98, 6], [63, 19, 17, 4], [90, 19, 18, 4], [75, 6, 3, 9],
     ],
     spikes: [[54, 22, 9], [80, 22, 10]],
     props: [
@@ -35,24 +35,25 @@ export const RUIN_ROOMS: RoomDef[] = [
     spawns: { fall: [5, 2], beacon: [71.5, 19] },
   },
   {
-    // La subida de vuelta: escalones, un rayo y dos saltos largos con Impulso.
+    // La subida de vuelta: un rayo, un salto largo y dos acertijos con la Chispa de Eco.
     id: 'shaft', name: 'room.shaft', theme: 'maker', backdrop: 'chamber', music: 'chamber',
     width: 40, height: 64, map: [36, 2, 2, 1],
     solids: [
       [0, 60, 40, 4], [0, 0, 2, 64], [38, 0, 2, 64], [2, 0, 36, 3], [26, 51, 12, 2], [2, 42, 11, 2], [22, 42, 16, 2],
       [26, 30, 8, 9], [2, 30, 17, 2], [30, 12, 8, 2],
+      [32, 3, 3, 5],
     ],
     carve: [[0, 56, 2, 4]],
     platforms: [
       [9, 57, 6], [17, 54, 6], [18, 48, 4], [14, 45, 5], [34, 39, 4], [34, 36, 4], [34, 33, 4],
-      [4, 27, 5], [11, 24, 5], [4, 21, 5], [12, 18, 6], [21, 15, 6],
+      [12, 18, 6], [21, 15, 6],
     ],
     props: [
       { frame: 'prop/pillar', x: 7, y: 60, alpha: 0.5 }, { frame: 'prop/pillar', x: 33, y: 60, alpha: 0.5 },
-      { frame: 'prop/mural/truth', x: 15, y: 39, alpha: 0.7 }, { frame: 'prop/ladder', x: 35, y: 9 }, { frame: 'prop/ladder', x: 35, y: 12 },
+      { frame: 'prop/mural/truth', x: 15, y: 39, alpha: 0.7 }, { frame: 'prop/ladder', x: 36.5, y: 9 }, { frame: 'prop/ladder', x: 36.5, y: 12 },
     ],
     hints: [{ x: 6, range: 8, text: 'hint.climb' }],
-    exits: [{ rect: [34, 9, 2, 3], to: 'dockfire', spawn: 'hatch', door: true, by: 'up' }],
+    exits: [{ rect: [35, 9, 2, 3], to: 'dockfire', spawn: 'hatch', door: true, by: 'up' }],
     spawns: { left: [3, 60] },
   },
   {

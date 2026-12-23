@@ -10,6 +10,7 @@ const BUTTONS: [label: string, action: Action, css: string][] = [
   ['X', 'attack', 'right:23vmin;bottom:9vmin'],
   ['C', 'shoot', 'right:9vmin;bottom:23vmin'],
   ['»', 'dash', 'right:27vmin;bottom:27vmin'],
+  ['V', 'spark', 'right:42vmin;bottom:15vmin'],
   ['…', 'interact', 'right:5vmin;top:24vmin'],
   ['II', 'pause', 'right:4vmin;top:4vmin'],
   ['M', 'map', 'right:21vmin;top:4vmin'],

@@ -50,6 +50,13 @@ export abstract class Enemy extends Actor {
     return 'hurt';
   }
 
+  /** La Chispa de Eco lo deja inmóvil un momento; el escudo también cae. */
+  shock(ms: number): void {
+    this.stunned = ms;
+    this.body.setVelocityX(0);
+    this.flash(160);
+  }
+
   protected die(): void {
     audio.sfx('kill');
     this.game.fx.boom(this.x, this.body.center.y, 0.9);
@@ -182,7 +189,7 @@ class ShieldDrone extends Enemy {
   override takeHit(hit: Hit): HitResult {
     const fromFront = Math.sign(hit.x - this.x) === this.facing;
     const fromAbove = hit.y < this.body.y - 4;
-    if (fromFront && !fromAbove) {
+    if (fromFront && !fromAbove && this.stunned <= 200) {
       this.body.setVelocityX(-this.facing * 70);
       this.stunned = 90;
       return 'blocked';

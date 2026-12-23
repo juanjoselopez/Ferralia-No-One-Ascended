@@ -1,9 +1,11 @@
 import type { GameScene } from '../scenes/game';
 import { chaseStories } from './chase';
-import { ruinStories } from './ruins';
+import { depthStories } from './depths';
+import { endingStories } from './ending';
+import { garmStories } from './garm';
 import { townStories } from './town';
 
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...ruinStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories };

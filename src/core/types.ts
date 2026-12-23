@@ -1,6 +1,6 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash';
+export type Ability = 'dash' | 'spark';
 export type Theme = 'scrap' | 'town' | 'dock' | 'maker';
 export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss';
 export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'none';

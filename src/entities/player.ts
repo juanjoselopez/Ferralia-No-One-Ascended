@@ -104,6 +104,7 @@ export class Player extends Actor {
         this.handleJump();
         this.handleAttack();
         this.handleShoot();
+        if (input.pressed('spark')) this.game.eco?.spark();
       }
     }
     this.applyFall();

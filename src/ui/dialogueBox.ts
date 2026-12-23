@@ -13,6 +13,7 @@ const BOX = { x: 34, y: 12, w: VIEW_W - 68, h: 88 } as const;
 const TEXT_X = BOX.x + 92;
 const TEXT_W = BOX.w - 108;
 const CHARS_PER_SECOND = 48;
+const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', record: 'voice' };
 
 export class DialogueBox {
   private readonly layer: Phaser.GameObjects.Container;
@@ -61,7 +62,8 @@ export class DialogueBox {
 
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
-    this.portrait.setFrame(`portrait/${line.who === 'unknown' ? 'miri' : line.who}`);
+    this.portrait.setFrame(`portrait/${PORTRAIT[line.who] ?? line.who}`);
+    this.text.setTint(line.who === 'record' ? COLOR.teal : COLOR.cream);
     this.name.setText(t(`who.${line.who}`));
     this.full = wrap(this.scene, t(line.text), TEXT_W);
     this.shown = 0;

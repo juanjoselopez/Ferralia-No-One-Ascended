@@ -130,6 +130,18 @@ for (const column of [23.4, 31.6, 41.4]) {
   check(`junto al borde ${column} no despega sin motivo`, (await g.page.evaluate(() => window.takeoffs)) === 0);
 }
 
+// Eco muestra el ánimo que corresponde a cada situación.
+const mood = () => g.page.evaluate(() => window.ferralia.game.scene.getScene('game').eco.mood());
+await g.enter('watch', 'beacon', { abilities: ['dash', 'spark'], flags: ['P-08'] });
+await g.wait(900);
+check('Eco contento en calma', (await mood()) === 'happy');
+await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').spawn('rat', 30, 19));
+await g.wait(100);
+check('Eco enfadado en combate', (await mood()) === 'angry');
+await g.page.evaluate(() => void window.ferralia.game.scene.getScene('game').talk('P-05'));
+await g.wait(200);
+check('Eco pensativo en diálogos', (await mood()) === 'wonder');
+
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });
 await g.wait(900);
