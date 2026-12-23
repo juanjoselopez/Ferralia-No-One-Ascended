@@ -205,7 +205,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 | --- | --- |
 | El proyecto es enorme | Entregas jugables; no se avanza sin cumplir el criterio |
 | El arte por código queda simple | Aprovechar el diseño de Rook o sumar a un artista más adelante |
-| Miri molesta en las escoltas | Vuela, esquiva casi siempre y nunca muere |
+| Miri molesta en las escoltas | Esquiva casi siempre saltando, usa la mochila para no caer y nunca muere |
 | Parecerse demasiado a los referentes | Personajes, nombres, mapas y dibujos propios |
 
 ## 11. Licencias

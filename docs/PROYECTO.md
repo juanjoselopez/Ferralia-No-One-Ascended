@@ -116,6 +116,10 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-23 · Mochila de Miri
+
+- Miri corre y salta; esquiva a los enemigos de un salto. La mochila solo se enciende para no caer al vacío o llegar a donde no alcanza saltando, y se apaga apenas hay suelo.
+
 ### 2026-12-23 · Ajustes tras la primera partida del autor
 
 - **Ascender se entiende desde el inicio:** el mural y el predicador lo explican, Aldric lo usa a su favor y Miri nota la contradicción al caer GARM-7.

@@ -52,7 +52,9 @@ await g.wait(1300);
 await g.page.evaluate(() => {
   const scene = window.ferralia.game.scene.getScene('game');
   Math.random = () => 0.5; // Fija la suerte: aquí siempre los ve venir.
-  for (const column of [12, 17, 22]) {
+  scene.player.body.reset(14 * 16, 19 * 16);
+  scene.miri.body.reset(12 * 16, 19 * 16);
+  for (const column of [21, 28, 35]) {
     const rat = scene.spawn('rat', column, 19);
     rat.act = () => rat.body.setVelocityX(-130);
   }
@@ -71,17 +73,62 @@ await g.page.evaluate(() => {
 await g.wait(2200);
 check('Miri recibe un golpe cuando se distrae', (await hits()) >= 1);
 
+// En suelo firme va a pie: la mochila es solo para el vacío.
+await g.enter('market', 'left', { flags: ['P-07', 'market.hacked'] });
+await g.page.evaluate(() => {
+  const { game } = window.ferralia;
+  const scene = game.scene.getScene('game');
+  [...scene.combat.enemies].forEach((enemy) => (scene.combat.retire(enemy), enemy.destroy()));
+  window.flights = { flying: 0, total: 0 };
+  scene.events.on('postupdate', () => {
+    window.flights.total++;
+    if (scene.miri?.flying) window.flights.flying++;
+  });
+});
+await g.wait(1200);
+await g.page.evaluate(installBot, { immortal: true });
+await g.wait(9000);
+await g.page.evaluate(() => window.bot.stop());
+const { flying, total } = await g.page.evaluate(() => window.flights);
+check(`Miri va a pie en suelo firme (vuela ${Math.round((100 * flying) / total)} % del tiempo)`, flying / total < 0.05);
+
 await g.enter('abyss', 'left', { abilities: ['dash'] });
 await g.wait(1300);
 await g.page.evaluate(installBot, { immortal: true });
 let farthest = 0;
+let flew = 0;
+let deepest = 0;
 for (let i = 0; i < 24; i++) {
   await g.wait(250);
   const { miri, x: rookX, y: rookY, frozen } = await g.info();
+  if (!miri) break;
+  if (await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').miri?.flying)) flew++;
+  deepest = Math.max(deepest, miri.y);
   if (!frozen) farthest = Math.max(farthest, Math.hypot(miri.x - rookX, miri.y - rookY));
 }
 await g.page.evaluate(() => window.bot.stop());
 check(`Miri cruza los abismos cerca de Rook (${Math.round(farthest)} px)`, farthest < 260);
+check(`usa la mochila en los abismos y luego aterriza (${flew} de 24 muestras)`, flew > 0 && flew < 18);
+check('Miri nunca cae al vacío', deepest < 22 * 16);
+await g.wait(2500);
+check('termina con la mochila apagada', await g.page.evaluate(() => !window.ferralia.game.scene.getScene('game').miri?.flying));
+
+// Junto a un borde, Miri espera a pie en vez de despegar sin parar.
+await g.enter('abyss', 'left', { abilities: ['dash'] });
+await g.wait(1300);
+for (const column of [23.4, 31.6, 41.4]) {
+  await g.page.evaluate((column) => {
+    const { player, miri } = window.ferralia.game.scene.getScene('game');
+    player.body.reset(column * 16, (column > 40 ? 17 : 19) * 16);
+    player.face(1);
+    miri.body.reset(player.x, player.y);
+    window.takeoffs = 0;
+    const original = miri.takeOff.bind(miri);
+    miri.takeOff = () => (window.takeoffs++, original());
+  }, column);
+  await g.wait(1800);
+  check(`junto al borde ${column} no despega sin motivo`, (await g.page.evaluate(() => window.takeoffs)) === 0);
+}
 
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });

@@ -178,6 +178,15 @@ export class Room {
     return this.spikes.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`);
   }
 
+  /** Como `floorBelow`, pero también cuenta las plataformas. Devuelve la altura de la sala si solo hay vacío. */
+  supportBelow(x: number, y: number): number {
+    for (let row = Math.max(0, Math.floor(y / TILE)); row < this.def.height; row++) {
+      const top = row * TILE;
+      if (this.cell(Math.floor(x / TILE), row) || this.isPlatform(x, top)) return top;
+    }
+    return this.heightPx;
+  }
+
   /** Altura del primer suelo debajo de un punto. */
   floorBelow(x: number, y: number): number {
     for (let row = Math.floor(y / TILE); row < this.def.height; row++) if (this.cell(Math.floor(x / TILE), row)) return row * TILE;
