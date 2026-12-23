@@ -40,6 +40,17 @@ const sink: Story = (game) => {
 
 const plaza: Story = (game) => {
   game.fx.motes(0xffd890, true, 8);
+  // Sin agua no hay vapor para todos: el pueblo raciona también la luz.
+  if (state.has('prologue.done')) game.room.lanterns.filter((_, i) => i % 3).forEach((lantern) => {
+    lantern.image.setFrame('prop/lantern/off');
+    lantern.glow.setVisible(false);
+  });
+  if (state.has('prologue.done') && !state.has('C1-plaza')) {
+    void game.wait(700).then(() => {
+      state.set('C1-plaza');
+      return game.talk('C1-plaza');
+    });
+  }
   if (!state.has('P-03-olmo')) {
     game.when(59, () => {
       state.set('P-03-olmo');
@@ -75,25 +86,8 @@ const plaza: Story = (game) => {
 };
 
 const well: Story = (game) => {
-  if (state.data.relics.includes('relic.1')) return;
-  const x = 35 * TILE;
-  const y = 11 * TILE;
-  const relic = game.add.image(x, y - 14, ATLAS, 'item/relic/0').setDepth(DEPTH.item);
-  const glow = game.fx.glow(x, y - 14, 0.5, true);
-  game.tweens.add({ targets: relic, y: y - 19, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-  const item = game.things.add({
-    x, y, range: 24, label: 'ui.look',
-    run: async () => {
-      game.things.remove(item);
-      state.data.relics.push('relic.1');
-      relic.destroy();
-      glow.destroy();
-      audio.sfx('pickup');
-      game.player.frozen = true;
-      await game.ui.showRelic('P-04.6');
-      game.player.frozen = false;
-    },
-  });
+  // El atajo solo funciona tras subir una vez desde el Subsuelo.
+  if (state.has('shortcut.well') && game.once('C1-07-well')) void game.wait(600).then(() => game.talk('C1-07-well'));
 };
 
 const roofs: Story = (game) => {

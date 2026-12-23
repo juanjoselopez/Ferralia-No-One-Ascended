@@ -1,0 +1,168 @@
+# Ferralia — Mundo y biomas
+
+Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volver. **Revela parte de la trama.**
+
+Lo del prólogo y el capítulo 1 ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
+
+## 1. Reglas del mundo
+
+1. **Un solo mapa.** Todo camino tiene regreso o atajo. Nadie queda encerrado.
+2. **Cada habilidad abre algo nuevo y algo viejo.** Al obtenerla debe haber al menos dos lugares ya vistos donde sirva.
+3. **Se ve antes de poder.** Los secretos y caminos cerrados se muestran antes de tener la llave.
+4. **Cada bioma tiene su peligro, sus enemigos y su acertijo.** Nada se recicla cambiando el color.
+5. **Todo capítulo tiene subjefes antes de su jefe final**, con arena, ataques y forma de vencerlos propias. Mínimo dos.
+6. **Cada enemigo pide una respuesta distinta.** Si se vence solo golpeando, sobra.
+7. **El mundo reacciona.** Los lugares y vecinos cambian con lo que pasa en la historia.
+
+## 2. Mapa actual
+
+```text
+Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro ─ Andén ───── Abismo
+                          │                                             │ ▲          │
+                      Pozo seco                                 Cámara ─ Pozo     Compuerta
+                          │                                    Hacedora  evac.       │
+ (Yermo) ┄ La Linterna ─ Conducto ─ Salón ─ Válvulas ─ Tuberías ─ Nido ─ Encrucijada ─ Colector ─ Canal
+                          alto                                              ┊
+                                                                    (túnel inundado)
+```
+
+### Secretos
+
+| Secreto | Lugar | Se alcanza con |
+| --- | --- | --- |
+| Engranaje | Vertedero, bóveda apagada | Chispa |
+| Engranaje | Tragadero, repisa del primer diálogo | Agarre de muro |
+| Engranaje | Tejados, torre | Agarre de muro |
+| Engranaje | Cámara Hacedora, conducto del techo | Agarre de muro |
+| Engranaje | Compuerta de servicio, columna | Agarre de muro |
+| Engranaje | Canal negro, conducto del techo | Agarre de muro |
+| Engranaje | Encrucijada, balcón | Golpe en picada |
+| Engranaje | Conducto alto, pilar | Agarre de muro |
+| Engranaje | Sala de válvulas, fondo | Vencer a la guardia |
+| Reliquia 1 | Pozo seco | Saltar |
+| Reliquia 2 | Tuberías mayores, boyas altas | Golpe en picada |
+
+Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
+
+### Caminos que esperan una habilidad futura
+
+| Lugar | Llave | Lleva a |
+| --- | --- | --- |
+| Encrucijada, túnel inundado | Equipo de buceo | Archivo Hundido, por debajo |
+| La Linterna, puerta oeste | Radio de Miri (cap. 2) | Yermo de Vidrio |
+
+## 3. Subsuelo *(capítulo 1, jugable)*
+
+**Peligro:** agua contaminada. **Acertijo:** compuertas eléctricas y boyas. **Se aprende:** Golpe en picada y Agarre de muro.
+
+| Enemigo | Qué hace | Cómo se vence |
+| --- | --- | --- |
+| Lodo | Salta encima. Con la llave se parte en dos | Guantelete, que lo disuelve entero |
+| Araña de tubería | Cae del techo al pasar | Provocarla y golpear mientras se recupera |
+| Medidor | Blindado; se abre para disparar tres gotas | Esperar que abra, o abrirlo con la Chispa |
+| Cobrador | Desvía la llave de frente y da una estocada | Esquivar la estocada y golpear después |
+
+| Jefe | Mecánica |
+| --- | --- |
+| **La Estancada** *(subjefe)* | Cae y levanta olas. Suelta crías al perder vida. La Chispa la paraliza |
+| **La Hilandera** *(subjefe)* | Colgada es intocable: se corta su cable a tiros, o se esquiva la caída |
+| **Rattigan** *(jefe)* | Garras y saltos con olas. A media vida cierra una coraza que solo abre la Chispa, y abre chorros del techo |
+
+## 4. Yermo de Vidrio *(capítulo 2)*
+
+**Identidad:** desierto de arena fundida, sol blanco y reflejos. **Peligro:** calor que sube al estar al sol y baja a la sombra. **Acertijo:** girar espejos para llevar un rayo de luz.
+
+- **Enemigos:** Escorpión de vidrio (invisible hasta moverse), Buitre recolector (roba un engranaje y hay que alcanzarlo), Rodador (bola de púas que rebota en las paredes), Espejista (devuelve los disparos).
+- **Subjefes:** la Caravana sin Conductor y el Espejista Mayor. **Jefe:** el Rompecaravanas.
+- **Se aprende:** Disparo cargado. **Para volver a:** muros agrietados del Andén y del Canal negro.
+
+## 5. Los ocho complejos
+
+Cada uno se divide en dos mitades. La primera termina con el **supervisor**, que da una habilidad; la segunda la exige y termina con el **gerente**, que da un arma o mejora y una pista. En medio hay además una **bestia del bioma**. Son entonces dos subjefes y un jefe por complejo.
+
+### 5.1 Fundición Crisol
+
+- **Se ve y se siente:** hornos, cadenas y metal al rojo. Todo se mueve hacia arriba.
+- **Peligro y acertijo:** metal fundido que sube y baja a un ritmo; se enfría con válvulas para crear suelo.
+- **Enemigos:** Escoria (deja un rastro ardiente), Fuellero (empuja con ráfagas), Yunque (cae a plomo y sirve de plataforma), Soldador (suelda la salida hasta vencerlo).
+- **Jefes:** la Colada, serpiente de metal *(bestia)* · Brakk *(supervisor)* · Ossia Flint *(gerente)*.
+- **Botas propulsoras:** doble salto. **Lanza de fuego:** atraviesa enemigos en línea. **Eco: Brasa**, quema raíces y funde sellos.
+- **Abre atrás:** cumbre del Vertedero, repisas altas del Mercado.
+
+### 5.2 Bombas Anegadas
+
+- **Se ve y se siente:** represas, compuertas y agua clara encerrada tras vidrio.
+- **Peligro y acertijo:** corrientes que arrastran; se cambia el nivel del agua de salas completas.
+- **Enemigos:** Anguila de cobre (electrifica el agua al tocarla), Buzo sin aire (abraza y no suelta), Tortuga válvula (solo vulnerable volteada), Medusa de presión (estalla en burbujas que sirven para subir).
+- **Jefes:** el Desagüe, remolino con dientes *(bestia)* · Gully *(supervisora)* · Corwen Marea *(gerente)*.
+- **Rodada:** pasos estrechos. **Minas de marea:** flotan y se detonan a distancia. **Eco: Escarcha**, congela agua para pisarla.
+- **Abre atrás:** canaletas del Tragadero; el agua del Canal negro se vuelve suelo.
+
+### 5.3 Aserradero Caída Verde
+
+- **Se ve y se siente:** el último bosque, a medio cortar. Hojas, polvo y sierras.
+- **Peligro y acertijo:** troncos que caen y cambian el camino; plataformas colgantes con contrapeso.
+- **Enemigos:** Sierra errante (corre por suelo, muro y techo), Tala (corta la plataforma bajo Rook), Espora (confunde los controles un momento), Ciempiés tronco (cada segmento se rompe aparte).
+- **Jefes:** la Raíz Madre, que se defiende con razón *(bestia)* · Hackett *(supervisor)* · Barón Cardo *(gerente)*.
+- **Garfio:** se balancea y atrae objetos. **Disco sierra:** rebota y vuelve. **Eco: Viento**, mueve lo que cuelga y despeja humo.
+- **Abre atrás:** grúas del Andén, cables de los Tejados.
+
+### 5.4 Refinería Pozo Negro
+
+- **Se ve y se siente:** petróleo, llamaradas lejanas y oscuridad casi total.
+- **Peligro y acertijo:** gas que se enciende con disparos; se lleva luz de lámpara en lámpara.
+- **Enemigos:** Mechero (explota si se le dispara: conviene cerca de otros), Alquitrán (frena y pega), Farolero (apaga la luz de Rook), Bomba andante (se devuelve a golpes).
+- **Jefes:** el Goteo, sombra de petróleo que huye de la luz *(bestia)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*.
+- **Taladro:** la picada rompe suelos agrietados. **Celda mayor:** más energía.
+- **Abre atrás:** suelos del Vertedero y de la Plaza, sótanos de Cogsend.
+
+### 5.5 Cantera Veta Hueca
+
+- **Se ve y se siente:** cavernas, cristales y ecos. El suelo respira.
+- **Peligro y acertijo:** el ruido provoca derrumbes; se avanza en silencio o se elige qué derribar.
+- **Enemigos:** Topo ciego (ataca lo que oye), Gólem de veta (se arma con las rocas cercanas), Murciélago eco (devuelve el último ataque recibido), Prospector (deja minas de sonar).
+- **Jefes:** el Metal que Despertó *(bestia)* · Grit *(supervisor)* · Basalto *(gerente)*.
+- **Cargas sísmicas:** abren roca marcada. **Martillo sísmico:** golpe lento que rompe guardias.
+- **Abre atrás:** paredes de la Cámara Hacedora, túneles del Subsuelo.
+
+### 5.6 Química Verdín
+
+- **Se ve y se siente:** laboratorio e invernadero enfermo. Colores que no deberían existir.
+- **Peligro y acertijo:** tres líquidos que se mezclan: uno quema, uno hace flotar y uno endurece.
+- **Enemigos:** Frasco (cambia de ataque según su color), Mutante doble (hay que vencer ambas mitades a la vez), Fumigador (nube que avanza), Muestra 9 (copia la última arma usada).
+- **Jefes:** el Cultivo *(bestia)* · Dr. Fango *(supervisor)* · Lucanne *(gerente)*.
+- **Sello ácido:** permite tocar el agua contaminada. **Guardia reflectora:** devuelve proyectiles a tiempo.
+- **Abre atrás:** el fondo del Canal negro, del Colector y de las Tuberías.
+
+### 5.7 Central Jaula de Tormentas
+
+- **Se ve y se siente:** torres, relámpagos y cielo abierto. Todo se enciende y se apaga.
+- **Peligro y acertijo:** ciclos eléctricos; se redirige la corriente sin cortar la línea del hospital.
+- **Enemigos:** Pararrayos (atrae el rayo hacia quien tenga cerca), Polaridad (parejas que se atraen o repelen), Cortocircuito (se teletransporta entre enchufes), Guardia de fase (solo existe la mitad del tiempo).
+- **Jefes:** el Trueno Domado *(bestia)* · Volta *(supervisora)* · Ferro Kade *(gerente)*.
+- **Impulso de fase:** atraviesa barreras de energía. **Cadena de arco:** salta entre enemigos.
+- **Abre atrás:** rejas de energía de la Cámara y del Mercado.
+
+### 5.8 Astillero Coraza
+
+- **Se ve y se siente:** cascos enormes, grúas en marcha y cañones sin bandera.
+- **Peligro y acertijo:** salas que se mueven con las grúas; fuego de artillería que también abre camino.
+- **Enemigos:** Remachador (clava a Rook al suelo), Escuadra (cuatro que atacan en formación hasta perder al capitán), Torreta naval (se puede usar en contra), Coracero (pierde piezas y se vuelve más rápido).
+- **Jefes:** el Casco Vacío, barco que pelea solo *(bestia)* · Remache *(supervisor)* · Almirante Harrow *(gerente)*.
+- **Carrera límite:** velocidad que rompe muros. **Riel temblor:** disparo que atraviesa la pantalla.
+- **Abre atrás:** rectas del Mercado y del Canal negro; última puerta de los Tejados.
+
+## 6. Archivo Hundido y Cumbres Aurelia
+
+- **Archivo Hundido:** ruinas humanas bajo el mar, con la gravedad del agua como mecánica. Tres subjefes y dos jefes, según la idea original. Da buceo, Salto espiral y Cañón Hacedor. Su salida lateral es el túnel inundado de la Encrucijada.
+- **Cumbres Aurelia:** la mansión combina las mecánicas de los ocho complejos, una por ala.
+
+## 7. Cómo sumar un bioma al código
+
+1. Salas en `src/data/rooms/<bioma>.ts` y una línea en `src/data/biomes.ts`. El mapa y el conteo de secretos salen solos.
+2. Enemigos en `src/entities/enemies/<bioma>.ts` y una línea en `enemies/index.ts`.
+3. Jefes en `src/entities/bosses/`, a partir de `Boss`. La pelea usa `bossFight`.
+4. Sucesos en `src/story/<bioma>.ts`; diálogos y textos en `dialogues/` e `i18n/`.
+5. Habilidad nueva: tipo `Ability`, su ficha en `src/data/abilities.ts` y su movimiento junto a Rook.
+6. Secretos, compuertas de Chispa y boyas se escriben como datos de la sala.
+7. Una ruta en `tests/bot.mjs` y un caso por secreto en `tests/secrets.mjs`.

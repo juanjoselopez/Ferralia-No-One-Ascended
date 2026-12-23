@@ -203,5 +203,9 @@ def voice() -> Canvas:
 
 def portrait_frames() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
+    crown = out["rattigan"]
+    crown.part([poly((17, 20), (13, 1), (24, 9), (33, 0), (41, 9), (53, 2), (50, 19))], "#D8B048", shade=3)
+    for x in (20, 33, 46):
+        crown.part([ell(x, 15, 2.2)], "#E8505A", shade=1)
     out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco())
     return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}

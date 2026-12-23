@@ -47,7 +47,7 @@ const { y, x } = await g.info();
 check('Rook sale del boquete y queda sobre el andén', y === 304 && x > 100);
 
 // Miri esquiva a los enemigos y no se queda atrás en los abismos.
-await g.enter('market', 'left', { flags: ['P-07'] });
+await g.enter('market', 'left', { flags: ['P-07', 'alley.done'] });
 await g.wait(1300);
 await g.page.evaluate(() => {
   const scene = window.ferralia.game.scene.getScene('game');
@@ -62,7 +62,7 @@ await g.page.evaluate(() => {
 await g.wait(4500);
 const hits = () => g.page.evaluate(() => window.ferralia.game.scene.getScene('game').miri.hits);
 check('Miri esquiva tres embestidas cuando las ve venir', (await hits()) === 0);
-await g.enter('market', 'left', { flags: ['P-07'] });
+await g.enter('market', 'left', { flags: ['P-07', 'alley.done'] });
 await g.wait(1300);
 await g.page.evaluate(() => {
   const scene = window.ferralia.game.scene.getScene('game');
@@ -74,7 +74,7 @@ await g.wait(2200);
 check('Miri recibe un golpe cuando se distrae', (await hits()) >= 1);
 
 // En suelo firme va a pie: la mochila es solo para el vacío.
-await g.enter('market', 'left', { flags: ['P-07', 'market.hacked'] });
+await g.enter('market', 'left', { flags: ['P-07', 'alley.done', 'market.hacked'] });
 await g.page.evaluate(() => {
   const { game } = window.ferralia;
   const scene = game.scene.getScene('game');
@@ -141,6 +141,40 @@ check('Eco enfadado en combate', (await mood()) === 'angry');
 await g.page.evaluate(() => void window.ferralia.game.scene.getScene('game').talk('P-05'));
 await g.wait(200);
 check('Eco pensativo en diálogos', (await mood()) === 'wonder');
+
+// Eco no aparece en la escena de los antagonistas y sus caritas son ocasionales, variadas y de su contexto.
+await g.enter('study', 'start', { abilities: ['dash', 'spark'] });
+check('Eco no está en Cumbres Aurelia', await g.page.evaluate(() => !window.ferralia.game.scene.getScene('game').eco));
+await g.enter('watch', 'beacon', { abilities: ['dash', 'spark'], flags: ['P-08'] });
+const faces = await g.page.evaluate(() => {
+  const { eco } = window.ferralia.game.scene.getScene('game');
+  const { emotes } = eco;
+  const simulate = (mood, minutes) => {
+    const shown = [];
+    const show = emotes.show.bind(emotes);
+    emotes.show = (group) => (show(group), shown.push(emotes.bubble.frame.name));
+    for (let i = 0; i < minutes * 60 * 60; i++) emotes.tick(1000 / 60, mood, 0, 0);
+    delete emotes.show;
+    return shown;
+  };
+  return { happy: simulate('happy', 20), angry: simulate('angry', 5) };
+});
+check(`calma: ${faces.happy.length} caritas en 20 minutos, ${new Set(faces.happy).size} distintas`, faces.happy.length < 45 && new Set(faces.happy).size >= 12);
+check(`pelea: ${faces.angry.length} caritas en 5 minutos, ${new Set(faces.angry).size} distintas`, faces.angry.length < 30 && new Set(faces.angry).size >= 12);
+check('cada situación usa solo su grupo', faces.happy.every((name) => name.includes('happy')) && faces.angry.every((name) => name.includes('angry')));
+
+// Todo camino lleva a una sala y a un punto que existen, y ninguna sala es un callejón sin salida.
+const world = await g.page.evaluate(() => {
+  const rooms = [...window.ferralia.rooms.values()];
+  const broken = rooms.flatMap((room) => room.exits.filter(({ to, spawn }) => !window.ferralia.rooms.get(to)?.spawns[spawn]).map(({ to }) => `${room.id} → ${to}`));
+  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length).map((room) => room.id);
+  const oneWay = rooms.flatMap((room) => room.exits.filter(({ to }) => !window.ferralia.rooms.get(to).exits.some((back) => back.to === room.id)).map(({ to }) => `${room.id} → ${to}`));
+  return { broken, shut, oneWay };
+});
+check(`salidas válidas ${world.broken}`, !world.broken.length);
+check(`sin callejones ${world.shut}`, !world.shut.length);
+// Solo bajar por el boquete y volver por el pozo son de un sentido.
+check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft/.test(path)));
 
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });

@@ -1,14 +1,16 @@
 /** English text. Adapted, not translated word by word. Never reveal Rook's gender. */
+import { chapter1 } from './chapter1';
 import type { TextKey } from './index';
 
 export const en: Record<TextKey, string> = {
+  ...chapter1.en,
   'title.name': 'FERRALIA',
   'title.sub': 'No One Ascended',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue · test build',
+  'title.version': 'Prologue and Chapter 1 · test build',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',
@@ -35,7 +37,7 @@ export const en: Record<TextKey, string> = {
   'opt.assist': 'Assist mode (less damage)',
   'opt.yes': 'Yes',
   'opt.no': 'No',
-  'controls.keyboard': 'Move: arrows or WASD\nJump: Z or Space\nWrench: X (hold up to swing high)\nGauntlet: C (hold up to shoot high)\nDash: Shift     Spark: V\nTalk or use: Enter or E\nMap: M     Pause: Esc',
+  'controls.keyboard': 'Move: arrows or WASD\nJump: Z or Space\nWrench: X (hold up to swing high)\nGauntlet: C (hold up to shoot high)\nDash: Shift     Spark: V\nIn the air: down + X, dive. Wall + jump, climb\nTalk or use: Enter or E\nMap: M     Pause: Esc',
   'controls.gamepad': 'Gamepad: A jump, X wrench, B shoot,\nRB dash, LB spark, Y talk, Select map, Start pause',
   'map.title': 'Map',
   'map.close': 'Press map to close',
@@ -272,8 +274,6 @@ export const en: Record<TextKey, string> = {
   'P-13.13': 'That is what worries me. Something woke up beneath the dock, and it remembers.',
   'P-13.14': 'If anyone learns how the Makers ended, our tally falls apart.',
 
-  'end.title': 'End of the prologue',
-  'end.next': 'To be continued in chapter 1: What Runs Below',
   'end.idea': 'Original idea and creative direction: juanjoselopez',
   'end.made': 'Developed with assistance from Claude',
 };

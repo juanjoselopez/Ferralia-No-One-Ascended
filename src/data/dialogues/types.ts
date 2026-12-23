@@ -1,0 +1,25 @@
+/** Forma de una conversación. Las escenas llevan el código de docs/GUION.md. */
+import type { TextKey } from '../../i18n';
+
+export type Speaker =
+  | 'rook' | 'miri' | 'unknown' | 'barnaby' | 'olmo' | 'lia' | 'neighbor' | 'worker'
+  | 'traveler' | 'aldric' | 'varro' | 'tallyman' | 'drone' | 'garm' | 'voice' | 'eco' | 'pip' | 'rattigan'
+  /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
+  | 'record';
+
+export interface Line {
+  who: Speaker;
+  text: TextKey;
+}
+
+export interface Choice {
+  text: TextKey;
+  /** Cambio en el vínculo con Miri. */
+  bond?: number;
+  flag?: string;
+  reply: Line[];
+}
+
+export type Step = Line | { choices: Choice[] };
+
+export const say = (who: Speaker, ...texts: TextKey[]): Line[] => texts.map((text) => ({ who, text }));

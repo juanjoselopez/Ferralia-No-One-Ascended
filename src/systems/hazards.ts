@@ -1,0 +1,184 @@
+/** Ataques con vida propia: proyectiles en arco, olas, chorros y fuego. */
+import type * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { DEPTH, TILE } from '../config/display';
+import { GRAVITY } from '../config/physics';
+import { ATLAS } from '../core/assets';
+import { overlaps, type Rect } from '../core/types';
+import type { GameScene } from '../scenes/game';
+
+/** `tick` devuelve false cuando el peligro termina. */
+export interface Hazard {
+  sprite: Phaser.GameObjects.Sprite;
+  tick(dt: number): boolean;
+  extra?: Phaser.GameObjects.GameObject;
+}
+
+const WAVE_SPEED = 185;
+const JET_MS = 520;
+
+export const around = (x: number, y: number, r: number): Rect => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
+
+export class Hazards {
+  list: Hazard[] = [];
+
+  constructor(private readonly game: GameScene) {}
+
+  tick(dt: number): void {
+    this.list = this.list.filter((hazard) => {
+      const alive = hazard.tick(dt);
+      if (!alive) this.discard(hazard);
+      return alive;
+    });
+  }
+
+  /** Golpe directo de un jefe. Devuelve true si alcanzó a Rook. */
+  strike(rect: Rect, fromX: number): boolean {
+    const { player, miri } = this.game;
+    if (miri?.mode === 'follow' && overlaps(rect, miri.hitbox())) miri.hurt();
+    return overlaps(rect, player.hitbox()) && player.hurt(1, fromX);
+  }
+
+  private splash(x: number, y: number): void {
+    this.game.fx.puff(x, y, 0.7);
+    this.strike(around(x, y, 10), x);
+  }
+
+  /** Gota pesada que cae en arco. */
+  glob(x: number, y: number, tx: number, ty: number): void {
+    this.list.push(this.arc('fx/drop/0', x, y, tx, ty, 0.85, () => undefined, false));
+  }
+
+  /** Gota en línea recta. */
+  spit(x: number, y: number, vx: number, vy: number): void {
+    const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/drop/0').setDepth(DEPTH.fx);
+    let left = 2600;
+    this.list.push({
+      sprite,
+      tick: (dt) => {
+        left -= dt;
+        sprite.x += (vx * dt) / 1000;
+        sprite.y += (vy * dt) / 1000;
+        const hit = this.strike(around(sprite.x, sprite.y, 5), sprite.x - vx);
+        if (!hit && left > 0 && !this.game.room.isSolid(sprite.x, sprite.y)) return true;
+        this.game.fx.puff(sprite.x, sprite.y, 0.5);
+        return false;
+      },
+    });
+  }
+
+  /** Ola que corre por el suelo: se salta. */
+  wave(x: number, y: number, direction: 1 | -1): void {
+    const sprite = this.game.add.sprite(x, y + 1, ATLAS, 'fx/wave/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setFlipX(direction < 0).play('fx/wave');
+    this.list.push({
+      sprite,
+      tick: (dt) => {
+        sprite.x += (direction * WAVE_SPEED * dt) / 1000;
+        this.strike({ x: sprite.x - 8, y: y - 15, w: 16, h: 15 }, sprite.x - direction * 20);
+        const { room } = this.game;
+        return !room.isSolid(sprite.x + direction * 10, y - 6) && room.isSolid(sprite.x, y + 4);
+      },
+    });
+  }
+
+  /** Chorro que cae del techo sobre una marca. */
+  jet(x: number, delay: number): void {
+    const { room } = this.game;
+    if (x < TILE * 1.5 || x > room.widthPx - TILE * 1.5) return;
+    const floor = room.floorBelow(x, 8 * TILE);
+    const mark = this.game.add.image(x, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
+    this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
+    const sprite = this.game.add.sprite(x, floor + 2, ATLAS, 'fx/jet/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setVisible(false).play('fx/jet');
+    let time = -delay;
+    this.list.push({
+      sprite,
+      extra: mark,
+      tick: (dt) => {
+        const waiting = time < 0;
+        time += dt;
+        if (time < 0) return true;
+        if (waiting) {
+          sprite.setVisible(true);
+          audio.sfx('splash');
+        }
+        this.strike({ x: x - 9, y: floor - 280, w: 18, h: 280 }, x);
+        return time < JET_MS;
+      },
+    });
+  }
+
+  explode(x: number, y: number, radius: number): void {
+    this.game.fx.boom(x, y, radius / 24);
+    this.game.fx.shake(4, 140);
+    audio.sfx('boom');
+    const box = around(x, y, radius * 0.75);
+    if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, x);
+    if (this.game.miri && overlaps(box, this.game.miri.hitbox())) this.game.miri.hurt();
+  }
+
+  /** Lanza un proyectil en arco que cae sobre un punto. */
+  private arc(frame: string, x: number, y: number, tx: number, ty: number, seconds: number, onLand: () => void, blast = true): Hazard {
+    const sprite = this.game.add.sprite(x, y, ATLAS, frame).setDepth(DEPTH.fx);
+    const vx = (tx - x) / seconds;
+    let vy = (ty - y) / seconds - (GRAVITY * seconds) / 2;
+    let left = seconds;
+    return {
+      sprite,
+      tick: (dt) => {
+        const s = dt / 1000;
+        left -= s;
+        vy += GRAVITY * s;
+        sprite.x += vx * s;
+        sprite.y += vy * s;
+        sprite.setRotation(Math.atan2(vy, vx));
+        const direct = overlaps(around(sprite.x, sprite.y, 5), this.game.player.hitbox()) && this.game.player.vulnerable;
+        if (left > 0 && !direct) return true;
+        onLand();
+        if (blast) this.explode(sprite.x, sprite.y - 4, 24);
+        else this.splash(sprite.x, sprite.y);
+        return false;
+      },
+    };
+  }
+
+  lob(x: number, y: number, tx: number, ty: number): void {
+    this.list.push(this.arc('fx/chalk/0', x, y, tx, ty, 0.75, () => undefined));
+  }
+
+  /** Misil con aviso en el suelo del lugar donde caerá. */
+  missile(x: number, y: number, tx: number): void {
+    const floor = this.game.room.floorBelow(tx, y);
+    const mark = this.game.add.image(tx, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
+    this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
+    audio.sfx('missile');
+    this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => mark.destroy()), extra: mark });
+  }
+
+  /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */
+  fireWall(x: number, direction: number, endX: number): void {
+    const sprite = this.game.add.sprite(x, this.game.room.floorBelow(x, 200) + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).play('fx/fire');
+    const glow = this.game.fx.glow(x, sprite.y - 60, 1.6);
+    audio.sfx('boom');
+    this.list.push({
+      sprite,
+      extra: glow,
+      tick: (dt) => {
+        sprite.x += (direction * 205 * dt) / 1000;
+        glow.x = sprite.x;
+        const box = { x: sprite.x - 9, y: sprite.y - 136, w: 18, h: 136 };
+        if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, sprite.x - direction * 20);
+        return direction > 0 ? sprite.x < endX : sprite.x > endX;
+      },
+    });
+  }
+
+  private discard(hazard: Hazard): void {
+    hazard.sprite.destroy();
+    hazard.extra?.destroy();
+  }
+
+  clear(): void {
+    this.list.forEach((hazard) => this.discard(hazard));
+    this.list = [];
+  }
+}

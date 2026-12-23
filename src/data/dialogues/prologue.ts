@@ -1,30 +1,7 @@
-/** Conversaciones del prólogo. Cada escena lleva el código de docs/GUION.md. */
-import type { TextKey } from '../i18n';
+/** Conversaciones del prólogo. */
+import { say, type Step } from './types';
 
-export type Speaker =
-  | 'rook' | 'miri' | 'unknown' | 'barnaby' | 'olmo' | 'lia' | 'neighbor' | 'worker'
-  | 'traveler' | 'aldric' | 'varro' | 'tallyman' | 'drone' | 'garm' | 'voice' | 'eco'
-  /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
-  | 'record';
-
-export interface Line {
-  who: Speaker;
-  text: TextKey;
-}
-
-export interface Choice {
-  text: TextKey;
-  /** Cambio en el vínculo con Miri. */
-  bond?: number;
-  flag?: string;
-  reply: Line[];
-}
-
-export type Step = Line | { choices: Choice[] };
-
-const say = (who: Speaker, ...texts: TextKey[]): Line[] => texts.map((text) => ({ who, text }));
-
-export const DIALOGUES: Record<string, Step[]> = {
+export const PROLOGUE: Record<string, Step[]> = {
   'P-01': say('rook', 'P-01.1'),
   'P-01-mural': say('rook', 'P-01.2', 'P-01.3', 'P-01.4', 'P-01.5'),
   'P-02': say('rook', 'P-02.1'),

@@ -51,6 +51,7 @@ export class TitleScene extends Phaser.Scene {
       { text: () => t('title.new'), select: () => this.begin(true) },
       { text: () => t('title.options'), select: () => this.menu?.openOptions() },
       { text: () => t('menu.controls'), select: () => this.menu?.openControls() },
+      { text: () => t('title.credits'), select: () => this.scene.start('credits') },
     ];
     if (state.hasSave()) items.unshift({ text: () => t('title.continue'), select: () => this.begin(false) });
     return items;
@@ -86,15 +87,13 @@ export class CreditsScene extends Phaser.Scene {
     drawHorizon(this).setTint(0x8080a0);
     this.add.graphics().fillStyle(0x0c0a1c, 0.6).fillRect(110, 54, 420, 250);
     audio.music('miri');
-    state.keep();
     this.cameras.main.fadeIn(800, 13, 10, 24);
-    centered(this, VIEW_W / 2, 66, t('end.title'), COLOR.gold);
-    centered(this, VIEW_W / 2, 94, t('end.next'));
+    centered(this, VIEW_W / 2, 66, t('title.name'), COLOR.gold);
+    centered(this, VIEW_W / 2, 94, t('title.sub'));
     centered(this, VIEW_W / 2, 140, t('end.idea'));
     centered(this, VIEW_W / 2, 162, t('end.made'));
     centered(this, VIEW_W / 2, 186, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey);
     this.menu = new Menu(this, VIEW_W / 2, 238, () => [
-      { text: () => t('menu.log'), select: () => this.menu.openLog() },
       { text: () => t('menu.quit'), select: () => this.scene.start('title') },
     ]);
   }

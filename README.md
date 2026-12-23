@@ -4,7 +4,7 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** prólogo jugable, primera versión.
+> **Estado:** prólogo y capítulo 1 jugables.
 
 ![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
 
@@ -16,7 +16,7 @@ Requiere [Node.js](https://nodejs.org) 22 o superior.
 npm install
 npm run dev      # abre el juego en modo desarrollo
 npm run build    # genera dist/index.html, un solo archivo que se abre con doble clic
-npm test         # un bot juega el prólogo completo (necesita Chrome)
+npm test         # un bot juega todo y comprueba los secretos (necesita Chrome)
 npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 ```
 
@@ -27,6 +27,8 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | Golpear / disparar | X / C, con arriba para apuntar alto |
 | Impulso | Shift |
 | Chispa de Eco | V |
+| Golpe en picada | Abajo + X en el aire |
+| Trepar muros | Empujar el muro y saltar |
 | Hablar o usar | Enter o E |
 | Mapa / pausa | M / Esc |
 
@@ -36,6 +38,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | --- | --- |
 | [Memoria del proyecto](docs/PROYECTO.md) | Idea original, decisiones, plan, avances y cambios |
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
+| [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia

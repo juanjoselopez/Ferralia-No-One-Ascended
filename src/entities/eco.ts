@@ -6,14 +6,17 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { state } from '../core/state';
 import { Emotes, type Mood } from './emotes';
 import type { GameScene } from '../scenes/game';
 
 const SPARK_RANGE_PX = 130;
 const SPARK_COOLDOWN_MS = 700;
 const STUN_MS = 1500;
-/** Con un enemigo a esta distancia, Eco considera que hay pelea. */
-const ALERT_RANGE_PX = 240;
+const LOW_HP = 2;
+const CHEER_KILLS = 3;
+/** La pelea sigue «viva» este tiempo después de perder de vista al último enemigo. */
+const CALM_DOWN_MS = 2600;
 
 /** Algo que reacciona a la Chispa. */
 export interface Conductor {
@@ -27,6 +30,9 @@ export class Eco extends Phaser.GameObjects.Sprite {
   private readonly emotes: Emotes;
   private cooldown = 0;
   private clock = 0;
+  private tension = 0;
+  private hp = state.data.hp;
+  private foes = 0;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, ATLAS, 'eco/idle/0');
@@ -43,13 +49,34 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.x += (player.x - player.facing * 20 - this.x) * blend;
     this.y += (player.y - 50 + Math.sin(this.clock / 380) * 3 - this.y) * blend;
     this.setFlipX(player.facing < 0);
+    this.tension -= dt;
+    this.notice();
     this.emotes.tick(dt, this.mood(), this.x, this.y);
   }
 
-  private mood(): Mood {
+  private mood(): Mood | null {
     const { player, ui, combat } = this.game;
-    if (ui.talking || player.frozen) return 'wonder';
-    return combat.nearestEnemy(player.x, player.y - 20, ALERT_RANGE_PX) ? 'angry' : 'happy';
+    if (ui.talking) return 'wonder';
+    if (player.frozen) return null;
+    if (combat.fighting) this.tension = CALM_DOWN_MS;
+    return this.tension > 0 ? 'angry' : 'happy';
+  }
+
+  /** Se preocupa si Rook queda con poca vida y celebra al terminar una pelea de verdad. */
+  private notice(): void {
+    const { hp } = state.data;
+    if (hp < this.hp && hp <= LOW_HP) this.emotes.react('worry');
+    this.hp = hp;
+    const { combat, player } = this.game;
+    if (combat.kills - this.foes >= CHEER_KILLS && !combat.fighting && !player.frozen) {
+      this.foes = combat.kills;
+      this.emotes.react('cheer');
+    }
+  }
+
+  /** Un secreto encontrado siempre le alegra. */
+  celebrate(): void {
+    this.emotes.react('cheer');
   }
 
   spark(): void {
@@ -67,7 +94,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
       return;
     }
     const enemy = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX);
-    if (enemy && !enemy.scripted) {
+    if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.body.center.y);
       enemy.shock(STUN_MS);
       return;

@@ -1,11 +1,7 @@
 import type { RoomDef } from '../../core/types';
-import { CHASE_ROOMS } from './chase';
-import { RUIN_ROOMS } from './ruins';
-import { TOWN_ROOMS } from './town';
+import { BIOMES } from '../biomes';
 
-export const ROOMS: ReadonlyMap<string, RoomDef> = new Map(
-  [...TOWN_ROOMS, ...CHASE_ROOMS, ...RUIN_ROOMS].map((room) => [room.id, room]),
-);
+export const ROOMS: ReadonlyMap<string, RoomDef> = new Map(BIOMES.flatMap((biome) => biome.rooms.map((room) => [room.id, room] as const)));
 
 export function getRoom(id: string): RoomDef {
   const room = ROOMS.get(id);

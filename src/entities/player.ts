@@ -1,4 +1,4 @@
-/** Rook: movimiento, llave de chatarra, guantelete e Impulso. */
+/** Rook: movimiento, llave de chatarra, guantelete e Impulso. El muro y la picada están en aerial.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { ROOK } from '../config/physics';
@@ -8,6 +8,7 @@ import type { Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET } from './actor';
+import { Aerial } from './aerial';
 
 const GHOST_EVERY_MS = 35;
 /** Tiempo que Rook mantiene el brazo extendido tras disparar. */
@@ -38,11 +39,13 @@ export class Player extends Actor {
   private dropTime = 0;
   private wasGrounded = true;
   private assistShield = true;
+  private readonly aerial: Aerial;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'rook/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
     this.setDepth(DEPTH.player);
     this.safe = { x, y };
+    this.aerial = new Aerial(game, this);
   }
 
   get dashing(): boolean {
@@ -55,7 +58,7 @@ export class Player extends Actor {
   }
 
   get vulnerable(): boolean {
-    return this.invulnerable <= 0 && !this.dashing && !this.frozen && !this.walking;
+    return this.invulnerable <= 0 && !this.aerial.shielded && !this.dashing && !this.frozen && !this.walking;
   }
 
   get walking(): boolean {
@@ -93,6 +96,7 @@ export class Player extends Actor {
     if (this.stroll) return this.tickStroll(this.stroll.direction, this.stroll.until);
     this.countDown(dt);
     if (this.frozen) {
+      this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
       this.attackTime = 0;
       this.dashTime = 0;
@@ -101,7 +105,9 @@ export class Player extends Actor {
       this.handleDash();
       if (!this.dashing) {
         this.handleRun(dt);
+        if (this.aerial.tickGrip()) this.airDashUsed = false;
         this.handleJump();
+        this.handleDive();
         this.handleAttack();
         this.handleShoot();
         if (input.pressed('spark')) this.game.eco?.spark();
@@ -121,6 +127,7 @@ export class Player extends Actor {
     this.aimTime -= dt;
     this.hurtTime -= dt;
     this.dropTime -= dt;
+    this.aerial.countDown(dt);
     if (this.invulnerable > 0) {
       this.invulnerable -= dt;
       this.setAlpha(this.invulnerable > 0 && Math.floor(this.invulnerable / 70) % 2 ? 0.35 : 1);
@@ -140,11 +147,18 @@ export class Player extends Actor {
   }
 
   private handleRun(dt: number): void {
+    if (this.aerial.steering) return;
     const wish = Number(input.down('right')) - Number(input.down('left'));
     // Al golpear en el suelo se conserva la dirección para no fallar el golpe.
     if (this.attackTime <= 0) this.face(wish);
-    const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir;
+    const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir * (this.aerial.diving ? 0.5 : 1);
     this.body.setVelocityX(approach(this.body.velocity.x, wish * ROOK.runSpeed, accel * (dt / 1000)));
+  }
+
+  private handleDive(): void {
+    const wasDiving = this.aerial.diving;
+    if (this.aerial.tickDive()) this.airDashUsed = false;
+    if (this.aerial.diving && !wasDiving) this.attackTime = 0;
   }
 
   private handleJump(): void {
@@ -166,7 +180,8 @@ export class Player extends Actor {
       this.game.fx.puff(this.x, this.y - 2, 0.6);
       audio.sfx('jump');
     }
-    if (!input.down('jump') && this.body.velocity.y < -ROOK.jumpSpeed * ROOK.jumpCut) {
+    if (this.jumpBuffer > 0 && this.aerial.wallJump()) this.jumpBuffer = 0;
+    if (!this.aerial.bouncing && !input.down('jump') && this.body.velocity.y < -ROOK.jumpSpeed * ROOK.jumpCut) {
       this.body.setVelocityY(-ROOK.jumpSpeed * ROOK.jumpCut);
     }
   }
@@ -175,6 +190,9 @@ export class Player extends Actor {
     if (!input.pressed('dash') || !state.can('dash') || this.dashCooldown > 0 || this.airDashUsed) return;
     const wish = Number(input.down('right')) - Number(input.down('left'));
     this.face(wish);
+    // Desde un muro, el Impulso sale hacia el lado libre.
+    if (this.aerial.grip) this.face(-this.aerial.grip);
+    this.aerial.reset();
     this.dashTime = ROOK.dashMs;
     this.dashCooldown = ROOK.dashCooldownMs;
     this.airDashUsed = !this.grounded;
@@ -184,6 +202,7 @@ export class Player extends Actor {
   }
 
   private handleAttack(): void {
+    if (this.aerial.diving) return;
     if (input.pressed('attack') && this.attackTime <= 0) {
       this.attackTime = ROOK.attackMs;
       this.attackUp = input.down('up');
@@ -218,7 +237,7 @@ export class Player extends Actor {
   }
 
   private applyFall(): void {
-    if (this.dashing) return;
+    if (this.dashing || this.aerial.diving) return;
     const falling = this.body.velocity.y > 0;
     this.body.setGravityY(falling ? (ROOK.fallGravityFactor - 1) * this.scene.physics.world.gravity.y : 0);
     if (this.body.velocity.y > ROOK.maxFallSpeed) this.body.setVelocityY(ROOK.maxFallSpeed);
@@ -239,6 +258,8 @@ export class Player extends Actor {
   private animate(): void {
     if (this.hurtTime > 0) return this.loop('rook/hurt');
     if (this.dashing) return this.loop('rook/dash');
+    if (this.aerial.diving) return this.loop('rook/dive');
+    if (this.aerial.grip) return this.loop('rook/wall');
     if (this.attackTime > 0) return this.loop(this.attackUp ? 'rook/upslash' : 'rook/slash');
     const aiming = this.aimTime > 0;
     if (aiming && this.aimUp) return this.loop('rook/shootup');
@@ -260,6 +281,7 @@ export class Player extends Actor {
     this.invulnerable = ROOK.invulnerableMs;
     this.hurtTime = ROOK.hurtLockMs;
     this.attackTime = 0;
+    this.aerial.reset();
     this.body.setVelocity(this.x < fromX ? -150 : 150, -190);
     this.game.fx.shake(6, 180);
     this.game.combat.hitStop(80);
@@ -273,6 +295,7 @@ export class Player extends Actor {
     this.body.reset(this.safe.x, this.safe.y);
     this.body.setAllowGravity(true);
     this.dashTime = 0;
+    this.aerial.reset();
     this.hurtTime = 120;
   }
 

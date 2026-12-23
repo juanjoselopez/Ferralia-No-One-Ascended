@@ -55,6 +55,11 @@ const SOUNDS = {
     { wave: 'triangle', from: 180, to: 90, time: 0.2, gain: 0.3, delay: 0.08 },
   ],
   gate: [{ wave: 'noise', from: 200, to: 90, time: 0.6, gain: 0.9 }],
+  splash: [
+    { wave: 'noise', from: 1400, to: 200, time: 0.4, gain: 0.45 },
+    { wave: 'sine', from: 300, to: 90, time: 0.3, gain: 0.2 },
+  ],
+  grip: [{ wave: 'noise', from: 2600, to: 1500, time: 0.07, gain: 0.25 }],
   /** Aviso de ataque: el mismo timbre para todos los jefes. */
   warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
   roar: [

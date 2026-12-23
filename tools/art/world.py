@@ -12,6 +12,7 @@ THEMES = {
     "scrap": ("#4A3346", "#6A4648", "#C07A44", "#8A5A3C"),
     "town": ("#3A3050", "#54426A", "#B08A6A", "#7A4E3C"),
     "dock": ("#2A2E44", "#3E4560", "#8890A8", "#5A6078"),
+    "sewer": ("#2E3A3C", "#42544E", "#6E8A4A", "#7A5A3C"),
     "maker": ("#8FA6A8", "#B4C8C6", "#EAF4EE", "#C8D8D4"),
 }
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
@@ -35,6 +36,15 @@ def fill_tile(theme, rng):
         for _ in range(2):
             row, col = rng.integers(0, 4), rng.integers(0, 2)
             px[row * 4:row * 4 + 3, col * 8 + (row % 2) * 4 + 4:col * 8 + (row % 2) * 4 + 11] = mix(base, detail, .7)
+    elif theme == "sewer":
+        for row in range(2):
+            px[row * 8 + 7] = dark
+            px[row * 8:row * 8 + 7, row * 8 + 7] = dark
+        if rng.random() < .5:
+            x, y = rng.integers(1, 12), rng.integers(1, 12)
+            px[y:y + 3, x:x + 4] = mix(base, detail, .8)
+        if rng.random() < .25:
+            px[rng.integers(0, 6):, rng.integers(2, 14)] = mix(base, (110, 140, 70), .5)
     elif theme == "dock":
         px[0], px[:, 0] = mix(base, detail, .8), mix(base, detail, .8)
         px[15], px[:, 15] = dark, dark
@@ -73,7 +83,7 @@ def tileset() -> Image.Image:
                     px[1, :, :3] = mix(top, (255, 240, 210), .45)
                     px[2:4, :, :3] = top
                     for x in range(T):   # Borde irregular bajo la superficie.
-                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town") else 4
+                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer") else 4
                         px[4:depth, x, :3] = mix(top, (40, 16, 62), .35)
                         px[depth, x, :3] = line
             elif col < SPIKE:
@@ -395,6 +405,10 @@ def skyline(seed, color, base, kind, light=None):
             if rng.random() < .6:
                 m = x + w / 2
                 add(cap(m, base, m, base - 130, 2.6), cap(m - 26, base - 118, m + 74, base - 124, 1.8), cap(m, base - 142, m + 70, base - 124, .8), cap(m + 60, base - 122, m + 60, base - 86, .7))
+        elif kind == "pipes":
+            add(cap(x, base - h, x + w * 1.3, base - h, 7), cap(x + w * .4, base - h, x + w * .4, BH, 5), poly((x + w * .4 - 9, base - h + 24), (x + w * .4 + 9, base - h + 24), (x + w * .4 + 9, base - h + 32), (x + w * .4 - 9, base - h + 32)))
+            if rng.random() < .5:
+                add(ell(x + w * .8, base - h * .3, 15))
         else:   # Bóveda humana
             add(poly((x + 6, BH), (x + 6, 0), (x + 22, 0), (x + 22, BH)), poly((x, base), (x + w, base), (x + w, base + 6), (x, base + 6)))
         x += w * (.8 if kind != "maker" else 1.1)
@@ -448,7 +462,17 @@ def backdrops() -> dict:
         c.dot(x - 1, 214, "#FF6A4A", 3, 2)
         for k in range(3):
             c.dot(x - 9 + k * 8, 250, "#FFB45A", 2, 3)
+    sewer = sky(["#0E1618", "#121E20", "#182A2A", "#1E3632", "#26443A", "#304E3C"])
+    dome = sky(["#0C1030", "#121640", "#1A1E50", "#262860", "#34326C", "#443C74"])
+    rng = np.random.default_rng(9)   # Estrellas tras la cúpula.
+    for _ in range(90):
+        x, y = rng.integers(0, BW), rng.integers(0, 230)
+        dome[y, x, :3] = rgb(("#8890C8", "#D8DCF8", "#FFF4D0")[rng.integers(0, 3)])
+    ribs = Canvas(BW, BH)
+    ribs.flat([cap(x, 0, x, BH, 3) for x in range(0, BW + 1, 160)] + [cap(0, y, BW, y, 2) for y in (70, 170, 270)], "#2A2848")
     return {
+        "sewer/sky": sewer, "sewer/far": haze(skyline(51, "#1E3432", 230, "pipes"), "#26443A", 220), "sewer/near": skyline(53, "#142422", 300, "pipes"),
+        "dome/sky": dome, "dome/far": ribs.px, "dome/near": skyline(57, "#1E1C38", 352, "dunes"),
         "dump/sky": dump, "dump/far": haze(skyline(4, "#8A4258", 262, "factory"), "#C8684E", 240), "dump/near": skyline(8, "#5A2E48", 304, "dunes"),
         "town/sky": town, "town/far": haze(skyline(5, "#5E3A68", 252, "factory"), "#9A5470", 230), "town/near": skyline(6, "#3C2850", 268, "roofs", "#FFC86A"),
         "roofs/sky": roofs, "roofs/far": haze(skyline(12, "#3E2C62", 262, "factory"), "#6A4680", 240), "roofs/near": skyline(14, "#281E46", 300, "roofs", "#F0A85A"),

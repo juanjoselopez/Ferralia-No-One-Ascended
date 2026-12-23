@@ -22,6 +22,8 @@ type Move = (dt: number) => void;
 
 export class Garm extends Enemy {
   override readonly scripted = true;
+  override readonly conductive = false;
+  readonly title = 'boss.garm';
   readonly maxHp: number;
   /** Se llama una vez cuando la fase llega a cero. */
   onPhaseEnd?: () => void;
@@ -187,7 +189,7 @@ export class Garm extends Enemy {
       const due = Math.floor((1000 - this.time) / 260);
       if (fired < 3 && due > fired) {
         const offset = [0, 64, -64][fired] ?? 0;
-        this.game.combat.missile(this.x + this.facing * 30, this.y - 78, this.game.player.x + offset);
+        this.game.combat.hazards.missile(this.x + this.facing * 30, this.y - 78, this.game.player.x + offset);
         fired++;
       }
       if (this.time <= 0) this.rest(500);
@@ -210,7 +212,7 @@ export class Garm extends Enemy {
       audio.sfx('roar');
       this.go(() => {
         if (this.time > 0) return;
-        this.game.combat.fireWall(this.x + this.facing * 52, this.facing, toRight ? VIEW_W - 24 : 24);
+        this.game.combat.hazards.fireWall(this.x + this.facing * 52, this.facing, toRight ? VIEW_W - 24 : 24);
         this.go(() => {
           if (this.time <= 0) this.rest(700);
         }, 1700);
@@ -240,7 +242,7 @@ export class Garm extends Enemy {
       this.ended = true;
       this.body.setVelocity(0, 0);
       this.anims.timeScale = 1;
-      this.game.combat.clearHazards();
+      this.game.combat.hazards.clear();
       this.onPhaseEnd?.();
     }
     return 'hurt';

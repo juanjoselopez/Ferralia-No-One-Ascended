@@ -17,12 +17,10 @@ const chamber: Story = (game) => {
   const x = 38 * TILE;
   const glow = game.fx.glow(x, 19 * TILE - 38, 1.1, true);
   if (state.has('P-10') === false) {
-    game.when(0, () => {
-      state.set('P-10');
-      state.save({ room: 'chamber', spawn: 'fall' });
-      game.fx.shake(6, 200);
-      void game.wait(500).then(() => game.talk('P-10'));
-    });
+    state.set('P-10');
+    state.save({ room: 'chamber', spawn: 'fall' });
+    game.fx.shake(6, 200);
+    void game.wait(500).then(() => game.talk('P-10'));
   }
   if (state.can('dash')) {
     glow.setVisible(false);
@@ -103,7 +101,7 @@ function ensureEco(game: GameScene): void {
 const shaft: Story = (game) => {
   game.fx.motes(0xb8fff0, false, 8);
   ensureEco(game);
-  state.save({ room: 'shaft', spawn: 'left' });
+  if (!state.has('garm.dead')) state.save({ room: 'shaft', spawn: 'left' });
   addBeam(game, 30, 39, 42);
   game.fx.glow(36.5 * TILE, 7 * TILE, 1.3);
   if (!state.has('P-10-exit')) {
@@ -139,6 +137,7 @@ const shaft: Story = (game) => {
   }
 
   // GARM-7 se oye arriba: recuerda por qué hay que subir.
+  if (state.has('garm.dead')) return;
   game.time.addEvent({
     delay: 11_000, loop: true, callback: () => {
       audio.sfx('roar');

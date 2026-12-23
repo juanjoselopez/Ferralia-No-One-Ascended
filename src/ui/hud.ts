@@ -3,50 +3,49 @@ import type * as Phaser from 'phaser';
 import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
-import type { Ability, RoomDef } from '../core/types';
-import type { Garm } from '../entities/garm';
+import type { RoomDef } from '../core/types';
+import { TOOLS, type ToolDef } from '../data/abilities';
+import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
-import { type Device, input } from '../systems/input';
+import { input } from '../systems/input';
 import { centered, label, panel } from './widgets';
 
-const BOSS_W = 360;
-const TOOLS: { frame: string; keys: Record<Device, string>; ability?: Ability; gap?: number }[] = [
-  { frame: 'item/wrench/0', keys: { keyboard: 'X', gamepad: 'X', touch: 'X' } },
-  { frame: 'item/gauntlet/0', keys: { keyboard: 'C', gamepad: 'B', touch: 'C' } },
-  { frame: 'item/dash/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' }, ability: 'dash' },
-  { frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' }, ability: 'spark', gap: 38 },
-];
+/** La barra del jefe queda a la derecha de la vida y las herramientas. */
+const BOSS_W = 350;
+const BOSS_X = VIEW_W - BOSS_W - 14;
+/** Espacio entre herramientas. */
+const TOOL_GAP = 26;
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
   private readonly hintBack: Phaser.GameObjects.Graphics;
   private hintText?: Phaser.GameObjects.BitmapText;
   private bossName?: Phaser.GameObjects.BitmapText;
-  private boss: Garm | null = null;
+  private boss: BossView | null = null;
   /** La barra blanca que baja con retraso muestra cuánto quitó el último golpe. */
   private bossTrail = 0;
   private forced?: { text: TextKey; left: number };
   private current = '';
 
-  private readonly tools: { ability?: Ability; parts: (Phaser.GameObjects.Image | Phaser.GameObjects.BitmapText)[]; keys: Record<Device, string>; text: Phaser.GameObjects.BitmapText }[];
+  private readonly tools: { def: ToolDef; icon: Phaser.GameObjects.Image; text: Phaser.GameObjects.BitmapText }[];
 
   constructor(private readonly scene: Phaser.Scene) {
     // Bajo la vida: qué lleva Rook y con qué botón se usa.
-    this.tools = TOOLS.map(({ frame, keys, ability, gap = 0 }, i) => {
-      const icon = scene.add.image(20 + i * 44 + gap, 39, ATLAS, frame).setDepth(10);
-      const text = label(scene, 30 + i * 44 + gap, 29, keys.keyboard).setDepth(10).setDropShadow(1, 1, COLOR.ink, 1);
-      return { parts: [icon, text], text, keys, ...(ability && { ability }) };
-    });
+    this.tools = TOOLS.map((def) => ({
+      def,
+      icon: scene.add.image(0, 39, ATLAS, def.frame).setDepth(10),
+      text: label(scene, 0, 29, def.keys.keyboard).setDepth(10).setDropShadow(1, 1, COLOR.ink, 1),
+    }));
     this.bars = scene.add.graphics().setDepth(10);
     this.hintBack = scene.add.graphics().setDepth(10);
   }
 
-  trackBoss(boss: Garm | null): void {
+  trackBoss(boss: BossView | null): void {
     this.boss = boss;
     this.bossTrail = 1;
     this.bossName?.destroy();
     delete this.bossName;
-    if (boss) this.bossName = centered(this.scene, VIEW_W / 2, 14, t('boss.garm'), COLOR.cream).setDepth(11);
+    if (boss) this.bossName = centered(this.scene, BOSS_X + BOSS_W / 2, 14, t(boss.title), COLOR.cream).setDepth(11);
   }
 
   hint(text: TextKey, ms: number): void {
@@ -58,19 +57,15 @@ export class Hud {
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 350, hold: 1500, yoyo: true, onComplete: () => text.destroy() });
   }
 
-  toast(key: TextKey): void {
-    const text = centered(this.scene, VIEW_W / 2, 90, t(key), COLOR.teal).setDepth(12).setDropShadow(1, 2, COLOR.ink, 1);
+  toast(key: TextKey, extra = ''): void {
+    const text = centered(this.scene, VIEW_W / 2, 90, t(key) + extra, COLOR.teal).setDepth(12).setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, y: 78, alpha: 0, duration: 700, delay: 1000, onComplete: () => text.destroy() });
   }
 
   tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean): void {
     this.bars.clear();
     this.bossName?.setVisible(!hidden);
-    for (const { parts, text, keys, ability } of this.tools) {
-      const visible = !hidden && (!ability || state.can(ability));
-      parts.forEach((part) => part.setVisible(visible));
-      if (text.text !== keys[input.device]) text.setText(keys[input.device]);
-    }
+    this.drawTools(hidden);
     if (!hidden) {
       this.drawHealth();
       this.drawBoss(dt);
@@ -81,6 +76,19 @@ export class Hud {
     }
     const near = room?.hints?.find((hint) => Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text));
+  }
+
+  private drawTools(hidden: boolean): void {
+    let x = 20;
+    for (const { def, icon, text } of this.tools) {
+      const visible = !hidden && (!def.ability || state.can(def.ability));
+      icon.setVisible(visible).setX(x);
+      text.setVisible(visible).setX(x + 10);
+      if (!visible) continue;
+      const key = def.keys[input.device];
+      if (text.text !== key) text.setText(key);
+      x += Math.round(text.width) + TOOL_GAP;
+    }
   }
 
   /** Cada punto de vida es una tuerca encendida. */
@@ -98,7 +106,7 @@ export class Hud {
 
   private drawBoss(dt: number): void {
     if (!this.boss) return;
-    const x = (VIEW_W - BOSS_W) / 2;
+    const x = BOSS_X;
     const ratio = this.boss.hp / this.boss.maxHp;
     this.bossTrail = Math.max(ratio, this.bossTrail - dt / 1400);
     if (ratio > this.bossTrail) this.bossTrail = ratio;

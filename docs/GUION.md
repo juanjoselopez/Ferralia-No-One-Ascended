@@ -37,6 +37,7 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 | Los Tasadores | Varias | Llevan la cuenta de lo que queda y provocan la escasez |
 | Barnaby | Tortuga | Mecánico. Guarda un pasado que le avergüenza |
 | Pip | Fenec | Mensajera. Busca a su hermana Nela |
+| Rattigan | Rata | Rey de lo embargado. Desvía el agua de Cogsend para los Tasadores |
 | Predicador Olmo | Cabra | Enseña que los Hacedores ascendieron |
 | Lía | Zorra | Niña de Cogsend. Tose y pregunta demasiado |
 | Eco | Dron de los Hacedores | Guarda sus voces y recuerda de a poco. Acompaña a Rook |
@@ -465,9 +466,9 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 ## Capítulo 1. Lo que corre abajo
 
-*El Subsuelo: túneles bajo Cogsend. Miri viaja con Rook.*
+*El Subsuelo: túneles bajo Cogsend. Miri viaja con Rook. Se recorre de este a oeste y termina justo debajo del Pozo seco.*
 
-### C1-01 · Entrada
+### C1-01 · Compuerta de servicio
 
 **MIRI:** ¿Este es tu lugar seguro?
 
@@ -475,27 +476,65 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **MIRI:** ¿Por qué nadie baja aquí?
 
-*Algo se mueve en el agua.*
+*Algo grande se mueve en el agua.*
 
 **ROOK:** Por eso.
+
+**ECO:** Registro: «Canal de servicio. Prohibido el paso». Igual pasaban todos.
 
 ### C1-02 · Canal negro
 
 *El agua corre espesa y con brillo.*
 
-**MIRI:** Esto debería ser río. Mira, el mapa dice «río».
+**MIRI:** Esto debería ser un río. Mira, el mapa dice «río».
 
 **ROOK:** El mapa es optimista.
 
 **MIRI:** El mapa tiene ocho años, Rook. Ocho.
 
-### C1-03 · Pip
+**ECO:** Mi registro dice «peces». No detecto peces.
 
-*Una fenec cuelga de cabeza de una tubería, enredada en la correa de su bolso.*
+**ROOK:** No toques el agua. Lo digo por experiencia.
+
+### C1-02A · Colector
+
+*El charco abre tres ojos.*
+
+**MIRI:** ¿El agua me está mirando?
+
+**ROOK:** Eso no es agua.
+
+**MIRI:** ¡Tiene dientes! ¿Por qué tiene dientes?
+
+> **Subjefe: LA ESTANCADA** · *Lo que nadie limpió*
+
+*Al vencerla:*
+
+**ECO:** Composición: aceite, tinta y ciento doce avisos de cobro.
+
+**MIRI:** Todo eso lo tiran arriba. Pensé que se iba. No se va: se junta.
+
+**ROOK:** Como la gente en la fila.
+
+*En la Encrucijada, junto al túnel inundado (opcional):*
+
+**ECO:** Túnel inundado. Lleva a un lugar que no puedo nombrar.
+
+**ROOK:** Y yo no puedo respirar ahí. Todavía.
+
+### C1-03 · Nido de cables
+
+*Una fenec cuelga del techo, envuelta en cable hasta las orejas.*
 
 **PIP:** ¡Correo! ¿Tienen correo? ¿Tienen un cuchillo?
 
-*Rook la suelta.*
+**ROOK:** ¿Quién te colgó ahí?
+
+**PIP:** ¡Ella! ¡Arriba! ¡No, más arriba!
+
+> **Subjefe: LA HILANDERA** · *Mantenimiento de cables*
+
+*Al vencerla, el capullo cae y se abre.*
 
 **PIP:** Pip, mensajera. Reparto donde nadie reparte.
 
@@ -505,13 +544,28 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **PIP:** En uno de los complejos. Escribía cada semana. Hace cuatro meses que no.
 
-*Miri mira a Rook. Rook mira el agua.*
+- ▸ «La voy a buscar.» **[Vínculo +3]**
+  - **PIP:** ¿En serio? …Lo anoto. Con tinta.
+- ▸ «No te puedo prometer nada.»
+  - **PIP:** Ya. Es la primera respuesta honesta que me dan.
 
-### C1-04 · Rattigan
+**PIP:** Toma, mi punzón de correo. Abre buzones, candados y cabezas duras. Se usa cayendo.
+
+> **Nueva habilidad: Golpe en picada.**
+
+*Si se le habla de nuevo:*
+
+**PIP:** Las boyas aguantan el golpe y te devuelven arriba. Así cruzo yo. Casi siempre.
+
+### C1-04 · Salón de los medidores
+
+*Antes, en la Sala de válvulas (opcional):*
+
+**MIRI:** Estas válvulas no están rotas. Alguien las cerró con llave.
+
+**ROOK:** Barnaby lleva un año revisando la bomba. Nunca fue la bomba.
 
 *Un salón hecho de medidores de agua robados.*
-
-> **RATTIGAN** · *Rey de lo embargado*
 
 **RATTIGAN:** Peaje. Todo lo que pasa por abajo es mío.
 
@@ -523,15 +577,41 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **RATTIGAN:** Gente de tiza y buenos modales. No preguntan. No regatean.
 
+**RATTIGAN:** Y hoy pagan el triple por una lince viva. ¿Tú sabes cuánto es el triple?
+
+**ROOK:** Menos de lo que te va a costar.
+
+> **RATTIGAN** · *Rey de lo embargado*
+
+*A media vida, su máquina cierra la coraza:*
+
+**RATTIGAN:** ¡Ciento doce casas! ¡Ciento doce medidores! ¡Rompe eso, si puedes!
+
+**MIRI:** ¡Esa coraza funciona con corriente! ¡Eco, haz lo tuyo!
+
 *Al vencerlo:*
 
-**RATTIGAN:** Llévate las garras. Total, ya no queda nada que trepar.
+**RATTIGAN:** Basta. Basta. La corona es de verdad, no la abolles.
+
+**MIRI:** ¿Adónde va el agua que desvías?
+
+**RATTIGAN:** A los complejos. A los ocho. Tienen sed, niña. Más que tu pueblo.
+
+**RATTIGAN:** Cuando yo llegué, este túnel iba lleno hasta el techo. Ahora robo lo que queda en el fondo.
+
+**ROOK:** Abre las válvulas.
+
+**RATTIGAN:** Ya están abiertas. Eso es todo lo que hay. Llévate las garras: total, ya no queda nada que trepar.
 
 > **Nueva habilidad: Agarre de muro.**
 
+*Si se vuelve a hablar con él:*
+
+**RATTIGAN:** Un rey sin agua es un tipo con sombrero. Anda, sube. Y no digas que ayudé.
+
 ### C1-05 · La Linterna
 
-*Un observatorio humano sepultado hasta la cúpula. Barnaby los espera con una lámpara.*
+*Un observatorio humano sepultado hasta la cúpula. Barnaby espera con una lámpara.*
 
 **BARNABY:** Vi caer medio andén y pensé: Rook.
 
@@ -539,19 +619,21 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **BARNABY:** Un sitio para mirar estrellas. Cuando había.
 
-*Miri despliega los papeles e instala la radio.*
+**ECO:** Observatorio. Último registro: «Ya no queda nada que mirar. Miramos igual».
 
-**MIRI:** Solo por esta noche.
+**BARNABY:** Aquí cabe quien haga falta. Nadie de arriba sabe que existe.
 
-**ROOK:** Eso dijiste del Subsuelo.
+**MIRI:** Hay una radio. ¡Funciona! Bueno… va a funcionar. Me quedo, solo por esta noche.
+
+**ROOK:** Eso dijiste del túnel.
 
 **MIRI:** Y mira qué bien nos fue.
 
 ### C1-06 · El documento
 
-*Noche. Miri descifra el último anexo.*
+*Noche. Miri descifra el último anexo junto a la radio.*
 
-**MIRI:** Pensé que mi padre no sabía cuánto daño hacía. Aquí dice que alguien sí.
+**MIRI:** Terminé el último anexo. Pensé que mi padre no sabía cuánto daño hacía. Aquí dice que alguien sí.
 
 **MIRI:** Hay dos versiones del informe. La que él firmó… y esta.
 
@@ -566,9 +648,61 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **MIRI:** ¿Te vas mañana?
 
-*Rook mira la cúpula rota.*
-
 **ROOK:** Mañana necesito un arma más grande.
+
+**MIRI:** …¿Eso es un sí? Eco, ¿eso fue un sí?
+
+*Desde aquí Miri se queda en la Linterna y Rook explora con Eco.*
+
+### C1-07 · Volver sobre los pasos *(opcional)*
+
+*El Conducto alto sale por el Pozo seco.*
+
+**ROOK:** El Pozo seco. Así que aquí terminaba.
+
+*La Plaza, sin agua y con la mitad de los faroles apagados.*
+
+**ROOK:** La fuente está seca. Lo hicieron.
+
+**VECINA:** Cortaron todo. Dicen que alguien secuestró a la heredera y rompió las bombas.
+
+**OBRERO:** Yo reparé esas bombas. No estaban rotas.
+
+**VIAJERA:** Así empezó en Puerto Salvia. Primero el agua. Después los soldados.
+
+**OLMO:** La fe también se riega, criatura. Hoy me cuesta.
+
+**LÍA:** Mi abuela me dio su vaso. *cof* Dice que no tiene sed.
+
+**ROOK:** …Vuelvo pronto.
+
+*En la Linterna:*
+
+**MIRI:** Desde aquí oigo todo lo que diga la radio de Varro. Y tú tienes a Eco.
+
+**ROOK:** ¿No vienes?
+
+**MIRI:** Alguien tiene que leer el manual. Vuelve de una pieza.
+
+**MIRI:** Con las garras puedes volver a sitios donde antes no llegabas. Yo miraría el Tragadero.
+
+**BARNABY:** El conducto de afuera sube hasta mi pozo. Con esas garras, llegas a la plaza en un suspiro.
+
+**BARNABY:** Los Hacedores escondían Engranajes Corazón donde nadie mira: techos, vigas, bóvedas apagadas.
+
+**PIP:** Cartas para todos y ninguna de Nela. Mañana pregunto más fuerte.
+
+**ROOK:** Apunta a una estrella que ya no se ve.
+
+**ROOK:** Ocho alfileres, uno por complejo. Crisol, Bombas, Caída Verde, Pozo Negro.
+
+**ROOK:** Veta Hueca, Verdín, Jaula de Tormentas, Coraza. Miri dibujó una carita triste en cada uno.
+
+**ROOK:** Afuera empieza el Yermo. Cuando Miri termine la radio, cruzamos.
+
+*Reliquia 2, en las Tuberías mayores:*
+
+> «Si el nivel baja de esta marca, avisar. Si nadie responde, avisar igual.»
 
 ---
 

@@ -7,7 +7,7 @@ import { getRoom } from '../data/rooms';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
-import type { Garm } from '../entities/garm';
+import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
 import { DialogueBox } from '../ui/dialogueBox';
@@ -190,7 +190,7 @@ export class UiScene extends Phaser.Scene {
     const fresh = this.room?.id !== def.id;
     this.room = def;
     this.hud.trackBoss(null);
-    if (fresh && def.id !== 'study') this.hud.roomName(def);
+    if (fresh && !def.cutscene) this.hud.roomName(def);
   }
 
   /** Barre la pantalla en el sentido de la marcha. */
@@ -218,15 +218,16 @@ export class UiScene extends Phaser.Scene {
     return this.dialogue.play(id);
   }
 
-  toast(key: TextKey): void {
-    this.hud.toast(key);
+  /** `extra` agrega un dato que no necesita traducción, como «2/4». */
+  toast(key: TextKey, extra = ''): void {
+    this.hud.toast(key, extra);
   }
 
   hint(key: TextKey, ms: number): void {
     this.hud.hint(key, ms);
   }
 
-  trackBoss(boss: Garm | null): void {
+  trackBoss(boss: BossView | null): void {
     this.hud.trackBoss(boss);
   }
 
@@ -316,9 +317,10 @@ export class UiScene extends Phaser.Scene {
     });
   }
 
-  async titleCard(): Promise<void> {
-    const title = bigTitle(this, 120, t('title.name'), 4).setDepth(45).setAlpha(0);
-    const subtitle = centered(this, VIEW_W / 2, 212, t('title.sub'), COLOR.gold).setDepth(45).setAlpha(0);
+  /** Título a pantalla completa: el del juego o el de un capítulo. */
+  async titleCard(name: TextKey = 'title.name', caption: TextKey = 'title.sub', scale = 4): Promise<void> {
+    const title = bigTitle(this, scale > 3 ? 120 : 138, t(name), scale).setDepth(45).setAlpha(0);
+    const subtitle = centered(this, VIEW_W / 2, scale > 3 ? 212 : 196, t(caption), COLOR.gold).setDepth(45).setAlpha(0);
     const shade = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0d0a18, 0.45).setOrigin(0).setDepth(44).setAlpha(0);
     audio.sfx('ability');
     this.tweens.add({ targets: [title, shade], alpha: 1, duration: 900 });

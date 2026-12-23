@@ -1,13 +1,14 @@
-/** Golpes, disparos y peligros. Todo choque de combate pasa por aquí. */
+/** Golpes y disparos. Todo choque de combate pasa por aquí. */
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { GRAVITY, HIT_STOP_MS, ROOK } from '../config/physics';
+import { HIT_STOP_MS, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { overlaps, type Rect } from '../core/types';
 import type { Enemy, Hit, HitResult } from '../entities/enemy';
 import type { Player } from '../entities/player';
 import type { GameScene } from '../scenes/game';
+import { around, Hazards } from './hazards';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -15,32 +16,32 @@ export interface Hittable {
   onHit(): void;
 }
 
+/** Qué tan cerca debe estar un enemigo para contar como pelea. */
+const ALERT_X = 260;
+const ALERT_Y = 130;
+
 interface Shot {
   sprite: Phaser.GameObjects.Sprite;
   vx: number;
   vy: number;
 }
 
-/** Peligro con vida propia: `tick` devuelve false cuando termina. */
-interface Hazard {
-  sprite: Phaser.GameObjects.Sprite;
-  tick(dt: number): boolean;
-  extra?: Phaser.GameObjects.GameObject;
-}
-
-const around = (x: number, y: number, r: number): Rect => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
-
 export class Combat {
   readonly enemies: Enemy[] = [];
   readonly hittables: Hittable[] = [];
   private shots: Shot[] = [];
-  private hazards: Hazard[] = [];
+  readonly hazards: Hazards;
+  /** Boyas: devuelven arriba a quien las golpea en picada. */
+  readonly buoys: Phaser.GameObjects.Image[] = [];
   private lastSwing = -1;
   private struck = new Set<unknown>();
-  private kills = 0;
+  /** Enemigos vencidos en esta sala. */
+  kills = 0;
   private stop = 0;
 
-  constructor(private readonly game: GameScene) {}
+  constructor(private readonly game: GameScene) {
+    this.hazards = new Hazards(game);
+  }
 
   /** Congela la acción un instante para dar peso al golpe. Devuelve true mientras dura. */
   frozen(dt: number): boolean {
@@ -65,11 +66,7 @@ export class Combat {
     }
     if (held) return;
     this.tickShots(dt);
-    this.hazards = this.hazards.filter((hazard) => {
-      const alive = hazard.tick(dt);
-      if (!alive) this.discard(hazard);
-      return alive;
-    });
+    this.hazards.tick(dt);
     this.touchDamage();
   }
 
@@ -106,6 +103,21 @@ export class Combat {
       this.struck.add(target);
       target.onHit();
     }
+  }
+
+  /** Golpe en picada. Devuelve true si chocó con algo que hace rebotar. */
+  dive(rect: Rect): boolean {
+    const { player } = this.game;
+    const buoy = this.buoys.find((item) => overlaps(rect, around(item.x, item.y - 12, 13)));
+    if (buoy) {
+      this.game.tweens.add({ targets: buoy, scaleY: { from: 0.6, to: 1 }, duration: 260, ease: 'Back.out' });
+      audio.sfx('clank');
+      return true;
+    }
+    const enemy = this.enemies.find((item) => item.active && overlaps(rect, item.hitbox()));
+    if (!enemy) return false;
+    this.feedback(enemy.takeHit({ damage: ROOK.meleeDamage, x: player.x, y: player.y - 30, kind: 'dive' }), player.x, player.y);
+    return true;
   }
 
   private feedback(result: HitResult, x: number, y: number): void {
@@ -158,82 +170,6 @@ export class Combat {
     return false;
   }
 
-  // ------------------------------------------------------------ peligros
-
-  private explode(x: number, y: number, radius: number): void {
-    this.game.fx.boom(x, y, radius / 24);
-    this.game.fx.shake(4, 140);
-    audio.sfx('boom');
-    const box = around(x, y, radius * 0.75);
-    if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, x);
-    if (this.game.miri && overlaps(box, this.game.miri.hitbox())) this.game.miri.hurt();
-  }
-
-  /** Lanza un proyectil en arco que cae sobre un punto. */
-  private arc(frame: string, x: number, y: number, tx: number, ty: number, seconds: number, onLand: () => void): Hazard {
-    const sprite = this.game.add.sprite(x, y, ATLAS, frame).setDepth(DEPTH.fx);
-    const vx = (tx - x) / seconds;
-    let vy = (ty - y) / seconds - (GRAVITY * seconds) / 2;
-    let left = seconds;
-    return {
-      sprite,
-      tick: (dt) => {
-        const s = dt / 1000;
-        left -= s;
-        vy += GRAVITY * s;
-        sprite.x += vx * s;
-        sprite.y += vy * s;
-        sprite.setRotation(Math.atan2(vy, vx));
-        const direct = overlaps(around(sprite.x, sprite.y, 5), this.game.player.hitbox()) && this.game.player.vulnerable;
-        if (left > 0 && !direct) return true;
-        onLand();
-        this.explode(sprite.x, sprite.y - 4, 24);
-        return false;
-      },
-    };
-  }
-
-  lob(x: number, y: number, tx: number, ty: number): void {
-    this.hazards.push(this.arc('fx/chalk/0', x, y, tx, ty, 0.75, () => undefined));
-  }
-
-  /** Misil con aviso en el suelo del lugar donde caerá. */
-  missile(x: number, y: number, tx: number): void {
-    const floor = this.game.room.floorBelow(tx, y);
-    const mark = this.game.add.image(tx, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
-    this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
-    audio.sfx('missile');
-    this.hazards.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => mark.destroy()), extra: mark });
-  }
-
-  /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */
-  fireWall(x: number, direction: number, endX: number): void {
-    const sprite = this.game.add.sprite(x, this.game.room.floorBelow(x, 200) + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).play('fx/fire');
-    const glow = this.game.fx.glow(x, sprite.y - 60, 1.6);
-    audio.sfx('boom');
-    this.hazards.push({
-      sprite,
-      extra: glow,
-      tick: (dt) => {
-        sprite.x += (direction * 205 * dt) / 1000;
-        glow.x = sprite.x;
-        const box = { x: sprite.x - 9, y: sprite.y - 136, w: 18, h: 136 };
-        if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, sprite.x - direction * 20);
-        return direction > 0 ? sprite.x < endX : sprite.x > endX;
-      },
-    });
-  }
-
-  private discard(hazard: Hazard): void {
-    hazard.sprite.destroy();
-    hazard.extra?.destroy();
-  }
-
-  clearHazards(): void {
-    this.hazards.forEach((hazard) => this.discard(hazard));
-    this.hazards = [];
-  }
-
   // ------------------------------------------------------------ enemigos
 
   add(enemy: Enemy): Enemy {
@@ -252,6 +188,13 @@ export class Combat {
     this.kills++;
     // Una cura segura cada tres enemigos: premia pelear sin depender del azar.
     if (this.kills % 3 === 0) this.game.dropHeal(enemy.x, enemy.body.center.y);
+  }
+
+  /** Hay pelea si algún enemigo despierto está a la vista. */
+  get fighting(): boolean {
+    const view = this.game.cameras.main.worldView;
+    return this.enemies.some((enemy) => enemy.active && Math.abs(enemy.x - this.game.player.x) < ALERT_X && Math.abs(enemy.y - this.game.player.y) < ALERT_Y && view.contains(enemy.x, enemy.body.center.y))
+      || this.enemies.some((enemy) => enemy.scripted);
   }
 
   nearestEnemy(x: number, y: number, radius: number): Enemy | undefined {

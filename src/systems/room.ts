@@ -6,13 +6,15 @@ import { listen } from '../core/listen';
 import type { RoomDef, Theme } from '../core/types';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, maker: 3 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;
 const FILL_COUNT = 4;
 const PLATFORM_START = 20;
 const SPIKE_TILE = 23;
+/** La superficie queda un poco bajo el borde del suelo. */
+const LIQUID_DROP_PX = 5;
 
 export interface Lantern {
   image: Phaser.GameObjects.Image;
@@ -28,6 +30,7 @@ export class Room {
   private readonly solid: boolean[][];
   private readonly platform = new Set<string>();
   private readonly spikes = new Set<string>();
+  private readonly liquid = new Set<string>();
 
   constructor(private readonly scene: Phaser.Scene, readonly def: RoomDef, fx: Effects) {
     this.widthPx = def.width * TILE;
@@ -43,6 +46,7 @@ export class Room {
       if (strip >= 0 && strip < 3) tile.setCollision(false, false, true, false);
     });
     this.drawProps();
+    this.drawLiquids();
     this.drawLanterns(fx);
   }
 
@@ -141,6 +145,26 @@ export class Room {
     }
   }
 
+  /** Agua contaminada: un cuerpo translúcido con una superficie que ondula. */
+  private drawLiquids(): void {
+    for (const [x, y, w, h] of this.def.liquids ?? []) {
+      for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
+      const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);
+      const [left, top, width, height] = [x * TILE, y * TILE + LIQUID_DROP_PX, w * TILE, h * TILE - LIQUID_DROP_PX];
+      listen(this.scene, Phaser.Scenes.Events.PRE_RENDER, () => {
+        const { worldView } = this.scene.cameras.main;
+        g.clear();
+        if (left > worldView.right || left + width < worldView.x) return;
+        g.fillStyle(0x4a7a34, 0.78).fillRect(left, top, width, height);
+        for (let px = 0; px < width; px += 4) {
+          const lift = Math.round(Math.sin((left + px) / 13 + this.scene.time.now / 420) * 1.6);
+          g.fillStyle(0xa8d05a, 1).fillRect(left + px, top + lift - 1, 4, 2);
+          g.fillStyle(0x6ea040, 0.9).fillRect(left + px, top + lift + 1, 4, 3);
+        }
+      });
+    }
+  }
+
   /** Cuelga los faroles de un cable con comba. */
   private drawLanterns(fx: Effects): void {
     for (const [x1, x2, y, count] of this.def.lanterns ?? []) {
@@ -178,10 +202,15 @@ export class Room {
     return this.spikes.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`);
   }
 
-  /** Como `floorBelow`, pero también cuenta las plataformas. Devuelve la altura de la sala si solo hay vacío. */
+  isLiquid(x: number, y: number): boolean {
+    return this.liquid.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`);
+  }
+
+  /** Como `floorBelow`, pero también cuenta las plataformas. El agua y el vacío no sostienen a nadie: devuelve la altura de la sala. */
   supportBelow(x: number, y: number): number {
     for (let row = Math.max(0, Math.floor(y / TILE)); row < this.def.height; row++) {
       const top = row * TILE;
+      if (this.isLiquid(x, top)) return this.heightPx;
       if (this.cell(Math.floor(x / TILE), row) || this.isPlatform(x, top)) return top;
     }
     return this.heightPx;

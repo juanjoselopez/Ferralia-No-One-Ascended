@@ -12,6 +12,8 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Guantelete | C | B | Botón |
 | Impulso | Shift | RB | Botón |
 | Chispa de Eco | V o F | LB | Botón |
+| Golpe en picada | Abajo + X en el aire | Abajo + X | Botones |
+| Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
 | Pausa | Esc | Start | Ícono |
@@ -38,12 +40,12 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | Zona | Habilidad (supervisor) | Recompensa (gerente o jefe) |
 | --- | --- | --- |
 | Prólogo: Cogsend | — | Impulso |
-| Cap. 1: Subsuelo | — | Agarre de muro |
+| Cap. 1: Subsuelo | Golpe en picada (Pip, tras la Hilandera) | Agarre de muro |
 | Cap. 2: Yermo de Vidrio | — | Disparo cargado |
 | 1. Fundición Crisol | Botas propulsoras (doble salto) | Lanza de fuego |
 | 2. Bombas Anegadas | Rodada (pasos estrechos) | Minas de marea |
 | 3. Aserradero Caída Verde | Garfio | Disco sierra |
-| 4. Refinería Pozo Negro | Taladro (golpe hacia abajo con rebote) | Celda de energía mayor |
+| 4. Refinería Pozo Negro | Taladro (la picada rompe suelos) | Celda de energía mayor |
 | 5. Cantera Veta Hueca | Cargas sísmicas | Martillo sísmico |
 | 6. Química Verdín | Sello ácido | Guardia reflectora |
 | 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
@@ -53,6 +55,20 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
 Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Celdas** (más energía) y **Reliquias Hacedoras** (notas de historia).
+
+### Caritas de Eco
+
+Son un gesto ocasional, no un indicador. Cada grupo se agota antes de repetirse y ninguna sale a menos de 7 s de la anterior.
+
+| Situación | Variantes | Frecuencia |
+| --- | --- | --- |
+| Calma | 12 | Cada 28 a 60 s |
+| Pelea a la vista | 12 | A veces al empezar; luego cada 11 a 20 s |
+| Diálogo | 12 | Como mucho una por conversación, no siempre |
+| Golpe con poca vida | 4 | Al ocurrir |
+| Victoria o secreto | 4 | Al ocurrir |
+
+En cinemáticas no aparecen.
 
 ### Poderes elementales de Eco
 
@@ -78,7 +94,9 @@ Valor oculto de 0 a 100 que empieza en 20.
 
 Desde 60 se activan las variantes marcadas **[Vínculo alto]** en el guion. Nunca bloquea el avance.
 
-## 3. Enemigos del prólogo
+## 3. Enemigos
+
+Los del Subsuelo y los biomas siguientes están en [BIOMAS.md](BIOMAS.md).
 
 | Enemigo | Ataque | Respuesta |
 | --- | --- | --- |
@@ -97,7 +115,7 @@ Desde 60 se activan las variantes marcadas **[Vínculo alto]** en el guion. Nunc
 | Quiebre | Rompe el suelo | Conseguir el Impulso y volver |
 | 3. Furia | Barrido de fuego; doble embestida | Atravesar el fuego con el Impulso |
 
-Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento desde la última fase alcanzada y siempre una forma de ganar sin recibir daño.
+Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento desde la última fase alcanzada y siempre una forma de ganar sin recibir daño.
 
 ## 4. Arte
 
@@ -133,23 +151,26 @@ src/
   config/            Física, resolución y colores
   core/              Tipos, estado, guardado y carga de arte
   scenes/            Título, juego, interfaz y cierre
-  entities/          Rook, Miri, enemigos y GARM-7
+  entities/          Rook, Miri, Eco y bases de enemigo y jefe
+    enemies/         Enemigos, un archivo por bioma
+    bosses/          Jefes y subjefes
   systems/           Combate, salas, efectos, controles e interacciones
   story/             Qué ocurre en cada sala
-  data/              Salas y diálogos
+  data/              Biomas, salas, habilidades y diálogos por capítulo
   ui/                Cuadro de diálogo, menús, mapa y vida
   audio/             Efectos y música sintetizados
   i18n/              Textos en español e inglés
   assets/            Arte generado; no se edita a mano
 tools/art/           Programas en Python que dibujan todo el arte
-tests/               Bot que juega el prólogo completo
+tests/               Jugador automático, reglas y secretos
 docs/                Esta documentación
 ```
 
 ### Cómo agregar contenido
 
-- **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Si ocurre algo en ella, se escribe en `src/story/`.
-- **Un diálogo:** los textos van en `src/i18n/es.ts` y `en.ts`; el orden y las respuestas, en `src/data/dialogues.ts`.
+- **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Secretos, agua, boyas y compuertas de Chispa también son datos. Si ocurre algo en ella, se escribe en `src/story/`.
+- **Un diálogo:** los textos van en `src/i18n/es.ts` y `en.ts`; el orden y las respuestas, en `src/data/dialogues/`.
+- **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Un personaje:** se describe en `LOOKS`, en `tools/art/people.py`, y se ejecuta `npm run art`.
 
 ### Reglas
@@ -209,7 +230,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 ## 9. Pruebas
 
-- **Automáticas:** `tests/run.mjs` juega el prólogo completo y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega prólogo y capítulo 1 (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
 

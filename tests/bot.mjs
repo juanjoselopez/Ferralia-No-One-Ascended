@@ -27,6 +27,72 @@ export function installBot({ immortal }) {
   const CLIMB = [[11.5, 57], [19.5, 54], [30, 51], [20, 48], [16.5, 45], [8, 42], [25, 42], [36, 42], [36, 39], [36, 36], [36, 33], [29, 30],
     [16, 30], [6.5, 27], [13.5, 24], [6.5, 21], [14.5, 18], [23.5, 15], [31, 12]];
 
+  /**
+   * Rutas del Subsuelo. Cada paso es [columna, fila, modo]: sin modo, pisar ahí; «boya» rebota
+   * en picada; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo.
+   */
+  const ROUTES = {
+    u_gate: [[34, 8], [22, 11], [18, 14], [13, 17], [10, 20], [23, 20], [27, 23], [32, 26], [36, 29], [17, 29], [12, 31], [6, 34], [11, 37], [6, 40], [12, 43], [6, 46], [0, 46]],
+    u_pipes: [[80, 21], [68.6, 21], [64, 20.4, 'boya'], [58.5, 20.4, 'boya'], [52, 21], [36.6, 21], [31, 20.4, 'boya'], [26.5, 20.2, 'boya'], [22, 19], [20.4, 19], [15, 20.4, 'boya'], [8, 21], [0, 21]],
+    u_works: [[45, 13], [28, 15], [25, 20, 'chispa'], [34.5, 20], [38, 23], [40, 32], [25, 32, 'chispa'], [4, 32], [0, 32]],
+    u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
+  };
+
+  function follow({ player, combat, room }, id) {
+    const route = ROUTES[id];
+    ['spark', 'attack', 'down', 'up', 'dash', 'shoot'].forEach((action) => press(action, false));
+    if (follow.id !== id) Object.assign(follow, { id, step: 1 });
+    const goal = route[follow.step];
+    if (!goal) return walk(Math.sign(route.at(-1)[0] * 16 - player.x));
+    const [column, row, mode] = goal;
+    const dx = column * 16 - player.x;
+    const up = player.y - row * 16;
+    const near = combat.enemies.find((enemy) => Math.abs(enemy.x - player.x) < 40 && Math.abs(enemy.y - player.y) < 30);
+    if (mode === 'chispa') {
+      if (Math.abs(dx) > 8 || !player.grounded) return walk(Math.sign(dx));
+      walk(0);
+      pulse('spark', 20);
+      if (combat.hittables && window.ferralia.state.has(id === 'u_works' && follow.step < 5 ? 'works.upper' : 'works.lower')) follow.step++;
+      return;
+    }
+    if (mode === 'boya') {
+      walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
+      press('jump', player.grounded ? frame % 4 !== 0 : true);
+      const over = Math.abs(dx) < 12 && up < -14 && player.body.velocity.y > -40;
+      press('down', over);
+      press('attack', over && frame % 4 < 2);
+      if (player.aerial.bouncing && Math.abs(dx) < 20) follow.step++;
+      // Tras caer al agua, retoma desde la primera boya de la serie.
+      if (player.grounded && Math.abs(dx) > 100 && route[follow.step - 1]?.[2] === 'boya') follow.step--;
+      return;
+    }
+    if (mode?.startsWith('muro')) {
+      walk(mode.endsWith('+') ? 1 : -1);
+      press('jump', player.grounded ? frame % 6 !== 0 : player.aerial.grip ? frame % 6 < 3 : player.body.velocity.y < 0);
+      if (up > -10) return;
+      follow.step++;
+      return;
+    }
+    if (player.grounded && Math.abs(dx) > 100 && route[follow.step - 1]?.[2] === 'boya') return void follow.step--;
+    if (player.grounded && Math.abs(dx) < 12 && Math.abs(up) < 4) follow.step++;
+    else if (player.grounded && Math.abs(up) > 4) {
+      // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
+      const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: (!m || m === 'chispa') && Math.abs(r * 16 - player.y) < 4 })).filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
+      if (same && same.i > follow.step && route[follow.step][2] !== 'chispa') follow.step = same.i;
+    }
+    walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
+    if (near && player.grounded) return pulse('attack', 18);
+    const wall = room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && Math.abs(dx) > 20;
+    const ahead = player.x + Math.sign(dx) * 10;
+    const edge = !room.isSolid(ahead, player.y + 4) && !room.isPlatform(ahead, player.y + 4) && up > -8;
+    if (player.grounded) press('jump', frame % 4 !== 0 && ((up > 8 && Math.abs(dx) < 110) || edge || wall));
+    else press('jump', player.body.velocity.y < 0);
+    press('dash', frame % 4 < 2 && !player.grounded && player.body.velocity.y > 20 && Math.abs(dx) > 60 && Math.abs(up) < 70);
+  }
+
+  /** Salas que se recorren hacia la izquierda. */
+  const WESTWARD = ['u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern'];
+
   function climb({ player }) {
     // Enciende los nodos al pasar junto a ellos.
     const row = Math.round(player.y / 16);
@@ -57,6 +123,8 @@ export function installBot({ immortal }) {
 
   function travel(scene) {
     if (scene.room.def.id === 'shaft') return climb(scene);
+    if (ROUTES[scene.room.def.id]) return follow(scene, scene.room.def.id);
+    const way = WESTWARD.includes(scene.room.def.id) ? -1 : 1;
     const { player, room, combat } = scene;
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
@@ -123,9 +191,9 @@ export function installBot({ immortal }) {
     const target = scene.locked && combat.enemies.find((enemy) => enemy.active);
     if (target) return walk(Math.sign(target.x - player.x));
 
-    walk(1);
-    const wall = room.isSolid(player.x + 16, player.y - 6);
-    const gap = player.grounded && !ground(12) && !room.isSolid(player.x + 12, player.y + 40);
+    walk(way);
+    const wall = room.isSolid(player.x + 16 * way, player.y - 6);
+    const gap = player.grounded && !ground(12 * way) && !room.isSolid(player.x + 12 * way, player.y + 40);
     const beam = room.def.id === 'chamber' && [48, 98].some((column) => column * 16 - player.x > 12 && column * 16 - player.x < 44);
     if (beam && player.grounded) {
       press('jump', false);
@@ -138,14 +206,33 @@ export function installBot({ immortal }) {
     press('dash', state.can('dash') && falling && frame % 4 < 2);
   }
 
+  /** Jefes del capítulo 1: salta olas, corta el cable y abre la coraza. */
+  function duel(scene, boss) {
+    const { player, combat } = scene;
+    ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
+    const dx = boss.x - player.x;
+    const danger = combat.hazards.list.find(({ sprite }) => sprite.anims.currentAnim?.key === 'fx/wave' && Math.abs(sprite.x - player.x) < 52);
+    if (danger || !player.grounded) press('jump', true);
+    pulse('spark', 90);
+    if (boss.hanging && player.y - boss.y > 60) {
+      walk(Math.abs(dx) > 14 ? Math.sign(dx) : 0);
+      press('up', true);
+      return pulse('shoot', 14);
+    }
+    if (Math.abs(dx) > 60) walk(Math.sign(dx));
+    else if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+    pulse('attack', 17);
+  }
+
   function fight(scene, boss) {
+    if (boss.perform) return duel(scene, boss);
     const { player, combat } = scene;
     const dx = boss.x - player.x;
     const animation = boss.anims.currentAnim?.key ?? '';
-    const fire = combat.hazards.find((hazard) => hazard.sprite.anims?.currentAnim?.key === 'fx/fire');
+    const fire = combat.hazards.list.find((hazard) => hazard.sprite.anims?.currentAnim?.key === 'fx/fire');
     ['jump', 'attack', 'shoot', 'dash', 'up', 'left', 'right'].forEach((action) => press(action, false));
     if (boss.phase === 'artillery') {
-      const marks = combat.hazards.filter((hazard) => hazard.extra);
+      const marks = combat.hazards.list.filter((hazard) => hazard.extra);
       const danger = marks.find((hazard) => Math.abs(hazard.extra.x - player.x) < 30);
       if (danger) return walk(Math.sign(player.x - danger.extra.x) || 1);
       if (Math.abs(dx) > 16) return walk(Math.sign(dx));
@@ -202,7 +289,7 @@ export function installBot({ immortal }) {
     }
     press('interact', false);
     if (scene.player.frozen) return release();
-    const boss = scene.combat.enemies.find((enemy) => enemy.phase);
+    const boss = scene.combat.enemies.find((enemy) => enemy.scripted);
     const idle = frame - anchor.frame;
     if (!boss && id === 'market' && idle > 900 && !scene.miri?.mode.startsWith('hack')) {
       release();
@@ -215,5 +302,6 @@ export function installBot({ immortal }) {
     else travel(scene);
   };
   game.events.on('poststep', step);
+  window.__s = () => follow.step;
   window.bot = { log, stop: () => (game.events.off('poststep', step), release()) };
 }

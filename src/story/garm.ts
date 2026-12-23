@@ -20,9 +20,18 @@ const phaseEnd = (garm: Garm): Promise<void> => new Promise((resolve) => {
   garm.onPhaseEnd = resolve;
 });
 
+/** El andén cuando ya no queda nadie a quien temer. */
+function quietDock(game: GameScene): void {
+  audio.music('dump');
+  game.add.image(20 * TILE, 19 * TILE, ATLAS, 'prop/hole').setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
+  game.fx.motes(0xffa050, true, 5);
+}
+
 const dock: Story = (game) => {
+  if (state.has('garm.dead')) return quietDock(game);
   game.locked = true;
-  const miri = game.addMiri(1.8, 19, true);
+  addGate(game, 39, 19);
+  const miri = game.miri ?? game.addMiri(1.8, 19, true);
   miri.mode = 'stay';
   const garm = addGarm(game, VIEW_W - 110, 'hunt');
   void fight();
@@ -87,7 +96,7 @@ const dock: Story = (game) => {
 
 const dockfire: Story = (game) => {
   const hole = game.add.image(6 * TILE, 19 * TILE, ATLAS, 'prop/hole').setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
-  if (!state.has('garm.dead')) climbOut();
+  climbOut();
 
   game.fx.motes(0xffa050, true, 34);
   // Fuego de fondo, apagado y pequeño para no confundirlo con el que hace daño.
@@ -100,10 +109,6 @@ const dockfire: Story = (game) => {
   const miri = game.addMiri(33, 15);
   miri.mode = 'lever';
   miri.face(-1);
-  if (state.has('garm.dead')) {
-    miri.mode = 'follow';
-    return;
-  }
   const exitGate = addGate(game, 39, 19);
   game.locked = true;
   const garm = addGarm(game, 24 * TILE, 'fury');

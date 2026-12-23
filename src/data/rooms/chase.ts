@@ -12,8 +12,8 @@ export const CHASE_ROOMS: RoomDef[] = [
       { frame: 'prop/house/0', x: 27, y: 19 }, { frame: 'prop/crate', x: 21.5, y: 19 }, { frame: 'prop/house/1', x: 38, y: 19, flip: true },
     ],
     lanterns: [[1, 21, 8, 5], [21, 43, 8, 5]],
-    exits: [{ rect: [43, 3, 1, 16], to: 'market', spawn: 'left' }],
-    spawns: { left: [3, 19] },
+    exits: [{ rect: [0, 15, 1, 4], to: 'roofs', spawn: 'right', requires: 'prologue.done' }, { rect: [43, 3, 1, 16], to: 'market', spawn: 'left' }],
+    spawns: { left: [3, 19], right: [41, 19] },
   },
   {
     id: 'market', name: 'room.market', theme: 'town', backdrop: 'roofs', music: 'chase',
@@ -30,8 +30,8 @@ export const CHASE_ROOMS: RoomDef[] = [
     lanterns: [[2, 30, 9, 9], [30, 60, 8, 9], [60, 91, 8, 9], [96, 125, 8, 8]],
     enemies: [['shield', 28, 19], ['scout', 44, 13], ['shield', 55, 19], ['tallyman', 63, 19], ['shield', 104, 19], ['scout', 110, 12], ['shield', 119, 19]],
     hints: [{ x: 20, range: 9, text: 'hint.shield' }],
-    exits: [{ rect: [125, 0, 1, 19], to: 'watch', spawn: 'left' }],
-    spawns: { left: [3, 19] },
+    exits: [{ rect: [0, 15, 1, 4], to: 'alley', spawn: 'right', requires: 'prologue.done' }, { rect: [125, 0, 1, 19], to: 'watch', spawn: 'left' }],
+    spawns: { left: [3, 19], right: [122.5, 19] },
   },
   {
     id: 'watch', name: 'room.watch', theme: 'dock', backdrop: 'dock', music: 'miri',
@@ -44,7 +44,7 @@ export const CHASE_ROOMS: RoomDef[] = [
     ],
     lanterns: [[2, 20, 9, 7], [24, 42, 9, 7]],
     beacon: { x: 22, y: 19, spawn: 'beacon' },
-    exits: [{ rect: [43, 0, 1, 19], to: 'dock', spawn: 'left' }],
-    spawns: { left: [3, 19], beacon: [22, 19] },
+    exits: [{ rect: [0, 15, 1, 4], to: 'market', spawn: 'right', requires: 'prologue.done' }, { rect: [43, 0, 1, 19], to: 'dock', spawn: 'left' }],
+    spawns: { left: [3, 19], right: [40.5, 19], beacon: [22, 19] },
   },
 ];

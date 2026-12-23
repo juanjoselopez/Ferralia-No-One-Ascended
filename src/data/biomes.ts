@@ -1,0 +1,37 @@
+/**
+ * Biomas del mundo. Cada uno reúne sus salas; el mapa, los secretos y los totales salen de aquí.
+ * Para sumar un complejo basta con crear su archivo en `rooms/` y agregarlo a esta lista.
+ * El diseño de los ocho complejos está en docs/BIOMAS.md.
+ */
+import type { RoomDef } from '../core/types';
+import type { TextKey } from '../i18n';
+import { CHASE_ROOMS } from './rooms/chase';
+import { RUIN_ROOMS } from './rooms/ruins';
+import { TOWN_ROOMS } from './rooms/town';
+import { UNDERCITY_ROOMS } from './rooms/undercity';
+
+export interface BiomeDef {
+  id: string;
+  name: TextKey;
+  /** Color de sus salas en el mapa. */
+  color: number;
+  rooms: readonly RoomDef[];
+}
+
+const DEPTHS = ['chamber', 'shaft'];
+
+export const BIOMES: readonly BiomeDef[] = [
+  { id: 'cogsend', name: 'biome.cogsend', color: 0x8a5a6c, rooms: [...TOWN_ROOMS, ...CHASE_ROOMS, ...RUIN_ROOMS.filter((room) => !DEPTHS.includes(room.id))] },
+  { id: 'depths', name: 'biome.depths', color: 0x4e8c88, rooms: RUIN_ROOMS.filter((room) => DEPTHS.includes(room.id)) },
+  { id: 'undercity', name: 'biome.undercity', color: 0x5c7a4a, rooms: UNDERCITY_ROOMS },
+];
+
+export function biomeOf(roomId: string): BiomeDef | undefined {
+  return BIOMES.find((biome) => biome.rooms.some((room) => room.id === roomId));
+}
+
+/** Secretos encontrados y totales de un bioma. */
+export function secretsOf(biome: BiomeDef, found: readonly string[]): { found: number; total: number } {
+  const ids = biome.rooms.flatMap((room) => (room.pickups ?? []).map((pickup) => pickup.id));
+  return { found: ids.filter((id) => found.includes(id)).length, total: ids.length };
+}

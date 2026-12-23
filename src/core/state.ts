@@ -9,6 +9,7 @@ import type { Ability } from './types';
 const SAVE_KEY = 'ferralia.save';
 const SETTINGS_KEY = 'ferralia.settings';
 const SAVE_VERSION = 1;
+export const GEARS_PER_LIFE = 4;
 
 export interface Checkpoint {
   room: string;
@@ -24,7 +25,8 @@ interface SaveData {
   /** Hechos ocurridos: escenas vistas, puertas abiertas, decisiones. */
   flags: string[];
   visited: string[];
-  relics: string[];
+  /** Engranajes, reliquias y otros objetos únicos ya recogidos. */
+  pickups: string[];
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
   log: PlayLog;
@@ -39,7 +41,7 @@ function freshSave(): SaveData {
     abilities: [],
     flags: [],
     visited: [],
-    relics: [],
+    pickups: [],
     bond: 20,
     log: { rooms: {}, shots: 0, swings: 0 },
   };
@@ -88,6 +90,10 @@ class GameState {
   load(): void {
     const saved = read<SaveData>(SAVE_KEY);
     this.data = saved?.version === SAVE_VERSION ? { ...freshSave(), ...saved } : freshSave();
+    // Antes las reliquias se guardaban aparte.
+    for (const id of (saved as { relics?: string[] } | null)?.relics ?? []) this.collect(id, 'relic');
+    // Quien terminó el prólogo antes de que existiera el capítulo 1 continúa ahí.
+    if (this.has('prologue.done') && this.data.checkpoint.room === 'abyss') this.data.checkpoint = { room: 'u_gate', spawn: 'top' };
   }
 
   /** Guarda en un punto de control. Devuelve false si el navegador no lo permite. */
@@ -109,6 +115,12 @@ class GameState {
     if (!this.has(flag)) this.data.flags.push(flag);
   }
 
+  /** Miri camina con Rook: desde el callejón, salvo mientras están en lugares distintos. */
+  get withMiri(): boolean {
+    const apart = this.has('garm.fell') && !this.has('garm.dead');
+    return this.has('alley.done') && !apart && !this.has('miri.base');
+  }
+
   can(ability: Ability): boolean {
     return this.data.abilities.includes(ability);
   }
@@ -123,6 +135,20 @@ class GameState {
 
   addBond(amount: number): void {
     this.data.bond = Math.min(100, Math.max(0, this.data.bond + amount));
+  }
+
+  /** Registra un objeto único. Cada cuatro engranajes suman un punto de vida. */
+  collect(id: string, kind: 'gear' | 'relic'): { extraLife: boolean } {
+    if (this.data.pickups.includes(id)) return { extraLife: false };
+    this.data.pickups.push(id);
+    if (kind !== 'gear') return { extraLife: false };
+    const extraLife = this.gears % GEARS_PER_LIFE === 0;
+    if (extraLife) this.data.maxHp++;
+    return { extraLife };
+  }
+
+  get gears(): number {
+    return this.data.pickups.filter((id) => id.startsWith('gear.')).length;
   }
 
   healFully(): void {

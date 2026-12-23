@@ -1,15 +1,21 @@
-/** Juega el prólogo completo de principio a fin y falla si algo lo impide. Uso: npm test */
+/** Juega el prólogo y el capítulo 1 de principio a fin y falla si algo lo impide. Uso: npm test */
 import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
-const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study'];
+const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
+  'u_gate', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_pipes', 'u_works', 'u_throne', 'u_climb', 'lantern'];
+/** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
+const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = 60_000;
-const BOSS_ROOMS = ['dock', 'dockfire'];
+const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_throne'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
-await g.enter('dump', 'start');
+const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
+if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
+if (from) await g.enter(from, from === 'u_gate' ? 'top' : 'right', { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
+else await g.enter('dump', 'start');
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal') });
 
 const seen = [];
@@ -19,21 +25,22 @@ const begun = Date.now();
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.active.includes('credits')) break;
+  if (info.flags.includes('ch1.done') && info.x > 50 * 16) break;
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
     since = Date.now();
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
+  if (seen.length > ORDER.length + 12) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
   if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
 }
 if (failure) await g.shot('atasco');
 else await g.shot('credits');
-const missing = ORDER.filter((room) => !seen.includes(room));
+const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0).filter((room) => !seen.includes(room));
 await g.browser.close();
 if (failure) console.error(failure);
 if (missing.length) console.error('Salas sin visitar:', missing.join(', '));
 if (g.errors.length) console.error('Errores:', g.errors.slice(0, 5));
 const ok = !failure && !missing.length && !g.errors.length;
-console.log(ok ? 'Prólogo completo sin errores' : 'La prueba falló');
+console.log(ok ? 'Partida completa sin errores' : 'La prueba falló');
 process.exit(ok ? 0 : 1);

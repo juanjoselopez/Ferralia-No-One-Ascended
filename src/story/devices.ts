@@ -35,7 +35,10 @@ export function addGate(game: GameScene, column: number, floorRow: number): Gate
       door.body.enable = false;
       audio.sfx('gate');
       game.fx.shake(3, 300);
-      game.tweens.add({ targets: door, y: y - 4 * TILE + 4, duration: 500, ease: 'Quad.in' });
+      game.tweens.add({ targets: door, y: y - 4 * TILE + 4, duration: 500, ease: 'Quad.in', onComplete: () => {
+        // Si sobre el marco no hay techo macizo, la hoja asomaría flotando.
+        if (!game.room.isSolid(x, y - 5.5 * TILE)) door.setVisible(false);
+      } });
     },
   };
 }
@@ -59,6 +62,7 @@ export function addSwitch(game: GameScene, x: number, y: number, onHit: () => vo
 
 export interface Node {
   lit: boolean;
+  light(): void;
 }
 
 /** Nodo que Eco enciende con su Chispa. Si `ms` es finito, se apaga solo. */
@@ -67,8 +71,11 @@ export function addNode(game: GameScene, column: number, row: number, ms: number
   const y = row * TILE;
   const image = game.add.image(x, y, ATLAS, 'prop/node/0').setDepth(DEPTH.prop + 5);
   const glow = game.fx.glow(x, y, 0.6).setVisible(false);
-  const node: Node = { lit: false };
   let left = 0;
+  const node: Node = { lit: false, light: () => {
+    left = ms;
+    set(true);
+  } };
   const set = (lit: boolean) => {
     if (node.lit === lit) return;
     node.lit = lit;
@@ -76,10 +83,7 @@ export function addNode(game: GameScene, column: number, row: number, ms: number
     glow.setVisible(lit);
     onChange(lit);
   };
-  game.eco?.conductors.push({ x, y, energize: () => {
-    left = ms;
-    set(true);
-  } });
+  game.eco?.conductors.push({ x, y, energize: node.light });
   listen(game, 'update', () => {
     if (!node.lit || ms === Infinity || game.player.frozen) return;
     left -= game.game.loop.delta;

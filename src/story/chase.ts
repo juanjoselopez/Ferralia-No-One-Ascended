@@ -2,6 +2,7 @@
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { state } from '../core/state';
+import type { Miri } from '../entities/miri';
 import type { GameScene } from '../scenes/game';
 import { addGate } from './devices';
 import type { Story } from './index';
@@ -9,10 +10,7 @@ import type { Story } from './index';
 const HACK_MS = 12_000;
 
 const alley: Story = (game) => {
-  if (state.has('alley.done')) {
-    game.addMiri(2, 19);
-    return;
-  }
+  if (state.has('alley.done')) return;
   game.locked = true;
   if (state.has('P-06')) {
     game.addMiri(19, 19);
@@ -56,18 +54,23 @@ async function ambush(game: GameScene): Promise<void> {
 }
 
 const market: Story = (game) => {
-  const miri = game.addMiri(1.5, 19, true);
+  const { miri } = game;
   if (!state.has('P-07')) {
     game.when(14, () => {
       state.set('P-07');
       void game.talk('P-07');
     });
   }
+  // Cuidarla durante la huida fortalece el vínculo; un par de golpes se perdonan.
+  game.when(123, () => {
+    if (miri && miri.hits <= 2 && game.once('escort.clean')) state.addBond(5);
+  });
   const gate = addGate(game, 93, 19);
   if (state.has('market.hacked')) return gate.open();
-  game.when(87, () => void hack());
+  if (!miri) return;
+  game.when(87, () => void hack(miri));
 
-  async function hack(): Promise<void> {
+  async function hack(miri: Miri): Promise<void> {
     await game.talk('P-07-hack');
     const start = 91.2 * TILE;
     if (Math.abs(miri.x - start) > 200) await miri.leapTo(89 * TILE, 19 * TILE);
@@ -91,19 +94,15 @@ const market: Story = (game) => {
     await game.talk('P-07-open');
   }
 
-  // Cuidarla durante la huida fortalece el vínculo; un par de golpes se perdonan.
-  game.when(123, () => {
-    if (miri.hits <= 2 && game.once('escort.clean')) state.addBond(5);
-  });
 };
 
 const watch: Story = (game) => {
-  const miri = game.addMiri(1.5, 19, true);
-  if (state.has('P-08')) return;
+  const { miri } = game;
+  if (state.has('P-08') || !miri) return;
   game.locked = true;
-  game.when(19, () => void rest());
+  game.when(19, () => void rest(miri));
 
-  async function rest(): Promise<void> {
+  async function rest(miri: Miri): Promise<void> {
     game.player.frozen = true;
     await miri.runTo(25 * TILE);
     miri.face(-1);

@@ -2,14 +2,16 @@
  * Textos en español. Los códigos «P-xx.n» corresponden a las escenas de docs/GUION.md.
  * Rook no tiene género: ningún texto puede revelarlo.
  */
+import { chapter1 } from './chapter1';
 export const es = {
+  ...chapter1.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Nadie ascendió',
   'title.continue': 'Continuar',
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo · versión de prueba',
+  'title.version': 'Prólogo y capítulo 1 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',
@@ -36,7 +38,7 @@ export const es = {
   'opt.assist': 'Modo asistido (menos daño)',
   'opt.yes': 'Sí',
   'opt.no': 'No',
-  'controls.keyboard': 'Mover: flechas o WASD\nSaltar: Z o Espacio\nLlave: X (con arriba, golpe alto)\nGuantelete: C (con arriba, tiro alto)\nImpulso: Shift     Chispa: V\nHablar o usar: Enter o E\nMapa: M     Pausa: Esc',
+  'controls.keyboard': 'Mover: flechas o WASD\nSaltar: Z o Espacio\nLlave: X (con arriba, golpe alto)\nGuantelete: C (con arriba, tiro alto)\nImpulso: Shift     Chispa: V\nEn el aire: abajo + X, picada. Muro + saltar, trepar\nHablar o usar: Enter o E\nMapa: M     Pausa: Esc',
   'controls.gamepad': 'Con control: A salta, X golpea, B dispara,\nRB impulsa, LB chispa, Y habla, Select mapa, Start pausa',
   'map.title': 'Mapa',
   'map.close': 'Pulsa mapa para cerrar',
@@ -273,8 +275,6 @@ export const es = {
   'P-13.13': 'Eso es lo que me preocupa. Algo despertó bajo el andén, y recuerda.',
   'P-13.14': 'Si alguien averigua cómo terminaron los Hacedores, la cuenta no cierra.',
 
-  'end.title': 'Fin del prólogo',
-  'end.next': 'Continuará en el capítulo 1: Lo que corre abajo',
   'end.idea': 'Idea original y dirección creativa: juanjoselopez',
   'end.made': 'Desarrollo con asistencia de Claude',
 } as const;

@@ -1,4 +1,4 @@
-/** El final del prólogo: el abismo y la conversación de los antagonistas. */
+/** El final del prólogo: el abismo, la conversación de los antagonistas y el paso al capítulo 1. */
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE, VIEW_W } from '../config/display';
@@ -8,7 +8,8 @@ import type { Story } from './index';
 
 const abyss: Story = (game) => {
   game.fx.motes(0xffc0a0, false, 8);
-  const miri = game.addMiri(1.5, 19, true);
+  if (state.has('prologue.done')) return;
+  const miri = game.miri ?? game.addMiri(1.5, 19, true);
   audio.music('miri');
   state.save({ room: 'abyss', spawn: 'left' });
   game.when(74, () => void ending());
@@ -73,9 +74,9 @@ const study: Story = (game) => {
     game.add.image(varro.x - 34, varro.y - 50, ATLAS, 'prop/chalk').setDepth(DEPTH.front);
     await game.wait(1800);
     state.set('prologue.done');
+    await game.ui.titleCard('chapter.1', 'chapter.1.sub', 3);
     game.ui.letterbox(false);
-    game.scene.stop('ui');
-    game.scene.start('credits');
+    game.travel({ room: 'u_gate', spawn: 'top', by: 'fade' });
   }
 };
 

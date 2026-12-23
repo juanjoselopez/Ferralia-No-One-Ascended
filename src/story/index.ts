@@ -4,8 +4,9 @@ import { depthStories } from './depths';
 import { endingStories } from './ending';
 import { garmStories } from './garm';
 import { townStories } from './town';
+import { undercityStories } from './undercity';
 
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories };

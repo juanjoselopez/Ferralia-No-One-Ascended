@@ -29,11 +29,11 @@ export class Interactions {
   constructor(private readonly game: GameScene) {
     this.prompt = game.add.bitmapText(0, 0, FONT, '', 20).setOrigin(0.5, 1).setDepth(DEPTH.light + 1).setTint(COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setVisible(false);
     const { def } = game.room;
-    for (const npc of def.npcs ?? []) this.addNpc(npc);
+    for (const npc of def.npcs ?? []) if ((!npc.requires || state.has(npc.requires)) && !(npc.until && state.has(npc.until))) this.addNpc(npc);
     for (const { x, y, talk } of def.examine ?? []) this.add({ x: x * TILE, y: y * TILE, range: 34, label: 'ui.look', run: () => game.talk(talk) });
     for (const exit of def.exits) {
       // Las puertas las abre la escena; aquí solo se muestra el aviso.
-      if (exit.door) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : 'ui.enter', run: () => undefined });
+      if (exit.door && (!exit.requires || state.has(exit.requires))) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : exit.by === 'down' ? 'ui.descend' : 'ui.enter', run: () => undefined });
     }
     if (def.beacon) this.addBeacon(def.beacon.x, def.beacon.y, def.beacon.spawn);
   }
@@ -48,7 +48,7 @@ export class Interactions {
     if (index >= 0) this.list.splice(index, 1);
   }
 
-  private addNpc(npc: NpcDef): void {
+  addNpc(npc: NpcDef): void {
     const sprite = this.addPerson(npc.id, npc.x, npc.y, npc.faceLeft);
     this.add({
       x: sprite.x,
@@ -56,6 +56,8 @@ export class Interactions {
       range: RANGE_PX,
       label: 'ui.talk',
       run: async () => {
+        const later = npc.after?.filter(({ flag }) => state.has(flag)).pop();
+        if (later) return this.game.talk(later.talk);
         const seen = !this.game.once(npc.talk);
         await this.game.talk(seen && npc.again ? npc.again : npc.talk);
       },

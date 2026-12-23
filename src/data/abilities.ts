@@ -1,0 +1,30 @@
+/** Todo lo que Rook puede hacer. La barra de herramientas y las tarjetas se generan desde aquí. */
+import type { Ability } from '../core/types';
+import type { TextKey } from '../i18n';
+import type { Device } from '../systems/input';
+
+export interface ToolDef {
+  /** Falta en lo que Rook lleva desde el inicio. */
+  ability?: Ability;
+  frame: string;
+  /** Botón que se muestra en cada tipo de control. */
+  keys: Record<Device, string>;
+}
+
+const same = (key: string): Record<Device, string> => ({ keyboard: key, gamepad: key, touch: key });
+
+export const TOOLS: readonly ToolDef[] = [
+  { frame: 'item/wrench/0', keys: same('X') },
+  { frame: 'item/gauntlet/0', keys: { keyboard: 'C', gamepad: 'B', touch: 'C' } },
+  { ability: 'dash', frame: 'item/dash/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
+  { ability: 'spark', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
+  { ability: 'dive', frame: 'item/dive/0', keys: same('▾X') },
+  { ability: 'grip', frame: 'item/grip/0', keys: { keyboard: 'Z', gamepad: 'A', touch: 'Z' } },
+];
+
+export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
+  dash: { name: 'ability.dash', text: 'ability.dash.text', heading: 'ui.ability' },
+  spark: { name: 'ability.spark', text: 'ability.spark.text', heading: 'ui.element' },
+  dive: { name: 'ability.dive', text: 'ability.dive.text', heading: 'ui.ability' },
+  grip: { name: 'ability.grip', text: 'ability.grip.text', heading: 'ui.ability' },
+};

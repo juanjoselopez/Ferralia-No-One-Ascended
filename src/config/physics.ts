@@ -21,6 +21,18 @@ export const ROOK = {
   attackMs: 250,
   attackActiveFromMs: 45,
   attackActiveToMs: 150,
+  /** Agarre de muro: caída lenta y salto que se aleja de la pared. */
+  gripFallSpeed: 48,
+  gripCoyoteMs: 110,
+  wallJumpX: 175,
+  /** Tiempo en que el salto de muro manda sobre la dirección pulsada. */
+  wallJumpLockMs: 130,
+  /** Parte del salto que se usa para coronar un borde. */
+  crestFactor: 0.74,
+  /** Golpe en picada: baja rápido y rebota en lo que golpea. */
+  diveSpeed: 430,
+  diveBounce: 0.94,
+  diveGraceMs: 220,
   meleeDamage: 2,
   shotDamage: 1,
   shotSpeed: 420,

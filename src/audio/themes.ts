@@ -89,6 +89,19 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
         C3 G3 E4 G3 C3 G3 E4 G3 | A2 E3 C4 E3 A2 E3 C4 E3 | F2 C3 A3 C3 F2 C3 A3 C3 | G2 D3 B3 D3 G2 D3 B3 D3`) },
     ],
   },
+  sewer: {
+    stepS: 0.23,
+    tracks: [
+      { wave: 'triangle', gain: 0.26, length: 0.5, notes: seq(`
+        D3 . . A3 . . F3 . | D3 . . A3 . C4 . . | A#2 . . F3 . . D3 . | C3 . . G3 . E3 . .`) },
+      { wave: 'sine', gain: 0.17, length: 1.2, attack: 0.02, notes: seq(`
+        . . . . A5 . . . | . . . . . . F5 . | . . D5 . . . . . | . . . . E5 . G5 . |
+        . . . . D6 . . . | . . . . C6 . A5 . | . . A#5 . . . F5 . | . . . . . . E5 .`) },
+      { wave: 'sawtooth', gain: 0.035, length: 1.8, attack: 0.4, notes: seq(`
+        D2+A2 . . . . . . . | D2+A2 . . . . . . . | A#1+F2 . . . . . . . | C2+G2 . . . . . . .`) },
+      { wave: 'drum', gain: 0.14, length: 0.1, notes: seq('k . . h . . k . | . . h . s . . h') },
+    ],
+  },
   chamber: {
     stepS: 0.36,
     tracks: [

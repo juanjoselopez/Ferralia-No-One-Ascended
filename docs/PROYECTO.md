@@ -6,6 +6,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 **Se lee antes de trabajar y se actualiza al terminar cada sesión.**
 
 - Historia y diálogos: [GUION.md](GUION.md)
+- Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
 ## Estado actual
@@ -13,8 +14,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-23 |
-| Etapa | Prólogo jugable de principio a fin, primera versión |
-| Próximo paso | Que el autor lo juegue y ajustar control, dificultad y ritmo |
+| Etapa | Prólogo y capítulo 1 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Que el autor juegue el capítulo 1. Después, capítulo 2: el Yermo de Vidrio |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -57,6 +58,10 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Rook se redibujó por código a partir del diseño que le gustó al autor | Animación completa y sin depender de condiciones ajenas |
 | 2026-12-23 | El guantelete también dispara hacia arriba | Hace justa la segunda fase del jefe |
 | 2026-12-23 | El Impulso se consigue a mitad del primer jefe | Propuesta; falta confirmarla |
+| 2026-12-23 | Todo capítulo tiene subjefes antes de su jefe final | Pedido del autor |
+| 2026-12-23 | Los ocho complejos son ocho biomas con enemigos, mecánicas y ataques propios | Pedido del autor |
+| 2026-12-23 | El mundo se puede recorrer de vuelta y cada habilidad abre lugares antiguos | Es un metroidvania: es el corazón del proyecto |
+| 2026-12-23 | El capítulo 1 suma Golpe en picada; el Taladro pasa a romper suelos | Propuesta; el rebote ya no se repite en dos habilidades |
 
 ### Por qué se llama Ferralia
 
@@ -79,7 +84,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 
 ### Metas siguientes
 
-- [ ] Meta 2: capítulos 1 y 2 (Subsuelo, la guarida y el Yermo de Vidrio).
+- [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
+- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio).
 - [ ] Meta 3: los ocho complejos, uno por entrega.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
@@ -117,6 +123,17 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-23 · Capítulo 1 y mundo reexplorable
+
+- **Correcciones pedidas por el autor:** Eco ya no aparece en Cumbres Aurelia. Sus caritas pasaron de 14 a 44, salen mucho menos y dependen de lo que ocurre: calma, pelea, diálogo, poca vida o victoria. La causa del exceso era que cada sala reiniciaba la espera.
+- **Capítulo 1 completo:** diez salas nuevas, cuatro enemigos, dos subjefes (la Estancada y la Hilandera), Rattigan y la Linterna como refugio.
+- **Dos habilidades:** Golpe en picada y Agarre de muro.
+- **Reexploración:** todas las salas del prólogo se pueden recorrer de vuelta, hay un atajo del Subsuelo a la plaza, nueve engranajes y dos reliquias. La plaza cambia tras el corte de agua.
+- **Mapa:** colores por bioma, conteo de secretos y salidas sin explorar.
+- **Escalabilidad:** registros de biomas, enemigos y habilidades; base común de jefes; secretos y compuertas como datos; diálogos y textos por capítulo.
+- **Nuevo documento:** [BIOMAS.md](BIOMAS.md), con los ocho complejos.
+- **Pruebas:** el jugador automático termina prólogo y capítulo 1, y otra prueba confirma que cada secreto se alcanza con su habilidad. El automático no puede morir: la dificultad la decide una persona.
 
 ### 2026-12-23 · Eco y el nuevo final
 

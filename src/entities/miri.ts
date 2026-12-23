@@ -225,10 +225,13 @@ export class Miri extends Actor {
   walkIn(x: number): void {
     this.leaping = true;
     this.body.setEnable(false);
-    this.setX(-24);
+    const { widthPx } = this.game.room;
+    const from = x > widthPx / 2 ? widthPx + 24 : -24;
+    this.setX(from);
+    this.face(x - from);
     this.loop('miri/run');
     this.scene.tweens.add({
-      targets: this, x, delay: 260, duration: ((x + 24) / RUN_SPEED) * 1000,
+      targets: this, x, delay: 260, duration: (Math.abs(x - from) / RUN_SPEED) * 1000,
       onComplete: () => {
         this.body.setEnable(true);
         this.body.reset(x, this.y);

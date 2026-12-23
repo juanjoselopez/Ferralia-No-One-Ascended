@@ -11,11 +11,14 @@ import { state } from '../core/state';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
 import type { Actor } from '../entities/actor';
+import { Boss } from '../entities/boss';
 import { Eco } from '../entities/eco';
-import { type Enemy, spawnEnemy } from '../entities/enemy';
+import type { Enemy } from '../entities/enemy';
+import { spawnEnemy } from '../entities/enemies';
 import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
 import { STORIES } from '../story';
+import { buildFixtures } from '../story/fixtures';
 import { Combat } from '../systems/combat';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
@@ -34,6 +37,8 @@ export interface Arrival {
 
 interface Zone {
   x: number;
+  /** Hacia qué lado hay que cruzar la columna. */
+  side: 1 | -1;
   run: () => void;
 }
 
@@ -56,6 +61,7 @@ export class GameScene extends Phaser.Scene {
   private zones: Zone[] = [];
   private heals: Phaser.GameObjects.Image[] = [];
   private watchers: { done: () => boolean; resolve: () => void }[] = [];
+  private arrival!: Arrival;
   private leaving = false;
   private look = 0;
 
@@ -68,6 +74,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(arrival: Arrival): void {
+    this.arrival = arrival;
     const def = getRoom(arrival.room);
     this.barriers.length = 0;
     this.zones = [];
@@ -88,7 +95,7 @@ export class GameScene extends Phaser.Scene {
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
 
-    if (state.can('spark')) this.eco = new Eco(this, this.player.x, this.player.y - 50);
+    if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
     this.things = new Interactions(this);
     for (const [kind, ex, ey] of def.enemies ?? []) this.spawn(kind, ex, ey);
 
@@ -103,6 +110,8 @@ export class GameScene extends Phaser.Scene {
     this.ui.openCurtain(arrival.by ?? 'fade');
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
+    if (state.withMiri && !def.cutscene) this.bringMiri();
+    buildFixtures(this);
     STORIES[def.id]?.(this);
   }
 
@@ -133,11 +142,16 @@ export class GameScene extends Phaser.Scene {
 
   collide(actor: Actor): void {
     this.physics.add.collider(actor, this.room.solidLayer);
-    this.physics.add.collider(actor, this.room.platformLayer, undefined, () => !(actor instanceof Player && actor.dropping));
+    this.physics.add.collider(actor, this.room.platformLayer, undefined, () => !(actor instanceof Boss || (actor instanceof Player && actor.dropping)));
   }
 
   spawn(kind: EnemyKind, x: number, y: number): Enemy {
-    const enemy = this.combat.add(spawnEnemy(this, kind, x * TILE, y * TILE));
+    return this.adopt(spawnEnemy(this, kind, x * TILE, y * TILE));
+  }
+
+  /** Suma a la sala un enemigo ya creado. */
+  adopt(enemy: Enemy): Enemy {
+    this.combat.add(enemy);
     this.collide(enemy);
     enemy.setCollideWorldBounds(true);
     this.barriers.forEach((barrier) => this.physics.add.collider(enemy, barrier));
@@ -150,6 +164,16 @@ export class GameScene extends Phaser.Scene {
     this.miri = miri;
     if (arriving) miri.walkIn(x * TILE);
     return miri;
+  }
+
+  /** Miri llega por el mismo lado que Rook. */
+  private bringMiri(): void {
+    const { by } = this.arrival;
+    const [column, row] = [this.player.x / TILE, this.player.y / TILE];
+    const spawn = this.room.def.spawns[this.arrival.spawn];
+    if (by === 'left') this.addMiri((spawn?.[0] ?? column) + 1.5, row, true);
+    else if (by === 'right') this.addMiri((spawn?.[0] ?? column) - 1.5, row, true);
+    else this.addMiri(column > 3 ? column - 1.2 : column + 1.2, row);
   }
 
   addBarrier(barrier: Phaser.Physics.Arcade.Image): void {
@@ -188,7 +212,9 @@ export class GameScene extends Phaser.Scene {
     // En cinemáticas y al cambiar de sala, la caída es parte de la escena.
     if (this.leaving || player.frozen) return;
     const spiked = this.room.isSpike(player.x, player.y - 4);
-    if (!spiked && player.y < this.room.heightPx + 50) return;
+    const soaked = this.room.isLiquid(player.x, player.y - 8);
+    if (soaked) audio.sfx('splash');
+    if (!spiked && !soaked && player.y < this.room.heightPx + 50) return;
     player.hurt(1, player.x + 1);
     if (state.data.hp <= 0) return;
     this.cameras.main.fadeIn(260, 13, 10, 24);
@@ -197,7 +223,7 @@ export class GameScene extends Phaser.Scene {
 
   private checkZones(): void {
     if (this.player.frozen || this.player.walking) return;
-    const zone = this.zones.find((candidate) => this.player.x >= candidate.x && this.player.grounded);
+    const zone = this.zones.find((candidate) => (this.player.x - candidate.x) * candidate.side >= 0 && this.player.grounded);
     if (!zone) return;
     this.zones.splice(this.zones.indexOf(zone), 1);
     zone.run();
@@ -206,7 +232,7 @@ export class GameScene extends Phaser.Scene {
   private checkExits(): void {
     if (this.locked || this.player.frozen || this.player.walking) return;
     const box = this.player.hitbox();
-    const exit = this.room.def.exits.find((candidate) => overlaps(box, tileRect(candidate)));
+    const exit = this.room.def.exits.find((candidate) => overlaps(box, tileRect(candidate)) && isOpen(candidate));
     if (!exit || (exit.door && !(input.pressed('interact') && this.player.grounded))) return;
     const by = exit.by ?? (exit.door ? 'door' : box.x > this.room.widthPx / 2 ? 'right' : 'left');
     this.travel({ room: exit.to, spawn: exit.spawn, by });
@@ -216,10 +242,12 @@ export class GameScene extends Phaser.Scene {
   travel(arrival: Arrival): void {
     if (this.leaving) return;
     this.leaving = true;
+    const { becomes } = getRoom(arrival.room);
+    if (becomes && state.has(becomes.flag)) arrival = { ...arrival, room: becomes.room };
     const by = arrival.by ?? 'fade';
     this.player.frozen = true;
     if (by === 'left' || by === 'right') this.player.walkOut(by === 'right' ? 1 : -1);
-    if (by === 'door' || by === 'up') {
+    if (by === 'door' || by === 'up' || (by === 'down' && this.player.grounded)) {
       audio.sfx('door');
       this.tweens.add({ targets: this.player, alpha: 0, duration: 220 });
     }
@@ -257,9 +285,10 @@ export class GameScene extends Phaser.Scene {
     return true;
   }
 
-  /** Ejecuta algo cuando Rook pasa de cierta columna. */
+  /** Ejecuta algo cuando Rook cruza cierta columna, desde el lado por donde entró. */
   when(column: number, run: () => void): void {
-    this.zones.push({ x: column * TILE, run });
+    const spawn = this.room.def.spawns[this.arrival.spawn];
+    this.zones.push({ x: column * TILE, side: (spawn?.[0] ?? 0) > column ? -1 : 1, run });
   }
 
   wait(ms: number): Promise<void> {
@@ -271,6 +300,11 @@ export class GameScene extends Phaser.Scene {
   until(done: () => boolean): Promise<void> {
     return new Promise((resolve) => this.watchers.push({ done, resolve }));
   }
+}
+
+/** Una salida puede depender de algo que aún no ocurre. */
+export function isOpen({ requires }: ExitDef): boolean {
+  return !requires || state.has(requires);
 }
 
 function tileRect({ rect: [x, y, w, h] }: ExitDef): Rect {
