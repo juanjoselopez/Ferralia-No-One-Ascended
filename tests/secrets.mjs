@@ -95,7 +95,7 @@ await attempt('gear.climb', 'u_climb', 'lantern', ALL, [10, 27], [['wall', 1, 18
 await attempt('gear.sink', 'sink', 'left', ALL, [33, 19], [['wall', -1, 9], ['walk', 26]]);
 await attempt('gear.sink', 'sink', 'left', DIVE, [33, 19], [['wall', -1, 9], ['walk', 26]], false);
 await attempt('gear.roofs', 'roofs', 'left', ALL, [10, 22], [['wall', 1, 8], ['walk', 12.5]]);
-await attempt('gear.dump', 'dump', 'right', BASE, [57.6, 9], [['spark', 'dump.vault'], ['jump', 50, true], ['walk', 41]]);
+await attempt('gear.dump', 'dump', 'right', BASE, [57.6, 9], [['spark', 'dump.vault'], ['jump', 52, true], ['walk', 41]]);
 await attempt('gear.dump', 'dump', 'right', ['dash'], [57.6, 9], [['jump', 50, true], ['walk', 41]], false);
 await attempt('gear.chamber', 'chamber', 'beacon', ALL, [96.6, 19], [['wall', -1, 4.4, true], ['wall', 1, 4], ['walk', 102]]);
 await attempt('relic.2', 'u_pipes', 'right', DIVE, [68.6, 21], [['dive', 64, 20.4], ['dive', 58.5, 20.4], ['dive', 56.8, 17], ['dive', 54, 14.2], ['walk', 47]]);
