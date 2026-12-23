@@ -1,0 +1,125 @@
+# Ferralia: Nadie ascendió — Memoria del proyecto
+
+*(Ferralia: No One Ascended)*
+
+Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo que sigue.
+**Se lee antes de trabajar y se actualiza al terminar cada sesión.**
+
+- Historia y diálogos: [GUION.md](GUION.md)
+- Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
+
+## Estado actual
+
+| | |
+| --- | --- |
+| Última actualización | 2026-12-23 |
+| Etapa | Planificación terminada. El código aún no empieza |
+| Próximo paso | Entrega 1: sala de pruebas con Rook, sus cuatro acciones y un enemigo |
+| Bloqueos | Ninguno |
+
+## La idea
+
+Metroidvania 2D de mundo abierto, posapocalíptico. Pasaron miles de años desde que desapareció la humanidad y gobiernan razas animales antropomórficas de estética anime. La industria está llevando al planeta al colapso.
+
+Rook, de raza canina, vive sin meterse en problemas ajenos hasta que conoce a Miri, una felina que huye de su propio padre, el dueño de esa industria. Juntos sabotean ocho complejos. Después descubren que la humanidad no superó su crisis, como todos creen: se aniquiló en una guerra por recursos. Y la historia se está repitiendo.
+
+### Pilares
+
+1. **Moverse se siente bien.** El control tiene prioridad sobre la cantidad de contenido.
+2. **Cada habilidad abre camino y sirve para pelear.** Ninguna es solo una llave.
+3. **El mundo se cuenta jugando.** Primero se ve el problema; después alguien lo explica.
+4. **Rook y Miri son el corazón.** El vínculo cambia escenas y define el final.
+5. **Nadie es malo sin motivo.** Salvo los Tasadores, cada antagonista cree tener razón.
+
+### Referencias
+
+Son inspiración de género y sensación, no material para copiar. Todos los personajes, nombres, mapas y dibujos son propios.
+
+- **Personajes y tono:** Solatorobo: Red the Hunter.
+- **Habilidades y combate:** TEVI, Hollow Knight y Silksong, la saga Mega Man X, Super Metroid, Metroid Fusion y Zero Mission.
+
+## Decisiones vigentes
+
+| Fecha | Decisión | Motivo |
+| --- | --- | --- |
+| 2026-12-06 | Protagonista canino de género imposible de deducir | Idea original del autor |
+| 2026-12-06 | Compañera felina, vínculo afectivo de Rook | Idea original del autor |
+| 2026-12-06 | Se conserva el diseño visual de Rook hecho en Google Playground | Al autor le encantó |
+| 2026-12-23 | Se abandona Google Playground | El juego generado no captó la idea |
+| 2026-12-23 | Motor: Phaser 4 | Gratuito, licencia MIT, probado de forma automática |
+| 2026-12-23 | Se entrega como un solo archivo HTML | Se abre con doble clic, sin instalar nada |
+| 2026-12-23 | Primera meta: el prólogo completo | Un tramo corto y pulido antes de crecer |
+| 2026-12-23 | Ferralia es el nombre del planeta | Decisión del autor |
+| 2026-12-23 | Subtítulo: «Nadie ascendió» / *No One Ascended* | Elegido por el autor |
+| 2026-12-23 | La fiesta del prólogo es la Noche de los Faroles | Ferralia pasó a ser el planeta |
+| 2026-12-23 | El Impulso se consigue a mitad del primer jefe | Propuesta; falta confirmarla |
+
+### Por qué se llama Ferralia
+
+Une *ferrum* (hierro, la industria), *feral* (los animales) y *Feralia*, la fiesta romana de los muertos. En la historia, el último mensaje de los humanos repetía «Feralia». Sus herederos creyeron que era el nombre del mundo.
+
+**Esta explicación es un secreto de la trama.** No debe aparecer en la portada, la tienda ni el README.
+
+## Plan de trabajo
+
+### Meta 1: el prólogo
+
+- [ ] **Entrega 1. Control y combate.** Sala de pruebas, Rook, cuatro acciones y una rata. *Lista cuando moverse y golpear se siente bien, aun sin arte final.*
+- [ ] **Entrega 2. Rook, Miri y la paleta.** Sprites, retratos y baldosas. *Lista cuando retrato y sprite se reconocen como el mismo personaje.*
+- [ ] **Entrega 3. Salas 1 a 5.** Vertedero, plaza, pozo, tejados, mapa y guardado. *Lista cuando alguien que no conoce la historia entiende qué preocupa al pueblo.*
+- [ ] **Entrega 4. Salas 6 a 8.** Encuentro, persecución y pausa. *Lista cuando Miri sigue a Rook sin atascarse.*
+- [ ] **Entrega 5. Salas 9 a 12.** GARM-7, Impulso, final y escena de Varro. *Lista cuando cada fase se puede ganar sin recibir daño.*
+- [ ] **Entrega 6. Pulido.** Música, inglés, control, táctil y dificultad. *Lista cuando se termina de principio a fin en computador y teléfono.*
+
+### Metas siguientes
+
+- [ ] Meta 2: capítulos 1 y 2 (Subsuelo, la guarida y el Yermo de Vidrio).
+- [ ] Meta 3: los ocho complejos, uno por entrega.
+- [ ] Meta 4: captura, Archivo Hundido y regreso.
+- [ ] Meta 5: Cumbres Aurelia y los dos finales.
+
+## Preguntas abiertas
+
+- [ ] ¿Se aprovecha el arte de Rook exportado de Playground o se redibuja? Antes de publicar hay que revisar las condiciones de uso de esa herramienta.
+- [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
+- [ ] ¿Conviene el Impulso a mitad del jefe o como premio al final?
+- [ ] ¿Qué nombre legal va en el aviso de derechos de autor?
+
+## Autoría
+
+La obra nace de una idea del autor. Conviene dejar claro qué aportó cada parte, porque la protección legal del material hecho con IA todavía es incierta.
+
+- **Del autor:** premisa, mundo, trama completa, relación entre protagonistas, identidad ambigua de Rook, estructura de los ocho centros con sus dos mitades, giro de las ruinas, las dos IA opuestas, dilema y finales, referencias, elección del título.
+- **Con asistencia de IA (Claude):** nombres propios, redacción de diálogos, detalle de salas y jefes, el origen de la palabra Ferralia y la documentación.
+- **Con Google Playground:** primer diseño visual de Rook y Miri.
+
+Mientras más reescriba y edite el autor, más sólida es su autoría sobre el texto final.
+
+### Idea original, en palabras del autor (2026-12-06)
+
+Transcripción sin corregir. **No se edita:** es el registro de origen de la obra.
+
+> Quiero un mundo abierto 2d metroidvania post apocaliptico con personajes similares en estetica y personalidad a solatorobo:red the hunter.
+>
+> Quiero armamento a corto y largo alcance con enemigos que dependan de explotar las distintas mecanicas, armas y habilidades que iremos consiguiendo en el camino, las habilidades me gustaria que fueran similaes a Tevi, Hollow knight y silksong, megaman saga x y metroid (super metroid, metroid fusion o zero mision).
+>
+> La historia es la siguiente, similar a solatorobo, los humanos no existen han pasado miles de años y gobiernan razas animales antropomorficas anime. El mundo esta sumido en un casi colapso industrial, te da igual al principio pero conoces a un personaje femenino escapando que es hija de uno de los empresarios que esta por provocar un colapso industrial mundial, ella será el impulso del protagonista a investigar al principio, seguir adelante, comenzar a armarse de armas y habilidades que son vestigios de una antigua humanidad, descubre que la humanidad ya había estado al borde del colapso pero que de alguna manera desconocida logro salir adelante, tu nueva amiga (que sera el impulso emocional y afectivo del protagonista, que debe ser un protagonista cuyo aspecto debe ser dificil de deducir mas que nada no quiero que sea facil asumir el genero del protagonista) es tu informante de las operaciones de su padre aveces te acompaña en misiones y la debes proteger otras se queda dando inteligencia en la base, a medida que avanza la historia empiezas a planear sabotear los 8 complejos industriales que mas daño le hacen al planeta buscando frenar lo inebitable, obviamente (ademas de los jefes del prologo y los primeros capitulos) cada centro de aquellos esta dividido en dos partes, me gustaria que estos 8 centros furan tipo lo siguiente: avanzar, encontrar a un subjefe o supervisor del resinti, derrotarlo, conseguir una habilidad que te permita seguir adelante, luego seguir avanzando y llegar al jefe del area o gerente y este ultimo te de pistas para el siguiente punto y un arma o mejora de estadisticas permanentes por medio de un objeto. Luego de explotar los 8 centros y avanzar, te capturan unos matones de la industria (de nombre ia ingenioso creado por ti y vinculado al desastre del que se enterará el protagonista en esta segunda parte posterior a destruir los 8 centros), terminan lanzandote al mar, escapas de ahogarte y encuentras por giro del destino ruinas de la civilización anterior (humana) luego exploras consigues algunas armas y habilidades que potencian mucho tus competencias, matas algunos jefes dos almenos 3 sub jefes en toda esta area, te enteras que la humanidad no logro realmente sortear esta dificultad, que estalló una guerra por recursos que los anillquilo y fue el reset provocado por el fin de la humanidad lo que dio el respiro al resto de especies para progresar a lo que son hoy, pero estan repitiendo el mismo error, entonces entre la decepción conoces una ia de aquella epoca, es la que advirtió de todo pero nadie le hizo caso porque "en tiempos de guerra por escasez la razón es lo ultimo en la lista de comprobaciones", pero aun no estalla la guerra en la realidad del protagonista, logra entrar en contacto con su compañera, ella alcanza a hablar con el, el le cuenta sus dudas, descubrimientos y preocupaciones, ella lo relaja con un consejo sabio luego escucha en la llamada que alguien entró a buscarle y se corta abruptamente la transmisión, el protagonista debe subir cuanto antes de vuelta a donde estaba su centro de operaciones improvisado, al llegar investiga donde se llevaron a su doncella, descubre que esta en la mansion del dueño de las principales compañias de las que explotaste los centros. Al final avanzas por la zona final te enfrentas a la ia de la compañia que es opuesta a la que conozciste altes porque esta solo cargada con datos de la era actual y no de los humanos o civilización anterior y sus errores y eliges al final si matar o no al padre de la joven, por un lado es responsable de todo pero por otro estaba en desconocimiento.
+>
+> Puedes ir armando vida de npcs en el medio del juego, algun que otra verdad a medias algun giro de trama y al final dependiendo si matas al dueño de las compañias puedes progresar en la relación con la chica o sepultarla, porque pese a lo que hizo y que sabe que tu decisión de matarlo fue fundamentada era su padre, y si lo dejas con vida que el hombre se recupere entienda tus razones y pueda buscar fuentes alternativas y diplomaticas para evitar repetir el error de la humanidad. Esa es la trama del juego, ideal que el protagonista sea de raza canis (camino) y su ayudante de desarrollo afectivo sea Felin (felino). El resto ya los desarrollas como creas mejor.
+
+## Registro de cambios
+
+Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-23
+
+- Subtítulo definitivo: «Nadie ascendió».
+- Ferralia pasa a ser el nombre del planeta; la fiesta se llama Noche de los Faroles.
+- Se crean la memoria, el guion, el documento técnico y las licencias.
+- Se simplifican las recompensas de los ocho complejos: cada supervisor da una habilidad y cada gerente, un arma o mejora.
+- Giro nuevo, por confirmar: los sabotajes le regalaron a Varro la escasez que buscaba.
+
+### 2026-12-06
+
+- Idea original del autor.
+- Primer intento con Google Playground.

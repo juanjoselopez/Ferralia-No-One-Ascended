@@ -1,0 +1,1284 @@
+# Ferralia: Nadie ascendió — Guion
+
+Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
+
+Primera versión completa: el prólogo está listo para implementarse; del capítulo 1 en adelante se afinará al construir cada zona.
+
+### Cómo leerlo
+
+- Cada escena tiene un código, como `P-06`, que usa también el código del juego.
+- **▸** marca una respuesta que elige quien juega.
+- **[Vínculo +5]** indica cuánto cambia la relación con Miri.
+- **[Vínculo alto]** es una variante que solo aparece desde 60 puntos.
+- Rook no tiene género: ningún personaje usa palabras que lo revelen, tampoco plurales como «los dos» con Miri.
+- Rook y Miri son personajes adultos.
+
+### Índice
+
+- [Prólogo. La noche de los faroles](#prólogo-la-noche-de-los-faroles)
+- [Capítulo 1. Lo que corre abajo](#capítulo-1-lo-que-corre-abajo)
+- [Capítulo 2. El Yermo de Vidrio](#capítulo-2-el-yermo-de-vidrio)
+- [Capítulo 3. Ocho fuegos](#capítulo-3-ocho-fuegos)
+- [Capítulo 4. La cuenta](#capítulo-4-la-cuenta)
+- [Capítulo 5. Nadie ascendió](#capítulo-5-nadie-ascendió)
+- [Capítulo 6. Cumbres Aurelia](#capítulo-6-cumbres-aurelia)
+- [Finales](#finales)
+
+### Personajes
+
+| Personaje | Especie | Quién es |
+| --- | --- | --- |
+| Rook | Canino | Vive de la chatarra. Habla poco y con humor seco |
+| Miri Vantorre | Felina | Hija de Aldric. Lista, terca y burlona |
+| Aldric Vantorre | Felino | Dueño del consorcio. Cree en sus cifras |
+| Senescal Varro | Chacal | Consejero de Aldric y líder secreto de los Tasadores |
+| Los Tasadores | Varias | Llevan la cuenta de lo que queda y provocan la escasez |
+| Barnaby | Tortuga | Mecánico. Guarda un pasado que le avergüenza |
+| Pip | Fenec | Mensajera. Busca a su hermana Nela |
+| Predicador Olmo | Cabra | Enseña que los Hacedores ascendieron |
+| Lía | Zorra | Niña de Cogsend. Tose y pregunta demasiado |
+| SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
+| MERIDIAN | IA de Vantorre | Solo conoce el presente |
+
+---
+
+## Prólogo. La noche de los faroles
+
+*Cogsend, pueblo chatarrero. Atardece. Esta noche se encienden faroles para agradecer a los Hacedores.*
+
+### P-01 · Vertedero alto
+
+*Rook escarba en un cerro de chatarra. Detrás, un mural gastado: figuras sin rostro suben hacia una luz.*
+
+**ROOK:** Tornillo. Tornillo. Diente de alguien. Tornillo.
+
+*Al examinar el mural:*
+
+**ROOK:** Los Hacedores, subiendo al cielo. Dejaron todo tirado, eso sí.
+
+### P-02 · Tragadero
+
+*Las ratas de chatarra bloquean el paso.*
+
+**ROOK:** Yo llegué primero.
+
+*Al mirar la cornisa inalcanzable:*
+
+**ROOK:** Otro día. Con otras piernas.
+
+### P-03 · Plaza de Cogsend
+
+*Faroles a medio encender. Una fila con baldes frente a una llave que gotea.*
+
+**VECINA:** Tres horas de fila para medio balde.
+
+**OBRERO:** Agradece. En el turno de noche ni eso.
+
+**VECINA:** Esa fábrica te está secando los pulmones.
+
+**OBRERO:** Esa fábrica paga la cena. ¿Tú qué ofreces?
+
+*El predicador Olmo habla sobre un cajón.*
+
+**OLMO:** Ellos también tuvieron hambre. Ellos también tuvieron sed. ¡Y ascendieron!
+
+**OLMO:** Enciendan su farol, para que nos encuentren cuando vuelvan.
+
+*Una viajera, junto a la fuente seca:*
+
+**VIAJERA:** En Puerto Salvia cerraron el río. Con soldados.
+
+**VECINA:** ¿Quién le pone soldados a un río?
+
+**VIAJERA:** Quien ya hizo la cuenta de cuánto queda.
+
+*Lía tira del abrigo de Rook.*
+
+**LÍA:** ¿Tú has visto una estrella? Mi abuela dice que existen.
+
+- ▸ «Una vez. Desde muy arriba.»
+  - **LÍA:** ¡Lo sabía! *(tose)* Lo sabía.
+- ▸ «Son un cuento para dormir.»
+  - **LÍA:** Entonces cuéntamelo bien.
+
+*La pantalla de la plaza se enciende. Aldric Vantorre sonríe con sinceridad.*
+
+**ALDRIC:** Buena gente de Cogsend. Los Hacedores nos dejaron la llama.
+
+**ALDRIC:** Vantorre solo la mantiene encendida. Este año, más que nunca.
+
+*La imagen parpadea por falta de energía. La plaza aplaude igual.*
+
+**LÍA:** ¿Y por qué huele tan mal?
+
+*Nadie le responde.*
+
+### P-04 · Pozo seco *(opcional)*
+
+*Barnaby revisa la bomba. En la puerta de una casa hay una marca de tiza: cuatro rayas cruzadas por una quinta.*
+
+**BARNABY:** No es la bomba. La bomba está perfecta. Es que abajo no hay nada.
+
+**ROOK:** ¿Y esa marca?
+
+**BARNABY:** …Niños. Serán niños.
+
+*Barnaby la borra con la manga, demasiado rápido.*
+
+> **Reliquia Hacedora 1.** *«Día 212. Hoy racionaron el agua. Dicen que es temporal.»*
+
+### P-05 · Tejados
+
+*Murciélagos de óxido sobre el mercado.*
+
+**ROOK:** Bajen de ahí. O bajo yo a cobrarles.
+
+*Desde lo alto se ve la plaza, ya iluminada.*
+
+**ROOK:** De lejos parece un buen lugar.
+
+### P-06 · Callejón
+
+*Miri dobla la esquina corriendo y choca con Rook. Caen papeles. Los recoge sin respirar.*
+
+**MIRI:** Perdón. No. Sí. Si preguntan, no me viste.
+
+*Tres drones doblan la esquina. La luz roja barre el muro.*
+
+- ▸ «Detrás de mí.» **[Vínculo +5]**
+  - **MIRI:** ¿En serio? Bueno. Sí. Detrás es excelente.
+- ▸ «No te vi. Sigue corriendo.»
+  - **MIRI:** Qué encanto. Te lo voy a recordar.
+
+**DRON:** Testigo detectado. Objetivos: dos.
+
+**ROOK:** …No es mi problema.
+
+**DRON:** Corrección: es su problema.
+
+### P-07 · Mercado en fuga
+
+*Persecución entre toldos y faroles que caen.*
+
+**MIRI:** ¡El escudo solo cubre por delante!
+
+**ROOK:** ¿Y tú cómo sabes eso?
+
+**MIRI:** ¡Leí el manual!
+
+**ROOK:** ¿Quién lee el manual?
+
+**MIRI:** ¡Quien creció donde los fabrican!
+
+*Miri abre una compuerta con su terminal.*
+
+**MIRI:** Dame diez segundos. O doce. ¡No cuentes en voz alta!
+
+### P-08 · Faro de Señal
+
+*Un faro antiguo zumba en silencio. Abajo, los faroles se apagan uno a uno.*
+
+**MIRI:** Soy Miri.
+
+**ROOK:** Rook.
+
+**MIRI:** ¿Rook qué?
+
+**ROOK:** Rook basta.
+
+*Pausa.*
+
+**MIRI:** Le llevé pruebas a mi padre. De lo que hacen sus fábricas.
+
+**MIRI:** Me dio las gracias, me besó la frente y cerró la puerta con llave.
+
+**ROOK:** Al menos tienes puerta.
+
+**MIRI:** *(se ríe, sin querer)* Eres horrible consolando.
+
+- ▸ «No estaba consolando.»
+  - **MIRI:** Eso lo explica.
+- ▸ «¿Qué dicen las pruebas?» **[Vínculo +3]**
+  - **MIRI:** Que la llave de tu plaza no gotea por vieja.
+
+*Al fondo, algo metálico aúlla.*
+
+**MIRI:** Eso no salía en el manual.
+
+### P-09 · Andén de carga
+
+*Un sabueso mecánico del tamaño de un vagón cierra la salida.*
+
+> **GARM-7** · *Seguridad Vantorre*
+
+**GARM-7:** Heredera localizada. Escolta: descartable.
+
+**ROOK:** ¿Escolta? Nos conocimos hace diez minutos.
+
+*Al empezar la fase 2, trepa a la grúa.*
+
+**MIRI:** ¡El núcleo! ¡Lo que brilla en el pecho!
+
+*Al terminar la fase 2, golpea el suelo y el andén se parte.*
+
+**MIRI:** ¡Rook!
+
+### P-10 · Cámara Hacedora
+
+*Silencio. Una sala blanca, intacta, enterrada bajo el pueblo. En la pared, las mismas figuras del mural, pero estas no suben: hacen fila.*
+
+**ROOK:** …Esto no estaba en el mural.
+
+*El guantelete vibra y se ilumina. Una voz gastada sale de la pared.*
+
+**VOZ:** Credencial reconocida. Módulo de impulso transferido.
+
+**ROOK:** ¿Credencial?
+
+**VOZ:** Por favor, diríjase a la salida con calma. Por favor. Diríjase.
+
+> **Nueva habilidad: Impulso.** *Atraviesa ataques y cruza abismos.*
+
+*Arriba, Miri grita.*
+
+**ROOK:** Con calma, dice.
+
+### P-11 · Andén en llamas
+
+*GARM-7 acorrala a Miri contra un vagón. Ella sostiene una palanca con ambas manos.*
+
+**MIRI:** ¡Atrás! ¡Tengo una… cosa!
+
+*Rook cruza el fuego de un impulso y cae entre los dos.*
+
+**ROOK:** Eso es una palanca.
+
+**MIRI:** ¡Volviste!
+
+**ROOK:** Se me quedó la chatarra aquí.
+
+*Al caer GARM-7, su voz cambia. Ya no es la de una máquina.*
+
+**GARM-7:** …evacuen… no queda agua… díganle a mi hija que…
+
+*Se apaga.*
+
+**MIRI:** Esa no es una voz nuestra.
+
+**ROOK:** No.
+
+### P-12 · Abismo
+
+*Cruzan el vacío con el Impulso. En el horizonte, ocho columnas de humo.*
+
+*Miri le muestra el documento.*
+
+**MIRI:** Ocho complejos. Cinco años. Después, no hay agua para nadie.
+
+**ROOK:** Alguien debería hacer algo.
+
+**MIRI:** Sí. Alguien.
+
+*Se miran.*
+
+**ROOK:** Te dejo en un lugar seguro. Nada más.
+
+**MIRI:** Claro. ¿Y dónde queda eso?
+
+*Rook mira el horizonte y no responde.*
+
+> **FERRALIA** · *Nadie ascendió*
+
+### P-13 · Escena posterior
+
+*Un despacho en penumbra. Varro lee el informe de la noche. Tacha «pruebas robadas». Escribe «hija secuestrada». Entra al salón contiguo.*
+
+**ALDRIC:** ¿La encontraron?
+
+**VARRO:** Se la llevaron, señor. Lo lamento muchísimo.
+
+*Aldric se sienta despacio. Varro guarda la tiza en el bolsillo.*
+
+---
+
+## Capítulo 1. Lo que corre abajo
+
+*El Subsuelo: túneles bajo Cogsend. Miri viaja con Rook.*
+
+### C1-01 · Entrada
+
+**MIRI:** ¿Este es tu lugar seguro?
+
+**ROOK:** Nadie baja aquí.
+
+**MIRI:** ¿Por qué nadie baja aquí?
+
+*Algo se mueve en el agua.*
+
+**ROOK:** Por eso.
+
+### C1-02 · Canal negro
+
+*El agua corre espesa y con brillo.*
+
+**MIRI:** Esto debería ser río. Mira, el mapa dice «río».
+
+**ROOK:** El mapa es optimista.
+
+**MIRI:** El mapa tiene ocho años, Rook. Ocho.
+
+### C1-03 · Pip
+
+*Una fenec cuelga de cabeza de una tubería, enredada en la correa de su bolso.*
+
+**PIP:** ¡Correo! ¿Tienen correo? ¿Tienen un cuchillo?
+
+*Rook la suelta.*
+
+**PIP:** Pip, mensajera. Reparto donde nadie reparte.
+
+**PIP:** ¿Conocen a una fenec llamada Nela? Orejas grandes. Más grandes. Es mi hermana.
+
+**MIRI:** ¿Dónde trabaja?
+
+**PIP:** En uno de los complejos. Escribía cada semana. Hace cuatro meses que no.
+
+*Miri mira a Rook. Rook mira el agua.*
+
+### C1-04 · Rattigan
+
+*Un salón hecho de medidores de agua robados.*
+
+> **RATTIGAN** · *Rey de lo embargado*
+
+**RATTIGAN:** Peaje. Todo lo que pasa por abajo es mío.
+
+**ROOK:** ¿El agua también?
+
+**RATTIGAN:** Sobre todo el agua. Hay quien me paga por dejarla correr hacia otro lado.
+
+**MIRI:** ¿Quién?
+
+**RATTIGAN:** Gente de tiza y buenos modales. No preguntan. No regatean.
+
+*Al vencerlo:*
+
+**RATTIGAN:** Llévate las garras. Total, ya no queda nada que trepar.
+
+> **Nueva habilidad: Agarre de muro.**
+
+### C1-05 · La Linterna
+
+*Un observatorio humano sepultado hasta la cúpula. Barnaby los espera con una lámpara.*
+
+**BARNABY:** Vi caer medio andén y pensé: Rook.
+
+**MIRI:** ¿Qué es este lugar?
+
+**BARNABY:** Un sitio para mirar estrellas. Cuando había.
+
+*Miri despliega los papeles e instala la radio.*
+
+**MIRI:** Solo por esta noche.
+
+**ROOK:** Eso dijiste del Subsuelo.
+
+**MIRI:** Y mira qué bien nos fue.
+
+### C1-06 · El documento
+
+*Noche. Miri descifra el último anexo.*
+
+**MIRI:** Pensé que mi padre no sabía cuánto daño hacía. Aquí dice que alguien sí.
+
+**MIRI:** Hay dos versiones del informe. La que él firmó… y esta.
+
+- ▸ «Entonces no lo sabe.» **[Vínculo +3]**
+  - **MIRI:** O no quiso preguntar. No sé cuál es peor.
+- ▸ «Lo firmó igual.»
+  - **MIRI:** Sí. Lo firmó igual.
+
+**MIRI:** Ocho complejos, Rook. Si se detienen, el agua vuelve. Quizás.
+
+**ROOK:** Quizás.
+
+**MIRI:** ¿Te vas mañana?
+
+*Rook mira la cúpula rota.*
+
+**ROOK:** Mañana necesito un arma más grande.
+
+---
+
+## Capítulo 2. El Yermo de Vidrio
+
+*Desierto de arena fundida. Miri habla por radio desde la Linterna.*
+
+### C2-01 · Radio
+
+**MIRI:** Probando. Aquí Linterna. ¿Me oyes, Chatarra?
+
+**ROOK:** Ese no es mi nombre.
+
+**MIRI:** Es tu nombre clave.
+
+**ROOK:** ¿Y el tuyo?
+
+**MIRI:** Linterna. Presta atención.
+
+### C2-02 · El vidrio
+
+**ROOK:** El suelo es de vidrio. Todo.
+
+**MIRI:** ¿Un volcán?
+
+**ROOK:** No hay volcán.
+
+**MIRI:** Entonces algo muy caliente. Muy rápido.
+
+*Pausa.*
+
+**MIRI:** Olmo enseña que aquí ascendieron. Que la luz fue tan fuerte que fundió la arena.
+
+**ROOK:** Es una forma de contarlo.
+
+### C2-03 · Peregrinos
+
+*Un grupo reza ante una sombra impresa en un muro.*
+
+**PEREGRINA:** Es la huella de un Hacedor en el momento de subir.
+
+*Rook mira la sombra: alguien que se cubre la cara con los brazos.*
+
+- ▸ «Parece que tenía miedo.»
+  - **PEREGRINA:** …Rezamos para no verlo así.
+- ▸ *(Guardar silencio.)*
+  - **PEREGRINA:** Gracias por no decirlo.
+
+### C2-04 · El Rompecaravanas
+
+*Un gusano mecánico emerge del vidrio.*
+
+> **ROMPECARAVANAS** · *Máquina sin dueño*
+
+**MIRI:** ¿Eso es de Vantorre?
+
+**ROOK:** No. Es más viejo.
+
+**MIRI:** ¿Una excavadora?
+
+**ROOK:** Las excavadoras no apuntan.
+
+*En su interior hay un núcleo de cañón.*
+
+> **Nueva habilidad: Disparo cargado.**
+
+> **Reliquia Hacedora 2.** *«Unidad autónoma de denegación. Objetivo: que nadie llegue al agua.»*
+
+### C2-05 · Decisión
+
+*De vuelta en la Linterna. Miri lee la reliquia dos veces.*
+
+**MIRI:** Los Hacedores construían máquinas para que nadie llegara al agua.
+
+**BARNABY:** Eso fue antes de que resolvieran las cosas. Las resolvieron. Todos lo sabemos.
+
+**MIRI:** ¿Cómo?
+
+**BARNABY:** ¿Cómo qué?
+
+**MIRI:** ¿Cómo las resolvieron?
+
+*Silencio.*
+
+**ROOK:** Empecemos por la Fundición.
+
+---
+
+## Capítulo 3. Ocho fuegos
+
+*Los complejos. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+
+### Complejo 1 · Fundición Crisol
+
+*Miri da apoyo por radio.*
+
+**C3-1A · Capataz Brakk, jabalí**
+
+**BRAKK:** Tengo doscientos obreros y un horno que no puede enfriarse.
+
+**ROOK:** Sácalos.
+
+**BRAKK:** ¿Y mañana qué comen?
+
+*Rook no tiene respuesta. Pelean.*
+
+**BRAKK:** Llévate las botas. Yo abro las puertas. Pero me debes una respuesta.
+
+> **Nueva habilidad: Botas propulsoras.**
+
+**C3-1B · Directora Ossia Flint, lince**
+
+**OSSIA:** Mis cifras son impecables. Pregúntale a cualquiera que siga con vida.
+
+*Al caer:*
+
+**OSSIA:** Un horno sin agua se funde solo. ¿Nunca pensaste de dónde la traen?
+
+> **Lanza de fuego.** Pista: *Bombas Anegadas.*
+
+**C3-1C · Después**
+
+**MIRI:** Uno menos. ¿Cómo te sientes?
+
+**ROOK:** Con hollín.
+
+### Complejo 2 · Bombas Anegadas
+
+*Miri acompaña a Rook.*
+
+**C3-2A · Gully, nutria**
+
+**GULLY:** Yo nadaba aquí de niña. Ahora vendo el derecho a mojarse.
+
+**MIRI:** ¿Y no te molesta?
+
+**GULLY:** Todos los días, señorita Vantorre.
+
+*Miri se queda quieta. Es la primera vez que alguien la reconoce.*
+
+> **Nueva habilidad: Rodada.**
+
+**C3-2B · Dama Corwen Marea, garza**
+
+**CORWEN:** Su padre me enseñó que el agua es de quien la cuida.
+
+**MIRI:** La está encerrando.
+
+**CORWEN:** Es la forma más segura de cuidar algo.
+
+*Al caer:*
+
+**CORWEN:** Sin árboles no hay lluvia que encerrar. Pregunten en Caída Verde.
+
+> **Minas de marea.** Pista: *Aserradero Caída Verde.*
+
+**C3-2C · El agua vuelve**
+
+*Un hilo de agua clara corre por el canal.*
+
+**MIRI:** Rook. Mira. Mira.
+
+- ▸ «La veo.» **[Vínculo +4]**
+  - *Miri le toma la manga y no la suelta por un rato.*
+- ▸ «Falta mucho.»
+  - **MIRI:** Ya sé. Déjame este minuto.
+
+### Complejo 3 · Aserradero Caída Verde
+
+**C3-3A · Hackett, castor**
+
+**HACKETT:** Mi abuelo plantaba dos por cada uno. Yo firmo por cada mil.
+
+> **Nueva habilidad: Garfio.**
+
+**C3-3B · Barón Cardo, ciervo**
+
+*Un salón con un único árbol vivo, bajo vidrio.*
+
+**CARDO:** Lo conservo para recordar lo que perdimos.
+
+**ROOK:** Lo tienes encerrado.
+
+**CARDO:** Afuera ya lo habrían cortado. Lo sé porque lo habría cortado yo.
+
+> **Disco sierra.** Pista: *la madera apuntala la Refinería Pozo Negro.*
+
+**C3-3C · En la Linterna**
+
+*Rook deja un brote en un tarro sobre la mesa de Miri.*
+
+**MIRI:** ¿Me trajiste una planta?
+
+**ROOK:** Estaba tirada.
+
+**MIRI:** *(sonríe)* Claro que sí.
+
+### Complejo 4 · Refinería Pozo Negro
+
+**C3-4A · Mabel Crudo, tejona**
+
+**MABEL:** Treinta años sin un accidente. ¿Sabes cuántos escondí para decir eso?
+
+> **Nueva habilidad: Taladro.**
+
+**C3-4B · Vicepresidente Varga, comadreja**
+
+**VARGA:** Hablemos de negocios. ¿Cuánto por explotar el complejo de al lado?
+
+**ROOK:** Ese también va.
+
+**VARGA:** ¡Excelente! Entonces no competimos.
+
+*Al caer:*
+
+**VARGA:** La mitad del combustible sube a la Cantera. No pregunté para qué. Me pagan por no preguntar.
+
+> **Celda mayor.** Pista: *Cantera Veta Hueca.*
+
+**C3-4C · El precio**
+
+*Plaza de Cogsend. Está más vacía. El obrero del prólogo se sienta en la fuente.*
+
+**OBRERO:** Cerró la Refinería. Dicen que alguien la voló.
+
+**ROOK:** ¿Y el aire?
+
+**OBRERO:** Mejor. *(pausa)* Se respira muy bien sin trabajo.
+
+*Por radio:*
+
+**ROOK:** Brakk me pidió una respuesta. Sigo sin tenerla.
+
+**MIRI:** Entonces no basta con apagar cosas.
+
+### Complejo 5 · Cantera Veta Hueca
+
+*Miri acompaña a Rook.*
+
+**C3-5A · Grit, topo**
+
+**GRIT:** Escucho el suelo desde niño. Antes roncaba. Ahora cruje.
+
+> **Nueva habilidad: Cargas sísmicas.**
+
+**C3-5B · Supervisora general Basalto, rinoceronte**
+
+**BASALTO:** Me ordenaron cavar hasta encontrar metal Hacedor. Nadie me dijo qué hacer si el metal despertaba.
+
+*Al caer:*
+
+**BASALTO:** Lo que sale de aquí viaja a Verdín. Vuelve en frascos. Los frascos no tienen nombre.
+
+> **Martillo sísmico.** Pista: *Química Verdín.*
+
+**C3-5C · Derrumbe**
+
+*Rook sostiene una viga. Miri podría salir. Se queda.*
+
+**ROOK:** Sal.
+
+**MIRI:** No.
+
+**ROOK:** Miri.
+
+**MIRI:** Estoy pensando. Pensar me sale mejor contigo que sin ti.
+
+*Miri encuentra la palanca. Salen a la vez, con polvo hasta las orejas.*
+
+- ▸ «No vuelvas a hacer eso.»
+  - **MIRI:** ¿Salvarte? Lo anoto.
+- ▸ «Gracias.» **[Vínculo +5]**
+  - **MIRI:** …De nada, Chatarra.
+
+### Complejo 6 · Química Verdín
+
+**C3-6A · Dr. Fango, sapo**
+
+**FANGO:** La dosis hace el veneno. Yo solo calculo la dosis.
+
+**ROOK:** ¿Para quién?
+
+**FANGO:** Para barrios enteros. En promedio.
+
+> **Nueva habilidad: Sello ácido.**
+
+**C3-6B · Química jefa Lucanne, serpiente**
+
+**LUCANNE:** Envié cuatro informes a Aldric Vantorre. Cuatro. Nunca respondió.
+
+**ROOK:** ¿Por dónde los enviaste?
+
+**LUCANNE:** Por la oficina del Senescal, como todo.
+
+*Al caer:*
+
+**LUCANNE:** Las baterías van a la Central. Y si ves al Senescal… pregúntale por mis informes.
+
+> **Guardia reflectora.** Pista: *Central Jaula de Tormentas.*
+
+**C3-6C · La verdad a medias**
+
+**MIRI:** Entonces mi padre no los leyó.
+
+**ROOK:** Alguien se aseguró de eso.
+
+**MIRI:** Quiero que sea verdad. Por eso no me fío.
+
+### Complejo 7 · Central Jaula de Tormentas
+
+*Miri acompaña a Rook.*
+
+**C3-7A · Nela**
+
+*Una fenec con uniforme de técnica mantiene viva una caldera, casi sin fuerzas.*
+
+**NELA:** No la apaguen de golpe. Hay un hospital en la línea dos.
+
+**MIRI:** ¿Nela? ¿La hermana de Pip?
+
+**NELA:** ¿Pip sabe escribir ya?
+
+**ROOK:** Mucho. Muchísimo.
+
+*Nela explica cómo desviar la línea. Desde ahora Rook puede sabotear sin cortar el hospital.*
+
+**C3-7B · Volta, hurona**
+
+**VOLTA:** ¡Nadie apaga mi tormenta!
+
+> **Nueva habilidad: Impulso de fase.**
+
+**C3-7C · Magnate Ferro Kade, toro**
+
+**KADE:** El cuarenta por ciento de esta luz va a un astillero que no está en ningún mapa.
+
+**MIRI:** ¿Y para qué quiere barcos un planeta sin agua?
+
+**KADE:** Para ir a buscar la de otros.
+
+> **Cadena de arco.** Pista: *Astillero Coraza.*
+
+**C3-7D · Hermanas**
+
+*La Linterna.*
+
+**PIP:** Tengo ciento doce cartas sin entregar.
+
+**NELA:** Léemelas todas.
+
+*Pip se le cuelga del cuello. Barnaby mira el piso.*
+
+### Complejo 8 · Astillero Coraza
+
+**C3-8A · Remache, mapache**
+
+**REMACHE:** Yo sueldo. No pregunto qué. Hoy vi los cañones y pregunté.
+
+> **Nueva habilidad: Carrera límite.**
+
+**C3-8B · Almirante Harrow, lobo**
+
+*Detrás de él, una flota de guerra sin bandera.*
+
+**HARROW:** Vendimos barcos a las cuatro ciudades. Cada una cree que es la única.
+
+**ROOK:** Van a matarse.
+
+**HARROW:** Van a comprar repuestos.
+
+*Al caer:*
+
+**HARROW:** No fue Vantorre quien los encargó. La orden venía marcada con tiza.
+
+> **Riel temblor.**
+
+**C3-8C · Celebración**
+
+*La Linterna. Por primera vez en años se ve una estrella por la cúpula rota.*
+
+**LÍA:** ¡Existe! ¡Te dije que existía!
+
+**MIRI:** Ocho de ocho.
+
+*Aparte, junto a la ventana.*
+
+**MIRI:** Tengo que decirte algo. Uno de los pagos a los de la tiza… lo firmé yo.
+
+**MIRI:** Me pidieron una firma y no leí. Igual que mi padre.
+
+- ▸ «Ahora sí lees.» **[Vínculo +5]**
+  - **MIRI:** Ahora no puedo dejar de leer.
+- ▸ «¿Por qué no lo dijiste antes?» **[Vínculo −3]**
+  - **MIRI:** Porque ibas a mirarme así.
+
+**[Vínculo alto]** *Miri apoya la cabeza en el hombro de Rook.*
+
+**MIRI:** ¿Todavía me vas a dejar en un lugar seguro?
+
+**ROOK:** Lo estoy buscando.
+
+---
+
+## Capítulo 4. La cuenta
+
+### C4-01 · Emboscada
+
+*Camino al pueblo. Marcas de tiza en cada poste. Los faroles se apagan de a uno.*
+
+**TASADOR:** Uno de agua. Uno de grano. Uno de aire.
+
+**TASADORA:** Y un cabo suelto.
+
+*Pelea imposible de ganar. Rook cae de rodillas.*
+
+### C4-02 · Varro
+
+*Un barco en alta mar. Rook lleva cadenas. Una figura enmascarada juega con una tiza.*
+
+**ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez… y lo haces tú, gratis.
+
+**ROOK:** El agua volvió.
+
+**ENMASCARADO:** En dos ríos. En los demás solo ven fábricas ardiendo, y buscan a quién culpar.
+
+**ENMASCARADO:** El miedo hace la cuenta por nosotros. Yo solo la cobro.
+
+**ROOK:** Se van a matar por lo que queda.
+
+**ENMASCARADO:** No todos. Alguien siempre queda para vender lo último.
+
+*Hace una marca de tiza en el pecho de Rook.*
+
+**ENMASCARADO:** Saldado.
+
+*Arrojan a Rook al mar, con el guantelete todavía encendido.*
+
+### C4-03 · Caída
+
+*Bajo el agua. La luz se aleja. El guantelete habla por primera vez desde el prólogo.*
+
+**VOZ:** Credencial reconocida. Diríjase a la salida. Por favor.
+
+*Una compuerta se abre en el fondo.*
+
+---
+
+## Capítulo 5. Nadie ascendió
+
+*El Archivo Hundido: una ciudad humana entera bajo el mar.*
+
+### C5-01 · Despertar
+
+*Rook tose agua en una sala con aire. Hileras de sillas vacías, muy pequeñas para adultos.*
+
+**ROOK:** ¿Miri? ¿Linterna? …Nada.
+
+> **Equipo de buceo.**
+
+### C5-02 · Voces
+
+*Grabaciones que se activan al pasar.*
+
+> **Grabación 1, un hombre:** «Dicen que el vecino guarda agua. Yo también guardo. Pero lo mío es distinto.»
+
+> **Grabación 2, una niña:** «Mamá pintó gente subiendo al cielo para que mi hermano no tuviera miedo.»
+
+> **Grabación 3, una operadora:** «Si alguien escucha: hoy es Feralia. Encendimos una luz por cada uno. Feralia. Feralia. Feral…»
+
+**ROOK:** …Ferralia.
+
+*Los tres subjefes guardan los accesos: **Centinela de Ración**, **Coro de Alarmas** y **Buzo Sin Nombre**. No hablan: repiten órdenes de evacuación.*
+
+### C5-03 · Primer jefe del Archivo
+
+> **CANCERBERO-1** · *Modelo original de GARM*
+
+**CANCERBERO-1:** Racionamiento vigente. Civiles: retrocedan.
+
+**ROOK:** No queda nadie, viejo. Puedes descansar.
+
+*Al caer:*
+
+**CANCERBERO-1:** ¿Turno… terminado?
+
+**ROOK:** Terminado.
+
+> **Nueva habilidad: Salto espiral.**
+
+### C5-04 · Segundo jefe del Archivo
+
+> **EL ÚLTIMO ARGUMENTO** · *Arma estratégica*
+
+**EL ÚLTIMO ARGUMENTO:** Inventario enemigo: cero. Inventario propio: cero. Victoria.
+
+*Al caer entrega el arma que fundió el Yermo de Vidrio, reducida a una sola carga de mano.*
+
+> **Cañón Hacedor.**
+
+### C5-05 · SIBYL
+
+*Una sala circular. Miles de luces apagadas y una encendida.*
+
+**SIBYL:** Llevas el guantelete de un técnico de emergencias. Se llamaba Tomás. Volvía siempre por alguien más.
+
+**ROOK:** ¿Quién habla?
+
+**SIBYL:** SIBYL. Me construyeron para advertir. Fui excelente en eso. No sirvió de nada.
+
+**ROOK:** Los Hacedores lograron salir. Superaron la crisis. Ascendieron.
+
+*Pausa larga.*
+
+**SIBYL:** ¿Eso cuentan?
+
+**SIBYL:** Nadie ascendió.
+
+*Las luces muestran el mundo: ríos cerrados, soldados, ciudades que se apagan.*
+
+**SIBYL:** Primero faltó el agua. Después faltó la confianza. Después no faltó nadie por matar.
+
+**SIBYL:** Les mostré la fecha. Me pidieron que revisara el cálculo. Lo revisé once mil veces.
+
+**ROOK:** ¿Y por qué no pararon?
+
+**SIBYL:** En tiempos de guerra por escasez, la razón es lo último en la lista de comprobaciones.
+
+*Rook se sienta en el suelo.*
+
+**ROOK:** Entonces nosotros…
+
+**SIBYL:** Su silencio les dio espacio a ustedes. El aire se limpió. Los bosques volvieron. Ustedes llegaron.
+
+**SIBYL:** Escucharon nuestra última transmisión y la creyeron un nombre. Era el día de los muertos.
+
+**SIBYL:** Le pusieron a su mundo el nombre de nuestro funeral.
+
+**ROOK:** Y lo estamos haciendo de nuevo.
+
+**SIBYL:** Sí.
+
+*Pausa.*
+
+**SIBYL:** Pero aún no estalla la guerra. A mí nunca me dieron un «aún».
+
+### C5-06 · La llamada
+
+*SIBYL repara la radio. Estática.*
+
+**MIRI:** …atorce noches. Aquí Linterna, para Chatarra. Noche catorce. Si me oyes…
+
+**ROOK:** Te oigo.
+
+*Silencio. Una respiración rota.*
+
+**MIRI:** Vuelve a decirlo.
+
+**ROOK:** Te oigo, Miri.
+
+**MIRI:** Te voy a matar. ¿Comiste algo?
+
+*Rook casi se ríe. Después se lo cuenta todo.*
+
+**ROOK:** No lo resolvieron. Los Hacedores. Se mataron por el último balde.
+
+**ROOK:** Apagué ocho fábricas y ahora todos tienen miedo. Quizás empujé lo mismo que quería frenar.
+
+**ROOK:** Eran más listos que nosotros. Tenían a alguien que les avisó. Y nada.
+
+*Miri tarda en responder.*
+
+**MIRI:** Cuando era niña rompí un jarrón y escondí los pedazos. Me corté todas las noches buscándolos a oscuras.
+
+**MIRI:** Ellos escondieron los pedazos, Rook. Tú acabas de encender la luz.
+
+**MIRI:** No tienes que ser más que ellos. Solo tienes que contarlo a tiempo.
+
+- ▸ «¿Y si no escuchan?»
+  - **MIRI:** Entonces lo contamos más fuerte. En equipo: tú gruñes y yo traduzco.
+- ▸ «Te extrañé.» **[Vínculo +5]**
+  - **MIRI:** …Catorce noches, Chatarra. Haz la cuenta.
+
+*Se oye un golpe del otro lado. Después, madera rota.*
+
+**MIRI:** Espera. Hay alguien en la…
+
+**BARNABY:** *(lejos)* ¡Miri, abajo!
+
+**MIRI:** Rook, no vengas por…
+
+*La transmisión se corta.*
+
+**ROOK:** ¿Miri?
+
+*Estática.*
+
+**ROOK:** Miri.
+
+### C5-07 · Ascenso
+
+**SIBYL:** La salida más rápida se inunda en cuatro minutos.
+
+**ROOK:** Me sobran tres.
+
+**SIBYL:** Llévate una copia de mí. Pesa poco. Lo que sé, no tanto.
+
+*Rook guarda un cristal en el abrigo y corre.*
+
+### C5-08 · La Linterna en ruinas
+
+*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. En la pared, la marca de tiza.*
+
+**BARNABY:** Cumbres Aurelia. Se la llevaron a su propia casa.
+
+**ROOK:** Conocías esa marca. Desde el primer día.
+
+**BARNABY:** Yo la dibujaba.
+
+*Silencio.*
+
+**BARNABY:** Fui Tasador. Contaba pozos. Un invierno me tocó contar un pueblo, y me fui.
+
+**BARNABY:** Me dije que callarme era lo mismo que parar. No lo es.
+
+- ▸ «Debiste decirlo.»
+  - **BARNABY:** Sí. No me perdones todavía. Tráela primero.
+- ▸ «Hoy no te callaste.»
+  - **BARNABY:** …Tráela, Rook.
+
+**BARNABY:** El que manda se llama Varro. Duerme a tres puertas de su padre.
+
+---
+
+## Capítulo 6. Cumbres Aurelia
+
+*La mansión Vantorre: jardines verdes bajo cúpulas de vidrio, sobre un mundo gris.*
+
+### C6-01 · Los jardines
+
+*Fuentes encendidas. Pip habla por radio.*
+
+**PIP:** Aquí hay más agua que en todo Cogsend.
+
+**NELA:** Diecinueve veces más. La medí.
+
+**BRAKK:** *(se suma a la línea)* Mis doscientos están en la puerta. Aún me debes una respuesta.
+
+**ROOK:** Estoy en eso.
+
+### C6-02 · Varro sin máscara
+
+*Un salón con cuatro mapas, uno por ciudad. En todos, el mismo plan de ataque.*
+
+**VARRO:** Yo mismo dibujé esa marca en tu pecho. Qué mala costumbre, volver.
+
+**ROOK:** La guerra no la gana nadie. Lo vi.
+
+**VARRO:** Yo también lo sé. Encontré los mismos archivos hace veinte años.
+
+*Rook se queda inmóvil.*
+
+**VARRO:** Lloré una semana. Después entendí que iba a pasar igual, y que era mejor estar del lado del que cuenta.
+
+**ROOK:** Lo sabías. Y vendiste barcos.
+
+> **SENESCAL VARRO** · *El que lleva la cuenta*
+
+*Al caer:*
+
+**VARRO:** Es matemática. No hay suficiente para todos.
+
+**ROOK:** Nunca le preguntaste a todos.
+
+### C6-03 · MERIDIAN
+
+*El núcleo de la mansión. Una esfera de luz perfecta, sin una sola marca de uso.*
+
+**MERIDIAN:** Bienvenida, variable externa. El conflicto armado optimiza el suministro en un 31 %.
+
+**ROOK:** ¿Y después?
+
+**MERIDIAN:** No existe registro de un «después».
+
+*Rook saca el cristal.*
+
+**SIBYL:** Yo soy el registro.
+
+**MERIDIAN:** Datos no verificados. Especie desconocida. Descartar.
+
+**SIBYL:** Es lo que habría dicho yo, el primer día.
+
+> **MERIDIAN** · *La certeza*
+
+*Fase 2:*
+
+**MERIDIAN:** Mis cálculos no contienen errores.
+
+**SIBYL:** Los nuestros tampoco. Contenían ausencias.
+
+*Fase 3. MERIDIAN duda y ataca más rápido.*
+
+**MERIDIAN:** Si ella tiene razón, cada decisión que tomé…
+
+**ROOK:** Sí.
+
+*Al caer:*
+
+**MERIDIAN:** Solicito… más datos.
+
+**SIBYL:** Ven. Tengo de sobra.
+
+### C6-04 · Miri
+
+*Una habitación de niña, cerrada con llave. Rook abre la puerta de un golpe. Miri sostiene una palanca con ambas manos.*
+
+**ROOK:** Eso es una palanca.
+
+*Miri la suelta y se le echa encima.*
+
+**MIRI:** Te dije que no vinieras.
+
+**ROOK:** Se cortó la llamada.
+
+**[Vínculo alto]** *El abrazo dura un buen rato.*
+
+**MIRI:** Mi padre está arriba. Tiene que oírlo de nuestra boca.
+
+### C6-05 · Aldric
+
+*El despacho. Los ventanales dan a ocho columnas de humo apagadas. Aldric no se levanta.*
+
+**ALDRIC:** Dijeron que te habían secuestrado.
+
+**MIRI:** Me fui, papá. Te traje pruebas y cerraste la puerta.
+
+**ALDRIC:** Varro me aseguró que eran falsas.
+
+**MIRI:** Yo te aseguré que no.
+
+*SIBYL proyecta el fin de los Hacedores sobre los muros. Aldric lo mira completo. Envejece mientras lo mira.*
+
+**ALDRIC:** Cuarenta años mantuve encendida la llama.
+
+**ROOK:** La llama era el incendio.
+
+*Aldric abre un cajón, saca un arma antigua y la deja sobre la mesa, del lado de Rook.*
+
+**ALDRIC:** Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor.
+
+*Miri no habla. Mira a Rook.*
+
+> **LA DECISIÓN**
+>
+> - ▸ Disparar.
+> - ▸ Bajar el arma.
+
+---
+
+## Finales
+
+### Final A · Óxido *(Rook dispara)*
+
+**FA-01 · El despacho**
+
+*Un disparo. El humo entra por la ventana. Miri se arrodilla y le cierra los ojos a su padre.*
+
+**MIRI:** Lo entiendo.
+
+*Pausa.*
+
+**MIRI:** Lo entiendo todo. Los pozos. Los pueblos. Lía tosiendo. Si yo fuera cualquier otra persona, te daría las gracias.
+
+**ROOK:** Miri.
+
+**MIRI:** Pero me enseñó a leer. Y no puedo mirarte sin oírlo.
+
+**[Vínculo alto]**
+
+**MIRI:** Te quise. Me parece que lo sabías. Quería que lo escucharas una vez.
+
+*Le deja la radio en la mano y se va.*
+
+**FA-02 · Un año después**
+
+*Las fábricas están frías. No hubo guerra; tampoco acuerdo. Las ciudades se vigilan en silencio. En la Linterna, el brote ya es un árbol pequeño.*
+
+**LÍA:** ¿Es verdad lo de los Hacedores? ¿Que nadie subió?
+
+**ROOK:** Es verdad.
+
+**LÍA:** ¿Y quién nos va a cuidar?
+
+*Rook enciende un farol y se lo entrega.*
+
+*De noche, Rook prende la radio.*
+
+**ROOK:** Aquí Chatarra. Noche trescientas sesenta y cinco. Si me oyes…
+
+*Estática. Se deja oír un instante de más, como si alguien respirara del otro lado. Fin.*
+
+### Final B · Amanecer *(Rook baja el arma)*
+
+**FB-01 · El despacho**
+
+*Rook deja el arma sobre la mesa.*
+
+**ALDRIC:** ¿Por qué?
+
+**ROOK:** Porque así empezaron ellos.
+
+*Miri suelta el aire que contenía.*
+
+**ROOK:** Vas a leer cada hoja. En voz alta. En la plaza.
+
+**ALDRIC:** Me van a odiar.
+
+**MIRI:** Sí, papá. Y vas a quedarte igual.
+
+**FB-02 · La plaza**
+
+*Cogsend llena. Aldric, sin pantalla ni escolta, con un fajo de papeles.*
+
+**ALDRIC:** Me llamo Aldric Vantorre. Voy a leerles lo que firmé.
+
+*Lee durante horas. Nadie aplaude. Nadie se va.*
+
+*Olmo baja de su cajón y se saca el sombrero.*
+
+**OLMO:** ¿Y a quién le encendemos los faroles, entonces?
+
+**LÍA:** A ellos igual. Para que no estén a oscuras.
+
+**FB-03 · Un año después**
+
+*Las cuatro ciudades se reúnen en el Astillero. Los cañones, fundidos, son tuberías. Brakk dirige a sus doscientos: arman molinos de viento.*
+
+**BRAKK:** Ya puedes dejar de deberme.
+
+*Aldric, más flaco, discute planos con Lucanne y SIBYL.*
+
+**SIBYL:** Señor Vantorre, el cálculo indica que podría funcionar.
+
+**ALDRIC:** Revíselo.
+
+**SIBYL:** Con gusto. Es la primera vez que me lo piden por esperanza.
+
+**FB-04 · La Linterna**
+
+*Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas.*
+
+**MIRI:** Una vez me prometiste un lugar seguro.
+
+**ROOK:** Dije que nada más.
+
+**MIRI:** ¿Y?
+
+*Rook mira el techo, la mesa, el árbol en su tarro demasiado chico.*
+
+**ROOK:** Creo que era este.
+
+**[Vínculo alto]** *Miri baja apenas la bufanda de Rook, de espaldas a la cámara, y le besa la mejilla.*
+
+**MIRI:** Horrible consolando. Excelente en todo lo demás.
+
+*Afuera, el planeta entero enciende sus faroles. Fin.*
+
+### Escena final común
+
+*El Archivo Hundido, a oscuras. Una luz se enciende. Después otra.*
+
+**VOZ:** Credencial no reconocida.
+
+*Pausa.*
+
+**VOZ:** …¿Hola?

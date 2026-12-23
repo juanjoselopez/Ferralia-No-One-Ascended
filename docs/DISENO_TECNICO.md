@@ -1,0 +1,220 @@
+# Ferralia — Diseño y técnica
+
+Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GUION.md](GUION.md)): mecánicas, enemigos, arte, sonido, reglas de código, pruebas y licencias.
+
+## 1. Controles
+
+| Acción | Teclado | Control | Táctil |
+| --- | --- | --- | --- |
+| Moverse | Flechas o WASD | Palanca o cruceta | Cruceta |
+| Saltar | Z o Espacio | A | Botón |
+| Llave de chatarra | X | X | Botón |
+| Guantelete | C | B | Botón |
+| Impulso | Shift | RB | Botón |
+| Hablar o usar | Enter | Y | Tocar |
+| Mapa | M | Select | Ícono |
+| Pausa | Esc | Start | Ícono |
+
+W y Flecha arriba también apuntan el golpe hacia arriba.
+
+### Valores iniciales
+
+Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajustan jugando.
+
+| Parámetro | Valor |
+| --- | --- |
+| Salto máximo / corto | 4 / 1,5 baldosas |
+| Margen tras dejar un borde | 100 ms |
+| Margen al pulsar antes de caer | 120 ms |
+| Pausa al acertar un golpe | 50 ms |
+| Impulso | 5 baldosas en 0,2 s |
+| Vida inicial | 5 puntos |
+| Protección tras recibir daño | 1 s |
+| Disparos en pantalla | 3 |
+
+## 2. Progresión
+
+| Zona | Habilidad (supervisor) | Recompensa (gerente o jefe) |
+| --- | --- | --- |
+| Prólogo: Cogsend | — | Impulso |
+| Cap. 1: Subsuelo | — | Agarre de muro |
+| Cap. 2: Yermo de Vidrio | — | Disparo cargado |
+| 1. Fundición Crisol | Botas propulsoras (doble salto) | Lanza de fuego |
+| 2. Bombas Anegadas | Rodada (pasos estrechos) | Minas de marea |
+| 3. Aserradero Caída Verde | Garfio | Disco sierra |
+| 4. Refinería Pozo Negro | Taladro (golpe hacia abajo con rebote) | Celda de energía mayor |
+| 5. Cantera Veta Hueca | Cargas sísmicas | Martillo sísmico |
+| 6. Química Verdín | Sello ácido | Guardia reflectora |
+| 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
+| 8. Astillero Coraza | Carrera límite | Riel temblor |
+| Archivo Hundido | Equipo de buceo, Salto espiral | Cañón Hacedor |
+
+**Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
+
+Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Celdas** (más energía) y **Reliquias Hacedoras** (notas de historia).
+
+### Vínculo con Miri
+
+Valor oculto de 0 a 100 que empieza en 20.
+
+| Acción | Cambio |
+| --- | --- |
+| Respuesta que la apoya | +3 a +5 |
+| Escolta sin que reciba daño | +5 |
+| Entregarle una reliquia que pidió | +4 |
+| Respuesta que la hiere | −3 |
+
+Desde 60 se activan las variantes marcadas **[Vínculo alto]** en el guion. Nunca bloquea el avance.
+
+## 3. Enemigos del prólogo
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Rata de chatarra | Corre y muerde | Golpe simple |
+| Murciélago de óxido | Cae en picada | Disparo o golpe hacia arriba |
+| Dron escudo | Avanza cubierto por delante | Saltarlo y golpear por la espalda |
+| Tasador | Lanza tiza explosiva | Acercarse entre lanzamientos |
+
+### GARM-7
+
+| Fase | Ataques | Lo que exige |
+| --- | --- | --- |
+| 1. Caza | Embestida que lo aturde contra el muro; mordida | Saltar y golpear mientras está aturdido |
+| 2. Artillería | Misiles en arco desde la grúa | Disparar al núcleo |
+| Quiebre | Rompe el suelo | Conseguir el Impulso y volver |
+| 3. Furia | Barrido de fuego; doble embestida | Atravesar el fuego con el Impulso |
+
+Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento desde la última fase alcanzada y siempre una forma de ganar sin recibir daño.
+
+## 4. Arte
+
+- Pixel art con estética anime; personajes de 32 a 48 px y unas tres cabezas de alto.
+- **Una paleta por personaje**, compartida por retrato y sprite.
+- Tres capas de fondo como mínimo.
+- El color cuenta la historia: naranja y crema al inicio, violeta en la huida, fuego en el jefe.
+
+| Personaje | Paleta |
+| --- | --- |
+| Rook | Abrigo `#C4622D`, bufanda `#4E8C88`, pelaje `#D9773A` y `#F2D7B0`, latón `#B8863B` |
+| Miri | Pelaje `#F3E2C4`, pelo `#A9552B`, ojos `#3FB57A`, abrigo `#7A2335`, broche `#C9A04A` |
+
+**Rook:** capucha, bufanda sobre el hocico, gafas en la frente y abrigo holgado. La silueta no debe sugerir género. Nunca se muestra sin bufanda.
+
+## 5. Sonido
+
+- Efectos y música sintetizados con Web Audio, sin muestras de terceros.
+- Cinco temas en el prólogo: vertedero, fiesta, persecución, jefe y Miri.
+- La melodía de la fiesta vuelve lenta y triste en la Cámara Hacedora. En el Archivo Hundido se descubre que era un canto fúnebre humano.
+
+## 6. Código
+
+### Herramientas
+
+Phaser 4, TypeScript y Vite. Las pruebas usan Playwright. La compilación genera un único HTML.
+
+### Estructura prevista
+
+```text
+src/
+  main.ts            Arranque y configuración
+  config/            Constantes: física, colores, controles
+  scenes/            Pantallas: título, juego, pausa
+  entities/          Rook, Miri, enemigos y jefes
+  systems/           Combate, diálogo, guardado, mapa, sonido
+  data/              Salas, diálogos, enemigos y habilidades
+  i18n/              Textos en español e inglés
+tools/               Scripts que generan sprites y sonidos
+tests/               Recorridos automáticos
+docs/                Esta documentación
+```
+
+### Reglas
+
+1. **Un archivo, una responsabilidad.** Si pasa de unas 300 líneas, se divide.
+2. **Contenido fuera de la lógica.** Agregar una sala o un diálogo no obliga a tocar el motor.
+3. **Sin números sueltos.** Todo valor ajustable vive en `config/` con su unidad en el nombre: `JUMP_BUFFER_MS`.
+4. **Nombres en inglés, comentarios y documentación en español.**
+5. **Los comentarios explican el porqué.** Cada módulo abre con una descripción breve.
+6. **Funciones cortas y con nombre claro**, antes que un comentario que las aclare.
+7. **TypeScript estricto.** Sin `any` salvo que se justifique al lado.
+8. **Ningún texto visible en el código.** Todo pasa por `i18n/`.
+9. **Commits pequeños en español** que digan qué cambia y por qué.
+
+### Datos de ejemplo
+
+```ts
+/** Una línea de diálogo. El id coincide con la escena en GUION.md. */
+interface DialogueLine {
+  id: string;           // "P-06.02"
+  speaker: CharacterId;
+  textKey: string;      // clave en i18n
+  choices?: DialogueChoice[];
+}
+```
+
+### Guardado
+
+Usa `localStorage`, con número de versión para poder migrar partidas antiguas. Guarda sala, vida, habilidades, objetos, decisiones, vínculo y mapa. Si falla el almacenamiento, el juego sigue y avisa.
+
+## 7. Escritura e idiomas
+
+- **Rook no tiene género gramatical.** Prohibidos los adjetivos, participios, artículos y pronombres que lo revelen, también en boca de otros. En inglés se usa «Rook» o «you»; si no se puede evitar, *they*.
+  - Mal: «¿Estás cansado?» Bien: «¿Dormiste algo?»
+  - Mal: «Salen los dos juntos». Bien: «Salen a la vez». Con Miri, el plural masculino también delata.
+- Rook habla en frases cortas. Miri puede extenderse.
+- Máximo de dos líneas por cuadro de diálogo, unos 90 caracteres.
+- El texto en inglés se adapta, no se traduce palabra por palabra.
+
+| Español | Inglés |
+| --- | --- |
+| Hacedores | Makers |
+| Tasadores | Tallymen |
+| Noche de los Faroles | Lantern Night |
+| Faro de Señal | Signal Beacon |
+| Impulso | Dash |
+| Archivo Hundido | Sunken Archive |
+| Cumbres Aurelia | Aurelian Heights |
+
+## 8. Accesibilidad
+
+- Controles reasignables.
+- Opción para reducir temblor de pantalla y destellos.
+- La información nunca depende solo del color.
+- Velocidad de texto ajustable y diálogos que se pueden releer.
+- Modo asistido: más vida o menos velocidad enemiga, sin castigos.
+
+## 9. Pruebas
+
+- **Automáticas:** recorrer cada sala, medir saltos, comprobar que las puertas exigen la habilidad correcta y que no hay errores.
+- **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
+- **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
+
+## 10. Riesgos
+
+| Riesgo | Respuesta |
+| --- | --- |
+| El proyecto es enorme | Entregas jugables; no se avanza sin cumplir el criterio |
+| El arte por código queda simple | Aprovechar el diseño de Rook o sumar a un artista más adelante |
+| Miri molesta en las escoltas | Se esconde sola y no muere de un golpe |
+| Parecerse demasiado a los referentes | Personajes, nombres, mapas y dibujos propios |
+
+## 11. Licencias
+
+| Material | Licencia | Archivo |
+| --- | --- | --- |
+| Código | PolyForm Noncommercial 1.0.0 | [`LICENSE`](../LICENSE) |
+| Historia, guion, personajes, arte y música | CC BY-NC-SA 4.0 | [`LICENSE-CONTENIDO`](../LICENSE-CONTENIDO) |
+| Título «Ferralia» y logotipo | Derechos reservados | [`README.md`](../README.md) |
+| Phaser | MIT, de sus autores | Se incluye su aviso al compilar |
+
+En simple: cualquiera puede ver, aprender, modificar y compartir sin ganar dinero, dando crédito. Para vender se necesita permiso. El autor sí puede venderlo cuando quiera.
+
+### Antes de hacer público el repositorio
+
+- [ ] Confirmar las licencias. Las Creative Commons no se pueden retirar a quien ya recibió la obra.
+- [ ] Poner el nombre legal del titular.
+- [ ] Revisar las condiciones del arte hecho con Google Playground.
+- [ ] Evaluar inscribir el guion en el Departamento de Derechos Intelectuales de Chile.
+- [ ] Decidir si el guion se publica: contiene todos los secretos de la trama.
+
+Esto es información general, no asesoría legal.
