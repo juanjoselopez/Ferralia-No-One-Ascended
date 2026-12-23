@@ -209,12 +209,12 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 En simple: cualquiera puede ver, aprender, modificar y compartir sin ganar dinero, dando crédito. Para vender se necesita permiso. El autor sí puede venderlo cuando quiera.
 
-### Antes de hacer público el repositorio
+### Pendientes legales
 
-- [ ] Confirmar las licencias. Las Creative Commons no se pueden retirar a quien ya recibió la obra.
+El repositorio es público desde el 2026-12-23. Las Creative Commons no se pueden retirar a quien ya recibió la obra.
+
 - [ ] Poner el nombre legal del titular.
-- [ ] Revisar las condiciones del arte hecho con Google Playground.
+- [ ] Revisar las condiciones del arte hecho con Google Playground antes de subirlo.
 - [ ] Evaluar inscribir el guion en el Departamento de Derechos Intelectuales de Chile.
-- [ ] Decidir si el guion se publica: contiene todos los secretos de la trama.
 
 Esto es información general, no asesoría legal.

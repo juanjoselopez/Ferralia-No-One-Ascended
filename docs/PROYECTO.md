@@ -16,6 +16,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | Etapa | Planificación terminada. El código aún no empieza |
 | Próximo paso | Entrega 1: sala de pruebas con Rook, sus cuatro acciones y un enemigo |
 | Bloqueos | Ninguno |
+| Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
 ## La idea
 
@@ -51,6 +52,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Primera meta: el prólogo completo | Un tramo corto y pulido antes de crecer |
 | 2026-12-23 | Ferralia es el nombre del planeta | Decisión del autor |
 | 2026-12-23 | Subtítulo: «Nadie ascendió» / *No One Ascended* | Elegido por el autor |
+| 2026-12-23 | El repositorio es público, con el guion incluido | Decisión del autor |
 | 2026-12-23 | La fiesta del prólogo es la Noche de los Faroles | Ferralia pasó a ser el planeta |
 | 2026-12-23 | El Impulso se consigue a mitad del primer jefe | Propuesta; falta confirmarla |
 
@@ -58,7 +60,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 
 Une *ferrum* (hierro, la industria), *feral* (los animales) y *Feralia*, la fiesta romana de los muertos. En la historia, el último mensaje de los humanos repetía «Feralia». Sus herederos creyeron que era el nombre del mundo.
 
-**Esta explicación es un secreto de la trama.** No debe aparecer en la portada, la tienda ni el README.
+**Esta explicación es un secreto de la trama.** La documentación la revela, pero no debe aparecer en la portada, la tienda ni el README.
 
 ## Plan de trabajo
 
@@ -113,6 +115,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 ### 2026-12-23
 
+- Se publica el repositorio en GitHub.
 - Subtítulo definitivo: «Nadie ascendió».
 - Ferralia pasa a ser el nombre del planeta; la fiesta se llama Noche de los Faroles.
 - Se crean la memoria, el guion, el documento técnico y las licencias.
