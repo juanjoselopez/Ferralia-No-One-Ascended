@@ -13,8 +13,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-23 |
-| Etapa | Planificación terminada. El código aún no empieza |
-| Próximo paso | Entrega 1: sala de pruebas con Rook, sus cuatro acciones y un enemigo |
+| Etapa | Prólogo jugable de principio a fin, primera versión |
+| Próximo paso | Que el autor lo juegue y ajustar control, dificultad y ritmo |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -54,6 +54,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Subtítulo: «Nadie ascendió» / *No One Ascended* | Elegido por el autor |
 | 2026-12-23 | El repositorio es público, con el guion incluido | Decisión del autor |
 | 2026-12-23 | La fiesta del prólogo es la Noche de los Faroles | Ferralia pasó a ser el planeta |
+| 2026-12-23 | Rook se redibujó por código a partir del diseño que le gustó al autor | Animación completa y sin depender de condiciones ajenas |
+| 2026-12-23 | El guantelete también dispara hacia arriba | Hace justa la segunda fase del jefe |
 | 2026-12-23 | El Impulso se consigue a mitad del primer jefe | Propuesta; falta confirmarla |
 
 ### Por qué se llama Ferralia
@@ -66,11 +68,13 @@ Une *ferrum* (hierro, la industria), *feral* (los animales) y *Feralia*, la fies
 
 ### Meta 1: el prólogo
 
+Las seis entregas ya tienen una primera versión. Las que siguen sin marcar dependen de que una persona las juegue.
+
 - [ ] **Entrega 1. Control y combate.** Sala de pruebas, Rook, cuatro acciones y una rata. *Lista cuando moverse y golpear se siente bien, aun sin arte final.*
-- [ ] **Entrega 2. Rook, Miri y la paleta.** Sprites, retratos y baldosas. *Lista cuando retrato y sprite se reconocen como el mismo personaje.*
+- [x] **Entrega 2. Rook, Miri y la paleta.** Sprites, retratos y baldosas. *Lista cuando retrato y sprite se reconocen como el mismo personaje.*
 - [ ] **Entrega 3. Salas 1 a 5.** Vertedero, plaza, pozo, tejados, mapa y guardado. *Lista cuando alguien que no conoce la historia entiende qué preocupa al pueblo.*
 - [ ] **Entrega 4. Salas 6 a 8.** Encuentro, persecución y pausa. *Lista cuando Miri sigue a Rook sin atascarse.*
-- [ ] **Entrega 5. Salas 9 a 12.** GARM-7, Impulso, final y escena de Varro. *Lista cuando cada fase se puede ganar sin recibir daño.*
+- [x] **Entrega 5. Salas 9 a 12.** GARM-7, Impulso, final y escena de Varro. *Lista cuando cada fase se puede ganar sin recibir daño.*
 - [ ] **Entrega 6. Pulido.** Música, inglés, control, táctil y dificultad. *Lista cuando se termina de principio a fin en computador y teléfono.*
 
 ### Metas siguientes
@@ -82,7 +86,6 @@ Une *ferrum* (hierro, la industria), *feral* (los animales) y *Feralia*, la fies
 
 ## Preguntas abiertas
 
-- [ ] ¿Se aprovecha el arte de Rook exportado de Playground o se redibuja? Antes de publicar hay que revisar las condiciones de uso de esa herramienta.
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
 - [ ] ¿Conviene el Impulso a mitad del jefe o como premio al final?
 - [ ] ¿Qué nombre legal va en el aviso de derechos de autor?
@@ -115,6 +118,11 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 ### 2026-12-23
 
+- Primera versión jugable del prólogo: 12 salas, 5 tipos de enemigo, GARM-7 en tres fases y la escena de Varro.
+- Todo el arte se genera con `tools/art`; toda la música y los efectos, con Web Audio.
+- Textos en español e inglés, mapa, guardado, control, botones táctiles y modo asistido.
+- Un bot juega el prólogo completo en cada prueba.
+- Pendiente: controles reasignables, velocidad de texto y releer diálogos.
 - Se publica el repositorio en GitHub.
 - Subtítulo definitivo: «Nadie ascendió».
 - Ferralia pasa a ser el nombre del planeta; la fiesta se llama Noche de los Faroles.

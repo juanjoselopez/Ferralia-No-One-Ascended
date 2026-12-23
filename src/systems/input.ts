@@ -1,0 +1,101 @@
+/**
+ * Une teclado, control y botones táctiles en acciones.
+ * Escucha al navegador directamente para no perder pulsaciones más cortas que un cuadro.
+ */
+export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'attack' | 'shoot' | 'dash' | 'interact' | 'map' | 'pause';
+
+const KEYS: Record<string, Action[]> = {
+  ArrowLeft: ['left'], KeyA: ['left'],
+  ArrowRight: ['right'], KeyD: ['right'],
+  ArrowUp: ['up'], KeyW: ['up'],
+  ArrowDown: ['down'], KeyS: ['down'],
+  Space: ['jump'], KeyZ: ['jump'],
+  KeyX: ['attack'], KeyJ: ['attack'],
+  KeyC: ['shoot'], KeyK: ['shoot'],
+  ShiftLeft: ['dash'], ShiftRight: ['dash'], KeyL: ['dash'],
+  Enter: ['interact'], KeyE: ['interact'],
+  KeyM: ['map'], Escape: ['pause'], KeyP: ['pause'],
+};
+
+/** Índices del mapeo estándar de controles. */
+const PAD: Record<number, Action> = {
+  0: 'jump', 1: 'shoot', 2: 'attack', 3: 'interact', 5: 'dash', 7: 'dash', 8: 'map', 9: 'pause',
+  12: 'up', 13: 'down', 14: 'left', 15: 'right',
+};
+const STICK_DEADZONE = 0.4;
+
+export type Device = 'keyboard' | 'gamepad' | 'touch';
+
+class Input {
+  device: Device = 'keyboard';
+  private readonly held = new Set<string>();
+  private readonly touched = new Set<Action>();
+  private readonly queued = new Set<Action>();
+  private now = new Set<Action>();
+  private before = new Set<Action>();
+  private listening = false;
+
+  start(): void {
+    if (this.listening) return;
+    this.listening = true;
+    addEventListener('keydown', (event) => {
+      const actions = KEYS[event.code];
+      if (!actions) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      this.device = 'keyboard';
+      this.held.add(event.code);
+      actions.forEach((action) => this.queued.add(action));
+    });
+    addEventListener('keyup', (event) => this.held.delete(event.code));
+    addEventListener('blur', () => {
+      this.held.clear();
+      this.touched.clear();
+    });
+  }
+
+  touch(action: Action, down: boolean): void {
+    this.device = 'touch';
+    if (down) {
+      this.touched.add(action);
+      this.queued.add(action);
+    } else {
+      this.touched.delete(action);
+    }
+  }
+
+  /** Se llama una vez por cuadro, antes de actualizar las escenas. */
+  poll(): void {
+    this.before = this.now;
+    this.now = new Set([...this.touched, ...this.queued]);
+    this.queued.clear();
+    for (const code of this.held) KEYS[code]?.forEach((action) => this.now.add(action));
+    this.readGamepad();
+  }
+
+  down(action: Action): boolean {
+    return this.now.has(action);
+  }
+
+  pressed(action: Action): boolean {
+    return this.now.has(action) && !this.before.has(action);
+  }
+
+  private readGamepad(): void {
+    const pad = navigator.getGamepads?.().find((candidate) => candidate?.connected);
+    if (!pad) return;
+    const size = this.now.size;
+    pad.buttons.forEach((button, i) => {
+      const action = PAD[i];
+      if (action && button.pressed) this.now.add(action);
+    });
+    const [x = 0, y = 0] = pad.axes;
+    if (x < -STICK_DEADZONE) this.now.add('left');
+    if (x > STICK_DEADZONE) this.now.add('right');
+    if (y < -STICK_DEADZONE) this.now.add('up');
+    if (y > STICK_DEADZONE) this.now.add('down');
+    if (this.now.size > size) this.device = 'gamepad';
+  }
+}
+
+export const input = new Input();

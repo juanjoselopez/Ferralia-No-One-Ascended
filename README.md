@@ -4,7 +4,30 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** planificación terminada. El primer objetivo es un prólogo jugable en el navegador.
+> **Estado:** prólogo jugable, primera versión.
+
+![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
+
+## Jugar
+
+Requiere [Node.js](https://nodejs.org) 22 o superior.
+
+```bash
+npm install
+npm run dev      # abre el juego en modo desarrollo
+npm run build    # genera dist/index.html, un solo archivo que se abre con doble clic
+npm test         # un bot juega el prólogo completo (necesita Chrome)
+npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
+```
+
+| Acción | Tecla |
+| --- | --- |
+| Moverse | Flechas o WASD |
+| Saltar | Z o Espacio |
+| Golpear / disparar | X / C, con arriba para apuntar alto |
+| Impulso | Shift |
+| Hablar o usar | Enter o E |
+| Mapa / pausa | M / Esc |
 
 ## Documentación
 
@@ -21,5 +44,7 @@ Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las r
 - **Título «Ferralia» y logotipo:** derechos reservados. Las obras derivadas deben usar otro nombre.
 
 Puedes verlo, aprender de él, modificarlo y compartirlo sin fines comerciales y dando crédito. Para cualquier uso comercial, pide permiso al autor.
+
+Phaser y la tipografía Jersey 10 conservan sus propias licencias: ver [TERCEROS.md](TERCEROS.md).
 
 Idea original y dirección creativa: [juanjoselopez](https://github.com/juanjoselopez).

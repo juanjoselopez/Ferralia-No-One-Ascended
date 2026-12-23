@@ -1,0 +1,186 @@
+/** Convierte la definición de una sala en baldosas, objetos y fondos. */
+import * as Phaser from 'phaser';
+import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
+import { ATLAS, TILES } from '../core/assets';
+import { listen } from '../core/listen';
+import type { RoomDef, Theme } from '../core/types';
+import type { Effects } from './effects';
+
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, maker: 3 };
+/** Disposición de tiles.png: ver tools/art/world.py. */
+const SHEET_COLUMNS = 24;
+const FILL_START = 16;
+const FILL_COUNT = 4;
+const PLATFORM_START = 20;
+const SPIKE_TILE = 23;
+
+export interface Lantern {
+  image: Phaser.GameObjects.Image;
+  glow: Phaser.GameObjects.Image;
+}
+
+export class Room {
+  readonly widthPx: number;
+  readonly heightPx: number;
+  readonly solidLayer: Phaser.Tilemaps.TilemapLayer;
+  readonly platformLayer: Phaser.Tilemaps.TilemapLayer;
+  readonly lanterns: Lantern[] = [];
+  private readonly solid: boolean[][];
+  private readonly platform = new Set<string>();
+  private readonly spikes = new Set<string>();
+
+  constructor(private readonly scene: Phaser.Scene, readonly def: RoomDef, fx: Effects) {
+    this.widthPx = def.width * TILE;
+    this.heightPx = def.height * TILE;
+    this.solid = this.buildSolid();
+    this.drawBackdrop();
+    this.solidLayer = this.layer(this.solidTiles());
+    this.solidLayer.setCollisionByExclusion([-1]);
+    this.platformLayer = this.layer(this.platformTiles());
+    // Las plataformas solo chocan al caer sobre ellas.
+    this.platformLayer.forEachTile((tile) => {
+      const strip = (tile.index % SHEET_COLUMNS) - PLATFORM_START;
+      if (strip >= 0 && strip < 3) tile.setCollision(false, false, true, false);
+    });
+    this.drawProps();
+    this.drawLanterns(fx);
+  }
+
+  private buildSolid(): boolean[][] {
+    const { width, height, solids, carve = [] } = this.def;
+    const grid = Array.from({ length: height }, () => Array<boolean>(width).fill(false));
+    const paint = (rects: RoomDef['solids'], value: boolean) => {
+      for (const [x, y, w, h] of rects) {
+        for (let row = y; row < Math.min(y + h, height); row++) grid[row]?.fill(value, x, Math.min(x + w, width));
+      }
+    };
+    paint(solids, true);
+    paint(carve, false);
+    return grid;
+  }
+
+  private cell(col: number, row: number): boolean {
+    // Fuera de la sala cuenta como sólido para que los bordes no se dibujen.
+    const line = this.solid[Math.min(Math.max(row, 0), this.def.height - 1)];
+    return line?.[Math.min(Math.max(col, 0), this.def.width - 1)] ?? false;
+  }
+
+  private solidTiles(): number[][] {
+    const base = THEME_ROW[this.def.theme] * SHEET_COLUMNS;
+    return this.solid.map((line, row) =>
+      line.map((filled, col) => {
+        if (!filled) return -1;
+        const mask =
+          Number(!this.cell(col, row - 1)) + Number(!this.cell(col + 1, row)) * 2 +
+          Number(!this.cell(col, row + 1)) * 4 + Number(!this.cell(col - 1, row)) * 8;
+        return base + (mask || FILL_START + ((col * 7 + row * 13) % FILL_COUNT));
+      }),
+    );
+  }
+
+  private platformTiles(): number[][] {
+    const { width, height, platforms = [], spikes = [], theme } = this.def;
+    const base = THEME_ROW[theme] * SHEET_COLUMNS;
+    const grid = Array.from({ length: height }, () => Array<number>(width).fill(-1));
+    for (const [x, y, w] of platforms) {
+      for (let i = 0; i < w; i++) {
+        const line = grid[y];
+        if (line) line[x + i] = base + PLATFORM_START + (i === 0 ? 0 : i === w - 1 ? 2 : 1);
+        this.platform.add(`${x + i},${y}`);
+      }
+    }
+    for (const [x, y, w] of spikes) {
+      for (let i = 0; i < w; i++) {
+        const line = grid[y];
+        if (line) line[x + i] = base + SPIKE_TILE;
+        this.spikes.add(`${x + i},${y}`);
+      }
+    }
+    return grid;
+  }
+
+  private layer(data: number[][]): Phaser.Tilemaps.TilemapLayer {
+    const map = this.scene.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    const tileset = map.addTilesetImage(TILES, TILES, TILE, TILE, 0, 0);
+    const layer = tileset && map.createLayer(0, tileset, 0, 0);
+    if (!layer) throw new Error(`No se pudo dibujar la sala ${this.def.id}`);
+    layer.setDepth(DEPTH.tiles);
+    const { ambient } = this.def;
+    if (ambient) layer.forEachTile((tile) => { tile.tint = ambient; });
+    return layer as Phaser.Tilemaps.TilemapLayer;
+  }
+
+  /** Tres capas que se mueven a distinta velocidad. */
+  private drawBackdrop(): void {
+    const { backdrop } = this.def;
+    const travelY = Math.max(0, this.heightPx - VIEW_H);
+    this.scene.add.image(0, 0, `${backdrop}-sky`).setOrigin(0).setScrollFactor(0).setDepth(DEPTH.backdrop);
+    [['far', 0.18], ['near', 0.42]].forEach(([name, factor], i) => {
+      const strip = this.scene.add
+        .tileSprite(0, 0, VIEW_W, VIEW_H, `${backdrop}-${name}`)
+        .setOrigin(0)
+        .setScrollFactor(0)
+        .setDepth(DEPTH.backdrop + 1 + i);
+      listen(this.scene, Phaser.Scenes.Events.PRE_RENDER, () => {
+        const camera = this.scene.cameras.main;
+        strip.tilePositionX = Math.round(camera.scrollX * Number(factor));
+        strip.y = Math.round((travelY - camera.scrollY) * Number(factor) * 0.3);
+      });
+    });
+  }
+
+  private drawProps(): void {
+    for (const prop of this.def.props ?? []) {
+      const image = this.scene.add
+        .image(Math.round(prop.x * TILE), Math.round(prop.y * TILE) + 1, ATLAS, prop.frame)
+        .setOrigin(0.5, 1)
+        .setFlipX(prop.flip ?? false)
+        .setAlpha(prop.alpha ?? 1)
+        .setDepth(prop.front ? DEPTH.front : DEPTH.prop);
+      if (this.def.ambient) image.setTint(this.def.ambient);
+    }
+  }
+
+  /** Cuelga los faroles de un cable con comba. */
+  private drawLanterns(fx: Effects): void {
+    for (const [x1, x2, y, count] of this.def.lanterns ?? []) {
+      const point = (k: number) => ({ x: (x1 + (x2 - x1) * k) * TILE, y: y * TILE + Math.sin(k * Math.PI) * 20 });
+      const cable = this.scene.add.graphics().setDepth(DEPTH.prop + 1).lineStyle(1, 0x2a1e38);
+      cable.beginPath();
+      for (let i = 0; i <= 24; i++) {
+        const { x, y: py } = point(i / 24);
+        if (i) cable.lineTo(x, py);
+        else cable.moveTo(x, py);
+      }
+      cable.strokePath();
+      for (let i = 0; i < count; i++) {
+        const { x, y: py } = point((i + 0.5) / count);
+        const image = this.scene.add.image(x, py - 1, ATLAS, 'prop/lantern/on').setOrigin(0.5, 0).setDepth(DEPTH.prop + 2);
+        const glow = fx.glow(x, py + 14, 0.75).setDepth(DEPTH.prop + 3);
+        this.scene.tweens.add({ targets: image, angle: { from: -3, to: 3 }, duration: 1500 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        this.scene.tweens.add({ targets: glow, alpha: { from: 0.36, to: 0.5 }, duration: 900 + i * 90, yoyo: true, repeat: -1 });
+        this.lanterns.push({ image, glow });
+      }
+    }
+  }
+
+  // ----------------------------------------------------------- consultas
+
+  isSolid(x: number, y: number): boolean {
+    return this.cell(Math.floor(x / TILE), Math.floor(y / TILE));
+  }
+
+  isPlatform(x: number, y: number): boolean {
+    return this.platform.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`);
+  }
+
+  isSpike(x: number, y: number): boolean {
+    return this.spikes.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`);
+  }
+
+  /** Altura del primer suelo debajo de un punto. */
+  floorBelow(x: number, y: number): number {
+    for (let row = Math.floor(y / TILE); row < this.def.height; row++) if (this.cell(Math.floor(x / TILE), row)) return row * TILE;
+    return this.heightPx;
+  }
+}

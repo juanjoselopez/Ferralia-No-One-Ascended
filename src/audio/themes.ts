@@ -1,0 +1,99 @@
+/**
+ * Partituras. Cada pista es una lista de pasos: «A4» es una nota, «A3+C4» un acorde y «.» un silencio.
+ * El tema de la fiesta y el de la Cámara Hacedora comparten melodía a propósito:
+ * más adelante se descubre que era un canto fúnebre.
+ */
+import type { MusicId } from '../core/types';
+
+export interface Track {
+  wave: OscillatorType | 'drum';
+  gain: number;
+  /** Duración de cada nota en segundos. */
+  length: number;
+  attack?: number;
+  notes: string[];
+}
+
+export interface Theme {
+  stepS: number;
+  tracks: Track[];
+}
+
+const seq = (text: string): string[] => text.trim().split(/[\s|]+/);
+const times = (text: string, n: number): string => Array.from({ length: n }, () => text).join(' ');
+
+const FESTIVAL_MELODY = seq(`
+  E5 . G5 . A5 . | G5 . E5 . C5 . | D5 . E5 . D5 . | C5 . A4 . . . |
+  A4 . C5 . E5 . | D5 . C5 . A4 . | G4 . A4 . C5 . | D5 . . . . . |
+  E5 . G5 . A5 . | C6 . A5 . G5 . | E5 . D5 . C5 . | A4 . C5 . . . |
+  D5 . E5 . G5 . | E5 . C5 . A4 . | C5 . D5 . B4 . | A4 . . . . . `);
+const FESTIVAL_BASS = seq(`
+  A2 . . . . . | C3 . . . . . | G2 . . . . . | A2 . . . . . | F2 . . . . . | D3 . . . . . | C3 . . . . . | G2 . . . . . |
+  A2 . . . . . | F2 . . . . . | C3 . . . . . | F2 . . . . . | G2 . . . . . | C3 . . . . . | E2 . . . . . | A2 . . . . . `);
+
+export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
+  dump: {
+    stepS: 0.21,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.7, notes: seq(`
+        A3 E4 A4 C5 B4 A4 E4 C4 | F3 C4 F4 A4 G4 F4 C4 A3 | C4 G4 C5 E5 D5 C5 G4 E4 | G3 D4 G4 B4 A4 G4 D4 B3`) },
+      { wave: 'sine', gain: 0.2, length: 1.6, attack: 0.06, notes: seq(`
+        . . . . E5 . . . | . . D5 . C5 . . . | . . . . G5 . . . | E5 . D5 . B4 . . . |
+        . . . . A5 . . . | . . G5 . F5 . . . | E5 . . . . . D5 . | . . B4 . . . . .`) },
+      { wave: 'sawtooth', gain: 0.045, length: 1.7, attack: 0.3, notes: seq(`
+        A2+E3 . . . . . . . | F2+C3 . . . . . . . | C3+G3 . . . . . . . | G2+D3 . . . . . . .`) },
+    ],
+  },
+  festival: {
+    stepS: 0.14,
+    tracks: [
+      { wave: 'square', gain: 0.075, length: 0.26, notes: FESTIVAL_MELODY },
+      { wave: 'triangle', gain: 0.28, length: 0.34, notes: FESTIVAL_BASS },
+      { wave: 'triangle', gain: 0.1, length: 0.16, notes: seq(`
+        . . C4+E4 . C4+E4 . | . . C4+G4 . C4+G4 . | . . B3+D4 . B3+D4 . | . . C4+E4 . C4+E4 . |
+        . . A3+C4 . A3+C4 . | . . A3+D4 . A3+D4 . | . . C4+E4 . C4+E4 . | . . B3+D4 . B3+D4 .`) },
+      { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . h . h . | k . h . s .') },
+    ],
+  },
+  chase: {
+    stepS: 0.11,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.1, length: 0.12, notes: seq(
+        `${times('E2 E2 E3 E2 G2 E2 D3 E2', 2)} | ${times('C2 C2 C3 C2 E2 C2 B2 C2', 1)} | ${times('D2 D2 D3 D2 F#2 D2 A2 B2', 1)}`) },
+      { wave: 'square', gain: 0.065, length: 0.2, notes: seq(`
+        E5 . . B4 . . G4 . | A4 . B4 . D5 . B4 . | E5 . . G5 . . F#5 . | D5 . B4 . A4 . F#4 . |
+        G4 . . B4 . . E5 . | F#5 . G5 . F#5 . D5 . | C5 . . E5 . . G5 . | F#5 . D5 . B4 . . .`) },
+      { wave: 'drum', gain: 0.45, length: 0.1, notes: seq('k . h . s . h k | . k h . s . h h') },
+    ],
+  },
+  boss: {
+    stepS: 0.1,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.12, length: 0.13, notes: seq(
+        `${times('D2 D2 . D2 D2 . F2 D2', 2)} ${times('A#1 A#1 . A#1 A#1 . D2 A#1', 1)} ${times('C2 C2 . C2 C2 . E2 G2', 1)}`) },
+      { wave: 'square', gain: 0.07, length: 0.24, notes: seq(`
+        D5 . . . F5 . E5 . | D5 . A4 . . . . . | D5 . . . F5 . G5 . | A5 . G5 . F5 . E5 . |
+        A#4 . . . D5 . F5 . | E5 . D5 . . . . . | C5 . . . E5 . G5 . | F5 . E5 . C5 . C#5 .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 0.8, attack: 0.05, notes: seq(`
+        D4+A4 . . . . . . . | D4+A4 . . . . . . . | A#3+F4 . . . . . . . | C4+G4 . . . . . . .`) },
+      { wave: 'drum', gain: 0.55, length: 0.1, notes: seq('k . h k s . h . | k k h . s . h s') },
+    ],
+  },
+  miri: {
+    stepS: 0.27,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 1.3, notes: seq(`
+        G4 . C5 . E5 . D5 . | C5 . . . B4 . C5 . | A4 . C5 . F5 . E5 . | D5 . . . . . . . |
+        E5 . G5 . C6 . B5 . | A5 . . . G5 . E5 . | F5 . E5 . D5 . B4 . | C5 . . . . . . .`) },
+      { wave: 'sine', gain: 0.2, length: 1.1, notes: seq(`
+        C3 G3 E4 G3 C3 G3 E4 G3 | A2 E3 C4 E3 A2 E3 C4 E3 | F2 C3 A3 C3 F2 C3 A3 C3 | G2 D3 B3 D3 G2 D3 B3 D3`) },
+    ],
+  },
+  chamber: {
+    stepS: 0.36,
+    tracks: [
+      { wave: 'sine', gain: 0.22, length: 2.2, attack: 0.04, notes: FESTIVAL_MELODY },
+      { wave: 'sine', gain: 0.2, length: 2.6, attack: 0.2, notes: FESTIVAL_BASS },
+    ],
+  },
+};

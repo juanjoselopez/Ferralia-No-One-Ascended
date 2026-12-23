@@ -1,0 +1,309 @@
+"""Personajes: un esqueleto común con rasgos por especie y vestuario."""
+from dataclasses import dataclass, field
+from math import cos, pi, sin
+
+from pixel import Canvas, cap, ell, poly
+
+W, H = 72, 64
+CX, FLOOR = 34, 61
+
+
+@dataclass
+class Look:
+    fur: str
+    belly: str
+    coat: str
+    pants: str = "#4A4A3C"
+    boots: str = "#5A3A2C"
+    eye: str = "#2A1A20"
+    ears: str = "pointy"        # pointy, long, round, horns, none
+    ear_inner: str = "#E8A48C"
+    muzzle: float = 5
+    tail: str = "none"          # fluffy, cat, none
+    hair: str = ""
+    hood: bool = False
+    goggles: bool = False
+    scarf: str = ""
+    gauntlet: bool = False
+    satchel: bool = False
+    shell: bool = False
+    hat: str = ""
+    mask: str = ""
+    trim: str = ""
+    coat_len: float = 9
+    bulk: float = 0
+    scale: float = 1.0
+
+
+@dataclass
+class Pose:
+    bob: float = 0
+    lean: float = 0
+    legs: tuple = ((0.1, 0.0), (-0.1, 0.0))   # (cadera, rodilla): delantera y trasera
+    arm: float = 0.25                          # ángulo del brazo delantero; 0 = colgando
+    elbow: float = 0.3
+    back_arm: float = -0.25
+    tail: float = 0
+    flare: float = 0
+    tool: float | None = None                  # ángulo de la llave de chatarra
+    glow: bool = False
+    crouch: float = 0
+    blink: bool = False
+    ears: float = 0
+
+
+def leg_points(hx, hy, hip, knee, thigh=6.0, shin=6.5):
+    kx, ky = hx + sin(hip) * thigh, hy + cos(hip) * thigh
+    low = hip - knee
+    return kx, ky, kx + sin(low) * shin, ky + cos(low) * shin
+
+
+def draw_leg(c, look, hx, hy, angles, back):
+    kx, ky, fx, fy = leg_points(hx, hy, *angles)
+    fy = min(fy, FLOOR - 2)
+    c.part([cap(hx, hy, kx, ky, 3.2, 2.6), cap(kx, ky, fx, fy - 1, 2.6, 2.1)], look.pants, light=0)
+    c.part([cap(kx + (fx - kx) * .55, ky + (fy - ky) * .55, fx, fy, 2.2), cap(fx, fy, fx + 3, fy + .4, 2.0, 1.6)],
+           look.boots, light=0 if back else 1)
+
+
+def draw_tail(c, look, x, y, swing):
+    if look.tail == "fluffy":
+        mid = (x - 9, y + 1 + swing * 2)
+        tip = (x - 16, y - 9 + swing * 5)
+        c.part([cap(x, y, *mid, 2.5, 4.6), cap(*mid, *tip, 4.8, 1.2)], look.fur)
+        c.part([cap(mid[0] - 4, mid[1] - 3, *tip, 4.0, 1.0)], look.belly, line=0)
+    elif look.tail == "cat":
+        mid = (x - 8, y + 3 + swing * 2)
+        tip = (x - 14, y - 6 + swing * 5)
+        c.part([cap(x, y, *mid, 1.6, 1.7), cap(*mid, *tip, 1.7, 1.5)], look.fur, light=0)
+
+
+def draw_ear(c, look, x, y, side, droop):
+    if look.ears in ("pointy", "long"):
+        tall = 15 if look.ears == "long" else 9.5
+        wide = 4 if look.ears == "long" else 3.4
+        lean = -2.2 * side - droop * 3
+        color = look.fur
+        c.part([poly((x - wide, y + 3), (x + lean, y - tall), (x + wide, y + 3))], color, shade=1)
+        c.flat([poly((x - wide * .35, y + 2), (x + lean * .9, y - tall * .68), (x + wide * .55, y + 2))], look.ear_inner)
+    elif look.ears == "round":
+        c.part([ell(x, y - 3, 3.4)], look.fur)
+        c.flat([ell(x + .3, y - 2.6, 1.6)], look.ear_inner)
+    elif look.ears == "horns":
+        c.part([cap(x, y, x - 5, y - 6, 2.2, 1.6), cap(x - 5, y - 6, x - 8, y - 3, 1.6, .8)], "#C9B892")
+
+
+def draw_head(c, look, x, y, pose):
+    """Cabeza en tres cuartos mirando a la derecha; (x, y) es su centro."""
+    draw_ear(c, look, x + 4.5, y - 7, 1, pose.ears)
+    if look.hair:
+        c.part([ell(x - 3, y, 9, 9.5), cap(x - 8, y + 4, x - 10 - pose.flare, y + 11, 3.6, 2.2),
+                cap(x - 4, y + 5, x - 5 - pose.flare * .6, y + 13, 3.4, 2)], look.hair)
+    head = [ell(x, y, 8.6, 8.4), cap(x + 4, y + 2.6, x + 5 + look.muzzle, y + 3.4, 4.6, 2.3)]
+    c.part(head, look.fur)
+    c.part([cap(x + 5, y + 4.6, x + 5 + look.muzzle, y + 4.4, 2.8, 1.7)], look.belly, light=0, line=0, shade=1)
+    if look.hood:
+        c.part([ell(x - 2.2, y - 1, 9.4, 9.6), poly((x - 10, y), (x - 9, y + 11), (x + 1, y + 9), (x + 1, y - 9))],
+               look.coat, clip=~c.mask([ell(x + 6.6, y + 2, 8, 7)]))
+    if look.hair:
+        c.part([poly((x - 9, y - 3), (x - 5, y - 10), (x + 4, y - 9.4), (x + 8.5, y - 4), (x + 3, y - 5.4), (x - 2, y - 2),
+                     (x - 4, y + 5), (x - 9, y + 6))], look.hair, shade=1)
+    draw_ear(c, look, x - 3.2, y - 7, 1, pose.ears)
+    if look.hat:
+        c.part([poly((x - 8, y - 6), (x - 6, y - 13), (x + 6, y - 13), (x + 7.5, y - 6))], look.hat)
+        c.part([cap(x - 11, y - 5.6, x + 12, y - 5.6, 1.3)], look.hat, shade=1)
+    if look.mask:
+        c.part([poly((x - 1, y - 5), (x + 8, y - 4), (x + 7 + look.muzzle, y + 3), (x + 4, y + 8), (x - 1, y + 5))], look.mask)
+    if look.scarf:
+        c.part([poly((x + 1, y + 1.6), (x + 9, y + .6), (x + 7 + look.muzzle, y + 2.4), (x + 6 + look.muzzle, y + 6),
+                     (x + 5, y + 10), (x - 5, y + 9.5), (x - 4, y + 5))], look.scarf)
+        c.part([cap(x - 7, y + 9, x + 5, y + 10, 2.7)], look.scarf)
+        c.part([cap(x - 7, y + 9.5, x - 13 - pose.flare, y + 11 - pose.flare * .8, 1.9, 1.2)], look.scarf, shade=1)
+    else:
+        nx = x + 6.6 + look.muzzle
+        c.dot(nx - 1, y + 1.6, "#2A1A20", 2, 2)
+        c.dot(nx - 3, y + 5.6, "#6A3A3A", 2, 1)
+    # Ojo: dos pixeles de alto con brillo, legible a tamaño real.
+    ex, ey = x + 5, y - 1.6
+    if pose.blink:
+        c.dot(ex - 1, ey + 1, "#2A1A20", 3, 1)
+    elif not look.mask:
+        c.dot(ex - 1, ey - 1, "#FFF4E0", 3, 4)
+        c.dot(ex, ey - 1, look.eye, 2, 4)
+        c.dot(ex, ey - 2, "#2A1A20", 3, 1)
+        c.dot(ex, ey, "#1A1228", 1, 2)
+        c.dot(ex + 1, ey - 1, "#FFFFFF", 1, 1)
+    else:
+        c.dot(ex - 1, ey, "#FFE9A8", 4, 1)
+    if look.goggles:
+        c.part([cap(x - 9, y - 4.4, x + 6, y - 7.6, 1.1)], "#5A3A2C", shade=1, light=0)
+        for gx, gy in ((x + 6.4, y - 7.4), (x + 1.6, y - 6.8)):
+            c.part([ell(gx, gy, 3)], "#B8863B", shade=1)
+            c.flat([ell(gx, gy, 1.7)], "#F2B84B")
+            c.dot(gx, gy - 1, "#FFF0C0")
+
+
+def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
+    ex, ey = sx + sin(angle) * 5.4, sy + cos(angle) * 5.4
+    low = angle + elbow
+    hx, hy = ex + sin(low) * 5.6, ey + cos(low) * 5.6
+    if front and pose.tool is not None:
+        t = pose.tool
+        bx, by = hx + sin(t) * 13, hy + cos(t) * 13
+        c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
+        c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
+    c.part([cap(sx, sy, ex, ey, 2.9, 2.6)], look.coat, light=1 if front else 0)
+    if front and look.gauntlet:
+        c.part([cap(ex, ey, hx, hy, 3.2, 3.4)], "#6A4636")
+        c.part([ell(hx, hy, 3.1)], "#B8863B", shade=1)
+        c.part([cap(hx + sin(low) * 2.4, hy + cos(low) * 2.4, hx + sin(low) * 3.6, hy + cos(low) * 3.6, 1.9)],
+               "#BFFFF0" if pose.glow else "#4FC7B4", shade=0 if pose.glow else 1)
+    else:
+        c.part([cap(ex, ey, hx, hy, 2.6, 2.3)], look.coat, light=0)
+        c.part([ell(hx, hy, 2.1)], look.fur, shade=1, light=0)
+
+
+def draw_person(look: Look, pose: Pose) -> Canvas:
+    c = Canvas(W, H)
+    drop = pose.bob + pose.crouch
+    hip = (CX, FLOOR - 13 + drop)
+    neck = (CX + 1.5 + pose.lean * 5, hip[1] - 11 + abs(pose.lean))
+    head = (neck[0] + 2 + pose.lean * 3, neck[1] - 8)
+    legs = pose.legs
+    if pose.crouch:
+        bend = pose.crouch / 9
+        legs = ((1.1 * bend + .1, 2.0 * bend), (.5 * bend - .1, 2.1 * bend))
+    draw_tail(c, look, hip[0] - 4, hip[1] - 1, pose.tail)
+    draw_arm(c, look, neck[0] - 1, neck[1] + 4, pose.back_arm, .35, False, pose)
+    draw_leg(c, look, hip[0] - 1.5, hip[1], legs[1], True)
+    draw_leg(c, look, hip[0] + 1.8, hip[1], legs[0], False)
+    if look.shell:
+        c.part([ell(hip[0] - 5, neck[1] + 7, 8.5, 10)], "#6B7A4A")
+        c.part([ell(hip[0] - 7, neck[1] + 6, 4, 5)], "#8A9A5C", shade=1, line=.3)
+    b, f, tail_len = look.bulk, pose.flare, look.coat_len
+    c.part([poly((neck[0] - 4.5 - b, neck[1] + 1), (neck[0] + 4 + b, neck[1] + 1), (hip[0] + 5.5 + b, hip[1] - 2),
+                 (hip[0] + 6 + b * .7, hip[1] + tail_len - 3), (hip[0] + 1, hip[1] + tail_len - 2),
+                 (hip[0] - 8 - b - f * 2, hip[1] + tail_len - f * 1.4), (hip[0] - 6 - b, hip[1] - 2))], look.coat)
+    if look.trim:
+        c.flat([cap(neck[0] + 3, neck[1] + 3, hip[0] + 4 + b, hip[1] + tail_len - 4, .8)], look.trim)
+    if look.scarf and look.hood:   # Parches del abrigo de Rook
+        c.part([poly((hip[0] - 5, hip[1] + 1), (hip[0] - 1, hip[1]), (hip[0], hip[1] + 4), (hip[0] - 4, hip[1] + 5))],
+               "#8A6250", shade=1, light=0, line=.4)
+    c.part([cap(hip[0] - 5 - b, hip[1] - 2, hip[0] + 5 + b, hip[1] - 2, 1.1)], "#5A3A2C", shade=1, light=0, line=0)
+    if look.satchel:
+        c.flat([cap(neck[0] + 3, neck[1] + 2, hip[0] - 5, hip[1], .7)], "#5A3420")
+        c.part([poly((hip[0] - 9, hip[1] - 2), (hip[0] - 2, hip[1] - 2), (hip[0] - 2, hip[1] + 5), (hip[0] - 9, hip[1] + 5))],
+               "#8A5A34")
+        c.dot(hip[0] + 3, hip[1], "#3FE0A0", 2, 2)
+    draw_head(c, look, *head, pose)
+    if look.trim and not look.scarf:
+        c.part([cap(neck[0] - 3, neck[1] + 1.6, neck[0] + 4.5, neck[1] + 1.6, 1.5)], look.coat, shade=1)
+        c.dot(neck[0] + 3, neck[1] + 1, look.trim, 3, 2)
+    draw_arm(c, look, neck[0] - .5, neck[1] + 4.5, pose.arm, pose.elbow, True, pose)
+    return c.outline()
+
+
+# ------------------------------------------------------------------ poses
+
+def cycle(n):
+    return [i / n * 2 * pi for i in range(n)]
+
+
+def idle(extra=None):
+    frames = []
+    for i, p in enumerate(cycle(6)):
+        frames.append(Pose(bob=.5 - .5 * cos(p), tail=.35 * sin(p), arm=.2 + .05 * sin(p), flare=.4 + .4 * sin(p),
+                           blink=i == 5, **(extra or {})))
+    return frames
+
+
+def run(arm=None, elbow=.9):
+    frames = []
+    for p in cycle(8):
+        front, back = sin(p), sin(p + pi)
+        bend = lambda q: .35 + .95 * max(0, cos(q))
+        frames.append(Pose(
+            bob=-1.2 * abs(sin(p)) + .6, lean=.55,
+            legs=((front * .95, bend(p)), (back * .95, bend(p + pi))),
+            arm=-front * .95 if arm is None else arm, elbow=elbow if arm is None else 0,
+            back_arm=front * .9, tail=.3 + .35 * sin(2 * p), flare=2 + .8 * sin(2 * p), ears=.5))
+    return frames
+
+
+JUMP = [Pose(bob=-1, lean=.2, legs=((.9, 1.3), (-.35, .5)), arm=-.6, elbow=.8, tail=1.2, flare=.4, ears=.3)]
+FALL = [Pose(bob=-1, legs=((.45, .7), (-.6, .4)), arm=1.9, elbow=.4, back_arm=-1.6, tail=-1, flare=2.6, ears=-.6)]
+DASH = [Pose(bob=2, lean=1.5, legs=((-.9, .3), (-1.3, .4)), arm=1.5, elbow=.1, back_arm=-1.4, tail=.8, flare=4, glow=True, ears=1.2)]
+HURT = [Pose(bob=0, lean=-1.1, legs=((.7, .3), (.1, .3)), arm=2.0, elbow=.3, back_arm=1.4, tail=1.2, flare=-.5, blink=True, ears=1)]
+SLASH = [
+    Pose(lean=-.4, legs=((.4, .3), (-.4, .2)), arm=3.6, elbow=.5, tool=3.9, flare=.6),
+    Pose(lean=.7, legs=((.7, .5), (-.6, .2)), arm=1.9, elbow=.1, tool=1.9, flare=2),
+    Pose(lean=.8, legs=((.75, .5), (-.65, .2)), arm=1.1, elbow=.1, tool=.9, flare=2.2),
+    Pose(lean=.5, legs=((.6, .4), (-.5, .2)), arm=.5, elbow=.2, tool=.2, flare=1.2),
+]
+UPSLASH = [
+    Pose(bob=1.5, legs=((.3, .5), (-.3, .4)), arm=.8, elbow=.4, tool=1.2),
+    Pose(bob=-.5, legs=((.2, .1), (-.3, .1)), arm=2.6, elbow=.2, tool=2.8, flare=1),
+    Pose(bob=-.5, legs=((.2, .1), (-.3, .1)), arm=3.3, elbow=.2, tool=3.6, flare=1),
+]
+SHOOT = [Pose(legs=((.35, .2), (-.35, .1)), arm=1.57, elbow=0, glow=g, flare=f, lean=l) for g, f, l in ((True, 1.4, -.25), (False, .6, 0))]
+AIRSHOOT = [Pose(bob=-1, legs=((.7, 1.0), (-.4, .5)), arm=1.57, elbow=0, glow=True, tail=.6, flare=1.4)]
+SHOOTUP = [Pose(legs=((.3, .2), (-.3, .1)), arm=3.05, elbow=0, glow=g, flare=1) for g in (True, False)]
+KNEEL = [Pose(crouch=5, arm=.7, elbow=.6, bob=b, tail=-.6) for b in (0, .5)]
+SCARED = [Pose(crouch=5, arm=2.4, elbow=1.1, back_arm=2.3, tail=t, ears=1.4, blink=True) for t in (-.4, -.1)]
+HACK = [Pose(arm=1.2 + d, elbow=.5, back_arm=1.1 - d, lean=.25) for d in (0, .18)]
+THROW = [Pose(lean=-.5, arm=3.4, elbow=.4, legs=((.4, .2), (-.4, .2))), Pose(lean=.7, arm=1.3, elbow=0, legs=((.7, .4), (-.5, .1)), flare=1.5)]
+LEVER = [Pose(legs=((.5, .3), (-.5, .2)), arm=1.9, elbow=.7, tool=2.7 + d, ears=.8) for d in (0, .12)]
+
+# ------------------------------------------------------------- vestuario
+
+LOOKS = {
+    "rook": Look("#D9773A", "#F2D7B0", "#C4622D", pants="#5A5A3C", eye="#E8932E", tail="fluffy", hood=True, goggles=True,
+                 scarf="#4E8C88", gauntlet=True, muzzle=4.4, ear_inner="#F2C79A"),
+    "miri": Look("#F3E2C4", "#FFF6E4", "#7A2335", pants="#33283C", eye="#3FB57A", ear_inner="#EFA48E", tail="cat",
+                 hair="#A9552B", satchel=True, trim="#C9A04A", muzzle=2.2, coat_len=8.5),
+    "barnaby": Look("#8FA36A", "#C8CF9A", "#6A5A48", ears="none", shell=True, muzzle=3.4, bulk=1.2, eye="#5A4020", hat="#8A7048", coat_len=6),
+    "olmo": Look("#D8D0C0", "#F0EAD8", "#5C5A78", ears="horns", muzzle=5, trim="#D8B860", coat_len=12, eye="#8A6A20"),
+    "lia": Look("#E08A3C", "#FFE8C8", "#5C8AA0", ears="pointy", tail="fluffy", muzzle=2.6, eye="#3A6A8A", coat_len=6),
+    "neighbor": Look("#A88A78", "#D8C0A8", "#7A6A9A", ears="long", muzzle=2.4, coat_len=11, eye="#4A3050"),
+    "worker": Look("#7A6458", "#B8A088", "#4A6A7A", ears="round", muzzle=4, bulk=1.6, hat="#D8A03C", coat_len=5),
+    "traveler": Look("#8A8AA0", "#D0D0DC", "#8A6A3C", ears="pointy", muzzle=5.4, scarf="#A04A3C", coat_len=11, eye="#D0A030"),
+    "aldric": Look("#D8C4A0", "#F6ECD4", "#2E3A5C", ears="pointy", tail="cat", muzzle=2.6, trim="#D8B860", bulk=.8, coat_len=10, eye="#3FA57A", pants="#22283C"),
+    "varro": Look("#6A5648", "#A08C74", "#2A2432", ears="long", muzzle=6.4, trim="#A83A3A", coat_len=12, eye="#E0B030", pants="#1E1A26"),
+    "tallyman": Look("#5A5048", "#8A7C6C", "#3A3A44", ears="round", muzzle=5, mask="#E4DCC8", hat="#26242E", coat_len=11, trim="#E4DCC8", pants="#26242E"),
+}
+
+
+def people_frames() -> dict:
+    """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
+    sets = {
+        "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
+                 "hurt": HURT, "slash": SLASH, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP},
+        "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER},
+        "tallyman": {"idle": idle(), "run": run(), "throw": THROW, "hurt": HURT},
+    }
+    for name in LOOKS:
+        sets.setdefault(name, {"idle": idle()})
+    out = {}
+    for name, animations in sets.items():
+        for anim, poses in animations.items():
+            for i, pose in enumerate(poses):
+                image = draw_person(LOOKS[name], pose).image()
+                if name == "lia":   # Es una niña: misma figura, más pequeña.
+                    small = image.resize((W * 3 // 4, H * 3 // 4), 0)
+                    image = image.copy()
+                    image.paste((0, 0, 0, 0), (0, 0, W, H))
+                    image.paste(small, (W // 8, H - H * 3 // 4 - 1))
+                out[f"{name}/{anim}/{i}"] = image
+    return out
+
+
+if __name__ == "__main__":
+    from PIL import Image
+    frames = people_frames()
+    pick = [k for k in frames if k.startswith("rook/")] + [k for k in frames if k.startswith("miri/")] + \
+           [k for k in frames if k.endswith("idle/0")] + [k for k in frames if k.startswith("tallyman/throw")]
+    cols = 14
+    sheet = Image.new("RGBA", (cols * W, (len(pick) // cols + 1) * H), (92, 80, 110, 255))
+    for i, key in enumerate(pick):
+        sheet.alpha_composite(frames[key], (i % cols * W, i // cols * H))
+    sheet.resize((sheet.width * 2, sheet.height * 2), 0).save("/tmp/people.png")

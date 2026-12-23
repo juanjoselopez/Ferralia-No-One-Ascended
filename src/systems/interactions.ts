@@ -1,0 +1,104 @@
+/** Vecinos, objetos que se examinan, puertas y Faros de Señal. */
+import type * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { COLOR, DEPTH, TILE } from '../config/display';
+import { ATLAS, FONT } from '../core/assets';
+import { state } from '../core/state';
+import type { NpcDef } from '../core/types';
+import { t, type TextKey } from '../i18n';
+import type { GameScene } from '../scenes/game';
+import { PERSON_FEET } from '../entities/actor';
+import { input } from './input';
+
+export interface Interaction {
+  x: number;
+  y: number;
+  range: number;
+  label: TextKey;
+  run: () => void | Promise<void>;
+}
+
+const RANGE_PX = 22;
+
+export class Interactions {
+  readonly npcs = new Map<string, Phaser.GameObjects.Sprite>();
+  private readonly list: Interaction[] = [];
+  private readonly prompt: Phaser.GameObjects.BitmapText;
+  private beaconGlow?: Phaser.GameObjects.Image;
+
+  constructor(private readonly game: GameScene) {
+    this.prompt = game.add.bitmapText(0, 0, FONT, '', 20).setOrigin(0.5, 1).setDepth(DEPTH.light + 1).setTint(COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setVisible(false);
+    const { def } = game.room;
+    for (const npc of def.npcs ?? []) this.addNpc(npc);
+    for (const { x, y, talk } of def.examine ?? []) this.add({ x: x * TILE, y: y * TILE, range: 34, label: 'ui.look', run: () => game.talk(talk) });
+    for (const exit of def.exits) {
+      // Las puertas las abre la escena; aquí solo se muestra el aviso.
+      if (exit.door) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: 'ui.enter', run: () => undefined });
+    }
+    if (def.beacon) this.addBeacon(def.beacon.x, def.beacon.y, def.beacon.spawn);
+  }
+
+  add(interaction: Interaction): Interaction {
+    this.list.push(interaction);
+    return interaction;
+  }
+
+  remove(interaction: Interaction): void {
+    const index = this.list.indexOf(interaction);
+    if (index >= 0) this.list.splice(index, 1);
+  }
+
+  private addNpc(npc: NpcDef): void {
+    const sprite = this.addPerson(npc.id, npc.x, npc.y, npc.faceLeft);
+    this.add({
+      x: sprite.x,
+      y: sprite.y,
+      range: RANGE_PX,
+      label: 'ui.talk',
+      run: async () => {
+        const seen = !this.game.once(npc.talk);
+        await this.game.talk(seen && npc.again ? npc.again : npc.talk);
+      },
+    });
+  }
+
+  /** Coloca a un personaje que solo está de pie. */
+  addPerson(id: string, x: number, y: number, faceLeft = false): Phaser.GameObjects.Sprite {
+    const sprite = this.game.add.sprite(x * TILE, y * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc).setFlipX(faceLeft);
+    sprite.setOrigin(0.5, PERSON_FEET / sprite.height);
+    sprite.play({ key: `${id}/idle`, startFrame: Math.floor(Math.random() * 4) });
+    this.npcs.set(id, sprite);
+    return sprite;
+  }
+
+  private addBeacon(column: number, row: number, spawn: string): void {
+    const x = column * TILE;
+    const y = row * TILE;
+    const here = () => state.data.checkpoint.room === this.game.room.def.id;
+    const image = this.game.add.image(x, y + 1, ATLAS, here() ? 'prop/beacon/on' : 'prop/beacon/off').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4);
+    this.beaconGlow = this.game.fx.glow(x, y - 56, 1, true).setVisible(here());
+    this.add({
+      x, y, range: 24, label: 'ui.rest',
+      run: () => {
+        state.healFully();
+        const saved = state.save({ room: this.game.room.def.id, spawn });
+        image.setFrame('prop/beacon/on');
+        this.beaconGlow?.setVisible(true);
+        this.game.player.pose('rook/kneel');
+        this.game.fx.whiteout(160);
+        audio.sfx('save');
+        this.game.ui.toast(saved ? 'ui.saved' : 'ui.unsaved');
+      },
+    });
+  }
+
+  tick(): void {
+    const { player } = this.game;
+    const near = player.frozen || !player.grounded ? undefined
+      : this.list.find((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40);
+    this.prompt.setVisible(Boolean(near));
+    if (!near) return;
+    this.prompt.setText(t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));
+    if (input.pressed('interact')) void near.run();
+  }
+}

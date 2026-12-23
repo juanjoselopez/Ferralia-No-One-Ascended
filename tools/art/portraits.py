@@ -1,0 +1,190 @@
+"""Retratos de diálogo (72 x 72). Usan la misma paleta que los sprites."""
+from people import LOOKS, Look
+from pixel import Canvas, cap, ell, poly, rgb
+
+S = 72
+
+
+def ear(c, look, x, y, k=1.0):
+    if look.ears in ("pointy", "long"):
+        tall = (18 if look.ears == "long" else 16) * k
+        w = 8 * k
+        c.part([poly((x - w, y + 8), (x - 3 * k, y - tall), (x + w, y + 5))], look.fur, shade=2)
+        c.part([poly((x - w * .45, y + 6), (x - 2.4 * k, y - tall * .72), (x + w * .5, y + 4))], look.ear_inner, shade=2, light=0, line=.2)
+    elif look.ears == "round":
+        c.part([ell(x, y - 2, 8 * k)], look.fur)
+        c.part([ell(x + 1, y - 1, 4.4 * k)], look.ear_inner, light=0, line=.2)
+    elif look.ears == "horns":
+        c.part([cap(x, y + 2, x - 9 * k, y - 11, 5, 4), cap(x - 9 * k, y - 11, x - 19 * k, y - 6, 4, 2),
+                cap(x - 19 * k, y - 6, x - 20 * k, y + 2, 2, 1.4)], "#C9B892")
+
+
+def eye(c, look, x, y, big, lash=False):
+    """Ojo anime: esclera, iris con sombra superior, pupila y brillo."""
+    w, h = (6, 7) if big else (4, 7)
+    dark = "#22141E"
+    c.dot(x, y, "#FFF6E6", w, h)
+    c.dot(x + 1, y, look.eye, w - 1, h)
+    c.dot(x + 1, y, tuple(int(v * .55) for v in rgb(look.eye)), w - 1, 3)
+    c.dot(x + 2, y + 1, dark, 2, h - 2)
+    c.dot(x + 1, y + 1, "#FFFFFF", 2, 2)
+    c.dot(x - 1, y - 1, dark, w + 2, 2)
+    c.dot(x, y + h, dark, w - 1, 1)
+    if lash:
+        c.dot(x - 2, y - 2, dark, 2, 2)
+
+
+def brow(c, x, y, w, color, tilt=0):
+    for i in range(w):
+        c.dot(x + i, y + round(tilt * i / w), color, 1, 2)
+
+
+def bust(c, look):
+    b = look.bulk * 2
+    if look.shell:
+        c.part([ell(20, 66, 24, 18)], "#6B7A4A")
+        c.part([ell(12, 62, 9, 8)], "#8A9A5C", line=.3)
+    c.part([poly((8 - b, 73), (13 - b, 60), (26, 55), (44, 55), (58 + b, 61), (63 + b, 73))], look.coat, shade=3)
+    c.part([cap(34, 46, 34, 58, 9)], look.fur, shade=3, light=0)
+    if look.trim:
+        c.part([poly((24, 53), (33, 60), (32, 73), (20, 73), (19, 57))], look.coat, shade=2)
+        c.part([poly((46, 53), (38, 60), (39, 73), (50, 73), (52, 57))], look.coat, shade=2)
+        c.part([cap(29, 62, 43, 62, 2)], look.trim, shade=1)
+    else:
+        c.part([poly((22, 55), (34, 64), (47, 55), (45, 53), (34, 59), (24, 53))], "#D8C8A8", shade=1)
+
+
+def generic(look: Look) -> Canvas:
+    c = Canvas(S, S)
+    bust(c, look)
+    m = look.muzzle
+    ear(c, look, 46, 18, .85)
+    c.part([ell(34, 34, 19, 18), cap(42, 40, 44 + m * 1.7, 42, 10, 5.4)], look.fur, shade=3)
+    c.part([cap(43, 44, 45 + m * 1.7, 44, 6.4, 4.2), ell(40, 47, 8, 4)], look.belly, shade=2, light=0, line=0)
+    ear(c, look, 23, 18)
+    if look.hat:
+        c.part([poly((17, 21), (21, 3), (47, 3), (51, 20))], look.hat, shade=3)
+        c.part([cap(18, 18, 50, 17.4, 2)], "#3A2C28", shade=1, light=0)
+        c.part([cap(6, 22, 62, 20.5, 2.6)], look.hat, shade=2)
+    if look.mask:
+        c.part([poly((25, 22), (50, 22), (55 + m, 40), (46, 53), (30, 50))], look.mask, shade=3)
+        for x in (33, 46):
+            c.dot(x, 31, "#1A1228", 7, 4)
+            c.dot(x + 2, 32, "#FFC94A", 3, 2)
+        for i in range(4):
+            c.dot(36 + i * 3, 43, "#1A1228", 1, 5)
+        c.dot(34, 45, "#1A1228", 13, 1)
+        return c.outline()
+    nose = 46 + m * 1.7
+    c.part([ell(nose + 1.4, 39, 3.2, 2.3)], "#33202A", shade=1, line=0)
+    c.dot(nose, 38, "#9A7A84", 2, 1)
+    for i in range(int(8 + m)):
+        c.dot(nose - 1 - i, 47 + (1 if 2 < i < 9 else 0), "#5A3034", 1, 1)
+    eye(c, look, 32, 30, True)
+    eye(c, look, 45, 30, False)
+    if look.scarf:
+        c.part([ell(35, 57, 22, 8)], look.scarf, shade=3)
+        c.part([cap(17, 56, 52, 60, 3.4)], look.scarf, shade=1)
+    return c
+
+
+def rook() -> Canvas:
+    look, c = LOOKS["rook"], Canvas(S, S)
+    c.part([poly((4, 73), (10, 62), (26, 56), (46, 56), (60, 62), (66, 73))], look.coat, shade=3)
+    c.part([ell(32, 60, 26, 9)], look.scarf, shade=3)
+    ear(c, look, 47, 18, .82)
+    c.part([ell(33, 33, 21, 21), poly((13, 30), (10, 54), (30, 58), (40, 50))], look.coat, shade=4)
+    face = c.mask([ell(42, 36, 16.5, 15)])
+    c.part([ell(42, 36, 16.5, 15)], "#8A3A24", shade=0, light=0)
+    c.part([ell(43, 37, 15, 13.4), cap(48, 40, 58, 42, 8, 5)], look.fur, shade=0, light=0, line=0)
+    c.flat([ell(36, 42, 5, 4), ell(50, 28, 4, 2.4), ell(38, 28, 4.5, 2.4)], look.belly, clip=face)
+    eye(c, look, 35, 33, True)
+    eye(c, look, 48, 33, False)
+    brow(c, 33, 29, 8, "#6A2A1C", 2)
+    brow(c, 48, 30, 5, "#6A2A1C", -1)
+    # La bufanda cubre siempre el hocico.
+    c.part([poly((22, 47), (32, 43), (46, 40), (60, 38), (67, 42), (66, 50), (58, 56), (40, 61), (24, 58))], look.scarf, shade=3)
+    c.part([ell(64.5, 40, 3.8, 3)], "#4A2A24", shade=1)
+    c.dot(63, 38, "#B8928A", 2, 1)
+    for x1, y1, x2, y2 in ((28, 50, 56, 45), (32, 55, 58, 51), (48, 43, 62, 45)):
+        c.flat([cap(x1, y1, x2, y2, .55)], "#33605E")
+    c.part([cap(12, 59, 46, 63, 4.6)], look.scarf, shade=2)
+    c.part([cap(14, 66, 52, 68, 4)], look.scarf, shade=2)
+    ear(c, look, 23, 18)
+    c.part([cap(12, 30, 52, 17, 2.4)], "#5A3A2C", shade=1)
+    for x, y, r in ((51, 17, 6.4), (37, 20, 7.4)):
+        c.part([ell(x, y, r)], "#B8863B", shade=2)
+        c.part([ell(x, y, r - 2.8)], "#F2B84B", shade=2, line=.5)
+        c.dot(x - 2, y - 3, "#FFF4D0", 2, 2)
+    return c
+
+
+def miri() -> Canvas:
+    look, c = LOOKS["miri"], Canvas(S, S)
+    c.part([ell(27, 34, 22, 23), cap(12, 42, 9, 60, 8, 5), cap(20, 48, 18, 63, 8, 5)], look.hair, shade=4)
+    ear(c, look, 48, 17, .85)
+    bust(c, look)
+    c.part([ell(37, 35, 17.5, 18), cap(44, 42, 50, 43, 9, 6)], look.fur, shade=3)
+    c.part([cap(46, 45, 51, 45, 5, 3.6)], look.belly, shade=0, light=0, line=0)
+    c.part([ell(54.6, 40.4, 2.2, 1.7)], "#E88A78", shade=1, line=0)
+    for i in range(9):
+        c.dot(54 - i, 47 + (1 if 1 < i < 7 else 0) - (2 if i == 8 else 0), "#8A4038", 1, 1)
+    c.flat([ell(33, 44, 3.6, 1.6)], "#F0BFA4")
+    eye(c, look, 33, 32, True, lash=True)
+    eye(c, look, 47, 32, False)
+    brow(c, 32, 27, 8, "#6A3018", -1)
+    brow(c, 47, 27, 5, "#6A3018", 1)
+    c.part([poly((13, 38), (12, 22), (22, 12), (38, 10), (52, 15), (57, 27), (48, 21), (38, 19), (31, 26), (28, 38), (25, 48), (17, 46))],
+           look.hair, shade=3)
+    for x1, y1, x2, y2 in ((19, 24, 34, 15), (17, 32, 26, 22), (40, 14, 51, 19)):
+        c.flat([cap(x1, y1, x2, y2, .8)], "#D0793F")
+    ear(c, look, 24, 17)
+    c.part([cap(14, 46, 13, 61, 5.6, 3)], look.hair, shade=2)
+    return c
+
+
+def drone() -> Canvas:
+    c = Canvas(S, S)
+    c.part([poly((12, 24), (24, 12), (52, 12), (62, 26), (60, 50), (48, 60), (22, 60), (12, 48))], "#5A6078", shade=4)
+    c.part([poly((20, 26), (54, 26), (56, 42), (46, 50), (26, 50), (19, 42))], "#262838", shade=2)
+    c.part([ell(38, 37, 9)], "#C42A3A", shade=3)
+    c.flat([ell(38, 37, 4)], "#FF8A7A")
+    c.dot(34, 32, "#FFE0D8", 3, 3)
+    c.part([cap(37, 12, 37, 3, 1.4)], "#8890A8")
+    c.flat([ell(37, 3, 2.4)], "#FF4A4A")
+    return c
+
+
+def garm() -> Canvas:
+    c = Canvas(S, S)
+    c.part([poly((14, 24), (18, 2), (28, 20))], "#4A4E66", shade=3)
+    c.part([poly((36, 18), (44, 2), (48, 22))], "#4A4E66", shade=3)
+    c.part([poly((8, 40), (16, 20), (44, 16), (66, 34), (68, 46), (40, 50), (14, 60))], "#5E6480", shade=4)
+    c.part([poly((36, 52), (68, 48), (62, 60), (30, 66), (18, 60))], "#4A4E66", shade=3)
+    for i in range(6):
+        c.flat([poly((40 + i * 5, 48), (44 + i * 5, 48), (42 + i * 5, 54))], "#E8E4D8")
+    c.part([poly((34, 28), (52, 30), (50, 38), (36, 36))], "#1E1A2C", shade=0)
+    c.flat([ell(43, 33, 4.4, 2.8)], "#FF4030")
+    c.dot(42, 31, "#FFE0C0", 3, 2)
+    for y in (26, 32, 38):
+        c.dot(18, y, "#2C2E42", 9, 2)
+    return c
+
+
+def voice() -> Canvas:
+    """La voz de los Hacedores: una onda en una pantalla gastada."""
+    c = Canvas(S, S)
+    c.part([poly((6, 8), (66, 8), (66, 62), (6, 62))], "#D8E4E0", shade=3)
+    c.part([poly((12, 14), (60, 14), (60, 56), (12, 56))], "#14323A", shade=0, line=.8)
+    heights = [2, 4, 9, 5, 14, 8, 17, 6, 11, 16, 7, 3, 8, 4, 2]
+    for i, h in enumerate(heights):
+        c.dot(15 + i * 3, 35 - h, "#6FE8D0", 2, h * 2)
+    for y in range(15, 56, 3):
+        c.px[y, 12:60, :3] = (c.px[y, 12:60, :3] * .78).astype("uint8")
+    return c
+
+
+def portrait_frames() -> dict:
+    out = {name: generic(look) for name, look in LOOKS.items()}
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice())
+    return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}

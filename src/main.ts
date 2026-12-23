@@ -1,0 +1,64 @@
+/** Arranque: crea el juego, carga el arte y ajusta el lienzo a la ventana. */
+import * as Phaser from 'phaser';
+import { audio } from './audio/engine';
+import { VIEW_H, VIEW_W } from './config/display';
+import { GRAVITY } from './config/physics';
+import { loadAssets } from './core/assets';
+import { state } from './core/state';
+import { GameScene } from './scenes/game';
+import { CreditsScene, TitleScene } from './scenes/title';
+import { UiScene } from './scenes/ui';
+import { input } from './systems/input';
+import { mountTouchControls } from './ui/touch';
+
+class BootScene extends Phaser.Scene {
+  constructor() {
+    super('boot');
+  }
+
+  create(): void {
+    loadAssets(this)
+      .then(() => this.scene.start('title'))
+      .catch((error: unknown) => {
+        console.error(error);
+        this.add.text(20, 20, 'No se pudo cargar el juego. Recarga la página.');
+      });
+  }
+}
+
+const game = new Phaser.Game({
+  type: Phaser.WEBGL,
+  parent: 'game',
+  width: VIEW_W,
+  height: VIEW_H,
+  pixelArt: true,
+  roundPixels: true,
+  backgroundColor: '#0d0a18',
+  scale: { mode: Phaser.Scale.NONE },
+  audio: { noAudio: true },
+  input: { keyboard: false, mouse: false, touch: false },
+  physics: { default: 'arcade', arcade: { gravity: { x: 0, y: GRAVITY }, fps: 60, tileBias: 16 } },
+  scene: [BootScene, TitleScene, GameScene, UiScene, CreditsScene],
+});
+
+/** Amplía por números enteros de pixel cuando hay espacio, para que el arte no se deforme. */
+function fit(): void {
+  const { canvas } = game;
+  if (!canvas) return;
+  const ratio = window.devicePixelRatio || 1;
+  const free = Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H) * ratio;
+  const zoom = (free >= 2 ? Math.floor(free) : free) / ratio;
+  canvas.style.width = `${VIEW_W * zoom}px`;
+  canvas.style.height = `${VIEW_H * zoom}px`;
+}
+
+game.events.once(Phaser.Core.Events.READY, fit);
+addEventListener('resize', fit);
+
+input.start();
+game.events.on(Phaser.Core.Events.PRE_STEP, () => input.poll());
+for (const gesture of ['keydown', 'pointerdown'] as const) addEventListener(gesture, () => audio.unlock());
+mountTouchControls();
+
+// Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
+if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, input } });

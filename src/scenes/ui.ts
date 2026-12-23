@@ -1,0 +1,261 @@
+/** Interfaz sobre el juego. Sigue activa aunque la sala cambie o esté en pausa. */
+import * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { COLOR, VIEW_H, VIEW_W } from '../config/display';
+import { ATLAS } from '../core/assets';
+import { listen } from '../core/listen';
+import type { RoomDef } from '../core/types';
+import type { Garm } from '../entities/garm';
+import { t, type TextKey } from '../i18n';
+import { input } from '../systems/input';
+import { DialogueBox } from '../ui/dialogueBox';
+import { Hud } from '../ui/hud';
+import { drawMap } from '../ui/mapView';
+import { Menu } from '../ui/menu';
+import { bigTitle, centered, panel, wrap } from '../ui/widgets';
+import type { GameScene } from './game';
+
+const BAR_H = 34;
+
+export class UiScene extends Phaser.Scene {
+  private dialogue!: DialogueBox;
+  private hud!: Hud;
+  private room?: RoomDef;
+  private menu?: { menu: Menu; layer: Phaser.GameObjects.Container } | undefined;
+  private map?: Phaser.GameObjects.Container | undefined;
+  private bars: Phaser.GameObjects.Rectangle[] = [];
+  /** Tarjetas a pantalla completa que esperan una pulsación. */
+  private card?: { ready: number; close: () => void } | undefined;
+  private cinematic = false;
+
+  constructor() {
+    super('ui');
+  }
+
+  create(): void {
+    this.menu = undefined;
+    this.map = undefined;
+    this.card = undefined;
+    this.cinematic = false;
+    this.dialogue = new DialogueBox(this);
+    this.hud = new Hud(this);
+    this.bars = [-BAR_H, VIEW_H].map((y) => this.add.rectangle(0, y, VIEW_W, BAR_H, 0x000000).setOrigin(0).setDepth(40));
+    // Al cambiar de pestaña el juego se pausa solo.
+    const autoPause = () => {
+      if (document.hidden && this.scene.isActive('game')) this.openMenu();
+    };
+    document.addEventListener('visibilitychange', autoPause);
+    listen(this, Phaser.Scenes.Events.SHUTDOWN, () => document.removeEventListener('visibilitychange', autoPause));
+  }
+
+  private get game_(): GameScene {
+    return this.scene.get('game') as GameScene;
+  }
+
+  override update(_time: number, delta: number): void {
+    const playing = this.scene.isActive('game');
+    this.dialogue.tick(delta);
+    const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || !playing;
+    this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden);
+    if (this.card) {
+      this.card.ready -= delta;
+      if (this.card.ready <= 0 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'))) this.card.close();
+      return;
+    }
+    if (this.map) {
+      if (input.pressed('map') || input.pressed('pause')) this.closeMap();
+      return;
+    }
+    if (this.menu) {
+      if (input.pressed('pause')) this.closeMenu();
+      else this.menu.menu.tick();
+      return;
+    }
+    if (!playing || this.cinematic) return;
+    if (input.pressed('pause')) this.openMenu();
+    else if (input.pressed('map') && !this.dialogue.open) this.openMap();
+  }
+
+  // --------------------------------------------------------- pausa y mapa
+
+  private openMenu(): void {
+    if (this.menu) return;
+    this.scene.pause('game');
+    audio.sfx('select');
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.78).fillRect(0, 0, VIEW_W, VIEW_H);
+    panel(g, 100, 40, VIEW_W - 200, VIEW_H - 80);
+    const layer = this.add.container(0, 0, [g, centered(this, VIEW_W / 2, 52, t('menu.paused'), COLOR.gold)]).setDepth(80);
+    const menu: Menu = new Menu(this, VIEW_W / 2, 120, () => [
+      { text: () => t('menu.resume'), select: () => this.closeMenu() },
+      { text: () => t('menu.controls'), select: () => menu.openControls() },
+      { text: () => t('menu.options'), select: () => menu.openOptions() },
+      { text: () => t('menu.retry'), select: () => this.retry() },
+      { text: () => t('menu.quit'), select: () => this.quit() },
+    ]);
+    menu.setDepth(81);
+    this.menu = { menu, layer };
+  }
+
+  private closeMenu(): void {
+    this.menu?.menu.destroy();
+    this.menu?.layer.destroy();
+    this.menu = undefined;
+    this.scene.resume('game');
+  }
+
+  private retry(): void {
+    this.closeMenu();
+    this.resetOverlay();
+    this.game_.respawn();
+  }
+
+  private quit(): void {
+    this.closeMenu();
+    this.scene.stop('game');
+    this.scene.start('title');
+  }
+
+  /** Descarta diálogos y avisos a medias. */
+  private resetOverlay(): void {
+    const room = this.room;
+    this.children.removeAll(true);
+    this.create();
+    if (room) this.room = room;
+  }
+
+  private openMap(): void {
+    this.scene.pause('game');
+    audio.sfx('select');
+    this.map = drawMap(this, this.room?.id ?? '');
+  }
+
+  private closeMap(): void {
+    this.map?.destroy();
+    this.map = undefined;
+    this.scene.resume('game');
+  }
+
+  // --------------------------------------------- lo que usa la historia
+
+  enterRoom(def: RoomDef): void {
+    const fresh = this.room?.id !== def.id;
+    this.room = def;
+    this.hud.trackBoss(null);
+    if (fresh && def.id !== 'study') this.hud.roomName(def);
+  }
+
+  talk(id: string): Promise<void> {
+    return this.dialogue.play(id);
+  }
+
+  toast(key: TextKey): void {
+    this.hud.toast(key);
+  }
+
+  hint(key: TextKey, ms: number): void {
+    this.hud.hint(key, ms);
+  }
+
+  trackBoss(boss: Garm | null): void {
+    this.hud.trackBoss(boss);
+  }
+
+  letterbox(on: boolean): void {
+    this.cinematic = on;
+    this.bars.forEach((bar, i) => {
+      const y = i === 0 ? (on ? 0 : -BAR_H) : on ? VIEW_H - BAR_H : VIEW_H;
+      this.tweens.add({ targets: bar, y, duration: 500, ease: 'Sine.out' });
+    });
+  }
+
+  private pause(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      this.time.delayedCall(ms, resolve);
+    });
+  }
+
+  /** Muestra una tarjeta y espera a que la cierren. */
+  private showCard(parts: Phaser.GameObjects.GameObject[], ready = 700): Promise<void> {
+    const layer = this.add.container(0, 0, parts).setDepth(70).setAlpha(0);
+    this.tweens.add({ targets: layer, alpha: 1, duration: 250 });
+    return new Promise((resolve) => {
+      this.card = {
+        ready,
+        close: () => {
+          this.card = undefined;
+          layer.destroy();
+          resolve();
+        },
+      };
+    });
+  }
+
+  showRelic(text: TextKey): Promise<void> {
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.7).fillRect(0, 0, VIEW_W, VIEW_H);
+    panel(g, 110, 116, VIEW_W - 220, 122);
+    return this.showCard([
+      g,
+      this.add.image(VIEW_W / 2, 140, ATLAS, 'item/relic/0'),
+      centered(this, VIEW_W / 2, 154, t('ui.relic'), COLOR.teal),
+      centered(this, VIEW_W / 2, 182, wrap(this, t(text), VIEW_W - 260)),
+    ]);
+  }
+
+  abilityCard(name: TextKey, text: TextKey): Promise<void> {
+    audio.sfx('ability');
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.7).fillRect(0, 0, VIEW_W, VIEW_H);
+    g.fillStyle(0x1e4a50, 0.95).fillRect(0, 112, VIEW_W, 128);
+    g.fillStyle(COLOR.teal).fillRect(0, 112, VIEW_W, 2).fillRect(0, 238, VIEW_W, 2);
+    return this.showCard([
+      g,
+      centered(this, VIEW_W / 2, 122, t('ui.ability'), COLOR.teal),
+      bigTitle(this, 146, t(name), 2),
+      centered(this, VIEW_W / 2, 204, t(text)),
+    ], 1200);
+  }
+
+  async bossIntro(name: TextKey, subtitle: TextKey): Promise<void> {
+    const g = this.add.graphics().fillStyle(COLOR.ink, 0.9).fillRect(0, 128, VIEW_W, 84);
+    g.fillStyle(COLOR.red).fillRect(0, 128, VIEW_W, 2).fillRect(0, 210, VIEW_W, 2);
+    const title = bigTitle(this, 136, t(name), 2);
+    const layer = this.add.container(-VIEW_W, 0, [g, title, centered(this, VIEW_W / 2, 184, t(subtitle), COLOR.red)]).setDepth(60);
+    audio.sfx('warn');
+    this.tweens.add({ targets: layer, x: 0, duration: 260, ease: 'Cubic.out' });
+    await this.pause(1500);
+    this.tweens.add({ targets: layer, x: VIEW_W, duration: 260, ease: 'Cubic.in', onComplete: () => layer.destroy() });
+    await this.pause(260);
+  }
+
+  /** Barra de avance con cuenta atrás; se detiene mientras el juego está en pausa. */
+  progress(title: TextKey, ms: number): Promise<void> {
+    const text = centered(this, VIEW_W / 2, 14, t(title), COLOR.teal).setDepth(11);
+    const g = this.add.graphics().setDepth(11);
+    let elapsed = 0;
+    return new Promise((resolve) => {
+      const step = (_time: number, delta: number) => {
+        if (!this.scene.isActive('game')) return;
+        elapsed += delta;
+        g.clear().fillStyle(COLOR.ink).fillRect(218, 34, 204, 10).fillStyle(COLOR.teal).fillRect(220, 36, Math.round(200 * Math.min(1, elapsed / ms)), 6);
+        if (elapsed < ms && text.active) return;
+        this.events.off('update', step);
+        text.destroy();
+        g.destroy();
+        if (elapsed >= ms) resolve();
+      };
+      this.events.on('update', step);
+    });
+  }
+
+  async titleCard(): Promise<void> {
+    const title = bigTitle(this, 120, t('title.name'), 4).setDepth(45).setAlpha(0);
+    const subtitle = centered(this, VIEW_W / 2, 212, t('title.sub'), COLOR.gold).setDepth(45).setAlpha(0);
+    const shade = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0d0a18, 0.45).setOrigin(0).setDepth(44).setAlpha(0);
+    audio.sfx('ability');
+    this.tweens.add({ targets: [title, shade], alpha: 1, duration: 900 });
+    this.tweens.add({ targets: subtitle, alpha: 1, duration: 900, delay: 1100 });
+    await this.pause(4600);
+    this.tweens.add({ targets: [title, subtitle, shade], alpha: 0, duration: 800 });
+    await this.pause(850);
+    [title, subtitle, shade].forEach((part) => part.destroy());
+  }
+}

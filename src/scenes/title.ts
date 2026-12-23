@@ -1,0 +1,99 @@
+/** Pantallas de inicio y de cierre. */
+import * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { COLOR, DEPTH, VIEW_H, VIEW_W } from '../config/display';
+import { ATLAS } from '../core/assets';
+import { state } from '../core/state';
+import { t } from '../i18n';
+import { PERSON_FEET } from '../entities/actor';
+import { Effects } from '../systems/effects';
+import { input } from '../systems/input';
+import { Menu, type MenuItem } from '../ui/menu';
+import { bigTitle, centered } from '../ui/widgets';
+import type { Arrival } from './game';
+
+/** Fondo del abismo con los ocho complejos humeando. */
+function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
+  scene.add.image(0, 0, 'abyss-sky').setOrigin(0);
+  scene.add.image(0, 0, 'abyss-far').setOrigin(0);
+  return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near').setOrigin(0);
+}
+
+function person(scene: Phaser.Scene, id: string, x: number, y: number): void {
+  scene.add.sprite(x, y, ATLAS, `${id}/idle/0`).setOrigin(0.5, PERSON_FEET / 64).setDepth(DEPTH.player).play(`${id}/idle`);
+}
+
+export class TitleScene extends Phaser.Scene {
+  private menu?: Menu | undefined;
+
+  constructor() {
+    super('title');
+  }
+
+  create(): void {
+    this.menu = undefined;
+    drawHorizon(this);
+    this.add.graphics().fillStyle(0x0c0a1c).fillRect(0, 332, VIEW_W, 28).fillStyle(0x3a2c50).fillRect(0, 332, VIEW_W, 1);
+    person(this, 'rook', 92, 333);
+    person(this, 'miri', 128, 333);
+    new Effects(this).motes(0xffc0a0, true, 9);
+    bigTitle(this, 38, t('title.name'), 4).setDropShadow(1, 1, COLOR.rust, 1).setDepth(DEPTH.light);
+    // Sombra detrás del menú para que se lea sobre las chimeneas.
+    this.add.graphics().fillStyle(0x0c0a1c, 0.62).fillRect(170, 178, 300, 118);
+    centered(this, VIEW_W / 2, 126, t('title.sub'), COLOR.gold).setDepth(DEPTH.light);
+    centered(this, VIEW_W / 2, 336, t('title.version'), COLOR.grey).setDepth(DEPTH.light);
+    this.menu = new Menu(this, VIEW_W / 2, 190, () => this.items());
+    this.menu.setDepth(DEPTH.light);
+    audio.music('miri');
+  }
+
+  private items(): MenuItem[] {
+    const items: MenuItem[] = [
+      { text: () => t('title.new'), select: () => this.begin(true) },
+      { text: () => t('title.options'), select: () => this.menu?.openOptions() },
+      { text: () => t('menu.controls'), select: () => this.menu?.openControls() },
+    ];
+    if (state.hasSave()) items.unshift({ text: () => t('title.continue'), select: () => this.begin(false) });
+    return items;
+  }
+
+  private begin(fresh: boolean): void {
+    if (fresh) state.newGame();
+    else state.load();
+    const { menu } = this;
+    this.menu = undefined;
+    menu?.setDepth(-1);
+    const arrival: Arrival = state.data.checkpoint;
+    this.cameras.main.fadeOut(400, 13, 10, 24);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.scene.launch('ui');
+      this.scene.start('game', arrival);
+    });
+  }
+
+  override update(): void {
+    this.menu?.tick();
+  }
+}
+
+export class CreditsScene extends Phaser.Scene {
+  constructor() {
+    super('credits');
+  }
+
+  create(): void {
+    drawHorizon(this).setTint(0x8080a0);
+    audio.music('miri');
+    this.cameras.main.fadeIn(800, 13, 10, 24);
+    centered(this, VIEW_W / 2, 70, t('end.title'), COLOR.gold);
+    centered(this, VIEW_W / 2, 104, t('end.next'));
+    centered(this, VIEW_W / 2, 160, t('end.idea'));
+    centered(this, VIEW_W / 2, 182, t('end.made'));
+    centered(this, VIEW_W / 2, 206, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey);
+    centered(this, VIEW_W / 2, 330, t('end.back'), COLOR.grey);
+  }
+
+  override update(): void {
+    if (this.time.now - this.time.startTime > 1500 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'))) this.scene.start('title');
+  }
+}

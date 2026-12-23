@@ -2,7 +2,7 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo está listo para implementarse; del capítulo 1 en adelante se afinará al construir cada zona.
+Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en adelante se afinará al construir cada zona.
 
 ### Cómo leerlo
 
@@ -97,7 +97,7 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 **LÍA:** ¿Tú has visto una estrella? Mi abuela dice que existen.
 
 - ▸ «Una vez. Desde muy arriba.»
-  - **LÍA:** ¡Lo sabía! *(tose)* Lo sabía.
+  - **LÍA:** ¡Lo sabía! *cof, cof* Lo sabía.
 - ▸ «Son un cuento para dormir.»
   - **LÍA:** Entonces cuéntamelo bien.
 
@@ -123,7 +123,13 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 
 **BARNABY:** …Niños. Serán niños.
 
-*Barnaby la borra con la manga, demasiado rápido.*
+*Si Rook examina la marca:*
+
+**ROOK:** Cuatro rayas y una que las cruza. Tiza fresca.
+
+*Si vuelve a hablar con Barnaby:*
+
+**BARNABY:** Que tengas buena noche, Rook. Enciende algo.
 
 > **Reliquia Hacedora 1.** *«Día 212. Hoy racionaron el agua. Dicen que es temporal.»*
 
@@ -131,7 +137,7 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 
 *Murciélagos de óxido sobre el mercado.*
 
-**ROOK:** Bajen de ahí. O bajo yo a cobrarles.
+**ROOK:** Bajen de ahí. O subo yo a cobrarles.
 
 *Desde lo alto se ve la plaza, ya iluminada.*
 
@@ -156,6 +162,10 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 
 **DRON:** Corrección: es su problema.
 
+*Al destruirlos:*
+
+**MIRI:** ¡Vienen más! ¡Por el mercado!
+
 ### P-07 · Mercado en fuga
 
 *Persecución entre toldos y faroles que caen.*
@@ -173,6 +183,10 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 *Miri abre una compuerta con su terminal.*
 
 **MIRI:** Dame diez segundos. O doce. ¡No cuentes en voz alta!
+
+*Rook la defiende hasta que la compuerta cede.*
+
+**MIRI:** ¡Abierta! Once segundos. Me subestimé.
 
 ### P-08 · Faro de Señal
 
@@ -228,6 +242,10 @@ Primera versión completa: el prólogo está listo para implementarse; del capí
 *Silencio. Una sala blanca, intacta, enterrada bajo el pueblo. En la pared, las mismas figuras del mural, pero estas no suben: hacen fila.*
 
 **ROOK:** …Esto no estaba en el mural.
+
+*Al examinar la pared:*
+
+**ROOK:** Las mismas figuras. Pero no suben. Hacen fila.
 
 *El guantelete vibra y se ilumina. Una voz gastada sale de la pared.*
 

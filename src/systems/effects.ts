@@ -1,0 +1,90 @@
+/** Efectos visuales de corta vida: polvo, chispas, estelas y temblor. */
+import * as Phaser from 'phaser';
+import { DEPTH } from '../config/display';
+import { ATLAS } from '../core/assets';
+import { settings } from '../core/state';
+import type { Actor } from '../entities/actor';
+
+export class Effects {
+  constructor(private readonly scene: Phaser.Scene) {}
+
+  private once(key: string, x: number, y: number, scale = 1): Phaser.GameObjects.Sprite {
+    const sprite = this.scene.add.sprite(x, y, ATLAS, `${key}/0`).setDepth(DEPTH.fx).setScale(scale);
+    sprite.play(key);
+    sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => sprite.destroy());
+    return sprite;
+  }
+
+  puff(x: number, y: number, scale = 1): void {
+    this.once('fx/puff', x, y, scale).setAlpha(0.8);
+  }
+
+  spark(x: number, y: number): void {
+    this.once('fx/spark', x, y).setAngle(Math.random() * 90);
+  }
+
+  boom(x: number, y: number, scale = 1): void {
+    this.once('fx/boom', x, y, scale);
+  }
+
+  /** La estela sigue a quien golpea mientras dura. */
+  slash(owner: Actor, up: boolean): void {
+    const arc = this.once(up ? 'fx/arcup' : 'fx/arc', owner.x, owner.y);
+    const follow = () => {
+      if (up) arc.setPosition(owner.x, owner.y - 34).setFlipX(owner.facing < 0);
+      else arc.setPosition(owner.x + owner.facing * 10, owner.y - 24).setFlipX(owner.facing < 0);
+    };
+    follow();
+    this.scene.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
+    arc.once(Phaser.GameObjects.Events.DESTROY, () => this.scene.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
+  }
+
+  ghost(owner: Actor): void {
+    const ghost = this.scene.add
+      .image(owner.x, owner.y, ATLAS, owner.frame.name)
+      .setOrigin(owner.originX, owner.originY)
+      .setFlipX(owner.flipX)
+      .setDepth(owner.depth - 1)
+      .setTint(0x4fc7b4)
+      .setTintMode(Phaser.TintModes.FILL)
+      .setAlpha(0.5);
+    this.scene.tweens.add({ targets: ghost, alpha: 0, duration: 240, onComplete: () => ghost.destroy() });
+  }
+
+  shake(pixels: number, ms: number): void {
+    if (!settings.calm) this.scene.cameras.main.shake(ms, pixels / 1000);
+  }
+
+  whiteout(ms: number): void {
+    if (settings.calm) return;
+    this.scene.cameras.main.flash(ms, 255, 244, 220);
+  }
+
+  glow(x: number, y: number, scale: number, cool = false): Phaser.GameObjects.Image {
+    return this.scene.add
+      .image(x, y, ATLAS, cool ? 'fx/glowcool/0' : 'fx/glow/0')
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.light)
+      .setScale(scale)
+      .setAlpha(0.45);
+  }
+
+  /** Motas que flotan: ceniza, polvo o brasas según el color. */
+  motes(tint: number, rising: boolean, perSecond: number): void {
+    const { width, height } = this.scene.scale;
+    this.scene.add
+      .particles(0, 0, ATLAS, {
+        frame: 'fx/dot/0',
+        x: { min: -40, max: width + 40 },
+        y: rising ? height + 6 : { min: 0, max: height },
+        speedX: { min: -18, max: 10 },
+        speedY: rising ? { min: -90, max: -40 } : { min: -6, max: 10 },
+        alpha: { start: 0.8, end: 0 },
+        lifespan: 3600,
+        frequency: 1000 / perSecond,
+        tint,
+      })
+      .setScrollFactor(0)
+      .setDepth(DEPTH.front);
+  }
+}

@@ -1,0 +1,113 @@
+/** Menú vertical con submenús de opciones y controles. Lo usan el título y la pausa. */
+import * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { COLOR, VIEW_H } from '../config/display';
+import { saveSettings, settings } from '../core/state';
+import { t } from '../i18n';
+import { input } from '../systems/input';
+import { centered, LINE_HEIGHT, panel } from './widgets';
+
+export interface MenuItem {
+  text: () => string;
+  /** Se ejecuta al confirmar. */
+  select?: () => void;
+  /** Se ejecuta con izquierda (-1) o derecha (1). */
+  adjust?: (direction: number) => void;
+}
+
+export class Menu {
+  private items: MenuItem[] = [];
+  private index = 0;
+  private readonly layer: Phaser.GameObjects.Container;
+  private note = '';
+
+  constructor(private readonly scene: Phaser.Scene, private readonly x: number, private readonly y: number, private readonly root: () => MenuItem[]) {
+    this.layer = scene.add.container();
+    this.open(root());
+  }
+
+  private open(items: MenuItem[], note = ''): void {
+    this.items = items;
+    this.note = note;
+    this.index = 0;
+    this.draw();
+  }
+
+  private back(): MenuItem {
+    return { text: () => t('menu.back'), select: () => this.open(this.root()) };
+  }
+
+  openControls(): void {
+    this.open([this.back()], `${t('controls.keyboard')}\n\n${t('controls.gamepad')}`);
+  }
+
+  openOptions(): void {
+    const volume = (key: 'music' | 'sfx') => (direction: number) => {
+      settings[key] = Phaser.Math.Clamp(Math.round((settings[key] + direction * 0.1) * 10) / 10, 0, 1);
+      audio.applyVolume();
+    };
+    const toggle = (key: 'calm' | 'assist') => () => {
+      settings[key] = !settings[key];
+    };
+    const swapLang = () => {
+      settings.lang = settings.lang === 'es' ? 'en' : 'es';
+    };
+    const yes = (value: boolean) => t(value ? 'opt.yes' : 'opt.no');
+    const bar = (value: number) => `${Math.round(value * 10)}/10`;
+    this.open([
+      { text: () => t('opt.lang'), select: swapLang, adjust: swapLang },
+      { text: () => `« ${t('opt.music')}: ${bar(settings.music)} »`, adjust: volume('music') },
+      { text: () => `« ${t('opt.sfx')}: ${bar(settings.sfx)} »`, adjust: volume('sfx') },
+      { text: () => `${t('opt.calm')}: ${yes(settings.calm)}`, select: toggle('calm'), adjust: toggle('calm') },
+      { text: () => `${t('opt.assist')}: ${yes(settings.assist)}`, select: toggle('assist'), adjust: toggle('assist') },
+      this.back(),
+    ]);
+  }
+
+  private draw(): void {
+    this.layer.removeAll(true);
+    let y = this.y;
+    if (this.note) {
+      const note = centered(this.scene, this.x, 0, this.note, COLOR.cream);
+      const height = note.height + 34;
+      note.y = Math.round((VIEW_H - height) / 2);
+      const back = this.scene.add.graphics();
+      panel(back, this.x - 200, note.y - 12, 400, height + 24, 1);
+      this.layer.add([back, note]);
+      y = note.y + note.height + 12;
+    }
+    this.items.forEach((item, i) => {
+      const chosen = i === this.index;
+      this.layer.add(centered(this.scene, this.x, y + i * LINE_HEIGHT, chosen ? `▸ ${item.text()}` : item.text(), chosen ? COLOR.gold : COLOR.grey));
+    });
+  }
+
+  tick(): void {
+    const move = Number(input.pressed('down')) - Number(input.pressed('up'));
+    const side = Number(input.pressed('right')) - Number(input.pressed('left'));
+    const item = this.items[this.index];
+    if (move) {
+      this.index = (this.index + move + this.items.length) % this.items.length;
+      audio.sfx('select');
+      this.draw();
+    } else if (side && item?.adjust) {
+      item.adjust(side);
+      saveSettings();
+      audio.sfx('select');
+      this.draw();
+    } else if ((input.pressed('interact') || input.pressed('jump') || input.pressed('attack')) && item?.select) {
+      audio.sfx('select');
+      item.select();
+      saveSettings();
+      if (this.layer.active) this.draw();
+    }
+  }
+
+  setDepth(depth: number): void {
+    this.layer.setDepth(depth);
+  }
+
+  destroy(): void {
+    this.layer.destroy();
+  }
+}

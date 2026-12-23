@@ -1,0 +1,70 @@
+/** Efectos de sonido: cada uno es una o más capas que barren de una frecuencia a otra. */
+interface Layer {
+  wave: OscillatorType | 'noise';
+  from: number;
+  to: number;
+  time: number;
+  gain: number;
+  delay?: number;
+}
+
+const SOUNDS = {
+  jump: [{ wave: 'square', from: 220, to: 480, time: 0.13, gain: 0.16 }],
+  land: [{ wave: 'noise', from: 400, to: 120, time: 0.08, gain: 0.3 }],
+  slash: [{ wave: 'noise', from: 3200, to: 700, time: 0.12, gain: 0.45 }],
+  shoot: [{ wave: 'square', from: 920, to: 260, time: 0.1, gain: 0.16 }],
+  hit: [
+    { wave: 'noise', from: 1600, to: 300, time: 0.12, gain: 0.7 },
+    { wave: 'square', from: 260, to: 70, time: 0.12, gain: 0.25 },
+  ],
+  clank: [
+    { wave: 'triangle', from: 1500, to: 1100, time: 0.16, gain: 0.3 },
+    { wave: 'square', from: 2100, to: 1900, time: 0.05, gain: 0.1 },
+  ],
+  kill: [
+    { wave: 'noise', from: 900, to: 90, time: 0.3, gain: 0.8 },
+    { wave: 'sawtooth', from: 320, to: 50, time: 0.25, gain: 0.2 },
+  ],
+  hurt: [
+    { wave: 'sawtooth', from: 420, to: 90, time: 0.28, gain: 0.35 },
+    { wave: 'noise', from: 900, to: 200, time: 0.15, gain: 0.4 },
+  ],
+  dash: [
+    { wave: 'noise', from: 600, to: 3600, time: 0.2, gain: 0.5 },
+    { wave: 'sine', from: 300, to: 900, time: 0.18, gain: 0.2 },
+  ],
+  pickup: [
+    { wave: 'triangle', from: 660, to: 670, time: 0.1, gain: 0.3 },
+    { wave: 'triangle', from: 990, to: 1000, time: 0.2, gain: 0.3, delay: 0.08 },
+  ],
+  save: [
+    { wave: 'sine', from: 523, to: 524, time: 0.5, gain: 0.25 },
+    { wave: 'sine', from: 659, to: 660, time: 0.5, gain: 0.25, delay: 0.1 },
+    { wave: 'sine', from: 784, to: 785, time: 0.9, gain: 0.25, delay: 0.2 },
+  ],
+  ability: [
+    { wave: 'triangle', from: 392, to: 393, time: 0.3, gain: 0.3 },
+    { wave: 'triangle', from: 523, to: 524, time: 0.3, gain: 0.3, delay: 0.14 },
+    { wave: 'triangle', from: 659, to: 660, time: 0.3, gain: 0.3, delay: 0.28 },
+    { wave: 'triangle', from: 1046, to: 1047, time: 1.1, gain: 0.35, delay: 0.42 },
+  ],
+  talk: [{ wave: 'square', from: 340, to: 300, time: 0.03, gain: 0.05 }],
+  select: [{ wave: 'square', from: 520, to: 700, time: 0.07, gain: 0.12 }],
+  gate: [{ wave: 'noise', from: 200, to: 90, time: 0.6, gain: 0.9 }],
+  /** Aviso de ataque: el mismo timbre para todos los jefes. */
+  warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
+  roar: [
+    { wave: 'sawtooth', from: 110, to: 260, time: 0.35, gain: 0.4 },
+    { wave: 'sawtooth', from: 260, to: 70, time: 0.8, gain: 0.4, delay: 0.3 },
+    { wave: 'noise', from: 500, to: 160, time: 1, gain: 0.4 },
+  ],
+  boom: [
+    { wave: 'noise', from: 500, to: 50, time: 0.5, gain: 1 },
+    { wave: 'sine', from: 120, to: 32, time: 0.5, gain: 0.7 },
+  ],
+  missile: [{ wave: 'noise', from: 900, to: 2400, time: 0.3, gain: 0.4 }],
+  lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
+} satisfies Record<string, Layer[]>;
+
+export type SfxId = keyof typeof SOUNDS;
+export const SFX: Record<SfxId, Layer[]> = SOUNDS;

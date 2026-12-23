@@ -15,7 +15,7 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Mapa | M | Select | Ícono |
 | Pausa | Esc | Start | Ícono |
 
-W y Flecha arriba también apuntan el golpe hacia arriba.
+Con arriba se apuntan hacia lo alto el golpe y el disparo. Abajo y saltar deja caer de una plataforma.
 
 ### Valores iniciales
 
@@ -73,6 +73,7 @@ Desde 60 se activan las variantes marcadas **[Vínculo alto]** en el guion. Nunc
 | Rata de chatarra | Corre y muerde | Golpe simple |
 | Murciélago de óxido | Cae en picada | Disparo o golpe hacia arriba |
 | Dron escudo | Avanza cubierto por delante | Saltarlo y golpear por la espalda |
+| Dron explorador | Cae en picada | Disparo o golpe hacia arriba |
 | Tasador | Lanza tiza explosiva | Acercarse entre lanzamientos |
 
 ### GARM-7
@@ -112,21 +113,32 @@ Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento 
 
 Phaser 4, TypeScript y Vite. Las pruebas usan Playwright. La compilación genera un único HTML.
 
-### Estructura prevista
+### Estructura
 
 ```text
 src/
-  main.ts            Arranque y configuración
-  config/            Constantes: física, colores, controles
-  scenes/            Pantallas: título, juego, pausa
-  entities/          Rook, Miri, enemigos y jefes
-  systems/           Combate, diálogo, guardado, mapa, sonido
-  data/              Salas, diálogos, enemigos y habilidades
+  main.ts            Arranque y ajuste a la ventana
+  config/            Física, resolución y colores
+  core/              Tipos, estado, guardado y carga de arte
+  scenes/            Título, juego, interfaz y cierre
+  entities/          Rook, Miri, enemigos y GARM-7
+  systems/           Combate, salas, efectos, controles e interacciones
+  story/             Qué ocurre en cada sala
+  data/              Salas y diálogos
+  ui/                Cuadro de diálogo, menús, mapa y vida
+  audio/             Efectos y música sintetizados
   i18n/              Textos en español e inglés
-tools/               Scripts que generan sprites y sonidos
-tests/               Recorridos automáticos
+  assets/            Arte generado; no se edita a mano
+tools/art/           Programas en Python que dibujan todo el arte
+tests/               Bot que juega el prólogo completo
 docs/                Esta documentación
 ```
+
+### Cómo agregar contenido
+
+- **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Si ocurre algo en ella, se escribe en `src/story/`.
+- **Un diálogo:** los textos van en `src/i18n/es.ts` y `en.ts`; el orden y las respuestas, en `src/data/dialogues.ts`.
+- **Un personaje:** se describe en `LOOKS`, en `tools/art/people.py`, y se ejecuta `npm run art`.
 
 ### Reglas
 
@@ -144,11 +156,9 @@ docs/                Esta documentación
 
 ```ts
 /** Una línea de diálogo. El id coincide con la escena en GUION.md. */
-interface DialogueLine {
-  id: string;           // "P-06.02"
-  speaker: CharacterId;
-  textKey: string;      // clave en i18n
-  choices?: DialogueChoice[];
+interface Line {
+  who: Speaker;
+  text: TextKey;        // "P-06.1"
 }
 ```
 
@@ -177,10 +187,10 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 ## 8. Accesibilidad
 
-- Controles reasignables.
+- Controles reasignables. *(Pendiente.)*
 - Opción para reducir temblor de pantalla y destellos.
 - La información nunca depende solo del color.
-- Velocidad de texto ajustable y diálogos que se pueden releer.
+- Velocidad de texto ajustable y diálogos que se pueden releer. *(Pendiente.)*
 - Modo asistido: más vida o menos velocidad enemiga, sin castigos.
 
 ## 9. Pruebas
@@ -205,7 +215,8 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 | Código | PolyForm Noncommercial 1.0.0 | [`LICENSE`](../LICENSE) |
 | Historia, guion, personajes, arte y música | CC BY-NC-SA 4.0 | [`LICENSE-CONTENIDO`](../LICENSE-CONTENIDO) |
 | Título «Ferralia» y logotipo | Derechos reservados | [`README.md`](../README.md) |
-| Phaser | MIT, de sus autores | Se incluye su aviso al compilar |
+| Phaser | MIT, de Phaser Studio | [`TERCEROS.md`](../TERCEROS.md) |
+| Tipografía Jersey 10 | OFL 1.1 | [`TERCEROS.md`](../TERCEROS.md) |
 
 En simple: cualquiera puede ver, aprender, modificar y compartir sin ganar dinero, dando crédito. Para vender se necesita permiso. El autor sí puede venderlo cuando quiera.
 
@@ -214,7 +225,7 @@ En simple: cualquiera puede ver, aprender, modificar y compartir sin ganar diner
 El repositorio es público desde el 2026-12-23. Las Creative Commons no se pueden retirar a quien ya recibió la obra.
 
 - [ ] Poner el nombre legal del titular.
-- [ ] Revisar las condiciones del arte hecho con Google Playground antes de subirlo.
+- [ ] Revisar las condiciones de Google Playground: el juego no usa sus imágenes, pero el diseño de Rook se inspira en ellas.
 - [ ] Evaluar inscribir el guion en el Departamento de Derechos Intelectuales de Chile.
 
 Esto es información general, no asesoría legal.

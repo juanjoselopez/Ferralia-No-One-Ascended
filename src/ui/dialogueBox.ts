@@ -1,0 +1,129 @@
+/** Cuadro de diálogo: retrato, texto que se escribe solo y respuestas a elegir. */
+import type * as Phaser from 'phaser';
+import { audio } from '../audio/engine';
+import { COLOR, VIEW_W } from '../config/display';
+import { ATLAS } from '../core/assets';
+import { state } from '../core/state';
+import { type Choice, DIALOGUES, type Line } from '../data/dialogues';
+import { t } from '../i18n';
+import { input } from '../systems/input';
+import { label, LINE_HEIGHT, panel, wrap } from './widgets';
+
+const BOX = { x: 34, y: 12, w: VIEW_W - 68, h: 88 } as const;
+const TEXT_X = BOX.x + 92;
+const TEXT_W = BOX.w - 108;
+const CHARS_PER_SECOND = 48;
+
+export class DialogueBox {
+  private readonly layer: Phaser.GameObjects.Container;
+  private readonly portrait: Phaser.GameObjects.Image;
+  private readonly name: Phaser.GameObjects.BitmapText;
+  private readonly text: Phaser.GameObjects.BitmapText;
+  private readonly arrow: Phaser.GameObjects.BitmapText;
+  private options?: Phaser.GameObjects.Container;
+  private full = '';
+  private shown = 0;
+  private advance?: () => void;
+  private choose?: { list: Choice[]; index: number; done: (choice: Choice) => void };
+
+  constructor(private readonly scene: Phaser.Scene) {
+    const g = scene.add.graphics();
+    panel(g, BOX.x, BOX.y, BOX.w, BOX.h);
+    g.fillStyle(0x35264e).fillRect(BOX.x + 7, BOX.y + 7, 76, 74);
+    this.portrait = scene.add.image(BOX.x + 45, BOX.y + 81, ATLAS, 'portrait/rook').setOrigin(0.5, 1);
+    this.name = label(scene, TEXT_X, BOX.y + 5, '', COLOR.gold);
+    this.text = label(scene, TEXT_X, BOX.y + 25, '');
+    this.arrow = label(scene, BOX.x + BOX.w - 18, BOX.y + BOX.h - 24, '▸', COLOR.gold);
+    this.layer = scene.add.container(0, 0, [g, this.portrait, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
+  }
+
+  get open(): boolean {
+    return this.layer.visible;
+  }
+
+  async play(id: string): Promise<void> {
+    const steps = DIALOGUES[id];
+    if (!steps) throw new Error(`No existe el diálogo «${id}»`);
+    this.layer.setVisible(true);
+    for (const step of steps) {
+      if (!('choices' in step)) {
+        await this.say(step);
+        continue;
+      }
+      const choice = await this.ask(step.choices);
+      if (choice.bond) state.addBond(choice.bond);
+      if (choice.flag) state.set(choice.flag);
+      await this.say({ who: 'rook', text: choice.text });
+      for (const line of choice.reply) await this.say(line);
+    }
+    this.layer.setVisible(false);
+  }
+
+  private say(line: Line): Promise<void> {
+    // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
+    this.portrait.setFrame(`portrait/${line.who === 'unknown' ? 'miri' : line.who}`);
+    this.name.setText(t(`who.${line.who}`));
+    this.full = wrap(this.scene, t(line.text), TEXT_W);
+    this.shown = 0;
+    this.text.setText('');
+    this.arrow.setVisible(false);
+    return new Promise((resolve) => {
+      this.advance = resolve;
+    });
+  }
+
+  private ask(list: Choice[]): Promise<Choice> {
+    return new Promise((done) => {
+      this.choose = { list, index: 0, done };
+      this.drawOptions();
+    });
+  }
+
+  private drawOptions(): void {
+    this.options?.destroy();
+    if (!this.choose) return;
+    const { list, index } = this.choose;
+    const texts = list.map((choice, i) =>
+      label(this.scene, TEXT_X + 6, BOX.y + BOX.h + 11 + i * LINE_HEIGHT, `${i === index ? '▸ ' : '  '}${t(choice.text)}`, i === index ? COLOR.gold : COLOR.cream));
+    const g = this.scene.add.graphics();
+    panel(g, TEXT_X - 6, BOX.y + BOX.h + 4, Math.max(...texts.map((item) => item.width)) + 28, list.length * LINE_HEIGHT + 16);
+    this.options = this.scene.add.container(0, 0, [g, ...texts]).setDepth(51);
+  }
+
+  tick(dt: number): void {
+    if (!this.open) return;
+    const confirm = input.pressed('interact') || input.pressed('jump') || input.pressed('attack');
+    if (this.choose) return this.tickChoice(confirm);
+    if (!this.advance) return;
+    if (this.shown < this.full.length) {
+      const before = Math.floor(this.shown);
+      this.shown = confirm ? this.full.length : Math.min(this.full.length, this.shown + (dt / 1000) * CHARS_PER_SECOND);
+      this.text.setText(this.full.slice(0, Math.floor(this.shown)));
+      if (Math.floor(this.shown / 3) > Math.floor(before / 3)) audio.sfx('talk');
+      return;
+    }
+    this.arrow.setVisible(Math.floor(this.scene.time.now / 350) % 2 === 0);
+    if (!confirm) return;
+    const next = this.advance;
+    delete this.advance;
+    next();
+  }
+
+  private tickChoice(confirm: boolean): void {
+    const { choose } = this;
+    if (!choose) return;
+    const move = Number(input.pressed('down')) - Number(input.pressed('up'));
+    if (move) {
+      choose.index = (choose.index + move + choose.list.length) % choose.list.length;
+      audio.sfx('select');
+      this.drawOptions();
+    }
+    const picked = choose.list[choose.index];
+    if (!confirm || !picked) return;
+    audio.sfx('select');
+    this.options?.destroy();
+    delete this.options;
+    delete this.choose;
+    choose.done(picked);
+  }
+}
