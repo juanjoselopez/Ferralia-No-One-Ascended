@@ -105,7 +105,7 @@ await attempt('gear.chamber', 'chamber', 'beacon', ALL, [96.6, 19], [['wall', -1
 await attempt('relic.2', 'u_pipes', 'right', DIVE, [68.6, 21], [['dive', 64, 20.4], ['dive', 58.5, 20.4], ['dive', 56.8, 17], ['dive', 54, 14.2], ['walk', 47]]);
 await attempt('relic.1', 'well', 'left', BASE, [27, 14], [['jump', 35]]);
 
-await attempt('gear.lock', 'u_lock', 'right', BASE, [14.6, 19], [['jump', 4, true]]);
+await attempt('gear.lock', 'u_lock', 'right', BASE, [14.6, 19], [['jump', 4, true], ['walk', 3.4]]);
 await attempt('letter.1', 'u_lock', 'right', BASE, [35, 40], [['walk', 39.6]]);
 await attempt('gear.webs', 'u_webs', 'right', ALL, [25, 21], [['wall', -1, 10], ['walk', 16]]);
 await attempt('gear.webs', 'u_webs', 'right', DIVE, [25, 21], [['wall', -1, 10], ['walk', 16]], false);
