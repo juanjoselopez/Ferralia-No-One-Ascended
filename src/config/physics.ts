@@ -33,6 +33,9 @@ export const ROOK = {
   diveBounce: 0.94,
   diveGraceMs: 220,
   diveDamage: 2,
+  /** Manto de peregrino: caída al planear y subida sobre aire caliente. */
+  glideFallSpeed: 52,
+  draftRise: 165,
   shotDamage: 1,
   shotSpeed: 420,
   shotCooldownMs: 170,
@@ -56,6 +59,9 @@ export const WRENCH = {
   spin: { ms: 300, from: 40, to: 260, damage: 2, heavy: false },
   thrust: { ms: 260, from: 20, to: 240, damage: 3, heavy: true },
 } as const;
+
+/** Calor del Yermo: tiempo en llenarse al sol y en vaciarse a la sombra, aviso y lo que queda tras quemar. */
+export const SUN = { fillMs: 7000, coolMs: 1700, warnAt: 0.7, afterBurn: 0.55, sailSpeed: 44 } as const;
 
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */

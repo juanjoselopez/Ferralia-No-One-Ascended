@@ -133,4 +133,43 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { gauntlet: 15 } },
     talk: 'C1-eco-voices',
   },
+  {
+    // El último paso se cumple en el Campo de Espejos, que todavía no está construido.
+    id: 'road', kind: 'main', name: 'quest.road', start: 'C2-01',
+    steps: [
+      { done: 'C2-inn', text: 'quest.road.1', room: 'g_inn' },
+      { done: 'C2-wall', text: 'quest.road.2', room: 'g_wall' },
+      { done: 'caravan.dead', text: 'quest.road.3', room: 'g_pass' },
+      { done: 'mantle.got', text: 'quest.road.4', room: 'g_shrine' },
+      { done: 'C2-back', text: 'quest.road.5', room: 'g_inn' },
+      { done: 'crisol.gate', text: 'quest.road.6', room: 'g_inn' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 } },
+  },
+  {
+    // Sigue en la Zanja, con el Recuerdo de Eco.
+    id: 'prints', kind: 'main', name: 'quest.prints', start: 'C2-wall',
+    steps: [
+      { done: 'C2-memory-1', text: 'quest.prints.1', room: 'g_camp' },
+      { done: 'C2-miri-wall', text: 'quest.prints.2', room: 'lantern' },
+      { done: 'C2-trench', text: 'quest.prints.3', room: 'g_inn' },
+    ],
+    reward: { bond: 4 },
+  },
+  {
+    id: 'shade', kind: 'side', name: 'quest.shade', start: 'C2-bruno-1',
+    steps: [
+      { done: 'count.cloth.3', text: 'quest.shade.1', room: 'g_tracks' },
+      { done: 'C2-bruno-done', text: 'quest.shade.2', room: 'g_inn' },
+    ],
+    reward: { xp: { wrench: 12, gauntlet: 12 } },
+  },
+  {
+    id: 'tails', kind: 'side', name: 'quest.tails', start: 'C2-dunia-1',
+    steps: [
+      { done: 'kill.scorpion.10', text: 'quest.tails.1', room: 'g_dunes' },
+      { done: 'C2-dunia-hunt', text: 'quest.tails.2', room: 'g_inn' },
+    ],
+    reward: { xp: { wrench: 20 } },
+  },
 ];

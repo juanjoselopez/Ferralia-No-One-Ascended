@@ -102,6 +102,31 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.14, length: 0.1, notes: seq('k . . h . . k . | . . h . s . . h') },
     ],
   },
+  /** Yermo: un motivo corto que parece volver desde lejos. */
+  glass: {
+    stepS: 0.24,
+    tracks: [
+      { wave: 'sine', gain: 0.19, length: 1.5, attack: 0.01, notes: seq(`
+        E5 . . B5 . . A5 . | . . F#5 . . . . . | E5 . . B5 . . D6 . | . . A5 . . . . . |
+        G5 . . D6 . . B5 . | . . A5 . . F#5 . . | E5 . . . . . F#5 . | . . . . . . . .`) },
+      { wave: 'triangle', gain: 0.2, length: 0.9, notes: seq(`
+        E3 . B3 . E4 . B3 . | D3 . A3 . D4 . A3 . | C3 . G3 . C4 . G3 . | D3 . A3 . D4 . A3 .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 2, attack: 0.5, notes: seq(`
+        E2+B2 . . . . . . . | D2+A2 . . . . . . . | C2+G2 . . . . . . . | D2+A2 . . . . . . .`) },
+      { wave: 'drum', gain: 0.12, length: 0.1, notes: seq('k . . h . . h . | . . k . . h . .') },
+    ],
+  },
+  inn: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'triangle', gain: 0.22, length: 0.45, notes: seq(`
+        A4 . C5 . E5 . D5 C5 | B4 . . G4 . . . . | A4 . C5 . D5 . E5 G5 | E5 . . . . . . . |
+        F5 . E5 . D5 . C5 D5 | E5 . . C5 . . A4 . | B4 . C5 . B4 . G4 . | A4 . . . . . . .`) },
+      { wave: 'sine', gain: 0.2, length: 0.6, notes: seq(`
+        A2 . E3 . A3 . E3 . | G2 . D3 . G3 . D3 . | F2 . C3 . F3 . C3 . | A2 . E3 . A3 . E3 .`) },
+      { wave: 'drum', gain: 0.12, length: 0.1, notes: seq('k . h . . h k .') },
+    ],
+  },
   chamber: {
     stepS: 0.36,
     tracks: [

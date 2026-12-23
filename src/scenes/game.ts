@@ -25,6 +25,7 @@ import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
 import { QuestTracker } from '../systems/progress';
 import { Room } from '../systems/room';
+import { Sun } from '../systems/sun';
 import type { UiScene } from './ui';
 
 /** Cómo se cruza de una sala a otra. */
@@ -55,6 +56,8 @@ export class GameScene extends Phaser.Scene {
   fx!: Effects;
   combat!: Combat;
   things!: Interactions;
+  /** Solo en salas a pleno sol. */
+  sun?: Sun;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
@@ -89,6 +92,7 @@ export class GameScene extends Phaser.Scene {
     this.look = 0;
     delete this.miri;
     delete this.eco;
+    delete this.sun;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
@@ -100,6 +104,7 @@ export class GameScene extends Phaser.Scene {
     this.collide(this.player);
 
     if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
+    if (def.sun) this.sun = new Sun(this);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
     for (const [kind, ex, ey] of def.enemies ?? []) this.spawn(kind, ex, ey);
@@ -129,6 +134,7 @@ export class GameScene extends Phaser.Scene {
     this.eco?.tick(dt);
     this.combat.tick(dt);
     this.things.tick();
+    this.sun?.tick(dt);
     this.checkFalls();
     this.checkZones();
     this.checkHeals();

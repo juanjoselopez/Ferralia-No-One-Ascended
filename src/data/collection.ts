@@ -17,18 +17,22 @@ export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.1', 'relic.1', 'P-04.6'),
   relic('relic.2', 'relic.2', 'C1-relic.1'),
   relic('relic.3', 'relic.3', 'C1-relic.2'),
+  relic('relic.4', 'relic.4', 'C2-relic.1'),
   record('P-10-memory-1', 'record.1', 'P-10.30'),
   record('P-10-memory-2', 'record.2', 'P-10.32'),
   record('P-10-memory-3', 'record.3', 'P-10.35'),
   record('C1-memory-1', 'record.4', 'C1-memory-1.1'),
   record('C1-memory-2', 'record.5', 'C1-memory-2.1'),
   record('C1-memory-3', 'record.6', 'C1-memory-3.2'),
+  record('C2-memory-1', 'record.7', 'C2-memory-1.1'),
   { id: 'letter.1', kind: 'item', frame: 'item/mail/0', name: 'letter.1', text: 'letter.1.text' },
   { id: 'letter.2', kind: 'item', frame: 'item/mail/0', name: 'letter.2', text: 'letter.2.text' },
   { id: 'letter.3', kind: 'item', frame: 'item/mail/0', name: 'letter.3', text: 'letter.3.text' },
   { id: 'item.clock', kind: 'item', frame: 'item/clock/0', name: 'item.clock', text: 'item.clock.text' },
   { id: 'item.filter', kind: 'item', frame: 'item/filter/0', name: 'item.filter', text: 'item.filter.text' },
   { id: 'C1-olmo-doubt', kind: 'item', frame: 'item/lamp/0', name: 'item.lamp', text: 'item.lamp.text' },
+  { id: 'badge.1', kind: 'item', frame: 'item/badge/0', name: 'badge.1', text: 'badge.1.text' },
+  ...(['cloth.1', 'cloth.2', 'cloth.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/cloth/0', name: id, text: 'cloth.text' })),
 ];
 
 export const collectionEntry = (id: string): CollectionDef | undefined => COLLECTION.find((entry) => entry.id === id);

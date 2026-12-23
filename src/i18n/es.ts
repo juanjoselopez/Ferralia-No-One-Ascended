@@ -3,19 +3,21 @@
  * Rook no tiene género: ningún texto puede revelarlo.
  */
 import { chapter1 } from './chapter1';
+import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 export const es = {
   ...chapter1.es,
   ...notebook.es,
   ...undercity.es,
+  ...glass.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Nadie ascendió',
   'title.continue': 'Continuar',
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo y capítulo 1 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 2.1 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',

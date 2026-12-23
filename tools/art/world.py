@@ -14,6 +14,7 @@ THEMES = {
     "dock": ("#2A2E44", "#3E4560", "#8890A8", "#5A6078"),
     "sewer": ("#2E3A3C", "#42544E", "#6E8A4A", "#7A5A3C"),
     "maker": ("#8FA6A8", "#B4C8C6", "#EAF4EE", "#C8D8D4"),
+    "glass": ("#3E6A78", "#6FB0B4", "#D4F0E4", "#A8805A"),
 }
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
@@ -53,6 +54,17 @@ def fill_tile(theme, rng):
         if rng.random() < .3:
             for k in range(T):
                 px[k, (k + 4) % T] = mix(base, detail, .5)
+    elif theme == "glass":   # Arena fundida: vetas y destellos en diagonal.
+        for _ in range(2):
+            start = int(rng.integers(-8, 16))
+            for y in range(T):
+                x = start + y // 2
+                if 0 <= x < T:
+                    px[y, x] = mix(base, detail, .55)
+        if rng.random() < .5:
+            y, x = rng.integers(2, 13), rng.integers(2, 13)
+            px[y, x:x + 2] = mix(base, (230, 255, 245), .6)
+        px[rng.integers(8, 16), rng.integers(0, 8):] = dark
     else:
         px[15], px[:, 15] = mix(base, (30, 60, 70), .35), mix(base, (30, 60, 70), .35)
         px[0, :15], px[:15, 0] = detail, detail
@@ -470,7 +482,16 @@ def backdrops() -> dict:
         dome[y, x, :3] = rgb(("#8890C8", "#D8DCF8", "#FFF4D0")[rng.integers(0, 3)])
     ribs = Canvas(BW, BH)
     ribs.flat([cap(x, 0, x, BH, 3) for x in range(0, BW + 1, 160)] + [cap(0, y, BW, y, 2) for y in (70, 170, 270)], "#2A2848")
+    glass = sky(["#5FAEBC", "#84C6C6", "#ACDACC", "#D2E8CC", "#F2ECC8", "#FBE2B0"])
+    disc(glass, 470, 70, 30, "#FFFFF4", "#FFF6D8")
+    far = smoke(skyline(61, "#8AB8B8", 286, "dunes"), [186, 214], 168, "#9CBCB8")   # En el horizonte, solo Crisol.
+    crisol = Canvas(BW, BH)
+    crisol.px = far
+    crisol.flat([poly((140, 290), (146, 226), (250, 226), (258, 290)), poly((178, 230), (181, 172), (191, 172), (194, 230)), poly((206, 230), (209, 172), (219, 172), (222, 230)), poly((150, 228), (170, 208), (174, 228))], "#6E9EA4")
+    for x in (158, 176, 200, 224, 240):
+        crisol.dot(x, 246, "#F0A060", 3, 4)
     return {
+        "glass/sky": glass, "glass/far": haze(crisol.px, "#D8E4C8", 262), "glass/near": haze(skyline(63, "#5C949C", 312, "dunes"), "#A8CCC0", 300),
         "sewer/sky": sewer, "sewer/far": haze(skyline(51, "#1E3432", 230, "pipes"), "#26443A", 220), "sewer/near": skyline(53, "#142422", 300, "pipes"),
         "dome/sky": dome, "dome/far": ribs.px, "dome/near": skyline(57, "#1E1C38", 352, "dunes"),
         "dump/sky": dump, "dump/far": haze(skyline(4, "#8A4258", 262, "factory"), "#C8684E", 240), "dump/near": skyline(8, "#5A2E48", 304, "dunes"),

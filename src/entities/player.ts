@@ -111,6 +111,7 @@ export class Player extends Actor {
         if (this.aerial.tickGrip()) this.airDashUsed = false;
         this.handleJump();
         this.handleDive();
+        this.aerial.tickGlide();
         if (!this.aerial.diving) this.wrench.tick();
         if (this.wrench.busy) this.aimTime = 0;
         this.handleShoot();
@@ -185,7 +186,7 @@ export class Player extends Actor {
       audio.sfx('jump');
     }
     if (this.jumpBuffer > 0 && this.aerial.wallJump()) this.jumpBuffer = 0;
-    if (!this.aerial.bouncing && !input.down('jump') && this.body.velocity.y < -ROOK.jumpSpeed * ROOK.jumpCut) {
+    if (!this.aerial.bouncing && !this.aerial.gliding && !input.down('jump') && this.body.velocity.y < -ROOK.jumpSpeed * ROOK.jumpCut) {
       this.body.setVelocityY(-ROOK.jumpSpeed * ROOK.jumpCut);
     }
   }
@@ -219,6 +220,10 @@ export class Player extends Actor {
     audio.sfx('shoot');
   }
 
+  get gliding(): boolean {
+    return this.aerial.gliding;
+  }
+
   private applyFall(): void {
     if (this.dashing || this.aerial.diving) return;
     const falling = this.body.velocity.y > 0;
@@ -246,6 +251,7 @@ export class Player extends Actor {
     if (this.aerial.grip) return this.loop('rook/wall');
     if (this.wrench.busy) return this.loop(this.wrench.pose);
     const aiming = this.aimTime > 0;
+    if (this.gliding && !aiming) return this.loop('rook/glide');
     if (aiming && this.aimUp) return this.loop('rook/shootup');
     if (!this.grounded) {
       if (aiming) return this.loop('rook/airshoot');

@@ -2,13 +2,13 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y el capítulo 1 ya están en el juego; del capítulo 2 en adelante se afinará al construir cada zona.
+Primera versión completa: el prólogo, el capítulo 1 y la primera mitad del Yermo ya están en el juego; lo que sigue se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 2 a 6. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 2 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
-El título dice «Nadie ascendió», pero nadie en la historia puede saberlo hasta el capítulo 5. Cada pista se puede explicar de otra manera, y los personajes la explican.
+El título dice «Nadie ascendió», pero nadie en la historia puede saberlo hasta el capítulo 11. Cada pista se puede explicar de otra manera, y los personajes la explican.
 
 | Momento | Lo que se ve | Lo que prefieren creer |
 | --- | --- | --- |
@@ -21,10 +21,10 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Archivo (C1-02E) | 212 cupos, 40.600 solicitudes | Habría otras estaciones |
 | Ascensor (C1-03A) | Subía un piso | Esperar no es fracasar |
 | Teorías (C1-06) | Miri no escribe la C | Se niega a escribirla |
-| Capítulos 2 a 4 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
+| Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C5-05) | Nadie ascendió | — |
 
-**Regla:** ningún personaje saca la conclusión completa antes del capítulo 5. Quien duda, duda por partes.
+**Regla:** ningún personaje saca la conclusión completa antes del capítulo 11. Quien duda, duda por partes.
 
 ### Cómo leerlo
 
@@ -39,11 +39,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 - [Prólogo. La noche de los faroles](#prólogo-la-noche-de-los-faroles)
 - [Capítulo 1. Lo que corre abajo](#capítulo-1-lo-que-corre-abajo)
-- [Capítulo 2. El Yermo de Vidrio](#capítulo-2-el-yermo-de-vidrio)
-- [Capítulo 3. Ocho fuegos](#capítulo-3-ocho-fuegos)
-- [Capítulo 4. La cuenta](#capítulo-4-la-cuenta)
-- [Capítulo 5. Nadie ascendió](#capítulo-5-nadie-ascendió)
-- [Capítulo 6. Cumbres Aurelia](#capítulo-6-cumbres-aurelia)
+- [Capítulo 2. Fundición Crisol](#capítulo-2-fundición-crisol)
+- [Capítulos 3 a 9. Siete fuegos](#capítulos-3-a-9-siete-fuegos)
+- [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
+- [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
+- [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
 - [Finales](#finales)
 
 ### Personajes
@@ -1168,11 +1168,15 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ---
 
-## Capítulo 2. El Yermo de Vidrio
+## Capítulo 2. Fundición Crisol
 
-*Desierto de arena fundida. Miri habla por radio desde la Linterna.*
+*Dos partes: el Yermo de Vidrio y la fábrica. El plan completo está en [CAPITULO_2.md](CAPITULO_2.md).*
+
+**Parte 1, primera mitad: del umbral al Mar de Vidrio.** Ya está en el juego.
 
 ### C2-01 · Radio
+
+*Puerta oeste. Afuera, luz blanca.*
 
 **MIRI:** Probando. Aquí Linterna. ¿Me oyes, Chatarra?
 
@@ -1184,7 +1188,13 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Linterna. Presta atención.
 
+**ROOK:** Son cuarenta pasos, Miri. Te estoy viendo por la ventana.
+
+**MIRI:** …Saluda, entonces.
+
 ### C2-02 · El vidrio
+
+*El suelo refleja el cielo.*
 
 **ROOK:** El suelo es de vidrio. Todo.
 
@@ -1194,26 +1204,370 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Entonces algo muy caliente. Muy rápido.
 
-*Pausa.*
+**ECO:** Punto de fusión de la arena: mil setecientos grados. Hoy hace cuarenta y uno.
 
 **MIRI:** Olmo enseña que aquí ascendieron. Que la luz fue tan fuerte que fundió la arena.
 
-**ROOK:** Es una forma de contarlo.
+**ROOK:** Y nadie se quemó.
 
-### C2-03 · Peregrinos
+**MIRI:** Es… una luz buena. Supongo. Nunca lo pregunté así.
 
-*Un grupo reza ante una sombra impresa en un muro.*
+### C2-heat · Sombra
 
-**PEREGRINA:** Es la huella de un Hacedor en el momento de subir.
+**ECO:** Temperatura corporal en ascenso. Recomiendo sombra. Y agua. Agua no hay. Recomiendo sombra.
 
-*Rook mira la sombra: alguien que se cubre la cara con los brazos.*
+### C2-rumble · Algo debajo
+
+*El suelo vibra. Algo enorme pasa por debajo y sigue de largo.*
+
+**MIRI:** ¿Qué fue eso? Se oyó hasta por la radio.
+
+**ROOK:** Algo pasó por debajo.
+
+**MIRI:** ¿Algo como un topo?
+
+**ROOK:** Algo como un tren.
+
+### C2-inn · El Parador
+
+*Carpas alrededor de un pozo tapado. Huele a pan duro y a polvo.*
+
+**SERA:** Paz a quien camina. Pasa a la sombra antes de hablar.
+
+**ROOK:** ¿Este camino llega a Crisol?
+
+**SERA:** Llegaba. Después el desierto empezó a comerse las caravanas.
+
+**DUNIA:** El desierto no come. Algo se las come. No es lo mismo.
+
+**SERA:** Dunia.
+
+**DUNIA:** Once carros, Sera. Once. Mi hermano iba en el primero.
+
+**SERA:** El camino corto está cortado. Queda el Mar de Vidrio, hacia el oeste. Los nuestros van a rezar al muro y vuelven. Casi siempre.
+
+**ROOK:** ¿Y más allá del muro?
+
+**SERA:** Más allá está el santuario del viento. Quien trae un manto de ahí puede cruzar lo que falta.
+
+### C2-sera-1 · Sera
+
+**SERA:** Vengo cada año, desde que era niña. Aquí la luz se los llevó. ¿No sientes algo, al pisarlo?
+
+**ROOK:** Calor.
+
+**SERA:** Je. Sí. Eso también.
+
+### C2-sera-2 · Sera, otra vez
+
+**SERA:** Si llegas al muro, no toques las huellas. Son lo último que dejaron.
+
+### C2-sera-3 · Sera, después del muro
+
+**SERA:** La viste. A la que se cubre.
+
+**ROOK:** Sí.
+
+**SERA:** Mi maestra decía que lloraba de alegría. Yo lo repito. Me sale cada vez más bajo.
+
+### C2-dunia-1 · Dunia
+
+**DUNIA:** ¿Vas al oeste? Hay algo en la ruta que lleva nuestra marca y no lleva a nadie.
+
+**ROOK:** ¿Un carro?
+
+**DUNIA:** Un tren entero. Pasa de noche. La primera vez corrí a saludar.
+
+**DUNIA:** Y ten cuidado con las colas de vidrio. Si bajas diez, los míos vuelven a dormir.
+
+### C2-dunia-2 · Dunia, otra vez
+
+**DUNIA:** Las colas de vidrio no se ven quietas. Mira el suelo, no el horizonte.
+
+### C2-dunia-hunt · Diez colas
+
+**DUNIA:** ¿Diez? ¿Tú? …Ven, deja que te enseñe cómo se agarra bien esa llave.
+
+**ROOK:** La agarro bien.
+
+**DUNIA:** La agarras como quien no espera visita.
+
+### C2-dunia-3 · Dunia, después del tren
+
+**ROOK:** El tren ya no pasa.
+
+**DUNIA:** ¿Había alguien?
+
+**ROOK:** No. Hacía tiempo que no.
+
+**DUNIA:** Entonces iba buscándolos. Como yo.
+
+**ROOK:** Encontré esto.
+
+**DUNIA:** La insignia de Teo. Se la bordé torcida y nunca se la quiso cambiar… Había tres guías. Si ves las otras dos, tráemelas.
+
+### C2-dunia-4 · Dunia, al final
+
+**DUNIA:** Los carros estaban enteros, dices. Nadie deja un carro entero. No si le queda tiempo.
+
+### C2-bruno-1 · Bruno
+
+**BRUNO:** Vamos a Crisol. Pagan por turno y dan sopa.
+
+**ROOK:** Dicen que la gente no vuelve de ahí.
+
+**BRUNO:** La gente no vuelve porque se queda. Allá hay sopa.
+
+**BRUNO:** Somos diez y tenemos una sola lona. Nos turnamos la sombra. Si ves más por el camino…
+
+### C2-bruno-2 · Bruno, otra vez
+
+**BRUNO:** Tres lonas y cabemos todos. Los carros viejos siempre traen.
+
+### C2-bruno-done · Sombra para diez
+
+**BRUNO:** ¡Ey! ¡Ya no hay que turnarse!
+
+**ROOK:** ¿Seguro que quieres ir a Crisol?
+
+**BRUNO:** Tengo dos hijos. No es una pregunta de querer.
+
+### C2-bruno-3 · Bruno, a la sombra
+
+**BRUNO:** Mi señora dice que las fábricas se comen a la gente. Yo digo que primero le dan sopa.
+
+### C2-pilgrims · Peregrinos del Parador
+
+**PEREGRINA:** Camino descalza porque el suelo es sagrado.
+
+**ROOK:** El suelo quema.
+
+**PEREGRINA:** Sí. Es muy sagrado.
+
+### C2-cellar · Cisterna
+
+**ROOK:** La marca dice «lleno». Está seca.
+
+**ECO:** Sensor de nivel: funcional. Alguien lo desconectó desde adentro.
+
+**ROOK:** ¿Para qué?
+
+**ECO:** Para que nadie viniera a buscar más. O para que nadie dejara de venir. No tengo suficientes datos.
+
+### C2-north · Camino del norte
+
+**ROOK:** El camino del norte. Aire caliente y nada donde pisar.
+
+### C2-north-2 · Camino del norte, con el Manto
+
+**ROOK:** Ahora el viento me sostiene. Al fondo brillan espejos. Muchos.
+
+### C2-dunes · Mar de Vidrio
+
+**MIRI:** Barnaby dice que lleves sombrero.
+
+**ROOK:** Tengo capucha.
+
+**MIRI:** Dice que una capucha no es un sombrero. Lleva diez minutos con el tema.
+
+**ROOK:** ¿Él ha estado aquí?
+
+**MIRI:** Le pregunté. Se fue a revisar una bomba que no está rota.
+
+### C2-tracks · La ruta
+
+**ROOK:** Carros de caravana. Las ruedas están bien.
+
+**MIRI:** ¿Y la carga?
+
+**ROOK:** Está toda.
+
+**MIRI:** Entonces no fueron ladrones.
+
+**ROOK:** No.
+
+### C2-wall · Las huellas
+
+*Un muro largo, a la sombra. En la piedra hay siluetas impresas. Dos peregrinos rezan.*
+
+**PEREGRINA:** Son las huellas del ascenso. Cada una es un Hacedor en el momento de subir.
+
+*Casi todas levantan los brazos. Rook se detiene ante otra: alguien que se cubre la cara.*
+
+**PEREGRINA:** Esa casi no la mostramos.
 
 - ▸ «Parece que tenía miedo.»
   - **PEREGRINA:** …Rezamos para no verlo así.
-- ▸ *(Guardar silencio.)*
+- ▸ «Guardar silencio.»
   - **PEREGRINA:** Gracias por no decirlo.
 
-### C2-04 · El Rompecaravanas
+**PEREGRINA:** Quizás la luz era muy fuerte. Una se tapa por reflejo. Eso no significa nada.
+
+### C2-wall-miri · Lo que Miri anota
+
+**MIRI:** ¿Y? ¿Cómo son?
+
+**ROOK:** Como sombras. Pero sin nadie delante.
+
+**MIRI:** ¿Todas con los brazos arriba?
+
+**ROOK:** Casi todas.
+
+**MIRI:** Bueno. Con los brazos arriba se saluda. Se celebra.
+
+**ROOK:** También se para algo que cae.
+
+*La radio queda en silencio un momento.*
+
+**MIRI:** Voy a anotar las dos.
+
+### C2-pilgrim-2 · La peregrina del muro
+
+**PEREGRINA:** Hay treinta y cuatro huellas. Ninguna de pájaro. Siempre me pareció raro.
+
+> **Reliquia Hacedora: Placa de advertencia.** *«Zona cerrada. Si puede leer esto, ya está demasiado cerca.»*
+
+### C2-canyon · Cañón
+
+**ECO:** Buitres recolectores. No comen carne: juntan lo que brilla.
+
+**ROOK:** ¿Y qué brilla aquí?
+
+**ECO:** Usted, un poco.
+
+### C2-camp · Caravana varada
+
+**ROOK:** Hay tazas servidas.
+
+**MIRI:** ¿Cómo que servidas?
+
+**ROOK:** Té. Seco. Se levantaron sin tomárselo.
+
+**MIRI:** ¿Huellas?
+
+**ROOK:** Hacia el oeste. Corriendo. Después el vidrio está roto, y no hay más.
+
+### C2-memory-1 · Dos amaneceres
+
+*Un terminal Hacedor, medio enterrado. Eco le quita la arena de encima.*
+
+**VOZ GRABADA:** Observación del turno de noche. Hoy amaneció dos veces.
+
+**VOZ GRABADA:** La segunda, por el oeste.
+
+**MIRI:** Eso no se puede.
+
+**ECO:** El reloj del registro es correcto.
+
+**MIRI:** A lo mejor eso es ascender. Desde lejos. A lo mejor se ve así.
+
+**ROOK:** ¿Suena contento?
+
+**MIRI:** …Ponlo otra vez.
+
+*Lo escuchan dos veces más.*
+
+**MIRI:** Suena como quien no ha dormido.
+
+### C2-caravan · Sin conductor
+
+*Un silbato. Dos faros vienen por el cañón. En el asiento no hay nadie.*
+
+**ROOK:** ¡Oye! ¡Para!
+
+**ECO:** Conductor: ausente. Destino: «casa». Pasajeros esperados: once.
+
+**MIRI:** ¿Sigue buscándolos?
+
+**ROOK:** Y no mira por dónde.
+
+### C2-caravan-end · Última parada
+
+*La máquina se detiene con un suspiro de vapor.*
+
+**ECO:** Registro de viajes: ida, mil cuatrocientas once. Vuelta, ninguna.
+
+**ROOK:** Ya está. Llegaste.
+
+**MIRI:** ¿Le estás hablando al tren?
+
+**ROOK:** No.
+
+### C2-cloaks · Santuario del viento
+
+*Mantos colgados al viento. Muchos llevan años ahí.*
+
+**ROOK:** Son de los que siguieron de largo.
+
+**ECO:** Hay un letrero: «Toma uno. Deja algo tuyo. Devuélvelo si puedes».
+
+*Rook busca en los bolsillos. Encuentra una tuerca.*
+
+**ROOK:** No es mucho.
+
+**ECO:** Es la tuerca que guarda desde el primer día.
+
+**ROOK:** …Es para que se note que voy a volver.
+
+### C2-names · Los que siguieron
+
+**ROOK:** Nombres rayados en la piedra. Algunos tienen una segunda marca: volvieron.
+
+**ROOK:** La mayoría tiene una sola.
+
+### C2-back · De vuelta, por arriba
+
+*Rook baja planeando sobre las carpas. Abajo, todos miran.*
+
+**SERA:** Un manto del santuario. Hacía dos años que no veía bajar uno.
+
+**DUNIA:** El suelo no tembló anoche. Fue la primera vez.
+
+**ROOK:** El tren está quieto. Pero lo otro sigue abajo. Lo oí.
+
+**SERA:** ¿Lo otro?
+
+**ROOK:** Lo que rompió el vidrio.
+
+*Sera mira hacia el norte, donde algo brilla.*
+
+**SERA:** Del norte llega un brillo cada tarde. Decimos que es una bendición. Nadie ha ido a preguntar.
+
+**MIRI:** Rook, los espejos están en un plano que yo conozco. Tiene el sello de mi familia.
+
+**MIRI:** No te muevas de ahí. Voy yo.
+
+**ROOK:** ¿Tú? ¿Por el desierto?
+
+**MIRI:** Con sombrero.
+
+### C2-miri-wall · La lista de Miri
+
+**MIRI:** Tengo tres listas. Lo que dice Olmo, lo que dicen los informes y lo que ves tú.
+
+**ROOK:** ¿Y coinciden?
+
+**MIRI:** En el lugar. En la fecha. En todo lo que no importa.
+
+**MIRI:** Hay otra explicación, seguro. Siempre hay otra. La voy a encontrar.
+
+### C2-barnaby · Barnaby y el Yermo
+
+**ROOK:** Conoces el Yermo.
+
+**BARNABY:** Todos hemos oído del Yermo.
+
+**ROOK:** Me dijiste que llevara sombrero.
+
+**BARNABY:** …Es un consejo general.
+
+### C2-door · La puerta oeste
+
+**ROOK:** Afuera empieza el Yermo. Llevo la radio. Y capucha.
+
+### Lo que sigue en la parte 1 *(borrador)*
+
+#### C2-04 · El Rompecaravanas
 
 *Un gusano mecánico emerge del vidrio.*
 
@@ -1233,7 +1587,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 > **Reliquia Hacedora 2.** *«Unidad autónoma de denegación. Objetivo: que nadie llegue al agua.»*
 
-### C2-05 · Decisión
+#### C2-05 · Decisión
 
 *De vuelta en la Linterna. Miri lee la reliquia dos veces.*
 
@@ -1251,13 +1605,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Empecemos por la Fundición.
 
----
-
-## Capítulo 3. Ocho fuegos
-
-*Los complejos. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
-
-### Complejo 1 · Fundición Crisol
+### Parte 2 · Fundición Crisol *(borrador)*
 
 *Miri da apoyo por radio.*
 
@@ -1290,6 +1638,12 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 **MIRI:** Uno menos. ¿Cómo te sientes?
 
 **ROOK:** Con hollín.
+
+---
+
+## Capítulos 3 a 9. Siete fuegos
+
+*Los complejos. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 2 · Bombas Anegadas
 
@@ -1568,7 +1922,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ---
 
-## Capítulo 4. La cuenta
+## Capítulo 10. La cuenta
 
 ### C4-01 · Emboscada
 
@@ -1612,7 +1966,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ---
 
-## Capítulo 5. Nadie ascendió
+## Capítulo 11. Nadie ascendió
 
 *El Archivo Hundido: una ciudad humana entera bajo el mar.*
 
@@ -1802,7 +2156,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ---
 
-## Capítulo 6. Cumbres Aurelia
+## Capítulo 12. Cumbres Aurelia
 
 *La mansión Vantorre: jardines verdes bajo cúpulas de vidrio, sobre un mundo gris.*
 

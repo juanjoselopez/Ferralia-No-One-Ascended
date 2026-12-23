@@ -1,5 +1,6 @@
 /** English text. Adapted, not translated word by word. Never reveal Rook's gender. */
 import { chapter1 } from './chapter1';
+import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import type { TextKey } from './index';
@@ -8,13 +9,14 @@ export const en: Record<TextKey, string> = {
   ...chapter1.en,
   ...notebook.en,
   ...undercity.en,
+  ...glass.en,
   'title.name': 'FERRALIA',
   'title.sub': 'No One Ascended',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue and Chapter 1 · test build',
+  'title.version': 'Prologue to chapter 2.1 · test build',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

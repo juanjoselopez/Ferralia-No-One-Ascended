@@ -25,7 +25,7 @@ export function talkOnce(game: GameScene, column: number, id: string): void {
   });
 }
 
-async function teach(game: GameScene, ability: Ability): Promise<void> {
+export async function teach(game: GameScene, ability: Ability): Promise<void> {
   state.learn(ability);
   game.player.frozen = true;
   const { name, text, heading } = ABILITY_TEXT[ability];

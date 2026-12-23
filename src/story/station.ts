@@ -61,7 +61,7 @@ const station: Story = (game) => {
 };
 
 /** Las grabaciones que sostienen la trama se escuchan al pasar, aunque nadie las busque. */
-function forceMemory(game: GameScene, column: number, id: string): void {
+export function forceMemory(game: GameScene, column: number, id: string): void {
   if (state.has(id)) return;
   game.when(column, () => {
     if (!game.once(id)) return;

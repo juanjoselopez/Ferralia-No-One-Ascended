@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture';
 
 export interface PropDef {
   frame: string;
@@ -115,6 +115,14 @@ export interface RoomDef {
   vents?: readonly (readonly [x: number, floor: number, top: number])[];
   /** Balsas que van y vienen entre dos columnas. */
   rafts?: readonly (readonly [from: number, to: number, y: number])[];
+  /** Aire caliente: solo levanta a quien planea. Centro, suelo y altura máxima. */
+  drafts?: readonly (readonly [x: number, floor: number, top: number])[];
+  /** A pleno sol: el calor sube fuera de la sombra. */
+  sun?: boolean;
+  /** Toldos que dan sombra: x, y, ancho. */
+  awnings?: readonly TileStrip[];
+  /** Toldos con globo que van y vienen: desde, hasta, y, ancho. */
+  sails?: readonly (readonly [from: number, to: number, y: number, w: number])[];
   /** Boyas y otros objetos sobre los que rebota el golpe en picada. */
   buoys?: readonly (readonly [x: number, y: number])[];
   props?: readonly PropDef[];

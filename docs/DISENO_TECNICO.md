@@ -13,6 +13,7 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Impulso | Shift | RB | Botón |
 | Chispa de Eco | V o F | LB | Botón |
 | Golpe en picada | Abajo + X en el aire | Abajo + X | Botones |
+| Planear con el Manto | Mantener Z al caer | Mantener A | Botón |
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
@@ -42,7 +43,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | --- | --- | --- |
 | Prólogo: Cogsend | — | Impulso |
 | Cap. 1: Subsuelo | Golpe en picada (Pip, tras la Hilandera) | Agarre de muro |
-| Cap. 2: Yermo de Vidrio | — | Disparo cargado |
+| Cap. 2, parte 1: Yermo de Vidrio | Manto de peregrino, Recuerdo | Disparo cargado |
 | 1. Fundición Crisol | Botas propulsoras (doble salto) | Lanza de fuego |
 | 2. Bombas Anegadas | Rodada (pasos estrechos) | Minas de marea |
 | 3. Aserradero Caída Verde | Garfio | Disco sierra |
@@ -72,8 +73,8 @@ Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia
 
 | Enemigo | Exp. | Enemigo | Exp. |
 | --- | --- | --- | --- |
-| Rata, murciélago | 1 | Dron escudo, Medidor | 3 |
-| Dron explorador, Lodo, Araña | 2 | Tasador, Cobrador | 4 |
+| Rata, murciélago | 1 | Dron escudo, Medidor, Escorpión, Rodador | 3 |
+| Dron explorador, Lodo, Araña, Buitre | 2 | Tasador, Cobrador | 4 |
 | Subjefe | 10 a cada arma | Jefe | 18 a cada arma |
 
 Cada capítulo suma técnicas nuevas al final de la lista, en `src/data/skills.ts`.
@@ -86,10 +87,10 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | --- | --- | --- |
 | Chispa *(dron)* | Prólogo, Cámara Hacedora | Eco despierta |
 | Disparo cargado *(guantelete)* | 2, Yermo de Vidrio | La arena fundida muestra qué hacía esa energía sin freno |
-| Chip de Brasa *(dron y disparo)* | 3, Fundición Crisol | Sale del horno de Brakk |
+| Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Sale del horno de Brakk |
 | Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
-| Chip de Viento *(dron)* | 3, Aserradero Caída Verde | Turbinas de secado |
-| Chip de Tormenta *(disparo)* | 3, Central Jaula de Tormentas | Corriente sin domar |
+| Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Turbinas de secado |
+| Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
 Con un chip puesto, el Disparo cargado toma ese elemento. Solo se lleva uno a la vez, y se cambia en el cuaderno.
 

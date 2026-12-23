@@ -1,6 +1,7 @@
 /** Vida de Rook, barra del jefe, avisos y nombre de la sala. */
 import type * as Phaser from 'phaser';
 import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
+import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
@@ -66,13 +67,14 @@ export class Hud {
     this.scene.tweens.add({ targets: text, y: 78, alpha: 0, duration: 700, delay: 1000, onComplete: () => text.destroy() });
   }
 
-  tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean): void {
+  tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean, heat?: number): void {
     this.bars.clear();
     this.notices.tick(dt, hidden);
     this.bossName?.setVisible(!hidden);
     this.drawTools(hidden);
     if (!hidden) {
       this.drawHealth();
+      if (heat !== undefined) this.drawHeat(heat);
       this.drawBoss(dt);
     }
     if (this.forced) {
@@ -118,6 +120,15 @@ export class Hud {
       this.bars.fillStyle(lit ? COLOR.red : COLOR.ink).fillRect(x + 4, 14, 6, 6);
       if (lit) this.bars.fillStyle(0xffd8c8).fillRect(x + 5, 15, 2, 2);
     }
+  }
+
+  /** Calor: una barra que pasa de ámbar a rojo y parpadea antes de quemar. */
+  private drawHeat(heat: number): void {
+    const x = 12;
+    const hot = heat > SUN.warnAt;
+    this.bars.fillStyle(COLOR.ink).fillRect(x, 58, 104, 9).fillStyle(0x4a3a54).fillRect(x + 12, 60, 90, 5);
+    this.bars.fillStyle(hot && Math.floor(heat * 60) % 2 ? COLOR.cream : hot ? COLOR.red : COLOR.gold).fillRect(x + 12, 60, Math.round(90 * Math.min(1, heat)), 5);
+    this.bars.fillStyle(COLOR.gold).fillRect(x + 3, 60, 5, 5).fillRect(x + 5, 58, 1, 9).fillRect(x + 1, 62, 9, 1);
   }
 
   private drawBoss(dt: number): void {

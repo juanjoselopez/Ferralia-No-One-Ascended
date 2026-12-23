@@ -1,6 +1,7 @@
-/** Arma lo que las salas declaran como datos: secretos, compuertas de Chispa, boyas, vapor y balsas. */
+/** Arma lo que las salas declaran como datos: secretos, compuertas de Chispa, boyas, vapor, aire caliente y balsas. */
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
+import { ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { GEARS_PER_LIFE, state } from '../core/state';
@@ -10,11 +11,12 @@ import type { GameScene } from '../scenes/game';
 import { addGate, addNode } from './devices';
 
 export function buildFixtures(game: GameScene): void {
-  const { pickups = [], sparkDoors = [], buoys = [], vents = [], rafts = [] } = game.room.def;
+  const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [] } = game.room.def;
   pickups.filter(({ id }) => !state.data.pickups.includes(id)).forEach((pickup) => addPickup(game, pickup));
   sparkDoors.forEach((door) => addSparkDoor(game, door));
   buoys.forEach(([x, y]) => addBuoy(game, x, y));
   vents.forEach(([x, floor, top]) => addVent(game, x, floor, top));
+  drafts.forEach(([x, floor, top]) => addDraft(game, x, floor, top));
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
 }
 
@@ -80,6 +82,22 @@ function addVent(game: GameScene, column: number, floor: number, top: number): v
     if (player.frozen || player.dashing || Math.abs(player.x - x) > STEAM_HALF_PX || player.y > low + 4 || player.y < high - 12) return;
     // Cerca del borde superior la fuerza se apaga y Rook queda flotando.
     player.body.setVelocityY(player.y > high + 6 ? Math.min(player.body.velocity.y, -STEAM_RISE) : Math.min(player.body.velocity.y, 0) - 22);
+    player.airDashUsed = false;
+  });
+}
+
+const DRAFT_HALF_PX = 30;
+
+/** Aire caliente del Yermo: no empuja a quien cae, pero hincha el Manto. */
+function addDraft(game: GameScene, column: number, floor: number, top: number): void {
+  const x = column * TILE;
+  const [low, high] = [floor * TILE, top * TILE];
+  for (let y = low - 32; y > high - 20; y -= 70) game.add.sprite(x, y, ATLAS, 'fx/steam/0').setDepth(DEPTH.fx).setAlpha(0.2).setScale(1.3, 1).setTint(0xffe8b0).play('fx/steam');
+  listen(game, 'update', () => {
+    const { player } = game;
+    if (!player.gliding || player.frozen || player.dashing || Math.abs(player.x - x) > DRAFT_HALF_PX || player.y > low + 4) return;
+    // Al llegar arriba, el aire se enfría y solo sostiene.
+    player.body.setVelocityY(player.y > high + 8 ? -ROOK.draftRise : -18);
     player.airDashUsed = false;
   });
 }

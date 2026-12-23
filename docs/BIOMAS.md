@@ -4,7 +4,7 @@ Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volve
 
 Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
 
-Lo del prólogo y el capítulo 1 ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
+Lo del prólogo, el capítulo 1 y la primera mitad del Yermo ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
 
@@ -64,7 +64,7 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | Lugar | Llave | Lleva a |
 | --- | --- | --- |
 | Encrucijada, túnel inundado | Equipo de buceo | Archivo Hundido, por debajo |
-| La Linterna, puerta oeste | Radio de Miri (cap. 2) | Yermo de Vidrio |
+| La Linterna, puerta oeste | Terminar el capítulo 1 | Yermo de Vidrio |
 
 ## 3. Subsuelo *(capítulo 1, jugable)*
 
@@ -95,15 +95,44 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | — | Salón | Rattigan |
 | 4 | Conducto, **La Linterna** | El Agarre, el atajo y el regreso |
 
-## 4. Yermo de Vidrio *(capítulo 2)*
+## 4. Yermo de Vidrio *(capítulo 2, parte 1; el Mar de Vidrio ya se juega)*
 
-> Hay una propuesta más completa y reciente en [CAPITULO_2.md](CAPITULO_2.md), por validar.
+```text
+ Santuario ┄┄┄┄┄┄┄┄┄┄ (por el aire, con el Manto) ┄┄┄┄┄┄┄┄┄┄┐
+     │                                                        │
+   Paso ─ Caravana varada ─ Cañón ─ Muro ─ Ruta ─ Dunas ─ PARADOR ─ Llanura ─ Puerta oeste ─ La Linterna
+                                                              │
+                                                        Cisterna seca
+```
 
-**Identidad:** desierto de arena fundida, sol blanco y reflejos. **Peligro:** calor que sube al estar al sol y baja a la sombra. **Acertijo:** girar espejos para llevar un rayo de luz.
+**Identidad:** desierto de arena fundida, sol blanco y Crisol en el horizonte. En el mapa tiene su propia hoja.
 
-- **Enemigos:** Escorpión de vidrio (invisible hasta moverse), Buitre recolector (roba un engranaje y hay que alcanzarlo), Rodador (bola de púas que rebota en las paredes), Espejista (devuelve los disparos).
-- **Subjefes:** la Caravana sin Conductor y el Espejista Mayor. **Jefe:** el Rompecaravanas.
-- **Se aprende:** Disparo cargado. **Para volver a:** muros agrietados del Andén y del Canal negro.
+**El sol.** A la intemperie el calor sube y a la sombra baja. Se llena en 7 s, quita un punto de vida y queda a la mitad. Todo lo que está sobre Rook da sombra: roca, toldos, carros. Lo que se ve oscuro es lo que protege. Los valores están en `SUN`, en `src/config/physics.ts`.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Escorpión de vidrio | Casi invisible quieto; se acerca y pica | Mirar el suelo; golpear tras el aguijón |
+| Rodador | Rueda cubierto de púas | Se abre al chocar, con el Remate o con la Chispa |
+| Buitre recolector | No hiere: roba experiencia y huye | Derribarlo la devuelve, y algo más. Nunca quita un nivel |
+
+**Subjefe: la Caravana sin Conductor.** Cruza la arena de lado a lado. Se salta el frente, se viaja en el techo y se rompen dos enganches; cuenta el que brilla. Sin carros, la cabeza lanza ruedas y embiste hasta estrellarse. La Chispa le traba los frenos.
+
+**Manto de peregrino** *(Santuario del viento)*. Mantener saltar al caer planea; el aire caliente eleva.
+
+| Sala | Qué guarda |
+| --- | --- |
+| Puerta oeste, Llanura de vidrio | Enseñan el sol. El Rompecaravanas pasa bajo el suelo |
+| El Parador | Faro, vecinos, dos misiones |
+| Cisterna seca | Engranaje, tras una compuerta de Chispa |
+| Dunas fundidas | Engranaje alto; pide el Manto |
+| Ruta de caravanas | Lona |
+| Muro de las huellas | Faro, Placa de advertencia |
+| Cañón de los reflejos | Lona; Engranaje alto, pide Agarre |
+| Caravana varada | Lona, Insignia de Teo, grabación *Dos amaneceres* |
+| Paso sin conductor | La Caravana |
+| Santuario del viento | Manto |
+
+**Por construir:** Campo de Espejos, la Zanja y el Pozo Guardado. Están en [CAPITULO_2.md](CAPITULO_2.md).
 
 ## 5. Los ocho complejos
 

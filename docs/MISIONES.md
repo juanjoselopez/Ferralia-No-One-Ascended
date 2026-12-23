@@ -23,12 +23,16 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Volver por alguien](#volver-por-alguien) | Principal | Cámara Hacedora | Abismo | Ambas armas +6 |
 | [Quién bebe el agua](#quién-bebe-el-agua) | Principal | Compuerta de servicio | La Linterna | Ambas armas +10 |
 | [Adónde iba la fila](#adónde-iba-la-fila) | Principal | Estación de reparto | La Linterna | Vínculo +3 |
+| [El camino a Crisol](#el-camino-a-crisol) | Principal | Puerta oeste | Puerta de Crisol *(por construir)* | Ambas armas +15 |
+| [Huellas en el muro](#huellas-en-el-muro) | Principal | Muro de las huellas | La Zanja *(por construir)* | Vínculo +4 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
 | [Un vaso para Lía](#un-vaso-para-lía) | Secundaria | Plaza de Cogsend | Plaza de Cogsend | Llave +15, guantelete +10, vínculo +5 |
 | [Cuántos](#cuántos) | Secundaria | Archivo de turnos | Plaza de Cogsend | Ambas armas +12 |
 | [Voces de la fila](#voces-de-la-fila) | Secundaria | Pozo de evacuación | Capilla del Ascensor | Guantelete +15 |
+| [Sombra para diez](#sombra-para-diez) | Secundaria | El Parador | El Parador | Ambas armas +12 |
+| [Colas de vidrio](#colas-de-vidrio) | Secundaria | El Parador | El Parador | Llave +20 |
 
 ## 3. Misiones principales
 
@@ -91,6 +95,31 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | 2. Busca el registro del Programa Ascenso | Archivo de turnos | 40.600 solicitudes, 212 cupos |
 | 3. Encuentra el ascensor norte | Capilla del Ascensor | «Ascender» era subir un piso, a esperar |
 | 4. Cuéntalo en La Linterna | La Linterna | Miri escribe la teoría A y la B. No escribe la C |
+
+### El camino a Crisol
+
+*Capítulo 2.* Rook cruza el desierto hacia la primera fábrica. El camino directo está cortado.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Puerta oeste | Hablar por radio con Miri |
+| 1. Cruza la llanura hasta el Parador | El Parador | Conocer a Sera y a Dunia |
+| 2. Sigue la ruta de las caravanas hasta el muro | Dunas, Ruta, Muro de las huellas | Mirar las siluetas |
+| 3. Detén lo que recorre la ruta | Cañón, Caravana varada, Paso sin conductor | **Subjefe:** la Caravana sin Conductor |
+| 4. Consigue un manto en el santuario | Santuario del viento | Dejar una tuerca. Da el Manto |
+| 5. Vuelve al Parador por el aire | Santuario, El Parador | Subir por el aire caliente y planear |
+| 6. Cruza el camino del norte | El Parador | *Por construir: Campo de Espejos* |
+
+### Huellas en el muro
+
+*Capítulo 2.* ¿Por qué una de las siluetas se cubre la cara? **No se resuelve en este capítulo.**
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Muro de las huellas | Mirar las siluetas |
+| 1. Escucha el terminal de la caravana varada | Caravana varada | Suena al pasar |
+| 2. Compara notas con Miri en La Linterna | La Linterna | Hablar con Miri |
+| 3. Busca más huellas en el Yermo | La Zanja | *Por construir* |
 
 ## 4. Misiones secundarias
 
@@ -161,17 +190,37 @@ La da **Eco**, sin decirlo: quiere recordar.
 | 4. Registro en el archivo | Archivo de turnos | Suena al pasar |
 | 5. Voz del ascensor | Capilla del Ascensor | Parte de la historia |
 
+### Sombra para diez
+
+*Capítulo 2.* Bruno y otros nueve van a trabajar a Crisol. Tienen una sola lona.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Parador | Hablar con Bruno |
+| 1. Junta tres lonas en el Mar de Vidrio | Ruta de caravanas, Cañón, Caravana varada | Sobre un carro alto; abajo, al fondo del cañón; en una repisa junto al puesto |
+| 2. Llévale las lonas a Bruno | El Parador | Hablar con Bruno |
+
+### Colas de vidrio
+
+*Capítulo 2.* La gente de Dunia no duerme.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Parador | Hablar con Dunia |
+| 1. Vence a diez Escorpiones de vidrio | Todo el Mar de Vidrio | Cuentan los vencidos desde el principio |
+| 2. Avísale a Dunia | El Parador | Hablar con Dunia |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 2. Yermo de Vidrio | Cruzar el Yermo; por qué la arena es de vidrio | La caravana perdida; un espejo para Tula |
-| 3. Ocho complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
-| 4. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
-| 5. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
-| 6. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
+| 2. Fundición Crisol | Terminar las dos de arriba; apagar el horno | Los de Dunia; La que se cubre; Un espejo para Tula; El turno que falta; Nadie se queda. Detalle en [CAPITULO_2.md](CAPITULO_2.md) |
+| 3 a 9. Siete complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
+| 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
+| 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
+| 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
 
 ## 6. Cómo sumar una misión
 

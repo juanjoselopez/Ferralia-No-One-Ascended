@@ -29,7 +29,7 @@ export function installBot({ immortal }) {
 
   /**
    * Rutas del Subsuelo. Cada paso es [columna, fila, modo]: sin modo, pisar ahí; «boya» rebota
-   * en picada; «balsa» espera una y cruza en ella; «vapor» sube hasta esa fila; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo y, si se nombra, espera su suceso.
+   * en picada; «balsa» espera una y cruza en ella; «vapor» sube hasta esa fila; «aire» sube planeando y «planea» llega hasta pisar ahí; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo y, si se nombra, espera su suceso.
    */
   const ROUTES = {
     u_gate: [[34, 8], [22, 11], [18, 14], [13, 17], [10, 20], [23, 20], [27, 23], [32, 26], [36, 29], [17, 29], [12, 31], [6, 34], [11, 37], [6, 40], [12, 43], [6, 46], [0, 46]],
@@ -37,6 +37,8 @@ export function installBot({ immortal }) {
     u_works: [[45, 13], [28, 15], [25, 20, 'chispa', 'works.upper'], [34.5, 20], [38, 23], [40, 32], [25, 32, 'chispa', 'works.lower'], [4, 32], [0, 32]],
     u_lock: [[39, 13], [28, 13], [22, 16], [27, 22], [31, 22], [36, 40], [31.4, 40], [11, 40, 'balsa'], [7.5, 23, 'vapor'], [3.5, 26], [0, 26]],
     u_archive: [[39, 32], [10, 32], [7, 29], [8, 26], [14, 23], [31, 23, 'chispa'], [36, 20], [29, 17], [22, 15], [15, 13], [0, 13]],
+    g_canyon: [[36, 44], [30, 41], [22, 38], [14, 35], [8, 32], [15, 29], [23, 26], [31, 23], [23, 20], [16, 17], [8, 14], [0, 14]],
+    g_shrine: [[60, 38], [48, 38], [30, 7, 'aire'], [52, 15, 'planea'], [63, 15]],
     u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
   };
 
@@ -56,6 +58,13 @@ export function installBot({ immortal }) {
       pulse('spark', 20);
       follow.waited = (follow.waited ?? 0) + 1;
       if (flag ? state.has(flag) : follow.waited > 30) Object.assign(follow, { step: follow.step + 1, waited: 0 });
+      return;
+    }
+    if (mode === 'aire' || mode === 'planea') {
+      walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
+      press('jump', player.grounded ? frame % 6 !== 0 : true);
+      if (mode === 'aire' ? up < 0 : player.grounded && Math.abs(up) < 4) follow.step++;
+      else if (mode === 'planea' && player.grounded && up > 80) follow.step--;
       return;
     }
     if (mode === 'vapor') {
@@ -122,7 +131,8 @@ export function installBot({ immortal }) {
   }
 
   /** Salas que se recorren hacia la izquierda. */
-  const WESTWARD = ['u_camp', 'u_station', 'u_webs', 'u_shrine', 'u_vault', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern'];
+  const WESTWARD = ['u_camp', 'u_station', 'u_webs', 'u_shrine', 'u_vault', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern',
+    'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_camp', 'g_pass'];
 
   function climb({ player }) {
     // Enciende los nodos al pasar junto a ellos.
@@ -155,11 +165,12 @@ export function installBot({ immortal }) {
   function travel(scene) {
     if (scene.room.def.id === 'shaft') return climb(scene);
     if (ROUTES[scene.room.def.id]) return follow(scene, scene.room.def.id);
-    const way = WESTWARD.includes(scene.room.def.id) ? -1 : 1;
+    const back = scene.room.def.id === 'g_inn' && state.can('mantle');
+    const way = WESTWARD.includes(scene.room.def.id) && !back ? -1 : 1;
     const { player, room, combat } = scene;
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
-      .filter((enemy) => enemy.active && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < 100)
+      .filter((enemy) => enemy.active && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (enemy.kind === 'scorpion' || enemy.kind === 'roller' ? 24 : 100))
       .sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
 
     if (room.def.id === 'sink' && !state.has('sink.gate') && player.x > 49.6 * 16) {
@@ -202,6 +213,7 @@ export function installBot({ immortal }) {
         }
         return;
       }
+      if (foe.kind === 'roller') pulse('spark', 40);
       if (above) {
         press('up', true);
         pulse(Math.abs(dx) < 30 ? 'attack' : 'shoot', 14);
@@ -237,6 +249,33 @@ export function installBot({ immortal }) {
     press('dash', state.can('dash') && falling && frame % 4 < 2);
   }
 
+  /** La Caravana: salta el frente, corre por el techo hasta el enganche y, al final, esquiva la embestida. */
+  function board({ player }, boss) {
+    ['jump', 'attack', 'left', 'right', 'spark', 'shoot', 'up', 'down', 'dash'].forEach((action) => press(action, false));
+    const hook = boss.cars.at(-1)?.hook;
+    const front = boss.x + boss.facing * 50 - player.x;
+    const coming = Math.sign(front) === -boss.facing;
+    if (hook) {
+      const dx = hook.x - player.x;
+      const aboard = player.y < boss.y - 40 && player.grounded;
+      if (aboard) {
+        walk(Math.abs(dx) > 26 || Math.sign(dx) !== player.facing ? Math.sign(dx) : 0);
+        if (Math.abs(dx) < 44) pulse('attack', 17);
+        return;
+      }
+      if (!player.grounded) walk(-boss.facing);
+      return press('jump', !player.grounded || (coming && Math.abs(front) < 60));
+    }
+    const dx = boss.x - player.x;
+    if (Math.abs(boss.body.velocity.x) > 150) {
+      if (!player.grounded) walk(-boss.facing);
+      return press('jump', !player.grounded || (coming && Math.abs(front) < 60));
+    }
+    if (Math.abs(dx) > 66) walk(Math.sign(dx));
+    else if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+    pulse('attack', 17);
+  }
+
   /** Jefes del capítulo 1: salta olas, corta el cable y abre la coraza. */
   function duel(scene, boss) {
     const { player, combat } = scene;
@@ -256,6 +295,7 @@ export function installBot({ immortal }) {
   }
 
   function fight(scene, boss) {
+    if (boss.cars) return board(scene, boss);
     if (boss.perform) return duel(scene, boss);
     const { player, combat } = scene;
     const dx = boss.x - player.x;

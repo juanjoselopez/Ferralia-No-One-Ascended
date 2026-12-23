@@ -47,7 +47,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
 
 /** Experiencia que deja cada enemigo al arma que lo vence. */
 export const ENEMY_XP: Record<EnemyKind, number> = {
-  rat: 1, bat: 1, scout: 2, shield: 3, tallyman: 4, blob: 2, crawler: 2, meter: 3, collector: 4,
+  rat: 1, bat: 1, scout: 2, shield: 3, tallyman: 4, blob: 2, crawler: 2, meter: 3, collector: 4, scorpion: 3, roller: 3, vulture: 2,
 };
 
 /** Lo que enseña un jefe. La reciben las dos armas. */

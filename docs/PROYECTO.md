@@ -7,7 +7,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 - Historia y diálogos: [GUION.md](GUION.md)
 - Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
-- Plan del capítulo 2, por validar: [CAPITULO_2.md](CAPITULO_2.md)
+- Plan del capítulo 2, aprobado: [CAPITULO_2.md](CAPITULO_2.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -16,8 +16,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-23 |
-| Etapa | Prólogo y capítulo 1 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor juegue el capítulo 1 ampliado. Después, capítulo 2: el Yermo de Vidrio |
+| Etapa | Prólogo, capítulo 1 y Mar de Vidrio (2.1) jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Que el autor juegue el Mar de Vidrio. Después, etapa 3 del [plan](CAPITULO_2.md): Campo de Espejos |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -66,7 +66,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | El capítulo 1 suma Golpe en picada; el Taladro pasa a romper suelos | Propuesta; el rebote ya no se repite en dos habilidades |
 | 2026-12-23 | Entre jefes hay al menos cuatro salas; el jefe final tiene dos fases o más | Pedido del autor: estaban muy juntos |
 | 2026-12-23 | Las armas suben de nivel como en Mega Man Zero y desbloquean combos | Pedido del autor |
-| 2026-12-23 | Los personajes dudan por partes; nadie concluye que «nadie ascendió» antes del capítulo 5 | Pedido del autor: los diálogos iban muy directo |
+| 2026-12-23 | Los personajes dudan por partes; nadie concluye que «nadie ascendió» antes del Archivo Hundido, capítulo 11 | Pedido del autor: los diálogos iban muy directo |
 | 2026-12-23 | Cada capítulo es una de las ocho fábricas, completa. Si es muy grande se divide en partes (2.1, 2.2) | Pedido del autor |
 | 2026-12-23 | El desierto quita vida; Recuerdo aprobado; Miri acompaña solo donde la trama lo permite | Respuesta del autor |
 | 2026-12-23 | El capítulo 2 es más grande que el 1: tres áreas, al menos tres subjefes y un jefe | Pedido del autor |
@@ -94,7 +94,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ### Metas siguientes
 
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
-- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan escrito; falta la aprobación del autor.*
+- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan aprobado. Listas las etapas 1 y 2 de 9.*
 - [ ] Meta 3: los ocho complejos, uno por entrega.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
@@ -132,6 +132,14 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-23 · Capítulo 2, etapas 1 y 2: Parador y Mar de Vidrio
+
+- **Once salas:** Puerta oeste, Llanura, Parador, Cisterna, Dunas, Ruta, Muro, Cañón, Caravana varada, Paso y Santuario.
+- **Sol y sombra** (`src/systems/sun.ts`), tres enemigos, la Caravana sin Conductor y el Manto de peregrino.
+- **Historia:** las huellas del muro, los dos amaneceres y el regreso por el aire. Cuatro personajes nuevos.
+- **Misiones:** El camino a Crisol, Huellas en el muro, Sombra para diez y Colas de vidrio. Las dos primeras siguen en las próximas etapas.
+- **Numeración:** cada capítulo es una fábrica; los tres finales pasan a ser 10, 11 y 12.
 
 ### 2026-12-23 · Capítulo 1 ampliado, niveles, misiones y cuaderno
 

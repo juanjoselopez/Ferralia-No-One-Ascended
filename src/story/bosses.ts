@@ -2,6 +2,7 @@
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { state } from '../core/state';
+import type { MusicId } from '../core/types';
 import type { Boss } from '../entities/boss';
 import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
@@ -22,6 +23,8 @@ interface BossFight {
   gates?: readonly Gate[];
   /** Queda otra fase: la arena sigue cerrada y no hay cura completa. */
   more?: boolean;
+  /** Música al terminar. */
+  after?: MusicId;
 }
 
 /** Suma un jefe a la sala. */
@@ -33,7 +36,7 @@ export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
 }
 
 export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
-  const { boss, flag, subtitle, intro, hint, xp, more = false } = fight;
+  const { boss, flag, subtitle, intro, hint, xp, more = false, after = 'sewer' } = fight;
   const { player } = game;
   game.locked = true;
   player.frozen = true;
@@ -80,6 +83,6 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
   game.locked = false;
   player.frozen = false;
   if (game.miri) game.miri.mode = 'follow';
-  audio.music('sewer');
+  audio.music(after);
   return gates;
 }

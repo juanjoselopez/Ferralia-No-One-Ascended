@@ -168,14 +168,14 @@ const TUNNELS: RoomDef[] = [
     ],
     lanterns: [[1, 24, 10, 6], [40, 70, 9, 8]],
     npcs: [
-      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', faceLeft: true, requires: 'C1-06' },
-      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', requires: 'C1-06' },
+      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }], faceLeft: true, requires: 'C1-06' },
+      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06' },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },
-    examine: [{ x: 32, y: 17, talk: 'C1-05-telescope' }, { x: 51.5, y: 19, talk: 'C1-05-board' }, { x: 2.4, y: 19, talk: 'C1-05-door' }],
-    exits: [{ rect: [71, 15, 1, 4], to: 'u_climb', spawn: 'lantern' }],
-    spawns: { right: [68.5, 19], beacon: [56, 19] },
+    examine: [{ x: 32, y: 17, talk: 'C1-05-telescope' }, { x: 51.5, y: 19, talk: 'C1-05-board' }, { x: 4.4, y: 19, talk: 'C1-05-door', after: [{ when: ['C1-06-miri'], talk: 'C2-door' }] }],
+    exits: [{ rect: [71, 15, 1, 4], to: 'u_climb', spawn: 'lantern' }, { rect: [0, 15, 1, 4], to: 'g_door', spawn: 'right', requires: 'C1-06' }],
+    spawns: { left: [3, 19], right: [68.5, 19], beacon: [56, 19] },
   },
 ];
 

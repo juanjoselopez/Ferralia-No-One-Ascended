@@ -67,6 +67,10 @@ function perform([start, moves]) {
         // Se queda en el vapor hasta la altura pedida.
         set(towards(dx, 3));
         if (player.y < b * 16) next();
+      } else if (kind === 'draft' || kind === 'glide') {
+        // Con el Manto: subir por el aire caliente o cruzar hasta pisar.
+        set({ ...towards(dx, 5), jump: player.grounded ? frame % 6 > 0 : true });
+        if (kind === 'draft' ? player.y < b * 16 : player.grounded && frame > 12) next();
       } else if (kind === 'spark') {
         set({ spark: frame % 50 < 10 });
         if (state.has(a)) next();
@@ -110,6 +114,20 @@ await attempt('item.filter', 'u_vault', 'right', BASE, [30.5, 25], [['steam', 28
 await attempt('item.clock', 'u_vault', 'left', BASE, [20, 25], [['walk', 23.5]]);
 await attempt('letter.3', 'market', 'left', BASE, [76, 19], [['jump', 81, false]]);
 await attempt('relic.3', 'u_archive', 'left', BASE, [20, 23], [['walk', 40]]);
+
+const WIND = [...ALL, 'mantle'];
+const SEEN = ['C2-01', 'C2-02', 'C2-heat', 'C2-rumble', 'C2-inn', 'C2-dunes', 'C2-tracks', 'C2-wall', 'C2-wall-miri', 'C2-canyon', 'C2-camp', 'C2-memory-1', 'caravan.dead', 'mantle.got', 'C2-back'];
+FLAGS.push(...SEEN);
+await attempt('gear.cellar', 'g_cellar', 'top', BASE, [27, 15], [['spark', 'cellar.vault'], ['walk', 4.5]]);
+await attempt('gear.dunes', 'g_dunes', 'right', WIND, [54, 24], [['draft', 51, 6.5], ['glide', 35], ['walk', 33]]);
+await attempt('gear.dunes', 'g_dunes', 'right', ALL, [30, 20], [['jump', 36, true], ['jump', 33, true]], false);
+await attempt('gear.canyon', 'g_canyon', 'left', ALL, [35, 23], [['wall', 1, 8, true], ['jump', 30], ['walk', 29]]);
+await attempt('gear.canyon', 'g_canyon', 'left', DIVE, [35, 23], [['wall', 1, 8, true], ['jump', 30], ['walk', 29]], false);
+await attempt('cloth.1', 'g_tracks', 'right', BASE, [69, 16], [['jump', 73.5]]);
+await attempt('cloth.2', 'g_canyon', 'right', BASE, [14, 44], [['walk', 5]]);
+await attempt('cloth.3', 'g_camp', 'right', BASE, [59, 16], [['jump', 54.5]]);
+await attempt('badge.1', 'g_camp', 'left', BASE, [32.5, 19], [['jump', 37]]);
+await attempt('relic.4', 'g_wall', 'left', BASE, [6, 19], [['walk', 11]]);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

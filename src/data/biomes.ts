@@ -6,6 +6,7 @@
 import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
 import { CHASE_ROOMS } from './rooms/chase';
+import { GLASS_ROOMS } from './rooms/glass';
 import { RUIN_ROOMS } from './rooms/ruins';
 import { TOWN_ROOMS } from './rooms/town';
 import { UNDERCITY_ROOMS } from './rooms/undercity';
@@ -16,6 +17,8 @@ export interface BiomeDef {
   /** Color de sus salas en el mapa. */
   color: number;
   rooms: readonly RoomDef[];
+  /** Hoja del mapa donde se dibuja: cada región lejana tiene la suya. */
+  sheet?: string;
 }
 
 const DEPTHS = ['chamber', 'shaft'];
@@ -24,6 +27,7 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'cogsend', name: 'biome.cogsend', color: 0x8a5a6c, rooms: [...TOWN_ROOMS, ...CHASE_ROOMS, ...RUIN_ROOMS.filter((room) => !DEPTHS.includes(room.id))] },
   { id: 'depths', name: 'biome.depths', color: 0x4e8c88, rooms: RUIN_ROOMS.filter((room) => DEPTHS.includes(room.id)) },
   { id: 'undercity', name: 'biome.undercity', color: 0x5c7a4a, rooms: UNDERCITY_ROOMS },
+  { id: 'glass', name: 'biome.glass', color: 0x4a8a92, rooms: GLASS_ROOMS, sheet: 'glass' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

@@ -1,6 +1,10 @@
-/** Movimientos en el aire que Rook aprende en el Subsuelo: Agarre de muro y Golpe en picada. */
+/** Movimientos en el aire que Rook aprende en el camino: Agarre de muro, Golpe en picada y Manto. */
+import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
+import { DEPTH } from '../config/display';
 import { ROOK } from '../config/physics';
+import { ATLAS } from '../core/assets';
+import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
@@ -17,10 +21,16 @@ export class Aerial {
   bouncing = false;
   /** Último muro tocado y cuánto queda para saltar desde él. */
   private wall = { side: 0, left: 0 };
+  /** Planea con el Manto abierto. */
+  gliding = false;
+  private readonly canopy: Phaser.GameObjects.Image;
   private lock = 0;
   private grace = 0;
 
-  constructor(private readonly game: GameScene, private readonly rook: Player) {}
+  constructor(private readonly game: GameScene, private readonly rook: Player) {
+    this.canopy = game.add.image(0, 0, ATLAS, 'fx/canopy/0').setOrigin(0.5, 1).setDepth(DEPTH.player - 1).setVisible(false);
+    listen(game, 'postupdate', () => this.canopy.setVisible(this.gliding).setPosition(rook.x, rook.y - 40));
+  }
 
   /** Breve protección tras rebotar sobre un enemigo. */
   get shielded(): boolean {
@@ -41,6 +51,16 @@ export class Aerial {
   reset(): void {
     this.diving = false;
     this.grip = 0;
+    this.gliding = false;
+  }
+
+  /** Mantener el salto al caer abre el Manto. */
+  tickGlide(): void {
+    const { rook } = this;
+    const was = this.gliding;
+    this.gliding = state.can('mantle') && input.down('jump') && !rook.grounded && !this.diving && !this.grip && (rook.body.velocity.y > 0 || (was && !input.pressed('jump')));
+    if (this.gliding && !was) audio.sfx('grip');
+    if (this.gliding && rook.body.velocity.y > ROOK.glideFallSpeed) rook.body.setVelocityY(ROOK.glideFallSpeed);
   }
 
   private solidAt(side: number, height: number): boolean {

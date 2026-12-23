@@ -6,7 +6,7 @@ import { listen } from '../core/listen';
 import type { RoomDef, Theme } from '../core/types';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;

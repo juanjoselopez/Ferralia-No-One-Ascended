@@ -3,6 +3,7 @@ import type { EnemyKind } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
 import type { Enemy } from '../enemy';
 import { Diver, Rat, ShieldDrone, Tallyman } from './cogsend';
+import { Roller, Scorpion, Vulture } from './glass';
 import { Blob, Collector, Crawler, Meter } from './undercity';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;
@@ -17,6 +18,9 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   crawler: (game, x, y) => new Crawler(game, x, y),
   meter: (game, x, y) => new Meter(game, x, y),
   collector: (game, x, y) => new Collector(game, x, y),
+  scorpion: (game, x, y) => new Scorpion(game, x, y),
+  roller: (game, x, y) => new Roller(game, x, y),
+  vulture: (game, x, y) => new Vulture(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

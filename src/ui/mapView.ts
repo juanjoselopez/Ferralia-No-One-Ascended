@@ -22,7 +22,8 @@ export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObject
   const g = scene.add.graphics();
   const parts: Phaser.GameObjects.GameObject[] = [g];
   const { visited } = state.data;
-  for (const biome of BIOMES) {
+  const sheet = biomeOf(current)?.sheet;
+  for (const biome of BIOMES.filter((item) => item.sheet === sheet)) {
     for (const room of biome.rooms) {
       if (!visited.includes(room.id) || !room.map[2]) continue;
       const { x, y, w, h } = boxOf(room);

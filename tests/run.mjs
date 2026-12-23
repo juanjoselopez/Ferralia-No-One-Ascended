@@ -1,20 +1,24 @@
-/** Juega el prólogo y el capítulo 1 de principio a fin y falla si algo lo impide. Uso: npm test */
+/** Juega todo lo construido, de principio a fin, y falla si algo lo impide. Uso: npm test */
 import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
   'u_gate', 'u_canal', 'u_lock', 'u_camp', 'u_sump', 'u_junction', 'u_station', 'u_archive', 'u_webs', 'u_nest', 'u_pipes', 'u_shrine', 'u_works',
-  'u_vault', 'u_throne', 'u_climb', 'lantern'];
+  'u_vault', 'u_throne', 'u_climb', 'lantern', 'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_canyon', 'g_camp', 'g_pass', 'g_shrine'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = 60_000;
-const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive'];
+const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
 const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
 if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
+if (from?.startsWith('g_')) {
+  DONE.abilities.push('grip');
+  DONE.flags.push('C1-06', 'miri.base');
+}
 if (from) await g.enter(from, from === 'u_gate' ? 'top' : 'right', { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
 else await g.enter('dump', 'start');
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal') });
@@ -26,7 +30,7 @@ const begun = Date.now();
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch1.done') && info.x > 50 * 16) break;
+  if (info.flags.includes('C2-back')) break;
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
     since = Date.now();

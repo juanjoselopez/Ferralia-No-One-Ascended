@@ -20,6 +20,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'spark', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
   { ability: 'dive', frame: 'item/dive/0', keys: same('▾X') },
   { ability: 'grip', frame: 'item/grip/0', keys: { keyboard: 'Z', gamepad: 'A', touch: 'Z' } },
+  { ability: 'mantle', frame: 'item/mantle/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
 ];
 
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
@@ -27,4 +28,5 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   spark: { name: 'ability.spark', text: 'ability.spark.text', heading: 'ui.element' },
   dive: { name: 'ability.dive', text: 'ability.dive.text', heading: 'ui.ability' },
   grip: { name: 'ability.grip', text: 'ability.grip.text', heading: 'ui.ability' },
+  mantle: { name: 'ability.mantle', text: 'ability.mantle.text', heading: 'ui.ability' },
 };

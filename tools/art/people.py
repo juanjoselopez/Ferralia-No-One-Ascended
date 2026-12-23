@@ -274,6 +274,7 @@ AIRSHOOT = [Pose(bob=-1, legs=((.7, 1.0), (-.4, .5)), arm=1.57, elbow=0, glow=Tr
 SHOOTUP = [Pose(legs=((.3, .2), (-.3, .1)), arm=3.05, elbow=0, glow=g, flare=1) for g in (True, False)]
 WALL = [Pose(bob=-1, lean=-.3, legs=((.9, 1.5), (.5, 1.1)), arm=2.3, elbow=.3, back_arm=1.6, tail=-.8, flare=1.2, ears=.4)]
 DIVE = [Pose(bob=-3, lean=.2, legs=((1.0, 1.7), (.6, 1.5)), arm=.25, elbow=-.2, tool=.05, tail=1.3, flare=-.6, ears=1)]
+GLIDE = [Pose(bob=-1, legs=((.3 + d, .6), (-.4 + d, .5)), arm=2.8, elbow=-.1, back_arm=-2.8, tail=.4 + d, flare=2.4, ears=-.3) for d in (0, .15)]
 KNEEL = [Pose(crouch=5, arm=.7, elbow=.6, bob=b, tail=-.6) for b in (0, .5)]
 SCARED = [Pose(crouch=5, arm=2.4, elbow=1.1, back_arm=2.3, tail=t, ears=1.4, blink=True) for t in (-.4, -.1)]
 FLY = [Pose(bob=-6 + b, lean=.75, legs=((-.35, .9), (-.7, .8)), arm=.9, elbow=.5, back_arm=-.7, tail=-.5 + b * .3, flare=3, ears=.8, jet=j) for b, j in ((0, 7), (.6, 11), (0, 5), (-.6, 9))]
@@ -301,6 +302,10 @@ LOOKS = {
     "rattigan": Look("#8A7468", "#C8B09C", "#6A2E4A", ears="round", muzzle=6.4, bulk=1.6, trim="#D8B048", eye="#E8C030", tail="cat", hat="crown"),
     "aldric": Look("#D8C4A0", "#F6ECD4", "#2E3A5C", ears="pointy", tail="cat", muzzle=2.6, trim="#D8B860", bulk=.8, coat_len=10, eye="#3FA57A", pants="#22283C"),
     "varro": Look("#6A5648", "#A08C74", "#2A2432", ears="long", muzzle=6.4, trim="#A83A3A", coat_len=12, eye="#E0B030", pants="#1E1A26"),
+    "sera": Look("#D8B890", "#FFF0D8", "#E0D4BC", ears="horns", muzzle=4, eye="#4A7A8A", coat_len=13, trim="#5A8A8A", hood=True),
+    "dunia": Look("#B88A5C", "#F0D8B0", "#A8482E", ears="round", muzzle=3.6, eye="#6A4020", tail="cat", scarf="#E8C070", coat_len=9),
+    "bruno": Look("#6A5A58", "#A89488", "#5A6A7A", ears="horns", muzzle=5.4, bulk=2, eye="#3A2A20", coat_len=5),
+    "pilgrim": Look("#C8C0B8", "#F0ECE4", "#8A7A9A", ears="long", muzzle=2.6, eye="#4A3A5A", coat_len=13, hood=True),
     "tallyman": Look("#5A5048", "#8A7C6C", "#3A3A44", ears="round", muzzle=5, mask="#E4DCC8", hat="#26242E", coat_len=11, trim="#E4DCC8", pants="#26242E"),
 }
 
@@ -309,7 +314,7 @@ def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
-                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "wall": WALL, "dive": DIVE},
+                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE},
         "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
         "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},

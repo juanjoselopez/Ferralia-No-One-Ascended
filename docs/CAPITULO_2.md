@@ -1,6 +1,6 @@
-# Capítulo 2. Fundición Crisol — Plan para validar
+# Capítulo 2. Fundición Crisol — Plan
 
-> **Estado: propuesta.** Nada de esto está en el juego. Cuando el autor lo apruebe, pasa a [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md), y empieza la construcción.
+> **Estado: aprobado por el autor el 2026-12-23.** Las etapas 1 y 2 ya se juegan. Lo construido se documenta en [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md).
 
 **Revela la trama del capítulo.**
 
@@ -240,7 +240,7 @@ Una carrera hacia afuera mientras Crisol se derrumba. Hay tres grupos de obreros
 | **Un espejo para Tula** | Tula | Campamento de la fila | Un espejo intacto del Campo de Espejos | Campamento de la fila |
 | **Lo que dijo el otro** | Eco | La Zanja | Reparar al Eco Roto en lugar de vencerlo | La Zanja |
 | **Pan para la casa 40** | Pip | La Linterna | Entregas entre el Parador y Cogsend | La Linterna |
-| **Cacería: colas de vidrio** | Dunia | Parador | Diez escorpiones | Parador |
+| **Colas de vidrio** | Dunia | Parador | Diez escorpiones | Parador |
 | **El turno que falta** | Obreros | Dormitorios | Tres placas con nombre, una por área de Crisol | Dormitorios |
 | **Nadie se queda** | Brakk | Escape | Sacar a los tres grupos | Parador |
 | **Los números de Ossia** | Miri, por radio | Torre de Dirección | Tres informes | La Linterna |
@@ -251,8 +251,8 @@ Cada etapa termina en algo que se puede jugar y probar.
 
 | Parte | Etapa | Qué incluye | Lista cuando |
 | --- | --- | --- | --- |
-| 2.1 | **1. Llegada y Parador** | Bioma, arte, calor que quita vida, vecinos, radio, 4 salas | Se llega desde la Linterna y se puede volver |
-| 2.1 | **2. Mar de Vidrio** | 7 salas, 3 enemigos, Caravana, Manto | El Manto abre las otras dos áreas |
+| 2.1 | **1. Llegada y Parador** ✓ | Bioma, arte, calor que quita vida, vecinos, radio, 4 salas | Se llega desde la Linterna y se puede volver |
+| 2.1 | **2. Mar de Vidrio** ✓ | 7 salas, 3 enemigos, Caravana, Manto | El Manto abre las otras dos áreas |
 | 2.1 | **3. Campo de Espejos** | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
 | 2.1 | **4. La Zanja** | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
 | 2.1 | **5. Pozo y Rompecaravanas** | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
@@ -289,7 +289,7 @@ Una fábrica por capítulo. Es el orden que ya tenía el guion; solo cambia la n
 | 11 | Archivo Hundido | 5 |
 | 12 | Cumbres Aurelia | 6 |
 
-Los demás documentos todavía usan la numeración anterior. Se cambia en todos al aprobar este plan.
+
 
 ## 13. Ya decidido
 
@@ -297,7 +297,3 @@ Los demás documentos todavía usan la numeración anterior. Se cambia en todos 
 - El **Recuerdo** es el segundo poder de Eco.
 - **Miri** acompaña solo donde la trama lo permite: el Campo de Espejos y las escenas de la Linterna. En el resto habla por radio.
 - El **calor del desierto quita vida**.
-
-## 14. Para validar
-
-La parte 2.2 es nueva en este plan: su trama, sus áreas y el escape.
