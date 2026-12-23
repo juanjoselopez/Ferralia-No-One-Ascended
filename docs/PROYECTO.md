@@ -67,6 +67,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Entre jefes hay al menos cuatro salas; el jefe final tiene dos fases o más | Pedido del autor: estaban muy juntos |
 | 2026-12-23 | Las armas suben de nivel como en Mega Man Zero y desbloquean combos | Pedido del autor |
 | 2026-12-23 | Los personajes dudan por partes; nadie concluye que «nadie ascendió» antes del capítulo 5 | Pedido del autor: los diálogos iban muy directo |
+| 2026-12-23 | Cada capítulo es una de las ocho fábricas, completa. Si es muy grande se divide en partes (2.1, 2.2) | Pedido del autor |
+| 2026-12-23 | El desierto quita vida; Recuerdo aprobado; Miri acompaña solo donde la trama lo permite | Respuesta del autor |
 | 2026-12-23 | El capítulo 2 es más grande que el 1: tres áreas, al menos tres subjefes y un jefe | Pedido del autor |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -92,7 +94,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ### Metas siguientes
 
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
-- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio). *Plan escrito; falta la aprobación del autor.*
+- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan escrito; falta la aprobación del autor.*
 - [ ] Meta 3: los ocho complejos, uno por entrega.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.

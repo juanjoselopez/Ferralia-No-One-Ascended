@@ -1,4 +1,4 @@
-# Capítulo 2. El Yermo de Vidrio — Plan para validar
+# Capítulo 2. Fundición Crisol — Plan para validar
 
 > **Estado: propuesta.** Nada de esto está en el juego. Cuando el autor lo apruebe, pasa a [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md), y empieza la construcción.
 
@@ -6,22 +6,33 @@
 
 ## 1. En una frase
 
-Rook cruza un desierto de vidrio para llegar a la Fundición Crisol, y descubre que allí nunca faltó agua: alguien puso máquinas para que nadie llegara a ella.
+Rook cruza un desierto de vidrio, entra en la primera de las ocho fábricas y la apaga para siempre. En el camino descubre que en el desierto nunca faltó agua: alguien puso una máquina para que nadie llegara a ella.
+
+### Cómo se organiza
+
+**Cada capítulo es una fábrica completa:** el viaje, la fábrica y su caída. Este se divide en dos partes que se juegan seguidas.
+
+| Parte | Qué pasa | Termina con |
+| --- | --- | --- |
+| **2.1 · El Yermo de Vidrio** | El camino a Crisol | El Rompecaravanas y la puerta de la fábrica |
+| **2.2 · Fundición Crisol** | La fábrica por dentro | Ossia Flint, jefa del capítulo, y la caída de Crisol |
 
 ## 2. Tamaño frente al capítulo 1
 
-| | Capítulo 1 | Capítulo 2 |
-| --- | --- | --- |
-| Salas | 17 | 28 |
-| Áreas | 1 | 3, más el Parador y el tramo final |
-| Subjefes | 2 | 3 |
-| Jefe final | 3 fases | 3 fases, una por cada habilidad nueva |
-| Habilidades | 2 | 3 y una mejora |
-| Enemigos nuevos | 4 | 9 |
-| Engranajes Corazón | 7 | 8 (dos puntos de vida) |
-| Misiones secundarias | 6 | 7 |
+| | Capítulo 1 | 2.1 Yermo | 2.2 Crisol | Capítulo 2 |
+| --- | --- | --- | --- | --- |
+| Salas | 17 | 28 | 20 | **48** |
+| Áreas | 1 | 3 | 3 | **6** |
+| Subjefes | 2 | 4, con el Rompecaravanas | 2 | **6** |
+| Jefe final | Rattigan, 3 fases | — | Ossia Flint, 3 fases | **1** |
+| Habilidades y armas | 2 | 3 y una mejora | 3 | **6 y una mejora** |
+| Enemigos nuevos | 4 | 9 | 4 | **13** |
+| Engranajes Corazón | 7 | 8 | 4 | **12** (tres puntos de vida) |
+| Misiones secundarias | 6 | 7 | 3 | **10** |
 
 ## 3. Resumen de la trama
+
+### Parte 2.1 · El Yermo de Vidrio
 
 **Inicio.** Miri termina la radio y se queda en la Linterna. Rook sale por la puerta oeste. El suelo es de vidrio hasta el horizonte y al fondo humea Crisol. El camino está cortado: el **Rompecaravanas**, una máquina enterrada, destruye todo lo que se acerca.
 
@@ -33,9 +44,31 @@ Rook cruza un desierto de vidrio para llegar a la Fundición Crisol, y descubre 
 
 **Área 3, la Zanja.** Bajo el vidrio hay túneles con literas, sacos de arena y puertas que solo abren desde adentro. Eco recupera el **Recuerdo**: muestra por unos segundos cómo era un lugar. Aparece gente corriendo hacia los túneles. No se oye nada. Eco no sabe de qué huían. Rook tampoco lo quiere adivinar.
 
-**Final, el Pozo Guardado.** El Rompecaravanas no caza caravanas: vigila un pozo. Tras vencerlo, sale agua limpia y el Parador celebra. Dura poco. Detrás del pozo hay una tubería nueva de Vantorre que va directo a Crisol, y la máquina nunca la atacó. Lleva un sello de los Hacedores. **Alguien de hoy sabe usar las llaves de ellos.**
+**El Pozo Guardado.** El Rompecaravanas no caza caravanas: vigila un pozo. Tras vencerlo, sale agua limpia y el Parador celebra. Dura poco. Detrás del pozo hay una tubería nueva de Vantorre que va directo a Crisol, y la máquina nunca la atacó. Lleva un sello de los Hacedores. **Alguien de hoy sabe usar las llaves de ellos.**
 
-**Cierre.** En la Linterna, Miri lee la orden grabada en la máquina: *«Que nadie llegue al agua»*. Barnaby repite que los Hacedores lo resolvieron. Miri pregunta: «¿Cómo?». No responde nadie. En paralelo, Varro se entera de que cayó la máquina y manda contar el Parador. La última imagen: Rook frente a la puerta de Crisol, y un jabalí que mira desde arriba.
+**Cierre de la parte.** En la Linterna, Miri lee la orden grabada en la máquina: *«Que nadie llegue al agua»*. Barnaby repite que los Hacedores lo resolvieron. Miri pregunta: «¿Cómo?». No responde nadie. En paralelo, Varro se entera de que cayó la máquina y manda contar el Parador. La última imagen: Rook frente a la puerta de Crisol, y un jabalí que mira desde arriba.
+
+### Parte 2.2 · Fundición Crisol
+
+**Entrar.** Rook se mezcla con el turno de noche, junto a los obreros que conoció en el Parador. Miri guía por radio con los planos que robó. Adentro nadie parece prisionero: tienen miedo de perder el trabajo, no de los guardias.
+
+**Los hornos.** Crisol funde metal día y noche para un solo comprador, que no figura en los informes de Miri. Las piezas son grandes y raras. Un obrero dice que son *«partes de barco»*. ¿Para qué barcos, si no hay mar cerca? La pregunta queda abierta hasta el Astillero.
+
+**La Colada.** El metal sobrante se vierte en un foso desde hace años y algo vive ahí. Los obreros le dejan herramientas para que no suba.
+
+**Brakk.** El capataz sabe que la fábrica mata de a poco. También sabe cuántas familias comen de ella.
+
+> **BRAKK:** Tengo doscientos obreros y un horno que no puede enfriarse.
+> **ROOK:** Sácalos.
+> **BRAKK:** ¿Y mañana qué comen?
+
+Rook no tiene respuesta. Pelean. Brakk pierde, entrega sus botas y promete abrir las puertas. *«Pero me debes una respuesta.»*
+
+**Ossia Flint.** La directora no grita ni amenaza: lee cifras. Los accidentes figuran como *«consumo»*. Cuando Rook le habla del pozo del Yermo, Ossia se sorprende de verdad: a ella también le ocultaron de dónde venía el agua.
+
+**La caída de Crisol.** Para apagar el horno hay que cortarle el agua, y sin agua se funde solo. Rook lo hace. Queda poco tiempo: hay que salir y sacar a quienes siguen dentro. La fábrica se derrumba detrás.
+
+**Cierre del capítulo.** Los obreros llegan al Parador. Hay agua del pozo, pero no hay trabajo ni pan para doscientos. Unos agradecen y otros miran a Rook con rabia. Brakk no dice nada. En el escritorio de Ossia había una factura con el próximo nombre: **Bombas Anegadas**. En la Linterna, Miri quita un alfiler del mapa. Quedan siete.
 
 ### Qué avanza en cada hilo
 
@@ -46,11 +79,12 @@ Rook cruza un desierto de vidrio para llegar a la Fundición Crisol, y descubre 
 | **Rook y Miri** | Se separan por primera vez | Miri descubre que extraña el ruido de la chatarra. Rook se lleva la radio aunque no la necesite |
 | **Barnaby** | Evita una pregunta | Se le escapa que ya conocía el Yermo |
 | **Los Tasadores** | Mandan de lejos | Marcan con tiza la puerta del Parador |
-| **Los obreros** | Van a Crisol por hambre | Dejan planteada la pregunta que hará Brakk: «¿Y mañana qué comen?» |
+| **Los obreros** | Van a Crisol por hambre | Quedan libres, y sin nada. La pregunta de Brakk sigue sin respuesta |
+| **La red de fábricas** | Ocho alfileres en un mapa | Cada fábrica depende de otra. Crisol bebía de Bombas Anegadas y hacía piezas de barco |
 
-**Lo que nadie concluye todavía:** que hubo una guerra. Cada pista tiene una explicación más cómoda, y los personajes la eligen. Eso se reserva para el capítulo 5.
+**Lo que nadie concluye todavía:** que hubo una guerra. Cada pista tiene una explicación más cómoda, y los personajes la eligen. Eso se reserva para el Archivo Hundido (capítulo 11).
 
-## 4. Mapa
+## 4. Mapa de la parte 2.1
 
 ```mermaid
 graph LR
@@ -71,7 +105,7 @@ graph LR
 - El Pozo Guardado pide las tres habilidades.
 - El Parador es el centro: Faro, vecinos, misiones y atajos que se abren desde cada área.
 
-## 5. Las tres áreas
+## 5. Las tres áreas del Yermo
 
 ### Área 1. Mar de Vidrio *(7 salas)*
 
@@ -115,7 +149,7 @@ graph LR
 | **Subjefe: la Última Orden** | Puesto de mando que protege una puerta vacía. Cambia de patrón cuando repite «mantener posición» |
 | **Poder de Eco: Recuerdo** | Mantener V. Muestra lo que hubo, y permite pisarlo |
 
-## 6. Jefe final: el Rompecaravanas
+## 6. Cierre de la parte 2.1: el Rompecaravanas
 
 Máquina excavadora con cuerpo de gusano, que Rook oye pasar bajo el suelo desde la primera sala. Se le ve de lejos dos veces antes de pelear.
 
@@ -127,13 +161,52 @@ Máquina excavadora con cuerpo de gusano, que Rook oye pasar bajo el suelo desde
 
 **Premio:** su núcleo mejora el Disparo cargado a nivel 2, que abre la puerta de Crisol.
 
-## 7. Qué se encuentra
+## 7. Fundición Crisol por dentro *(parte 2.2)*
+
+```mermaid
+graph LR
+  K[Puerta de Crisol] --> D((Dormitorios)) --> H[Área 4<br/>Hornos]
+  H --> C[La Colada] --> N[Área 5<br/>Las Cadenas]
+  N --> B{{Brakk}} -- Botas --> T[Área 6<br/>Torre de Dirección]
+  B -- Botas --> H
+  T --> O{{Ossia Flint}} --> X[Escape] --> P[Parador]
+```
+
+Los **Dormitorios** son el refugio de esta parte: Faro, obreros y misiones.
+
+| | Área 4. Hornos *(6 salas)* | Área 5. Las Cadenas *(5 salas)* | Área 6. Torre de Dirección *(4 salas)* |
+| --- | --- | --- | --- |
+| **Se ve** | Metal al rojo, calor que ondula, sombras largas | Ganchos y moldes que viajan sobre el vacío | Alfombra, plantas de verdad, silencio |
+| **Peligro propio** | Metal fundido que sube y baja a un ritmo | Carga colgante que no se detiene | Alarmas que cierran salas |
+| **Acertijo** | Abrir válvulas para enfriarlo y crear suelo | Cambiar el sentido de las cadenas | Subir por fuera, con Botas y Manto |
+| **Enemigos** | Escoria, que deja un rastro ardiente. Fuellero, que empuja con ráfagas | Yunque, que cae a plomo y sirve de plataforma. Soldador, que sella la salida | Todos, combinados |
+| **Subjefe** | La Colada, serpiente de metal: solo se hiere donde se enfría | Brakk: martillo y honor. No ataca a Rook por la espalda | — |
+| **Se consigue** | **Chip de Brasa:** Eco y el Disparo cargado queman y funden sellos | **Botas propulsoras:** segundo salto | — |
+
+Las tres salas restantes son la entrada con los Dormitorios, la arena de Ossia y el escape.
+
+### Jefa final del capítulo: Ossia Flint, lince
+
+| Fase | Qué hace | Qué exige |
+| --- | --- | --- |
+| 1. La oficina | Esquiva y ataca desde atrás. Ordena cerrar puertas | Leer sus avisos, sin prisa |
+| 2. El horno | Sube la pelea sobre metal que crece. Lanza estocadas de fuego | **Botas** y **Disparo cargado** para abrir válvulas y crear suelo |
+| 3. Sin agua | El horno se apaga y ella ya no pelea por la fábrica, sino por no perder | Todo lo aprendido, con la arena que se achica |
+
+**Premio:** la **Lanza de fuego**, que atraviesa enemigos en línea.
+
+### El escape
+
+Una carrera hacia afuera mientras Crisol se derrumba. Hay tres grupos de obreros en el camino. Salvarlos es opcional, y se nota después: quién aparece en el Parador depende de eso.
+
+## 8. Qué se encuentra
 
 | Coleccionable | Cantidad | Reparto |
 | --- | --- | --- |
-| Engranajes Corazón | 8 | Dos por área, uno en el Parador, uno en el Pozo |
-| Reliquias | 4 | Una por área y la orden del Rompecaravanas |
-| Grabaciones | 3 | Una por área |
+| Engranajes Corazón | 12 | Yermo: dos por área, uno en el Parador, uno en el Pozo. Crisol: cuatro |
+| Reliquias | 5 | Una por área del Yermo, la orden del Rompecaravanas y una en Crisol |
+| Grabaciones | 3 | Una por área del Yermo |
+| Informes de Ossia | 3 | Crisol. Muestran quién compra y a quién le compra |
 | Técnicas de la llave | 1 | **Contragolpe:** golpear justo cuando atacan |
 | Técnicas del guantelete | 1 | **Rebote:** el disparo rebota en vidrio |
 
@@ -143,15 +216,18 @@ Máquina excavadora con cuerpo de gusano, que Rook oye pasar bajo el suelo desde
 | --- | --- |
 | Manto | Repisas del Abismo, tejados lejanos, corriente de aire de las Esclusas |
 | Disparo cargado | Muros agrietados del Andén, del Canal negro y de la Bodega |
+| Chip de Brasa | Raíces y sellos en el Subsuelo y en la Zanja |
+| Botas propulsoras | Cumbre del Vertedero, repisas altas del Mercado |
 | Recuerdo | La **Estación de reparto** con la fila entera. La **Capilla**, con la puerta abierta. Los dos agregan escenas |
 
-## 8. Misiones
+## 9. Misiones
 
 ### Principales
 
 | Misión | Empieza | Objetivos intermedios | Termina |
 | --- | --- | --- | --- |
-| **El camino a Crisol** | La Linterna | Parador, las tres áreas | Puerta de Crisol |
+| **El camino a Crisol** *(2.1)* | La Linterna | Parador, las tres áreas, el Pozo | Puerta de Crisol |
+| **Apagar el horno** *(2.2)* | Puerta de Crisol | Dormitorios, la Colada, Brakk, Ossia, el escape | Parador |
 | **Huellas en el muro** | Mar de Vidrio | Siluetas, central solar, túneles | La Linterna |
 
 ### Secundarias
@@ -165,33 +241,63 @@ Máquina excavadora con cuerpo de gusano, que Rook oye pasar bajo el suelo desde
 | **Lo que dijo el otro** | Eco | La Zanja | Reparar al Eco Roto en lugar de vencerlo | La Zanja |
 | **Pan para la casa 40** | Pip | La Linterna | Entregas entre el Parador y Cogsend | La Linterna |
 | **Cacería: colas de vidrio** | Dunia | Parador | Diez escorpiones | Parador |
+| **El turno que falta** | Obreros | Dormitorios | Tres placas con nombre, una por área de Crisol | Dormitorios |
+| **Nadie se queda** | Brakk | Escape | Sacar a los tres grupos | Parador |
+| **Los números de Ossia** | Miri, por radio | Torre de Dirección | Tres informes | La Linterna |
 
-## 9. Plan de desarrollo
+## 10. Plan de desarrollo
 
 Cada etapa termina en algo que se puede jugar y probar.
 
-| Etapa | Qué incluye | Lista cuando |
-| --- | --- | --- |
-| **1. Llegada y Parador** | Bioma, arte, calor, vecinos, radio de Miri, 4 salas | Se llega desde la Linterna y se puede volver |
-| **2. Mar de Vidrio** | 7 salas, 3 enemigos, Caravana, Manto | El Manto abre el paso a las otras dos áreas |
-| **3. Campo de Espejos** | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
-| **4. La Zanja** | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
-| **5. Pozo y Rompecaravanas** | 3 salas, tres fases, escenas de cierre | Cada fase se puede ganar sin recibir daño |
-| **6. Secundarias y regreso** | 7 misiones, secretos, escenas en salas antiguas | Cada secreto se alcanza con su habilidad y no antes |
-| **7. Revisión** | Ritmo, dificultad, inglés, documentos y pruebas | Prólogo a capítulo 2 completo, sin errores |
+| Parte | Etapa | Qué incluye | Lista cuando |
+| --- | --- | --- | --- |
+| 2.1 | **1. Llegada y Parador** | Bioma, arte, calor que quita vida, vecinos, radio, 4 salas | Se llega desde la Linterna y se puede volver |
+| 2.1 | **2. Mar de Vidrio** | 7 salas, 3 enemigos, Caravana, Manto | El Manto abre las otras dos áreas |
+| 2.1 | **3. Campo de Espejos** | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
+| 2.1 | **4. La Zanja** | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
+| 2.1 | **5. Pozo y Rompecaravanas** | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
+| 2.2 | **6. Hornos** | Entrada, Dormitorios, 6 salas, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
+| 2.2 | **7. Las Cadenas** | 5 salas, 2 enemigos, Brakk, Botas | Las Botas abren la Torre y lugares antiguos |
+| 2.2 | **8. Torre, Ossia y escape** | 6 salas, tres fases, la caída, cierre del capítulo | El escape se puede ganar salvando a todos |
+| Ambas | **9. Secundarias y revisión** | 10 misiones, secretos, regreso, inglés, documentos | Prólogo a capítulo 2 completo, sin errores |
 
-Se entrega una versión jugable al cerrar las etapas 2, 4 y 7.
+Se entrega una versión jugable al cerrar las etapas 2, 4, 5, 7 y 9.
 
-## 10. Qué cambia respecto de lo ya escrito
+## 11. Qué cambia respecto de lo ya escrito
 
+- **Crisol pasa del capítulo 3 al 2.** Brakk, Ossia y sus diálogos se conservan, con más espacio.
 - El **Disparo cargado** ya no es premio del jefe: llega antes, para usarlo en el capítulo. El jefe lo mejora.
-- La **Caravana** y el **Espejista Mayor** se mantienen. Se suma **la Última Orden** como tercer subjefe.
+- La **Caravana** y el **Espejista Mayor** se mantienen. Se suma **la Última Orden**. El Rompecaravanas cierra la parte 2.1, y Ossia es la jefa del capítulo.
 - **Manto** y **Recuerdo** son nuevos. Ninguno repite lo que dan los complejos: el Manto planea; las Botas de Crisol dan un segundo salto.
 - La escena de la peregrina, la del Rompecaravanas y la pregunta de Miri a Barnaby siguen como estaban, con más espacio alrededor.
 
-## 11. Para validar
+## 12. Los capítulos que siguen
 
-1. **¿Dónde termina el capítulo?** La propuesta lo cierra en la puerta de Crisol, y la fábrica es el capítulo 3 con su supervisor y su gerente.
-2. **¿Te convence el Recuerdo** como segundo poder de Eco, aunque no sea elemental?
-3. **¿Miri acompaña solo en el área 2,** o la quieres en más tramos?
-4. **¿El calor quita vida,** o prefieres que solo vuelva más lento a Rook?
+Una fábrica por capítulo. Es el orden que ya tenía el guion; solo cambia la numeración.
+
+| Capítulo | Fábrica o lugar | Número anterior |
+| --- | --- | --- |
+| 2 | Fundición Crisol, con el Yermo de Vidrio | 2 y parte del 3 |
+| 3 | Bombas Anegadas | 3 |
+| 4 | Aserradero Caída Verde | 3 |
+| 5 | Refinería Pozo Negro | 3 |
+| 6 | Cantera Veta Hueca | 3 |
+| 7 | Química Verdín | 3 |
+| 8 | Central Jaula de Tormentas | 3 |
+| 9 | Astillero Coraza | 3 |
+| 10 | La cuenta | 4 |
+| 11 | Archivo Hundido | 5 |
+| 12 | Cumbres Aurelia | 6 |
+
+Los demás documentos todavía usan la numeración anterior. Se cambia en todos al aprobar este plan.
+
+## 13. Ya decidido
+
+- Cada capítulo es una fábrica completa; si es muy grande, se divide en partes.
+- El **Recuerdo** es el segundo poder de Eco.
+- **Miri** acompaña solo donde la trama lo permite: el Campo de Espejos y las escenas de la Linterna. En el resto habla por radio.
+- El **calor del desierto quita vida**.
+
+## 14. Para validar
+
+La parte 2.2 es nueva en este plan: su trama, sus áreas y el escape.
