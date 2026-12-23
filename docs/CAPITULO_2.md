@@ -183,7 +183,7 @@ Los **Dormitorios** son el refugio de esta parte: Faro, obreros y misiones.
 | **Subjefe** | La Colada, serpiente de metal: solo se hiere donde se enfría | Brakk: martillo y honor. No ataca a Rook por la espalda | — |
 | **Se consigue** | **Chip de Brasa:** Eco y el Disparo cargado queman y funden sellos | **Botas propulsoras:** segundo salto | — |
 
-Las tres salas restantes son la entrada con los Dormitorios, la arena de Ossia y el escape.
+Las cinco salas restantes son la puerta, el patio de carga, los Dormitorios, la arena de Ossia y el escape.
 
 ### Jefa final del capítulo: Ossia Flint, lince
 
@@ -256,7 +256,7 @@ Cada etapa termina en algo que se puede jugar y probar.
 | 2.1 | **3. Campo de Espejos** | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
 | 2.1 | **4. La Zanja** | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
 | 2.1 | **5. Pozo y Rompecaravanas** | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
-| 2.2 | **6. Hornos** | Entrada, Dormitorios, 6 salas, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
+| 2.2 | **6. Hornos** | Puerta, patio, Dormitorios, 6 salas de hornos, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
 | 2.2 | **7. Las Cadenas** | 5 salas, 2 enemigos, Brakk, Botas | Las Botas abren la Torre y lugares antiguos |
 | 2.2 | **8. Torre, Ossia y escape** | 6 salas, tres fases, la caída, cierre del capítulo | El escape se puede ganar salvando a todos |
 | Ambas | **9. Secundarias y revisión** | 10 misiones, secretos, regreso, inglés, documentos | Prólogo a capítulo 2 completo, sin errores |
