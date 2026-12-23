@@ -2,6 +2,8 @@
 
 Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volver. **Revela parte de la trama.**
 
+Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
+
 Lo del prólogo y el capítulo 1 ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
@@ -11,8 +13,10 @@ Lo del prólogo y el capítulo 1 ya se puede jugar. Lo demás es una propuesta y
 3. **Se ve antes de poder.** Los secretos y caminos cerrados se muestran antes de tener la llave.
 4. **Cada bioma tiene su peligro, sus enemigos y su acertijo.** Nada se recicla cambiando el color.
 5. **Todo capítulo tiene subjefes antes de su jefe final**, con arena, ataques y forma de vencerlos propias. Mínimo dos.
-6. **Cada enemigo pide una respuesta distinta.** Si se vence solo golpeando, sobra.
-7. **El mundo reacciona.** Los lugares y vecinos cambian con lo que pasa en la historia.
+6. **Los jefes respiran.** Entre un jefe y el siguiente hay al menos cuatro salas, con exploración, historia o un refugio.
+7. **El jefe final de cada capítulo tiene al menos dos fases** que cambian cómo se pelea.
+8. **Cada enemigo pide una respuesta distinta.** Si se vence solo golpeando, sobra.
+9. **El mundo reacciona.** Los lugares y vecinos cambian con lo que pasa en la historia.
 
 ## 2. Mapa actual
 
@@ -21,9 +25,17 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
                           │                                             │ ▲          │
                       Pozo seco                                 Cámara ─ Pozo     Compuerta
                           │                                    Hacedora  evac.       │
- (Yermo) ┄ La Linterna ─ Conducto ─ Salón ─ Válvulas ─ Tuberías ─ Nido ─ Encrucijada ─ Colector ─ Canal
-                          alto                                              ┊
-                                                                    (túnel inundado)
+ (Yermo) ┄ La Linterna ─ Conducto alto                                             Canal
+                          │                                                          │
+                        Salón ─ Bodega ─ Válvulas ─ Capilla ─ Tuberías ─ Nido     Esclusas
+                                                                          │          │
+                                                                        Hilos    Campamento
+                                                                          │          │
+                                                          Archivo ────────┘      Colector
+                                                             │                       │
+                                                          Estación ─────────── Encrucijada
+                                                                                     ┊
+                                                                             (túnel inundado)
 ```
 
 ### Secretos
@@ -39,6 +51,9 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Engranaje | Encrucijada, balcón | Golpe en picada |
 | Engranaje | Conducto alto, pilar | Agarre de muro |
 | Engranaje | Sala de válvulas, fondo | Vencer a la guardia |
+| Engranaje | Esclusas, repisa oeste | Impulso |
+| Engranaje | Túnel de hilos, repisa | Agarre de muro |
+| Reliquia 3 | Archivo de turnos | Explorar |
 | Reliquia 1 | Pozo seco | Saltar |
 | Reliquia 2 | Tuberías mayores, boyas altas | Golpe en picada |
 
@@ -53,7 +68,7 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 
 ## 3. Subsuelo *(capítulo 1, jugable)*
 
-**Peligro:** agua contaminada. **Acertijo:** compuertas eléctricas y boyas. **Se aprende:** Golpe en picada y Agarre de muro.
+**Peligro:** agua contaminada. **Acertijo:** compuertas eléctricas, boyas, balsas, vapor y plataformas de luz. **Se aprende:** Golpe en picada y Agarre de muro.
 
 | Enemigo | Qué hace | Cómo se vence |
 | --- | --- | --- |
@@ -66,7 +81,19 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | --- | --- |
 | **La Estancada** *(subjefe)* | Cae y levanta olas. Suelta crías al perder vida. La Chispa la paraliza |
 | **La Hilandera** *(subjefe)* | Colgada es intocable: se corta su cable a tiros, o se esquiva la caída |
-| **Rattigan** *(jefe)* | Garras y saltos con olas. A media vida cierra una coraza que solo abre la Chispa, y abre chorros del techo |
+| **Rattigan** *(jefe, 3 fases)* | **Máquina:** garras y saltos con olas. **Coraza:** solo la abre la Chispa; caen chorros del techo. **Sin máquina:** trepa muros, se lanza en diagonal, embiste y arroja medidores; queda agotado tras cada ataque |
+
+### Ritmo del capítulo
+
+| Tramo | Salas | Qué aporta |
+| --- | --- | --- |
+| 1 | Compuerta, Canal, Esclusas, **Campamento** | Enemigos nuevos, balsa y vapor; primer refugio y dos misiones |
+| — | Colector | La Estancada |
+| 2 | Encrucijada, Estación, Archivo, Hilos | La duda sobre los Hacedores; acertijo de luz; se anuncia a la Hilandera |
+| — | Nido | La Hilandera |
+| 3 | Tuberías, **Capilla**, Válvulas, Bodega | La picada; la escena del ascensor; emboscada por oleadas |
+| — | Salón | Rattigan |
+| 4 | Conducto, **La Linterna** | El Agarre, el atajo y el regreso |
 
 ## 4. Yermo de Vidrio *(capítulo 2)*
 

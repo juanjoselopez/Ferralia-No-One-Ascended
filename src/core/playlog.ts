@@ -30,6 +30,12 @@ export const playlog = {
   shot: (): void => void state.data.log.shots++,
   swing: (): void => void state.data.log.swings++,
 
+  /** Tiempo total de juego. */
+  clock(): string {
+    const ms = Object.values(state.data.log.rooms).reduce((sum, room) => sum + room.ms, 0);
+    return `${Math.floor(ms / 60_000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+  },
+
   /** Resumen legible, una línea por sala visitada. */
   report(): string {
     const { rooms, shots, swings } = state.data.log;

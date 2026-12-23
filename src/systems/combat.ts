@@ -4,11 +4,13 @@ import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { HIT_STOP_MS, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
+import { state } from '../core/state';
 import { overlaps, type Rect } from '../core/types';
 import type { Enemy, Hit, HitResult } from '../entities/enemy';
-import type { Player } from '../entities/player';
+import { ENEMY_XP } from '../data/skills';
 import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
+import { gainXp } from './progress';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -24,7 +26,17 @@ interface Shot {
   sprite: Phaser.GameObjects.Sprite;
   vx: number;
   vy: number;
+  damage: number;
+  kind: Hit['kind'];
+  /** Enemigos que aún puede atravesar. */
+  pierce: number;
+  struck: Set<Enemy>;
+  /** Tiempo de vida; las balas duran hasta salir de la pantalla. */
+  left: number;
 }
+
+const QUAKE_SPEED = 260;
+const QUAKE_MS = 480;
 
 export class Combat {
   readonly enemies: Enemy[] = [];
@@ -86,12 +98,13 @@ export class Combat {
     }
   }
 
-  melee(rect: Rect, player: Player, swing: number): void {
+  melee(rect: Rect, { damage, heavy }: Pick<Hit, 'damage' | 'heavy'>, swing: number): void {
+    const { player } = this.game;
     if (swing !== this.lastSwing) {
       this.lastSwing = swing;
       this.struck.clear();
     }
-    const hit: Hit = { damage: ROOK.meleeDamage, x: player.x, y: player.y - 20, kind: 'melee' };
+    const hit: Hit = { damage, heavy: heavy === true, x: player.x, y: player.y - 20, kind: 'melee' };
     for (const enemy of [...this.enemies]) {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
       this.struck.add(enemy);
@@ -116,7 +129,7 @@ export class Combat {
     }
     const enemy = this.enemies.find((item) => item.active && overlaps(rect, item.hitbox()));
     if (!enemy) return false;
-    this.feedback(enemy.takeHit({ damage: ROOK.meleeDamage, x: player.x, y: player.y - 30, kind: 'dive' }), player.x, player.y);
+    this.feedback(enemy.takeHit({ damage: ROOK.diveDamage, x: player.x, y: player.y - 30, kind: 'dive' }), player.x, player.y);
     return true;
   }
 
@@ -128,38 +141,48 @@ export class Combat {
   }
 
   canShoot(): boolean {
-    return this.shots.length < ROOK.maxShots;
+    return this.shots.filter((shot) => shot.kind === 'shot').length < (state.skill('rapid') ? ROOK.rapidShots : ROOK.maxShots);
   }
 
-  shoot(x: number, y: number, dx: number, dy: number): void {
+  shoot(x: number, y: number, dx: number, dy: number, heavy = false): void {
     const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/shot/0').setDepth(DEPTH.fx).play('fx/shot');
-    sprite.setRotation(Math.atan2(dy, dx));
-    this.shots.push({ sprite, vx: dx * ROOK.shotSpeed, vy: dy * ROOK.shotSpeed });
+    sprite.setRotation(Math.atan2(dy, dx)).setScale(heavy ? 1.7 : 1);
+    this.shots.push({
+      sprite, vx: dx * ROOK.shotSpeed, vy: dy * ROOK.shotSpeed, damage: ROOK.shotDamage * (heavy ? 2 : 1), kind: 'shot',
+      pierce: state.skill('pierce') ? 1 : 0, struck: new Set(), left: Infinity,
+    });
+  }
+
+  /** Onda del Remate: corre por el suelo y hiere a todo lo que toca. */
+  quake(x: number, y: number, direction: 1 | -1): void {
+    const sprite = this.game.add.sprite(x, y - 8, ATLAS, 'fx/wave/0').setDepth(DEPTH.fx).setTint(0x8fe8ff).setFlipX(direction < 0).play('fx/wave');
+    this.shots.push({ sprite, vx: direction * QUAKE_SPEED, vy: 0, damage: 2, kind: 'melee', pierce: Infinity, struck: new Set(), left: QUAKE_MS });
   }
 
   private tickShots(dt: number): void {
     const view = this.game.cameras.main.worldView;
     this.shots = this.shots.filter((shot) => {
       const { sprite } = shot;
+      shot.left -= dt;
       sprite.x += (shot.vx * dt) / 1000;
       sprite.y += (shot.vy * dt) / 1000;
-      if (this.shotLands(shot) || !view.contains(sprite.x, sprite.y)) {
-        sprite.destroy();
-        return false;
-      }
-      return true;
+      if (shot.left > 0 && !this.shotLands(shot) && view.contains(sprite.x, sprite.y)) return true;
+      sprite.destroy();
+      return false;
     });
   }
 
-  private shotLands({ sprite, vx }: Shot): boolean {
-    const box = around(sprite.x, sprite.y, 5);
-    const target = this.enemies.find((enemy) => enemy.active && overlaps(box, enemy.hitbox()));
+  private shotLands(shot: Shot): boolean {
+    const { sprite, vx, kind, damage, struck } = shot;
+    const box = around(sprite.x, sprite.y, kind === 'shot' ? 5 : 11);
+    const target = this.enemies.find((enemy) => enemy.active && !struck.has(enemy) && overlaps(box, enemy.hitbox()));
     if (target) {
+      struck.add(target);
       // El origen se corre hacia atrás para saber de qué lado llegó.
-      const result = target.takeHit({ damage: ROOK.shotDamage, x: sprite.x - Math.sign(vx) * 14, y: sprite.y, kind: 'shot' });
+      const result = target.takeHit({ damage, x: sprite.x - Math.sign(vx) * 14, y: sprite.y, kind });
       this.game.fx.spark(sprite.x, sprite.y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
-      return true;
+      return result !== 'hurt' || shot.pierce-- <= 0;
     }
     const object = this.hittables.find(({ rect }) => overlaps(box, rect));
     object?.onHit();
@@ -186,8 +209,16 @@ export class Combat {
   onKill(enemy: Enemy): void {
     this.retire(enemy);
     this.kills++;
+    this.reward(enemy);
     // Una cura segura cada tres enemigos: premia pelear sin depender del azar.
     if (this.kills % 3 === 0) this.game.dropHeal(enemy.x, enemy.body.center.y);
+  }
+
+  /** La experiencia va al arma que dio el último golpe. */
+  private reward(enemy: Enemy): void {
+    if (!enemy.kind || !enemy.lastHit) return;
+    state.data.kills[enemy.kind] = (state.data.kills[enemy.kind] ?? 0) + 1;
+    gainXp(this.game, enemy.lastHit === 'shot' ? 'gauntlet' : 'wrench', ENEMY_XP[enemy.kind]);
   }
 
   /** Hay pelea si algún enemigo despierto está a la vista. */

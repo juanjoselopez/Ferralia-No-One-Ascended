@@ -202,7 +202,7 @@ export class Collector extends Enemy {
   }
 
   override takeHit(hit: Hit): HitResult {
-    const guarded = hit.kind === 'melee' && this.mode === 'walk' && this.stunned <= 0 && Math.sign(hit.x - this.x) === this.facing;
+    const guarded = !hit.heavy && hit.kind === 'melee' && this.mode === 'walk' && this.stunned <= 0 && Math.sign(hit.x - this.x) === this.facing;
     if (!guarded) return super.takeHit(hit);
     this.wind();
     return 'blocked';

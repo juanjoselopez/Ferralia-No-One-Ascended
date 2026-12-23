@@ -1,8 +1,10 @@
 /**
  * El Subsuelo, bioma del capítulo 1. Se recorre de este a oeste: desde el Abismo
  * hasta quedar justo debajo del Pozo seco, donde se abre un atajo a la plaza.
+ * Las salas que construyeron los Hacedores y el campamento están en station.ts.
  */
-import type { PropDef, RoomDef, TileRect } from '../../core/types';
+import type { LaterTalk, PropDef, RoomDef, TileRect } from '../../core/types';
+import { STATION_ROOMS } from './station';
 
 const BASE = { theme: 'sewer', backdrop: 'sewer', music: 'sewer' } as const;
 
@@ -14,13 +16,16 @@ const ARENA = {
   spawns: { left: [3, 19], right: [36.5, 19] } as RoomDef['spawns'],
 } as const;
 
+/** Pip recibe el correo donde esté. */
+export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' }];
+
 const pipes = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/v', x, y, alpha: 0.7 }));
 const mains = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/h', x, y, alpha: 0.8 }));
 
-export const UNDERCITY_ROOMS: RoomDef[] = [
+const TUNNELS: RoomDef[] = [
   {
     // Bajada con dos pisos. A la izquierda, un conducto que pide Agarre de muro.
-    ...BASE, id: 'u_gate', name: 'room.u_gate', width: 40, height: 50, map: [41, 2, 3, 2],
+    ...BASE, id: 'u_gate', name: 'room.u_gate', width: 40, height: 50, map: [41.5, 2, 2.5, 2],
     solids: [[0, 0, 40, 3], [0, 0, 2, 50], [38, 0, 2, 50], [0, 46, 40, 4], [26, 8, 12, 2], [2, 20, 22, 2], [16, 29, 22, 2], [5, 8, 2, 9]],
     carve: [[0, 42, 2, 4]],
     platforms: [[20, 11, 4], [16, 14, 5], [11, 17, 5], [25, 23, 5], [30, 26, 5], [10, 31, 4], [4, 34, 4], [9, 37, 5], [4, 40, 5], [10, 43, 5]],
@@ -35,7 +40,7 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     spawns: { top: [34, 8], left: [3, 46] },
   },
   {
-    ...BASE, id: 'u_canal', name: 'room.u_canal', width: 110, height: 23, map: [34, 4, 7, 1],
+    ...BASE, id: 'u_canal', name: 'room.u_canal', width: 110, height: 23, map: [37.5, 4, 4, 1],
     solids: [[0, 19, 110, 4], [0, 0, 110, 6], [0, 6, 1, 13], [109, 6, 1, 13], [68, 6, 1, 9]],
     carve: [[0, 15, 1, 4], [109, 15, 1, 4], [76, 19, 9, 4], [50, 19, 12, 4], [26, 19, 11, 4], [64, 1, 4, 5], [58, 1, 6, 3]],
     liquids: [[76, 19, 9, 4], [50, 19, 12, 4], [26, 19, 11, 4]],
@@ -48,19 +53,19 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     enemies: [['blob', 96, 19], ['crawler', 80.5, 8.6], ['blob', 70, 19], ['meter', 64, 19], ['crawler', 44, 8.6], ['blob', 41, 19], ['meter', 15, 19], ['crawler', 21, 8.6]],
     pickups: [{ kind: 'gear', id: 'gear.canal', x: 60, y: 4 }],
     hints: [{ x: 68, range: 7, text: 'hint.meter' }],
-    exits: [{ rect: [109, 15, 1, 4], to: 'u_gate', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_sump', spawn: 'right' }],
+    exits: [{ rect: [109, 15, 1, 4], to: 'u_gate', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_lock', spawn: 'right' }],
     spawns: { right: [106.5, 19], left: [3, 19] },
   },
   {
     // Subjefe 1: la Estancada.
-    ...ARENA, id: 'u_sump', name: 'room.u_sump', map: [31, 4, 3, 1],
+    ...ARENA, id: 'u_sump', name: 'room.u_sump', map: [32, 5, 1.5, 1],
     platforms: [[4, 15, 5], [31, 15, 5]],
     props: [...mains([8, 9], [31, 9]), ...pipes([14, 12], [26, 12]), { frame: 'prop/drain', x: 20, y: 14 }, { frame: 'prop/valve', x: 33, y: 13 }],
-    exits: [{ rect: [39, 15, 1, 4], to: 'u_canal', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_junction', spawn: 'right' }],
+    exits: [{ rect: [39, 15, 1, 4], to: 'u_camp', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_junction', spawn: 'right' }],
   },
   {
     // Encrucijada: guarda, descansa y deja ver caminos que aún no se pueden tomar.
-    ...BASE, id: 'u_junction', name: 'room.u_junction', width: 60, height: 36, map: [26, 4, 5, 2],
+    ...BASE, id: 'u_junction', name: 'room.u_junction', width: 60, height: 36, map: [29.5, 5, 2.5, 1],
     solids: [[0, 29, 60, 7], [0, 0, 60, 5], [0, 0, 2, 36], [58, 0, 2, 36], [2, 15, 11, 2]],
     carve: [[0, 25, 2, 4], [58, 25, 2, 4], [40, 29, 8, 7]],
     liquids: [[40, 29, 8, 7]],
@@ -75,19 +80,19 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood' }],
     beacon: { x: 53.5, y: 29, spawn: 'beacon' },
     hints: [{ x: 14, range: 6, text: 'hint.collector' }],
-    exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_nest', spawn: 'right' }],
+    exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_station', spawn: 'right' }],
     spawns: { right: [56, 29], left: [3.5, 29], beacon: [53.5, 29] },
   },
   {
     // Subjefe 2: la Hilandera, que tiene a Pip.
-    ...ARENA, id: 'u_nest', name: 'room.u_nest', map: [23, 4, 3, 1],
+    ...ARENA, id: 'u_nest', name: 'room.u_nest', map: [20.5, 4, 1.5, 1],
     props: [...mains([6, 8], [20, 8], [34, 8]), ...pipes([3, 12], [37, 12]), { frame: 'prop/cocoon', x: 27, y: 10, alpha: 0.6 }, { frame: 'prop/cocoon', x: 12, y: 9.4, alpha: 0.5 }],
-    npcs: [{ id: 'pip', x: 8, y: 19, talk: 'C1-03-again', requires: 'C1-03' }],
-    exits: [{ rect: [39, 15, 1, 4], to: 'u_junction', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_pipes', spawn: 'right' }],
+    npcs: [{ id: 'pip', x: 8, y: 19, talk: 'C1-03-again', after: PIP_MAIL, requires: 'C1-03', until: 'C1-06' }],
+    exits: [{ rect: [39, 15, 1, 4], to: 'u_webs', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_pipes', spawn: 'right' }],
   },
   {
     // La picada es obligatoria: el agua es más ancha que cualquier salto.
-    ...BASE, id: 'u_pipes', name: 'room.u_pipes', width: 84, height: 25, map: [18, 4, 5, 1],
+    ...BASE, id: 'u_pipes', name: 'room.u_pipes', width: 84, height: 25, map: [17.5, 4, 3, 1],
     solids: [[0, 21, 84, 4], [0, 0, 84, 4], [0, 4, 1, 17], [83, 4, 1, 17]],
     carve: [[0, 17, 1, 4], [83, 17, 1, 4], [54, 21, 14, 4], [10, 21, 26, 4]],
     liquids: [[54, 21, 14, 4], [10, 21, 26, 4]],
@@ -98,14 +103,14 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
       { frame: 'prop/barrel', x: 40, y: 21 }, { frame: 'prop/plank', x: 6, y: 21 },
     ],
     enemies: [['crawler', 74, 6.6], ['blob', 43, 21], ['crawler', 40, 6.6], ['meter', 5, 21]],
-    pickups: [{ kind: 'relic', id: 'relic.2', x: 47, y: 11, text: 'C1-relic.1' }],
+    pickups: [{ kind: 'relic', id: 'relic.2', x: 47, y: 11 }],
     hints: [{ x: 70, range: 6, text: 'hint.buoy' }],
-    exits: [{ rect: [83, 17, 1, 4], to: 'u_nest', spawn: 'left' }, { rect: [0, 17, 1, 4], to: 'u_works', spawn: 'right' }],
+    exits: [{ rect: [83, 17, 1, 4], to: 'u_nest', spawn: 'left' }, { rect: [0, 17, 1, 4], to: 'u_shrine', spawn: 'right' }],
     spawns: { right: [80.5, 21], left: [3, 21] },
   },
   {
     // Estación de medidores: dos compuertas eléctricas y un recorrido en S.
-    ...BASE, id: 'u_works', name: 'room.u_works', width: 50, height: 37, map: [14, 4, 4, 2],
+    ...BASE, id: 'u_works', name: 'room.u_works', width: 50, height: 37, map: [14, 4, 2, 2],
     solids: [
       [0, 0, 50, 5], [0, 0, 2, 37], [48, 0, 2, 37], [0, 32, 50, 5], [30, 13, 18, 2], [2, 20, 34, 2],
       [29, 13, 2, 3], [18, 22, 2, 6],
@@ -121,20 +126,20 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     pickups: [{ kind: 'gear', id: 'gear.works', x: 3.6, y: 20 }],
     examine: [{ x: 12, y: 20, talk: 'C1-04-valves' }],
     hints: [{ x: 27, range: 5, text: 'hint.spark' }],
-    exits: [{ rect: [49, 9, 1, 4], to: 'u_pipes', spawn: 'left' }, { rect: [0, 28, 1, 4], to: 'u_throne', spawn: 'right' }],
+    exits: [{ rect: [49, 9, 1, 4], to: 'u_shrine', spawn: 'left' }, { rect: [0, 28, 1, 4], to: 'u_vault', spawn: 'right' }],
     spawns: { right: [45.5, 13], left: [4, 32] },
   },
   {
     // Jefe: Rattigan.
-    ...ARENA, id: 'u_throne', name: 'room.u_throne', map: [11, 4, 3, 1],
+    ...ARENA, id: 'u_throne', name: 'room.u_throne', map: [10.5, 5, 1.5, 1],
     platforms: [[5, 15, 5], [30, 15, 5]],
     props: [{ frame: 'prop/throne', x: 20, y: 19, alpha: 0.85 }, { frame: 'prop/board', x: 9, y: 12 }, { frame: 'prop/board', x: 31, y: 12, flip: true }, ...mains([13, 8], [27, 8])],
     npcs: [{ id: 'rattigan', x: 24, y: 19, talk: 'C1-04-after', requires: 'rattigan.dead' }],
-    exits: [{ rect: [39, 15, 1, 4], to: 'u_works', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_climb', spawn: 'bottom', requires: 'rattigan.dead' }],
+    exits: [{ rect: [39, 15, 1, 4], to: 'u_vault', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_climb', spawn: 'bottom', requires: 'rattigan.dead' }],
   },
   {
     // Conducto vertical: enseña el Agarre y une el Subsuelo con la plaza y la Linterna.
-    ...BASE, id: 'u_climb', name: 'room.u_climb', width: 30, height: 60, map: [9, 4, 2, 2],
+    ...BASE, id: 'u_climb', name: 'room.u_climb', width: 30, height: 60, map: [9, 4, 1.5, 2],
     solids: [[0, 0, 8, 60], [22, 0, 8, 60], [0, 56, 30, 4], [0, 0, 30, 5], [13, 40, 3, 12], [15, 9, 7, 2], [12, 18, 2, 12]],
     carve: [[22, 52, 8, 4], [0, 36, 8, 4]],
     platforms: [[8, 40, 5]],
@@ -153,7 +158,7 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
   },
   {
     // Refugio y centro del mapa. La salida oeste lleva al Yermo (capítulo 2).
-    id: 'lantern', name: 'room.lantern', theme: 'maker', backdrop: 'dome', music: 'miri', width: 72, height: 23, map: [3, 4, 6, 1],
+    id: 'lantern', name: 'room.lantern', theme: 'maker', backdrop: 'dome', music: 'miri', width: 72, height: 23, map: [4.5, 4, 4.5, 1],
     solids: [[0, 19, 72, 4], [0, 0, 1, 19], [71, 0, 1, 19], [24, 17, 16, 2]],
     carve: [[71, 15, 1, 4], [0, 15, 1, 4]],
     props: [
@@ -165,7 +170,7 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     npcs: [
       { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', faceLeft: true, requires: 'C1-06' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', requires: 'C1-06' },
-      { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', requires: 'C1-06' },
+      { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },
     examine: [{ x: 32, y: 17, talk: 'C1-05-telescope' }, { x: 51.5, y: 19, talk: 'C1-05-board' }, { x: 2.4, y: 19, talk: 'C1-05-door' }],
@@ -173,3 +178,5 @@ export const UNDERCITY_ROOMS: RoomDef[] = [
     spawns: { right: [68.5, 19], beacon: [56, 19] },
   },
 ];
+
+export const UNDERCITY_ROOMS: RoomDef[] = [...TUNNELS, ...STATION_ROOMS];

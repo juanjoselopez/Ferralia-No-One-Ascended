@@ -10,7 +10,7 @@ const BASE = ['dash', 'spark'];
 const DIVE = [...BASE, 'dive'];
 const ALL = [...DIVE, 'grip'];
 const FLAGS = ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'C1-01', 'C1-02', 'P-01', 'P-01-mural', 'P-02', 'P-05', 'C1-plaza',
-  'miri.base', 'C1-06', 'roofs.gate', 'sink.gate', 'chamber.gate', 'P-10', 'P-10-mural'];
+  'miri.base', 'C1-06', 'C1-lock', 'C1-webs', 'C1-webs-bag', 'C1-vault', 'vault.clear', 'C1-archive', 'C1-memory-2', 'roofs.gate', 'sink.gate', 'chamber.gate', 'P-10', 'P-10-mural'];
 
 /** Corre en la página: ejecuta los gestos y devuelve el secreto recogido, si hubo. */
 function perform([start, moves]) {
@@ -63,6 +63,10 @@ function perform([start, moves]) {
         const over = Math.abs(dx) < 12 && player.y < b * 16 - 14 && velocity.y > -40;
         set({ ...towards(dx, 5), jump: leap, down: over, attack: over && frame % 4 < 2 });
         if (player.aerial.bouncing && velocity.y < -300 && frame > 6) next();
+      } else if (kind === 'steam') {
+        // Se queda en el vapor hasta la altura pedida.
+        set(towards(dx, 3));
+        if (player.y < b * 16) next();
       } else if (kind === 'spark') {
         set({ spark: frame % 50 < 10 });
         if (state.has(a)) next();
@@ -96,6 +100,16 @@ await attempt('gear.dump', 'dump', 'right', ['dash'], [57.6, 9], [['jump', 50, t
 await attempt('gear.chamber', 'chamber', 'beacon', ALL, [96.6, 19], [['wall', -1, 4.4, true], ['wall', 1, 4], ['walk', 102]]);
 await attempt('relic.2', 'u_pipes', 'right', DIVE, [68.6, 21], [['dive', 64, 20.4], ['dive', 58.5, 20.4], ['dive', 56.8, 17], ['dive', 54, 14.2], ['walk', 47]]);
 await attempt('relic.1', 'well', 'left', BASE, [27, 14], [['jump', 35]]);
+
+await attempt('gear.lock', 'u_lock', 'right', BASE, [14.6, 19], [['jump', 4, true]]);
+await attempt('letter.1', 'u_lock', 'right', BASE, [35, 40], [['walk', 39.6]]);
+await attempt('gear.webs', 'u_webs', 'right', ALL, [25, 21], [['wall', -1, 10], ['walk', 16]]);
+await attempt('gear.webs', 'u_webs', 'right', DIVE, [25, 21], [['wall', -1, 10], ['walk', 16]], false);
+await attempt('letter.2', 'u_webs', 'left', BASE, [10, 21], [['walk', 5.5]]);
+await attempt('item.filter', 'u_vault', 'right', BASE, [30.5, 25], [['steam', 28, 12], ['walk', 41]]);
+await attempt('item.clock', 'u_vault', 'left', BASE, [20, 25], [['walk', 23.5]]);
+await attempt('letter.3', 'market', 'left', BASE, [76, 19], [['jump', 81, false]]);
+await attempt('relic.3', 'u_archive', 'left', BASE, [20, 23], [['walk', 40]]);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

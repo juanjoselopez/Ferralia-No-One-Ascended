@@ -1,6 +1,6 @@
 /**
- * Rattigan, jefe del capítulo 1, sobre una máquina hecha de medidores robados.
- * A media vida cierra la coraza: solo la Chispa de Eco vuelve a abrirla.
+ * Rattigan, jefe del capítulo 1, sobre una máquina hecha de medidores robados: fases 1 y 2.
+ * A media vida cierra la coraza: solo la Chispa de Eco vuelve a abrirla. La fase 3 está en king.ts.
  */
 import { audio } from '../../audio/engine';
 import { TILE, VIEW_W } from '../../config/display';
@@ -9,13 +9,14 @@ import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 46;
+const HP = 60;
 const LEFT = 60;
 const RIGHT = VIEW_W - 60;
 const OPEN_MS = 3600;
 
 export class Rattigan extends Boss {
   readonly title = 'boss.rattigan';
+  readonly marks = [0.5];
   /** Al llegar a media vida, antes de cerrar la coraza. */
   onHalf?: () => void;
   armored = false;

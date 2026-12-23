@@ -28,6 +28,7 @@ export const CHASE_ROOMS: RoomDef[] = [
       { frame: 'prop/crate', x: 114, y: 17 }, { frame: 'prop/stall', x: 121, y: 19 },
     ],
     lanterns: [[2, 30, 9, 9], [30, 60, 8, 9], [60, 91, 8, 9], [96, 125, 8, 8]],
+    pickups: [{ kind: 'item', id: 'letter.3', x: 81.5, y: 14 }],
     enemies: [['shield', 28, 19], ['scout', 44, 13], ['shield', 55, 19], ['tallyman', 63, 19], ['shield', 104, 19], ['scout', 110, 12], ['shield', 119, 19]],
     hints: [{ x: 20, range: 9, text: 'hint.shield' }],
     exits: [{ rect: [0, 15, 1, 4], to: 'alley', spawn: 'right', requires: 'prologue.done' }, { rect: [125, 0, 1, 19], to: 'watch', spawn: 'left' }],

@@ -5,7 +5,7 @@ export const TOWN_ROOMS: RoomDef[] = [
   {
     id: 'dump', name: 'room.dump', theme: 'scrap', backdrop: 'dump', music: 'dump',
     width: 76, height: 23, map: [0, 2, 4, 1],
-    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 14, 2], [38, 2, 14, 2], [38, 4, 1, 4]],
+    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 15, 2], [38, 2, 15, 2], [38, 4, 1, 4]],
     carve: [[38, 19, 4, 2]],
     platforms: [[60, 15, 5], [66, 12, 5], [57, 9, 6]],
     // Bóveda Hacedora: se ve desde el primer minuto y se abre al volver con la Chispa.
@@ -52,11 +52,15 @@ export const TOWN_ROOMS: RoomDef[] = [
     ],
     lanterns: [[1, 20, 9, 7], [20, 42, 8, 8], [42, 64, 7, 8], [80, 99, 8, 7]],
     npcs: [
-      { id: 'neighbor', x: 39.5, y: 19, talk: 'P-03-queue', after: [{ flag: 'prologue.done', talk: 'C1-plaza-queue' }] },
-      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ flag: 'prologue.done', talk: 'C1-plaza-queue' }], faceLeft: true },
-      { id: 'traveler', x: 49, y: 19, talk: 'P-03-traveler', after: [{ flag: 'prologue.done', talk: 'C1-plaza-traveler' }], faceLeft: true },
-      { id: 'olmo', x: 62, y: 17.5, talk: 'P-03-olmo', after: [{ flag: 'prologue.done', talk: 'C1-plaza-olmo' }], faceLeft: true },
-      { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [{ flag: 'prologue.done', talk: 'C1-plaza-lia' }] },
+      { id: 'neighbor', x: 39.5, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }] },
+      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }], faceLeft: true },
+      { id: 'traveler', x: 49, y: 19, talk: 'P-03-traveler', after: [{ when: ['prologue.done'], talk: 'C1-plaza-traveler' }], faceLeft: true },
+      { id: 'olmo', x: 62, y: 17.5, talk: 'P-03-olmo', after: [
+        { when: ['prologue.done'], talk: 'C1-plaza-olmo' }, { when: ['C1-memory-2', 'prologue.done'], talk: 'C1-olmo-doubt', once: true }, { when: ['C1-olmo-lamp'], talk: 'C1-olmo-3' },
+      ], faceLeft: true },
+      { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [
+        { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' },
+      ] },
     ],
     beacon: { x: 14, y: 19, spawn: 'beacon' },
     hints: [{ x: 14, range: 5, text: 'hint.beacon' }],
@@ -77,7 +81,7 @@ export const TOWN_ROOMS: RoomDef[] = [
       { frame: 'prop/well', x: 21, y: 19 }, { frame: 'prop/crate', x: 30, y: 19 }, { frame: 'prop/barrel', x: 38, y: 16 },
     ],
     npcs: [{ id: 'barnaby', x: 24.5, y: 19, talk: 'P-04', again: 'P-04-again', faceLeft: true, until: 'prologue.done' }],
-    pickups: [{ kind: 'relic', id: 'relic.1', x: 35, y: 11, text: 'P-04.6' }],
+    pickups: [{ kind: 'relic', id: 'relic.1', x: 35, y: 11, talk: 'P-04-relic' }],
     examine: [{ x: 13, y: 19, talk: 'P-04-mark' }],
     hints: [{ x: 33, range: 5, text: 'hint.drop' }],
     exits: [{ rect: [3, 16, 2, 3], to: 'plaza', spawn: 'well', door: true }, { rect: [20, 16, 2, 3], to: 'u_climb', spawn: 'top', door: true, by: 'down', requires: 'shortcut.well' }],

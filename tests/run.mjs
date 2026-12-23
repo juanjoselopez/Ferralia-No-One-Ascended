@@ -4,11 +4,12 @@ import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
-  'u_gate', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_pipes', 'u_works', 'u_throne', 'u_climb', 'lantern'];
+  'u_gate', 'u_canal', 'u_lock', 'u_camp', 'u_sump', 'u_junction', 'u_station', 'u_archive', 'u_webs', 'u_nest', 'u_pipes', 'u_shrine', 'u_works',
+  'u_vault', 'u_throne', 'u_climb', 'lantern'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = 60_000;
-const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_throne'];
+const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
@@ -36,6 +37,7 @@ while (!failure) {
 }
 if (failure) await g.shot('atasco');
 else await g.shot('credits');
+console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0).filter((room) => !seen.includes(room));
 await g.browser.close();
 if (failure) console.error(failure);

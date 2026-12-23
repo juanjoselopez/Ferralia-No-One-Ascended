@@ -1,0 +1,73 @@
+/** Crecimiento de Rook: experiencia de las armas y avance de las misiones. */
+import { audio } from '../audio/engine';
+import { state } from '../core/state';
+import { type QuestDef, QUESTS, type QuestStep } from '../data/quests';
+import { levelOf, WEAPONS, type WeaponId } from '../data/skills';
+import type { GameScene } from '../scenes/game';
+
+export function gainXp(game: GameScene, weapon: WeaponId, amount: number): void {
+  if (!amount) return;
+  const before = levelOf(weapon, state.data.xp[weapon]);
+  state.data.xp[weapon] += amount;
+  const after = levelOf(weapon, state.data.xp[weapon]);
+  WEAPONS[weapon].skills.slice(before - 1, after - 1).forEach((skill, i) => {
+    audio.sfx('ability');
+    game.fx.levelUp(game.player);
+    game.ui.levelUp(weapon, before + i + 1, skill);
+  });
+}
+
+export type QuestStatus = 'hidden' | 'active' | 'done';
+
+export const questStep = (quest: QuestDef): QuestStep | undefined => quest.steps.find((step) => !state.done(step.done));
+
+export function questStatus(quest: QuestDef): QuestStatus {
+  if (state.has(`quest.${quest.id}`)) return 'done';
+  return state.done(quest.start) ? 'active' : 'hidden';
+}
+
+/** Vigila las misiones: anuncia las nuevas, avisa cada avance y entrega recompensas. */
+export class QuestTracker {
+  private static readonly EVERY_MS = 400;
+  private wait = 0;
+  private readonly steps = new Map<string, QuestStep | undefined>();
+
+  constructor(private readonly game: GameScene) {
+    for (const quest of QUESTS) if (questStatus(quest) === 'active' && state.has(`quest.${quest.id}.seen`)) this.steps.set(quest.id, questStep(quest));
+  }
+
+  tick(dt: number): void {
+    this.wait -= dt;
+    if (this.wait > 0 || this.game.player.frozen || this.game.locked) return;
+    this.wait = QuestTracker.EVERY_MS;
+    for (const quest of QUESTS) if (questStatus(quest) === 'active') this.review(quest);
+  }
+
+  private review(quest: QuestDef): void {
+    const step = questStep(quest);
+    const seen = `quest.${quest.id}.seen`;
+    if (!step) return this.complete(quest);
+    if (!state.has(seen)) {
+      state.set(seen);
+      this.game.ui.notice(quest.kind === 'main' ? 'quest.new' : 'quest.newside', quest.name);
+    } else if (this.steps.get(quest.id) !== step) {
+      this.game.ui.notice('quest.next', step.text);
+    }
+    this.steps.set(quest.id, step);
+  }
+
+  private complete(quest: QuestDef): void {
+    // Una partida antigua puede traer misiones ya cumplidas: cuentan, pero sin anunciarlas.
+    const announced = state.has(`quest.${quest.id}.seen`);
+    state.set(`quest.${quest.id}`);
+    const { xp = {}, bond = 0 } = quest.reward ?? {};
+    state.addBond(bond);
+    if (announced) {
+      audio.sfx('ability');
+      this.game.ui.notice('quest.complete', quest.name);
+    }
+    for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(this.game, weapon, xp[weapon] ?? 0);
+    state.keep();
+    if (quest.talk && announced) void this.game.talk(quest.talk);
+  }
+}

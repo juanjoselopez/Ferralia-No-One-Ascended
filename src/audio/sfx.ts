@@ -55,6 +55,10 @@ const SOUNDS = {
     { wave: 'triangle', from: 180, to: 90, time: 0.2, gain: 0.3, delay: 0.08 },
   ],
   gate: [{ wave: 'noise', from: 200, to: 90, time: 0.6, gain: 0.9 }],
+  slashHeavy: [
+    { wave: 'noise', from: 1800, to: 240, time: 0.22, gain: 0.45 },
+    { wave: 'triangle', from: 220, to: 60, time: 0.2, gain: 0.35 },
+  ],
   splash: [
     { wave: 'noise', from: 1400, to: 200, time: 0.4, gain: 0.45 },
     { wave: 'sine', from: 300, to: 90, time: 0.3, gain: 0.2 },

@@ -20,7 +20,7 @@ export const PROLOGUE: Record<string, Step[]> = {
     },
   ],
   'P-03-speech': say('aldric', 'P-03.12', 'P-03.12b', 'P-03.12c', 'P-03.13'),
-  'P-03-smell': say('lia', 'P-03.14'),
+  'P-03-smell': [...say('lia', 'P-03.14', 'P-03.15'), ...say('rook', 'P-03.16')],
 
   'P-04': [...say('barnaby', 'P-04.1', 'P-04.2'), ...say('rook', 'P-04.3'), ...say('barnaby', 'P-04.4')],
   'P-04-again': say('barnaby', 'P-04.7'),
@@ -66,7 +66,7 @@ export const PROLOGUE: Record<string, Step[]> = {
   'P-09-fall': say('miri', 'P-09.4'),
 
   'P-10': say('rook', 'P-10.1'),
-  'P-10-mural': say('rook', 'P-10.2'),
+  'P-10-mural': say('rook', 'P-10.2', 'P-10.2b'),
   'P-10-pod': [...say('voice', 'P-10.3'), ...say('rook', 'P-10.4'), ...say('voice', 'P-10.5')],
   'P-10-calm': say('rook', 'P-10.6', 'P-10.7'),
   'P-10-eco': [
@@ -74,9 +74,9 @@ export const PROLOGUE: Record<string, Step[]> = {
     ...say('eco', 'P-10.24'), ...say('rook', 'P-10.25'), ...say('eco', 'P-10.26'),
   ],
   'P-10-exit': [...say('voice', 'P-10.27'), ...say('rook', 'P-10.28'), ...say('eco', 'P-10.29')],
-  'P-10-memory-1': [...say('record', 'P-10.30'), ...say('rook', 'P-10.31')],
-  'P-10-memory-2': [...say('record', 'P-10.32'), ...say('rook', 'P-10.33')],
-  'P-10-memory-3': [...say('eco', 'P-10.34'), ...say('record', 'P-10.35'), ...say('rook', 'P-10.36'), ...say('eco', 'P-10.37')],
+  'P-10-memory-1': [...say('record', 'P-10.30'), ...say('rook', 'P-10.31'), ...say('eco', 'P-10.38'), ...say('rook', 'P-10.39')],
+  'P-10-memory-2': [...say('record', 'P-10.32'), ...say('rook', 'P-10.33'), ...say('eco', 'P-10.40'), ...say('rook', 'P-10.41')],
+  'P-10-memory-3': [...say('eco', 'P-10.34'), ...say('record', 'P-10.35'), ...say('rook', 'P-10.36'), ...say('eco', 'P-10.37'), ...say('rook', 'P-10.42'), ...say('eco', 'P-10.43')],
 
   'P-11': [...say('miri', 'P-11.1'), ...say('rook', 'P-11.2'), ...say('miri', 'P-11.3'), ...say('rook', 'P-11.4')],
   'P-11-end': [
@@ -85,8 +85,8 @@ export const PROLOGUE: Record<string, Step[]> = {
   ],
 
   'P-12': [
-    ...say('miri', 'P-12.1'), ...say('rook', 'P-12.2', 'P-12.3'), ...say('miri', 'P-12.4'), ...say('eco', 'P-12.5'),
-    ...say('miri', 'P-12.6'), ...say('rook', 'P-12.7'), ...say('miri', 'P-12.8', 'P-12.9'),
+    ...say('miri', 'P-12.1'), ...say('rook', 'P-12.2', 'P-12.3'), ...say('miri', 'P-12.4'), ...say('rook', 'P-12.21'), ...say('miri', 'P-12.22'),
+    ...say('eco', 'P-12.5'), ...say('miri', 'P-12.23', 'P-12.6'), ...say('rook', 'P-12.7'), ...say('miri', 'P-12.8', 'P-12.9'),
     {
       choices: [
         { text: 'P-12.9a', bond: 5, flag: 'miri.trusted', reply: say('miri', 'P-12.10a') },

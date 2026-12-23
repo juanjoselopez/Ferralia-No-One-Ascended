@@ -4,6 +4,7 @@ import { audio } from '../audio/engine';
 import { COLOR, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { getRoom } from '../data/rooms';
+import { type SkillDef, type WeaponId, WEAPONS } from '../data/skills';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
@@ -12,8 +13,8 @@ import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
 import { DialogueBox } from '../ui/dialogueBox';
 import { Hud } from '../ui/hud';
-import { drawMap } from '../ui/mapView';
 import { Menu } from '../ui/menu';
+import { Notebook, type PageId } from '../ui/notebook';
 import { bigTitle, centered, panel, wrap } from '../ui/widgets';
 import type { GameScene, Passage } from './game';
 
@@ -34,7 +35,7 @@ export class UiScene extends Phaser.Scene {
   private hud!: Hud;
   private room?: RoomDef;
   private menu?: { menu: Menu; layer: Phaser.GameObjects.Container } | undefined;
-  private map?: Phaser.GameObjects.Container | undefined;
+  private notebook?: Notebook | undefined;
   private bars: Phaser.GameObjects.Rectangle[] = [];
   /** Pantalla de derrota; `ready` evita elegir por accidente al seguir pulsando. */
   private death?: { menu: Menu; layer: Phaser.GameObjects.Container; ready: number } | undefined;
@@ -50,7 +51,7 @@ export class UiScene extends Phaser.Scene {
 
   create(): void {
     this.menu = undefined;
-    this.map = undefined;
+    this.notebook = undefined;
     this.card = undefined;
     this.death = undefined;
     this.cinematic = false;
@@ -85,8 +86,9 @@ export class UiScene extends Phaser.Scene {
       if (this.card.ready <= 0 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'))) this.card.close();
       return;
     }
-    if (this.map) {
-      if (input.pressed('map') || input.pressed('pause')) this.closeMap();
+    if (this.notebook) {
+      if (input.pressed('map') || input.pressed('pause') || input.pressed('notes')) this.closeNotebook();
+      else this.notebook.tick();
       return;
     }
     if (this.menu) {
@@ -96,10 +98,12 @@ export class UiScene extends Phaser.Scene {
     }
     if (!playing || this.cinematic) return;
     if (input.pressed('pause')) this.openMenu();
-    else if (input.pressed('map') && !this.dialogue.open) this.openMap();
+    else if (this.dialogue.open) return;
+    else if (input.pressed('map')) this.openNotebook('map');
+    else if (input.pressed('notes')) this.openNotebook('status');
   }
 
-  // --------------------------------------------------------- pausa y mapa
+  // --------------------------------------------------------- pausa y cuaderno
 
   private openMenu(): void {
     if (this.menu) return;
@@ -108,8 +112,14 @@ export class UiScene extends Phaser.Scene {
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.78).fillRect(0, 0, VIEW_W, VIEW_H);
     panel(g, 100, 40, VIEW_W - 200, VIEW_H - 80);
     const layer = this.add.container(0, 0, [g, centered(this, VIEW_W / 2, 52, t('menu.paused'), COLOR.gold)]).setDepth(80);
-    const menu: Menu = new Menu(this, VIEW_W / 2, 120, () => [
+    const menu: Menu = new Menu(this, VIEW_W / 2, 112, () => [
       { text: () => t('menu.resume'), select: () => this.closeMenu() },
+      {
+        text: () => t('menu.notebook'), select: () => {
+          this.closeMenu();
+          this.openNotebook('status');
+        },
+      },
       { text: () => t('menu.controls'), select: () => menu.openControls() },
       { text: () => t('menu.options'), select: () => menu.openOptions() },
       { text: () => t('menu.log'), select: () => menu.openLog() },
@@ -172,15 +182,15 @@ export class UiScene extends Phaser.Scene {
     if (room) this.room = room;
   }
 
-  private openMap(): void {
+  private openNotebook(page: PageId): void {
     this.scene.pause('game');
     audio.sfx('select');
-    this.map = drawMap(this, this.room?.id ?? '');
+    this.notebook = new Notebook(this, page, this.room?.id ?? 'dump');
   }
 
-  private closeMap(): void {
-    this.map?.destroy();
-    this.map = undefined;
+  private closeNotebook(): void {
+    this.notebook?.destroy();
+    this.notebook = undefined;
     this.scene.resume('game');
   }
 
@@ -221,6 +231,15 @@ export class UiScene extends Phaser.Scene {
   /** `extra` agrega un dato que no necesita traducción, como «2/4». */
   toast(key: TextKey, extra = ''): void {
     this.hud.toast(key, extra);
+  }
+
+  /** Aviso breve en una esquina: misiones y objetivos. */
+  notice(heading: TextKey, body: TextKey): void {
+    this.hud.notices.push({ heading: t(heading), body: t(body), color: COLOR.teal });
+  }
+
+  levelUp(weapon: WeaponId, level: number, skill: SkillDef): void {
+    this.hud.notices.push({ heading: `${t(WEAPONS[weapon].name)} · ${t('status.level')} ${level}: ${t(skill.name)}`, body: t(skill.text), color: COLOR.gold });
   }
 
   hint(key: TextKey, ms: number): void {

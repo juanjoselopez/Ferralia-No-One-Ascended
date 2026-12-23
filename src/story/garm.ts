@@ -5,6 +5,8 @@ import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { Garm, type GarmPhase } from '../entities/garm';
 import type { GameScene } from '../scenes/game';
+import { BOSS_XP } from '../data/skills';
+import { gainXp } from '../systems/progress';
 import { addGate, dropGate } from './devices';
 import type { Story } from './index';
 
@@ -149,6 +151,7 @@ const dockfire: Story = (game) => {
     miri.face(-1);
     await game.talk('P-11-end');
     state.set('garm.dead');
+    for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, BOSS_XP.major);
     state.healFully();
     game.locked = false;
     exitGate.open();

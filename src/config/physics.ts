@@ -18,9 +18,8 @@ export const ROOK = {
   dashSpeed: 400,
   dashMs: 200,
   dashCooldownMs: 420,
-  attackMs: 250,
-  attackActiveFromMs: 45,
-  attackActiveToMs: 150,
+  /** Tras un golpe, tiempo para encadenar el siguiente. */
+  comboWindowMs: 280,
   /** Agarre de muro: caída lenta y salto que se aleja de la pared. */
   gripFallSpeed: 48,
   gripCoyoteMs: 110,
@@ -33,14 +32,29 @@ export const ROOK = {
   diveSpeed: 430,
   diveBounce: 0.94,
   diveGraceMs: 220,
-  meleeDamage: 2,
+  diveDamage: 2,
   shotDamage: 1,
   shotSpeed: 420,
   shotCooldownMs: 170,
   maxShots: 3,
+  /** Con Recarga rápida. */
+  rapidShots: 5,
+  rapidCooldownMs: 115,
+  /** Uno de cada tantos disparos golpea doble. */
+  heavyShotEvery: 4,
   hurtLockMs: 260,
   invulnerableMs: 1000,
   startHp: 5,
+} as const;
+
+/** Golpes de la llave: duración, tramo en que hieren (ms) y daño. `heavy` rompe guardias. */
+export const WRENCH = {
+  first: { ms: 240, from: 45, to: 150, damage: 2, heavy: false },
+  second: { ms: 230, from: 40, to: 150, damage: 2, heavy: false },
+  third: { ms: 400, from: 130, to: 260, damage: 4, heavy: true },
+  up: { ms: 250, from: 45, to: 150, damage: 2, heavy: false },
+  spin: { ms: 300, from: 40, to: 260, damage: 2, heavy: false },
+  thrust: { ms: 260, from: 20, to: 240, damage: 3, heavy: true },
 } as const;
 
 export const HIT_STOP_MS = 50;

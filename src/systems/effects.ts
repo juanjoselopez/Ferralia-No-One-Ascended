@@ -28,15 +28,20 @@ export class Effects {
   }
 
   /** La estela sigue a quien golpea mientras dura. */
-  slash(owner: Actor, up: boolean): void {
-    const arc = this.once(up ? 'fx/arcup' : 'fx/arc', owner.x, owner.y);
+  slash(owner: Actor, key: string, dx: number, dy: number): void {
+    const arc = this.once(key, owner.x, owner.y);
     const follow = () => {
-      if (up) arc.setPosition(owner.x, owner.y - 34).setFlipX(owner.facing < 0);
-      else arc.setPosition(owner.x + owner.facing * 10, owner.y - 24).setFlipX(owner.facing < 0);
+      arc.setPosition(owner.x + owner.facing * dx, owner.y + dy).setFlipX(owner.facing < 0);
     };
     follow();
     this.scene.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
     arc.once(Phaser.GameObjects.Events.DESTROY, () => this.scene.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
+  }
+
+  /** Anillo de luz al subir de nivel un arma. */
+  levelUp(owner: Actor): void {
+    const ring = this.scene.add.circle(owner.x, owner.y - 20, 8).setStrokeStyle(3, 0xffd24a).setDepth(DEPTH.light);
+    this.scene.tweens.add({ targets: ring, scale: 6, alpha: 0, duration: 520, ease: 'Cubic.out', onComplete: () => ring.destroy() });
   }
 
   ghost(owner: Actor): void {

@@ -62,7 +62,7 @@ def generic(look: Look) -> Canvas:
     c.part([ell(34, 34, 19, 18), cap(42, 40, 44 + m * 1.7, 42, 10, 5.4)], look.fur, shade=3)
     c.part([cap(43, 44, 45 + m * 1.7, 44, 6.4, 4.2), ell(40, 47, 8, 4)], look.belly, shade=2, light=0, line=0)
     ear(c, look, 23, 18)
-    if look.hat:
+    if look.hat.startswith("#"):
         c.part([poly((17, 21), (21, 3), (47, 3), (51, 20))], look.hat, shade=3)
         c.part([cap(18, 18, 50, 17.4, 2)], "#3A2C28", shade=1, light=0)
         c.part([cap(6, 22, 62, 20.5, 2.6)], look.hat, shade=2)

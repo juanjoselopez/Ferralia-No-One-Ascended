@@ -22,6 +22,15 @@ export interface PropDef {
   alpha?: number;
 }
 
+/** Qué se dice cuando ya ocurrió algo. */
+export interface LaterTalk {
+  /** Hechos necesarios; ver `state.done`. */
+  when: readonly string[];
+  talk: string;
+  /** Se dice una sola vez y tiene prioridad; si no, vale la última condición cumplida. */
+  once?: boolean;
+}
+
 export interface NpcDef {
   id: string;
   x: number;
@@ -29,8 +38,7 @@ export interface NpcDef {
   talk: string;
   /** Diálogo de las visitas siguientes; si falta, se repite el primero. */
   again?: string;
-  /** Qué dice cuando ya ocurrió algo. Vale la última condición cumplida. */
-  after?: readonly { flag: string; talk: string }[];
+  after?: readonly LaterTalk[];
   /** Solo está presente si ocurrió este suceso. */
   requires?: string;
   /** Deja de estar presente tras este suceso. */
@@ -43,6 +51,7 @@ export interface ExamineDef {
   x: number;
   y: number;
   talk: string;
+  after?: readonly LaterTalk[];
 }
 
 export interface ExitDef {
@@ -59,13 +68,13 @@ export interface ExitDef {
 
 /** Objeto que se recoge una sola vez y queda registrado para siempre. */
 export interface PickupDef {
-  kind: 'gear' | 'relic';
+  kind: 'gear' | 'relic' | 'item';
   /** Identificador único en todo el juego. */
   id: string;
   x: number;
   y: number;
-  /** Texto de la reliquia. */
-  text?: TextKey;
+  /** Conversación al recogerlo. */
+  talk?: string;
 }
 
 /** Compuerta que se abre para siempre al dar energía a su nodo. */
@@ -102,6 +111,10 @@ export interface RoomDef {
   liquids?: readonly TileRect[];
   pickups?: readonly PickupDef[];
   sparkDoors?: readonly SparkDoorDef[];
+  /** Columnas de vapor que elevan a Rook desde el suelo hasta una fila. */
+  vents?: readonly (readonly [x: number, floor: number, top: number])[];
+  /** Balsas que van y vienen entre dos columnas. */
+  rafts?: readonly (readonly [from: number, to: number, y: number])[];
   /** Boyas y otros objetos sobre los que rebota el golpe en picada. */
   buoys?: readonly (readonly [x: number, y: number])[];
   props?: readonly PropDef[];

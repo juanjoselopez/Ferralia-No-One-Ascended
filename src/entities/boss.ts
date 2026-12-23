@@ -10,6 +10,8 @@ export interface BossView {
   hp: number;
   readonly maxHp: number;
   readonly title: TextKey;
+  /** Puntos de la barra, de 0 a 1, donde cambia de fase. */
+  readonly marks?: readonly number[];
 }
 
 type Move = (dt: number) => void;

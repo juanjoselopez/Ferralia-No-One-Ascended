@@ -4,12 +4,14 @@
  */
 import { ROOK } from '../config/physics';
 import type { PlayLog } from './playlog';
+import { type SkillId, WEAPONS, type WeaponId } from '../data/skills';
 import type { Ability } from './types';
 
 const SAVE_KEY = 'ferralia.save';
 const SETTINGS_KEY = 'ferralia.settings';
 const SAVE_VERSION = 1;
 export const GEARS_PER_LIFE = 4;
+export type PickupKind = 'gear' | 'relic' | 'item';
 
 export interface Checkpoint {
   room: string;
@@ -27,6 +29,10 @@ interface SaveData {
   visited: string[];
   /** Engranajes, reliquias y otros objetos únicos ya recogidos. */
   pickups: string[];
+  /** Experiencia de cada arma. */
+  xp: Record<WeaponId, number>;
+  /** Enemigos vencidos, por tipo. */
+  kills: Record<string, number>;
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
   log: PlayLog;
@@ -42,6 +48,8 @@ function freshSave(): SaveData {
     flags: [],
     visited: [],
     pickups: [],
+    xp: { wrench: 0, gauntlet: 0 },
+    kills: {},
     bond: 20,
     log: { rooms: {}, shots: 0, swings: 0 },
   };
@@ -111,6 +119,21 @@ class GameState {
     return this.data.flags.includes(flag);
   }
 
+  /**
+   * Un hecho cumplido, en cualquiera de sus formas: suceso u objeto recogido por su nombre,
+   * «kill.tipo.n» para n enemigos vencidos y «count.prefijo.n» para n objetos de una serie.
+   */
+  done(fact: string): boolean {
+    const [form, name = '', amount] = fact.split('.');
+    if (form === 'kill') return (this.data.kills[name] ?? 0) >= Number(amount);
+    if (form === 'count') return this.data.pickups.filter((id) => id.startsWith(`${name}.`)).length >= Number(amount);
+    return this.has(fact) || this.data.pickups.includes(fact);
+  }
+
+  skill(id: SkillId): boolean {
+    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => WEAPONS[weapon].skills.some((skill) => skill.id === id && this.data.xp[weapon] >= skill.xp));
+  }
+
   set(flag: string): void {
     if (!this.has(flag)) this.data.flags.push(flag);
   }
@@ -138,7 +161,7 @@ class GameState {
   }
 
   /** Registra un objeto único. Cada cuatro engranajes suman un punto de vida. */
-  collect(id: string, kind: 'gear' | 'relic'): { extraLife: boolean } {
+  collect(id: string, kind: PickupKind): { extraLife: boolean } {
     if (this.data.pickups.includes(id)) return { extraLife: false };
     this.data.pickups.push(id);
     if (kind !== 'gear') return { extraLife: false };

@@ -1,0 +1,77 @@
+/** Recorre las misiones secundarias hablando con quien corresponde y comprueba que se completan en orden. */
+import { openGame } from './browser.mjs';
+
+const g = await openGame();
+const failures = [];
+const START = ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'C1-01', 'C1-02', 'C1-lock', 'C1-camp', 'C1-camp-rest', 'C1-plaza', 'P-03-olmo', 'P-03-speech', 'C1-03', 'C1-shrine',
+  'C1-06', 'miri.base', 'shortcut.well', 'P-10-exit', 'P-10-memory-1', 'P-10-memory-2', 'P-10-memory-3', 'C1-memory-1', 'C1-memory-2'];
+let progress = { flags: START, pickups: [], kills: {}, xp: { wrench: 0, gauntlet: 0 } };
+
+/** Entra a una sala con lo avanzado hasta ahora. */
+async function visit(room, spawn) {
+  await g.enter(room, spawn, { abilities: ['dash', 'spark', 'dive', 'grip'], flags: progress.flags });
+  await g.page.evaluate(({ pickups, kills, xp }) => Object.assign(window.ferralia.state.data, { pickups, kills, xp }), progress);
+  await g.wait(900);
+}
+
+async function keep() {
+  await g.wait(600);
+  await g.skipTalk();
+  progress = await g.page.evaluate(() => {
+    const { flags, pickups, kills, xp } = window.ferralia.state.data;
+    return { flags, pickups, kills, xp };
+  });
+}
+
+/** Habla con quien esté más cerca de una columna y devuelve las conversaciones registradas. */
+async function speak(room, spawn, column) {
+  await visit(room, spawn);
+  await g.page.evaluate((x) => {
+    const { list } = window.ferralia.game.scene.getScene('game').things;
+    const near = [...list].sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+    void near.run();
+  }, column * 16);
+  await g.wait(150);
+  await g.skipTalk();
+  await keep();
+}
+
+const gain = (...items) => progress.pickups.push(...items);
+const check = (id) => {
+  const ok = progress.flags.includes(`quest.${id}`);
+  console.log(`${ok ? 'bien ' : 'FALLA'} · misión ${id}`);
+  if (!ok) failures.push(id);
+};
+
+const TULA = ['u_camp', 'left', 47.5];
+const MOSS = ['u_camp', 'left', 27];
+const LIA = ['plaza', 'beacon', 68];
+const OLMO = ['plaza', 'beacon', 62];
+
+await speak(...TULA);
+gain('item.clock');
+await speak(...TULA);
+check('clock');
+await speak(...MOSS);
+progress.kills.blob = 8;
+await speak(...MOSS);
+check('plague');
+await speak(...LIA);
+gain('item.filter');
+await speak(...TULA);
+await speak(...LIA);
+check('glass');
+await speak(...OLMO);
+await speak('u_shrine', 'left', 25.6);
+await speak(...OLMO);
+check('doubt');
+gain('letter.1', 'letter.2', 'letter.3');
+await speak('lantern', 'beacon', 21);
+check('mail');
+await speak('u_shrine', 'left', 33);
+check('voices');
+console.log('experiencia final:', JSON.stringify(progress.xp));
+
+await g.browser.close();
+if (g.errors.length) console.error(g.errors);
+process.exit(failures.length || g.errors.length ? 1 : 0);

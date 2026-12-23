@@ -9,7 +9,7 @@ import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 import { Blob } from '../enemies/undercity';
 
-const HP = 30;
+const HP = 38;
 const STUN_MS = 1700;
 /** Tras una descarga, tarda en volver a ser vulnerable a la Chispa. */
 const IMMUNE_MS = 5500;

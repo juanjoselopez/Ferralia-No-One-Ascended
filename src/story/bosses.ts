@@ -5,7 +5,8 @@ import { state } from '../core/state';
 import type { Boss } from '../entities/boss';
 import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
-import { dropGate } from './devices';
+import { gainXp } from '../systems/progress';
+import { dropGate, type Gate } from './devices';
 
 interface BossFight {
   boss: Boss;
@@ -13,8 +14,14 @@ interface BossFight {
   flag: string;
   subtitle: TextKey;
   /** Conversación de la primera vez; al reintentar se omite. */
-  intro: string;
+  intro?: string;
   hint?: TextKey;
+  /** Jefe menor o final de capítulo. */
+  xp: number;
+  /** Compuertas ya cerradas por una fase anterior. */
+  gates?: readonly Gate[];
+  /** Queda otra fase: la arena sigue cerrada y no hay cura completa. */
+  more?: boolean;
 }
 
 /** Suma un jefe a la sala. */
@@ -25,15 +32,16 @@ export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
   return boss;
 }
 
-export async function bossFight(game: GameScene, { boss, flag, subtitle, intro, hint }: BossFight): Promise<void> {
+export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
+  const { boss, flag, subtitle, intro, hint, xp, more = false } = fight;
   const { player } = game;
   game.locked = true;
   player.frozen = true;
-  await game.wait(900);
+  await game.wait(fight.gates ? 200 : 900);
   player.frozen = true;
-  const gates = [0, 39].map((column) => dropGate(game, column, 19));
+  const gates = fight.gates ?? [0, 39].map((column) => dropGate(game, column, 19));
   if (game.miri) game.miri.mode = 'stay';
-  if (game.once(intro)) await game.talk(intro);
+  if (intro && game.once(intro)) await game.talk(intro);
   player.frozen = true;
   await game.ui.bossIntro(boss.title, subtitle);
   game.ui.trackBoss(boss);
@@ -64,6 +72,8 @@ export async function bossFight(game: GameScene, { boss, flag, subtitle, intro, 
   game.dropHeal(Math.min(37 * TILE, Math.max(3 * TILE, boss.x)), boss.y - 40);
   boss.destroy();
   state.set(flag);
+  for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, xp);
+  if (more) return gates;
   state.healFully();
   state.keep();
   gates.forEach((gate) => gate.open());
@@ -71,4 +81,5 @@ export async function bossFight(game: GameScene, { boss, flag, subtitle, intro, 
   player.frozen = false;
   if (game.miri) game.miri.mode = 'follow';
   audio.music('sewer');
+  return gates;
 }

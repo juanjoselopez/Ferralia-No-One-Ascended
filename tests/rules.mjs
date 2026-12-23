@@ -176,6 +176,46 @@ check(`sin callejones ${world.shut}`, !world.shut.length);
 // Solo bajar por el boquete y volver por el pozo son de un sentido.
 check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft/.test(path)));
 
+// La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
+const chain = async (xp) => {
+  await g.enter('watch', 'beacon', { flags: ['P-08'] });
+  await g.wait(500);
+  return g.page.evaluate((xp) => new Promise((resolve) => {
+    const { game, state, input } = window.ferralia;
+    state.data.xp.wrench = xp;
+    const { player } = game.scene.getScene('game');
+    const poses = new Set();
+    let frame = 0;
+    const step = () => {
+      input.touch('attack', frame % 16 < 6);
+      if (player.wrench.busy) poses.add(player.wrench.pose.split('/')[1]);
+      if (++frame < 130) return;
+      input.touch('attack', false);
+      game.events.off('poststep', step);
+      resolve([...poses].join(' '));
+    };
+    game.events.on('poststep', step);
+  }), xp);
+};
+check('nivel 1: un solo golpe', (await chain(0)) === 'slash');
+check('nivel 2: dos golpes', (await chain(8)) === 'slash slash2');
+check('nivel 4: tres golpes', (await chain(60)) === 'slash slash2 slash3');
+
+// Vencer enemigos da experiencia al arma que remata, y las misiones avanzan solas.
+await g.enter('market', 'left', { flags: ['P-07', 'alley.done', 'market.hacked', 'prologue.done', 'C1-moss', 'miri.base'] });
+const growth = await g.page.evaluate(() => {
+  const { game, state } = window.ferralia;
+  const scene = game.scene.getScene('game');
+  for (let i = 0; i < 8; i++) scene.spawn('blob', 8, 19).takeHit({ damage: 9, x: 0, y: 0, kind: i < 5 ? 'shot' : 'melee' });
+  return { xp: { ...state.data.xp }, hunted: state.done('kill.blob.8') };
+});
+check(`experiencia por arma (${JSON.stringify(growth.xp)})`, growth.xp.gauntlet === 10 && growth.xp.wrench === 6);
+check('la caza de Lodos se cuenta sola', growth.hunted);
+
+// Cada paso de cada misión apunta a una sala real y a textos existentes.
+const quests = await g.page.evaluate(() => window.ferralia.quests.flatMap((quest) => quest.steps.filter((step) => !window.ferralia.rooms.has(step.room)).map((step) => `${quest.id}: ${step.room}`)));
+check(`misiones con salas válidas ${quests}`, !quests.length);
+
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });
 await g.wait(900);

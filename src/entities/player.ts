@@ -1,14 +1,14 @@
-/** Rook: movimiento, llave de chatarra, guantelete e Impulso. El muro y la picada están en aerial.ts. */
+/** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { ROOK } from '../config/physics';
+import { ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
-import type { Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET } from './actor';
 import { Aerial } from './aerial';
+import { Wrench } from './wrench';
 
 const GHOST_EVERY_MS = 35;
 /** Tiempo que Rook mantiene el brazo extendido tras disparar. */
@@ -26,10 +26,7 @@ export class Player extends Actor {
   private jumpBuffer = 0;
   private dashTime = 0;
   private dashCooldown = 0;
-  private airDashUsed = false;
-  private attackTime = 0;
-  private attackUp = false;
-  private swing = 0;
+  airDashUsed = false;
   private shotCooldown = 0;
   private aimTime = 0;
   private aimUp = false;
@@ -39,13 +36,16 @@ export class Player extends Actor {
   private dropTime = 0;
   private wasGrounded = true;
   private assistShield = true;
+  private shots = 0;
   private readonly aerial: Aerial;
+  private readonly wrench: Wrench;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'rook/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
     this.setDepth(DEPTH.player);
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
+    this.wrench = new Wrench(game, this);
   }
 
   get dashing(): boolean {
@@ -98,17 +98,21 @@ export class Player extends Actor {
     if (this.frozen) {
       this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
-      this.attackTime = 0;
+      this.wrench.cancel();
       this.dashTime = 0;
       this.body.setAllowGravity(true);
     } else if (this.hurtTime <= 0) {
       this.handleDash();
-      if (!this.dashing) {
+      if (this.dashing) {
+        // La estocada alarga el Impulso lo que dura el golpe.
+        if (this.wrench.tickDash()) this.dashTime = WRENCH.thrust.ms;
+      } else {
         this.handleRun(dt);
         if (this.aerial.tickGrip()) this.airDashUsed = false;
         this.handleJump();
         this.handleDive();
-        this.handleAttack();
+        if (!this.aerial.diving) this.wrench.tick();
+        if (this.wrench.busy) this.aimTime = 0;
         this.handleShoot();
         if (input.pressed('spark')) this.game.eco?.spark();
       }
@@ -122,7 +126,7 @@ export class Player extends Actor {
     this.coyote -= dt;
     this.jumpBuffer -= dt;
     this.dashCooldown -= dt;
-    this.attackTime -= dt;
+    this.wrench.countDown(dt);
     this.shotCooldown -= dt;
     this.aimTime -= dt;
     this.hurtTime -= dt;
@@ -150,7 +154,7 @@ export class Player extends Actor {
     if (this.aerial.steering) return;
     const wish = Number(input.down('right')) - Number(input.down('left'));
     // Al golpear en el suelo se conserva la dirección para no fallar el golpe.
-    if (this.attackTime <= 0) this.face(wish);
+    if (!this.wrench.busy) this.face(wish);
     const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir * (this.aerial.diving ? 0.5 : 1);
     this.body.setVelocityX(approach(this.body.velocity.x, wish * ROOK.runSpeed, accel * (dt / 1000)));
   }
@@ -158,7 +162,7 @@ export class Player extends Actor {
   private handleDive(): void {
     const wasDiving = this.aerial.diving;
     if (this.aerial.tickDive()) this.airDashUsed = false;
-    if (this.aerial.diving && !wasDiving) this.attackTime = 0;
+    if (this.aerial.diving && !wasDiving) this.wrench.cancel();
   }
 
   private handleJump(): void {
@@ -196,43 +200,22 @@ export class Player extends Actor {
     this.dashTime = ROOK.dashMs;
     this.dashCooldown = ROOK.dashCooldownMs;
     this.airDashUsed = !this.grounded;
-    this.attackTime = 0;
+    this.wrench.cancel();
     this.body.setAllowGravity(false).setVelocity(this.facing * ROOK.dashSpeed, 0);
     audio.sfx('dash');
   }
 
-  private handleAttack(): void {
-    if (this.aerial.diving) return;
-    if (input.pressed('attack') && this.attackTime <= 0) {
-      this.attackTime = ROOK.attackMs;
-      this.attackUp = input.down('up');
-      this.aimTime = 0;
-      this.swing++;
-      playlog.swing();
-      this.anims.stop();
-      this.game.fx.slash(this, this.attackUp);
-      audio.sfx('slash');
-    }
-    const elapsed = ROOK.attackMs - this.attackTime;
-    if (this.attackTime > 0 && elapsed >= ROOK.attackActiveFromMs && elapsed <= ROOK.attackActiveToMs) {
-      this.game.combat.melee(this.meleeRect(), this, this.swing);
-    }
-  }
-
-  private meleeRect(): Rect {
-    if (this.attackUp) return { x: this.x - 24, y: this.y - 76, w: 48, h: 46 };
-    return { x: this.facing > 0 ? this.x - 4 : this.x - 40, y: this.y - 46, w: 44, h: 46 };
-  }
-
   private handleShoot(): void {
     if (!input.pressed('shoot') || this.shotCooldown > 0 || !this.game.combat.canShoot()) return;
-    this.shotCooldown = ROOK.shotCooldownMs;
+    this.shotCooldown = state.skill('rapid') ? ROOK.rapidCooldownMs : ROOK.shotCooldownMs;
     playlog.shot();
+    this.shots++;
     this.aimTime = AIM_MS;
-    this.attackTime = 0;
+    this.wrench.cancel();
     this.aimUp = input.down('up');
-    if (this.aimUp) this.game.combat.shoot(this.x + this.facing * 2, this.y - 40, 0, -1);
-    else this.game.combat.shoot(this.x + this.facing * 16, this.y - 20, this.facing, 0);
+    const heavy = state.skill('heavyshot') && this.shots % ROOK.heavyShotEvery === 0;
+    if (this.aimUp) this.game.combat.shoot(this.x + this.facing * 2, this.y - 40, 0, -1, heavy);
+    else this.game.combat.shoot(this.x + this.facing * 16, this.y - 20, this.facing, 0, heavy);
     audio.sfx('shoot');
   }
 
@@ -257,10 +240,11 @@ export class Player extends Actor {
 
   private animate(): void {
     if (this.hurtTime > 0) return this.loop('rook/hurt');
+    if (this.wrench.thrusting) return this.loop(this.wrench.pose);
     if (this.dashing) return this.loop('rook/dash');
     if (this.aerial.diving) return this.loop('rook/dive');
     if (this.aerial.grip) return this.loop('rook/wall');
-    if (this.attackTime > 0) return this.loop(this.attackUp ? 'rook/upslash' : 'rook/slash');
+    if (this.wrench.busy) return this.loop(this.wrench.pose);
     const aiming = this.aimTime > 0;
     if (aiming && this.aimUp) return this.loop('rook/shootup');
     if (!this.grounded) {
@@ -280,7 +264,7 @@ export class Player extends Actor {
     playlog.hit(this.game.room.def.id);
     this.invulnerable = ROOK.invulnerableMs;
     this.hurtTime = ROOK.hurtLockMs;
-    this.attackTime = 0;
+    this.wrench.cancel();
     this.aerial.reset();
     this.body.setVelocity(this.x < fromX ? -150 : 150, -190);
     this.game.fx.shake(6, 180);

@@ -6,11 +6,11 @@ import type { RoomDef } from '../core/types';
 import { BIOMES, biomeOf, secretsOf } from '../data/biomes';
 import { ROOMS } from '../data/rooms';
 import { t } from '../i18n';
-import { centered, panel } from './widgets';
+import { centered } from './widgets';
 
 const CELL_W = 12;
 const CELL_H = 28;
-const ORIGIN = { x: 50, y: 66 } as const;
+const ORIGIN = { x: 50, y: 58 } as const;
 
 interface Box { x: number; y: number; w: number; h: number }
 
@@ -18,10 +18,9 @@ function boxOf({ map: [mx, my, mw, mh] }: RoomDef): Box {
   return { x: Math.round(ORIGIN.x + mx * CELL_W), y: Math.round(ORIGIN.y + (my - 1) * CELL_H), w: Math.round(mw * CELL_W) - 2, h: mh * CELL_H - 3 };
 }
 
-export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObjects.Container {
+export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObjects.GameObject[] {
   const g = scene.add.graphics();
-  panel(g, 24, 16, VIEW_W - 48, VIEW_H - 32);
-  const parts: Phaser.GameObjects.GameObject[] = [g, centered(scene, VIEW_W / 2, 24, t('map.title'), COLOR.gold)];
+  const parts: Phaser.GameObjects.GameObject[] = [g];
   const { visited } = state.data;
   for (const biome of BIOMES) {
     for (const room of biome.rooms) {
@@ -36,14 +35,13 @@ export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObject
   }
   const room = ROOMS.get(current);
   const biome = biomeOf(current);
-  if (room) parts.push(centered(scene, VIEW_W / 2, VIEW_H - 106, t(room.name)));
+  if (room) parts.push(centered(scene, VIEW_W / 2, VIEW_H - 112, t(room.name)));
   if (biome) {
     const { found, total } = secretsOf(biome, state.data.pickups);
-    parts.push(centered(scene, VIEW_W / 2, VIEW_H - 84, `${t(biome.name)} · ${t('map.secrets')} ${found}/${total} · ${t('ui.gears')} ${state.gears % GEARS_PER_LIFE}/${GEARS_PER_LIFE}`, COLOR.teal));
+    parts.push(centered(scene, VIEW_W / 2, VIEW_H - 92, `${t(biome.name)} · ${t('map.secrets')} ${found}/${total} · ${t('ui.gears')} ${state.gears % GEARS_PER_LIFE}/${GEARS_PER_LIFE}`, COLOR.teal));
   }
-  parts.push(centered(scene, VIEW_W / 2, VIEW_H - 62, t('map.unexplored'), COLOR.gold));
-  parts.push(centered(scene, VIEW_W / 2, VIEW_H - 42, t('map.close'), COLOR.grey));
-  return scene.add.container(0, 0, parts).setDepth(80);
+  parts.push(centered(scene, VIEW_W / 2, VIEW_H - 72, t('map.unexplored'), COLOR.gold));
+  return parts;
 }
 
 /** Marca dorada en el borde de cada salida que lleva a un lugar sin visitar. */

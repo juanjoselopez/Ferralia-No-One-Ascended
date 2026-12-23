@@ -49,6 +49,13 @@ export class Hazards {
     this.list.push(this.arc('fx/drop/0', x, y, tx, ty, 0.85, () => undefined, false));
   }
 
+  /** Medidor que lanza Rattigan: gira en arco y se rompe al caer. */
+  disc(x: number, y: number, tx: number, ty: number): void {
+    const disc = this.arc('fx/disc/0', x, y, tx, ty, 0.8, () => undefined, false);
+    disc.sprite.play('fx/disc');
+    this.list.push(disc);
+  }
+
   /** Gota en línea recta. */
   spit(x: number, y: number, vx: number, vy: number): void {
     const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/drop/0').setDepth(DEPTH.fx);

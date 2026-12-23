@@ -29,12 +29,14 @@ export function installBot({ immortal }) {
 
   /**
    * Rutas del Subsuelo. Cada paso es [columna, fila, modo]: sin modo, pisar ahí; «boya» rebota
-   * en picada; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo.
+   * en picada; «balsa» espera una y cruza en ella; «vapor» sube hasta esa fila; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo y, si se nombra, espera su suceso.
    */
   const ROUTES = {
     u_gate: [[34, 8], [22, 11], [18, 14], [13, 17], [10, 20], [23, 20], [27, 23], [32, 26], [36, 29], [17, 29], [12, 31], [6, 34], [11, 37], [6, 40], [12, 43], [6, 46], [0, 46]],
     u_pipes: [[80, 21], [68.6, 21], [64, 20.4, 'boya'], [58.5, 20.4, 'boya'], [52, 21], [36.6, 21], [31, 20.4, 'boya'], [26.5, 20.2, 'boya'], [22, 19], [20.4, 19], [15, 20.4, 'boya'], [8, 21], [0, 21]],
-    u_works: [[45, 13], [28, 15], [25, 20, 'chispa'], [34.5, 20], [38, 23], [40, 32], [25, 32, 'chispa'], [4, 32], [0, 32]],
+    u_works: [[45, 13], [28, 15], [25, 20, 'chispa', 'works.upper'], [34.5, 20], [38, 23], [40, 32], [25, 32, 'chispa', 'works.lower'], [4, 32], [0, 32]],
+    u_lock: [[39, 13], [28, 13], [22, 16], [27, 22], [31, 22], [36, 40], [31.4, 40], [11, 40, 'balsa'], [7.5, 23, 'vapor'], [3.5, 26], [0, 26]],
+    u_archive: [[39, 32], [10, 32], [7, 29], [8, 26], [14, 23], [31, 23, 'chispa'], [36, 20], [29, 17], [22, 15], [15, 13], [0, 13]],
     u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
   };
 
@@ -44,7 +46,7 @@ export function installBot({ immortal }) {
     if (follow.id !== id) Object.assign(follow, { id, step: 1 });
     const goal = route[follow.step];
     if (!goal) return walk(Math.sign(route.at(-1)[0] * 16 - player.x));
-    const [column, row, mode] = goal;
+    const [column, row, mode, flag] = goal;
     const dx = column * 16 - player.x;
     const up = player.y - row * 16;
     const near = combat.enemies.find((enemy) => Math.abs(enemy.x - player.x) < 40 && Math.abs(enemy.y - player.y) < 30);
@@ -52,8 +54,36 @@ export function installBot({ immortal }) {
       if (Math.abs(dx) > 8 || !player.grounded) return walk(Math.sign(dx));
       walk(0);
       pulse('spark', 20);
-      if (combat.hittables && window.ferralia.state.has(id === 'u_works' && follow.step < 5 ? 'works.upper' : 'works.lower')) follow.step++;
+      follow.waited = (follow.waited ?? 0) + 1;
+      if (flag ? state.has(flag) : follow.waited > 30) Object.assign(follow, { step: follow.step + 1, waited: 0 });
       return;
+    }
+    if (mode === 'vapor') {
+      walk(Math.abs(dx) > 3 ? Math.sign(dx) : 0);
+      press('jump', false);
+      if (up < 0) follow.step++;
+      return;
+    }
+    if (mode === 'balsa') {
+      const raft = game.scene.getScene('game').rafts[0];
+      const gap = raft.x - player.x;
+      const riding = player.grounded && Math.abs(gap) < 42 && Math.abs(player.y - raft.y) < 8;
+      if (Math.abs(dx) < 60 || (player.grounded && Math.abs(player.y - row * 16) < 3 && dx > -20)) {
+        follow.step++;
+        return;
+      }
+      if (riding) {
+        const near = player.x - column * 16 < 90;
+        walk(near ? -1 : Math.abs(gap) > 14 ? Math.sign(gap) : 0);
+        return press('jump', near);
+      }
+      if (player.grounded) {
+        const ready = gap < 0 && gap > -88 && raft.body.velocity.x > 0;
+        walk(ready ? -1 : 0);
+        return press('jump', ready);
+      }
+      walk(Math.abs(gap) > 8 && player.x > column * 16 + 70 ? Math.sign(gap) : -1);
+      return press('jump', player.body.velocity.y < 0);
     }
     if (mode === 'boya') {
       walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
@@ -79,6 +109,7 @@ export function installBot({ immortal }) {
       // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
       const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: (!m || m === 'chispa') && Math.abs(r * 16 - player.y) < 4 })).filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
       if (same && same.i > follow.step && route[follow.step][2] !== 'chispa') follow.step = same.i;
+      else if (same && same.i < follow.step && up > 72) follow.step = same.i;
     }
     walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
     if (near && player.grounded) return pulse('attack', 18);
@@ -91,7 +122,7 @@ export function installBot({ immortal }) {
   }
 
   /** Salas que se recorren hacia la izquierda. */
-  const WESTWARD = ['u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern'];
+  const WESTWARD = ['u_camp', 'u_station', 'u_webs', 'u_shrine', 'u_vault', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern'];
 
   function climb({ player }) {
     // Enciende los nodos al pasar junto a ellos.
@@ -211,7 +242,7 @@ export function installBot({ immortal }) {
     const { player, combat } = scene;
     ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
     const dx = boss.x - player.x;
-    const danger = combat.hazards.list.find(({ sprite }) => sprite.anims.currentAnim?.key === 'fx/wave' && Math.abs(sprite.x - player.x) < 52);
+    const danger = combat.hazards.list.find(({ sprite }) => ['fx/wave', 'fx/disc'].includes(sprite.anims.currentAnim?.key) && Math.abs(sprite.x - player.x) < 52);
     if (danger || !player.grounded) press('jump', true);
     pulse('spark', 90);
     if (boss.hanging && player.y - boss.y > 60) {

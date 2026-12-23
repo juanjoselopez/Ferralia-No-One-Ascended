@@ -16,6 +16,7 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
+| Cuaderno | I o Tab | Select, y luego izquierda o derecha | Ícono del mapa |
 | Pausa | Esc | Start | Ícono |
 
 Con arriba se apuntan hacia lo alto el golpe y el disparo. Abajo y saltar deja caer de una plataforma.
@@ -55,6 +56,46 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
 Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Celdas** (más energía) y **Reliquias Hacedoras** (notas de historia).
+
+### Niveles de arma
+
+Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia, y cada nivel desbloquea una técnica. Jefes y misiones suman a ambas.
+
+| Nivel | Llave de chatarra | Exp. | Guantelete | Exp. |
+| --- | --- | --- | --- | --- |
+| 1 | Golpe | 0 | Tres disparos | 0 |
+| 2 | Segundo golpe: X, X | 8 | Recarga rápida: cinco disparos | 15 |
+| 3 | Giro aéreo: X en el aire | 25 | Disparo perforante | 65 |
+| 4 | Remate: X, X, X. Doble daño, rompe guardias | 60 | Carga doble: uno de cada cuatro | 160 |
+| 5 | Estocada de Impulso: X durante el Impulso | 110 | | |
+| 6 | Onda de choque del Remate | 190 | | |
+
+| Enemigo | Exp. | Enemigo | Exp. |
+| --- | --- | --- | --- |
+| Rata, murciélago | 1 | Dron escudo, Medidor | 3 |
+| Dron explorador, Lodo, Araña | 2 | Tasador, Cobrador | 4 |
+| Subjefe | 10 a cada arma | Jefe | 18 a cada arma |
+
+Cada capítulo suma técnicas nuevas al final de la lista, en `src/data/skills.ts`.
+
+### Lo que llega con la historia
+
+El Disparo cargado y los chips elementales no se suben de nivel: se encuentran donde la trama los explica.
+
+| Poder | Capítulo y lugar | Por qué ahí |
+| --- | --- | --- |
+| Chispa *(dron)* | Prólogo, Cámara Hacedora | Eco despierta |
+| Disparo cargado *(guantelete)* | 2, Yermo de Vidrio | La arena fundida muestra qué hacía esa energía sin freno |
+| Chip de Brasa *(dron y disparo)* | 3, Fundición Crisol | Sale del horno de Brakk |
+| Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
+| Chip de Viento *(dron)* | 3, Aserradero Caída Verde | Turbinas de secado |
+| Chip de Tormenta *(disparo)* | 3, Central Jaula de Tormentas | Corriente sin domar |
+
+Con un chip puesto, el Disparo cargado toma ese elemento. Solo se lleva uno a la vez, y se cambia en el cuaderno.
+
+### Cuaderno
+
+Cinco páginas: **Estado** (vida, engranajes, niveles y totales), **Técnicas**, **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
 
 ### Caritas de Eco
 
@@ -156,11 +197,13 @@ src/
     bosses/          Jefes y subjefes
   systems/           Combate, salas, efectos, controles e interacciones
   story/             Qué ocurre en cada sala
-  data/              Biomas, salas, habilidades y diálogos por capítulo
-  ui/                Cuadro de diálogo, menús, mapa y vida
+  data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
+  ui/                Cuadro de diálogo, menús, avisos y vida
+    notebook/        Páginas del cuaderno
   audio/             Efectos y música sintetizados
   i18n/              Textos en español e inglés
   assets/            Arte generado; no se edita a mano
+tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
 tests/               Jugador automático, reglas y secretos
 docs/                Esta documentación
@@ -171,6 +214,8 @@ docs/                Esta documentación
 - **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Secretos, agua, boyas y compuertas de Chispa también son datos. Si ocurre algo en ella, se escribe en `src/story/`.
 - **Un diálogo:** los textos van en `src/i18n/es.ts` y `en.ts`; el orden y las respuestas, en `src/data/dialogues/`.
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
+- **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
+- **Una técnica:** se suma en `src/data/skills.ts` y se usa con `state.skill`.
 - **Un personaje:** se describe en `LOOKS`, en `tools/art/people.py`, y se ejecuta `npm run art`.
 
 ### Reglas
@@ -230,6 +275,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 ## 9. Pruebas
 
+- **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
 - **Automáticas:** `tests/run.mjs` juega prólogo y capítulo 1 (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

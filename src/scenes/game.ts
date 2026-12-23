@@ -23,6 +23,7 @@ import { Combat } from '../systems/combat';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
+import { QuestTracker } from '../systems/progress';
 import { Room } from '../systems/room';
 import type { UiScene } from './ui';
 
@@ -55,6 +56,7 @@ export class GameScene extends Phaser.Scene {
   combat!: Combat;
   things!: Interactions;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
+  readonly rafts: Phaser.Physics.Arcade.Image[] = [];
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
   /** Impide salir de la sala durante peleas y escenas. */
   locked = false;
@@ -64,6 +66,7 @@ export class GameScene extends Phaser.Scene {
   private arrival!: Arrival;
   private leaving = false;
   private look = 0;
+  private quests!: QuestTracker;
 
   constructor() {
     super('game');
@@ -77,6 +80,7 @@ export class GameScene extends Phaser.Scene {
     this.arrival = arrival;
     const def = getRoom(arrival.room);
     this.barriers.length = 0;
+    this.rafts.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -97,6 +101,7 @@ export class GameScene extends Phaser.Scene {
 
     if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
     this.things = new Interactions(this);
+    this.quests = new QuestTracker(this);
     for (const [kind, ex, ey] of def.enemies ?? []) this.spawn(kind, ex, ey);
 
     const camera = this.cameras.main;
@@ -128,6 +133,7 @@ export class GameScene extends Phaser.Scene {
     this.checkZones();
     this.checkHeals();
     this.checkExits();
+    this.quests.tick(dt);
     this.watchers = this.watchers.filter((watcher) => {
       if (!watcher.done()) return true;
       watcher.resolve();

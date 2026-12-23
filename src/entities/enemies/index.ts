@@ -20,5 +20,7 @@ const FACTORIES: Record<EnemyKind, Factory> = {
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {
-  return FACTORIES[kind](game, x, y);
+  const enemy = FACTORIES[kind](game, x, y);
+  enemy.kind = kind;
+  return enemy;
 }

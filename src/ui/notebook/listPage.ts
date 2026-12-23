@@ -1,0 +1,39 @@
+/** Página con una lista a la izquierda y el detalle a la derecha. */
+import type * as Phaser from 'phaser';
+import { COLOR, VIEW_W } from '../../config/display';
+import { ATLAS } from '../../core/assets';
+import { t } from '../../i18n';
+import { centered, label, wrap } from '../widgets';
+import type { Entry } from './entries';
+
+const LIST = { x: 30, y: 48, w: 236, row: 22, visible: 12 } as const;
+const DETAIL = { x: 290, y: 56, w: 316 } as const;
+
+export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: number): Phaser.GameObjects.GameObject[] {
+  const chosen = entries[index];
+  if (!chosen) return [centered(scene, VIEW_W / 2, 160, t('notebook.empty'), COLOR.grey)];
+  const g = scene.add.graphics();
+  g.fillStyle(0x4a3560, 0.5).fillRect(LIST.x + LIST.w + 10, LIST.y, 1, LIST.row * LIST.visible);
+  const first = Math.max(0, Math.min(index - 5, entries.length - LIST.visible));
+  const rows = entries.slice(first, first + LIST.visible).flatMap((entry, i) => {
+    const y = LIST.y + i * LIST.row;
+    const active = first + i === index;
+    if (active) g.fillStyle(0x4a3560).fillRect(LIST.x - 4, y, LIST.w + 8, LIST.row - 1);
+    return [
+      scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame).setAlpha(entry.dim ? 0.55 : 1),
+      label(scene, LIST.x + 24, y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
+    ];
+  });
+  // Barra de posición cuando la lista no cabe entera.
+  if (entries.length > LIST.visible) {
+    const height = LIST.row * LIST.visible;
+    g.fillStyle(COLOR.gold).fillRect(LIST.x + LIST.w + 9, LIST.y + (first / entries.length) * height, 3, (LIST.visible / entries.length) * height);
+  }
+  return [
+    g, ...rows,
+    scene.add.image(DETAIL.x + 16, DETAIL.y + 18, ATLAS, chosen.frame).setScale(2),
+    label(scene, DETAIL.x + 42, DETAIL.y - 2, chosen.title.trim(), COLOR.gold),
+    label(scene, DETAIL.x + 42, DETAIL.y + 18, chosen.heading, COLOR.teal),
+    label(scene, DETAIL.x, DETAIL.y + 52, wrap(scene, chosen.body, DETAIL.w)),
+  ];
+}

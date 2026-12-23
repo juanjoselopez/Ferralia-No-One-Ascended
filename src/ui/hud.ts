@@ -5,9 +5,11 @@ import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import { TOOLS, type ToolDef } from '../data/abilities';
+import { WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
+import { Notices } from './notices';
 import { centered, label, panel } from './widgets';
 
 /** La barra del jefe queda a la derecha de la vida y las herramientas. */
@@ -27,9 +29,11 @@ export class Hud {
   private forced?: { text: TextKey; left: number };
   private current = '';
 
+  readonly notices: Notices;
   private readonly tools: { def: ToolDef; icon: Phaser.GameObjects.Image; text: Phaser.GameObjects.BitmapText }[];
 
   constructor(private readonly scene: Phaser.Scene) {
+    this.notices = new Notices(scene);
     // Bajo la vida: qué lleva Rook y con qué botón se usa.
     this.tools = TOOLS.map((def) => ({
       def,
@@ -53,7 +57,7 @@ export class Hud {
   }
 
   roomName(def: RoomDef): void {
-    const text = centered(this.scene, VIEW_W / 2, 64, t(def.name), COLOR.cream).setDepth(12).setAlpha(0).setDropShadow(1, 2, COLOR.ink, 1);
+    const text = centered(this.scene, VIEW_W / 2, 124, t(def.name), COLOR.cream).setDepth(12).setAlpha(0).setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 350, hold: 1500, yoyo: true, onComplete: () => text.destroy() });
   }
 
@@ -64,6 +68,7 @@ export class Hud {
 
   tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean): void {
     this.bars.clear();
+    this.notices.tick(dt, hidden);
     this.bossName?.setVisible(!hidden);
     this.drawTools(hidden);
     if (!hidden) {
@@ -87,8 +92,19 @@ export class Hud {
       if (!visible) continue;
       const key = def.keys[input.device];
       if (text.text !== key) text.setText(key);
+      if (!def.ability) this.drawXp(def.frame === WEAPONS.wrench.frame ? 'wrench' : 'gauntlet', x);
       x += Math.round(text.width) + TOOL_GAP;
     }
+  }
+
+  /** Línea fina bajo cada arma: cuánto falta para el siguiente nivel. */
+  private drawXp(weapon: WeaponId, x: number): void {
+    const xp = state.data.xp[weapon];
+    const { skills } = WEAPONS[weapon];
+    const at = skills.findIndex((skill) => xp < skill.xp);
+    const from = skills[at - 1]?.xp ?? 0;
+    const to = skills[at]?.xp;
+    this.bars.fillStyle(COLOR.ink).fillRect(x - 9, 49, 26, 4).fillStyle(COLOR.gold).fillRect(x - 8, 50, to ? Math.round((24 * (xp - from)) / (to - from)) : 24, 2);
   }
 
   /** Cada punto de vida es una tuerca encendida. */
@@ -114,6 +130,8 @@ export class Hud {
     this.bars.fillStyle(0x4a2434).fillRect(x, 36, BOSS_W, 6);
     this.bars.fillStyle(0xffe8c8).fillRect(x, 36, Math.round(BOSS_W * this.bossTrail), 6);
     this.bars.fillStyle(COLOR.red).fillRect(x, 36, Math.round(BOSS_W * ratio), 6);
+    // Muescas donde cambia de fase.
+    for (const mark of this.boss.marks ?? []) this.bars.fillStyle(COLOR.cream).fillRect(x + Math.round(BOSS_W * mark), 34, 2, 10);
   }
 
   private showHint(key: TextKey | undefined): void {

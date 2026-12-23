@@ -1,0 +1,182 @@
+# Ferralia — Misiones
+
+Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por dónde pasan y dónde terminan. **Revela parte de la trama.**
+
+- Los diálogos de cada una están en [GUION.md](GUION.md).
+- El mapa y cómo se conectan las salas, en [BIOMAS.md](BIOMAS.md).
+- En el juego se consultan en el cuaderno: tecla **I**, página *Misiones*.
+
+## 1. Cómo funcionan
+
+1. **Avanzan solas.** Se cumplen por lo que Rook hace, no por aceptar un encargo. Si un objeto ya estaba en la mochila, cuenta.
+2. **Siempre dicen adónde ir.** Cada objetivo nombra su lugar. No se pierde nada por explorar en otro orden.
+3. **Ninguna secundaria bloquea la historia** y ninguna caduca.
+4. **Dan experiencia.** La llave y el guantelete suben de nivel también con misiones, no solo peleando.
+5. **Cada secundaria cuenta algo.** Todas tocan una de dos preguntas: quién paga el costo del agua, y qué pasó con los Hacedores.
+
+## 2. Resumen
+
+| Misión | Tipo | Empieza | Termina | Recompensa |
+| --- | --- | --- | --- | --- |
+| [La noche de los faroles](#la-noche-de-los-faroles) | Principal | Vertedero alto | Tejados | Llave +3 |
+| [Una lince con prisa](#una-lince-con-prisa) | Principal | Callejón | Andén de carga | Guantelete +4 |
+| [Volver por alguien](#volver-por-alguien) | Principal | Cámara Hacedora | Abismo | Ambas armas +6 |
+| [Quién bebe el agua](#quién-bebe-el-agua) | Principal | Compuerta de servicio | La Linterna | Ambas armas +10 |
+| [Adónde iba la fila](#adónde-iba-la-fila) | Principal | Estación de reparto | La Linterna | Vínculo +3 |
+| [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
+| [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
+| [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
+| [Un vaso para Lía](#un-vaso-para-lía) | Secundaria | Plaza de Cogsend | Plaza de Cogsend | Llave +15, guantelete +10, vínculo +5 |
+| [Cuántos](#cuántos) | Secundaria | Archivo de turnos | Plaza de Cogsend | Ambas armas +12 |
+| [Voces de la fila](#voces-de-la-fila) | Secundaria | Pozo de evacuación | Capilla del Ascensor | Guantelete +15 |
+
+## 3. Misiones principales
+
+### La noche de los faroles
+
+*Prólogo.* Rook junta chatarra y vuelve al pueblo la noche de la fiesta.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Vertedero alto | Al empezar la partida |
+| 1. Abre paso en el Tragadero | Tragadero | Golpear el interruptor colgante |
+| 2. Cruza la plaza de Cogsend | Plaza de Cogsend | Ver el discurso de Aldric |
+| 3. Sube a los tejados | Tejados | Disparar al interruptor y llegar al mirador |
+
+### Una lince con prisa
+
+*Prólogo.* Miri choca con Rook y los drones deciden que también es su problema.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Callejón | Encontrarse con Miri |
+| 1. Protege a Miri mientras abre la compuerta | Mercado en fuga | Aguantar hasta que termine |
+| 2. Llega con Miri al Faro de Señal | Faro de Señal | Hablar en la pausa |
+| 3. Cruza el Andén de carga | Andén de carga | Pelear con GARM-7 hasta que se rompe el suelo |
+
+### Volver por alguien
+
+*Prólogo.* Rook podría irse. Sube de todas formas.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cámara Hacedora | Caer del Andén |
+| 1. Busca una salida de la Cámara Hacedora | Cámara Hacedora | Obtener el Impulso, despertar a Eco y encender el nodo |
+| 2. Sube por el Pozo de evacuación | Pozo de evacuación | Resolver los dos acertijos de luz |
+| 3. Derrota a GARM-7 | Andén en llamas | Vencer su última fase |
+| 4. Habla con Miri en el Abismo | Abismo | Cruzar y escucharla |
+
+### Quién bebe el agua
+
+*Capítulo 1.* Alguien desvía el agua de Cogsend. Miri quiere saber quién le paga.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Compuerta de servicio | Al bajar por el Abismo |
+| 1. Baja al Subsuelo y cruza el Canal negro | Canal negro, Esclusas, Campamento de la fila | Conocer a Tula |
+| 2. Abre paso por el Colector | Colector | **Subjefe:** la Estancada |
+| 3. Averigua a quién atrapó la Hilandera | Nido de cables | **Subjefe:** la Hilandera. Pip entrega el Golpe en picada |
+| 4. Entra a la Bodega de lo embargado | Bodega de lo embargado | Resistir tres oleadas |
+| 5. Enfrenta a Rattigan | Salón de los medidores | **Jefe** de tres fases. Da el Agarre de muro |
+| 6. Sube a La Linterna | Conducto alto, La Linterna | Trepar y reunirse con Barnaby |
+
+### Adónde iba la fila
+
+*Capítulo 1.* Corre en paralelo a la anterior. **No se resuelve en este capítulo:** termina con una pregunta mejor.
+
+| Objetivo | Lugar | Qué se descubre |
+| --- | --- | --- |
+| **Inicio** | Estación de reparto | Cuatro mil asientos frente a unos grifos |
+| 1. Sigue las marcas de nivel de la estación | Estación de reparto | El agua bajó con la misma curva que los informes de Miri |
+| 2. Busca el registro del Programa Ascenso | Archivo de turnos | 40.600 solicitudes, 212 cupos |
+| 3. Encuentra el ascensor norte | Capilla del Ascensor | «Ascender» era subir un piso, a esperar |
+| 4. Cuéntalo en La Linterna | La Linterna | Miri escribe la teoría A y la B. No escribe la C |
+
+## 4. Misiones secundarias
+
+### Tictac
+
+La da **Tula**. Rattigan embargó su reloj. No da la hora: lo quiere por el ruido.
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Campamento de la fila | Hablar con Tula |
+| 1. Encuentra el reloj de Tula | Bodega de lo embargado | Junto a la carga del lado oeste, pasado el vapor |
+| 2. Devuélvele el reloj a Tula | Campamento de la fila | Hablar con Tula |
+
+### Plaga en las tuberías
+
+La da **Moss**. Los Lodos se comen las tuberías del campamento.
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Campamento de la fila | Hablar con Moss |
+| 1. Revienta ocho Lodos | Compuerta de servicio, Canal negro, Esclusas, Encrucijada | Cuentan los vencidos desde el principio. Las crías no |
+| 2. Avísale a Moss | Campamento de la fila | Hablar con Moss |
+
+### Correo atrasado
+
+La da **Pip**. Perdió tres cartas huyendo de la Hilandera. Una es de su hermana Nela.
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Nido de cables | Rescatar a Pip |
+| 1. Carta perdida entre las esclusas | Esclusas | Abajo, en la esquina este |
+| 2. Carta perdida entre los hilos | Túnel de hilos | En el suelo, junto a la salida oeste |
+| 3. Carta sobre un puesto del mercado | Mercado en fuga | Sobre el tercer toldo. Se llega volviendo a Cogsend |
+| 4. Entrégale las tres cartas a Pip | Nido de cables o La Linterna | Pip se muda a La Linterna al final del capítulo |
+
+### Un vaso para Lía
+
+La da **Lía**, después de que cortan el agua. Es la secundaria que más recorre el mapa.
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Plaza de Cogsend | Hablar con Lía después de abrir el atajo del Pozo seco |
+| 1. Encuentra un filtro que sirva | Bodega de lo embargado | En el altillo: se sube con el vapor |
+| 2. Llévale el filtro a Tula | Campamento de la fila | Tula destila el agua |
+| 3. Llévale el agua a Lía | Plaza de Cogsend | Hablar con Lía |
+
+### Cuántos
+
+Nace de un papel. **Olmo** lleva treinta años diciendo «todos».
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Archivo de turnos | Leer el registro del Programa Ascenso |
+| 1. Pregúntale a Olmo cuántos ascendieron | Plaza de Cogsend | Entrega su farol |
+| 2. Deja su farol junto al ascensor | Capilla del Ascensor | Examinar el altar |
+| 3. Vuelve a hablar con Olmo | Plaza de Cogsend | Hablar con Olmo |
+
+### Voces de la fila
+
+La da **Eco**, sin decirlo: quiere recordar.
+
+| Objetivo | Lugar | Detalle |
+| --- | --- | --- |
+| **Inicio** | Pozo de evacuación | Al entrar por primera vez |
+| 1. Grabación en la Cámara Hacedora | Cámara Hacedora | Terminal antes de la salida. Opcional en el prólogo: se puede volver |
+| 2. Grabación en el Pozo de evacuación | Pozo de evacuación | Terminal al pie del pozo |
+| 3. Grabación en la estación | Estación de reparto | Suena al pasar |
+| 4. Registro en el archivo | Archivo de turnos | Suena al pasar |
+| 5. Voz del ascensor | Capilla del Ascensor | Parte de la historia |
+
+## 5. Lo que viene *(propuesta)*
+
+Todavía no está en el juego. Se ajusta al construir cada capítulo.
+
+| Capítulo | Principales | Secundarias posibles |
+| --- | --- | --- |
+| 2. Yermo de Vidrio | Cruzar el Yermo; por qué la arena es de vidrio | La caravana perdida; un espejo para Tula |
+| 3. Ocho complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
+| 4. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
+| 5. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
+| 6. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
+
+## 6. Cómo sumar una misión
+
+1. Se describe en `src/data/quests.ts`: qué hecho la inicia y qué hecho cumple cada paso.
+2. Los hechos posibles son un suceso (`C1-camp`), un objeto (`item.clock`), enemigos vencidos (`kill.blob.8`) u objetos de una serie (`count.letter.3`).
+3. Sus textos van en `src/i18n/notebook.ts`, en ambos idiomas.
+4. Si alguien la entrega o la recibe, su conversación se agrega en `after`, dentro de la sala.
+5. Se documenta aquí. `npm run docs` avisa si falta.

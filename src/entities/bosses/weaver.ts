@@ -8,7 +8,7 @@ import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 34;
+const HP = 40;
 /** Disparos que aguanta el cable. */
 const WIRE_HP = 5;
 const PERCH_ROW = 8.5;

@@ -19,7 +19,7 @@ export const CHAPTER_1: Record<string, Step[]> = {
         { text: 'C1-03.7b', flag: 'nela.honest', reply: say('pip', 'C1-03.8b') },
       ],
     },
-    ...say('pip', 'C1-03.9'),
+    ...say('pip', 'C1-03.9', 'C1-03.11'),
   ],
   'C1-03-again': say('pip', 'C1-03.10'),
   'C1-04-valves': [...say('miri', 'C1-04.1'), ...say('rook', 'C1-04.2')],
@@ -29,7 +29,8 @@ export const CHAPTER_1: Record<string, Step[]> = {
   ],
   'C1-04-half': [...say('rattigan', 'C1-04.10'), ...say('miri', 'C1-04.11')],
   'C1-04-end': [
-    ...say('rattigan', 'C1-04.12'), ...say('miri', 'C1-04.13'), ...say('rattigan', 'C1-04.14', 'C1-04.15'), ...say('rook', 'C1-04.16'), ...say('rattigan', 'C1-04.17'),
+    ...say('rattigan', 'C1-04.12'), ...say('miri', 'C1-04.13'), ...say('rattigan', 'C1-04.14', 'C1-04.15'),
+    ...say('rook', 'C1-04.19'), ...say('rattigan', 'C1-04.20', 'C1-04.21'), ...say('rook', 'C1-04.16'), ...say('rattigan', 'C1-04.17'),
   ],
   'C1-04-after': say('rattigan', 'C1-04.18'),
   'C1-07-well': say('rook', 'C1-07.1'),

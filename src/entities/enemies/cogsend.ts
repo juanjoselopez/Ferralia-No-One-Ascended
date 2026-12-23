@@ -119,7 +119,7 @@ export class ShieldDrone extends Enemy {
   override takeHit(hit: Hit): HitResult {
     const fromFront = Math.sign(hit.x - this.x) === this.facing;
     const fromAbove = hit.y < this.body.y - 4;
-    if (fromFront && !fromAbove && this.stunned <= 200) {
+    if (!hit.heavy && fromFront && !fromAbove && this.stunned <= 200) {
       this.body.setVelocityX(-this.facing * 70);
       this.stunned = 90;
       return 'blocked';

@@ -2,9 +2,29 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en adelante se afinará al construir cada zona.
+Primera versión completa: el prólogo y el capítulo 1 ya están en el juego; del capítulo 2 en adelante se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 1 a 6. Al construir cada uno hay que darle líneas, memorias y poderes. También hay que ajustar C1-06, porque Miri ya reveló su apellido y los cinco años en P-12.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 2 a 6. Al construir cada uno hay que darle líneas, memorias y poderes.
+
+### La escalera de la duda
+
+El título dice «Nadie ascendió», pero nadie en la historia puede saberlo hasta el capítulo 5. Cada pista se puede explicar de otra manera, y los personajes la explican.
+
+| Momento | Lo que se ve | Lo que prefieren creer |
+| --- | --- | --- |
+| Mural (P-01) | No se llevaron nada | Es raro, nada más |
+| Diario (P-04) | Racionaban agua | Fue antes de arreglarlo |
+| Cámara (P-10) | Figuras en fila | La fila para subir |
+| Abismo (P-12) | Miri no logra decir cuándo ascendieron | «Antes» |
+| Reglas de nivel (C1-02D) | La misma curva que los informes de Vantorre | Ascendieron el día en que se acabó |
+| Programa Ascenso (C1-02D) | ¡Hubo un ascenso! Con números | Serían varios viajes |
+| Archivo (C1-02E) | 212 cupos, 40.600 solicitudes | Habría otras estaciones |
+| Ascensor (C1-03A) | Subía un piso | Esperar no es fracasar |
+| Teorías (C1-06) | Miri no escribe la C | Se niega a escribirla |
+| Capítulos 2 a 4 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
+| SIBYL (C5-05) | Nadie ascendió | — |
+
+**Regla:** ningún personaje saca la conclusión completa antes del capítulo 5. Quien duda, duda por partes.
 
 ### Cómo leerlo
 
@@ -60,11 +80,11 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Los Hacedores. Humanos, les decían. Construyeron todo lo que yo desarmo.
 
-**ROOK:** Dicen que su mundo se moría, que lo arreglaron y subieron al cielo.
+**ROOK:** Su mundo se moría, lo arreglaron y subieron al cielo. Eso se aprende antes que caminar.
 
-**ROOK:** A eso le llaman ascender. Nadie los vio volver.
+**ROOK:** A eso le llaman ascender. Nunca me pareció raro.
 
-**ROOK:** Dejaron todo tirado, eso sí.
+**ROOK:** Raro es que no se llevaran nada.
 
 ### P-02 · Tragadero
 
@@ -94,7 +114,7 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **OLMO:** Salvaron su mundo y dejaron el cuerpo atrás. Si tenemos fe, nos salvarán a nosotros.
 
-**OLMO:** Enciendan su farol, para que nos encuentren cuando vuelvan.
+**OLMO:** Enciende tu farol, para que nos encuentren cuando vuelvan.
 
 *Una viajera, junto a la fuente seca:*
 
@@ -127,7 +147,9 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **LÍA:** ¿Y por qué huele tan mal?
 
-*Nadie le responde.*
+**LÍA:** ¿Y por qué los Hacedores no se llevaron sus cosas?
+
+**ROOK:** Viajarían con poco.
 
 ### P-04 · Pozo seco *(opcional)*
 
@@ -148,6 +170,12 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 **BARNABY:** Que tengas buena noche, Rook. Enciende algo.
 
 > **Reliquia Hacedora 1.** *«Día 212. Hoy racionaron el agua. Dicen que es temporal.»*
+
+*Al leerla:*
+
+**ROOK:** Letra de Hacedor. ¿Ellos racionaban?
+
+**ROOK:** Habrá sido antes de arreglarlo todo.
 
 ### P-05 · Tejados
 
@@ -232,7 +260,7 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Al menos tienes puerta.
 
-**MIRI:** *(se ríe, sin querer)* Eres horrible consolando.
+**MIRI:** …Eres horrible consolando. *(Se ríe sin querer.)*
 
 - ▸ «No estaba consolando.»
   - **MIRI:** Eso lo explica.
@@ -269,7 +297,9 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 *Al examinar la pared:*
 
-**ROOK:** Las mismas figuras. Pero no suben. Hacen fila.
+**ROOK:** Las mismas figuras. Pero aquí hacen fila.
+
+**ROOK:** La fila para subir, será.
 
 *El guantelete vibra y se ilumina. Una voz gastada sale de la pared.*
 
@@ -311,11 +341,19 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 > **Memoria 1, una mujer:** «Día 340. Medio litro por persona. La fila ya no cabe en el andén.»
 
-**ROOK:** Medio litro. En la plaza dan más o menos lo mismo.
+**ROOK:** ¿Medio litro? Si los Hacedores lo tenían todo.
+
+**ECO:** Fecha del registro: correcta. La revisé nueve veces.
+
+**ROOK:** Entonces fue al principio. Antes de que lo arreglaran.
 
 > **Memoria 2, un hombre:** «Nos dicen que arriba hay lugar para todos. Nadie ha bajado a confirmarlo.»
 
-**ROOK:** Eso no suena a subir al cielo.
+**ROOK:** Normal. Nadie baja del cielo a saludar.
+
+**ECO:** ¿Eso es un dato o una esperanza?
+
+**ROOK:** …Es lo que cuentan.
 
 ### P-10B · Pozo de evacuación
 
@@ -336,6 +374,10 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 **ROOK:** El perro grande.
 
 **ECO:** Unidad GARM. Antes no cazaba. Antes cuidaba.
+
+**ROOK:** ¿Y volvió?
+
+**ECO:** El registro termina esa noche.
 
 *Rook sale por el mismo boquete por donde cayó.*
 
@@ -377,13 +419,19 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **MIRI:** Estuviste mucho rato ahí abajo. ¿Qué viste?
 
-**ROOK:** La gente del mural. Pero no subía. Hacía fila.
+**ROOK:** La gente del mural. Pero haciendo fila.
 
 **ROOK:** Esperaban agua. Medio litro por persona.
 
-**MIRI:** A mí me enseñaron que salvaron su mundo y ascendieron.
+**MIRI:** No puede ser. Ellos lo resolvieron. Ascendieron.
 
-**ECO:** Destino final de la fila: sin datos. Lo siento.
+**ROOK:** Habrá sido antes.
+
+**MIRI:** Claro. Antes. …¿Cuánto antes?
+
+**ECO:** Fecha del ascenso: sin datos. Destino de la fila: sin datos. Lo siento.
+
+**MIRI:** Mi familia paga los libros que lo cuentan. Nunca pregunté quién los escribe.
 
 *Miri respira hondo.*
 
@@ -456,9 +504,9 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **TASADOR:** ¿Y quien la acompaña?
 
-**VARRO:** Eso es lo que me preocupa. Algo despertó bajo el andén, y recuerda.
+**VARRO:** Eso es lo que me preocupa. Algo despertó bajo el andén, y habla.
 
-**VARRO:** Si alguien averigua cómo terminaron los Hacedores, la cuenta no cierra.
+**VARRO:** Que Olmo predique más fuerte. Mientras miren al cielo, nadie mira la llave.
 
 *Dibuja cuatro rayas de tiza en la pared. Las cruza con una quinta.*
 
@@ -467,6 +515,8 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 ## Capítulo 1. Lo que corre abajo
 
 *El Subsuelo: túneles bajo Cogsend. Miri viaja con Rook. Se recorre de este a oeste y termina justo debajo del Pozo seco.*
+
+**Dos hilos a la vez.** El agua: quién la desvía. La fila: qué les pasó de verdad a los Hacedores. El segundo no se resuelve aquí; solo se vuelve más difícil de creer.
 
 ### C1-01 · Compuerta de servicio
 
@@ -496,7 +546,74 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** No toques el agua. Lo digo por experiencia.
 
-### C1-02A · Colector
+### C1-02A · Esclusas
+
+*Compuertas para barcos que ya no existen. Una balsa va y viene sola.*
+
+**MIRI:** Esto son esclusas. Por aquí subían barcos.
+
+**ROOK:** ¿Barcos? ¿Con qué agua?
+
+**MIRI:** Con la que dice el mapa.
+
+**ECO:** Aviso: salidas de vapor a presión. Sostienen a una persona de peso medio.
+
+**ROOK:** ¿Y a una que carga chatarra?
+
+**ECO:** Con entusiasmo.
+
+### C1-02B · Campamento de la fila
+
+*Faroles, mantas y una olla. Una liebre anciana levanta un cucharón como si fuera un arma.*
+
+**MIRI:** ¿Huele a… sopa?
+
+**TULA:** Alto ahí. ¿Vienen a cobrar?
+
+**ROOK:** Vengo a pasar.
+
+**TULA:** Entonces pasen. Aquí solo mordemos a los de la tiza.
+
+**MIRI:** ¿Cuánta gente vive aquí abajo?
+
+**TULA:** Treinta y una personas. Antes subíamos a la fila. Un día no alcanzó, y alguien tenía que dejar de subir.
+
+**MIRI:** Eso no sale en ningún informe.
+
+**TULA:** Los informes los hacen arriba, hija.
+
+**TULA:** Cuidado hacia el oeste. En el Colector hay algo que crece con todo lo que botan.
+
+*Más tarde, junto a la estufa. Rook se arrodilla; Miri se sienta en el suelo.*
+
+**MIRI:** ¿Podemos parar un minuto? Ya no siento los pies.
+
+**ROOK:** Un minuto.
+
+**MIRI:** Nunca había dormido en el suelo.
+
+**ROOK:** Todavía no has dormido en el suelo.
+
+**MIRI:** Estoy practicando.
+
+**MIRI:** Rook. ¿Tú crees en el ascenso? De verdad.
+
+- ▸ «Nunca me hizo falta pensarlo.»
+  - **MIRI:** Qué envidia. A mí me lo preguntaban en los exámenes.
+- ▸ «Esta mañana creía.» **[Vínculo +3]**
+  - **MIRI:** Yo también. Esta mañana.
+
+**MIRI:** Mi madre me lo contaba antes de dormir. Decía que, cuando algo se acaba, alguien ya encontró la salida.
+
+**ROOK:** Buen cuento.
+
+**MIRI:** No es un cuento.
+
+**ROOK:** …No. Perdón.
+
+**MIRI:** Ya pasó el minuto.
+
+### C1-02C · Colector
 
 *El charco abre tres ojos.*
 
@@ -521,6 +638,116 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 **ECO:** Túnel inundado. Lleva a un lugar que no puedo nombrar.
 
 **ROOK:** Y yo no puedo respirar ahí. Todavía.
+
+### C1-02D · Estación de reparto
+
+*Una estación de los Hacedores. Bancas en filas, todas hacia la misma pared.*
+
+**MIRI:** Esto no lo hizo Rattigan. Es de ellos.
+
+**ROOK:** Bancas. Muchas bancas.
+
+**ECO:** Estación de reparto. Capacidad: cuatro mil personas por turno.
+
+**MIRI:** ¿Reparto de qué?
+
+**ECO:** Sin datos. Las bancas miran hacia los grifos.
+
+*Primera regla de nivel:*
+
+**ROOK:** Una regla de nivel. Tiene fechas.
+
+**MIRI:** Día 1, arriba de todo. Día 90, a la altura de tu hombro.
+
+**ROOK:** Sigue hacia allá.
+
+*Segunda regla:*
+
+**ROOK:** Día 212. A la altura de la rodilla.
+
+**MIRI:** Rook. Yo conozco esta curva.
+
+**MIRI:** Es la de los informes de mi padre. Otra escala, la misma forma.
+
+**ROOK:** Casualidad.
+
+**MIRI:** ¿Lo crees?
+
+**ROOK:** No. Pero suena mejor.
+
+*Un terminal se enciende al pasar:*
+
+**GRABACIÓN:** «Programa Ascenso. Presenten su número. Del uno al doscientos doce, ascensor norte.»
+
+**MIRI:** ¡Rook! ¡Hubo un ascenso! ¡Está grabado!
+
+**ROOK:** Del uno al doscientos doce.
+
+**MIRI:** ¿Y qué tiene eso?
+
+**ROOK:** Que aquí hay cuatro mil asientos.
+
+**MIRI:** …Serían varios viajes.
+
+*Tercera regla, al fondo:*
+
+**ROOK:** Día 340. Casi en el suelo.
+
+**MIRI:** ¿Y después?
+
+**ROOK:** Después no hay más regla.
+
+**MIRI:** Quizás ya no la necesitaron. Quizás ascendieron ese día.
+
+**ROOK:** Quizás.
+
+**MIRI:** Dilo con más ganas.
+
+**ROOK:** Quizás.
+
+### C1-02E · Archivo de turnos
+
+**MIRI:** Un archivo. Un archivo entero. Déjame vivir aquí.
+
+**ROOK:** No toques nada.
+
+**MIRI:** Ya toqué todo.
+
+*Entre los archivadores:*
+
+**ECO:** Programa Ascenso. Solicitudes: cuarenta mil seiscientas. Cupos: doscientos doce.
+
+**MIRI:** ¿Y el resto?
+
+**ECO:** Estado del resto: «en fila».
+
+**ROOK:** Eso no lo pintan en los murales.
+
+**MIRI:** Habría otras estaciones. Otras ciudades. Esto es un solo papel.
+
+**ROOK:** Puede ser.
+
+**MIRI:** No me des la razón así.
+
+**ROOK:** ¿Así cómo?
+
+**MIRI:** Como quien tapa a alguien con una manta.
+
+### C1-02F · Túnel de hilos
+
+*Cable tejido de pared a pared. Bultos con orejas cuelgan del techo.*
+
+**MIRI:** Es cable. Tejido. ¿Quién teje con cable?
+
+**ROOK:** Algo con mucho tiempo libre.
+
+*Más adelante, en el suelo:*
+
+**ROOK:** Un morral de correo. Todavía está tibio.
+
+**MIRI:** Entonces su dueño también.
+
+**ROOK:** Apuremos el paso.
 
 ### C1-03 · Nido de cables
 
@@ -551,11 +778,66 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **PIP:** Toma, mi punzón de correo. Abre buzones, candados y cabezas duras. Se usa cayendo.
 
+**PIP:** Se me cayeron tres cartas huyendo de ella. Si las ves, son mías. Bueno, de alguien.
+
 > **Nueva habilidad: Golpe en picada.**
 
 *Si se le habla de nuevo:*
 
 **PIP:** Las boyas aguantan el golpe y te devuelven arriba. Así cruzo yo. Casi siempre.
+
+### C1-03A · Capilla del Ascensor
+
+*Decenas de farolitos alrededor de una puerta de metal. Encima, el mural de siempre: figuras que suben hacia una luz.*
+
+**MIRI:** Faroles. Alguien baja a rezar aquí.
+
+**ROOK:** Le rezan a un ascensor.
+
+**MIRI:** Rook, lee el letrero.
+
+**ROOK:** «Ascensor norte. Programa Ascenso».
+
+**MIRI:** Es aquí. Subieron por aquí.
+
+**MIRI:** Mi madre tenía un dibujo igual. La luz, la puerta, la gente de la mano.
+
+**ROOK:** Eco, ¿adónde lleva?
+
+**ECO:** Hay dos botones: cero y uno.
+
+**MIRI:** ¿Y el uno qué es?
+
+**ECO:** La superficie. Un piso más arriba.
+
+**MIRI:** …Un piso.
+
+*Silencio. Una luz parpadea en la cabina.*
+
+**ECO:** Queda una voz en la cabina.
+
+**GRABACIÓN:** «Subí con los primeros. Arriba no hay nada todavía, pero dicen que ya viene. Volví por mi hermana. La puerta solo abre para los que suben.»
+
+**MIRI:** No dice que no llegaran.
+
+**ROOK:** No.
+
+**MIRI:** Dice que esperaban. Uno puede esperar, y que algo llegue.
+
+**ROOK:** Miri.
+
+**MIRI:** No lo digas. Tú no crees en nada: si lo dices tú, va a sonar cierto.
+
+- ▸ «No sé qué pasó. Quiero saberlo.» **[Vínculo +4]**
+  - **MIRI:** …Sí. Eso también lo quiero yo.
+- ▸ «Dejaron gente abajo.»
+  - **MIRI:** Ya sé. Sé restar, Rook.
+
+**MIRI:** Dame un momento. Después seguimos con el agua. Esa sí sé de dónde sale.
+
+*Si se examina el altar:*
+
+**ROOK:** Farolitos. Alguien los repone cada semana.
 
 ### C1-04 · Salón de los medidores
 
@@ -564,6 +846,28 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 **MIRI:** Estas válvulas no están rotas. Alguien las cerró con llave.
 
 **ROOK:** Barnaby lleva un año revisando la bomba. Nunca fue la bomba.
+
+*En la Bodega de lo embargado:*
+
+**MIRI:** Ollas. Relojes. ¿Embargó una cuna?
+
+**ROOK:** Embarga todo lo que se deja cargar.
+
+**MIRI:** Cada cosa tiene un número de casa.
+
+*Las compuertas caen. Una voz sale de los tubos.*
+
+**RATTIGAN:** ¡Que nadie toque el inventario!
+
+**MIRI:** ¿De dónde sale esa voz?
+
+**ROOK:** De todas partes. Atrás.
+
+*Después de tres oleadas:*
+
+**MIRI:** Si todo tiene número, se puede devolver.
+
+**ROOK:** Primero, el dueño del inventario.
 
 *Un salón hecho de medidores de agua robados.*
 
@@ -581,13 +885,21 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Menos de lo que te va a costar.
 
-> **RATTIGAN** · *Rey de lo embargado*
+> **RATTIGAN** · *Rey de lo embargado* · **Fase 1: la máquina**
 
-*A media vida, su máquina cierra la coraza:*
+*A media vida, la máquina cierra la coraza. **Fase 2: la coraza.***
 
 **RATTIGAN:** ¡Ciento doce casas! ¡Ciento doce medidores! ¡Rompe eso, si puedes!
 
 **MIRI:** ¡Esa coraza funciona con corriente! ¡Eco, haz lo tuyo!
+
+*La máquina revienta. Rattigan sale rodando y se pone de pie. **Fase 3: sin máquina.***
+
+**RATTIGAN:** ¡Mi máquina! ¡Cuatro años de cuotas!
+
+**MIRI:** Se acabó. Abre las válvulas.
+
+**RATTIGAN:** ¿Creen que la máquina es el rey? ¡Yo nací en estas tuberías!
 
 *Al vencerlo:*
 
@@ -598,6 +910,12 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 **RATTIGAN:** A los complejos. A los ocho. Tienen sed, niña. Más que tu pueblo.
 
 **RATTIGAN:** Cuando yo llegué, este túnel iba lleno hasta el techo. Ahora robo lo que queda en el fondo.
+
+**ROOK:** ¿Has oído las voces de la estación?
+
+**RATTIGAN:** Todas las noches. Piden agua. Por eso puse mi salón lejos.
+
+**RATTIGAN:** El predicador dice que ascendieron. Yo digo que nadie deja tantos baldes si sabe adónde va.
 
 **ROOK:** Abre las válvulas.
 
@@ -652,6 +970,22 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **MIRI:** …¿Eso es un sí? Eco, ¿eso fue un sí?
 
+*Un rato después. Miri tiene una hoja llena de tachones. Barnaby escucha desde la escalera.*
+
+**MIRI:** Hice una lista. Teoría A: ascendieron todos, y nosotros vimos una mala semana.
+
+**MIRI:** Teoría B: ascendieron doscientos doce.
+
+**ROOK:** ¿Y la C?
+
+**MIRI:** La C no la escribo. Todavía no.
+
+**BARNABY:** Hay preguntas que llevan mucho tiempo bien cerradas, niña.
+
+**MIRI:** Eso mismo dijo mi padre. Y cerró con llave.
+
+**BARNABY:** …Voy a calentar agua.
+
 *Desde aquí Miri se queda en la Linterna y Rook explora con Eco.*
 
 ### C1-07 · Volver sobre los pasos *(opcional)*
@@ -700,9 +1034,137 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Afuera empieza el Yermo. Cuando Miri termine la radio, cruzamos.
 
-*Reliquia 2, en las Tuberías mayores:*
+### C1-08 · Misiones secundarias
 
-> «Si el nivel baja de esta marca, avisar. Si nadie responde, avisar igual.»
+*Objetivos y lugares en [MISIONES.md](MISIONES.md).*
+
+**Tictac**
+
+**TULA:** Rattigan embargó mi reloj. No da la hora desde hace veinte años.
+
+**ROOK:** ¿Y para qué lo quieres?
+
+**TULA:** Por el ruido. Mi marido le daba cuerda todas las noches. Si lo ves en su bodega…
+
+**ROOK:** Voy a mirar.
+
+*Si se insiste:* **TULA:** Tictac. Eso es todo lo que pido.
+
+*Al devolver el reloj:*
+
+**TULA:** …Tictac. ¿Lo oyes?
+
+**ROOK:** No funciona.
+
+**TULA:** Tú no lo oyes. Yo sí.
+
+**TULA:** Le pegas a esa llave como quien pide permiso. Mi marido era herrero. Mira: así.
+
+*Después:* **TULA:** Duermo mejor. Dicen que roncar es de la edad. Mentira: es de la paz.
+
+**Plaga en las tuberías**
+
+**MOSS:** ¡Oye! Los lodos se comen nuestras tuberías. Si revientas ocho, te muestro mi colección.
+
+**ROOK:** ¿De qué?
+
+**MOSS:** De tuercas. Obvio.
+
+*Mientras tanto:* **MOSS:** Ocho. Yo cuento desde aquí. Tengo buen oído.
+
+*Al cumplir:*
+
+**MOSS:** ¡Ocho! Los oí reventar uno por uno. Toma mi mejor tuerca.
+
+**MOSS:** No. La segunda mejor.
+
+**ROOK:** Es un honor.
+
+*Después:*
+
+**MOSS:** La abuela Tula dice que los Hacedores vivían arriba, al sol. ¿Entonces por qué todas sus camas están abajo?
+
+**ROOK:** …No lo sé.
+
+**Correo atrasado**
+
+**PIP:** ¡Las tres! ¿Leíste alguna?
+
+**ROOK:** Una venía con el sobre roto.
+
+**PIP:** Esa es para mí. Es de Nela. Es vieja, pero es de ella.
+
+**PIP:** «Si una semana no escribo, no es que no quiera.» …Qué cosa más rara de escribir.
+
+**ROOK:** Guárdala bien.
+
+*Después:* **PIP:** Ya repartí las otras dos. En la casa 40 me dieron un pan. ¡Un pan entero!
+
+**Un vaso para Lía**
+
+*Tula, con el filtro:*
+
+**TULA:** Con ese filtro mi alambique deja el agua como lluvia. Toma, un frasco. ¿Para quién es?
+
+**ROOK:** Una niña que tose.
+
+**TULA:** Entonces llévate el grande.
+
+*Lía, con el agua:*
+
+**LÍA:** ¿Es de la buena? *glup* ¡No sabe a moneda!
+
+**ROOK:** Guarda un poco para tu abuela.
+
+**LÍA:** Ya le guardé la mitad. ¿Tú crees que los Hacedores compartían?
+
+**ROOK:** Algunos volvían por los demás.
+
+*Después:* **LÍA:** Hoy tosí solo cuatro veces. Las conté.
+
+**Cuántos**
+
+**ROOK:** Predicador. ¿Cuántos ascendieron?
+
+**OLMO:** Todos, criatura.
+
+**ROOK:** Encontré una lista. Dice doscientos doce.
+
+**OLMO:** …¿Dónde?
+
+**ROOK:** Debajo de esta plaza.
+
+**OLMO:** Treinta años diciendo «todos». Nadie me había preguntado «cuántos».
+
+**OLMO:** Llévate mi farol. Si hay un lugar donde esperaron, que alguien les encienda una luz.
+
+*En la Capilla del Ascensor:*
+
+**ROOK:** De parte de Olmo. Para quienes esperaron.
+
+**ECO:** Encendido. Lo guardo en la memoria.
+
+**ROOK:** El farol de Olmo sigue encendido.
+
+*De vuelta en la plaza:*
+
+**OLMO:** Hoy prediqué menos y escuché más. Vino poca gente. Se quedó más rato.
+
+**Voces de la fila**
+
+*Tras la última grabación:*
+
+**ECO:** Tengo seis voces. Ninguna se despide.
+
+**ROOK:** ¿Y eso qué significa?
+
+**ECO:** Quien sube al cielo se despide. Supongo. No tengo datos del cielo.
+
+### Reliquias
+
+> **2. Instrucción de turno.** «Si el nivel baja de esta marca, avisar. Si nadie responde, avisar igual.»
+
+> **3. Ficha de turno.** «Número 40.600. Conserve esta ficha. No se entregan duplicados.»
 
 ---
 
@@ -1212,9 +1674,13 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **SIBYL:** SIBYL. Me construyeron para advertir. Fui excelente en eso. No sirvió de nada.
 
-**ROOK:** Los Hacedores lograron salir. Superaron la crisis. Ascendieron.
+**ROOK:** Algunos lograron salir. Vi la lista. Doscientos doce.
 
 *Pausa larga.*
+
+**SIBYL:** Los doscientos doce esperaron arriba. Nadie fue a buscarlos.
+
+**ROOK:** En mi pueblo dicen que ascendieron.
 
 **SIBYL:** ¿Eso cuentan?
 

@@ -1,4 +1,5 @@
 /** Arranque: crea el juego, carga el arte y ajusta el lienzo a la ventana. */
+import { QUESTS } from './data/quests';
 import { ROOMS } from './data/rooms';
 import * as Phaser from 'phaser';
 import { audio } from './audio/engine';
@@ -62,4 +63,4 @@ for (const gesture of ['keydown', 'pointerdown'] as const) addEventListener(gest
 mountTouchControls();
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, input, rooms: ROOMS } });
+if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, input, rooms: ROOMS, quests: QUESTS } });

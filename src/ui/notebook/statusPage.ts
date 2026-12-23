@@ -1,0 +1,69 @@
+/** Página de estado: Rook, su vida, el nivel de sus armas y los totales de la partida. */
+import type * as Phaser from 'phaser';
+import { COLOR } from '../../config/display';
+import { ATLAS } from '../../core/assets';
+import { playlog } from '../../core/playlog';
+import { GEARS_PER_LIFE, state } from '../../core/state';
+import { BIOMES, secretsOf } from '../../data/biomes';
+import { QUESTS } from '../../data/quests';
+import { getRoom } from '../../data/rooms';
+import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
+import { t } from '../../i18n';
+import { questStatus } from '../../systems/progress';
+import { bigTitle, label } from '../widgets';
+
+const LEFT = 34;
+const RIGHT = 140;
+const BAR_W = 200;
+
+export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObjects.GameObject[] {
+  const { hp, maxHp, kills } = state.data;
+  const g = scene.add.graphics().fillStyle(0x35264e).fillRect(LEFT, 52, 88, 88).fillStyle(COLOR.gold).fillRect(LEFT, 140, 88, 2);
+  const name = bigTitle(scene, 46, t('who.rook'), 2);
+  name.x = RIGHT;
+  // La vida y los engranajes se leen como en la partida: tuercas llenas o vacías.
+  const pips = (x: number, y: number, full: number, total: number, color: number) => {
+    for (let i = 0; i < total; i++) g.fillStyle(i < full ? color : 0x4a3a54).fillRect(x + i * 14, y, 10, 10);
+  };
+  pips(RIGHT + 110, 111, hp, maxHp, COLOR.red);
+  pips(RIGHT + 110, 133, state.gears % GEARS_PER_LIFE, GEARS_PER_LIFE, COLOR.gold);
+  const weapons = (Object.keys(WEAPONS) as WeaponId[]).flatMap((id, i) => drawWeapon(scene, g, id, 168 + i * 50));
+  const secrets = BIOMES.map((biome) => secretsOf(biome, state.data.pickups)).reduce((sum, item) => ({ found: sum.found + item.found, total: sum.total + item.total }), { found: 0, total: 0 });
+  const known = QUESTS.filter((quest) => questStatus(quest) !== 'hidden');
+  const rows: [string, string][] = [
+    [t('status.kills'), String(Object.values(kills).reduce((sum, n) => sum + n, 0))],
+    [t('status.quests'), `${known.filter((quest) => questStatus(quest) === 'done').length}/${known.length}`],
+    [t('status.secrets'), `${secrets.found}/${secrets.total}`],
+    [t('status.time'), playlog.clock()],
+  ];
+  return [
+    g, scene.add.image(LEFT + 44, 140, ATLAS, 'portrait/rook').setOrigin(0.5, 1), name,
+    label(scene, RIGHT, 84, t('status.sub'), COLOR.grey),
+    label(scene, RIGHT, 106, t('status.health'), COLOR.teal), label(scene, RIGHT, 128, t('ui.gears'), COLOR.teal),
+    label(scene, RIGHT + 260, 106, t('status.place'), COLOR.teal), label(scene, RIGHT + 260, 128, t(getRoom(room).name)),
+    ...weapons,
+    ...rows.flatMap(([key, value], i) => {
+      const x = LEFT + (i % 2) * 290;
+      const y = 272 + Math.floor(i / 2) * 22;
+      return [label(scene, x, y, key, COLOR.teal), label(scene, x + 200, y, value)];
+    }),
+  ];
+}
+
+function drawWeapon(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: WeaponId, y: number): Phaser.GameObjects.GameObject[] {
+  const weapon = WEAPONS[id];
+  const xp = state.data.xp[id];
+  const level = levelOf(id, xp);
+  const next = weapon.skills[level - 1];
+  const from = weapon.skills[level - 2]?.xp ?? 0;
+  const ratio = next ? (xp - from) / (next.xp - from) : 1;
+  const x = LEFT + 250;
+  g.fillStyle(COLOR.ink).fillRect(x - 2, y + 5, BAR_W + 4, 12).fillStyle(0x4a3a54).fillRect(x, y + 7, BAR_W, 8).fillStyle(COLOR.gold).fillRect(x, y + 7, Math.round(BAR_W * ratio), 8);
+  return [
+    scene.add.image(LEFT + 12, y + 14, ATLAS, weapon.frame).setScale(1.5),
+    label(scene, LEFT + 32, y, t(weapon.name)),
+    label(scene, LEFT + 32, y + 20, `${t('status.level')} ${level}/${weapon.skills.length + 1}`, COLOR.gold),
+    label(scene, x + BAR_W + 12, y, next ? `${xp}/${next.xp}` : String(xp)),
+    label(scene, x, y + 20, next ? `${t('status.next')}: ${t(next.name)}` : t('status.max'), COLOR.grey),
+  ];
+}

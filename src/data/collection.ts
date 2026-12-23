@@ -1,0 +1,34 @@
+/** Lo que se guarda en el cuaderno: objetos con historia, reliquias y grabaciones. */
+import type { TextKey } from '../i18n';
+
+export interface CollectionDef {
+  /** Identificador del objeto recogido o del suceso que lo registra. */
+  id: string;
+  kind: 'relic' | 'record' | 'item';
+  frame: string;
+  name: TextKey;
+  text: TextKey;
+}
+
+const record = (id: string, name: TextKey, text: TextKey): CollectionDef => ({ id, kind: 'record', frame: 'item/note/0', name, text });
+const relic = (id: string, name: TextKey, text: TextKey): CollectionDef => ({ id, kind: 'relic', frame: 'item/relic/0', name, text });
+
+export const COLLECTION: readonly CollectionDef[] = [
+  relic('relic.1', 'relic.1', 'P-04.6'),
+  relic('relic.2', 'relic.2', 'C1-relic.1'),
+  relic('relic.3', 'relic.3', 'C1-relic.2'),
+  record('P-10-memory-1', 'record.1', 'P-10.30'),
+  record('P-10-memory-2', 'record.2', 'P-10.32'),
+  record('P-10-memory-3', 'record.3', 'P-10.35'),
+  record('C1-memory-1', 'record.4', 'C1-memory-1.1'),
+  record('C1-memory-2', 'record.5', 'C1-memory-2.1'),
+  record('C1-memory-3', 'record.6', 'C1-memory-3.2'),
+  { id: 'letter.1', kind: 'item', frame: 'item/mail/0', name: 'letter.1', text: 'letter.1.text' },
+  { id: 'letter.2', kind: 'item', frame: 'item/mail/0', name: 'letter.2', text: 'letter.2.text' },
+  { id: 'letter.3', kind: 'item', frame: 'item/mail/0', name: 'letter.3', text: 'letter.3.text' },
+  { id: 'item.clock', kind: 'item', frame: 'item/clock/0', name: 'item.clock', text: 'item.clock.text' },
+  { id: 'item.filter', kind: 'item', frame: 'item/filter/0', name: 'item.filter', text: 'item.filter.text' },
+  { id: 'C1-olmo-doubt', kind: 'item', frame: 'item/lamp/0', name: 'item.lamp', text: 'item.lamp.text' },
+];
+
+export const collectionEntry = (id: string): CollectionDef | undefined => COLLECTION.find((entry) => entry.id === id);

@@ -2,7 +2,7 @@
  * Une teclado, control y botones táctiles en acciones.
  * Escucha al navegador directamente para no perder pulsaciones más cortas que un cuadro.
  */
-export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'attack' | 'shoot' | 'dash' | 'spark' | 'interact' | 'map' | 'pause';
+export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'attack' | 'shoot' | 'dash' | 'spark' | 'interact' | 'map' | 'notes' | 'pause';
 
 const KEYS: Record<string, Action[]> = {
   ArrowLeft: ['left'], KeyA: ['left'],
@@ -15,7 +15,7 @@ const KEYS: Record<string, Action[]> = {
   ShiftLeft: ['dash'], ShiftRight: ['dash'], KeyL: ['dash'],
   KeyV: ['spark'], KeyF: ['spark'],
   Enter: ['interact'], KeyE: ['interact'],
-  KeyM: ['map'], Escape: ['pause'], KeyP: ['pause'],
+  KeyM: ['map'], KeyI: ['notes'], Tab: ['notes'], Escape: ['pause'], KeyP: ['pause'],
 };
 
 /** Índices del mapeo estándar de controles. */

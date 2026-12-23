@@ -110,7 +110,9 @@ def draw_head(c, look, x, y, pose):
         c.part([poly((x - 9, y - 3), (x - 5, y - 10), (x + 4, y - 9.4), (x + 8.5, y - 4), (x + 3, y - 5.4), (x - 2, y - 2),
                      (x - 4, y + 5), (x - 9, y + 6))], look.hair, shade=1)
     draw_ear(c, look, x - 3.2, y - 7, 1, pose.ears)
-    if look.hat:
+    if look.hat == "crown":
+        c.part([poly((x - 7, y - 6), (x - 8, y - 14), (x - 4, y - 10), (x, y - 15), (x + 4, y - 10), (x + 8, y - 14), (x + 7, y - 6))], "#D8B048", shade=1)
+    elif look.hat:
         c.part([poly((x - 8, y - 6), (x - 6, y - 13), (x + 6, y - 13), (x + 7.5, y - 6))], look.hat)
         c.part([cap(x - 11, y - 5.6, x + 12, y - 5.6, 1.3)], look.hat, shade=1)
     if look.mask:
@@ -247,6 +249,21 @@ SLASH = [
     Pose(lean=.8, legs=((.75, .5), (-.65, .2)), arm=1.1, elbow=.1, tool=.9, flare=2.2),
     Pose(lean=.5, legs=((.6, .4), (-.5, .2)), arm=.5, elbow=.2, tool=.2, flare=1.2),
 ]
+SLASH2 = [   # Vuelta: la llave regresa de abajo hacia arriba.
+    Pose(lean=.5, legs=((.6, .4), (-.5, .2)), arm=.3, elbow=.3, tool=.1, flare=1),
+    Pose(lean=.9, legs=((.9, .6), (-.6, .2)), arm=1.3, elbow=.1, tool=1.5, flare=2.2),
+    Pose(lean=.5, legs=((.9, .6), (-.7, .2)), arm=2.5, elbow=.1, tool=2.8, flare=2.4),
+    Pose(lean=.2, legs=((.7, .4), (-.5, .2)), arm=3.0, elbow=.3, tool=3.4, flare=1),
+]
+SLASH3 = [   # Remate: carga sobre la cabeza y cae con todo el peso.
+    Pose(bob=-3, lean=-.6, legs=((.5, .9), (-.3, .6)), arm=3.7, elbow=.6, tool=4.3, back_arm=3.2, flare=-.4, ears=-.4),
+    Pose(bob=-2, lean=.4, legs=((1.0, .8), (-.6, .3)), arm=2.4, elbow=.1, tool=2.4, back_arm=2.2, flare=2),
+    Pose(bob=2, lean=1.2, legs=((1.1, .9), (-.9, .3)), arm=1.0, elbow=0, tool=.9, back_arm=1.0, flare=3.4),
+    Pose(bob=3, lean=1.1, legs=((1.1, 1.0), (-.9, .4)), arm=.7, elbow=.1, tool=.6, back_arm=.8, flare=2.6),
+]
+SPIN = [Pose(bob=-3, lean=l, legs=((1.1, 1.8), (.7, 1.6)), arm=a, elbow=.1, tool=a, back_arm=a + 3, tail=t, flare=2.5) for l, a, t in ((.9, 1.5, .8), (-.2, 3.1, -.6), (-.9, 4.6, -1), (.2, 0, .9))]
+THRUST = [Pose(bob=2, lean=1.6, legs=((1.1, .6), (-1.2, .3)), arm=1.55, elbow=0, tool=1.57, back_arm=-1.4, tail=.8, flare=4, glow=True, ears=1.2)]
+CLIMB = [Pose(bob=-1, lean=-.4, legs=((.9, 1.5), (.5, 1.1)), arm=2.5, elbow=.2, back_arm=1.7, tail=-.8, flare=1.4)]
 UPSLASH = [
     Pose(bob=1.5, legs=((.3, .5), (-.3, .4)), arm=.8, elbow=.4, tool=1.2),
     Pose(bob=-.5, legs=((.2, .1), (-.3, .1)), arm=2.6, elbow=.2, tool=2.8, flare=1),
@@ -277,9 +294,11 @@ LOOKS = {
     "neighbor": Look("#A88A78", "#D8C0A8", "#7A6A9A", ears="long", muzzle=2.4, coat_len=11, eye="#4A3050"),
     "worker": Look("#7A6458", "#B8A088", "#4A6A7A", ears="round", muzzle=4, bulk=1.6, hat="#D8A03C", coat_len=5),
     "traveler": Look("#8A8AA0", "#D0D0DC", "#8A6A3C", ears="pointy", muzzle=5.4, scarf="#A04A3C", coat_len=11, eye="#D0A030"),
+    "tula": Look("#B8B0B4", "#E8E0DC", "#7A5A6A", ears="long", muzzle=2.6, coat_len=11, eye="#5A4A6A", scarf="#C48A4A"),
+    "moss": Look("#5A4A48", "#C89A8A", "#6A8A4A", ears="round", muzzle=4.4, eye="#2A1A20", hat="#C48A3A", coat_len=6),
     "pip": Look("#E8C088", "#FFF0D8", "#5A8A6A", ears="long", tail="fluffy", muzzle=2.4, eye="#4A6AA8", satchel=True, coat_len=6, scarf="#D8703C"),
     "collector": Look("#6A6070", "#A098A0", "#5A4A38", ears="round", muzzle=5.6, tail="cat", bulk=1, coat_len=6, eye="#E8A030", hat="#4A5A4A"),
-    "rattigan": Look("#8A7468", "#C8B09C", "#6A2E4A", ears="round", muzzle=6.4, bulk=1.6, trim="#D8B048", eye="#E8C030", tail="cat"),
+    "rattigan": Look("#8A7468", "#C8B09C", "#6A2E4A", ears="round", muzzle=6.4, bulk=1.6, trim="#D8B048", eye="#E8C030", tail="cat", hat="crown"),
     "aldric": Look("#D8C4A0", "#F6ECD4", "#2E3A5C", ears="pointy", tail="cat", muzzle=2.6, trim="#D8B860", bulk=.8, coat_len=10, eye="#3FA57A", pants="#22283C"),
     "varro": Look("#6A5648", "#A08C74", "#2A2432", ears="long", muzzle=6.4, trim="#A83A3A", coat_len=12, eye="#E0B030", pants="#1E1A26"),
     "tallyman": Look("#5A5048", "#8A7C6C", "#3A3A44", ears="round", muzzle=5, mask="#E4DCC8", hat="#26242E", coat_len=11, trim="#E4DCC8", pants="#26242E"),
@@ -290,9 +309,10 @@ def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
-                 "hurt": HURT, "slash": SLASH, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "wall": WALL, "dive": DIVE},
+                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "wall": WALL, "dive": DIVE},
         "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
+        "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},
         "tallyman": {"idle": idle(), "run": run(), "throw": THROW, "hurt": HURT},
     }
     for name in LOOKS:
@@ -302,7 +322,7 @@ def people_frames() -> dict:
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
                 image = draw_person(LOOKS[name], pose).image()
-                if name == "lia":   # Es una niña: misma figura, más pequeña.
+                if name in ("lia", "moss"):   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()
                     image.paste((0, 0, 0, 0), (0, 0, W, H))

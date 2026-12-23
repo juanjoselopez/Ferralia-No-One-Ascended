@@ -6,6 +6,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 **Se lee antes de trabajar y se actualiza al terminar cada sesión.**
 
 - Historia y diálogos: [GUION.md](GUION.md)
+- Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -15,7 +16,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-23 |
 | Etapa | Prólogo y capítulo 1 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor juegue el capítulo 1. Después, capítulo 2: el Yermo de Vidrio |
+| Próximo paso | Que el autor juegue el capítulo 1 ampliado. Después, capítulo 2: el Yermo de Vidrio |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -62,6 +63,10 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Los ocho complejos son ocho biomas con enemigos, mecánicas y ataques propios | Pedido del autor |
 | 2026-12-23 | El mundo se puede recorrer de vuelta y cada habilidad abre lugares antiguos | Es un metroidvania: es el corazón del proyecto |
 | 2026-12-23 | El capítulo 1 suma Golpe en picada; el Taladro pasa a romper suelos | Propuesta; el rebote ya no se repite en dos habilidades |
+| 2026-12-23 | Entre jefes hay al menos cuatro salas; el jefe final tiene dos fases o más | Pedido del autor: estaban muy juntos |
+| 2026-12-23 | Las armas suben de nivel como en Mega Man Zero y desbloquean combos | Pedido del autor |
+| 2026-12-23 | Los personajes dudan por partes; nadie concluye que «nadie ascendió» antes del capítulo 5 | Pedido del autor: los diálogos iban muy directo |
+| 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
 
@@ -123,6 +128,17 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-23 · Capítulo 1 ampliado, niveles, misiones y cuaderno
+
+- **Capítulo 1 de 10 a 17 salas.** Se suman Esclusas, Campamento, Estación, Archivo, Hilos, Capilla y Bodega. Cada jefe queda a cuatro salas del anterior.
+- **Rattigan tiene tres fases:** máquina, coraza y a pie. Al perder se reintenta desde la última máquina vencida.
+- **Diálogos revisados.** Rook, Miri y Olmo se resisten a creer lo que ven. La progresión está en «La escalera de la duda», en el guion. Se ajustó el prólogo y la escena de SIBYL.
+- **Niveles de arma** con combos de tres golpes, giro, estocada y onda; el guantelete también crece.
+- **Once misiones,** cinco principales y seis secundarias, y su documento: [MISIONES.md](MISIONES.md).
+- **Cuaderno** con estado, técnicas, colección, misiones y mapa.
+- **Dos vecinos nuevos,** Tula y Moss, y mecánicas de vapor, balsa y oleadas.
+- **`npm run docs`** comprueba que guion y misiones coincidan con el juego.
 
 ### 2026-12-23 · Capítulo 1 y mundo reexplorable
 

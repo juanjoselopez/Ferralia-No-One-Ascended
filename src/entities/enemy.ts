@@ -1,6 +1,7 @@
 /** Contrato común de los enemigos. Los tipos concretos viven en `enemies/`, uno por bioma. */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import type { EnemyKind } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { Actor, type BodyBox } from './actor';
 
@@ -10,6 +11,8 @@ export interface Hit {
   x: number;
   y: number;
   kind: 'melee' | 'shot' | 'dive';
+  /** Rompe guardias y empuja más lejos. */
+  heavy?: boolean;
 }
 
 export type HitResult = 'hurt' | 'blocked' | 'ignored';
@@ -18,6 +21,10 @@ export type HitResult = 'hurt' | 'blocked' | 'ignored';
 const WAKE_RADIUS = 300;
 
 export abstract class Enemy extends Actor {
+  /** Tipo, si nació de la fábrica; las crías no lo tienen y no dan experiencia. */
+  kind?: EnemyKind;
+  /** Con qué recibió el último golpe. */
+  lastHit?: Hit['kind'];
   touchDamage = 1;
   /** Los jefes participan en cinemáticas y no se congelan con ellas. */
   readonly scripted: boolean = false;
@@ -46,9 +53,10 @@ export abstract class Enemy extends Actor {
 
   takeHit(hit: Hit): HitResult {
     this.hp -= hit.damage;
+    this.lastHit = hit.kind;
     this.flash();
     this.stunned = 160;
-    this.body.setVelocityX((this.x < hit.x ? -1 : 1) * (hit.kind === 'melee' ? 170 : 60));
+    this.body.setVelocityX((this.x < hit.x ? -1 : 1) * (hit.heavy ? 250 : hit.kind === 'melee' ? 170 : 60));
     if (this.hp <= 0) this.die();
     return 'hurt';
   }

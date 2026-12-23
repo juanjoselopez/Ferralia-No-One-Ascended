@@ -30,7 +30,7 @@ export class Interactions {
     this.prompt = game.add.bitmapText(0, 0, FONT, '', 20).setOrigin(0.5, 1).setDepth(DEPTH.light + 1).setTint(COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setVisible(false);
     const { def } = game.room;
     for (const npc of def.npcs ?? []) if ((!npc.requires || state.has(npc.requires)) && !(npc.until && state.has(npc.until))) this.addNpc(npc);
-    for (const { x, y, talk } of def.examine ?? []) this.add({ x: x * TILE, y: y * TILE, range: 34, label: 'ui.look', run: () => game.talk(talk) });
+    for (const spot of def.examine ?? []) this.add({ x: spot.x * TILE, y: spot.y * TILE, range: 34, label: 'ui.look', run: () => this.converse(spot) });
     for (const exit of def.exits) {
       // Las puertas las abre la escena; aquí solo se muestra el aviso.
       if (exit.door && (!exit.requires || state.has(exit.requires))) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : exit.by === 'down' ? 'ui.descend' : 'ui.enter', run: () => undefined });
@@ -55,13 +55,17 @@ export class Interactions {
       y: sprite.y,
       range: RANGE_PX,
       label: 'ui.talk',
-      run: async () => {
-        const later = npc.after?.filter(({ flag }) => state.has(flag)).pop();
-        if (later) return this.game.talk(later.talk);
-        const seen = !this.game.once(npc.talk);
-        await this.game.talk(seen && npc.again ? npc.again : npc.talk);
-      },
+      run: () => this.converse(npc),
     });
+  }
+
+  /** Elige qué se dice según lo ya ocurrido y lo registra: las misiones dependen de ello. */
+  private async converse({ talk, after = [], again }: Pick<NpcDef, 'talk' | 'after' | 'again'>): Promise<void> {
+    const ready = after.filter(({ when }) => when.every((fact) => state.done(fact)));
+    const later = ready.find((entry) => entry.once && !state.has(entry.talk)) ?? ready.filter((entry) => !entry.once).pop();
+    const id = later?.talk ?? (again && state.has(talk) ? again : talk);
+    await this.game.talk(id);
+    state.set(id);
   }
 
   /** Coloca a un personaje que solo está de pie. */
