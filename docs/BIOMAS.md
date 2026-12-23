@@ -97,6 +97,8 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 
 ## 4. Yermo de Vidrio *(capítulo 2)*
 
+> Hay una propuesta más completa y reciente en [CAPITULO_2.md](CAPITULO_2.md), por validar.
+
 **Identidad:** desierto de arena fundida, sol blanco y reflejos. **Peligro:** calor que sube al estar al sol y baja a la sombra. **Acertijo:** girar espejos para llevar un rayo de luz.
 
 - **Enemigos:** Escorpión de vidrio (invisible hasta moverse), Buitre recolector (roba un engranaje y hay que alcanzarlo), Rodador (bola de púas que rebota en las paredes), Espejista (devuelve los disparos).
