@@ -56,7 +56,7 @@ async function ambush(game: GameScene): Promise<void> {
 }
 
 const market: Story = (game) => {
-  const miri = game.addMiri(1.5, 19);
+  const miri = game.addMiri(1.5, 19, true);
   if (!state.has('P-07')) {
     game.when(14, () => {
       state.set('P-07');
@@ -91,14 +91,14 @@ const market: Story = (game) => {
     await game.talk('P-07-open');
   }
 
-  // Llegar al final sin que Miri reciba golpes fortalece el vínculo.
+  // Cuidarla durante la huida fortalece el vínculo; un par de golpes se perdonan.
   game.when(123, () => {
-    if (miri.hits === 0 && game.once('escort.clean')) state.addBond(5);
+    if (miri.hits <= 2 && game.once('escort.clean')) state.addBond(5);
   });
 };
 
 const watch: Story = (game) => {
-  const miri = game.addMiri(1.5, 19);
+  const miri = game.addMiri(1.5, 19, true);
   if (state.has('P-08')) return;
   game.locked = true;
   game.when(19, () => void rest());

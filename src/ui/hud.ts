@@ -1,13 +1,20 @@
 /** Vida de Rook, barra del jefe, avisos y nombre de la sala. */
 import type * as Phaser from 'phaser';
 import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
+import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import type { Garm } from '../entities/garm';
 import { t, type TextKey } from '../i18n';
-import { centered, panel } from './widgets';
+import { type Device, input } from '../systems/input';
+import { centered, label, panel } from './widgets';
 
 const BOSS_W = 360;
+const TOOLS: { frame: string; keys: Record<Device, string>; ability?: 'dash' }[] = [
+  { frame: 'item/wrench/0', keys: { keyboard: 'X', gamepad: 'X', touch: 'X' } },
+  { frame: 'item/gauntlet/0', keys: { keyboard: 'C', gamepad: 'B', touch: 'C' } },
+  { frame: 'item/dash/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' }, ability: 'dash' },
+];
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
@@ -20,7 +27,15 @@ export class Hud {
   private forced?: { text: TextKey; left: number };
   private current = '';
 
+  private readonly tools: { ability?: 'dash'; parts: (Phaser.GameObjects.Image | Phaser.GameObjects.BitmapText)[]; keys: Record<Device, string>; text: Phaser.GameObjects.BitmapText }[];
+
   constructor(private readonly scene: Phaser.Scene) {
+    // Bajo la vida: qué lleva Rook y con qué botón se usa.
+    this.tools = TOOLS.map(({ frame, keys, ability }, i) => {
+      const icon = scene.add.image(20 + i * 44, 39, ATLAS, frame).setDepth(10);
+      const text = label(scene, 30 + i * 44, 29, keys.keyboard).setDepth(10).setDropShadow(1, 1, COLOR.ink, 1);
+      return { parts: [icon, text], text, keys, ...(ability && { ability }) };
+    });
     this.bars = scene.add.graphics().setDepth(10);
     this.hintBack = scene.add.graphics().setDepth(10);
   }
@@ -50,6 +65,11 @@ export class Hud {
   tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean): void {
     this.bars.clear();
     this.bossName?.setVisible(!hidden);
+    for (const { parts, text, keys, ability } of this.tools) {
+      const visible = !hidden && (!ability || state.can(ability));
+      parts.forEach((part) => part.setVisible(visible));
+      if (text.text !== keys[input.device]) text.setText(keys[input.device]);
+    }
     if (!hidden) {
       this.drawHealth();
       this.drawBoss(dt);

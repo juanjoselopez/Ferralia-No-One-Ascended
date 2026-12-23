@@ -20,6 +20,8 @@ const WAKE_RADIUS = 300;
 
 export abstract class Enemy extends Actor {
   touchDamage = 1;
+  /** Los jefes participan en cinemáticas y no se congelan con ellas. */
+  readonly scripted: boolean = false;
   protected stunned = 0;
 
   constructor(protected readonly game: GameScene, x: number, y: number, frame: string, box: BodyBox, public hp: number) {

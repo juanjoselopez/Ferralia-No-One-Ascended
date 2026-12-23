@@ -2,6 +2,7 @@
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { ROOK } from '../config/physics';
+import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
 import type { Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -18,6 +19,8 @@ export class Player extends Actor {
   /** Último lugar firme, para volver tras caer a un pozo. */
   readonly safe = { x: 0, y: 0 };
 
+  /** Dirección en que camina solo al entrar o salir de una sala. */
+  private stroll: { direction: 1 | -1; until: number } | null = null;
   private coyote = 0;
   private jumpBuffer = 0;
   private dashTime = 0;
@@ -52,10 +55,42 @@ export class Player extends Actor {
   }
 
   get vulnerable(): boolean {
-    return this.invulnerable <= 0 && !this.dashing && !this.frozen;
+    return this.invulnerable <= 0 && !this.dashing && !this.frozen && !this.walking;
+  }
+
+  get walking(): boolean {
+    return this.stroll !== null;
+  }
+
+  /** Entra a la sala caminando desde fuera de la pantalla. */
+  walkIn(direction: 1 | -1, distance: number): void {
+    this.body.reset(this.x - direction * distance, this.y);
+    this.startStroll(direction, this.x + direction * distance);
+  }
+
+  walkOut(direction: 1 | -1): void {
+    this.startStroll(direction, direction * 1e6);
+  }
+
+  private startStroll(direction: 1 | -1, until: number): void {
+    // Fuera de la sala no hay suelo: camina sin gravedad ni bordes.
+    this.stroll = { direction, until };
+    this.face(direction);
+    this.setCollideWorldBounds(false);
+    this.body.setAllowGravity(false).setVelocity(direction * ROOK.runSpeed, 0);
+    this.loop('rook/run');
+  }
+
+  private tickStroll(direction: 1 | -1, until: number): void {
+    this.body.setVelocity(direction * ROOK.runSpeed, 0);
+    if ((until - this.x) * direction > 0) return;
+    this.stroll = null;
+    this.body.setAllowGravity(true);
+    this.setCollideWorldBounds(true);
   }
 
   tick(dt: number): void {
+    if (this.stroll) return this.tickStroll(this.stroll.direction, this.stroll.until);
     this.countDown(dt);
     if (this.frozen) {
       this.body.setAccelerationX(0).setVelocityX(0);
@@ -153,6 +188,7 @@ export class Player extends Actor {
       this.attackUp = input.down('up');
       this.aimTime = 0;
       this.swing++;
+      playlog.swing();
       this.anims.stop();
       this.game.fx.slash(this, this.attackUp);
       audio.sfx('slash');
@@ -171,6 +207,7 @@ export class Player extends Actor {
   private handleShoot(): void {
     if (!input.pressed('shoot') || this.shotCooldown > 0 || !this.game.combat.canShoot()) return;
     this.shotCooldown = ROOK.shotCooldownMs;
+    playlog.shot();
     this.aimTime = AIM_MS;
     this.attackTime = 0;
     this.aimUp = input.down('up');
@@ -218,6 +255,7 @@ export class Player extends Actor {
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
     if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage);
+    playlog.hit(this.game.room.def.id);
     this.invulnerable = ROOK.invulnerableMs;
     this.hurtTime = ROOK.hurtLockMs;
     this.attackTime = 0;

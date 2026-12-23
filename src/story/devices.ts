@@ -1,4 +1,5 @@
 /** Mecanismos que usan varias salas: compuertas, interruptores y barreras. */
+import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
@@ -10,13 +11,21 @@ export interface Gate {
   open(): void;
 }
 
+/** Compuerta que cae detrás de Rook y cierra la arena. */
+export function dropGate(game: GameScene, column: number, floorRow: number): Gate {
+  const gate = addGate(game, column, floorRow);
+  audio.sfx('gate');
+  game.fx.shake(4, 200);
+  return gate;
+}
+
 /** Compuerta de 4 baldosas de alto que sube al abrirse. */
 export function addGate(game: GameScene, column: number, floorRow: number): Gate {
   const x = (column + 0.5) * TILE;
   const y = (floorRow - 2) * TILE;
   const door = game.physics.add.staticImage(x, y, ATLAS, 'prop/gate').setDepth(DEPTH.prop + 5);
   door.body.setSize(TILE, 4 * TILE);
-  game.physics.add.collider(game.player, door);
+  game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image);
   let opened = false;
   return {
     open: () => {

@@ -5,7 +5,7 @@ import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { Garm, type GarmPhase } from '../entities/garm';
 import type { GameScene } from '../scenes/game';
-import { addBeam } from './devices';
+import { addBeam, addGate, dropGate } from './devices';
 import type { Story } from './index';
 
 function addGarm(game: GameScene, x: number, phase: GarmPhase): Garm {
@@ -22,14 +22,15 @@ const phaseEnd = (garm: Garm): Promise<void> => new Promise((resolve) => {
 
 const dock: Story = (game) => {
   game.locked = true;
-  const miri = game.addMiri(2, 19);
+  const miri = game.addMiri(1.8, 19, true);
   miri.mode = 'stay';
   const garm = addGarm(game, VIEW_W - 110, 'hunt');
   void fight();
 
   async function fight(): Promise<void> {
     game.player.frozen = true;
-    await game.wait(500);
+    await game.wait(1000);
+    dropGate(game, 0, 19);
     await miri.leapTo(7 * TILE, 15 * TILE);
     if (game.once('P-09')) {
       audio.sfx('roar');
@@ -71,6 +72,7 @@ const dock: Story = (game) => {
     game.fx.shake(14, 900);
     game.fx.whiteout(200);
     for (let i = 0; i < 7; i++) game.time.delayedCall(i * 90, () => game.fx.boom(game.player.x + (i - 3) * 22, 19 * TILE + 4, 1.2));
+    game.add.image(game.player.x, 19 * TILE, ATLAS, 'prop/hole').setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
     game.player.pose('rook/fall');
     game.player.body.setEnable(false);
     game.player.setDepth(DEPTH.front);
@@ -79,7 +81,7 @@ const dock: Story = (game) => {
     await game.ui.talk('P-09-fall');
     state.set('garm.fell');
     state.healFully();
-    game.travel({ room: 'chamber', spawn: 'fall' }, 500);
+    game.travel({ room: 'chamber', spawn: 'fall', by: 'down' });
   }
 };
 
@@ -127,7 +129,32 @@ const chamber: Story = (game) => {
   });
 };
 
+/** Pozo de evacuación: el camino de regreso al andén. */
+const shaft: Story = (game) => {
+  game.fx.motes(0xb8fff0, false, 8);
+  state.save({ room: 'shaft', spawn: 'left' });
+  addBeam(game, 30, 39, 42);
+  const x = 35 * TILE;
+  game.fx.glow(x, 7 * TILE, 1.3);
+  if (!state.has('P-10-exit')) {
+    game.when(5, () => {
+      state.set('P-10-exit');
+      void game.talk('P-10-exit');
+    });
+  }
+  // GARM-7 se oye arriba: recuerda por qué hay que subir.
+  game.time.addEvent({
+    delay: 11_000, loop: true, callback: () => {
+      audio.sfx('roar');
+      game.fx.shake(3, 600);
+    },
+  });
+};
+
 const dockfire: Story = (game) => {
+  const hole = game.add.image(6 * TILE, 19 * TILE, ATLAS, 'prop/hole').setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
+  if (!state.has('garm.dead')) climbOut();
+
   game.fx.motes(0xffa050, true, 34);
   // Fuego de fondo, apagado y pequeño para no confundirlo con el que hace daño.
   const fires = [2.5, 13, 27, 37.5].map((column) => {
@@ -143,6 +170,7 @@ const dockfire: Story = (game) => {
     miri.mode = 'follow';
     return;
   }
+  const exitGate = addGate(game, 39, 19);
   game.locked = true;
   const garm = addGarm(game, 24 * TILE, 'fury');
   garm.face(1);
@@ -150,7 +178,7 @@ const dockfire: Story = (game) => {
 
   async function fight(): Promise<void> {
     game.player.frozen = true;
-    await game.wait(600);
+    await game.wait(1300);
     if (game.once('P-11')) await game.talk('P-11');
     game.player.frozen = true;
     garm.face(-1);
@@ -184,14 +212,39 @@ const dockfire: Story = (game) => {
     state.set('garm.dead');
     state.healFully();
     game.locked = false;
+    exitGate.open();
     miri.mode = 'follow';
     audio.music('miri');
+  }
+
+  /** Rook salta fuera del mismo boquete por donde cayó. */
+  function climbOut(): void {
+    const { player } = game;
+    const floor = player.y;
+    player.frozen = true;
+    player.body.setEnable(false);
+    player.setDepth(DEPTH.tiles - 1).setPosition(hole.x, floor + 60);
+    game.tweens.chain({
+      targets: player,
+      tweens: [
+        { y: floor - 56, delay: 380, duration: 330, ease: 'Quad.out', onStart: () => {
+          player.pose('rook/jump');
+          audio.sfx('jump');
+          game.fx.puff(hole.x, floor, 1.2);
+        }, onComplete: () => player.setDepth(DEPTH.player) },
+        { y: floor, x: hole.x + 34, duration: 260, ease: 'Quad.in', onStart: () => player.pose('rook/fall') },
+      ],
+      onComplete: () => {
+        player.body.setEnable(true);
+        player.body.reset(player.x, floor);
+      },
+    });
   }
 };
 
 const abyss: Story = (game) => {
   game.fx.motes(0xffc0a0, false, 8);
-  const miri = game.addMiri(1.5, 19);
+  const miri = game.addMiri(1.5, 19, true);
   audio.music('miri');
   state.save({ room: 'abyss', spawn: 'left' });
   game.when(74, () => void ending());
@@ -210,7 +263,7 @@ const abyss: Story = (game) => {
     miri.face(1);
     await game.wait(1500);
     await game.ui.titleCard();
-    game.travel({ room: 'study', spawn: 'start' }, 900);
+    game.travel({ room: 'study', spawn: 'start', by: 'fade' });
   }
 };
 
@@ -247,4 +300,4 @@ const study: Story = (game) => {
   }
 };
 
-export const ruinStories: Record<string, Story> = { dock, chamber, dockfire, abyss, study };
+export const ruinStories: Record<string, Story> = { dock, chamber, shaft, dockfire, abyss, study };

@@ -52,9 +52,15 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Tornillo. Tornillo. Diente de alguien. Tornillo.
 
-*Al examinar el mural:*
+*Al llegar al mural:*
 
-**ROOK:** Los Hacedores, subiendo al cielo. Dejaron todo tirado, eso sí.
+**ROOK:** Los Hacedores. Humanos, les decían. Construyeron todo lo que yo desarmo.
+
+**ROOK:** Dicen que su mundo se moría, que lo arreglaron y subieron al cielo.
+
+**ROOK:** A eso le llaman ascender. Nadie los vio volver.
+
+**ROOK:** Dejaron todo tirado, eso sí.
 
 ### P-02 · Tragadero
 
@@ -80,7 +86,9 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 *El predicador Olmo habla sobre un cajón.*
 
-**OLMO:** Ellos también tuvieron hambre. Ellos también tuvieron sed. ¡Y ascendieron!
+**OLMO:** Los Hacedores también tuvieron hambre. También tuvieron sed. ¡Y ascendieron!
+
+**OLMO:** Salvaron su mundo y dejaron el cuerpo atrás. Si tenemos fe, nos salvarán a nosotros.
 
 **OLMO:** Enciendan su farol, para que nos encuentren cuando vuelvan.
 
@@ -103,7 +111,11 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 *La pantalla de la plaza se enciende. Aldric Vantorre sonríe con sinceridad.*
 
-**ALDRIC:** Buena gente de Cogsend. Los Hacedores nos dejaron la llama.
+**ALDRIC:** Buena gente de Cogsend. Esta noche recordamos a los Hacedores.
+
+**ALDRIC:** Su mundo se agotaba, como hoy tememos por el nuestro. Y no cayeron: ascendieron.
+
+**ALDRIC:** Nos dejaron la llama de sus máquinas. Con ella, nada puede faltarnos.
 
 **ALDRIC:** Vantorre solo la mantiene encendida. Este año, más que nunca.
 
@@ -135,6 +147,12 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 ### P-05 · Tejados
 
+*Una compuerta corta el paso. El interruptor cuelga muy arriba.*
+
+**ROOK:** Muy alto para la llave.
+
+**ROOK:** Menos mal que el guantelete todavía dispara.
+
 *Murciélagos de óxido sobre el mercado.*
 
 **ROOK:** Bajen de ahí. O subo yo a cobrarles.
@@ -165,6 +183,8 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 *Al destruirlos:*
 
 **MIRI:** ¡Vienen más! ¡Por el mercado!
+
+**MIRI:** Tengo una mochila voladora. Robada. Bueno… heredada.
 
 ### P-07 · Mercado en fuga
 
@@ -261,6 +281,18 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **ROOK:** Con calma, dice.
 
+**ROOK:** Sigue arriba. Y Miri también.
+
+### P-10B · Pozo de evacuación
+
+*Un pozo vertical sube hasta el andén. Cada tanto, GARM-7 ruge arriba y cae polvo.*
+
+**VOZ:** Salida de emergencia: nivel superior. Mantengan la fila.
+
+**ROOK:** Una escalera. Por fin algo normal.
+
+*Rook trepa y sale por el mismo boquete por donde cayó.*
+
 ### P-11 · Andén en llamas
 
 *GARM-7 acorrala a Miri contra un vagón. Ella sostiene una palanca con ambas manos.*
@@ -283,7 +315,11 @@ Primera versión completa: el prólogo ya está en el juego; del capítulo 1 en 
 
 **MIRI:** Esa no es una voz nuestra.
 
-**ROOK:** No.
+**ROOK:** Es de los Hacedores.
+
+**MIRI:** Pero ellos ascendieron. ¿Por qué pedirían evacuar?
+
+**ROOK:** …Buena pregunta.
 
 ### P-12 · Abismo
 

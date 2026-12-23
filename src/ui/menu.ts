@@ -2,6 +2,7 @@
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, VIEW_H } from '../config/display';
+import { copyText, playlog } from '../core/playlog';
 import { saveSettings, settings } from '../core/state';
 import { t } from '../i18n';
 import { input } from '../systems/input';
@@ -41,6 +42,21 @@ export class Menu {
     this.open([this.back()], `${t('controls.keyboard')}\n\n${t('controls.gamepad')}`);
   }
 
+  openLog(): void {
+    const report = playlog.report();
+    let copied = false;
+    this.open([
+      {
+        text: () => t(copied ? 'log.copied' : 'log.copy'),
+        select: () => {
+          copied = true;
+          void copyText(report);
+        },
+      },
+      this.back(),
+    ], report);
+  }
+
   openOptions(): void {
     const volume = (key: 'music' | 'sfx') => (direction: number) => {
       settings[key] = Phaser.Math.Clamp(Math.round((settings[key] + direction * 0.1) * 10) / 10, 0, 1);
@@ -69,7 +85,8 @@ export class Menu {
     let y = this.y;
     if (this.note) {
       const note = centered(this.scene, this.x, 0, this.note, COLOR.cream);
-      const height = note.height + 34;
+      if (note.height > 260) note.setLineSpacing(-6);
+      const height = note.height + 14 + this.items.length * LINE_HEIGHT;
       note.y = Math.round((VIEW_H - height) / 2);
       const back = this.scene.add.graphics();
       panel(back, this.x - 200, note.y - 12, 400, height + 24, 1);

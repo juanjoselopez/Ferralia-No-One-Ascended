@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
-const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'dockfire', 'abyss', 'study'];
+const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study'];
 const STUCK_MS = 60_000;
 
 mkdirSync('/tmp/shots', { recursive: true });

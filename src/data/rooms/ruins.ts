@@ -15,7 +15,7 @@ const DOCK = {
 export const RUIN_ROOMS: RoomDef[] = [
   {
     ...DOCK, id: 'dock', name: 'room.dock', backdrop: 'dock', map: [30, 1, 3, 1], ambient: 0xc0c4e4,
-    exits: [], spawns: { left: [4, 19] },
+    carve: [[0, 15, 1, 4]], exits: [], spawns: { left: [4, 19] },
   },
   {
     id: 'chamber', name: 'room.chamber', theme: 'maker', backdrop: 'chamber', music: 'chamber',
@@ -31,17 +31,40 @@ export const RUIN_ROOMS: RoomDef[] = [
     ],
     examine: [{ x: 23, y: 19, talk: 'P-10-mural' }],
     beacon: { x: 71.5, y: 19, spawn: 'beacon' },
-    exits: [{ rect: [107, 6, 1, 13], to: 'dockfire', spawn: 'left' }],
+    exits: [{ rect: [107, 6, 1, 13], to: 'shaft', spawn: 'left' }],
     spawns: { fall: [5, 2], beacon: [71.5, 19] },
   },
   {
+    // La subida de vuelta: escalones, un rayo y dos saltos largos con Impulso.
+    id: 'shaft', name: 'room.shaft', theme: 'maker', backdrop: 'chamber', music: 'chamber',
+    width: 40, height: 64, map: [36, 2, 2, 1],
+    solids: [
+      [0, 60, 40, 4], [0, 0, 2, 64], [38, 0, 2, 64], [2, 0, 36, 3], [26, 51, 12, 2], [2, 42, 11, 2], [22, 42, 16, 2],
+      [26, 30, 8, 9], [2, 30, 17, 2], [30, 12, 8, 2],
+    ],
+    carve: [[0, 56, 2, 4]],
+    platforms: [
+      [9, 57, 6], [17, 54, 6], [18, 48, 4], [14, 45, 5], [34, 39, 4], [34, 36, 4], [34, 33, 4],
+      [4, 27, 5], [11, 24, 5], [4, 21, 5], [12, 18, 6], [21, 15, 6],
+    ],
+    props: [
+      { frame: 'prop/pillar', x: 7, y: 60, alpha: 0.5 }, { frame: 'prop/pillar', x: 33, y: 60, alpha: 0.5 },
+      { frame: 'prop/mural/truth', x: 15, y: 39, alpha: 0.7 }, { frame: 'prop/ladder', x: 35, y: 9 }, { frame: 'prop/ladder', x: 35, y: 12 },
+    ],
+    hints: [{ x: 6, range: 8, text: 'hint.climb' }],
+    exits: [{ rect: [34, 9, 2, 3], to: 'dockfire', spawn: 'hatch', door: true, by: 'up' }],
+    spawns: { left: [3, 60] },
+  },
+  {
     ...DOCK, id: 'dockfire', name: 'room.dockfire', backdrop: 'dock', map: [36, 1, 3, 1], ambient: 0xffc8a0,
-    exits: [{ rect: [38, 15, 1, 4], to: 'abyss', spawn: 'left' }],
-    spawns: { left: [3, 19] },
+    exits: [{ rect: [39, 15, 1, 4], to: 'abyss', spawn: 'left' }],
+    carve: [[39, 15, 1, 4]],
+    spawns: { hatch: [6, 19] },
   },
   {
     id: 'abyss', name: 'room.abyss', theme: 'dock', backdrop: 'abyss', music: 'dump',
     width: 90, height: 23, map: [39, 1, 5, 1],
+    carve: [[0, 15, 1, 4]],
     solids: [[0, 19, 14, 4], [0, 0, 1, 19], [23, 19, 9, 4], [41, 17, 10, 6], [61, 19, 29, 4], [89, 0, 1, 19]],
     props: [
       { frame: 'prop/rail', x: 6, y: 19 }, { frame: 'prop/barrel', x: 28, y: 19 }, { frame: 'prop/crate', x: 48, y: 17 },

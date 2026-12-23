@@ -3,7 +3,9 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { getRoom } from '../data/rooms';
 import { listen } from '../core/listen';
+import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import type { Garm } from '../entities/garm';
 import { t, type TextKey } from '../i18n';
@@ -13,9 +15,19 @@ import { Hud } from '../ui/hud';
 import { drawMap } from '../ui/mapView';
 import { Menu } from '../ui/menu';
 import { bigTitle, centered, panel, wrap } from '../ui/widgets';
-import type { GameScene } from './game';
+import type { GameScene, Passage } from './game';
 
 const BAR_H = 34;
+const CURTAIN_MS = 300;
+/** Desde dónde entra el telón, en pantallas. Al abrir sigue de largo hacia el lado contrario. */
+const CURTAIN_FROM: Record<Passage, { x: number; y: number; alpha: number }> = {
+  right: { x: 1, y: 0, alpha: 1 },
+  left: { x: -1, y: 0, alpha: 1 },
+  up: { x: 0, y: -1, alpha: 1 },
+  down: { x: 0, y: 1, alpha: 1 },
+  door: { x: 0, y: 0, alpha: 0 },
+  fade: { x: 0, y: 0, alpha: 0 },
+};
 
 export class UiScene extends Phaser.Scene {
   private dialogue!: DialogueBox;
@@ -24,9 +36,13 @@ export class UiScene extends Phaser.Scene {
   private menu?: { menu: Menu; layer: Phaser.GameObjects.Container } | undefined;
   private map?: Phaser.GameObjects.Container | undefined;
   private bars: Phaser.GameObjects.Rectangle[] = [];
+  /** Pantalla de derrota; `ready` evita elegir por accidente al seguir pulsando. */
+  private death?: { menu: Menu; layer: Phaser.GameObjects.Container; ready: number } | undefined;
   /** Tarjetas a pantalla completa que esperan una pulsación. */
   private card?: { ready: number; close: () => void } | undefined;
   private cinematic = false;
+  /** Telón negro que tapa el cambio de sala. */
+  private curtain!: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super('ui');
@@ -36,13 +52,15 @@ export class UiScene extends Phaser.Scene {
     this.menu = undefined;
     this.map = undefined;
     this.card = undefined;
+    this.death = undefined;
     this.cinematic = false;
     this.dialogue = new DialogueBox(this);
     this.hud = new Hud(this);
     this.bars = [-BAR_H, VIEW_H].map((y) => this.add.rectangle(0, y, VIEW_W, BAR_H, 0x000000).setOrigin(0).setDepth(40));
+    this.curtain = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0d0a18).setOrigin(0).setDepth(75);
     // Al cambiar de pestaña el juego se pausa solo.
     const autoPause = () => {
-      if (document.hidden && this.scene.isActive('game')) this.openMenu();
+      if (document.hidden && this.scene.isActive('game') && !this.death) this.openMenu();
     };
     document.addEventListener('visibilitychange', autoPause);
     listen(this, Phaser.Scenes.Events.SHUTDOWN, () => document.removeEventListener('visibilitychange', autoPause));
@@ -55,8 +73,13 @@ export class UiScene extends Phaser.Scene {
   override update(_time: number, delta: number): void {
     const playing = this.scene.isActive('game');
     this.dialogue.tick(delta);
-    const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || !playing;
+    const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || Boolean(this.death) || !playing;
     this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden);
+    if (this.death) {
+      this.death.ready -= delta;
+      if (this.death.ready <= 0) this.death.menu.tick();
+      return;
+    }
     if (this.card) {
       this.card.ready -= delta;
       if (this.card.ready <= 0 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'))) this.card.close();
@@ -89,6 +112,7 @@ export class UiScene extends Phaser.Scene {
       { text: () => t('menu.resume'), select: () => this.closeMenu() },
       { text: () => t('menu.controls'), select: () => menu.openControls() },
       { text: () => t('menu.options'), select: () => menu.openOptions() },
+      { text: () => t('menu.log'), select: () => menu.openLog() },
       { text: () => t('menu.retry'), select: () => this.retry() },
       { text: () => t('menu.quit'), select: () => this.quit() },
     ]);
@@ -103,6 +127,31 @@ export class UiScene extends Phaser.Scene {
     this.scene.resume('game');
   }
 
+  showDeath(): void {
+    const { room } = state.data.checkpoint;
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.86).fillRect(0, 0, VIEW_W, VIEW_H);
+    const lantern = this.add.image(VIEW_W / 2, 58, ATLAS, 'prop/lantern/off').setOrigin(0.5, 0).setScale(2);
+    const layer = this.add.container(0, 0, [
+      g, lantern, bigTitle(this, 118, t('death.title'), 2),
+      centered(this, VIEW_W / 2, 170, `${t('death.where')}: ${t(getRoom(room).name)}`, COLOR.grey),
+    ]).setDepth(72).setAlpha(0);
+    this.tweens.add({ targets: layer, alpha: 1, duration: 500 });
+    audio.sfx('lanternOff');
+    const menu = new Menu(this, VIEW_W / 2, 212, () => [
+      { text: () => t('death.retry'), select: () => this.leaveDeath(() => this.game_.respawn()) },
+      { text: () => t('death.quit'), select: () => this.leaveDeath(() => this.quit()) },
+    ]);
+    menu.setDepth(73);
+    this.death = { menu, layer, ready: 600 };
+  }
+
+  private leaveDeath(then: () => void): void {
+    this.death?.menu.destroy();
+    this.death?.layer.destroy();
+    this.death = undefined;
+    then();
+  }
+
   private retry(): void {
     this.closeMenu();
     this.resetOverlay();
@@ -110,7 +159,7 @@ export class UiScene extends Phaser.Scene {
   }
 
   private quit(): void {
-    this.closeMenu();
+    if (this.menu) this.closeMenu();
     this.scene.stop('game');
     this.scene.start('title');
   }
@@ -142,6 +191,23 @@ export class UiScene extends Phaser.Scene {
     this.room = def;
     this.hud.trackBoss(null);
     if (fresh && def.id !== 'study') this.hud.roomName(def);
+  }
+
+  /** Barre la pantalla en el sentido de la marcha. */
+  closeCurtain(by: Passage): Promise<void> {
+    const from = CURTAIN_FROM[by];
+    this.tweens.killTweensOf(this.curtain);
+    this.curtain.setPosition(from.x * VIEW_W, from.y * VIEW_H).setAlpha(from.alpha);
+    return new Promise((resolve) => {
+      this.tweens.add({ targets: this.curtain, x: 0, y: 0, alpha: 1, duration: CURTAIN_MS, ease: 'Sine.inOut', onComplete: () => resolve() });
+    });
+  }
+
+  openCurtain(by: Passage): void {
+    const { x, y, alpha } = CURTAIN_FROM[by];
+    this.tweens.killTweensOf(this.curtain);
+    this.curtain.setPosition(0, 0).setAlpha(1);
+    this.tweens.add({ targets: this.curtain, x: -x * VIEW_W, y: -y * VIEW_H, alpha, duration: CURTAIN_MS + 60, delay: 60, ease: 'Sine.inOut' });
   }
 
   talk(id: string): Promise<void> {
@@ -201,14 +267,14 @@ export class UiScene extends Phaser.Scene {
     ]);
   }
 
-  abilityCard(name: TextKey, text: TextKey): Promise<void> {
+  abilityCard(name: TextKey, text: TextKey, heading: TextKey = 'ui.ability'): Promise<void> {
     audio.sfx('ability');
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.7).fillRect(0, 0, VIEW_W, VIEW_H);
     g.fillStyle(0x1e4a50, 0.95).fillRect(0, 112, VIEW_W, 128);
     g.fillStyle(COLOR.teal).fillRect(0, 112, VIEW_W, 2).fillRect(0, 238, VIEW_W, 2);
     return this.showCard([
       g,
-      centered(this, VIEW_W / 2, 122, t('ui.ability'), COLOR.teal),
+      centered(this, VIEW_W / 2, 122, t(heading), COLOR.teal),
       bigTitle(this, 146, t(name), 2),
       centered(this, VIEW_W / 2, 204, t(text)),
     ], 1200);

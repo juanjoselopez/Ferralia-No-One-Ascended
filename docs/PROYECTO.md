@@ -116,6 +116,17 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-23 · Ajustes tras la primera partida del autor
+
+- **Ascender se entiende desde el inicio:** el mural y el predicador lo explican, Aldric lo usa a su favor y Miri nota la contradicción al caer GARM-7.
+- **Pozo de evacuación:** sala nueva que muestra cómo Rook vuelve al andén.
+- **Enemigos:** se congelan en diálogos y cinemáticas, y las compuertas también los frenan.
+- **Transiciones:** Rook entra y sale caminando, y un telón acompaña el cambio de sala.
+- **Guantelete:** los Tejados lo presentan con un interruptor que solo se activa disparando; las armas y sus botones quedan siempre a la vista.
+- **Miri:** vuela con una mochila propulsora. Esquiva cerca de tres de cada cuatro enemigos; el resto la alcanza, a pedido del autor.
+- **Derrota:** pantalla para volver al último punto de guardado o salir al título.
+- **Registro de partida:** tiempo, golpes y muertes por sala. Se queda en el navegador y solo se comparte copiándolo.
+
 ### 2026-12-23
 
 - Primera versión jugable del prólogo: 12 salas, 5 tipos de enemigo, GARM-7 en tres fases y la escena de Varro.

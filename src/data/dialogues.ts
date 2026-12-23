@@ -24,12 +24,12 @@ const say = (who: Speaker, ...texts: TextKey[]): Line[] => texts.map((text) => (
 
 export const DIALOGUES: Record<string, Step[]> = {
   'P-01': say('rook', 'P-01.1'),
-  'P-01-mural': say('rook', 'P-01.2', 'P-01.3'),
+  'P-01-mural': say('rook', 'P-01.2', 'P-01.3', 'P-01.4', 'P-01.5'),
   'P-02': say('rook', 'P-02.1'),
   'P-02-ledge': say('rook', 'P-02.2'),
 
   'P-03-queue': [...say('neighbor', 'P-03.1'), ...say('worker', 'P-03.2'), ...say('neighbor', 'P-03.3'), ...say('worker', 'P-03.4')],
-  'P-03-olmo': say('olmo', 'P-03.5', 'P-03.6'),
+  'P-03-olmo': say('olmo', 'P-03.5', 'P-03.5b', 'P-03.6'),
   'P-03-traveler': [...say('traveler', 'P-03.7'), ...say('neighbor', 'P-03.8'), ...say('traveler', 'P-03.9')],
   'P-03-lia': [
     ...say('lia', 'P-03.10'),
@@ -40,7 +40,7 @@ export const DIALOGUES: Record<string, Step[]> = {
       ],
     },
   ],
-  'P-03-speech': say('aldric', 'P-03.12', 'P-03.13'),
+  'P-03-speech': say('aldric', 'P-03.12', 'P-03.12b', 'P-03.12c', 'P-03.13'),
   'P-03-smell': say('lia', 'P-03.14'),
 
   'P-04': [...say('barnaby', 'P-04.1', 'P-04.2'), ...say('rook', 'P-04.3'), ...say('barnaby', 'P-04.4')],
@@ -48,6 +48,7 @@ export const DIALOGUES: Record<string, Step[]> = {
   'P-04-mark': say('rook', 'P-04.5'),
 
   'P-05': say('rook', 'P-05.1'),
+  'P-05-gun': say('rook', 'P-05.3', 'P-05.4'),
   'P-05-view': say('rook', 'P-05.2'),
 
   'P-06': [
@@ -60,7 +61,7 @@ export const DIALOGUES: Record<string, Step[]> = {
     },
   ],
   'P-06-drones': [...say('drone', 'P-06.3'), ...say('rook', 'P-06.4'), ...say('drone', 'P-06.5')],
-  'P-06-run': say('unknown', 'P-06.6'),
+  'P-06-run': say('unknown', 'P-06.6', 'P-06.7'),
 
   'P-07': [
     ...say('unknown', 'P-07.1'), ...say('rook', 'P-07.2'), ...say('unknown', 'P-07.3'),
@@ -88,10 +89,11 @@ export const DIALOGUES: Record<string, Step[]> = {
   'P-10': say('rook', 'P-10.1'),
   'P-10-mural': say('rook', 'P-10.2'),
   'P-10-pod': [...say('voice', 'P-10.3'), ...say('rook', 'P-10.4'), ...say('voice', 'P-10.5')],
-  'P-10-calm': say('rook', 'P-10.6'),
+  'P-10-calm': say('rook', 'P-10.6', 'P-10.7'),
+  'P-10-exit': [...say('voice', 'P-10.8'), ...say('rook', 'P-10.9')],
 
   'P-11': [...say('miri', 'P-11.1'), ...say('rook', 'P-11.2'), ...say('miri', 'P-11.3'), ...say('rook', 'P-11.4')],
-  'P-11-end': [...say('garm', 'P-11.5'), ...say('miri', 'P-11.6'), ...say('rook', 'P-11.7')],
+  'P-11-end': [...say('garm', 'P-11.5'), ...say('miri', 'P-11.6'), ...say('rook', 'P-11.7'), ...say('miri', 'P-11.8'), ...say('rook', 'P-11.9')],
 
   'P-12': [
     ...say('miri', 'P-12.1'), ...say('rook', 'P-12.2'), ...say('miri', 'P-12.3'),

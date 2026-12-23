@@ -8,6 +8,14 @@ import { addGate, addSwitch } from './devices';
 
 const dump: Story = (game) => {
   game.fx.motes(0xffc890, false, 9);
+  // El mural explica qué es «ascender»: sin eso, la historia no se entiende.
+  if (!state.has('P-01-mural')) {
+    game.when(35, () => {
+      state.set('P-01-mural');
+      game.player.face(1);
+      void game.talk('P-01-mural');
+    });
+  }
   if (!game.once('P-01')) return;
   game.player.frozen = true;
   game.player.pose('rook/kneel');
@@ -32,6 +40,12 @@ const sink: Story = (game) => {
 
 const plaza: Story = (game) => {
   game.fx.motes(0xffd890, true, 8);
+  if (!state.has('P-03-olmo')) {
+    game.when(59, () => {
+      state.set('P-03-olmo');
+      void game.talk('P-03-olmo');
+    });
+  }
   if (state.has('P-03-speech')) return;
   // El discurso de Aldric corta el paso: es la primera cara del antagonista.
   game.when(70, () => {
@@ -84,8 +98,32 @@ const well: Story = (game) => {
 
 const roofs: Story = (game) => {
   game.fx.motes(0xffd890, true, 6);
+  const gate = addGate(game, 12, 22);
+  if (state.has('roofs.gate')) {
+    gate.open();
+  } else {
+    // Presenta el guantelete: el interruptor está fuera del alcance de la llave.
+    addSwitch(game, 8.5 * TILE, 13 * TILE, () => {
+      state.set('roofs.gate');
+      gate.open();
+    });
+    game.when(6, () => void presentGun());
+  }
+
+  async function presentGun(): Promise<void> {
+    if (!game.once('P-05-gun')) return game.ui.hint('hint.gun', 9000);
+    await game.talk('P-05-gun');
+    game.player.frozen = true;
+    game.player.pose('rook/shootup');
+    await game.ui.abilityCard('ability.gun', 'ability.gun.text', 'ui.tool');
+    game.player.frozen = false;
+    game.ui.hint('hint.gun', 60_000);
+    await game.until(() => state.has('roofs.gate'));
+    game.ui.hint('hint.shoot', 1);
+  }
+
   if (!state.has('P-05')) {
-    game.when(9, () => {
+    game.when(17, () => {
       state.set('P-05');
       void game.talk('P-05');
     });

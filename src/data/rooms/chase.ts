@@ -5,6 +5,7 @@ export const CHASE_ROOMS: RoomDef[] = [
   {
     id: 'alley', name: 'room.alley', theme: 'town', backdrop: 'roofs', music: 'none',
     width: 44, height: 23, map: [18, 1, 3, 1], ambient: 0xc8c0e8,
+    carve: [[0, 15, 1, 4]],
     solids: [[0, 19, 44, 4], [0, 0, 1, 19], [0, 0, 44, 3]],
     props: [
       { frame: 'prop/house/1', x: 6, y: 19 }, { frame: 'prop/house/2', x: 16, y: 19 }, { frame: 'prop/barrel', x: 11, y: 19 },
@@ -17,6 +18,7 @@ export const CHASE_ROOMS: RoomDef[] = [
   {
     id: 'market', name: 'room.market', theme: 'town', backdrop: 'roofs', music: 'chase',
     width: 126, height: 23, map: [21, 1, 6, 1], ambient: 0xc8c0e8,
+    carve: [[0, 15, 1, 4]],
     solids: [[0, 19, 126, 4], [0, 0, 1, 19], [36, 17, 5, 2], [66, 16, 4, 3], [92, 0, 3, 15], [112, 17, 4, 2]],
     platforms: [[18, 15, 6], [48, 15, 6], [78, 14, 7]],
     props: [
@@ -34,6 +36,7 @@ export const CHASE_ROOMS: RoomDef[] = [
   {
     id: 'watch', name: 'room.watch', theme: 'dock', backdrop: 'dock', music: 'miri',
     width: 44, height: 23, map: [27, 1, 3, 1], ambient: 0xb0b8e0,
+    carve: [[0, 15, 1, 4]],
     solids: [[0, 19, 44, 4], [0, 0, 1, 19]],
     props: [
       { frame: 'prop/rail', x: 6, y: 19 }, { frame: 'prop/rail', x: 10, y: 19 }, { frame: 'prop/rail', x: 32, y: 19 },

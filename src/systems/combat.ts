@@ -56,7 +56,14 @@ export class Combat {
   }
 
   tick(dt: number): void {
-    for (const enemy of [...this.enemies]) if (enemy.active) enemy.tick(dt);
+    // Durante diálogos y cinemáticas el combate se detiene por completo.
+    const held = this.game.player.frozen;
+    for (const enemy of [...this.enemies]) {
+      if (!enemy.active) continue;
+      if (!enemy.scripted) this.hold(enemy, held);
+      if (!held || enemy.scripted) enemy.tick(dt);
+    }
+    if (held) return;
     this.tickShots(dt);
     this.hazards = this.hazards.filter((hazard) => {
       const alive = hazard.tick(dt);
@@ -64,6 +71,13 @@ export class Combat {
       return alive;
     });
     this.touchDamage();
+  }
+
+  private hold(enemy: Enemy, held: boolean): void {
+    if (enemy.body.moves === !held) return;
+    enemy.body.moves = !held;
+    if (held) enemy.anims.pause();
+    else enemy.anims.resume();
   }
 
   private touchDamage(): void {

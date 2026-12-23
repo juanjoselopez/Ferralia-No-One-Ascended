@@ -22,7 +22,36 @@ export function installBot({ immortal }) {
     press('left', direction < 0);
   };
 
+  /** Puntos de paso del pozo: columna y fila donde pisar, en orden. */
+  const CLIMB = [[11.5, 57], [19.5, 54], [30, 51], [20, 48], [16.5, 45], [8, 42], [25, 42], [36, 42], [36, 39], [36, 36], [36, 33], [29, 30],
+    [16, 30], [6.5, 27], [13.5, 24], [6.5, 21], [14.5, 18], [23.5, 15], [35, 12]];
+
+  function climb({ player }) {
+    if (player.grounded) {
+      // El punto más cercano de la fila que pisa indica por dónde va.
+      const here = CLIMB.map(([column, row], i) => ({ i, off: Math.abs(player.x - column * 16), same: Math.abs(player.y - row * 16) < 3 }))
+        .filter((point) => point.same)
+        .sort((one, two) => one.off - two.off)[0];
+      climb.goal = here ? here.i + 1 : 0;
+    }
+    const goal = CLIMB[climb.goal ?? 0];
+    if (!goal) {
+      walk(Math.abs(player.x - 35 * 16) < 8 ? 0 : Math.sign(35 * 16 - player.x));
+      return pulse('interact', 20);
+    }
+    const dx = goal[0] * 16 - player.x;
+    const up = player.y - goal[1] * 16;
+    walk(Math.abs(dx) > 6 ? Math.sign(dx) : 0);
+    const room = game.scene.getScene('game').room;
+    const edge = !room.isSolid(player.x + Math.sign(dx) * 10, player.y + 4) && !room.isPlatform(player.x + Math.sign(dx) * 10, player.y + 4);
+    if (player.grounded) press('jump', frame % 4 !== 0 && ((up > 8 && Math.abs(dx) < 100) || edge));
+    else press('jump', player.body.velocity.y < 0);
+    const beam = player.grounded && Math.abs(player.y - 42 * 16) < 3 && 30 * 16 - player.x > 10 && 30 * 16 - player.x < 44;
+    press('dash', frame % 4 < 2 && (beam || (!player.grounded && player.body.velocity.y > 20 && Math.abs(dx) > 60 && Math.abs(up) < 60)));
+  }
+
   function travel(scene) {
+    if (scene.room.def.id === 'shaft') return climb(scene);
     const { player, room, combat } = scene;
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
@@ -33,6 +62,11 @@ export function installBot({ immortal }) {
       walk(player.x > 50.6 * 16 ? -1 : 0);
       press('up', true);
       return pulse('attack', 30);
+    }
+    if (room.def.id === 'roofs' && !state.has('roofs.gate') && player.x > 7.6 * 16) {
+      walk(player.x > 9 * 16 ? -1 : 0);
+      press('up', true);
+      return pulse('shoot', 20);
     }
     if (room.def.id === 'chamber' && !state.can('dash') && player.x > 37 * 16) {
       walk(0);

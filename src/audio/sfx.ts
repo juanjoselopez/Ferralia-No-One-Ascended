@@ -50,6 +50,10 @@ const SOUNDS = {
   ],
   talk: [{ wave: 'square', from: 340, to: 300, time: 0.03, gain: 0.05 }],
   select: [{ wave: 'square', from: 520, to: 700, time: 0.07, gain: 0.12 }],
+  door: [
+    { wave: 'noise', from: 500, to: 180, time: 0.18, gain: 0.5 },
+    { wave: 'triangle', from: 180, to: 90, time: 0.2, gain: 0.3, delay: 0.08 },
+  ],
   gate: [{ wave: 'noise', from: 200, to: 90, time: 0.6, gain: 0.9 }],
   /** Aviso de ataque: el mismo timbre para todos los jefes. */
   warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
@@ -63,6 +67,7 @@ const SOUNDS = {
     { wave: 'sine', from: 120, to: 32, time: 0.5, gain: 0.7 },
   ],
   missile: [{ wave: 'noise', from: 900, to: 2400, time: 0.3, gain: 0.4 }],
+  jet: [{ wave: 'noise', from: 300, to: 1100, time: 0.28, gain: 0.22 }],
   lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
 } satisfies Record<string, Layer[]>;
 

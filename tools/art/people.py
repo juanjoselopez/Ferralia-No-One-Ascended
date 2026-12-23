@@ -50,6 +50,7 @@ class Pose:
     crouch: float = 0
     blink: bool = False
     ears: float = 0
+    jet: int = 0                               # largo de la llama de la mochila; 0 = guardada
 
 
 def leg_points(hx, hy, hip, knee, thigh=6.0, shin=6.5):
@@ -173,6 +174,12 @@ def draw_person(look: Look, pose: Pose) -> Canvas:
     if pose.crouch:
         bend = pose.crouch / 9
         legs = ((1.1 * bend + .1, 2.0 * bend), (.5 * bend - .1, 2.1 * bend))
+    if pose.jet:
+        bx, by = neck[0] - 12, neck[1] + 4
+        for color, size in (("#F0702A", 1.0), ("#FFC94A", .62), ("#FFF6D0", .3)):
+            c.flat([poly((bx - 3.4 * size, by + 12), (bx + 3.4 * size, by + 12), (bx - 1.5, by + 12 + (6 + pose.jet) * size))], color)
+        c.part([poly((bx - 4, by), (bx + 3, by - 1), (bx + 4, by + 11), (bx - 4, by + 12))], "#A8B0C4", shade=2)
+        c.part([cap(bx - 3, by + 4, bx + 3, by + 4, 1)], "#C9A04A", shade=0)
     draw_tail(c, look, hip[0] - 4, hip[1] - 1, pose.tail)
     draw_arm(c, look, neck[0] - 1, neck[1] + 4, pose.back_arm, .35, False, pose)
     draw_leg(c, look, hip[0] - 1.5, hip[1], legs[1], True)
@@ -250,6 +257,7 @@ AIRSHOOT = [Pose(bob=-1, legs=((.7, 1.0), (-.4, .5)), arm=1.57, elbow=0, glow=Tr
 SHOOTUP = [Pose(legs=((.3, .2), (-.3, .1)), arm=3.05, elbow=0, glow=g, flare=1) for g in (True, False)]
 KNEEL = [Pose(crouch=5, arm=.7, elbow=.6, bob=b, tail=-.6) for b in (0, .5)]
 SCARED = [Pose(crouch=5, arm=2.4, elbow=1.1, back_arm=2.3, tail=t, ears=1.4, blink=True) for t in (-.4, -.1)]
+FLY = [Pose(bob=-6 + b, lean=.75, legs=((-.35, .9), (-.7, .8)), arm=.9, elbow=.5, back_arm=-.7, tail=-.5 + b * .3, flare=3, ears=.8, jet=j) for b, j in ((0, 7), (.6, 11), (0, 5), (-.6, 9))]
 HACK = [Pose(arm=1.2 + d, elbow=.5, back_arm=1.1 - d, lean=.25) for d in (0, .18)]
 THROW = [Pose(lean=-.5, arm=3.4, elbow=.4, legs=((.4, .2), (-.4, .2))), Pose(lean=.7, arm=1.3, elbow=0, legs=((.7, .4), (-.5, .1)), flare=1.5)]
 LEVER = [Pose(legs=((.5, .3), (-.5, .2)), arm=1.9, elbow=.7, tool=2.7 + d, ears=.8) for d in (0, .12)]
@@ -278,7 +286,7 @@ def people_frames() -> dict:
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
                  "hurt": HURT, "slash": SLASH, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP},
-        "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER},
+        "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "tallyman": {"idle": idle(), "run": run(), "throw": THROW, "hurt": HURT},
     }
     for name in LOOKS:

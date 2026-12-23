@@ -7,7 +7,6 @@ import { state } from '../core/state';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
 import { Effects } from '../systems/effects';
-import { input } from '../systems/input';
 import { Menu, type MenuItem } from '../ui/menu';
 import { bigTitle, centered } from '../ui/widgets';
 import type { Arrival } from './game';
@@ -77,23 +76,30 @@ export class TitleScene extends Phaser.Scene {
 }
 
 export class CreditsScene extends Phaser.Scene {
+  private menu!: Menu;
+
   constructor() {
     super('credits');
   }
 
   create(): void {
     drawHorizon(this).setTint(0x8080a0);
+    this.add.graphics().fillStyle(0x0c0a1c, 0.6).fillRect(110, 54, 420, 250);
     audio.music('miri');
+    state.keep();
     this.cameras.main.fadeIn(800, 13, 10, 24);
-    centered(this, VIEW_W / 2, 70, t('end.title'), COLOR.gold);
-    centered(this, VIEW_W / 2, 104, t('end.next'));
-    centered(this, VIEW_W / 2, 160, t('end.idea'));
-    centered(this, VIEW_W / 2, 182, t('end.made'));
-    centered(this, VIEW_W / 2, 206, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey);
-    centered(this, VIEW_W / 2, 330, t('end.back'), COLOR.grey);
+    centered(this, VIEW_W / 2, 66, t('end.title'), COLOR.gold);
+    centered(this, VIEW_W / 2, 94, t('end.next'));
+    centered(this, VIEW_W / 2, 140, t('end.idea'));
+    centered(this, VIEW_W / 2, 162, t('end.made'));
+    centered(this, VIEW_W / 2, 186, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey);
+    this.menu = new Menu(this, VIEW_W / 2, 238, () => [
+      { text: () => t('menu.log'), select: () => this.menu.openLog() },
+      { text: () => t('menu.quit'), select: () => this.scene.start('title') },
+    ]);
   }
 
   override update(): void {
-    if (this.time.now - this.time.startTime > 1500 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'))) this.scene.start('title');
+    this.menu.tick();
   }
 }

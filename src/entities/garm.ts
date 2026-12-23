@@ -21,6 +21,7 @@ export type GarmPhase = keyof typeof HP;
 type Move = (dt: number) => void;
 
 export class Garm extends Enemy {
+  override readonly scripted = true;
   readonly maxHp: number;
   /** Se llama una vez cuando la fase llega a cero. */
   onPhaseEnd?: () => void;

@@ -3,6 +3,7 @@
  * Es la única fuente de verdad: las salas se reconstruyen a partir de aquí.
  */
 import { ROOK } from '../config/physics';
+import type { PlayLog } from './playlog';
 import type { Ability } from './types';
 
 const SAVE_KEY = 'ferralia.save';
@@ -26,6 +27,7 @@ interface SaveData {
   relics: string[];
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
+  log: PlayLog;
 }
 
 function freshSave(): SaveData {
@@ -39,6 +41,7 @@ function freshSave(): SaveData {
     visited: [],
     relics: [],
     bond: 20,
+    log: { rooms: {}, shots: 0, swings: 0 },
   };
 }
 
@@ -91,6 +94,11 @@ class GameState {
   save(checkpoint: Checkpoint): boolean {
     this.data.checkpoint = checkpoint;
     return write(SAVE_KEY, this.data);
+  }
+
+  /** Actualiza el guardado sin mover el punto de regreso. */
+  keep(): void {
+    if (this.hasSave()) write(SAVE_KEY, this.data);
   }
 
   has(flag: string): boolean {

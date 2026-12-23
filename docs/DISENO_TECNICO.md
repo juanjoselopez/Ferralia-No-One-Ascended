@@ -60,7 +60,7 @@ Valor oculto de 0 a 100 que empieza en 20.
 | Acción | Cambio |
 | --- | --- |
 | Respuesta que la apoya | +3 a +5 |
-| Escolta sin que reciba daño | +5 |
+| Escolta con dos golpes o menos | +5 |
 | Entregarle una reliquia que pidió | +4 |
 | Respuesta que la hiere | −3 |
 
@@ -195,7 +195,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 ## 9. Pruebas
 
-- **Automáticas:** recorrer cada sala, medir saltos, comprobar que las puertas exigen la habilidad correcta y que no hay errores.
+- **Automáticas:** `tests/run.mjs` juega el prólogo completo y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
 
@@ -205,7 +205,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 | --- | --- |
 | El proyecto es enorme | Entregas jugables; no se avanza sin cumplir el criterio |
 | El arte por código queda simple | Aprovechar el diseño de Rook o sumar a un artista más adelante |
-| Miri molesta en las escoltas | Se esconde sola y no muere de un golpe |
+| Miri molesta en las escoltas | Vuela, esquiva casi siempre y nunca muere |
 | Parecerse demasiado a los referentes | Personajes, nombres, mapas y dibujos propios |
 
 ## 11. Licencias

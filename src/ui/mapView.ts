@@ -6,7 +6,7 @@ import { ROOMS } from '../data/rooms';
 import { t } from '../i18n';
 import { centered, panel } from './widgets';
 
-const CELL_W = 12.5;
+const CELL_W = 12;
 const CELL_H = 26;
 const ORIGIN = { x: 44, y: 116 } as const;
 

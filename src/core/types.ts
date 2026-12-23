@@ -45,6 +45,8 @@ export interface ExitDef {
   spawn: string;
   /** Las puertas exigen pulsar el botón de hablar. */
   door?: boolean;
+  /** Fuerza el tipo de transición; por defecto se deduce del borde. */
+  by?: 'up';
 }
 
 export interface HintDef {

@@ -10,7 +10,7 @@
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "art": "python3 tools/art/build.py",
-    "test": "node tests/run.mjs"
+    "test": "node tests/rules.mjs && node tests/run.mjs"
   },
   "dependencies": {
     "phaser": "^4.3.0"

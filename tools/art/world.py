@@ -311,6 +311,12 @@ def prop_frames() -> dict:
                        ([poly((60, 4), (84, 3), (85, 8), (60, 8))], "#F0E8D0", 1))
     p["window"] = simple(72, 108, ([poly((1, 107), (1, 24), (36, 1), (71, 24), (71, 107))], "#4A3A54", 3),
                          ([poly((7, 101), (7, 28), (33, 11), (33, 101))], "#39467A", 4), ([poly((39, 101), (39, 11), (65, 28), (65, 101))], "#39467A", 4))
+    p["ladder"] = simple(26, 96, ([cap(5, 0, 5, 96, 1.5)], "#8890A8", 1), ([cap(21, 0, 21, 96, 1.5)], "#8890A8", 1),
+                         *[([cap(5, y, 21, y, 1.1)], "#A8B4CC", 0) for y in range(6, 96, 11)])
+    hole = Canvas(72, 22)   # Boquete en el andén, visto de frente.
+    hole.part([poly((3, 1), (69, 1), (64, 9), (58, 7), (52, 17), (44, 12), (36, 20), (28, 13), (20, 17), (14, 8), (8, 10))], "#0E0C1C", shade=0, light=0)
+    hole.flat([cap(5, 1, 67, 1, .8)], "#4FC7B4")
+    p["hole"] = hole
     return {f"prop/{name}": canvas.image() for name, canvas in p.items()}
 
 

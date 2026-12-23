@@ -27,6 +27,7 @@ const ANIMATION: Record<string, { fps: number; loop?: boolean }> = {
   throw: { fps: 4, loop: false },
   wind: { fps: 14 },
   fly: { fps: 14 },
+  flyidle: { fps: 14 },
   spark: { fps: 24, loop: false },
   puff: { fps: 16, loop: false },
   boom: { fps: 16, loop: false },

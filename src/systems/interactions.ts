@@ -33,7 +33,7 @@ export class Interactions {
     for (const { x, y, talk } of def.examine ?? []) this.add({ x: x * TILE, y: y * TILE, range: 34, label: 'ui.look', run: () => game.talk(talk) });
     for (const exit of def.exits) {
       // Las puertas las abre la escena; aquí solo se muestra el aviso.
-      if (exit.door) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: 'ui.enter', run: () => undefined });
+      if (exit.door) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : 'ui.enter', run: () => undefined });
     }
     if (def.beacon) this.addBeacon(def.beacon.x, def.beacon.y, def.beacon.spawn);
   }

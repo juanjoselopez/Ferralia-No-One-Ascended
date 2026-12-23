@@ -6,6 +6,7 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { playlog } from '../core/playlog';
 import { state } from '../core/state';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
@@ -21,9 +22,13 @@ import { Interactions } from '../systems/interactions';
 import { Room } from '../systems/room';
 import type { UiScene } from './ui';
 
+/** Cómo se cruza de una sala a otra. */
+export type Passage = 'left' | 'right' | 'up' | 'down' | 'door' | 'fade';
+
 export interface Arrival {
   room: string;
   spawn: string;
+  by?: Passage;
 }
 
 interface Zone {
@@ -31,7 +36,8 @@ interface Zone {
   run: () => void;
 }
 
-const FADE_MS = 200;
+/** Distancia que Rook camina solo al entrar a una sala. */
+const WALK_IN_PX = 44;
 const LOOK_AHEAD_PX = 46;
 
 export class GameScene extends Phaser.Scene {
@@ -41,6 +47,8 @@ export class GameScene extends Phaser.Scene {
   fx!: Effects;
   combat!: Combat;
   things!: Interactions;
+  /** Compuertas cerradas: frenan a todos, no solo a Rook. */
+  readonly barriers: Phaser.Physics.Arcade.Image[] = [];
   /** Impide salir de la sala durante peleas y escenas. */
   locked = false;
   private zones: Zone[] = [];
@@ -59,6 +67,7 @@ export class GameScene extends Phaser.Scene {
 
   create(arrival: Arrival): void {
     const def = getRoom(arrival.room);
+    this.barriers.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -72,7 +81,6 @@ export class GameScene extends Phaser.Scene {
     this.room = new Room(this, def, this.fx);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
-    if (arrival.spawn === 'right') this.player.face(-1);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
@@ -83,17 +91,20 @@ export class GameScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setBounds(0, 0, this.room.widthPx, this.room.heightPx).setRoundPixels(true);
     camera.startFollow(this.player, true, 0.14, 0.16, 0, 34);
-    camera.fadeIn(FADE_MS, 13, 10, 24);
 
     audio.music(def.music);
     if (def.map[2]) state.visit(def.id);
     if (def.autosave) state.save({ room: def.id, spawn: arrival.spawn });
     this.ui.enterRoom(def);
+    this.ui.openCurtain(arrival.by ?? 'fade');
+    if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
+    camera.centerOn(this.player.x, this.player.y);
     STORIES[def.id]?.(this);
   }
 
   override update(_time: number, delta: number): void {
     const dt = Math.min(delta, 40);
+    playlog.time(this.room.def.id, delta);
     if (this.combat.frozen(dt)) return;
     this.player.tick(dt);
     this.miri?.tick(dt);
@@ -123,14 +134,22 @@ export class GameScene extends Phaser.Scene {
   spawn(kind: EnemyKind, x: number, y: number): Enemy {
     const enemy = this.combat.add(spawnEnemy(this, kind, x * TILE, y * TILE));
     this.collide(enemy);
+    enemy.setCollideWorldBounds(true);
+    this.barriers.forEach((barrier) => this.physics.add.collider(enemy, barrier));
     return enemy;
   }
 
-  addMiri(x: number, y: number): Miri {
+  addMiri(x: number, y: number, arriving = false): Miri {
     const miri = new Miri(this, x * TILE, y * TILE);
     this.collide(miri);
     this.miri = miri;
+    if (arriving) miri.walkIn(x * TILE);
     return miri;
+  }
+
+  addBarrier(barrier: Phaser.Physics.Arcade.Image): void {
+    this.barriers.push(barrier);
+    this.physics.add.collider([this.player, ...this.combat.enemies], barrier);
   }
 
   isFirmGround(x: number, y: number): boolean {
@@ -172,7 +191,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private checkZones(): void {
-    if (this.player.frozen) return;
+    if (this.player.frozen || this.player.walking) return;
     const zone = this.zones.find((candidate) => this.player.x >= candidate.x && this.player.grounded);
     if (!zone) return;
     this.zones.splice(this.zones.indexOf(zone), 1);
@@ -180,32 +199,41 @@ export class GameScene extends Phaser.Scene {
   }
 
   private checkExits(): void {
-    if (this.locked || this.player.frozen) return;
+    if (this.locked || this.player.frozen || this.player.walking) return;
     const box = this.player.hitbox();
     const exit = this.room.def.exits.find((candidate) => overlaps(box, tileRect(candidate)));
     if (!exit || (exit.door && !(input.pressed('interact') && this.player.grounded))) return;
-    this.travel({ room: exit.to, spawn: exit.spawn });
+    const by = exit.by ?? (exit.door ? 'door' : box.x > this.room.widthPx / 2 ? 'right' : 'left');
+    this.travel({ room: exit.to, spawn: exit.spawn, by });
   }
 
-  travel(arrival: Arrival, fadeMs = FADE_MS): void {
+  /** Cierra el telón y cambia de sala. Por los lados, Rook sale caminando de la pantalla. */
+  travel(arrival: Arrival): void {
     if (this.leaving) return;
     this.leaving = true;
+    const by = arrival.by ?? 'fade';
     this.player.frozen = true;
-    this.cameras.main.fadeOut(fadeMs, 13, 10, 24);
-    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.restart(arrival));
+    if (by === 'left' || by === 'right') this.player.walkOut(by === 'right' ? 1 : -1);
+    if (by === 'door' || by === 'up') {
+      audio.sfx('door');
+      this.tweens.add({ targets: this.player, alpha: 0, duration: 220 });
+    }
+    void this.ui.closeCurtain(by).then(() => this.scene.restart({ ...arrival, by }));
   }
 
   onDeath(): void {
+    playlog.death(this.room.def.id);
+    state.keep();
     this.player.frozen = true;
     this.locked = true;
     this.fx.boom(this.player.x, this.player.y - 20, 1.4);
     this.player.setVisible(false);
-    this.time.delayedCall(700, () => this.respawn());
+    this.time.delayedCall(900, () => this.ui.showDeath());
   }
 
   respawn(): void {
     state.healFully();
-    this.travel(state.data.checkpoint, 420);
+    this.travel({ ...state.data.checkpoint, by: 'fade' });
   }
 
   // ---------------------------------------------- herramientas de historia
