@@ -7,8 +7,10 @@ import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
 import { CHASE_ROOMS } from './rooms/chase';
 import { GLASS_ROOMS } from './rooms/glass';
+import { MIRROR_ROOMS } from './rooms/mirrors';
 import { RUIN_ROOMS } from './rooms/ruins';
 import { TOWN_ROOMS } from './rooms/town';
+import { TRENCH_ROOMS } from './rooms/trench';
 import { UNDERCITY_ROOMS } from './rooms/undercity';
 
 export interface BiomeDef {
@@ -28,6 +30,8 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'depths', name: 'biome.depths', color: 0x4e8c88, rooms: RUIN_ROOMS.filter((room) => DEPTHS.includes(room.id)) },
   { id: 'undercity', name: 'biome.undercity', color: 0x5c7a4a, rooms: UNDERCITY_ROOMS },
   { id: 'glass', name: 'biome.glass', color: 0x4a8a92, rooms: GLASS_ROOMS, sheet: 'glass' },
+  { id: 'mirrors', name: 'biome.mirrors', color: 0xa8864a, rooms: MIRROR_ROOMS, sheet: 'glass' },
+  { id: 'trench', name: 'biome.trench', color: 0x4a6a54, rooms: TRENCH_ROOMS, sheet: 'glass' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

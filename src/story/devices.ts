@@ -43,6 +43,49 @@ export function addGate(game: GameScene, column: number, floorRow: number): Gate
   };
 }
 
+export interface Shutter {
+  /** `now` evita el sonido y el movimiento al entrar a la sala. */
+  set(open: boolean, now?: boolean): void;
+}
+
+/** Compuerta que sube y baja cuantas veces haga falta. */
+export function addShutter(game: GameScene, column: number, floorRow: number): Shutter {
+  const x = (column + 0.5) * TILE;
+  const y = (floorRow - 2) * TILE;
+  const door = game.physics.add.staticImage(x, y, ATLAS, 'prop/gate').setDepth(DEPTH.prop + 5);
+  door.body.setSize(TILE, 4 * TILE);
+  game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image);
+  return {
+    set: (open, now = false) => {
+      door.body.enable = !open;
+      if (!now) audio.sfx('gate');
+      game.tweens.killTweensOf(door);
+      game.tweens.add({ targets: door, y: open ? y - 4 * TILE + 4 : y, duration: now ? 0 : 320 });
+    },
+  };
+}
+
+/** Vidrio grueso que solo cede ante un Disparo cargado. */
+export function addPane(game: GameScene, id: string, column: number, floorRow: number): void {
+  if (state.has(id)) return;
+  const x = (column + 0.5) * TILE;
+  const y = (floorRow - 2) * TILE;
+  const pane = game.physics.add.staticImage(x, y, ATLAS, 'prop/pane').setDepth(DEPTH.prop + 5);
+  pane.body.setSize(TILE, 4 * TILE);
+  game.addBarrier(pane as unknown as Phaser.Physics.Arcade.Image);
+  const target = { rect: { x: x - 10, y: y - 32, w: 20, h: 64 }, onHit: (charged?: boolean) => {
+    if (!charged) return audio.sfx('clank');
+    state.set(id);
+    state.keep();
+    game.combat.hittables.splice(game.combat.hittables.indexOf(target), 1);
+    pane.destroy();
+    audio.sfx('boom');
+    game.fx.shake(5, 200);
+    for (let i = 0; i < 4; i++) game.fx.boom(x, y - 24 + i * 16, 0.8);
+  } };
+  game.combat.hittables.push(target);
+}
+
 /** Interruptor colgante: se activa con un golpe o un disparo. */
 export function addSwitch(game: GameScene, x: number, y: number, onHit: () => void): void {
   const image = game.add.image(x, y, ATLAS, 'prop/switch/0').setDepth(DEPTH.prop + 5);

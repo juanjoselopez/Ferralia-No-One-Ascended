@@ -173,8 +173,8 @@ const world = await g.page.evaluate(() => {
 });
 check(`salidas válidas ${world.broken}`, !world.broken.length);
 check(`sin callejones ${world.shut}`, !world.shut.length);
-// Solo bajar por el boquete y volver por el pozo son de un sentido.
-check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft/.test(path)));
+// Solo bajar por el boquete y volver por el pozo son de un sentido; el Condensador cae de vuelta al Parador.
+check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus/.test(path)));
 
 // La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
 const chain = async (xp) => {
@@ -215,6 +215,17 @@ check('la caza de Lodos se cuenta sola', growth.hunted);
 // Cada paso de cada misión apunta a una sala real y a textos existentes.
 const quests = await g.page.evaluate(() => window.ferralia.quests.flatMap((quest) => quest.steps.filter((step) => !window.ferralia.rooms.has(step.room)).map((step) => `${quest.id}: ${step.room}`)));
 check(`misiones con salas válidas ${quests}`, !quests.length);
+
+// Las salas solo usan imágenes que existen y cada salida llega a un punto real.
+const broken = await g.page.evaluate(() => {
+  const { rooms, game } = window.ferralia;
+  const atlas = game.textures.get('atlas');
+  return [...rooms.values()].flatMap((room) => [
+    ...(room.props ?? []).filter(({ frame }) => !atlas.has(frame)).map(({ frame }) => `${room.id}: ${frame}`),
+    ...room.exits.filter(({ to, spawn }) => !rooms.get(to)?.spawns[spawn]).map(({ to, spawn }) => `${room.id} → ${to}.${spawn}`),
+  ]);
+});
+check(`imágenes y salidas de las salas ${broken}`, !broken.length);
 
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });

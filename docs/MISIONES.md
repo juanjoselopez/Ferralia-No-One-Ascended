@@ -23,8 +23,8 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Volver por alguien](#volver-por-alguien) | Principal | Cámara Hacedora | Abismo | Ambas armas +6 |
 | [Quién bebe el agua](#quién-bebe-el-agua) | Principal | Compuerta de servicio | La Linterna | Ambas armas +10 |
 | [Adónde iba la fila](#adónde-iba-la-fila) | Principal | Estación de reparto | La Linterna | Vínculo +3 |
-| [El camino a Crisol](#el-camino-a-crisol) | Principal | Puerta oeste | Puerta de Crisol *(por construir)* | Ambas armas +15 |
-| [Huellas en el muro](#huellas-en-el-muro) | Principal | Muro de las huellas | La Zanja *(por construir)* | Vínculo +4 |
+| [El camino a Crisol](#el-camino-a-crisol) | Principal | Puerta oeste | Puerta de Crisol | Ambas armas +15 |
+| [Huellas en el muro](#huellas-en-el-muro) | Principal | Muro de las huellas | Puesto de mando | Vínculo +4 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -33,6 +33,11 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Voces de la fila](#voces-de-la-fila) | Secundaria | Pozo de evacuación | Capilla del Ascensor | Guantelete +15 |
 | [Sombra para diez](#sombra-para-diez) | Secundaria | El Parador | El Parador | Ambas armas +12 |
 | [Colas de vidrio](#colas-de-vidrio) | Secundaria | El Parador | El Parador | Llave +20 |
+| [Los de Dunia](#los-de-dunia) | Secundaria | El Parador | El Parador | Ambas armas +18 |
+| [La que se cubre](#la-que-se-cubre) | Secundaria | Puesto de señales | El Parador | Ambas armas +15 |
+| [Un espejo para Tula](#un-espejo-para-tula) | Secundaria | Campamento de la fila | Campamento de la fila | Técnica: Rebote |
+| [Lo que dijo el otro](#lo-que-dijo-el-otro) | Secundaria | Puesto de señales | Galería hundida | Guantelete +25 |
+| [Pan para la casa 40](#pan-para-la-casa-40) | Secundaria | La Linterna | La Linterna | Llave +15, Vínculo +3 |
 
 ## 3. Misiones principales
 
@@ -108,7 +113,12 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | 3. Detén lo que recorre la ruta | Cañón, Caravana varada, Paso sin conductor | **Subjefe:** la Caravana sin Conductor |
 | 4. Consigue un manto en el santuario | Santuario del viento | Dejar una tuerca. Da el Manto |
 | 5. Vuelve al Parador por el aire | Santuario, El Parador | Subir por el aire caliente y planear |
-| 6. Cruza el camino del norte | El Parador | *Por construir: Campo de Espejos* |
+| 6. Cruza el Campo de Espejos con Miri | Borde de los espejos a Condensador | **Subjefe:** el Espejista Mayor. Da el Disparo cargado |
+| 7. Explora la Zanja, bajo la cisterna del Parador | Cisterna seca, Boca a Puesto de mando | **Subjefe:** la Última Orden. Dan el Recuerdo y el Contragolpe |
+| 8. Rompe el vidrio de la cisterna y sigue el agua | Cisterna seca, Bajo el pozo, Pozo Guardado | **Jefe de la parte:** el Rompecaravanas, tres fases |
+| 9. Abre la puerta de Crisol | Puerta de Crisol | Romper el vidrio con el Disparo mejorado |
+
+Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 
 ### Huellas en el muro
 
@@ -119,7 +129,7 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | **Inicio** | Muro de las huellas | Mirar las siluetas |
 | 1. Escucha el terminal de la caravana varada | Caravana varada | Suena al pasar |
 | 2. Compara notas con Miri en La Linterna | La Linterna | Hablar con Miri |
-| 3. Busca más huellas en el Yermo | La Zanja | *Por construir* |
+| 3. Busca qué hacían los Hacedores en la Zanja | Puesto de mando | Ver qué había detrás de la puerta |
 
 ## 4. Misiones secundarias
 
@@ -210,13 +220,63 @@ La da **Eco**, sin decirlo: quiere recordar.
 | 1. Vence a diez Escorpiones de vidrio | Todo el Mar de Vidrio | Cuentan los vencidos desde el principio |
 | 2. Avísale a Dunia | El Parador | Hablar con Dunia |
 
+### Los de Dunia
+
+*Capítulo 2.* Tres guías no volvieron.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Parador | Entregarle a Dunia la insignia de Teo, tras vencer a la Caravana |
+| 1. Encuentra las insignias de los tres guías | Caravana varada, Galería de zapadores, Campo de Espejos | Sobre un carro; en una repisa junto a la mesa; en la plataforma del último espejo |
+| 2. Llévaselas a Dunia | El Parador | Hablar con Dunia |
+
+### La que se cubre
+
+*Capítulo 2.* Una silueta no levanta los brazos.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Puesto de señales | Usar el Recuerdo por primera vez |
+| 1. Usa el Recuerdo frente a la última silueta del muro | Muro de las huellas | Mantener V junto a ella |
+| 2. Habla con Sera | El Parador | Contarle o no lo que se vio |
+
+### Un espejo para Tula
+
+*Capítulo 2.* Hace once años que no se ve la cara.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Campamento de la fila | Hablar con Tula después de salir al Yermo |
+| 1. Encuentra un espejo intacto en la Torre solar | Torre solar | Al pie, en el extremo este |
+| 2. Llévaselo a Tula | Campamento de la fila | Hablar con Tula. Enseña el Rebote |
+
+### Lo que dijo el otro
+
+*Capítulo 2.* Hay drones como Eco que siguen de turno.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Puesto de señales | Usar el Recuerdo por primera vez |
+| 1. Calma a un Eco Roto con tres Chispas en vez de vencerlo | Galería hundida | Tocar V tres veces cerca de él |
+
+### Pan para la casa 40
+
+*Capítulo 2.* Hay quien no pide porque le da vergüenza.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Hablar con Pip después de conocer el Parador |
+| 1. Consigue pan en el Parador | El Parador | Hablar con la peregrina |
+| 2. Llévaselo a la vecina de la fila, en Cogsend | Plaza de Cogsend | Hablar con la vecina |
+| 3. Cuéntale a Pip | La Linterna | Hablar con Pip |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 2. Fundición Crisol | Terminar las dos de arriba; apagar el horno | Los de Dunia; La que se cubre; Un espejo para Tula; El turno que falta; Nadie se queda. Detalle en [CAPITULO_2.md](CAPITULO_2.md) |
+| 2. Fundición Crisol | Apagar el horno | El turno que falta; Nadie se queda. Detalle en [CAPITULO_2.md](CAPITULO_2.md) |
 | 3 a 9. Siete complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |

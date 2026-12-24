@@ -20,7 +20,7 @@ function perform([start, moves]) {
   const { player } = scene;
   player.body.reset(start[0] * 16, start[1] * 16);
   const held = {};
-  const set = (wanted) => ['left', 'right', 'down', 'jump', 'dash', 'attack', 'spark'].forEach((action) => {
+  const set = (wanted) => ['left', 'right', 'down', 'jump', 'dash', 'attack', 'spark', 'shoot'].forEach((action) => {
     if (held[action] === Boolean(wanted[action])) return;
     held[action] = Boolean(wanted[action]);
     input.touch(action, held[action]);
@@ -41,7 +41,7 @@ function perform([start, moves]) {
         return resolve(null);
       }
       const move = moves[index];
-      if (state.data.pickups.length || ++total > 700 || !move) {
+      if (state.data.pickups.length || ++total > 1100 || !move) {
         set({});
         game.events.off('poststep', step);
         return resolve(state.data.pickups[0] ?? null);
@@ -71,6 +71,12 @@ function perform([start, moves]) {
         // Con el Manto: subir por el aire caliente o cruzar hasta pisar.
         set({ ...towards(dx, 5), jump: player.grounded ? frame % 6 > 0 : true });
         if (kind === 'draft' ? player.y < b * 16 : player.grounded && frame > 12) next();
+      } else if (kind === 'recall') {
+        set({ spark: frame % 60 < 45 });
+        if (scene.recall.active) next();
+      } else if (kind === 'pane') {
+        set(frame < 6 ? { [a > 0 ? 'right' : 'left']: true } : { shoot: frame % 80 < 60 });
+        if (state.has(b)) next();
       } else if (kind === 'spark') {
         set({ spark: frame % 50 < 10 });
         if (state.has(a)) next();
@@ -128,6 +134,20 @@ await attempt('cloth.2', 'g_canyon', 'right', BASE, [14, 44], [['walk', 5]]);
 await attempt('cloth.3', 'g_camp', 'right', BASE, [59, 16], [['jump', 54.5]]);
 await attempt('badge.1', 'g_camp', 'left', BASE, [32.5, 19], [['jump', 37]]);
 await attempt('relic.4', 'g_wall', 'left', BASE, [6, 19], [['walk', 11]]);
+
+const FULL = [...WIND, 'charge', 'recall'];
+FLAGS.push('C2-north-go', 'mirrors.done', 'C2-rim', 'C2-field', 'C2-relay', 'relay.open', 'C2-control', 'C2-memory-2', 'master.dead', 'C2-trench-1', 'C2-bunks', 'C2-sap', 'C2-memory-3', 'C2-doors', 'C2-doors-2', 'order.dead', 'C2-recall-2', 'C2-sunken', 'breaker.dead', 'C2-well', 'C2-05', 'C2-gate');
+await attempt('gear.field', 'g_field', 'right', WIND, [88, 22], [['draft', 84, 7.5], ['glide', 95], ['walk', 96]]);
+await attempt('gear.tower', 'g_tower', 'right', WIND, [5, 26], [['wall', -1, 11, true], ['jump', 8.5], ['walk', 9.5]]);
+await attempt('item.mirror', 'g_tower', 'left', BASE, [30, 56], [['walk', 39]]);
+await attempt('gear.bunks', 'g_bunks', 'left', FULL, [24, 19], [['recall'], ['jump', 22.5], ['jump', 15.5], ['jump', 11], ['walk', 6]]);
+await attempt('gear.bunks', 'g_bunks', 'left', [...WIND, 'charge'], [24, 19], [['jump', 22.5], ['jump', 15.5], ['jump', 11], ['walk', 6]], false);
+await attempt('badge.2', 'g_sap', 'right', BASE, [50, 16], [['jump', 47.5]]);
+await attempt('gear.gallery', 'g_gallery', 'right', FULL, [18, 24], [['pane', -1, 'gallery.pane'], ['walk', 5]]);
+await attempt('relic.6', 'g_doors', 'left', BASE, [30, 19], [['walk', 34.5]]);
+await attempt('gear.sunken', 'g_sunken', 'right', WIND, [63, 9], [['glide', 77], ['walk', 78]]);
+await attempt('relic.7', 'g_gate', 'left', BASE, [5, 19], [['walk', 10]]);
+await attempt('relic.5', 'g_control', 'right', BASE, [58, 19], [['walk', 53]]);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

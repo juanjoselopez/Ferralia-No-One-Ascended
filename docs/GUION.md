@@ -2,7 +2,7 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo, el capítulo 1 y la primera mitad del Yermo ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo, el capítulo 1 y la parte 1 del capítulo 2 ya están en el juego; lo que sigue se afinará al construir cada zona.
 
 **Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 2 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
@@ -1565,13 +1565,296 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Afuera empieza el Yermo. Llevo la radio. Y capucha.
 
-### Lo que sigue en la parte 1 *(borrador)*
+**Parte 1, segunda mitad: Campo de Espejos, la Zanja y el Pozo Guardado.** Ya está en el juego.
 
-#### C2-04 · El Rompecaravanas
+### C2-north-go · Miri llega
 
-*Un gusano mecánico emerge del vidrio.*
+*Una hora después. Una silueta con un sombrero enorme cruza la llanura.*
 
-> **ROMPECARAVANAS** · *Máquina sin dueño*
+**MIRI:** Dos litros de agua, tres mapas y un sombrero. Llegué.
+
+**ROOK:** Es el sombrero de Barnaby.
+
+**MIRI:** Es un préstamo que él todavía no conoce.
+
+**DUNIA:** ¿Esta es la de la radio?
+
+**MIRI:** Linterna, mucho gusto.
+
+**ROOK:** Se llama Miri.
+
+**MIRI:** Los espejos se mueven de a dos: uno gira, otro recibe. Por eso vine. Y porque la Linterna está muy callada.
+
+**ROOK:** Dijiste que por fin podías leer.
+
+**MIRI:** Puedo leer. Nadie rompe nada mientras leo. Es rarísimo.
+
+### C2-rim · Campo de Espejos
+
+*Cientos de paneles, en filas perfectas. Todos miran hacia una torre.*
+
+**MIRI:** Es una central. Juntaban sol y lo mandaban ahí.
+
+**ECO:** Capacidad estimada: cuatro ciudades. Consumo actual: ninguno.
+
+**ROOK:** Entonces energía no les faltaba.
+
+**MIRI:** No. Les sobraba.
+
+**ROOK:** Olmo dice que subieron porque aquí ya no quedaba nada.
+
+**MIRI:** A lo mejor hablaba de otra cosa.
+
+### C2-field · Primer espejo
+
+**ECO:** El haz corta. No es una metáfora.
+
+**MIRI:** Pega al espejo y se da vuelta. El rayo tiene que llegar a esa celda.
+
+### C2-relay · De a dos
+
+**MIRI:** Esa consola mueve un espejo de allá, pero se suelta sola. Si yo la sujeto, tú corres.
+
+**ROOK:** ¿Cuánto aguantas?
+
+**MIRI:** Lo que tarde en cansarme el brazo. No pares a mirar cosas.
+
+### C2-relay-2 · Del otro lado
+
+*La compuerta queda trabada. Miri llega volando, sin aliento.*
+
+**MIRI:** ¿Viste? Equipo.
+
+**ROOK:** Casi me aplasta la puerta.
+
+**MIRI:** Casi. Es la parte buena de «casi».
+
+### C2-control · El sello
+
+*Un mapa en la pared. En una esquina, un sello de lacre.*
+
+**MIRI:** Ese sello es de Vantorre.
+
+**ROOK:** ¿De ahora?
+
+**MIRI:** De hace nueve años. «Terreno sin valor. Retirar de los mapas públicos.»
+
+**ROOK:** No parece que no valga nada.
+
+**MIRI:** Yo tenía diez años. Ese verano mi padre me enseñó a leer mapas. Me decía que un mapa nunca miente.
+
+- ▸ «Quizás él no sabía.»
+  - **MIRI:** Es su sello. O no lee lo que firma, o sí lo lee. No sé cuál prefiero.
+- ▸ «¿Quieres seguir?»
+  - **MIRI:** Quiero saber qué más borraron. Eso es seguir, ¿no?
+
+### C2-memory-2 · Turno de espejos
+
+**VOZ GRABADA:** Orientación sur completa. Nos piden girar la fila doce hacia el cielo.
+
+**VOZ GRABADA:** Pregunté qué hay que iluminar. Dicen que nada. Que hay que encandilar.
+
+**MIRI:** ¿Encandilar a quién?
+
+**ECO:** La fila doce apunta hacia arriba. No hay nadie arriba.
+
+**ROOK:** Ahora no hay.
+
+**MIRI:** …Aves, a lo mejor. Las aves se estrellan contra los paneles.
+
+### C2-master · El Espejista Mayor
+
+*Una figura alta barre el polvo de los espejos. Se detiene. Se multiplica.*
+
+**ECO:** Unidad de mantenimiento. Lleva mucho tiempo sin visitas.
+
+**MIRI:** ¿Cuál es el de verdad?
+
+**ROOK:** El que tenga los pies en el suelo.
+
+**MIRI:** ¡Ninguno tiene los pies en el suelo!
+
+### C2-master-end · Silencio
+
+*El autómata se inclina, como al terminar un turno, y se apaga.*
+
+**MIRI:** Seguía limpiando.
+
+**ROOK:** Nadie le avisó que ya no hacía falta.
+
+### C2-focus · El condensador
+
+*Un cristal del tamaño de un puño, tibio, todavía cargado.*
+
+**ECO:** Condensador de luz. Compatible con su guantelete. Garantía vencida.
+
+**MIRI:** Mantén el gatillo hasta que brille. Y no me apuntes.
+
+### C2-mirrors-end · Cada cual a lo suyo
+
+**MIRI:** Yo vuelvo con los mapas. Quiero ver qué otros lugares «no valen nada».
+
+**ROOK:** ¿Vas a estar bien?
+
+**MIRI:** Es raro que lo preguntes tú.
+
+*Le deja el sombrero puesto a Rook. Dura tres segundos. Se lo vuelve a llevar.*
+
+**MIRI:** Es un préstamo.
+
+### C2-trench-1 · La Zanja
+
+**ROOK:** Hay túneles debajo del Parador. Muchos.
+
+**MIRI:** ¿De Hacedores?
+
+**ROOK:** Sí. Pero no como la Cámara. Estos los hicieron con apuro.
+
+### C2-bunks · Literas
+
+**ROOK:** Literas. Cuatro por pared.
+
+**ECO:** Capacidad del recinto: trescientas personas. Ventilación: para cien.
+
+**MIRI:** A lo mejor eran para los obreros de la central.
+
+**ROOK:** Hay camas de niño.
+
+*La radio tarda en responder.*
+
+**MIRI:** A lo mejor venían con sus familias.
+
+### C2-sap · Sacos
+
+**ROOK:** Sacos de arena en las puertas.
+
+**ECO:** Uso habitual: inundaciones.
+
+**ROOK:** Aquí no llueve.
+
+**ECO:** No tengo otro uso registrado. Tengo un espacio vacío donde debería estar.
+
+### C2-recall · El Recuerdo
+
+*Un dron idéntico a Eco, apagado, sostiene un cable en la pared.*
+
+**ECO:** Modelo: el mío. Estado: terminado.
+
+**ROOK:** ¿Lo conocías?
+
+**ECO:** No lo recuerdo. Eso no responde su pregunta.
+
+*Eco toca el cable. Por un instante, el túnel está lleno de gente.*
+
+**ROOK:** Están corriendo.
+
+**ECO:** Hacia adentro.
+
+**ROOK:** ¿De qué?
+
+**ECO:** El registro no tiene sonido. Puedo volver a mostrarlo. No puedo explicarlo.
+
+### C2-recall-2 · Se puede pisar
+
+**ECO:** Curioso. Lo que muestro sostiene peso. No lo pondré en el informe.
+
+### C2-memory-3 · Lista de abordaje
+
+**VOZ GRABADA:** Puerta cuatro, llena. Puerta cinco, llena.
+
+**VOZ GRABADA:** Hay gente afuera. Me piden que cierre igual.
+
+**VOZ GRABADA:** …Cierro.
+
+**ROOK:** Eco. ¿Afuera de dónde?
+
+**ECO:** Afuera de aquí.
+
+**MIRI:** Cuando se llena la plaza también cierran las puertas. Es… por seguridad.
+
+**ROOK:** Sí. Por seguridad.
+
+### C2-doors · Desde adentro
+
+**ROOK:** Esta puerta solo se abre desde adentro.
+
+**ECO:** La Chispa atraviesa el muro. La cortesía, no.
+
+### C2-doors-2 · Las marcas
+
+*Del lado de afuera hay marcas en el metal. Son muchas. Están a la altura de las manos.*
+
+**MIRI:** ¿Qué ves?
+
+**ROOK:** Rayones.
+
+**MIRI:** ¿De máquinas?
+
+**ROOK:** …No sé.
+
+*Rook sí sabe. Sigue caminando.*
+
+### C2-other · Lo que dijo el otro
+
+*El dron deja de temblar. Su luz cambia de color.*
+
+**DRON:** …turno… ¿quién sigue?
+
+**ECO:** Nadie. Puede descansar.
+
+**DRON:** ¿Llegaron?
+
+*Eco tarda mucho en contestar.*
+
+**ECO:** Sí.
+
+*El otro se apaga despacio.*
+
+**ROOK:** No sabes si llegaron.
+
+**ECO:** No. Creo que por primera vez entiendo para qué sirve no decirlo.
+
+### C2-order · Mantener posición
+
+**VOZ:** Mantener posición. Nadie cruza. Mantener posición.
+
+**ROOK:** No hay nadie más. Puedes parar.
+
+**VOZ:** Mantener posición.
+
+### C2-trench · La puerta
+
+*Detrás de la máquina, la puerta se abre sola. Adentro hay un cuarto vacío y una silla.*
+
+**ROOK:** No protegía nada.
+
+**ECO:** Protegía la orden.
+
+**MIRI:** ¿Contra quién construyes algo así?
+
+**ROOK:** Ladrones, quizás. Gente que quería entrar.
+
+**MIRI:** O gente que quería salir.
+
+*Nadie lo anota.*
+
+### C2-counter · Contragolpe
+
+**ECO:** Su reflejo mejoró. Golpee justo cuando lo ataquen. No antes. No después.
+
+**ROOK:** Qué fácil lo dices.
+
+### C2-sunken · Bajo el pozo
+
+**ROOK:** La tubería de la cisterna sigue por aquí.
+
+**MIRI:** Entonces el agua venía de ahí.
+
+**ROOK:** Viene. Se oye.
+
+### C2-04 · El Rompecaravanas
+
+*El suelo se levanta. Un gusano mecánico emerge del vidrio.*
 
 **MIRI:** ¿Eso es de Vantorre?
 
@@ -1581,15 +1864,51 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Las excavadoras no apuntan.
 
-*En su interior hay un núcleo de cañón.*
+### C2-04-two · El cañón
 
-> **Nueva habilidad: Disparo cargado.**
+**ECO:** Blindaje frontal completo. Abre la boca para disparar. Es su único defecto de diseño.
 
-> **Reliquia Hacedora 2.** *«Unidad autónoma de denegación. Objetivo: que nadie llegue al agua.»*
+### C2-04-three · Sin suelo
 
-#### C2-05 · Decisión
+*La arena se hunde. Donde había suelo, ahora no hay nada.*
 
-*De vuelta en la Linterna. Miri lee la reliquia dos veces.*
+**ECO:** Aquí hubo un piso. Lo recuerdo.
+
+### C2-04-end · Lo que vigilaba
+
+*La máquina se apaga. Algo cede bajo tierra, y sube agua. Limpia. Fría.*
+
+**ROOK:** Miri. Hay agua.
+
+**MIRI:** ¿Cuánta?
+
+**ROOK:** Toda.
+
+### C2-well · La tubería
+
+*Junto a la bomba hay una tubería roja, nueva. La máquina nunca la tocó.*
+
+**ROOK:** Hay una tubería de Vantorre. Va directo a la fábrica.
+
+**MIRI:** ¿Y esa cosa no la rompió?
+
+**ROOK:** Tiene una marca de los Hacedores. Para la máquina, esta tubería era de los suyos.
+
+**MIRI:** Pero la marca es nueva.
+
+**ROOK:** Sí.
+
+*Las dos radios quedan en silencio.*
+
+**MIRI:** Alguien sabe usar las llaves de los Hacedores. Alguien de ahora.
+
+**ROOK:** Vuelvo. Hay que contarlo en el Parador.
+
+### C2-05 · Decisión
+
+*La Linterna. Miri lee la placa de la máquina dos veces.*
+
+**MIRI:** «Unidad autónoma. Objetivo: que nadie llegue al agua.»
 
 **MIRI:** Los Hacedores construían máquinas para que nadie llegara al agua.
 
@@ -1601,9 +1920,190 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¿Cómo las resolvieron?
 
-*Silencio.*
+*Silencio. Barnaby limpia un lente que ya está limpio.*
+
+**ROOK:** Tú habías estado en el Yermo.
+
+**BARNABY:** Una vez. Hace mucho. Con alguien que hacía las mismas preguntas.
+
+**MIRI:** ¿Y qué le contestaste?
+
+**BARNABY:** Que dejara de hacerlas.
+
+*Se va a revisar una bomba que no está rota.*
 
 **ROOK:** Empecemos por la Fundición.
+
+### C2-06 · Informe a Varro
+
+*El estudio de los Vantorre. Es de noche.*
+
+**TASADOR:** Se cayó el guardián del pozo, señor.
+
+**VARRO:** ¿Se cayó?
+
+**TASADOR:** Lo tiraron.
+
+**VARRO:** Nadie ha podido con él en trescientos años.
+
+**TASADOR:** Hay un refugio cerca. Peregrinos, caravaneros. Ahora tienen agua.
+
+**VARRO:** Entonces ahora tienen algo que contar. Cuéntalos.
+
+*El Tasador saca una tiza roja.*
+
+### C2-gate · Crisol
+
+*La puerta de la Fundición Crisol. El suelo vibra. En lo alto, un jabalí mira hacia abajo. No llama a nadie.*
+
+**ROOK:** Miri. Llegué.
+
+**ROOK:** Hay un jabalí arriba, en la baranda. Me vio. No llamó a nadie.
+
+**MIRI:** Uno de ocho.
+
+**ROOK:** Uno de ocho.
+
+### C2-recall-wall · La que se cubre
+
+*El muro se llena de luz. Las siluetas tienen cuerpo por un instante.*
+
+*Quienes levantan los brazos no saludan. Miran hacia arriba. La que se cubre la cara es la única que mira hacia Rook.*
+
+**ROOK:** No están saludando. Miran hacia arriba.
+
+**ROOK:** Y ella mira hacia acá.
+
+**ROOK:** No estaba llorando.
+
+**ECO:** ¿Debo guardar esto?
+
+**ROOK:** Sí. Pero no se lo muestres a nadie todavía.
+
+### C2-sera-4 · Sera, la que se cubre
+
+**SERA:** Traes otra cara. ¿Volviste al muro?
+
+- ▸ «Contarle lo que se vio.»
+  - **SERA:** …Gracias. No sé qué hacer con eso. Pero gracias.
+- ▸ «Decirle que rece por ella.»
+  - **SERA:** Siempre rezo por ella. Hoy voy a hacerlo distinto.
+
+**SERA:** Toma. Era de mi maestra. Ella tampoco levantaba los brazos en las ceremonias.
+
+### C2-sera-5 · Sera, después
+
+**SERA:** Hay días en que rezar se parece mucho a preguntar.
+
+### C2-dunia-5 · Los tres guías
+
+**ROOK:** Son las otras dos.
+
+**DUNIA:** Teo. Marisol. El viejo Anso. Ya están los tres.
+
+*Las cose una junto a otra, por dentro del abrigo.*
+
+**DUNIA:** ¿Sabes qué es lo peor? Que ahora puedo dejar de mirar la ruta. Y no sé qué mirar.
+
+**ROOK:** Puedes mirar el pozo.
+
+**DUNIA:** …Sí. Alguien va a tener que cuidarlo.
+
+### C2-water-1 · El Parador, con agua
+
+**SERA:** Los niños no paran de beber. Les duele la barriga y siguen bebiendo.
+
+### C2-water-2 · Dunia, con agua
+
+**DUNIA:** Esta mañana había una marca de tiza en la puerta. Roja. ¿Sabes qué quiere decir?
+
+**ROOK:** Que alguien los está contando.
+
+### C2-tula-mirror-1 · Un espejo para Tula
+
+**TULA:** ¿Vas al Yermo? Dicen que hay espejos.
+
+**ROOK:** Muchos.
+
+**TULA:** Hace once años que no me veo la cara. Aquí abajo el agua no refleja.
+
+**TULA:** No es vanidad. Es que ya no sé a quién se parece mi hija.
+
+### C2-tula-mirror-2 · Tula se mira
+
+*Tula sostiene el espejo un rato largo.*
+
+**TULA:** Ah. Se parece a mí.
+
+**ROOK:** ¿Es bueno?
+
+**TULA:** Hoy sí. Mira, te enseño algo: si tiras contra lo que brilla, vuelve. Mi padre cazaba ratas así.
+
+### C2-tula-mirror-3 · Tula, después
+
+**TULA:** Tengo más arrugas de las que esperaba. Todas son mías.
+
+### C2-pip-bread-1 · Pan para la casa 40
+
+**PIP:** Olmo me contó que la casa 40 no pide pan porque les da vergüenza.
+
+**ROOK:** ¿Y?
+
+**PIP:** Y yo reparto cartas, no juzgo. Si encuentras pan en el Parador, llévaselo a la vecina de la fila. Di que se equivocaron de puerta.
+
+### C2-bread-2 · El pan de la peregrina
+
+**ROOK:** ¿Te sobra un pan?
+
+**PEREGRINA:** Nunca sobra. Toma.
+
+### C2-bread-3 · Se equivocaron de puerta
+
+**ROOK:** Creo que esto es de otra casa.
+
+**VECINA:** …Sí. Debe ser un error.
+
+*Ninguna de las dos partes lo corrige.*
+
+**VECINA:** Si vuelven a equivocarse, no pasa nada.
+
+### C2-pip-bread-4 · Pip, después
+
+**PIP:** ¿Se equivocaron de puerta?
+
+**ROOK:** Por completo.
+
+**PIP:** Excelente servicio.
+
+### C2-recall-queue · La fila entera
+
+*La estación se llena. Cientos de personas, ordenadas, con un papel en la mano.*
+
+**ROOK:** Nadie empuja.
+
+**ECO:** Doscientos doce avanzan. El resto se queda mirando la puerta.
+
+**ROOK:** ¿Y después?
+
+**ECO:** Después el registro muestra la estación vacía. Entre una imagen y la otra hay once minutos.
+
+### C2-recall-lift · La puerta abierta
+
+*El ascensor está abierto. Una niña entra de la mano de alguien que no se ve.*
+
+*Antes de que se cierre, mira hacia atrás y saluda.*
+
+**ROOK:** El ascensor está abierto. Hay una niña.
+
+**ROOK:** Se despide de alguien que se queda.
+
+**ROOK:** …Ella sí saludaba.
+
+> **Reliquia Hacedora: Orden de compra.** *«Parcela 12. Uso: ninguno. Se recomienda que nadie pregunte.» Lleva el sello de los Vantorre.*
+>
+> **Reliquia Hacedora: Letrero de puerta.** *«Cierre desde adentro. No abra aunque reconozca la voz.»*
+>
+> **Reliquia Hacedora: Placa de la máquina.** *«Unidad autónoma. Objetivo: que nadie llegue al agua.»*
 
 ### Parte 2 · Fundición Crisol *(borrador)*
 

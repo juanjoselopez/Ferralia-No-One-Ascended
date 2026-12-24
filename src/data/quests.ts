@@ -3,6 +3,7 @@
  * una misión empieza cuando ocurre `start` y termina cuando se cumplen todos sus pasos.
  * docs/MISIONES.md las explica para quien lee; ambos deben coincidir.
  */
+import type { Ability } from '../core/types';
 import type { TextKey } from '../i18n';
 import type { WeaponId } from './skills';
 
@@ -21,7 +22,7 @@ export interface QuestDef {
   /** Hecho que la inicia. */
   start: string;
   steps: readonly QuestStep[];
-  reward?: { xp?: Partial<Record<WeaponId, number>>; bond?: number };
+  reward?: { xp?: Partial<Record<WeaponId, number>>; bond?: number; ability?: Ability };
   /** Conversación al completarla. */
   talk?: string;
 }
@@ -134,7 +135,6 @@ export const QUESTS: readonly QuestDef[] = [
     talk: 'C1-eco-voices',
   },
   {
-    // El último paso se cumple en el Campo de Espejos, que todavía no está construido.
     id: 'road', kind: 'main', name: 'quest.road', start: 'C2-01',
     steps: [
       { done: 'C2-inn', text: 'quest.road.1', room: 'g_inn' },
@@ -142,17 +142,19 @@ export const QUESTS: readonly QuestDef[] = [
       { done: 'caravan.dead', text: 'quest.road.3', room: 'g_pass' },
       { done: 'mantle.got', text: 'quest.road.4', room: 'g_shrine' },
       { done: 'C2-back', text: 'quest.road.5', room: 'g_inn' },
-      { done: 'crisol.gate', text: 'quest.road.6', room: 'g_inn' },
+      { done: 'mirrors.done', text: 'quest.road.6', room: 'g_focus' },
+      { done: 'order.dead', text: 'quest.road.7', room: 'g_command' },
+      { done: 'breaker.dead', text: 'quest.road.8', room: 'g_well' },
+      { done: 'crisol.gate', text: 'quest.road.9', room: 'g_gate' },
     ],
     reward: { xp: { wrench: 15, gauntlet: 15 } },
   },
   {
-    // Sigue en la Zanja, con el Recuerdo de Eco.
     id: 'prints', kind: 'main', name: 'quest.prints', start: 'C2-wall',
     steps: [
       { done: 'C2-memory-1', text: 'quest.prints.1', room: 'g_camp' },
       { done: 'C2-miri-wall', text: 'quest.prints.2', room: 'lantern' },
-      { done: 'C2-trench', text: 'quest.prints.3', room: 'g_inn' },
+      { done: 'C2-trench', text: 'quest.prints.3', room: 'g_command' },
     ],
     reward: { bond: 4 },
   },
@@ -171,5 +173,43 @@ export const QUESTS: readonly QuestDef[] = [
       { done: 'C2-dunia-hunt', text: 'quest.tails.2', room: 'g_inn' },
     ],
     reward: { xp: { wrench: 20 } },
+  },
+  {
+    id: 'badges', kind: 'side', name: 'quest.badges', start: 'C2-dunia-3',
+    steps: [
+      { done: 'count.badge.3', text: 'quest.badges.1', room: 'g_sap' },
+      { done: 'C2-dunia-5', text: 'quest.badges.2', room: 'g_inn' },
+    ],
+    reward: { xp: { wrench: 18, gauntlet: 18 } },
+  },
+  {
+    id: 'cover', kind: 'side', name: 'quest.cover', start: 'C2-recall-2',
+    steps: [
+      { done: 'C2-recall-wall', text: 'quest.cover.1', room: 'g_wall' },
+      { done: 'C2-sera-4', text: 'quest.cover.2', room: 'g_inn' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 } },
+  },
+  {
+    id: 'mirror', kind: 'side', name: 'quest.mirror', start: 'C2-tula-mirror-1',
+    steps: [
+      { done: 'item.mirror', text: 'quest.mirror.1', room: 'g_tower' },
+      { done: 'C2-tula-mirror-2', text: 'quest.mirror.2', room: 'u_camp' },
+    ],
+    reward: { ability: 'ricochet' },
+  },
+  {
+    id: 'other', kind: 'side', name: 'quest.other', start: 'C2-recall-2',
+    steps: [{ done: 'C2-other', text: 'quest.other.1', room: 'g_gallery' }],
+    reward: { xp: { gauntlet: 25 } },
+  },
+  {
+    id: 'bread', kind: 'side', name: 'quest.bread', start: 'C2-pip-bread-1',
+    steps: [
+      { done: 'C2-bread-2', text: 'quest.bread.1', room: 'g_inn' },
+      { done: 'C2-bread-3', text: 'quest.bread.2', room: 'plaza' },
+      { done: 'C2-pip-bread-4', text: 'quest.bread.3', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 15 }, bond: 3 },
   },
 ];

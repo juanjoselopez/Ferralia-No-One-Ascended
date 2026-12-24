@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { HIT_STOP_MS, ROOK } from '../config/physics';
+import { CHARGE, COUNTER, HIT_STOP_MS, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { overlaps, type Rect } from '../core/types';
@@ -15,7 +15,8 @@ import { gainXp } from './progress';
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
   rect: Rect;
-  onHit(): void;
+  /** `charged` si lo alcanzó un Disparo cargado. */
+  onHit(charged?: boolean): void;
 }
 
 /** Qué tan cerca debe estar un enemigo para contar como pelea. */
@@ -28,6 +29,9 @@ interface Shot {
   vy: number;
   damage: number;
   kind: Hit['kind'];
+  charged?: boolean;
+  /** Rebotes que le quedan. */
+  bounces: number;
   /** Enemigos que aún puede atravesar. */
   pierce: number;
   struck: Set<Enemy>;
@@ -149,14 +153,34 @@ export class Combat {
     sprite.setRotation(Math.atan2(dy, dx)).setScale(heavy ? 1.7 : 1);
     this.shots.push({
       sprite, vx: dx * ROOK.shotSpeed, vy: dy * ROOK.shotSpeed, damage: ROOK.shotDamage * (heavy ? 2 : 1), kind: 'shot',
-      pierce: state.skill('pierce') ? 1 : 0, struck: new Set(), left: Infinity,
+      pierce: state.skill('pierce') ? 1 : 0, struck: new Set(), left: Infinity, bounces: state.can('ricochet') ? 1 : 0,
     });
+  }
+
+  shootCharged(x: number, y: number, dx: number, dy: number): void {
+    const core = state.has('charge.core');
+    const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/bigshot/0').setDepth(DEPTH.fx).play('fx/bigshot').setRotation(Math.atan2(dy, dx)).setScale(core ? 1.35 : 1);
+    if (core) sprite.setTint(0xffd890);
+    this.game.fx.shake(3, 90);
+    this.shots.push({
+      sprite, vx: dx * ROOK.shotSpeed, vy: dy * ROOK.shotSpeed, damage: core ? CHARGE.coreDamage : CHARGE.damage, kind: 'shot', charged: true,
+      pierce: core ? Infinity : 1, struck: new Set(), left: Infinity, bounces: 0,
+    });
+  }
+
+  /** Contragolpe: quien atacó queda expuesto. */
+  riposte(): void {
+    const { player } = this.game;
+    const enemy = this.nearestEnemy(player.x, player.y - 20, 110);
+    if (!enemy) return;
+    if (enemy.scripted) enemy.takeHit({ damage: COUNTER.damage, x: player.x, y: player.y - 20, kind: 'melee', heavy: true });
+    else enemy.shock(COUNTER.stunMs);
   }
 
   /** Onda del Remate: corre por el suelo y hiere a todo lo que toca. */
   quake(x: number, y: number, direction: 1 | -1): void {
     const sprite = this.game.add.sprite(x, y - 8, ATLAS, 'fx/wave/0').setDepth(DEPTH.fx).setTint(0x8fe8ff).setFlipX(direction < 0).play('fx/wave');
-    this.shots.push({ sprite, vx: direction * QUAKE_SPEED, vy: 0, damage: 2, kind: 'melee', pierce: Infinity, struck: new Set(), left: QUAKE_MS });
+    this.shots.push({ sprite, vx: direction * QUAKE_SPEED, vy: 0, damage: 2, kind: 'melee', pierce: Infinity, struck: new Set(), left: QUAKE_MS, bounces: 0 });
   }
 
   private tickShots(dt: number): void {
@@ -173,19 +197,29 @@ export class Combat {
   }
 
   private shotLands(shot: Shot): boolean {
-    const { sprite, vx, kind, damage, struck } = shot;
-    const box = around(sprite.x, sprite.y, kind === 'shot' ? 5 : 11);
+    const { sprite, vx, kind, damage, struck, charged = false } = shot;
+    const box = around(sprite.x, sprite.y, charged ? 10 : kind === 'shot' ? 5 : 11);
     const target = this.enemies.find((enemy) => enemy.active && !struck.has(enemy) && overlaps(box, enemy.hitbox()));
     if (target) {
       struck.add(target);
       // El origen se corre hacia atrás para saber de qué lado llegó.
-      const result = target.takeHit({ damage, x: sprite.x - Math.sign(vx) * 14, y: sprite.y, kind });
+      const result = target.takeHit({ damage, x: sprite.x - Math.sign(vx) * 14, y: sprite.y, kind, heavy: charged, charged });
       this.game.fx.spark(sprite.x, sprite.y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
       return result !== 'hurt' || shot.pierce-- <= 0;
     }
     const object = this.hittables.find(({ rect }) => overlaps(box, rect));
-    object?.onHit();
+    object?.onHit(charged);
+    if (!object && shot.bounces > 0 && this.game.room.isSolid(sprite.x, sprite.y)) {
+      shot.bounces--;
+      shot.vx *= -1;
+      shot.vy *= -1;
+      sprite.x += (shot.vx * 2) / 60;
+      sprite.y += (shot.vy * 2) / 60;
+      sprite.setRotation(Math.atan2(shot.vy, shot.vx));
+      audio.sfx('clank');
+      return false;
+    }
     if (object || this.game.room.isSolid(sprite.x, sprite.y)) {
       this.game.fx.puff(sprite.x, sprite.y, 0.5);
       return true;

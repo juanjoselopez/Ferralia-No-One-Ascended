@@ -7,8 +7,8 @@ export interface ToolDef {
   /** Falta en lo que Rook lleva desde el inicio. */
   ability?: Ability;
   frame: string;
-  /** Botón que se muestra en cada tipo de control. */
-  keys: Record<Device, string>;
+  /** Botón que se muestra en cada tipo de control; sin él, solo aparece en el cuaderno. */
+  keys?: Record<Device, string>;
 }
 
 const same = (key: string): Record<Device, string> => ({ keyboard: key, gamepad: key, touch: key });
@@ -21,6 +21,10 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'dive', frame: 'item/dive/0', keys: same('▾X') },
   { ability: 'grip', frame: 'item/grip/0', keys: { keyboard: 'Z', gamepad: 'A', touch: 'Z' } },
   { ability: 'mantle', frame: 'item/mantle/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
+  { ability: 'charge', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
+  { ability: 'recall', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
+  { ability: 'counter', frame: 'item/counter/0' },
+  { ability: 'ricochet', frame: 'item/ricochet/0' },
 ];
 
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
@@ -29,4 +33,8 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   dive: { name: 'ability.dive', text: 'ability.dive.text', heading: 'ui.ability' },
   grip: { name: 'ability.grip', text: 'ability.grip.text', heading: 'ui.ability' },
   mantle: { name: 'ability.mantle', text: 'ability.mantle.text', heading: 'ui.ability' },
+  charge: { name: 'ability.charge', text: 'ability.charge.text', heading: 'ui.ability' },
+  recall: { name: 'ability.recall', text: 'ability.recall.text', heading: 'ui.eco' },
+  counter: { name: 'ability.counter', text: 'ability.counter.text', heading: 'ui.technique' },
+  ricochet: { name: 'ability.ricochet', text: 'ability.ricochet.text', heading: 'ui.technique' },
 };

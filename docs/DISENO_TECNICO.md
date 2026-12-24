@@ -14,6 +14,9 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Chispa de Eco | V o F | LB | Botón |
 | Golpe en picada | Abajo + X en el aire | Abajo + X | Botones |
 | Planear con el Manto | Mantener Z al caer | Mantener A | Botón |
+| Disparo cargado | Mantener C y soltar | Mantener B y soltar | Botón |
+| Recuerdo de Eco | Mantener V | Mantener LB | Botón |
+| Contragolpe | X justo al recibir el golpe | X | Botón |
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |

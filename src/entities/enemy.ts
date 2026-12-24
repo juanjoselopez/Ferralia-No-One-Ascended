@@ -13,6 +13,8 @@ export interface Hit {
   kind: 'melee' | 'shot' | 'dive';
   /** Rompe guardias y empuja más lejos. */
   heavy?: boolean;
+  /** Disparo cargado: atraviesa blindajes. */
+  charged?: boolean;
 }
 
 export type HitResult = 'hurt' | 'blocked' | 'ignored';

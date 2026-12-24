@@ -24,6 +24,8 @@ import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
 import { QuestTracker } from '../systems/progress';
+import { Optics } from '../systems/optics';
+import { RecallField } from '../systems/recall';
 import { Room } from '../systems/room';
 import { Sun } from '../systems/sun';
 import type { UiScene } from './ui';
@@ -58,6 +60,9 @@ export class GameScene extends Phaser.Scene {
   things!: Interactions;
   /** Solo en salas a pleno sol. */
   sun?: Sun;
+  /** Solo donde hay rayos y espejos. */
+  optics?: Optics;
+  recall!: RecallField;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
@@ -93,6 +98,7 @@ export class GameScene extends Phaser.Scene {
     delete this.miri;
     delete this.eco;
     delete this.sun;
+    delete this.optics;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
@@ -104,6 +110,8 @@ export class GameScene extends Phaser.Scene {
     this.collide(this.player);
 
     if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
+    this.recall = new RecallField(this);
+    if (def.light) this.optics = new Optics(this, def.light);
     if (def.sun) this.sun = new Sun(this);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
@@ -120,7 +128,8 @@ export class GameScene extends Phaser.Scene {
     this.ui.openCurtain(arrival.by ?? 'fade');
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
-    if (state.withMiri && !def.cutscene) this.bringMiri();
+    const visiting = def.escort && state.has('C2-north-go') && !state.has('mirrors.done');
+    if ((state.withMiri || visiting) && !def.cutscene) this.bringMiri();
     buildFixtures(this);
     STORIES[def.id]?.(this);
   }
@@ -135,6 +144,8 @@ export class GameScene extends Phaser.Scene {
     this.combat.tick(dt);
     this.things.tick();
     this.sun?.tick(dt);
+    this.optics?.tick(dt);
+    this.recall.tick(dt);
     this.checkFalls();
     this.checkZones();
     this.checkHeals();
@@ -227,7 +238,7 @@ export class GameScene extends Phaser.Scene {
     const soaked = this.room.isLiquid(player.x, player.y - 8);
     if (soaked) audio.sfx('splash');
     if (!spiked && !soaked && player.y < this.room.heightPx + 50) return;
-    player.hurt(1, player.x + 1);
+    player.hurt(1, player.x + 1, false);
     if (state.data.hp <= 0) return;
     this.cameras.main.fadeIn(260, 13, 10, 24);
     player.returnToSafety();

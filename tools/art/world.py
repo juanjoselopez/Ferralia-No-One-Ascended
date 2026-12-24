@@ -15,6 +15,9 @@ THEMES = {
     "sewer": ("#2E3A3C", "#42544E", "#6E8A4A", "#7A5A3C"),
     "maker": ("#8FA6A8", "#B4C8C6", "#EAF4EE", "#C8D8D4"),
     "glass": ("#3E6A78", "#6FB0B4", "#D4F0E4", "#A8805A"),
+    "trench": ("#33403A", "#4A5A4C", "#7FB09A", "#6A5A3C"),
+    "forge": ("#3A2A34", "#5A3A3A", "#C8643A", "#7A5048"),
+    "office": ("#4A2A38", "#6A3E4A", "#D8B070", "#8A5A3C"),
 }
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
@@ -95,7 +98,7 @@ def tileset() -> Image.Image:
                     px[1, :, :3] = mix(top, (255, 240, 210), .45)
                     px[2:4, :, :3] = top
                     for x in range(T):   # Borde irregular bajo la superficie.
-                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer") else 4
+                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer", "trench") else 4
                         px[4:depth, x, :3] = mix(top, (40, 16, 62), .35)
                         px[depth, x, :3] = line
             elif col < SPIKE:
@@ -490,7 +493,29 @@ def backdrops() -> dict:
     crisol.flat([poly((140, 290), (146, 226), (250, 226), (258, 290)), poly((178, 230), (181, 172), (191, 172), (194, 230)), poly((206, 230), (209, 172), (219, 172), (222, 230)), poly((150, 228), (170, 208), (174, 228))], "#6E9EA4")
     for x in (158, 176, 200, 224, 240):
         crisol.dot(x, 246, "#F0A060", 3, 4)
+    # Campo de Espejos: hileras de paneles y la torre que recibe su luz.
+    rows = Canvas(BW, BH)
+    rows.px = haze(skyline(65, "#7AAAB0", 296, "dunes"), "#D8E4C8", 270)
+    rows.flat([poly((400, 300), (412, 90), (428, 90), (440, 300)), poly((404, 92), (408, 66), (432, 66), (436, 92))], "#6A98A4")
+    rows.flat([ell(420, 78, 9)], "#FFF6D0")
+    panels = Canvas(BW, BH)
+    for x in range(20, BW, 80):
+        panels.flat([cap(x, 300, x, 336, 2), poly((x - 26, 306), (x + 18, 282), (x + 28, 292), (x - 16, 317))], "#5C8C98")
+        panels.flat([poly((x - 20, 305), (x + 15, 286), (x + 19, 290), (x - 16, 309))], "#A8DCE0")
+    panels.flat([poly((0, 336), (BW, 336), (BW, BH), (0, BH))], "#5C949C")
+    trench = sky(["#141E1C", "#1A2826", "#203330", "#28403A", "#2E4A42", "#34544A"])
+    beams = Canvas(BW, BH)
+    beams.flat([poly((x, 0), (x + 8, 0), (x + 8, BH), (x, BH)) for x in range(30, BW, 107)] + [poly((0, y), (BW, y), (BW, y + 6), (0, y + 6)) for y in (90, 210)], "#24302C")
+    forge = sky(["#1E1018", "#38161E", "#5C2224", "#8A3428", "#B8502C", "#E0783A"])
+    office = sky(["#2A1630", "#4A2238", "#7A3440", "#B0523E", "#E08048", "#F8B060"])
+    disc(office, 200, 210, 26, "#FFE0A0", "#F8A858")
+    window = Canvas(BW, BH)
+    window.flat([poly((x, 0), (x + 10, 0), (x + 10, BH), (x, BH)) for x in range(0, BW, 128)] + [poly((0, 120), (BW, 120), (BW, 126), (0, 126)), poly((0, 270), (BW, 270), (BW, BH), (0, BH))], "#3A1E2E")
     return {
+        "mirrors/sky": glass, "mirrors/far": rows.px, "mirrors/near": panels.px,
+        "trench/sky": trench, "trench/far": beams.px, "trench/near": skyline(67, "#18221E", 320, "dunes"),
+        "forge/sky": forge, "forge/far": haze(skyline(71, "#5A2428", 232, "factory"), "#A8462C", 226), "forge/near": skyline(73, "#2A141C", 296, "pipes"),
+        "office/sky": office, "office/far": haze(skyline(75, "#6A2E3C", 290, "factory"), "#B0523E", 262), "office/near": window.px,
         "glass/sky": glass, "glass/far": haze(crisol.px, "#D8E4C8", 262), "glass/near": haze(skyline(63, "#5C949C", 312, "dunes"), "#A8CCC0", 300),
         "sewer/sky": sewer, "sewer/far": haze(skyline(51, "#1E3432", 230, "pipes"), "#26443A", 220), "sewer/near": skyline(53, "#142422", 300, "pipes"),
         "dome/sky": dome, "dome/far": ribs.px, "dome/near": skyline(57, "#1E1C38", 352, "dunes"),

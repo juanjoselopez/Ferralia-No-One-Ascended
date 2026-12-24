@@ -5,19 +5,102 @@ import { ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { GEARS_PER_LIFE, state } from '../core/state';
-import type { PickupDef, SparkDoorDef } from '../core/types';
+import type { LightDef, PickupDef, SparkDoorDef, TileStrip } from '../core/types';
 import { collectionEntry } from '../data/collection';
 import type { GameScene } from '../scenes/game';
-import { addGate, addNode } from './devices';
+import { addGate, addNode, addPane } from './devices';
 
 export function buildFixtures(game: GameScene): void {
-  const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [] } = game.room.def;
+  const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light, dark } = game.room.def;
   pickups.filter(({ id }) => !state.data.pickups.includes(id)).forEach((pickup) => addPickup(game, pickup));
   sparkDoors.forEach((door) => addSparkDoor(game, door));
   buoys.forEach(([x, y]) => addBuoy(game, x, y));
   vents.forEach(([x, floor, top]) => addVent(game, x, floor, top));
   drafts.forEach(([x, floor, top]) => addDraft(game, x, floor, top));
+  panes.forEach(({ id, column, floor }) => addPane(game, id, column, floor));
+  brittle.forEach((strip) => platformStrip(game, 'prop/brittle', strip).forEach((piece) => addBrittle(game, piece)));
+  if (light?.asked) addConsole(game, light.asked);
+  if (dark) addDarkness(game);
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
+}
+
+type Plank = Phaser.Types.Physics.Arcade.ImageWithStaticBody;
+
+/** Tramos de tres baldosas que solo sostienen desde arriba. */
+export function platformStrip(game: GameScene, frame: string, [x, y, w]: TileStrip): Plank[] {
+  return Array.from({ length: Math.round(w / 3) }, (_, i) => {
+    const plank = game.physics.add.staticImage((x + i * 3) * TILE, y * TILE - 1, ATLAS, frame).setOrigin(0).setDepth(DEPTH.tiles + 1).refreshBody();
+    plank.body.checkCollision.down = plank.body.checkCollision.left = plank.body.checkCollision.right = false;
+    game.physics.add.collider(game.player, plank, undefined, () => !game.player.dropping);
+    return plank;
+  });
+}
+
+const BRITTLE = { crackMs: 520, backMs: 2600 } as const;
+
+/** Aguanta un paso: cruje, cae y vuelve. */
+function addBrittle(game: GameScene, plank: Plank): void {
+  let time = 0;
+  let broken = false;
+  const { x, y } = plank;
+  listen(game, 'update', () => {
+    const { player } = game;
+    const on = player.grounded && Math.abs(player.y - y - 1) < 4 && player.x > x - 6 && player.x < x + 54;
+    if (!time && !on) return;
+    time += game.game.loop.delta;
+    if (!broken) {
+      plank.setPosition(x + (Math.floor(time / 50) % 2 ? 1 : -1), y);
+      if (time < BRITTLE.crackMs) return;
+      broken = true;
+      plank.body.enable = false;
+      plank.setVisible(false);
+      audio.sfx('hit');
+      game.fx.puff(x + 24, y + 6, 1);
+    } else if (time > BRITTLE.backMs) {
+      broken = false;
+      time = 0;
+      plank.setPosition(x, y).setVisible(true);
+      plank.body.enable = true;
+    }
+  });
+}
+
+/** Consola desde la que se le pide a Miri que gire un espejo lejano. */
+function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>): void {
+  const [x, y] = [asked.x * TILE, asked.y * TILE];
+  game.add.image(x, y + 1, ATLAS, 'prop/console').setOrigin(0.5, 1).setDepth(DEPTH.prop + 5);
+  let busy = false;
+  game.things.add({ x, y, range: 26, label: game.miri ? 'ui.askMiri' : 'ui.use', run: () => {
+    if (busy) return;
+    busy = true;
+    const { miri } = game;
+    if (miri) void miri.runTo(x).then(() => (miri.mode = 'lever'));
+    game.optics?.ask(asked.ms);
+    game.time.delayedCall(asked.ms, () => {
+      busy = false;
+      if (miri) miri.mode = 'follow';
+    });
+  } });
+}
+
+const DARK_KEY = 'dark-hole';
+
+/** Penumbra con un claro alrededor de Rook. */
+function addDarkness(game: GameScene): void {
+  if (!game.textures.exists(DARK_KEY)) {
+    const canvas = game.textures.createCanvas(DARK_KEY, 340, 200);
+    if (!canvas) return;
+    const { context } = canvas;
+    const fade = context.createRadialGradient(170, 100, 22, 170, 100, 78);
+    fade.addColorStop(0, 'rgba(8,10,20,0)');
+    fade.addColorStop(0.55, 'rgba(8,10,20,0.26)');
+    fade.addColorStop(1, 'rgba(8,10,20,0.66)');
+    context.fillStyle = fade;
+    context.fillRect(0, 0, 340, 200);
+    canvas.refresh();
+  }
+  const shade = game.add.image(0, 0, DARK_KEY).setScale(4).setDepth(DEPTH.front + 1);
+  listen(game, 'postupdate', () => shade.setPosition(Math.round(game.player.x), Math.round(game.player.y - 24)));
 }
 
 function addPickup(game: GameScene, def: PickupDef): void {

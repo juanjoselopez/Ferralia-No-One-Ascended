@@ -1,6 +1,7 @@
 /** Crecimiento de Rook: experiencia de las armas y avance de las misiones. */
 import { audio } from '../audio/engine';
 import { state } from '../core/state';
+import { ABILITY_TEXT } from '../data/abilities';
 import { type QuestDef, QUESTS, type QuestStep } from '../data/quests';
 import { levelOf, WEAPONS, type WeaponId } from '../data/skills';
 import type { GameScene } from '../scenes/game';
@@ -60,13 +61,19 @@ export class QuestTracker {
     // Una partida antigua puede traer misiones ya cumplidas: cuentan, pero sin anunciarlas.
     const announced = state.has(`quest.${quest.id}.seen`);
     state.set(`quest.${quest.id}`);
-    const { xp = {}, bond = 0 } = quest.reward ?? {};
+    const { xp = {}, bond = 0, ability } = quest.reward ?? {};
     state.addBond(bond);
     if (announced) {
       audio.sfx('ability');
       this.game.ui.notice('quest.complete', quest.name);
     }
     for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(this.game, weapon, xp[weapon] ?? 0);
+    if (ability) {
+      state.learn(ability);
+      const { name, text, heading } = ABILITY_TEXT[ability];
+      this.game.player.frozen = true;
+      void this.game.ui.abilityCard(name, text, heading).then(() => (this.game.player.frozen = false));
+    }
     state.keep();
     if (quest.talk && announced) void this.game.talk(quest.talk);
   }

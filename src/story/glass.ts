@@ -73,6 +73,18 @@ const inn: Story = (game) => {
     game.ui.letterbox(true);
     await game.wait(500);
     await game.ui.talk('C2-back');
+    // Miri tarda una hora; el telón, un segundo.
+    await game.ui.closeCurtain('fade');
+    const miri = game.addMiri(game.player.x / TILE - 3, 22);
+    miri.mode = 'stay';
+    miri.face(1);
+    game.player.face(-1);
+    await game.wait(600);
+    game.ui.openCurtain('fade');
+    await game.wait(700);
+    await game.ui.talk('C2-north-go');
+    state.set('C2-north-go');
+    miri.mode = 'follow';
     game.ui.letterbox(false);
     game.player.frozen = false;
     state.keep();

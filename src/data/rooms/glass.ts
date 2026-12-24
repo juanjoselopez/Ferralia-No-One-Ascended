@@ -16,6 +16,8 @@ const DUNIA: readonly LaterTalk[] = [
   { when: ['C2-dunia-1', 'kill.scorpion.10'], talk: 'C2-dunia-hunt', once: true },
   { when: ['C2-dunia-1', 'caravan.dead', 'badge.1'], talk: 'C2-dunia-3', once: true },
   { when: ['C2-dunia-3'], talk: 'C2-dunia-4' },
+  { when: ['C2-dunia-3', 'count.badge.3'], talk: 'C2-dunia-5', once: true },
+  { when: ['breaker.dead'], talk: 'C2-water-2' },
 ];
 
 export const GLASS_ROOMS: RoomDef[] = [
@@ -24,9 +26,9 @@ export const GLASS_ROOMS: RoomDef[] = [
     ...SUNNY, id: 'g_door', name: 'room.g_door', width: 60, height: 23, map: [40, 3, 2.5, 1],
     solids: [[0, 19, 60, 4], [48, 0, 12, 15]],
     awnings: [[14, 14, 7]],
-    props: [...row('pillar', 19, 54), ...row('shards', 19, 40, 8), ...row('sign', 19, 44), ...row('barrel', 19, 16)],
-    exits: [{ rect: [59, 15, 1, 4], to: 'lantern', spawn: 'left' }, { rect: [0, 0, 1, 19], to: 'g_flats', spawn: 'right' }],
-    spawns: { right: [56.5, 19], left: [3, 19] },
+    props: [...row('pillar', 19, 54), ...row('shards', 19, 40, 8), ...row('sign', 19, 44), ...row('barrel', 19, 16), ...row('hatch', 19, 30)],
+    exits: [{ rect: [59, 15, 1, 4], to: 'lantern', spawn: 'left' }, { rect: [0, 0, 1, 19], to: 'g_flats', spawn: 'right' }, { rect: [29, 16, 2, 3], to: 'g_gate', spawn: 'hatch', door: true, by: 'down', requires: 'breaker.dead' }],
+    spawns: { hatch: [30, 19], right: [56.5, 19], left: [3, 19] },
   },
   {
     ...SUNNY, id: 'g_flats', name: 'room.g_flats', width: 112, height: 23, map: [35.5, 3, 4.5, 1],
@@ -43,37 +45,43 @@ export const GLASS_ROOMS: RoomDef[] = [
     // Refugio y centro del Yermo. Arriba a la izquierda llega el camino del viento.
     ...BASE, id: 'g_inn', name: 'room.g_inn', music: 'inn', width: 92, height: 26, map: [31, 3, 4, 1],
     solids: [[0, 22, 92, 4], [0, 9, 9, 2]],
-    drafts: [[14, 22, 5]],
+    drafts: [[14, 22, 5], [21, 22, -3]],
+    escort: true,
     props: [
       ...row('tent', 22, 74, 40), ...row('well', 22, 57), ...row('stall', 22, 49), ...row('barrel', 22, 53, 33), ...row('crate', 22, 80, 34.5), ...row('bench', 22, 66, 28), ...row('shards', 22, 88, 5),
       ...row('hatch', 22, 61), ...row('sign', 22, 21), ...row('bedroll', 22, 30, 24.5),
     ],
     lanterns: [[24, 46, 13, 8], [46, 70, 12, 9], [70, 86, 14, 6]],
     npcs: [
-      { id: 'sera', x: 63.5, y: 22, talk: 'C2-sera-1', again: 'C2-sera-2', after: [{ when: ['C2-wall'], talk: 'C2-sera-3' }], requires: 'C2-inn' },
+      { id: 'sera', x: 63.5, y: 22, talk: 'C2-sera-1', again: 'C2-sera-2', after: [{ when: ['C2-wall'], talk: 'C2-sera-3' }, { when: ['breaker.dead'], talk: 'C2-water-1' }, { when: ['C2-recall-wall'], talk: 'C2-sera-4', once: true }, { when: ['C2-sera-4'], talk: 'C2-sera-5' }], requires: 'C2-inn' },
       { id: 'dunia', x: 46, y: 22, talk: 'C2-dunia-1', again: 'C2-dunia-2', after: DUNIA, requires: 'C2-inn' },
       { id: 'bruno', x: 31, y: 22, talk: 'C2-bruno-1', again: 'C2-bruno-2', after: [{ when: ['C2-bruno-1', 'count.cloth.3'], talk: 'C2-bruno-done', once: true }, { when: ['C2-bruno-done'], talk: 'C2-bruno-3' }] },
-      { id: 'pilgrim', x: 78, y: 22, talk: 'C2-pilgrims', faceLeft: true },
+      { id: 'pilgrim', x: 78, y: 22, talk: 'C2-pilgrims', after: [{ when: ['C2-pip-bread-1'], talk: 'C2-bread-2', once: true }], faceLeft: true },
     ],
     beacon: { x: 53.5, y: 22, spawn: 'beacon' },
     examine: [{ x: 21, y: 22, talk: 'C2-north', after: [{ when: ['mantle.got'], talk: 'C2-north-2' }] }],
     exits: [
       { rect: [91, 0, 1, 22], to: 'g_flats', spawn: 'left' }, { rect: [0, 11, 1, 11], to: 'g_dunes', spawn: 'right' },
       { rect: [60, 19, 2, 3], to: 'g_cellar', spawn: 'top', door: true, by: 'down' }, { rect: [0, 0, 1, 9], to: 'g_shrine', spawn: 'top' },
+      { rect: [18, 0, 7, 1], to: 'g_rim', spawn: 'bottom', by: 'up', requires: 'C2-north-go' },
     ],
-    spawns: { right: [89, 22], left: [3, 22], beacon: [53.5, 22], cellar: [61, 22], roof: [3.5, 9] },
+    spawns: { north: [25, 22], right: [89, 22], left: [3, 22], beacon: [53.5, 22], cellar: [61, 22], roof: [3.5, 9] },
   },
   {
     // Bajo el pozo del Parador: una cisterna Hacedora que nadie sabe que está vacía desde adentro.
     theme: 'maker', backdrop: 'chamber', music: 'chamber', id: 'g_cellar', name: 'room.g_cellar', width: 46, height: 23, map: [32, 4, 2, 1],
-    solids: [[0, 19, 46, 4], [0, 0, 46, 5], [0, 0, 1, 23], [45, 0, 1, 23], [9, 5, 2, 10], [22, 15, 6, 4]],
-    props: [...row('pillar', 19, 32, 18), ...row('gauge', 19, 14), ...row('ladder', 19, 40), ...row('ladder', 17, 40), ...row('ladder', 15, 40), ...row('ladder', 13, 40), ...row('drain', 12, 36, 20)],
+    solids: [[0, 19, 46, 4], [0, 0, 46, 5], [0, 0, 1, 23], [45, 0, 1, 23], [43, 5, 1, 10], [9, 5, 2, 10], [22, 15, 6, 4], [28, 17, 3, 2]],
+    carve: [[45, 15, 1, 4]],
+    panes: [{ id: 'cellar.pane', column: 43, floor: 19 }],
+    hints: [{ x: 42, range: 1.5, text: 'hint.pane' }],
+    props: [...row('hatch', 19, 6.5), ...row('pillar', 19, 32, 18), ...row('gauge', 19, 14), ...row('ladder', 19, 40), ...row('ladder', 17, 40), ...row('ladder', 15, 40), ...row('ladder', 13, 40), ...row('drain', 12, 36, 20)],
     enemies: [['bat', 24, 9], ['bat', 17, 8]],
     sparkDoors: [{ id: 'cellar.vault', column: 9, floor: 19, node: [24.5, 13] }],
     pickups: [{ kind: 'gear', id: 'gear.cellar', x: 4.5, y: 19 }],
     examine: [{ x: 14, y: 19, talk: 'C2-cellar' }],
-    exits: [{ rect: [39, 16, 2, 3], to: 'g_inn', spawn: 'cellar', door: true, by: 'up' }],
-    spawns: { top: [40, 19] },
+    exits: [{ rect: [39, 16, 2, 3], to: 'g_inn', spawn: 'cellar', door: true, by: 'up' },
+      { rect: [6, 16, 2, 3], to: 'g_mouth', spawn: 'top', door: true, by: 'down', requires: 'mantle.got' }, { rect: [45, 15, 1, 4], to: 'g_sunken', spawn: 'left' }],
+    spawns: { top: [40, 19], hatch: [7, 19], right: [41, 19] },
   },
   {
     // Primer tramo del Mar de Vidrio: escorpiones y sombra escasa. El secreto alto pide Manto.
@@ -108,12 +116,13 @@ export const GLASS_ROOMS: RoomDef[] = [
     // Descanso. Las siluetas se miran caminando; la que se cubre está al final.
     ...BASE, id: 'g_wall', name: 'room.g_wall', music: 'chamber', width: 76, height: 23, map: [17, 3, 3.5, 1],
     solids: [[0, 19, 76, 4], [0, 4, 76, 2]],
-    props: [...row('print/up', 19, 58, 52, 46, 40, 34), ...row('print/cover', 19, 24), ...row('cairn', 19, 29, 18), ...row('shards', 19, 72, 4)],
+    props: [...row('print/up', 19, 58, 52, 46, 40, 34), ...row('print/cover', 19, 24), ...row('cairn', 19, 29, 18), ...row('shards', 19, 72, 4), ...row('hatch', 19, 62)],
     npcs: [{ id: 'pilgrim', x: 27, y: 19, talk: 'C2-pilgrim-2', faceLeft: true, requires: 'C2-wall' }],
     beacon: { x: 66, y: 19, spawn: 'beacon' },
+    recalls: [{ x: 24, y: 19, talk: 'C2-recall-wall' }],
     pickups: [{ kind: 'relic', id: 'relic.4', x: 11, y: 19 }],
-    exits: [{ rect: [75, 0, 1, 19], to: 'g_tracks', spawn: 'left' }, { rect: [0, 0, 1, 19], to: 'g_canyon', spawn: 'right' }],
-    spawns: { right: [73, 19], left: [3, 19], beacon: [66, 19] },
+    exits: [{ rect: [75, 0, 1, 19], to: 'g_tracks', spawn: 'left' }, { rect: [0, 0, 1, 19], to: 'g_canyon', spawn: 'right' }, { rect: [61, 16, 2, 3], to: 'g_command', spawn: 'hatch', door: true, by: 'down', requires: 'order.dead' }],
+    spawns: { hatch: [62, 19], right: [73, 19], left: [3, 19], beacon: [66, 19] },
   },
   {
     // Subida en zigzag entre buitres. Las propias repisas dan la sombra.

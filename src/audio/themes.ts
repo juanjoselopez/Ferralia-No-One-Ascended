@@ -116,6 +116,29 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.12, length: 0.1, notes: seq('k . . h . . h . | . . k . . h . .') },
     ],
   },
+  /** Central solar: arpegio que gira como los espejos. */
+  mirrors: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'triangle', gain: 0.17, length: 0.3, notes: seq(`
+        E4 B4 E5 G5 E5 B4 . . | F#4 B4 D5 F#5 D5 B4 . . | C4 G4 C5 E5 C5 G4 . . | D4 A4 D5 F#5 D5 A4 . .`) },
+      { wave: 'sine', gain: 0.2, length: 1.3, attack: 0.02, notes: seq(`
+        . . . . . . B5 . | . . . . . . . . | G5 . . . . . F#5 . | . . . . . . . .`) },
+      { wave: 'sine', gain: 0.22, length: 1, notes: seq('E2 . . . . . . . | B2 . . . . . . . | C3 . . . . . . . | D3 . . . . . . .') },
+      { wave: 'drum', gain: 0.13, length: 0.1, notes: seq('k . h . h . h .') },
+    ],
+  },
+  /** La Zanja: casi nada. Una nota que insiste y un pulso debajo. */
+  trench: {
+    stepS: 0.32,
+    tracks: [
+      { wave: 'sine', gain: 0.2, length: 2, attack: 0.05, notes: seq(`
+        A4 . . . . . . . | . . . . G4 . . . | A4 . . . . . . . | . . . . . . . . |
+        C5 . . . . . B4 . | . . . . . . . . | A4 . . . E4 . . . | . . . . . . . .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 2.6, attack: 0.8, notes: seq('A1+E2 . . . . . . . | . . . . . . . . | F1+C2 . . . . . . . | . . . . . . . .') },
+      { wave: 'drum', gain: 0.12, length: 0.1, notes: seq('k . . . . . . . | k k . . . . . .') },
+    ],
+  },
   inn: {
     stepS: 0.2,
     tracks: [

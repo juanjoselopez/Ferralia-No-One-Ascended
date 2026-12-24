@@ -3,7 +3,7 @@
  * y estoca durante el Impulso, según el nivel alcanzado.
  */
 import { audio } from '../audio/engine';
-import { ROOK, WRENCH } from '../config/physics';
+import { COUNTER, ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
 import type { Rect } from '../core/types';
@@ -40,6 +40,11 @@ export class Wrench {
 
   get busy(): boolean {
     return this.left > 0;
+  }
+
+  /** El golpe acaba de empezar: momento del Contragolpe. */
+  get fresh(): boolean {
+    return this.busy && WRENCH[this.move].ms - this.left < COUNTER.windowMs;
   }
 
   get pose(): string {

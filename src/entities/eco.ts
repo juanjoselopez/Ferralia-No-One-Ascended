@@ -102,6 +102,11 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.game.fx.spark(this.x, this.y);
   }
 
+  /** Muestra lo que hubo en este lugar. */
+  recall(): void {
+    if (this.game.recall.show()) this.play('eco/spark').chain('eco/idle');
+  }
+
   /** Rayo quebrado que dura un parpadeo. */
   private bolt(x: number, y: number): void {
     const g = this.game.add.graphics().setDepth(DEPTH.light);

@@ -63,6 +63,18 @@ export const WRENCH = {
 /** Calor del Yermo: tiempo en llenarse al sol y en vaciarse a la sombra, aviso y lo que queda tras quemar. */
 export const SUN = { fillMs: 7000, coolMs: 1700, warnAt: 0.7, afterBurn: 0.55, sailSpeed: 44 } as const;
 
+/** Rayos de luz: cuánto tardan en calentarse tras girar un espejo y cuánto dura encendida una celda por disparo. */
+export const BEAM = { warmMs: 480, chargedMs: 4500 } as const;
+
+/** Recuerdo de Eco: cuánto hay que mantener el botón, cuánto dura y cuánto descansa. */
+export const RECALL = { holdMs: 380, ms: 5200, restMs: 1600 } as const;
+
+/** Disparo cargado. `core` es la mejora que deja el Rompecaravanas. */
+export const CHARGE = { ms: 620, damage: 5, coreDamage: 8 } as const;
+
+/** Contragolpe: margen tras iniciar un golpe de llave, daño a jefes y aturdimiento al resto. */
+export const COUNTER = { windowMs: 170, damage: 4, stunMs: 1300 } as const;
+
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */
 export const BOSS_TELEGRAPH_MS = 550;

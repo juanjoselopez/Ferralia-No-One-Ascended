@@ -40,7 +40,8 @@ export const STATION_ROOMS: RoomDef[] = [
     npcs: [
       {
         id: 'tula', x: 47.5, y: 19, talk: 'C1-tula-1', again: 'C1-tula-2', requires: 'C1-camp',
-        after: [{ when: ['C1-tula-clock'], talk: 'C1-tula-3' }, { when: ['C1-tula-1', 'item.clock'], talk: 'C1-tula-clock', once: true }, { when: ['C1-plaza-lia', 'item.filter'], talk: 'C1-tula-water', once: true }],
+        after: [{ when: ['C1-tula-clock'], talk: 'C1-tula-3' }, { when: ['C1-tula-1', 'item.clock'], talk: 'C1-tula-clock', once: true }, { when: ['C1-plaza-lia', 'item.filter'], talk: 'C1-tula-water', once: true },
+          { when: ['C2-01'], talk: 'C2-tula-mirror-1', once: true }, { when: ['C2-tula-mirror-1', 'item.mirror'], talk: 'C2-tula-mirror-2', once: true }, { when: ['C2-tula-mirror-2'], talk: 'C2-tula-mirror-3' }],
       },
       {
         id: 'moss', x: 27, y: 19, talk: 'C1-moss', again: 'C1-moss-2',
@@ -62,6 +63,8 @@ export const STATION_ROOMS: RoomDef[] = [
       ...row('mural/truth', 16.6, 50), ...row('drain', 13, 90, 78, 40, 28), ...row('barrel', 19, 92),
     ],
     enemies: [['rat', 98, 19], ['rat', 93, 19], ['bat', 84, 9], ['tallyman', 71, 19], ['rat', 60, 19], ['bat', 46, 9], ['collector', 38, 19], ['bat', 24, 9]],
+    recalls: [{ x: 40, y: 19, talk: 'C2-recall-queue' }],
+    runners: [[58, 19, -1, 9]],
     exits: [{ rect: [121, 15, 1, 4], to: 'u_junction', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_archive', spawn: 'right' }],
     spawns: { right: [118.5, 19], left: [3, 19] },
   },
@@ -103,6 +106,7 @@ export const STATION_ROOMS: RoomDef[] = [
     lanterns: [[18, 42, 8, 9]],
     examine: [{ x: 25.6, y: 17, talk: 'C1-altar', after: [{ when: ['C1-olmo-doubt'], talk: 'C1-olmo-lamp', once: true }, { when: ['C1-olmo-lamp'], talk: 'C1-altar-2' }] }],
     beacon: { x: 9, y: 19, spawn: 'beacon' },
+    recalls: [{ x: 25, y: 19, talk: 'C2-recall-lift' }],
     exits: [{ rect: [57, 15, 1, 4], to: 'u_pipes', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_works', spawn: 'right' }],
     spawns: { right: [54.5, 19], left: [3, 19], beacon: [9, 19] },
   },

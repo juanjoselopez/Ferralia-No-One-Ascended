@@ -5,6 +5,7 @@ import { DEPTH, TILE, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { Story } from './index';
+import { reportToVarro } from './waste';
 
 const abyss: Story = (game) => {
   game.fx.motes(0xffc0a0, false, 8);
@@ -42,6 +43,7 @@ const study: Story = (game) => {
   game.cameras.main.stopFollow().setScroll(0, 8);
   game.add.rectangle(0, 0, VIEW_W, 19 * TILE, 0x2c2244).setOrigin(0).setDepth(DEPTH.prop - 1);
   game.fx.glow(14 * TILE, 15 * TILE, 1.8);
+  if (reportToVarro(game)) return;
   const varro = game.things.addPerson('varro', 18, 19, true);
   void play();
 

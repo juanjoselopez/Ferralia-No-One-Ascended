@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken';
 
 export interface PropDef {
   frame: string;
@@ -85,6 +85,32 @@ export interface SparkDoorDef {
   node: readonly [x: number, y: number];
 }
 
+/** Rayos, espejos y celdas de una sala. */
+export interface LightDef {
+  emitters: readonly (readonly [x: number, y: number, direction: 'left' | 'right' | 'up' | 'down'])[];
+  /** Inclinación: 1 es «/», -1 es «\\». */
+  mirrors: readonly (readonly [x: number, y: number, tilt: 1 | -1])[];
+  cells: readonly {
+    /** Suceso que la da por resuelta. */
+    id: string;
+    x: number;
+    y: number;
+    gate: readonly [column: number, floor: number];
+    /** Solo abre mientras recibe luz. */
+    hold?: boolean;
+  }[];
+  /** Espejo que gira Miri desde una consola, por un tiempo. */
+  asked?: { mirror: number; x: number; y: number; ms: number };
+}
+
+/** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
+export interface RecallDef {
+  x: number;
+  y: number;
+  talk: string;
+  needs?: string;
+}
+
 export interface HintDef {
   x: number;
   /** Alcance horizontal en baldosas. */
@@ -123,6 +149,20 @@ export interface RoomDef {
   awnings?: readonly TileStrip[];
   /** Toldos con globo que van y vienen: desde, hasta, y, ancho. */
   sails?: readonly (readonly [from: number, to: number, y: number, w: number])[];
+  light?: LightDef;
+  /** Vidrio grueso: cierra el paso hasta recibir un Disparo cargado. */
+  panes?: readonly { id: string; column: number; floor: number }[];
+  /** Tramos que solo existen en el Recuerdo. Ancho múltiplo de 3. */
+  echoes?: readonly TileStrip[];
+  recalls?: readonly RecallDef[];
+  /** Gente que corre en el Recuerdo: columna, fila, dirección y cantidad. */
+  runners?: readonly (readonly [x: number, y: number, direction: 1 | -1, count: number])[];
+  /** Suelo que se quiebra bajo los pies y vuelve después. Ancho múltiplo de 3. */
+  brittle?: readonly TileStrip[];
+  /** Solo se ve cerca de Rook. */
+  dark?: boolean;
+  /** Miri acompaña aquí mientras dura su visita al Yermo. */
+  escort?: boolean;
   /** Boyas y otros objetos sobre los que rebota el golpe en picada. */
   buoys?: readonly (readonly [x: number, y: number])[];
   props?: readonly PropDef[];

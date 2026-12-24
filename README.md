@@ -4,7 +4,7 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** prólogo, capítulo 1 y primera mitad del Yermo de Vidrio (2.1) jugables.
+> **Estado:** prólogo, capítulo 1 y parte 1 del capítulo 2 jugables.
 
 ![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
 

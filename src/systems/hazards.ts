@@ -57,8 +57,9 @@ export class Hazards {
   }
 
   /** Gota en línea recta. */
-  spit(x: number, y: number, vx: number, vy: number): void {
-    const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/drop/0').setDepth(DEPTH.fx);
+  spit(x: number, y: number, vx: number, vy: number, bright = false): void {
+    const sprite = this.game.add.sprite(x, y, ATLAS, bright ? 'fx/shot/0' : 'fx/drop/0').setDepth(DEPTH.fx);
+    if (bright) sprite.setTint(0xffd070).setScale(1.3).setRotation(Math.atan2(vy, vx));
     let left = 2600;
     this.list.push({
       sprite,
@@ -89,13 +90,14 @@ export class Hazards {
   }
 
   /** Chorro que cae del techo sobre una marca. */
-  jet(x: number, delay: number): void {
+  jet(x: number, delay: number, bright = false): void {
     const { room } = this.game;
     if (x < TILE * 1.5 || x > room.widthPx - TILE * 1.5) return;
     const floor = room.floorBelow(x, 8 * TILE);
     const mark = this.game.add.image(x, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
     this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
     const sprite = this.game.add.sprite(x, floor + 2, ATLAS, 'fx/jet/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setVisible(false).play('fx/jet');
+    if (bright) sprite.setTint(0xfff0a0);
     let time = -delay;
     this.list.push({
       sprite,

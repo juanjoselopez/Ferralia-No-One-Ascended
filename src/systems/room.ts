@@ -3,10 +3,10 @@ import * as Phaser from 'phaser';
 import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
-import type { RoomDef, Theme } from '../core/types';
+import type { RoomDef, Theme, TileRect } from '../core/types';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;
@@ -184,6 +184,19 @@ export class Room {
         this.scene.tweens.add({ targets: image, angle: { from: -3, to: 3 }, duration: 1500 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         this.scene.tweens.add({ targets: glow, alpha: { from: 0.36, to: 0.5 }, duration: 900 + i * 90, yoyo: true, repeat: -1 });
         this.lanterns.push({ image, glow });
+      }
+    }
+  }
+
+  /** Quita o repone un trozo macizo durante una pelea. */
+  setSolid([x, y, w, h]: TileRect, on: boolean): void {
+    for (let row = y; row < Math.min(y + h, this.def.height); row++) {
+      for (let col = x; col < x + w; col++) {
+        const line = this.solid[row];
+        if (line) line[col] = on;
+        const tile = this.solidLayer.getTileAt(col, row, true);
+        tile?.setVisible(on);
+        tile?.setCollision(on);
       }
     }
   }

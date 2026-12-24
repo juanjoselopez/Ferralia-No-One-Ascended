@@ -5,11 +5,12 @@ import { openGame } from './browser.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
   'u_gate', 'u_canal', 'u_lock', 'u_camp', 'u_sump', 'u_junction', 'u_station', 'u_archive', 'u_webs', 'u_nest', 'u_pipes', 'u_shrine', 'u_works',
-  'u_vault', 'u_throne', 'u_climb', 'lantern', 'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_canyon', 'g_camp', 'g_pass', 'g_shrine'];
+  'u_vault', 'u_throne', 'u_climb', 'lantern', 'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_canyon', 'g_camp', 'g_pass', 'g_shrine',
+  'g_rim', 'g_field', 'g_relay', 'g_tower', 'g_control', 'g_lens', 'g_focus', 'g_cellar', 'g_mouth', 'g_bunks', 'g_sap', 'g_signal', 'g_gallery', 'g_doors', 'g_command', 'g_sunken', 'g_well', 'g_gate'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = 60_000;
-const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass'];
+const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
@@ -19,7 +20,10 @@ if (from?.startsWith('g_')) {
   DONE.abilities.push('grip');
   DONE.flags.push('C1-06', 'miri.base');
 }
-if (from) await g.enter(from, from === 'u_gate' ? 'top' : 'right', { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
+/** Hechos y poderes extra, para empezar en medio del Yermo: --poderes=mantle,charge */
+DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
+const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
+if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
 else await g.enter('dump', 'start');
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal') });
 
@@ -30,16 +34,16 @@ const begun = Date.now();
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('C2-back')) break;
+  if (info.flags.includes('crisol.gate')) break;
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
     since = Date.now();
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
-  if (seen.length > ORDER.length + 12) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
+  if (seen.length > ORDER.length + 24) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
   if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
 }
-if (failure) await g.shot('atasco');
+if (failure) await g.shot(`atasco-${from ?? 'todo'}`);
 else await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0).filter((room) => !seen.includes(room));

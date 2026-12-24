@@ -4,7 +4,7 @@ Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volve
 
 Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
 
-Lo del prólogo, el capítulo 1 y la primera mitad del Yermo ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
+Lo del prólogo, el capítulo 1 y la parte 1 del capítulo 2 ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
 
@@ -95,7 +95,7 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | — | Salón | Rattigan |
 | 4 | Conducto, **La Linterna** | El Agarre, el atajo y el regreso |
 
-## 4. Yermo de Vidrio *(capítulo 2, parte 1; el Mar de Vidrio ya se juega)*
+## 4. Yermo de Vidrio *(capítulo 2, parte 1, jugable)*
 
 ```text
  Santuario ┄┄┄┄┄┄┄┄┄┄ (por el aire, con el Manto) ┄┄┄┄┄┄┄┄┄┄┐
@@ -132,7 +132,48 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | Paso sin conductor | La Caravana |
 | Santuario del viento | Manto |
 
-**Por construir:** Campo de Espejos, la Zanja y el Pozo Guardado. Están en [CAPITULO_2.md](CAPITULO_2.md).
+### Campo de Espejos *(al norte del Parador, con Miri)*
+
+`Borde ─ Campo ─ Relevo ─ Torre solar ─ Control ─ La lente ─ Condensador` y se cae de vuelta al Parador.
+
+**La luz.** Un emisor lanza un rayo, los espejos lo doblan en ángulo recto y una celda iluminada abre su compuerta. Se golpea un espejo para girarlo. El rayo hiere y el Impulso lo atraviesa. Se declara con `light` en la sala; la lógica está en `src/systems/optics.ts`.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Espejista | Devuelve los disparos; embiste con el escudo | Golpear por la espalda, o con un golpe pesado |
+| Polilla solar | Persigue en zigzag | La luz la atrae: cruza un rayo y se quema |
+| Heliógrafo | Traza una línea fina, la fija y dispara | Moverse al fijarse, o cruzar con Impulso |
+
+**Subjefe: el Espejista Mayor.** Se reparte en reflejos; solo el verdadero proyecta sombra. Romper uno falso suelta esquirlas. La Chispa los borra a todos. **Da el Disparo cargado.**
+
+### La Zanja *(bajo la cisterna del Parador)*
+
+`Boca ─ Dormitorio ─ Zapadores ─ Señales ─ Galería ─ Puertas ─ Puesto de mando` y se sale al Muro de las huellas.
+
+**Penumbra y suelo quebradizo.** Solo se ve cerca de Rook. Hay tramos que aguantan un paso.
+
+**El Recuerdo.** Mantener V: durante 5 s vuelve lo que hubo. Los tramos se pisan; la gente solo se ve. Se declara con `echoes`, `runners` y `recalls`.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Zapador | Cava hacia donde Rook estuvo hace un instante | No quedarse quieto; golpear cuando sale. La picada lo saca |
+| Centinela de saco | Dispara tres balas desde cobertura | Golpear cuando se asoma, por la espalda o en picada |
+| Eco Roto | Repite el último ataque que recibió | Tres Chispas lo calman |
+
+**Subjefe: la Última Orden.** No se mueve. Con cada consigna cambia de ataque: balas altas y bajas, morteros, ondas. Se la hiere cuando abre la rejilla. **Enseña el Contragolpe.**
+
+### El Pozo Guardado
+
+`Cisterna (vidrio grueso) ─ Bajo el pozo ─ Pozo ─ Puerta de Crisol`, con escotilla a la Puerta oeste.
+
+**Rompecaravanas, tres fases.** 1: persigue bajo el suelo y emerge. 2: solo cede ante un Disparo cargado en la boca abierta. 3: destruye el suelo; el Recuerdo lo devuelve y deja a la máquina confundida. **Mejora el Disparo cargado.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes | Campo de Espejos y Torre (Manto, Agarre), Dormitorio (Recuerdo), Galería (Disparo cargado), Bajo el pozo (Manto) |
+| Reliquias | Sala de control, Puertas de adentro, Puerta de Crisol |
+| Insignias | Zapadores (Marisol), Campo de Espejos (Anso) |
+| Espejo de Tula | Pie de la Torre solar |
 
 ## 5. Los ocho complejos
 

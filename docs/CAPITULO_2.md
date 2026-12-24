@@ -1,6 +1,6 @@
 # Capítulo 2. Fundición Crisol — Plan
 
-> **Estado: aprobado por el autor el 2026-12-23.** Las etapas 1 y 2 ya se juegan. Lo construido se documenta en [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md).
+> **Estado: aprobado por el autor el 2026-12-23.** Las etapas 1 a 5 (parte 2.1 completa) ya se juegan. Lo construido se documenta en [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md).
 
 **Revela la trama del capítulo.**
 
@@ -253,9 +253,9 @@ Cada etapa termina en algo que se puede jugar y probar.
 | --- | --- | --- | --- |
 | 2.1 | **1. Llegada y Parador** ✓ | Bioma, arte, calor que quita vida, vecinos, radio, 4 salas | Se llega desde la Linterna y se puede volver |
 | 2.1 | **2. Mar de Vidrio** ✓ | 7 salas, 3 enemigos, Caravana, Manto | El Manto abre las otras dos áreas |
-| 2.1 | **3. Campo de Espejos** | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
-| 2.1 | **4. La Zanja** | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
-| 2.1 | **5. Pozo y Rompecaravanas** | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
+| 2.1 | **3. Campo de Espejos** ✓ | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
+| 2.1 | **4. La Zanja** ✓ | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
+| 2.1 | **5. Pozo y Rompecaravanas** ✓ | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
 | 2.2 | **6. Hornos** | Puerta, patio, Dormitorios, 6 salas de hornos, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
 | 2.2 | **7. Las Cadenas** | 5 salas, 2 enemigos, Brakk, Botas | Las Botas abren la Torre y lugares antiguos |
 | 2.2 | **8. Torre, Ossia y escape** | 6 salas, tres fases, la caída, cierre del capítulo | El escape se puede ganar salvando a todos |

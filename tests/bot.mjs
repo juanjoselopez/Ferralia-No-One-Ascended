@@ -39,6 +39,21 @@ export function installBot({ immortal }) {
     u_archive: [[39, 32], [10, 32], [7, 29], [8, 26], [14, 23], [31, 23, 'chispa'], [36, 20], [29, 17], [22, 15], [15, 13], [0, 13]],
     g_canyon: [[36, 44], [30, 41], [22, 38], [14, 35], [8, 32], [15, 29], [23, 26], [31, 23], [23, 20], [16, 17], [8, 14], [0, 14]],
     g_shrine: [[60, 38], [48, 38], [30, 7, 'aire'], [52, 15, 'planea'], [63, 15]],
+    inn_north: [[25, 22], [21, 22], [21, -4, 'aire']],
+    inn_cellar: [[25, 22], [61, 22, 'puerta']],
+    cellar_west: [[40, 19], [29.5, 17], [26.8, 15], [26.5, 15, 'chispa', 'cellar.vault'], [7, 19, 'puerta']],
+    cellar_east: [[40, 19], [41, 19, 'carga', 'cellar.pane'], [45, 19]],
+    g_field: [[3, 22], [23, 19], [24, 16], [28, 13], [28.4, 13, 'gira', 0], [38, 22], [43, 22], [45.5, 19], [48.6, 17], [48.7, 17, 'gira', 1], [58.5, 19], [62.6, 17], [62.7, 17, 'gira', 2], [74, 22], [80, 22], [103, 22]],
+    g_relay: [[3, 19], [13, 19, 'consola'], [66, 19], [72, 19], [87, 19]],
+    g_tower: [[3, 56], [8, 40, 'aire'], [16, 42, 'planea'], [26, 39], [31, 36], [35, 33], [29, 30], [22, 28], [13, 26], [23, 9, 'aire'], [36, 14, 'planea'], [43, 14]],
+    g_focus: [[3, 19], [20, 19], [29, 19, 'carga', 'focus.pane'], [40, 19], [48.5, 25]],
+    g_mouth: [[40, 9], [34, 9], [8, 48, 'planea'], [0, 48]],
+    g_signal: [[70, 19], [48, 19], [34, 19], [33.4, 19, 'recuerdo'], [5, 19], [0, 19]],
+    g_gallery: [[98, 24], [90, 24], [89.4, 24, 'recuerdo'], [61, 24], [42, 24], [37, 24], [36.4, 24, 'recuerdo'], [32, 21], [24, 18], [17, 15], [10, 12], [0, 12]],
+    g_doors: [[72, 19], [44, 19], [43.4, 19, 'chispa', 'doors.in'], [30, 19], [0, 19]],
+    g_command: [[36, 19], [33, 19, 'puerta']],
+    g_sunken: [[3, 24], [16.4, 24], [17, 24, 'recuerdo'], [44, 24], [55, 7, 'aire'], [63, 9, 'planea'], [70, 24], [87, 24, 'carga', 'sunken.pane'], [107, 24]],
+    g_gate: [[3, 19], [41, 19], [70, 19, 'carga', 'crisol.gate'], [91, 19]],
     u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
   };
 
@@ -53,12 +68,41 @@ export function installBot({ immortal }) {
     const up = player.y - row * 16;
     const near = combat.enemies.find((enemy) => Math.abs(enemy.x - player.x) < 40 && Math.abs(enemy.y - player.y) < 30);
     if (mode === 'chispa') {
+      if (player.grounded && up > 20) return void follow.step--;
       if (Math.abs(dx) > 8 || !player.grounded) return walk(Math.sign(dx));
       walk(0);
       pulse('spark', 20);
       follow.waited = (follow.waited ?? 0) + 1;
       if (flag ? state.has(flag) : follow.waited > 30) Object.assign(follow, { step: follow.step + 1, waited: 0 });
       return;
+    }
+    const { recall, optics } = game.scene.getScene('game');
+    if (['puerta', 'consola', 'carga', 'gira', 'recuerdo'].includes(mode)) {
+      const there = Math.abs(dx) < (mode === 'gira' ? 5 : 10) && player.grounded;
+      follow.waited = there ? (follow.waited ?? 0) + 1 : 0;
+      const next = () => Object.assign(follow, { step: follow.step + 1, waited: 0 });
+      if (!there) {
+        walk(Math.sign(dx));
+        // Un enemigo puede sacarlo del sitio: vuelve al paso anterior si cayó.
+        if (player.grounded && up > 20) follow.step--;
+        return press('jump', player.grounded ? room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && frame % 4 !== 0 : player.body.velocity.y < 0);
+      }
+      walk(0);
+      press('jump', false);
+      if (mode === 'puerta') return pulse('interact', 20);
+      if (mode === 'consola') return follow.waited > 12 ? next() : press('interact', follow.waited > 4);
+      if (mode === 'gira') {
+        press('up', true);
+        if (optics.mirrors[flag].tilt === -1) return next();
+        return pulse('attack', 40);
+      }
+      if (mode === 'recuerdo') {
+        if (recall.active && recall.left > 3800) return next();
+        return press('spark', !recall.active && follow.waited % 60 < 45);
+      }
+      if (state.has(flag)) return next();
+      if (player.facing < 0) return walk(1);
+      return press('shoot', follow.waited % 70 < 56);
     }
     if (mode === 'aire' || mode === 'planea') {
       walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
@@ -116,8 +160,11 @@ export function installBot({ immortal }) {
     if (player.grounded && Math.abs(dx) < 12 && Math.abs(up) < 4) follow.step++;
     else if (player.grounded && Math.abs(up) > 4) {
       // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
-      const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: (!m || m === 'chispa') && Math.abs(r * 16 - player.y) < 4 })).filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
-      if (same && same.i > follow.step && route[follow.step][2] !== 'chispa') follow.step = same.i;
+      // Nunca se salta algo que hay que accionar.
+      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo'].includes(m));
+      const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: (!m || (m === 'chispa' && action !== i)) && Math.abs(r * 16 - player.y) < 4 && (action < 0 || i < action) }))
+        .filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
+      if (same && same.i > follow.step) follow.step = same.i;
       else if (same && same.i < follow.step && up > 72) follow.step = same.i;
     }
     walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
@@ -132,7 +179,15 @@ export function installBot({ immortal }) {
 
   /** Salas que se recorren hacia la izquierda. */
   const WESTWARD = ['u_camp', 'u_station', 'u_webs', 'u_shrine', 'u_vault', 'u_canal', 'u_sump', 'u_junction', 'u_nest', 'u_throne', 'lantern',
-    'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_camp', 'g_pass'];
+    'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_camp', 'g_pass', 'g_bunks', 'g_sap'];
+
+  /** A dónde va según lo ya hecho en el Yermo: norte, abajo y al final hacia el agua. */
+  function errand(id) {
+    if (!state.has('C2-back')) return ROUTES[id] ? id : null;
+    if (id === 'g_inn') return state.has('mirrors.done') ? 'inn_cellar' : 'inn_north';
+    if (id === 'g_cellar') return state.has('order.dead') ? 'cellar_east' : 'cellar_west';
+    return ROUTES[id] ? id : null;
+  }
 
   function climb({ player }) {
     // Enciende los nodos al pasar junto a ellos.
@@ -164,13 +219,15 @@ export function installBot({ immortal }) {
 
   function travel(scene) {
     if (scene.room.def.id === 'shaft') return climb(scene);
-    if (ROUTES[scene.room.def.id]) return follow(scene, scene.room.def.id);
-    const back = scene.room.def.id === 'g_inn' && state.can('mantle');
+    const route = errand(scene.room.def.id);
+    if (route) return follow(scene, route);
+    const back = (scene.room.def.id === 'g_inn' && state.can('mantle')) || (state.has('order.dead') && ['g_wall', 'g_tracks', 'g_dunes'].includes(scene.room.def.id));
     const way = WESTWARD.includes(scene.room.def.id) && !back ? -1 : 1;
     const { player, room, combat } = scene;
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
-      .filter((enemy) => enemy.active && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (enemy.kind === 'scorpion' || enemy.kind === 'roller' ? 24 : 100))
+      // Quien está del otro lado de un muro no cuenta.
+      .filter((enemy) => enemy.active && !(enemy.kind === 'sapper' && enemy.mode !== 'up') && !(player.grounded && enemy.grounded && room.isSolid(player.x + Math.sign(enemy.x - player.x) * 16, player.y - 20) && Math.abs(enemy.x - player.x) > 24) && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (enemy.kind === 'scorpion' || enemy.kind === 'roller' ? 24 : 100))
       .sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
 
     if (room.def.id === 'sink' && !state.has('sink.gate') && player.x > 49.6 * 16) {
@@ -294,7 +351,33 @@ export function installBot({ immortal }) {
     pulse('attack', 17);
   }
 
+  /** El Rompecaravanas: en cada fase usa la habilidad que toca. */
+  function dig(scene, boss) {
+    const { player, recall } = scene;
+    ['jump', 'attack', 'dash', 'up', 'down', 'left', 'right'].forEach((action) => press(action, false));
+    const dx = boss.x - player.x;
+    if (boss.phase_ === 2) {
+      press('spark', false);
+      if (boss.open) press('shoot', false);
+      else {
+        if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+        return press('shoot', !(boss.charging && player.charge.held > 640));
+      }
+    }
+    if (boss.phase_ === 3) {
+      press('spark', !recall.active && frame % 60 < 45);
+      if (!recall.active) return walk(player.x < 5 * 16 || player.x > 34 * 16 ? 0 : player.x < 20 * 16 ? -1 : 1);
+    }
+    if (!boss.open) return;
+    if (Math.abs(dx) > 62) walk(Math.sign(dx));
+    else if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+    const wave = scene.combat.hazards.list.find(({ sprite }) => sprite.anims.currentAnim?.key === 'fx/wave' && Math.abs(sprite.x - player.x) < 46);
+    press('jump', Boolean(wave) || (!player.grounded && player.body.velocity.y < 0));
+    pulse('attack', 17);
+  }
+
   function fight(scene, boss) {
+    if (boss.phase_) return dig(scene, boss);
     if (boss.cars) return board(scene, boss);
     if (boss.perform) return duel(scene, boss);
     const { player, combat } = scene;

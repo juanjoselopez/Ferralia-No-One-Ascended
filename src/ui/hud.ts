@@ -36,10 +36,10 @@ export class Hud {
   constructor(private readonly scene: Phaser.Scene) {
     this.notices = new Notices(scene);
     // Bajo la vida: qué lleva Rook y con qué botón se usa.
-    this.tools = TOOLS.map((def) => ({
+    this.tools = TOOLS.filter((def) => def.keys).map((def) => ({
       def,
       icon: scene.add.image(0, 39, ATLAS, def.frame).setDepth(10),
-      text: label(scene, 0, 29, def.keys.keyboard).setDepth(10).setDropShadow(1, 1, COLOR.ink, 1),
+      text: label(scene, 0, 29, def.keys?.keyboard ?? '').setDepth(10).setDropShadow(1, 1, COLOR.ink, 1),
     }));
     this.bars = scene.add.graphics().setDepth(10);
     this.hintBack = scene.add.graphics().setDepth(10);
@@ -88,11 +88,13 @@ export class Hud {
   private drawTools(hidden: boolean): void {
     let x = 20;
     for (const { def, icon, text } of this.tools) {
-      const visible = !hidden && (!def.ability || state.can(def.ability));
+      // En una pelea de jefe, lo que se usa solo para moverse deja lugar a su barra.
+      const crowded = this.boss && (def.ability === 'grip' || def.ability === 'mantle' || def.ability === 'dive');
+      const visible = !hidden && !crowded && (!def.ability || state.can(def.ability));
       icon.setVisible(visible).setX(x);
       text.setVisible(visible).setX(x + 10);
       if (!visible) continue;
-      const key = def.keys[input.device];
+      const key = def.keys?.[input.device] ?? '';
       if (text.text !== key) text.setText(key);
       if (!def.ability) this.drawXp(def.frame === WEAPONS.wrench.frame ? 'wrench' : 'gauntlet', x);
       x += Math.round(text.width) + TOOL_GAP;

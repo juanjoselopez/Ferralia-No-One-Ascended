@@ -16,8 +16,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-23 |
-| Etapa | Prólogo, capítulo 1 y Mar de Vidrio (2.1) jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor juegue el Mar de Vidrio. Después, etapa 3 del [plan](CAPITULO_2.md): Campo de Espejos |
+| Etapa | Prólogo, capítulo 1 y parte 2.1 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Parte 2.2: Fundición Crisol, etapas 6 a 9 del [plan](CAPITULO_2.md) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -94,7 +94,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ### Metas siguientes
 
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
-- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan aprobado. Listas las etapas 1 y 2 de 9.*
+- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan aprobado. Listas las etapas 1 a 5 de 9: la parte 2.1 completa.*
 - [ ] Meta 3: los ocho complejos, uno por entrega.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
@@ -132,6 +132,15 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Capítulo 2, parte 2.1 completa
+
+- **Diecisiete salas:** Campo de Espejos, la Zanja y el Pozo Guardado.
+- **Sistemas:** luz y espejos, Recuerdo, Disparo cargado, vidrio grueso, suelo quebradizo, penumbra, Contragolpe y Rebote.
+- **Jefes:** Espejista Mayor, la Última Orden y el Rompecaravanas, con tres fases.
+- **Historia:** el sello de los Vantorre, la gente que corría, la tubería que la máquina no tocó, y Varro se entera.
+- **Cinco misiones secundarias** y escenas nuevas en la Estación, la Capilla y el Muro con el Recuerdo.
+- **Prueba nueva:** toda imagen y salida de sala debe existir. Un nombre mal escrito mostraba a otro personaje.
 
 ### 2026-12-23 · Capítulo 2, etapas 1 y 2: Parador y Mar de Vidrio
 

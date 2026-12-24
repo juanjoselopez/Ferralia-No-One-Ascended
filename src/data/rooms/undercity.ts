@@ -17,7 +17,8 @@ const ARENA = {
 } as const;
 
 /** Pip recibe el correo donde esté. */
-export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' }];
+export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' },
+  { when: ['C2-inn'], talk: 'C2-pip-bread-1', once: true }, { when: ['C2-bread-3'], talk: 'C2-pip-bread-4', once: true }];
 
 const pipes = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/v', x, y, alpha: 0.7 }));
 const mains = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/h', x, y, alpha: 0.8 }));
@@ -169,7 +170,8 @@ const TUNNELS: RoomDef[] = [
     lanterns: [[1, 24, 10, 6], [40, 70, 9, 8]],
     npcs: [
       { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }], faceLeft: true, requires: 'C1-06' },
-      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06' },
+      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06', until: 'C2-north-go' },
+      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'mirrors.done' },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },

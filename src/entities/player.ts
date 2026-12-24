@@ -1,13 +1,14 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { ROOK, WRENCH } from '../config/physics';
+import { RECALL, ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET } from './actor';
 import { Aerial } from './aerial';
+import { Charge } from './charge';
 import { Wrench } from './wrench';
 
 const GHOST_EVERY_MS = 35;
@@ -39,6 +40,9 @@ export class Player extends Actor {
   private shots = 0;
   private readonly aerial: Aerial;
   private readonly wrench: Wrench;
+  private readonly charge: Charge;
+  /** Cuánto lleva pulsada la Chispa; al sostenerla, Eco recuerda. */
+  private sparkHeld = 0;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'rook/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
@@ -46,6 +50,7 @@ export class Player extends Actor {
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
     this.wrench = new Wrench(game, this);
+    this.charge = new Charge(game, this);
   }
 
   get dashing(): boolean {
@@ -99,6 +104,7 @@ export class Player extends Actor {
       this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
       this.wrench.cancel();
+      this.charge.reset();
       this.dashTime = 0;
       this.body.setAllowGravity(true);
     } else if (this.hurtTime <= 0) {
@@ -114,8 +120,8 @@ export class Player extends Actor {
         this.aerial.tickGlide();
         if (!this.aerial.diving) this.wrench.tick();
         if (this.wrench.busy) this.aimTime = 0;
-        this.handleShoot();
-        if (input.pressed('spark')) this.game.eco?.spark();
+        this.handleShoot(dt);
+        this.handleEco(dt);
       }
     }
     this.applyFall();
@@ -206,7 +212,24 @@ export class Player extends Actor {
     audio.sfx('dash');
   }
 
-  private handleShoot(): void {
+  /** Tocar: Chispa. Sostener: Recuerdo. */
+  private handleEco(dt: number): void {
+    if (input.pressed('spark')) this.game.eco?.spark();
+    const before = this.sparkHeld;
+    this.sparkHeld = input.down('spark') ? before + dt : 0;
+    if (state.can('recall') && before < RECALL.holdMs && this.sparkHeld >= RECALL.holdMs) this.game.eco?.recall();
+  }
+
+  private handleShoot(dt: number): void {
+    if (this.charge.tick(dt)) {
+      this.aimTime = AIM_MS;
+      this.wrench.cancel();
+      this.aimUp = input.down('up');
+      if (this.aimUp) this.game.combat.shootCharged(this.x + this.facing * 2, this.y - 40, 0, -1);
+      else this.game.combat.shootCharged(this.x + this.facing * 16, this.y - 20, this.facing, 0);
+      audio.sfx('missile');
+      return;
+    }
     if (!input.pressed('shoot') || this.shotCooldown > 0 || !this.game.combat.canShoot()) return;
     this.shotCooldown = state.skill('rapid') ? ROOK.rapidCooldownMs : ROOK.shotCooldownMs;
     playlog.shot();
@@ -262,8 +285,16 @@ export class Player extends Actor {
   }
 
   /** Devuelve true si el golpe entró. `fromX` indica de dónde vino. */
-  hurt(damage: number, fromX: number): boolean {
+  hurt(damage: number, fromX: number, parry = true): boolean {
     if (!this.vulnerable || state.data.hp <= 0) return false;
+    if (parry && state.can('counter') && this.wrench.fresh) {
+      this.invulnerable = ROOK.invulnerableMs / 2;
+      this.game.fx.levelUp(this);
+      this.game.combat.hitStop(110);
+      this.game.combat.riposte();
+      audio.sfx('clank');
+      return false;
+    }
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
     if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage);
@@ -271,6 +302,7 @@ export class Player extends Actor {
     this.invulnerable = ROOK.invulnerableMs;
     this.hurtTime = ROOK.hurtLockMs;
     this.wrench.cancel();
+    this.charge.reset();
     this.aerial.reset();
     this.body.setVelocity(this.x < fromX ? -150 : 150, -190);
     this.game.fx.shake(6, 180);

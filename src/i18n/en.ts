@@ -3,6 +3,7 @@ import { chapter1 } from './chapter1';
 import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
+import { waste } from './waste';
 import type { TextKey } from './index';
 
 export const en: Record<TextKey, string> = {
@@ -10,6 +11,7 @@ export const en: Record<TextKey, string> = {
   ...notebook.en,
   ...undercity.en,
   ...glass.en,
+  ...waste.en,
   'title.name': 'FERRALIA',
   'title.sub': 'No One Ascended',
   'title.continue': 'Continue',
