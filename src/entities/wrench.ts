@@ -3,7 +3,7 @@
  * y estoca durante el Impulso, según el nivel alcanzado.
  */
 import { audio } from '../audio/engine';
-import { COUNTER, RISE, ROOK, TEMPER_DAMAGE, WRENCH } from '../config/physics';
+import { COUNTER, RISE, ROOK, GRAIN, TEMPER_DAMAGE, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
 import type { Rect } from '../core/types';
@@ -126,8 +126,10 @@ export class Wrench {
     if (!this.busy || elapsed < from || elapsed > to) return;
     const { rook, game } = this;
     const { box } = LOOK[this.move];
-    const x = rook.facing > 0 ? rook.x + box.x : rook.x - box.x - box.w;
-    game.combat.melee({ x, y: rook.y + box.y, w: box.w, h: box.h }, { damage: damage + rook.roll.bonus + (state.skill('temper') ? TEMPER_DAMAGE : 0), heavy, launch: this.move === 'rise' }, this.swing);
+    const grain = this.move === 'third' && state.skill('grain');
+    const w = box.w + (grain ? GRAIN.reachPx : 0);
+    const x = rook.facing > 0 ? rook.x + box.x : rook.x - box.x - w;
+    game.combat.melee({ x, y: rook.y + box.y, w, h: box.h }, { damage: damage + rook.roll.bonus + (state.skill('temper') ? TEMPER_DAMAGE : 0) + (grain ? GRAIN.damage : 0), heavy, launch: this.move === 'rise' }, this.swing);
     if (this.move !== 'third' || this.quaked) return;
     this.quaked = true;
     game.fx.shake(4, 120);

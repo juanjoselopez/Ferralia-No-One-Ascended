@@ -1,4 +1,6 @@
 """Retratos de diálogo (72 x 72). Usan la misma paleta que los sprites."""
+from dataclasses import replace
+
 from people import LOOKS, Look
 from pixel import Canvas, cap, ell, mix, poly, ramp, rgb
 
@@ -20,6 +22,9 @@ def ear(c, look, x, y, k=1.0):
     elif look.ears == "horns":
         c.part([cap(x, y + 2, x - 9 * k, y - 11, 5, 4), cap(x - 9 * k, y - 11, x - 19 * k, y - 6, 4, 2),
                 cap(x - 19 * k, y - 6, x - 20 * k, y + 2, 2, 1.4)], "#C9B892")
+    elif look.ears == "antlers":
+        c.part([cap(x - 2, y + 6, x - 15 * k, y + 2, 5, 2)], look.fur, shade=2)
+        c.part([cap(x, y + 3, x - 5 * k, y - 8, 3, 2.4), cap(x - 5 * k, y - 8, x + 2 * k, y - 17, 2.4, 1.4), cap(x - 4 * k, y - 5, x - 15 * k, y - 13, 2, 1.2), cap(x - 3 * k, y - 9, x + 9 * k, y - 12, 1.8, 1)], "#D8C8A0", shade=2)
 
 
 def eye(c, look, x, y, big, lash=False):
@@ -250,6 +255,46 @@ def corwen() -> Canvas:
     return c
 
 
+def elia() -> Canvas:
+    """Elia Vantorre: los mismos ojos de Miri, con sol en la cara y una cinta azul."""
+    look = replace(LOOKS["miri"], hair="#C8843A", coat="#4A6A8A", fur="#EED8B4", eye="#3FA57A", trim="#4A8AC8")
+    c = Canvas(S, S)
+    c.part([ell(26, 34, 21, 22), cap(14, 42, 16, 58, 7, 4)], look.hair, shade=4)
+    ear(c, look, 48, 17, .85)
+    bust(c, look)
+    c.part([ell(37, 35, 17.5, 18), cap(44, 42, 50, 43, 9, 6)], look.fur, shade=3)
+    c.part([cap(46, 45, 51, 45, 5, 3.6)], look.belly, shade=0, light=0, line=0)
+    c.part([ell(54.6, 40.4, 2.2, 1.7)], "#E88A78", shade=1, line=0)
+    for i in range(10):
+        c.dot(54 - i, 47 + (1 if 1 < i < 8 else 0) - (2 if i == 9 else 0), "#8A4038", 1, 1)
+    for x, y in ((31, 42), (35, 44), (47, 41)):   # Pecas
+        c.dot(x, y, "#C8905A", 1, 1)
+    eye(c, look, 33, 32, True, lash=True)
+    eye(c, look, 47, 32, False)
+    brow(c, 32, 27, 8, "#8A5020", -1)
+    brow(c, 47, 27, 5, "#8A5020", 1)
+    c.part([poly((13, 38), (12, 22), (22, 12), (38, 10), (52, 15), (56, 24), (44, 19), (34, 22), (27, 30), (24, 46), (17, 46))], look.hair, shade=3)
+    c.part([cap(18, 24, 50, 17, 2.4)], "#4A8AC8", shade=1)   # Cinta en el pelo
+    c.part([poly((16, 24), (4, 20), (6, 28)), poly((16, 25), (5, 34), (14, 34))], "#4A8AC8", shade=1)
+    ear(c, look, 24, 16)
+    return c
+
+
+def rootmother() -> Canvas:
+    c = Canvas(S, S)
+    c.part([poly((6, 73), (10, 26), (24, 12), (50, 12), (62, 26), (66, 73))], "#8FA6A8", shade=5)
+    c.crease([cap(9, 52, 64, 52, .8), cap(36, 12, 36, 22, .8)], "#8FA6A8")
+    c.part([ell(36, 38, 18)], "#1E3A40", shade=2)
+    c.part([ell(36, 38, 12)], "#7FE0A8", shade=3)
+    c.flat([ell(36, 38, 5, 7)], "#16323C")
+    c.dot(31, 31, "#FFFFFF", 4, 4)
+    for a in ((10, 26, 2, 8), (62, 26, 70, 8), (24, 14, 18, 1), (48, 14, 56, 2)):
+        c.part([cap(*a, 4, 2)], "#6A4A38", shade=2)
+    for x, y, r in ((4, 10, 8), (68, 10, 8), (20, 4, 8), (52, 4, 8), (36, 7, 8), (10, 60, 7), (62, 62, 7)):
+        c.part([ell(x, y, r, r * .7)], ("#6AA84A", "#8AC05A")[(x + y) % 2], shade=2)
+    return c
+
+
 def portrait_frames() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
     crown = out["rattigan"]
@@ -259,5 +304,8 @@ def portrait_frames() -> dict:
     gully = out["gully"]
     for y in (41, 44):   # Bigotes de nutria
         gully.flat([cap(50, y, 61, y + (y - 42) * 1.4, .5)], "#F4E8D8")
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen())
+    hackett = out["hackett"]   # Dientes de castor
+    hackett.part([poly((49, 47), (55, 47), (55, 54), (49, 54))], "#F4ECD8", shade=1)
+    hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother())
     return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}

@@ -31,6 +31,17 @@ const FESTIVAL_BASS = seq(`
   A2 . . . . . | C3 . . . . . | G2 . . . . . | A2 . . . . . | F2 . . . . . | D3 . . . . . | C3 . . . . . | G2 . . . . . |
   A2 . . . . . | F2 . . . . . | C3 . . . . . | F2 . . . . . | G2 . . . . . | C3 . . . . . | E2 . . . . . | A2 . . . . . `);
 
+/** La canción que Elia cantaba al plantar. Barnaby la tararea en el capítulo 2. */
+const ELIA_MELODY = `
+  A4 . D5 . E5 . | F#5 . . E5 D5 . | E5 . C#5 . A4 . | D5 . . . . . |
+  F#5 . E5 . D5 . | B4 . . D5 . . | E5 . G5 . F#5 . | E5 . . . . . `;
+const ELIA_BASS = `
+  D3 . . A3 . . | G2 . . D3 . . | A2 . . E3 . . | D3 . . A2 . . |
+  B2 . . F#3 . . | G2 . . D3 . . | E3 . . B2 . . | A2 . . E3 . . `;
+const ELIA_CHORDS = `
+  . . D4+F#4 . . D4+F#4 | . . B3+D4 . . B3+D4 | . . C#4+E4 . . C#4+E4 | . . D4+F#4 . . . |
+  . . B3+D4 . . B3+D4 | . . B3+D4 . . B3+D4 | . . B3+E4 . . B3+E4 | . . C#4+E4 . . . `;
+
 export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
   dump: {
     stepS: 0.21,
@@ -247,6 +258,88 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'sawtooth', gain: 0.026, length: 1.1, attack: 0.1, notes: seq(`
         D3+F3+A3 . . . . . . . | D3+F3+A3 . . . . . . . | A#2+D3+F3 . . . . . . . | C3+E3+G3 . . . . . . .`) },
       { wave: 'drum', gain: 0.32, length: 0.1, notes: seq('k . h . s . h . | k . h h s . h .') },
+    ],
+  },
+  // Viento sobre tocones: dos notas que no terminan de resolverse.
+  stumps: {
+    stepS: 0.24,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.8, notes: seq(`
+        D3 . A3 . C4 . A3 . | A#2 . F3 . A3 . F3 . | C3 . G3 . A#3 . G3 . | A2 . E3 . G3 . E3 .`) },
+      { wave: 'sine', gain: 0.17, length: 1.9, attack: 0.1, notes: seq(`
+        . . . . A4 . . . | . . . . . . G4 . | . . . . F4 . . . | . . E4 . . . . . |
+        . . . . D5 . . . | . . . . . . C5 . | . . . . A#4 . G4 . | A4 . . . . . . .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 1.8, attack: 0.5, notes: seq(`
+        D3+A3 . . . . . . . | A#2+F3 . . . . . . . | C3+G3 . . . . . . . | A2+E3 . . . . . . .`) },
+    ],
+  },
+  // Nudo: el acompañamiento de una canción que nadie canta.
+  knot: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.5, notes: seq(ELIA_BASS) },
+      { wave: 'sine', gain: 0.1, length: 0.5, notes: seq(ELIA_CHORDS) },
+    ],
+  },
+  // La canción de Elia, completa: suena cuando Pico termina su instrumento.
+  song: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.5, notes: seq(ELIA_BASS) },
+      { wave: 'sine', gain: 0.1, length: 0.5, notes: seq(ELIA_CHORDS) },
+      { wave: 'triangle', gain: 0.24, length: 0.9, attack: 0.01, notes: seq(ELIA_MELODY) },
+      { wave: 'square', gain: 0.02, length: 0.5, notes: seq(ELIA_MELODY) },
+    ],
+  },
+  // Aserradero: la sierra marca el paso.
+  mill: {
+    stepS: 0.14,
+    tracks: [
+      { wave: 'triangle', gain: 0.28, length: 0.22, notes: seq(`
+        E2 . E2 E3 . E2 . B2 | E2 . E2 E3 . G2 . B2 | A2 . A2 A3 . A2 . E3 | B2 . B2 B3 . F#2 . B2`) },
+      { wave: 'square', gain: 0.05, length: 0.3, notes: seq(`
+        B4 . . E5 . . D5 . | B4 . . G4 . . A4 . | C5 . . E5 . . D5 . | B4 . . F#4 . . . . |
+        E5 . . G5 . . F#5 . | E5 . . D5 . . B4 . | C5 . . A4 . . C5 . | B4 . . . . D#5 . .`) },
+      { wave: 'drum', gain: 0.32, length: 0.1, notes: seq('k . h h s . h . | k . h k s . h h') },
+    ],
+  },
+  // Bosque con Nombres: la canción de Elia, muy lenta, como si la tarareara otro.
+  woods: {
+    stepS: 0.27,
+    tracks: [
+      { wave: 'sine', gain: 0.22, length: 1.7, attack: 0.05, notes: seq(ELIA_MELODY) },
+      { wave: 'triangle', gain: 0.15, length: 1.1, notes: seq(`
+        D3 A3 D4 F#4 A4 F#4 | G2 D3 G3 B3 D4 B3 | A2 E3 A3 C#4 E4 C#4 | D3 A3 D4 F#4 D4 A3 |
+        B2 F#3 B3 D4 F#4 D4 | G2 D3 G3 B3 D4 B3 | E3 B3 E4 G4 E4 B3 | A2 E3 A3 C#4 E4 C#4`) },
+      { wave: 'sawtooth', gain: 0.022, length: 1.9, attack: 0.6, notes: seq(`
+        D3+F#3+A3 . . . . . | G2+B2+D3 . . . . . | A2+C#3+E3 . . . . . | D3+F#3+A3 . . . . . |
+        B2+D3+F#3 . . . . . | G2+B2+D3 . . . . . | E3+G3+B3 . . . . . | A2+C#3+E3 . . . . .`) },
+    ],
+  },
+  kiln: {
+    stepS: 0.16,
+    tracks: [
+      { wave: 'triangle', gain: 0.28, length: 0.34, notes: seq(`
+        C2 . . G2 . . C3 . | C2 . . G#2 . . C3 . | F2 . . C3 . . F3 . | G2 . . D3 . . B2 .`) },
+      { wave: 'square', gain: 0.045, length: 0.5, attack: 0.02, notes: seq(`
+        . . G4 . . . C5 . | . . D#5 . . . D5 . | . . C5 . . . G#4 . | . . B4 . . . . . |
+        . . G4 . . . D#5 . | . . F5 . . . D#5 . | . . D5 . . . C5 . | . . B4 . D5 . . .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 1.2, attack: 0.3, notes: seq(`
+        C3+D#3+G3 . . . . . . . | G#2+C3+D#3 . . . . . . . | F2+G#2+C3 . . . . . . . | G2+B2+D3 . . . . . . .`) },
+      { wave: 'drum', gain: 0.26, length: 0.1, notes: seq('k . . h . . k . | k . . h . h s .') },
+    ],
+  },
+  // Casa Cardo: un vals demasiado correcto.
+  manor: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.4, notes: seq(`
+        G2 . . . . . | D3 . . . . . | D#3 . . . . . | A#2 . . . . . | C3 . . . . . | G2 . . . . . | D3 . . . . . | D2 . . . . .`) },
+      { wave: 'sine', gain: 0.11, length: 0.25, notes: seq(`
+        . . A#3+D4 . A#3+D4 . | . . A3+C4 . A3+C4 . | . . G3+A#3 . G3+A#3 . | . . F3+D4 . F3+D4 . |
+        . . G3+D#4 . G3+D#4 . | . . A#3+D4 . A#3+D4 . | . . A3+F#4 . A3+F#4 . | . . F#3+C4 . F#3+C4 .`) },
+      { wave: 'square', gain: 0.05, length: 0.45, notes: seq(`
+        D5 . . G5 . A5 | F#5 . . D5 . . | D#5 . . G5 . A#5 | A5 . F5 . D5 . | D#5 . C5 . G4 . | A#4 . . D5 . G5 | F#5 . A5 . C6 . | A5 . F#5 . D5 .`) },
     ],
   },
 };

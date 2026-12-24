@@ -58,7 +58,7 @@ export const GLASS_ROOMS: RoomDef[] = [
       { id: 'sera', x: 63.5, y: 22, talk: 'C2-sera-1', again: 'C2-sera-2', after: [{ when: ['C2-wall'], talk: 'C2-sera-3' }, { when: ['breaker.dead'], talk: 'C2-water-1' }, { when: ['C2-recall-wall'], talk: 'C2-sera-4', once: true }, { when: ['C2-sera-4'], talk: 'C2-sera-5' }], requires: 'C2-inn' },
       { id: 'dunia', x: 46, y: 22, talk: 'C2-dunia-1', again: 'C2-dunia-2', after: DUNIA, requires: 'C2-inn' },
       { id: 'bruno', x: 31, y: 22, talk: 'C2-bruno-1', again: 'C2-bruno-2', after: [{ when: ['C2-bruno-1', 'count.cloth.3'], talk: 'C2-bruno-done', once: true }, { when: ['C2-bruno-done'], talk: 'C2-bruno-3' }], until: 'C2-07' },
-      { id: 'bruno', x: 31, y: 22, talk: 'C2-bruno-5', requires: 'crisol.fallen' },
+      { id: 'bruno', x: 31, y: 22, talk: 'C2-bruno-5', after: [{ when: ['C4-edge'], talk: 'C4-bruno' }], requires: 'crisol.fallen' },
       { id: 'nadia', x: 36, y: 22, talk: 'C2-nadia-4', after: [{ when: ['C2-nadia-4'], talk: 'C2-nadia-5', once: true }, { when: ['C2-nadia-1', 'count.plate.3'], talk: 'C2-nadia-done', once: true }], requires: 'crisol.fallen' },
       { id: 'fermin', x: 26.5, y: 22, talk: 'C2-angry', after: [{ when: ['C3-01'], talk: 'C3-fermin-1' }, { when: ['bucket.3'], talk: 'C3-fermin-2', once: true }], requires: 'crisol.fallen' },
       { id: 'brakk', x: 69, y: 22, talk: 'C2-brakk-2', requires: 'crisol.fallen', faceLeft: true },

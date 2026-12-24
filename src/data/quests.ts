@@ -345,4 +345,82 @@ export const QUESTS: readonly QuestDef[] = [
     ],
     reward: { xp: { wrench: 15, gauntlet: 15 }, bond: 3 },
   },
+  {
+    id: 'source', kind: 'main', trunk: true, name: 'quest.source', start: 'ch3.done',
+    steps: [
+      { done: 'C4-01', text: 'quest.source.1', room: 'lantern' },
+      { done: 'C4-03', text: 'quest.source.2', room: 's_quay' },
+      { done: 'carcoma.dead', text: 'quest.source.3', room: 'l_den' },
+      { done: 'C4-nudo', text: 'quest.source.4', room: 'n_square' },
+      { done: 'C4-ledger', text: 'quest.source.5', room: 'm_office' },
+      { done: 'hackett.dead', text: 'quest.source.6', room: 'm_deck' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 5 },
+  },
+  {
+    id: 'last', kind: 'main', trunk: true, name: 'quest.last', start: 'hackett.dead',
+    steps: [
+      { done: 'C4-cabin', text: 'quest.last.1', room: 'b_cabin' },
+      { done: 'C4-grave', text: 'quest.last.2', room: 'b_grave' },
+      { done: 'roots.dead', text: 'quest.last.3', room: 'b_heart' },
+      { done: 'ines2.dead', text: 'quest.last.4', room: 'k_roof' },
+      { done: 'cardo.dead', text: 'quest.last.5', room: 'v_dome' },
+      { done: 'mill.fallen', text: 'quest.last.6', room: 'm_run' },
+      { done: 'C4-end', text: 'quest.last.7', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 35, gauntlet: 35 }, bond: 6 },
+  },
+  {
+    id: 'ribbons', kind: 'main', name: 'quest.ribbons', start: 'C4-ribbon',
+    steps: [
+      { done: 'count.card.5', text: 'quest.ribbons.1', room: 'b_spores' },
+      { done: 'C4-cards', text: 'quest.ribbons.2', room: 'b_cabin' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 20 }, bond: 8 },
+  },
+  {
+    id: 'seeds', kind: 'side', name: 'quest.seeds', start: 'C4-yema-1',
+    steps: [
+      { done: 'count.seed.4', text: 'quest.seeds.1', room: 'l_stumps' },
+      { done: 'C4-yema-3', text: 'quest.seeds.2', room: 'n_square' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 20 } },
+  },
+  {
+    id: 'helmets', kind: 'side', name: 'quest.helmets', start: 'C4-tilo-1',
+    steps: [
+      { done: 'count.helmet.3', text: 'quest.helmets.1', room: 'm_belts' },
+      { done: 'C4-tilo-3', text: 'quest.helmets.2', room: 'n_square' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 15 } },
+  },
+  {
+    id: 'planks', kind: 'side', name: 'quest.planks', start: 'C4-celia-1',
+    steps: [
+      { done: 'count.plank.3', text: 'quest.planks.1', room: 'l_slope' },
+      { done: 'C4-celia-3', text: 'quest.planks.2', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 3 },
+  },
+  {
+    id: 'tone', kind: 'side', name: 'quest.tone', start: 'C4-pico-1',
+    steps: [
+      { done: 'item.tone', text: 'quest.tone.1', room: 'v_gallery' },
+      { done: 'C4-pico-3', text: 'quest.tone.2', room: 'n_square' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 25 }, bond: 4 },
+  },
+  {
+    id: 'saws', kind: 'side', name: 'quest.saws', start: 'C4-rufina-1',
+    steps: [
+      { done: 'kill.saw.8', text: 'quest.saws.1', room: 'l_stumps' },
+      { done: 'C4-rufina-3', text: 'quest.saws.2', room: 'n_square' },
+    ],
+    reward: { xp: { wrench: 40 } },
+  },
+  {
+    id: 'row', kind: 'side', name: 'quest.row', start: 'C4-eco-1',
+    steps: [{ done: 'C4-tomas', text: 'quest.row.1', room: 'b_names' }],
+    reward: { xp: { wrench: 15, gauntlet: 25 } },
+  },
 ];

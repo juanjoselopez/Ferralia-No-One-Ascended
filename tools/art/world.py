@@ -23,9 +23,14 @@ THEMES = {
     "gallery": ("#2C4A60", "#40667E", "#A8D4DC", "#6A7690"),
     "drowned": ("#3A5A66", "#547C82", "#A8C8B8", "#7A8A7A"),
     "sluice": ("#36444C", "#4C5E66", "#9AACB0", "#7A5A44"),
+    "stumps": ("#4E4038", "#6A5848", "#A8986A", "#8A5A3C"),
+    "timber": ("#5A3E30", "#7E5A40", "#C89A62", "#A8744A"),
+    "woods": ("#3E4430", "#5A6040", "#7AB04A", "#7A5A40"),
+    "kiln": ("#4A2E30", "#6E4440", "#9A8A84", "#6A7084"),
+    "manor": ("#4A2230", "#6E3638", "#D8A860", "#8A4A34"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 
@@ -91,6 +96,32 @@ def fill_tile(theme, rng):
             y, x = rng.integers(2, 13), rng.integers(2, 13)
             px[y, x:x + 2] = mix(base, (230, 255, 245), .6)
         px[rng.integers(8, 16), rng.integers(0, 8):] = dark
+    elif theme == "timber":   # Tablones con clavos.
+        for row in (0, 8):
+            px[row + 7] = dark
+            px[row] = mix(base, detail, .7)
+            seam = int(rng.integers(3, 13))
+            px[row:row + 7, seam] = dark
+            px[row + 3, max(seam - 2, 0)] = dark
+            px[row + 4, rng.integers(0, 6):rng.integers(9, 16)] = mix(base, detail, .45)
+    elif theme == "manor":   # Paneles de madera barnizada.
+        for x in (0, 5, 10):
+            px[:, x] = dark
+            px[:, x + 1] = mix(base, detail, .75)
+        if rng.random() < .35:
+            px[rng.integers(2, 12):, rng.integers(2, 5) + 5] = mix(base, detail, .4)
+    elif theme in ("stumps", "woods"):   # Tierra con raíces; piedras en el bosque, astillas en los tocones.
+        x = int(rng.integers(2, 14))
+        for y in range(T):
+            x = int(np.clip(x + rng.integers(-1, 2), 0, 15))
+            px[y, x] = mix(base, detail, .8) if theme == "woods" else dark
+        for _ in range(3):
+            a, b = rng.integers(0, 13), rng.integers(0, 12)
+            if theme == "woods":
+                px[a:a + 2, b:b + 3] = mix(base, (150, 150, 130), .35)
+                px[a + 2, b:b + 3] = dark
+            else:
+                px[a, b:b + 4] = mix(base, (216, 176, 128), .5)
     else:
         px[15], px[:, 15] = mix(base, (30, 60, 70), .35), mix(base, (30, 60, 70), .35)
         px[0, :15], px[:15, 0] = detail, detail
@@ -121,7 +152,7 @@ def tileset() -> Image.Image:
                     px[1, :, :3] = mix(top, (255, 240, 210), .45)
                     px[2:4, :, :3] = top
                     for x in range(T):   # Borde irregular bajo la superficie.
-                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer", "trench") else 4
+                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer", "trench") else 5 + int(rng.integers(0, 4)) if theme == "woods" else 4 + int(rng.integers(0, 2)) if theme == "stumps" else 4
                         px[4:depth, x, :3] = mix(top, (40, 16, 62), .35)
                         px[depth, x, :3] = line
             elif col < SPIKE:

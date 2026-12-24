@@ -61,8 +61,8 @@ const roads = await g.page.evaluate(() => {
       state.data.abilities = ['mantle', 'charge', 'boots'];
       state.data.tracked = quest.id;
       if (!quest.steps.includes(step) || state.done(step.done) || quest.start.startsWith('kill')) continue;
-      // Al muro de la represa solo se llega por la historia.
-      if (step.room === 'h_wall') continue;
+      // Al muro de la represa y a la última corta solo se llega por la historia.
+      if (['h_wall', 'm_run'].includes(step.room)) continue;
       if (!route.seek({ room: 'plaza', x: 14, y: 19 })) cut.push(`${quest.id}: ${step.done}`);
     }
   }

@@ -9,6 +9,9 @@ import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
 import { crisol } from './crisol';
+import { greenfall } from './greenfall';
+import { grove } from './grove';
+import { sawmill } from './sawmill';
 import { dam } from './dam';
 import { links } from './links';
 import { river } from './river';
@@ -27,6 +30,9 @@ export const es = {
   ...river.es,
   ...tide.es,
   ...dam.es,
+  ...sawmill.es,
+  ...grove.es,
+  ...greenfall.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Nadie ascendió',
   'title.continue': 'Continuar',

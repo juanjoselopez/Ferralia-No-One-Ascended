@@ -9,6 +9,9 @@ export const RIVER_FLAG = 'river.free';
 /** Puerto Salvia tiene luz propia. */
 export const LIGHT_FLAG = 'C3-mateo-3';
 
+/** El Aserradero quedó bajo su propia cosecha. */
+export const MILL_FLAG = 'mill.fallen';
+
 /** Crisol apagada pierde su resplandor. */
 const FALLEN_TINT = 0x8088a8;
 /** Fondos que cambian tras un suceso, por capa. */
@@ -16,6 +19,7 @@ const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
   { flag: RIVER_FLAG, keys: new Map([['river-far', 'riverfree-far'], ['harbor-far', 'harborfree-far']]) },
   { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
+  { flag: MILL_FLAG, keys: new Map([['stumps-far', 'stumpsfree-far'], ['stumps-near', 'stumpsfree-near']]) },
 ];
 /** Enemigos que solo vivían en el barro. */
 const MUD_DWELLERS: readonly EnemyKind[] = ['lamprey'];
@@ -24,8 +28,19 @@ const MUD_DWELLERS: readonly EnemyKind[] = ['lamprey'];
 const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = [
   { flag: COLD_FLAG, frames: new Map([['prop/furnace', 'prop/furnace/cold']]) },
   { flag: RIVER_FLAG, frames: new Map([['prop/fountain', 'prop/fountain/on']]) },
+  { flag: MILL_FLAG, frames: new Map([['prop/ribbon/0', 'prop/ribbon/1']]) },
+  { flag: 'C4-after', frames: new Map([['prop/daysboard/0', 'prop/daysboard/1']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
+
+/** Tramos en que Miri camina con Rook fuera de Cogsend: desde qué suceso, hasta cuál y en qué salas. */
+const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
+  { from: 'C2-north-go', until: 'mirrors.done', rooms: /^g_/ },
+  { from: 'C4-02', until: 'C4-mill', rooms: /^([ln]_|m_gate)/ },
+  { from: 'hackett.dead', until: 'C4-grave', rooms: /^b_/ },
+];
+
+export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
 
 /** Con qué se dibuja una capa del fondo. */
 export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {

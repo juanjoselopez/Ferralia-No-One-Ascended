@@ -26,6 +26,9 @@ export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.10', 'relic.10', 'C3-relic.2'),
   relic('relic.11', 'relic.11', 'C3-relic.3'),
   relic('relic.12', 'relic.12', 'C3-relic.4'),
+  relic('relic.13', 'relic.13', 'C4-relic.1'),
+  relic('relic.14', 'relic.14', 'C4-relic.2'),
+  relic('relic.15', 'relic.15', 'C4-relic.3'),
   record('P-10-memory-1', 'record.1', 'P-10.30'),
   record('P-10-memory-2', 'record.2', 'P-10.32'),
   record('P-10-memory-3', 'record.3', 'P-10.35'),
@@ -39,6 +42,7 @@ export const COLLECTION: readonly CollectionDef[] = [
   record('C3-memory-1', 'record.11', 'C3-memory-1.1'),
   record('C3-memory-2', 'record.12', 'C3-memory-2.1'),
   record('C3-memory-3', 'record.13', 'C3-memory-3.1'),
+  record('C4-memory-1', 'record.14', 'C4-memory-1.1'),
   { id: 'letter.1', kind: 'item', frame: 'item/mail/0', name: 'letter.1', text: 'letter.1.text' },
   { id: 'letter.2', kind: 'item', frame: 'item/mail/0', name: 'letter.2', text: 'letter.2.text' },
   { id: 'letter.3', kind: 'item', frame: 'item/mail/0', name: 'letter.3', text: 'letter.3.text' },
@@ -58,6 +62,13 @@ export const COLLECTION: readonly CollectionDef[] = [
   { id: 'item.photo', kind: 'item', frame: 'item/photo/0', name: 'item.photo', text: 'item.photo.text' },
   { id: 'item.ledger', kind: 'item', frame: 'item/ledger/0', name: 'item.ledger', text: 'item.ledger.text' },
   { id: 'C3-ramona-nela', kind: 'item', frame: 'item/mail/0', name: 'item.nela', text: 'item.nela.text' },
+  { id: 'C4-envelope', kind: 'item', frame: 'item/mail/0', name: 'item.envelope', text: 'item.envelope.text' },
+  ...(['card.1', 'card.2', 'card.3', 'card.4', 'card.5'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/card/0', name: id, text: `${id}.text` })),
+  ...(['seed.1', 'seed.2', 'seed.3', 'seed.4'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/seed/0', name: 'seed.name', text: 'seed.text' })),
+  ...(['helmet.1', 'helmet.2', 'helmet.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/helmet/0', name: id, text: `${id}.text` })),
+  ...(['plank.1', 'plank.2', 'plank.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/wood/0', name: 'plank.name', text: 'plank.text' })),
+  { id: 'item.tone', kind: 'item', frame: 'item/tone/0', name: 'item.tone', text: 'item.tone.text' },
+  { id: 'C4-list', kind: 'item', frame: 'item/ledger/0', name: 'item.list', text: 'item.list.text' },
 ];
 
 export const collectionEntry = (id: string): CollectionDef | undefined => COLLECTION.find((entry) => entry.id === id);

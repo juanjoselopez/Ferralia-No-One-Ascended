@@ -16,6 +16,8 @@ import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
 import { returnToPins, riverArrives } from './epilogue';
 import type { Story } from './index';
+import { jarSprout } from './manor';
+import { packedBag } from './stumps';
 import { countSeven } from './tower';
 import { readPlate } from './waste';
 
@@ -162,7 +164,7 @@ const climb: Story = (game) => {
 /** Llegada al refugio: Miri se queda y Rook gana libertad para explorar solo con Eco. */
 const lantern: Story = (game) => {
   game.fx.motes(0xffe0a0, true, 5);
-  if (readPlate(game) || countSeven(game) || returnToPins(game) || state.has('C1-06')) return;
+  if (readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || state.has('C1-06')) return;
   game.locked = true;
   const barnaby = game.things.addPerson('barnaby', 57, 19);
   game.when(62, () => void arrive());

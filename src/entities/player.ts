@@ -1,7 +1,7 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { BOOTS, RECALL, ROOK, WRENCH } from '../config/physics';
+import { BOOTS, HOOK, RECALL, ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
@@ -9,13 +9,13 @@ import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET } from './actor';
 import { Aerial } from './aerial';
 import { Gauntlet } from './gauntlet';
+import { Hook } from './hook';
 import { Lance } from './lance';
 import { Roll } from './roll';
 import { Wade } from './wade';
 import { Wrench } from './wrench';
 
 const GHOST_EVERY_MS = 35;
-/** Tiempo que Rook mantiene el brazo extendido tras disparar. */
 /** Parte de la velocidad que queda bajo una red. */
 const SNARED = 0.25;
 const STRUGGLE_MS = 260;
@@ -38,6 +38,8 @@ export class Player extends Actor {
   airJumpUsed = false;
   /** Lo que le queda de estar bajo una red o en un abrazo. Golpear lo acorta y el Impulso lo rompe. */
   snare = 0;
+  /** Mareo por esporas: se invierten izquierda y derecha. */
+  dizzy = 0;
   /** Ráfaga que lo empuja; quien sopla la renueva en cada cuadro. */
   wind = 0;
   private hurtTime = 0;
@@ -51,6 +53,7 @@ export class Player extends Actor {
   private readonly gauntlet: Gauntlet;
   private readonly lance: Lance;
   readonly roll: Roll;
+  readonly hook: Hook;
   readonly wade: Wade;
   /** Cuánto lleva pulsada la Chispa; al sostenerla, Eco recuerda. */
   private sparkHeld = 0;
@@ -64,6 +67,7 @@ export class Player extends Actor {
     this.gauntlet = new Gauntlet(game, this);
     this.lance = new Lance(game, this);
     this.roll = new Roll(game, this);
+    this.hook = new Hook(game, this);
     this.wade = new Wade(game, this);
   }
 
@@ -114,7 +118,9 @@ export class Player extends Actor {
   tick(dt: number): void {
     if (this.stroll) return this.tickStroll(this.stroll.direction, this.stroll.until);
     this.countDown(dt);
+    input.mirrored = this.dizzy > 0 && !this.frozen;
     if (this.frozen) {
+      this.hook.cut();
       this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
       this.wrench.cancel();
@@ -131,7 +137,13 @@ export class Player extends Actor {
       this.handleDash();
       if (this.roll.active) {
         // Empieza en este mismo cuadro.
+      } else if (this.hook.tick(dt)) {
+        this.aerial.reset();
+        this.wrench.cancel();
+        this.gauntlet.tick(dt);
+        this.handleEco(dt);
       } else if (this.dashing) {
+        if (input.pressed('shoot') && state.can('disc') && this.game.disc.throw(this.x + this.facing * 14, this.y - 20, this.facing)) this.gauntlet.raise();
         // La estocada alarga el Impulso lo que dura el golpe.
         if (this.wrench.tickDash()) this.dashTime = WRENCH.thrust.ms;
       } else {
@@ -169,6 +181,8 @@ export class Player extends Actor {
     this.wrench.countDown(dt);
     this.gauntlet.countDown(dt);
     this.snare -= dt;
+    this.dizzy -= dt;
+    this.hook.countDown(dt);
     this.hurtTime -= dt;
     this.dropTime -= dt;
     this.aerial.countDown(dt);
@@ -196,6 +210,12 @@ export class Player extends Actor {
     const wish = Number(input.down('right')) - Number(input.down('left'));
     // Al golpear en el suelo se conserva la dirección para no fallar el golpe.
     if (!this.wrench.busy) this.face(wish);
+    const { x: speed } = this.body.velocity;
+    // El envión del Garfio no se pierde hasta pisar o cambiar de rumbo.
+    if (this.hook.flung && !this.grounded && Math.abs(speed) > ROOK.runSpeed && wish * speed >= 0) {
+      this.body.setVelocityX(approach(speed, Math.sign(speed) * ROOK.runSpeed, HOOK.drag * (dt / 1000)));
+      return;
+    }
     const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir * (this.aerial.diving ? 0.5 : 1);
     this.body.setVelocityX(approach(this.body.velocity.x, wish * ROOK.runSpeed * this.wade.factor * (this.snare > 0 ? SNARED : 1) + this.wind, accel * (dt / 1000)));
     this.wind = 0;
@@ -250,7 +270,8 @@ export class Player extends Actor {
   }
 
   private handleDash(): void {
-    if (!input.pressed('dash') || !state.can('dash') || this.dashCooldown > 0 || this.airDashUsed) return;
+    if (input.pressed('dash') && !this.dashing && this.hook.begin()) return;
+    if (!input.pressed('dash') || this.hook.active || !state.can('dash') || this.dashCooldown > 0 || this.airDashUsed) return;
     const wish = Number(input.down('right')) - Number(input.down('left'));
     if (this.roll.begin()) {
       this.face(wish);
@@ -291,7 +312,7 @@ export class Player extends Actor {
   }
 
   private applyFall(): void {
-    if (this.dashing || this.aerial.diving || this.wade.medium !== 'air') return;
+    if (this.dashing || this.hook.active || this.aerial.diving || this.wade.medium !== 'air') return;
     const falling = this.body.velocity.y > 0;
     this.body.setGravityY(falling ? (ROOK.fallGravityFactor - 1) * this.scene.physics.world.gravity.y : 0);
     if (this.body.velocity.y > ROOK.maxFallSpeed) this.body.setVelocityY(ROOK.maxFallSpeed);
@@ -313,6 +334,7 @@ export class Player extends Actor {
     if (this.hurtTime > 0) return this.loop('rook/hurt');
     if (this.wrench.thrusting) return this.loop(this.wrench.pose);
     if (this.roll.active) return this.loop('rook/roll');
+    if (this.hook.active) return this.loop('rook/swing');
     if (this.dashing) return this.loop('rook/dash');
     if (this.aerial.diving) return this.loop('rook/dive');
     if (this.aerial.grip) return this.loop('rook/wall');
@@ -344,6 +366,7 @@ export class Player extends Actor {
     if (settings.assist) this.assistShield = !this.assistShield;
     if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage);
     playlog.hit(this.game.room.def.id);
+    this.hook.cut();
     this.invulnerable = ROOK.invulnerableMs;
     this.hurtTime = ROOK.hurtLockMs;
     this.wrench.cancel();
@@ -367,6 +390,7 @@ export class Player extends Actor {
     this.body.setAllowGravity(true);
     this.dashTime = 0;
     this.roll.end();
+    this.hook.cut();
     this.wade.medium = 'air';
     this.aerial.reset();
     this.hurtTime = 120;

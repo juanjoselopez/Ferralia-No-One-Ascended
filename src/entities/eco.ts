@@ -7,7 +7,7 @@ import { audio } from '../audio/engine';
 import { COLOR, DEPTH } from '../config/display';
 import { EMBER } from '../config/physics';
 import { ATLAS } from '../core/assets';
-import { state } from '../core/state';
+import { type Chip, state } from '../core/state';
 import { Emotes, type Mood } from './emotes';
 import type { Enemy } from './enemy';
 import type { GameScene } from '../scenes/game';
@@ -19,6 +19,8 @@ const LOW_HP = 2;
 const CHEER_KILLS = 3;
 /** La pelea sigue «viva» este tiempo después de perder de vista al último enemigo. */
 const CALM_DOWN_MS = 2600;
+/** Color con que Eco avisa qué chip lleva. */
+const CHIP_TINT: Record<Chip, number> = { ember: 0xffb080, frost: 0x9ae4ff, wind: 0xb8f0b0 };
 
 /** Algo que reacciona a la Chispa. */
 export interface Conductor {
@@ -97,10 +99,17 @@ export class Eco extends Phaser.GameObjects.Sprite {
       node.energize();
       return;
     }
+    // El humo se abre antes que nada: dentro no se ve ni a quién apuntar.
+    if (state.can('wind') && this.game.air?.clear(player.x, player.y)) return this.gust();
     const close = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX * 0.6);
     // Sin nadie encima, el agua va primero.
     if (state.can('frost') && !close?.conductive && this.game.water?.freeze()) return;
     const enemy = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX);
+    if (state.chip === 'wind') {
+      this.gust();
+      if (enemy?.conductive && !enemy.scripted) enemy.blow(enemy.x > player.x ? 1 : -1);
+      return;
+    }
     if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.body.center.y);
       enemy.shock(STUN_MS);
@@ -124,13 +133,23 @@ export class Eco extends Phaser.GameObjects.Sprite {
 
   /** Elige con qué chip pelea. Los objetos no dependen de esto: Eco usa el que haga falta. Devuelve false si solo hay uno. */
   swapChip(): boolean {
-    if (!state.can('ember') || !state.can('frost')) return false;
-    state.data.chip = state.chip === 'ember' ? 'frost' : 'ember';
+    const { chips, chip } = state;
+    const next = chips[(chips.findIndex((item) => item === chip) + 1) % chips.length];
+    if (chips.length < 2 || !next) return false;
+    state.data.chip = next;
     audio.sfx('select');
-    this.game.ui.toast(state.chip === 'ember' ? 'ui.chip.ember' : 'ui.chip.frost');
-    this.setTint(state.chip === 'ember' ? 0xffb080 : 0x9ae4ff);
+    this.game.ui.toast(`ui.chip.${next}`);
+    this.setTint(CHIP_TINT[next]);
     this.game.time.delayedCall(500, () => this.active && this.clearTint());
     return true;
+  }
+
+  /** Soplido: aparta lo que flota y desvía los proyectiles livianos. */
+  private gust(): void {
+    const { player, fx, combat } = this.game;
+    audio.sfx('gust');
+    fx.gust(player.x, player.y - 24, player.facing);
+    combat.hazards.blow(player.x, player.y - 20, player.facing);
   }
 
   /** Muestra lo que hubo en este lugar. */

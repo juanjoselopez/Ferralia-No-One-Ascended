@@ -20,9 +20,10 @@ const BOSS_X = VIEW_W - BOSS_W - 14;
 /** Espacio entre herramientas. */
 const TOOL_GAP = 26;
 
-/** Movimientos que se aprenden pronto y ya no hace falta recordar en pantalla. */
-const BASICS = ['grip', 'mantle', 'dive', 'boots'];
-const MANY = 13;
+/** Siempre a la vista: las dos armas, el Impulso y la Chispa. */
+const CORE_TOOLS = 4;
+/** Del resto, solo lo último que se aprendió; todo lo demás está en el cuaderno. */
+const RECENT_TOOLS = 4;
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
@@ -100,10 +101,9 @@ export class Hud {
 
   private drawTools(hidden: boolean): void {
     let x = 20;
-    for (const { def, icon, text } of this.tools) {
-      // Con muchas herramientas, lo que se usa solo para moverse pasa al cuaderno; en una pelea de jefe, también.
-      const basic = BASICS.includes(def.ability ?? '');
-      const crowded = (basic && (this.boss || state.data.abilities.length >= MANY)) || (this.boss && x + text.width > BOSS_X - 12);
+    const recent = state.data.abilities.filter((ability) => this.tools.findIndex(({ def }) => def.ability === ability) >= CORE_TOOLS).slice(-RECENT_TOOLS);
+    for (const [i, { def, icon, text }] of this.tools.entries()) {
+      const crowded = (i >= CORE_TOOLS && def.ability && !recent.includes(def.ability)) || (this.boss && x + text.width > BOSS_X - 12);
       const visible = !hidden && !crowded && (!def.ability || state.can(def.ability));
       icon.setVisible(visible).setX(x);
       text.setVisible(visible).setX(x + 10);

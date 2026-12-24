@@ -7,6 +7,7 @@ export type Speaker =
   /** Alguien a quien todavía no se le ve la cara. */
   | 'shadow'
   | 'fermin' | 'beto' | 'amparo' | 'celia' | 'ramona' | 'tobias' | 'mateo' | 'soldier' | 'ines' | 'gully' | 'corwen'
+  | 'tilo' | 'rufina' | 'yema' | 'pico' | 'hackett' | 'elia' | 'rootmother' | 'cardo'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
   | 'record';
 

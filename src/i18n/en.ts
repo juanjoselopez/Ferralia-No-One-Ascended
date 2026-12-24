@@ -6,6 +6,9 @@ import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
 import { crisol } from './crisol';
+import { greenfall } from './greenfall';
+import { grove } from './grove';
+import { sawmill } from './sawmill';
 import { dam } from './dam';
 import { links } from './links';
 import { river } from './river';
@@ -26,6 +29,9 @@ export const en: Record<TextKey, string> = {
   ...river.en,
   ...tide.en,
   ...dam.en,
+  ...sawmill.en,
+  ...grove.en,
+  ...greenfall.en,
   'title.name': 'FERRALIA',
   'title.sub': 'No One Ascended',
   'title.continue': 'Continue',

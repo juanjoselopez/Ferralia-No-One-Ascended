@@ -8,10 +8,11 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
-import { cleanWater, lingers } from '../core/world';
+import { cleanWater, lingers, miriVisits } from '../core/world';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
 import type { Actor } from '../entities/actor';
+import type { Anchor } from '../entities/hook';
 import { Boss } from '../entities/boss';
 import { Eco } from '../entities/eco';
 import type { Enemy } from '../entities/enemy';
@@ -21,9 +22,13 @@ import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildMachinery } from '../story/machinery';
+import { buildAirworks } from '../story/airworks';
+import { buildTimber } from '../story/timber';
 import { buildWaterworks } from '../story/waterworks';
+import { Air } from '../systems/air';
 import { Combat } from '../systems/combat';
 import { Compass } from '../systems/compass';
+import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
@@ -79,6 +84,11 @@ export class GameScene extends Phaser.Scene {
   /** Solo en el Cauce. */
   flood?: Flood;
   mines!: Mines;
+  disc!: SawDisc;
+  /** Solo donde hay humo. */
+  air?: Air;
+  /** Argollas, ramas y cosas de las que se puede tirar. */
+  readonly anchors: Anchor[] = [];
   recall!: RecallField;
   compass!: Compass;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
@@ -107,6 +117,7 @@ export class GameScene extends Phaser.Scene {
     const def = getRoom(arrival.room);
     this.barriers.length = 0;
     this.rafts.length = 0;
+    this.anchors.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -120,10 +131,12 @@ export class GameScene extends Phaser.Scene {
     delete this.molten;
     delete this.water;
     delete this.flood;
+    delete this.air;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
     this.mines = new Mines(this);
+    this.disc = new SawDisc(this);
     this.room = new Room(this, def, this.fx);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
@@ -135,6 +148,7 @@ export class GameScene extends Phaser.Scene {
     this.recall = new RecallField(this);
     if (def.light) this.optics = new Optics(this, def.light);
     if (def.sun) this.sun = new Sun(this);
+    if (def.smoke) this.air = new Air(this, def.smoke);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
     for (const [kind, ex, ey] of def.enemies ?? []) {
@@ -154,8 +168,7 @@ export class GameScene extends Phaser.Scene {
     this.ui.openCurtain(arrival.by ?? 'fade');
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
-    const visiting = def.escort && state.has('C2-north-go') && !state.has('mirrors.done');
-    if ((state.withMiri || visiting) && !def.cutscene) this.bringMiri();
+    if ((state.withMiri || miriVisits(def)) && !def.cutscene) this.bringMiri();
     if (def.molten) this.molten = new Molten(this, def.molten);
     const water = cleanWater(def);
     if (water.length || def.falls) this.water = new Water(this, water, def.falls);
@@ -165,6 +178,8 @@ export class GameScene extends Phaser.Scene {
     buildFixtures(this);
     buildMachinery(this);
     buildWaterworks(this);
+    buildTimber(this);
+    buildAirworks(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -183,7 +198,9 @@ export class GameScene extends Phaser.Scene {
     this.molten?.tick(dt);
     this.water?.tick(dt);
     this.flood?.tick(dt);
+    this.air?.tick(dt);
     this.mines.tick(dt);
+    this.disc.tick(dt);
     this.recall.tick(dt);
     this.checkFalls();
     this.checkZones();

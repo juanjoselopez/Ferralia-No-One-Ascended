@@ -3,6 +3,7 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { state } from '../core/state';
 import { RIVER_FLAG } from '../core/world';
+import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { NETWORK } from '../ui/travel';
 
@@ -45,39 +46,46 @@ function joinBeacons(game: GameScene): void {
   });
 }
 
-/** Las dos escenas del mapa ajeno: cuál está pendiente, si hay alguna. */
-const pending = () => ({ first: state.has('C2-15') && !state.has('C2-16') && !state.has('C3-01'), second: state.has('C3-13') && !state.has('C3-14') });
+/** Las escenas del mapa ajeno, en orden: cuándo toca cada una, cuántos alfileres quedan y adónde sigue el juego. */
+const PINS = [
+  { talk: 'C2-16', after: 'C2-15', until: 'C3-01', left: 7, back: 'lantern', hidden: true },
+  { talk: 'C3-14', after: 'C3-13', left: 6, back: 's_square', end: { flag: 'ch3.done', title: 'chapter.3.end', caption: 'chapter.3b.sub' } },
+  { talk: 'C4-pin', after: 'C4-end', left: 5, back: 'lantern', end: { flag: 'ch4.done', title: 'chapter.4.end', caption: 'chapter.4b.sub' } },
+] as const satisfies readonly { talk: string; after: string; until?: string; left: number; back: string; hidden?: boolean; end?: { flag: string; title: TextKey; caption: TextKey } }[];
+
+type PinScene = (typeof PINS)[number];
+
+const pending = (): PinScene | undefined => PINS.find((item) => state.has(item.after) && !state.has(item.talk) && !('until' in item && state.has(item.until)));
 
 /**
  * Lleva a la escena del mapa a quien cerró el juego antes de verla,
  * o guardó al final del capítulo 2 cuando todavía no existía.
  */
 export function returnToPins(game: GameScene): boolean {
-  const { first, second } = pending();
-  if (!first && !second) return false;
+  if (!pending()) return false;
   game.travel({ room: 'study', spawn: 'start', by: 'fade' });
   return true;
 }
 
 /** Un mapa como el de Miri, en otra habitación. La primera vez no se ve de quién es la mano. */
 export function pins(game: GameScene): boolean {
-  const { first, second } = pending();
-  if (!first && !second) return false;
-  const left = second ? 6 : 7;
-  drawPins(game, left + 1);
+  const item = pending();
+  if (!item) return false;
+  drawPins(game, item.left + 1);
   const varro = game.things.addPerson('varro', 22, 19);
   const tallyman = game.things.addPerson('tallyman', 13, 19);
-  if (first) [varro, tallyman].forEach((person) => person.setTint(0x120c1e));
-  void scene(game, second ? 'C3-14' : 'C2-16', 1300).then(async () => {
-    drawPins(game, left);
+  if ('hidden' in item) [varro, tallyman].forEach((person) => person.setTint(0x120c1e));
+  void scene(game, item.talk, 1300).then(async () => {
+    drawPins(game, item.left);
     audio.sfx('clank');
     await game.wait(1500);
-    if (second) {
-      state.set('ch3.done');
-      await game.ui.titleCard('chapter.3.end', 'chapter.3b.sub', 3);
+    if ('end' in item) {
+      state.set(item.end.flag);
+      state.keep();
+      await game.ui.titleCard(item.end.title, item.end.caption, 3);
     }
     game.ui.letterbox(false);
-    game.travel(second ? { room: 's_square', spawn: 'beacon', by: 'fade' } : { room: 'lantern', spawn: 'beacon', by: 'fade' });
+    game.travel({ room: item.back, spawn: 'beacon', by: 'fade' });
   });
   return true;
 }

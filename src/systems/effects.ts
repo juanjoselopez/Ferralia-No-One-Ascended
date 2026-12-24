@@ -27,6 +27,14 @@ export class Effects {
     this.once('fx/boom', x, y, scale);
   }
 
+  /** Soplido de Eco: tres bocanadas que corren hacia adelante. */
+  gust(x: number, y: number, direction: number): void {
+    for (const i of [0, 1, 2]) {
+      const image = this.scene.add.image(x, y + (i - 1) * 16, ATLAS, 'fx/gust/0').setDepth(DEPTH.fx).setFlipX(direction < 0).setAlpha(0.9);
+      this.scene.tweens.add({ targets: image, x: x + direction * (96 + i * 18), alpha: 0, scaleX: 1.6, duration: 420, delay: i * 45, ease: 'Quad.out', onComplete: () => image.destroy() });
+    }
+  }
+
   /** Llama de las botas al dar el segundo salto. */
   boost(x: number, y: number): void {
     this.once('fx/boost', x, y + 8);

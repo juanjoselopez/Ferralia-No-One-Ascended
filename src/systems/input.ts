@@ -29,6 +29,8 @@ export type Device = 'keyboard' | 'gamepad' | 'touch';
 
 class Input {
   device: Device = 'keyboard';
+  /** Mareo por esporas: izquierda y derecha se cambian. Solo lo usa Rook. */
+  mirrored = false;
   private readonly held = new Set<string>();
   private readonly touched = new Set<Action>();
   private readonly queued = new Set<Action>();
@@ -87,11 +89,17 @@ class Input {
   }
 
   down(action: Action): boolean {
-    return this.now.has(action);
+    return this.now.has(this.seen(action));
   }
 
   pressed(action: Action): boolean {
-    return this.now.has(action) && !this.before.has(action);
+    const real = this.seen(action);
+    return this.now.has(real) && !this.before.has(real);
+  }
+
+  private seen(action: Action): Action {
+    if (!this.mirrored) return action;
+    return action === 'left' ? 'right' : action === 'right' ? 'left' : action;
   }
 
   private readGamepad(): void {

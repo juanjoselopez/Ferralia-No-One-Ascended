@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner';
 
 export interface PropDef {
   frame: string;
@@ -44,6 +44,61 @@ export interface NpcDef {
   /** Deja de estar presente tras este suceso. */
   until?: string;
   faceLeft?: boolean;
+}
+
+/** Troncos que ruedan: dónde caen, hacia qué lado y cada cuánto. */
+export interface LogDef {
+  x: number;
+  y: number;
+  direction: 1 | -1;
+  ms: number;
+  offset?: number;
+  /** Solo ruedan después de este suceso. */
+  needs?: string;
+  /** Deja de haber troncos tras este suceso. */
+  until?: string;
+  /** Cuántas veces rebota contra un muro antes de astillarse. */
+  turns?: number;
+}
+
+/** Hueco del tamaño de un tronco: el primero que cae en él queda de puente. */
+export interface SlotDef {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+}
+
+/** Sierra sobre un riel que va y viene por los puntos dados. */
+export interface BladeDef {
+  path: readonly (readonly [x: number, y: number])[];
+  /** Px por segundo. */
+  speed: number;
+}
+
+/** Dos plataformas unidas por una soga: una baja y la otra sube. */
+export interface WeightDef {
+  a: readonly [x: number, y: number];
+  b: readonly [x: number, y: number];
+  /** Cuánto puede bajar cada una desde el equilibrio, en baldosas. */
+  travel: number;
+}
+
+/** Plataforma colgada que el Viento empuja hasta otro lugar; vuelve sola. */
+export interface HangerDef {
+  x: number;
+  y: number;
+  /** Desplazamiento en baldosas, con signo. */
+  push: number;
+  ms?: number;
+}
+
+/** Aspa que gira con el Viento, o soga que corta el Disco: abren una compuerta para siempre. */
+export interface TriggerDef {
+  id: string;
+  x: number;
+  y: number;
+  gate: readonly [column: number, floor: number];
 }
 
 /** Objeto que se examina con el botón de hablar. */
@@ -242,6 +297,25 @@ export interface RoomDef {
   leaks?: readonly { id: string; x: number; y: number }[];
   /** Viento constante, en px por segundo. */
   gale?: number;
+  logs?: readonly LogDef[];
+  slots?: readonly SlotDef[];
+  /** Empalizadas que solo rompe un tronco lanzado. */
+  barricades?: readonly LatchDef[];
+  /** Interruptores que registran un suceso con un golpe o un disparo. */
+  switches?: readonly { id: string; x: number; y: number }[];
+  /** Cintas que arrastran: x, fila del suelo, ancho y velocidad con signo. */
+  belts?: readonly (readonly [x: number, y: number, w: number, speed: number])[];
+  blades?: readonly BladeDef[];
+  weights?: readonly WeightDef[];
+  /** Argollas y ramas donde se engancha el Garfio. */
+  rings?: readonly (readonly [x: number, y: number])[];
+  /** Hongos que rebotan: centro, fila del suelo y fuerza en px por segundo. */
+  caps?: readonly (readonly [x: number, y: number, power?: number])[];
+  /** Humo que ahoga hasta que el Viento lo abre. */
+  smoke?: readonly TileRect[];
+  hangers?: readonly HangerDef[];
+  turbines?: readonly TriggerDef[];
+  ropes?: readonly TriggerDef[];
   /** Solo se ve cerca de Rook. */
   dark?: boolean;
   /** Miri acompaña aquí mientras dura su visita al Yermo. */

@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { GRAVITY } from '../config/physics';
+import { GALE, GRAVITY } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { overlaps, type Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -12,6 +12,8 @@ export interface Hazard {
   sprite: Phaser.GameObjects.Sprite;
   tick(dt: number): boolean;
   extra?: Phaser.GameObjects.GameObject;
+  /** Tan liviano que el Viento lo aparta. */
+  light?: boolean;
 }
 
 const WAVE_SPEED = 185;
@@ -39,6 +41,17 @@ export class Hazards {
     return overlaps(rect, player.hitbox()) && player.hurt(1, fromX);
   }
 
+  /** El Viento aparta lo liviano que venga de frente. */
+  blow(x: number, y: number, direction: number): void {
+    this.list = this.list.filter((hazard) => {
+      const ahead = (hazard.sprite.x - x) * direction;
+      if (!hazard.light || ahead < -20 || ahead > GALE.reachPx || Math.abs(hazard.sprite.y - y) > 90) return true;
+      this.game.fx.puff(hazard.sprite.x, hazard.sprite.y, 0.8);
+      this.discard(hazard);
+      return false;
+    });
+  }
+
   private splash(x: number, y: number): void {
     this.game.fx.puff(x, y, 0.7);
     this.strike(around(x, y, 10), x);
@@ -56,6 +69,12 @@ export class Hazards {
     this.list.push(disc);
   }
 
+  /** Espina en línea recta. */
+  thorn(x: number, y: number, vx: number, vy: number): void {
+    this.spit(x, y, vx, vy);
+    this.list.at(-1)?.sprite.setTexture(ATLAS, 'fx/thorn/0').setRotation(Math.atan2(vy, vx));
+  }
+
   /** Gota en línea recta. */
   spit(x: number, y: number, vx: number, vy: number, bright = false): void {
     const sprite = this.game.add.sprite(x, y, ATLAS, bright ? 'fx/shot/0' : 'fx/drop/0').setDepth(DEPTH.fx);
@@ -63,6 +82,7 @@ export class Hazards {
     let left = 2600;
     this.list.push({
       sprite,
+      light: true,
       tick: (dt) => {
         left -= dt;
         sprite.x += (vx * dt) / 1000;

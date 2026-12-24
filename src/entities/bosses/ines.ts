@@ -1,16 +1,19 @@
 /**
  * Inés, la Tasadora. Reparte la azotea en cinco franjas y las hace estallar en el orden de la cuenta.
  * La defensa es memorizarla. A media vida, borra las marcas antes de tiempo.
+ * Cuando vuelve, en los Secaderos, cuenta hacia atrás; el Viento de Eco borra una marca antes de que estalle.
  */
 import * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
 import { ATLAS } from '../../core/assets';
+import { state } from '../../core/state';
 import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
+import type { Conductor } from '../eco';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 88;
+const HP = { first: 88, again: 112 } as const;
 /** Cinco franjas que cubren todo el suelo, de borde a borde. */
 const ZONES = 5;
 const ZONE_W = (38 * TILE) / ZONES;
@@ -21,15 +24,16 @@ const STAB = { warnMs: 520, ms: 300, speed: 430 } as const;
 export const LEDGES = [[9, 15], [20, 12], [31, 15]] as const;
 
 export class Ines extends Boss {
-  readonly title = 'boss.ines';
+  readonly title: 'boss.ines' | 'boss.ines2';
   readonly marks = [0.5];
   onHalf?: () => void;
   private halved = false;
   private turn = 0;
   private readonly floor: number;
 
-  constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'ines/idle/0', { w: 20, h: 40, feet: 62 }, HP);
+  constructor(game: GameScene, x: number, y: number, private readonly again = false) {
+    super(game, x, y, 'ines/idle/0', { w: 20, h: 40, feet: 62 }, again ? HP.again : HP.first);
+    this.title = again ? 'boss.ines2' : 'boss.ines';
     this.floor = y;
     this.loop('ines/idle');
   }
@@ -68,10 +72,14 @@ export class Ines extends Boss {
       const area = game.add.rectangle(x, this.floor, ZONE_W - 4, ZONE_H, 0xe8e0d0, 0.13).setOrigin(0.5, 1).setDepth(DEPTH.prop + 6).setVisible(false);
       return { x, sign, area, shown: false, blown: false };
     });
-    const clear = () => signs.forEach(({ sign, area }) => {
-      sign.destroy();
-      area.destroy();
-    });
+    const chalk = this.again ? signs.map((item) => this.erasable(item)) : [];
+    const clear = () => {
+      signs.forEach(({ sign, area }) => {
+        sign.destroy();
+        area.destroy();
+      });
+      chalk.forEach((spot) => game.eco?.conductors.splice(game.eco.conductors.indexOf(spot), 1));
+    };
     this.once('destroy', clear);
     const writing = COUNT.writeMs * ZONES;
     const total = writing + COUNT.thinkMs + COUNT.everyMs * ZONES + 500;
@@ -88,7 +96,7 @@ export class Ines extends Boss {
           // A media vida hay que acordarse.
           if (this.halved) game.tweens.add({ targets: item.sign, alpha: 0, delay: 620, duration: 260 });
         }
-        if (!item.blown && past > writing + COUNT.thinkMs + n * COUNT.everyMs) {
+        if (!item.blown && past > writing + COUNT.thinkMs + (this.again ? ZONES - 1 - n : n) * COUNT.everyMs) {
           item.blown = true;
           item.sign.setVisible(false);
           this.blast(item.x, item.area);
@@ -99,6 +107,19 @@ export class Ines extends Boss {
       this.off('destroy', clear);
       this.rest(this.halved ? 750 : 1050);
     }, total, 'ines/write');
+  }
+
+  /** La tiza se borra con un soplido: esa franja ya no estalla. */
+  private erasable(item: { x: number; sign: Phaser.GameObjects.Image; area: Phaser.GameObjects.Rectangle; shown: boolean; blown: boolean }): Conductor {
+    const { game } = this;
+    const spot: Conductor = { x: item.x, y: this.floor - 40, ready: () => item.shown && !item.blown && state.can('wind'), energize: () => {
+      item.blown = true;
+      audio.sfx('gust');
+      game.fx.gust(item.x - 20, this.floor - 40, 1);
+      for (const part of [item.sign, item.area]) game.tweens.add({ targets: part, alpha: 0, duration: 200 });
+    } };
+    game.eco?.conductors.push(spot);
+    return spot;
   }
 
   private blast(x: number, area: Phaser.GameObjects.Rectangle): void {

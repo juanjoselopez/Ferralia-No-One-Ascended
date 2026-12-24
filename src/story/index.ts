@@ -7,10 +7,15 @@ import { forgeStories } from './forge';
 import { galleryStories } from './gallery';
 import { garmStories } from './garm';
 import { glassStories } from './glass';
+import { groveStories } from './grove';
+import { kilnStories } from './kilns';
+import { manorStories } from './manor';
 import { riverStories } from './riverbed';
 import { salviaStories } from './salvia';
+import { millStories } from './sawmill';
 import { sluiceStories } from './sluice';
 import { stationStories } from './station';
+import { stumpStories } from './stumps';
 import { towerStories } from './tower';
 import { townStories } from './town';
 import { undercityStories } from './undercity';
@@ -19,4 +24,4 @@ import { wasteStories } from './waste';
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories };

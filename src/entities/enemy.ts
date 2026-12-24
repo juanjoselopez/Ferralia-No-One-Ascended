@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { FROST, RISE } from '../config/physics';
+import { FROST, GALE, RISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import type { EnemyKind } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -110,6 +110,19 @@ export abstract class Enemy extends Actor {
     this.stunned = ms;
     this.body.setVelocityX(0);
     this.flash(160);
+  }
+
+  /** El Viento lo empuja y lo deja sin equilibrio. */
+  blow(direction: 1 | -1): void {
+    this.stunned = GALE.stunMs;
+    this.body.setVelocity(direction * GALE.push, this.body.allowGravity ? -120 : 0);
+  }
+
+  /** El Garfio lo trae hasta un punto, o solo lo sujeta si `speed` es cero. */
+  drag(x: number, speed: number): void {
+    this.stunned = GALE.stunMs;
+    const far = x - this.x;
+    this.body.setVelocity(speed ? Math.sign(far) * Math.min(speed, Math.abs(far) * 4.4) : 0, speed && this.body.allowGravity ? -110 : 0);
   }
 
   protected die(): void {

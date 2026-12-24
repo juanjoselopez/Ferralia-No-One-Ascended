@@ -12,7 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine';
+export type Blow = 'rise' | 'mine' | 'cut';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -41,6 +41,7 @@ interface Shot {
   left: number;
 }
 
+const SPLINTER = { speed: 340, damage: 2, ms: 260 } as const;
 const QUAKE_SPEED = 260;
 const QUAKE_MS = 480;
 
@@ -48,6 +49,8 @@ export class Combat {
   readonly enemies: Enemy[] = [];
   readonly hittables: Hittable[] = [];
   private shots: Shot[] = [];
+  /** Astillas nacidas en este cuadro: se suman al terminar de recorrer los disparos. */
+  private splinters: Shot[] = [];
   readonly hazards: Hazards;
   /** Boyas: devuelven arriba a quien las golpea en picada. */
   readonly buoys: Phaser.GameObjects.Image[] = [];
@@ -201,9 +204,11 @@ export class Combat {
       const landed = shot.left > 0 && this.shotLands(shot);
       if (shot.left > 0 && !landed && view.contains(sprite.x, sprite.y)) return true;
       if (landed && shot.charged && shot.kind === 'shot' && state.skill('burst')) this.burst(shot);
+      if (landed && shot.charged && shot.kind === 'shot' && state.skill('scatter')) this.scatter(shot);
       sprite.destroy();
       return false;
     });
+    this.shots.push(...this.splinters.splice(0));
   }
 
   /** Estallido del Disparo cargado: alcanza a quienes el disparo no tocó. */
@@ -212,6 +217,16 @@ export class Combat {
     for (const enemy of [...this.enemies]) {
       if (!enemy.active || struck.has(enemy) || !overlaps(around(x, y, CHARGE.burstRadius), enemy.hitbox())) continue;
       enemy.takeHit({ damage: CHARGE.burstDamage, x, y, kind: 'shot' });
+    }
+  }
+
+  /** Disparo astilla: tres esquirlas que salen de vuelta en abanico. */
+  private scatter({ sprite: { x, y }, vx, vy, struck }: Shot): void {
+    const back = Math.atan2(-vy, -vx);
+    for (const turn of [-0.6, 0, 0.6]) {
+      const angle = back + turn;
+      const sprite = this.game.add.sprite(x + Math.cos(angle) * 14, y + Math.sin(angle) * 14, ATLAS, 'fx/shot/0').setDepth(DEPTH.fx).setTint(0xffe0a0).setRotation(angle).play('fx/shot');
+      this.splinters.push({ sprite, vx: Math.cos(angle) * SPLINTER.speed, vy: Math.sin(angle) * SPLINTER.speed, damage: SPLINTER.damage, kind: 'shot', pierce: 0, struck: new Set(struck), left: SPLINTER.ms, bounces: 0 });
     }
   }
 

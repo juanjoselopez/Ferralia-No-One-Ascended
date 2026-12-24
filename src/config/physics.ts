@@ -78,6 +78,9 @@ export const CHARGE = { ms: 620, quickMs: 330, damage: 5, coreDamage: 8, burstRa
 /** Lo que suma Brazo firme a cada golpe de llave. */
 export const TEMPER_DAMAGE = 1;
 
+/** A la veta: lo que gana el tercer golpe. */
+export const GRAIN = { damage: 2, reachPx: 14 } as const;
+
 /** Contragolpe: margen tras iniciar un golpe de llave, daño a jefes y aturdimiento al resto. */
 export const COUNTER = { windowMs: 170, damage: 4, stunMs: 1300 } as const;
 
@@ -113,6 +116,30 @@ export const RISE = { factor: 0.98, launch: -330, stunMs: 700 } as const;
 
 /** Minas de marea. */
 export const MINES = { max: 3, fuseMs: 2300, radius: 46, damage: 6, sinkSpeed: 95 } as const;
+
+/** Garfio: alcance, largo de la soga al columpiarse, envión y velocidad al tirar. */
+export const HOOK = {
+  rangePx: 172, minPx: 42, maxPx: 104, reelSpeed: 300, stiffness: 14, pump: 560, maxSpeed: 330,
+  /** Al soltarse se gana un poco de velocidad y se conserva hasta tocar suelo. */
+  flingFactor: 1.12, flingUp: -200, drag: 90, restMs: 260, missMs: 160, foePx: 132, pullSpeed: 380, pullMs: 260,
+  /** Hasta este tamaño, en px cuadrados, el enemigo viene a Rook; si es mayor, Rook va hacia él. */
+  lightArea: 900,
+} as const;
+
+/** Chip de Viento: alcance del soplido, empuje y cuánto dura despejado el humo. */
+export const GALE = { reachPx: 130, push: 330, stunMs: 520, clearMs: 5200, burstMs: 900 } as const;
+
+/** Disco sierra: ida, rebotes, vuelta y daño por pasada. */
+export const DISC = { speed: 410, outMs: 560, backSpeed: 470, bounces: 3, damage: 3, restMs: 260 } as const;
+
+/** Troncos que ruedan. */
+export const LOG = { speed: 122, radius: 15, warnMs: 900 } as const;
+
+/** Humo de los Secaderos: cuánto se aguanta y cuánto tarda en volver el aire. */
+export const SMOKE = { fillMs: 4200, clearMs: 1500, warnAt: 0.6, afterChoke: 0.5 } as const;
+
+/** Esporas: cuánto dura el mareo que invierte los controles. */
+export const DIZZY_MS = 1900;
 
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */

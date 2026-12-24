@@ -75,10 +75,12 @@ export class UiScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number): void {
+    // El mareo es de Rook, no de los menús.
+    if (this.menu || this.notebook || this.death) input.mirrored = false;
     const playing = this.scene.isActive('game');
     this.dialogue.tick(delta);
     const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || Boolean(this.death) || !playing;
-    this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden, playing ? this.game_.sun?.heat : undefined);
+    this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined);
     if (this.death) {
       this.death.ready -= delta;
       if (this.death.ready <= 0) this.death.menu.tick();

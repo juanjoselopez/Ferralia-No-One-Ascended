@@ -63,6 +63,12 @@ const SOUNDS = {
     { wave: 'noise', from: 1400, to: 200, time: 0.4, gain: 0.45 },
     { wave: 'sine', from: 300, to: 90, time: 0.3, gain: 0.2 },
   ],
+  gust: [
+    { wave: 'noise', from: 500, to: 2200, time: 0.34, gain: 0.5 },
+    { wave: 'sine', from: 240, to: 420, time: 0.3, gain: 0.12 },
+  ],
+  /** Hongo que rebota. */
+  boing: [{ wave: 'sine', from: 180, to: 520, time: 0.2, gain: 0.34 }],
   grip: [{ wave: 'noise', from: 2600, to: 1500, time: 0.07, gain: 0.25 }],
   /** La sirena de la represa: la misma en el Cauce y en el Pueblo hundido. */
   siren: [

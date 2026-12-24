@@ -18,6 +18,10 @@ export interface Checkpoint {
   spawn: string;
 }
 
+/** Chips de Eco, en el orden en que aparecen y se recorren. */
+export const CHIPS = ['ember', 'frost', 'wind'] as const;
+export type Chip = (typeof CHIPS)[number];
+
 interface SaveData {
   version: number;
   checkpoint: Checkpoint;
@@ -33,8 +37,8 @@ interface SaveData {
   xp: Record<WeaponId, number>;
   /** Enemigos vencidos, por tipo. */
   kills: Record<string, number>;
-  /** Chip con que Eco pelea, si tiene los dos. */
-  chip?: 'ember' | 'frost';
+  /** Chip con que Eco pelea, si tiene más de uno. */
+  chip?: Chip;
   /** Misión elegida para la brújula; sin ella, sigue la principal. */
   tracked?: string;
   /** Vínculo con Miri, de 0 a 100. */
@@ -161,10 +165,13 @@ class GameState {
   }
 
   /** Chip activo de Eco, o nada si aún no tiene ninguno. */
-  get chip(): 'ember' | 'frost' | undefined {
-    const [ember, frost] = [this.can('ember'), this.can('frost')];
-    if (ember && frost) return this.data.chip ?? 'ember';
-    return ember ? 'ember' : frost ? 'frost' : undefined;
+  get chip(): Chip | undefined {
+    const { chip } = this.data;
+    return chip && this.can(chip) ? chip : this.chips[0];
+  }
+
+  get chips(): Chip[] {
+    return CHIPS.filter((chip) => this.can(chip));
   }
 
   learn(ability: Ability): void {

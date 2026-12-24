@@ -25,6 +25,8 @@ interface BossFight {
   more?: boolean;
   /** Fila del suelo donde caen las compuertas. */
   floor?: number;
+  /** Termina sin explosiones: quien pelea se detiene, no cae. */
+  quiet?: boolean;
   /** Música al terminar. */
   after?: MusicId;
 }
@@ -67,7 +69,7 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
     enemy.destroy();
   });
   audio.music('none');
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 5 && !fight.quiet; i++) {
     game.fx.boom(boss.x + ((i % 3) - 1) * 30, boss.y - 20 - (i % 2) * 28, 1.2);
     audio.sfx('boom');
     game.fx.shake(5, 150);

@@ -9,15 +9,19 @@ import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
 import { GLASS_ROOMS } from './rooms/glass';
+import { KILN_ROOMS, MANOR_ROOMS } from './rooms/kilns';
 import { MIRROR_ROOMS } from './rooms/mirrors';
 import { RIVER_ROOMS } from './rooms/riverbed';
 import { RUIN_ROOMS } from './rooms/ruins';
 import { SALVIA_ROOMS } from './rooms/salvia';
 import { CREST_ROOMS, SLUICE_ROOMS } from './rooms/sluice';
+import { MILL_ROOMS } from './rooms/sawmill';
+import { KNOT_ROOMS, STUMP_ROOMS } from './rooms/stumps';
 import { TOWER_ROOMS } from './rooms/tower';
 import { TOWN_ROOMS } from './rooms/town';
 import { TRENCH_ROOMS } from './rooms/trench';
 import { UNDERCITY_ROOMS } from './rooms/undercity';
+import { WOODS_ROOMS } from './rooms/woods';
 
 export interface BiomeDef {
   id: string;
@@ -47,6 +51,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'drowned', name: 'biome.drowned', color: 0x3a5e6e, rooms: DROWNED_ROOMS, sheet: 'dam' },
   { id: 'sluice', name: 'biome.sluice', color: 0x5a6e78, rooms: SLUICE_ROOMS, sheet: 'dam' },
   { id: 'crest', name: 'biome.crest', color: 0x7a7a9a, rooms: CREST_ROOMS, sheet: 'dam' },
+  { id: 'stumps', name: 'biome.stumps', color: 0x8a7a5a, rooms: STUMP_ROOMS, sheet: 'stumps' },
+  { id: 'knot', name: 'biome.knot', color: 0xa8744a, rooms: KNOT_ROOMS, sheet: 'stumps' },
+  { id: 'mill', name: 'biome.mill', color: 0x7a5040, rooms: MILL_ROOMS, sheet: 'stumps' },
+  { id: 'woods', name: 'biome.woods', color: 0x4a8a4a, rooms: WOODS_ROOMS, sheet: 'grove' },
+  { id: 'kilns', name: 'biome.kilns', color: 0x9a4a3a, rooms: KILN_ROOMS, sheet: 'grove' },
+  { id: 'manor', name: 'biome.manor', color: 0x7a3a4a, rooms: MANOR_ROOMS, sheet: 'grove' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {
