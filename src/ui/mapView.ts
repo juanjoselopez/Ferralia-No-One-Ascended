@@ -1,11 +1,13 @@
 /** Mapa: salas visitadas, Faros, secretos del bioma y salidas que falta explorar. */
 import type * as Phaser from 'phaser';
 import { COLOR, VIEW_H, VIEW_W } from '../config/display';
-import { GEARS_PER_LIFE, state } from '../core/state';
+import { ATLAS } from '../core/assets';
+import { GEARS_PER_LIFE, settings, state } from '../core/state';
 import type { RoomDef } from '../core/types';
-import { BIOMES, biomeOf, secretsOf } from '../data/biomes';
-import { ROOMS } from '../data/rooms';
+import { type BiomeDef, BIOMES, biomeOf, secretsOf } from '../data/biomes';
+import { getRoom, ROOMS } from '../data/rooms';
 import { t } from '../i18n';
+import { seek } from '../systems/route';
 import { centered } from './widgets';
 
 const CELL_W = 12;
@@ -49,6 +51,7 @@ export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObject
       markExits(g, room, { x, y, w, h });
     }
   }
+  parts.push(...drawGoal(scene, current, shown, fit));
   const room = ROOMS.get(current);
   const biome = biomeOf(current);
   if (room) parts.push(centered(scene, VIEW_W / 2, VIEW_H - 112, t(room.name)));
@@ -58,6 +61,17 @@ export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObject
   }
   parts.push(centered(scene, VIEW_W / 2, VIEW_H - 72, t('map.unexplored'), COLOR.gold));
   return parts;
+}
+
+/** Dónde está lo que sigue la brújula, aunque esa sala no se conozca todavía o quede en otra hoja. */
+function drawGoal(scene: Phaser.Scene, current: string, shown: readonly BiomeDef[], fit: Fit): Phaser.GameObjects.GameObject[] {
+  const guide = settings.compass ? seek({ room: current, x: 0, y: 0 }) : undefined;
+  if (!guide) return [];
+  const goal = getRoom(guide.room);
+  const text = centered(scene, VIEW_W / 2, VIEW_H - 52, `${t('map.goal')}: ${t(goal.name)}`, COLOR.gold);
+  if (!goal.map[2] || !shown.some(({ rooms }) => rooms.includes(goal))) return [text];
+  const box = boxOf(goal, fit);
+  return [text, scene.add.image(Math.round(box.x + box.w / 2), box.y - 3, ATLAS, 'ui/pin/0')];
 }
 
 /** Marca dorada en el borde de cada salida que lleva a un lugar sin visitar. */

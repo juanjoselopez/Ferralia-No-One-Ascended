@@ -28,10 +28,10 @@ export interface TravelMenu {
   layer: Phaser.GameObjects.Container;
 }
 
-/** Arriba se elige la región con izquierda y derecha; abajo, el Faro. */
-export function openTravel(scene: Phaser.Scene, current: string, go: (room: RoomDef) => void, close: () => void): TravelMenu {
+/** Arriba se elige la región con izquierda y derecha; abajo, el Faro. `advised` es el que recomienda la brújula. */
+export function openTravel(scene: Phaser.Scene, current: string, go: (room: RoomDef) => void, close: () => void, advised?: string): TravelMenu {
   const regions = reachable(current);
-  let at = 0;
+  let at = Math.max(0, regions.findIndex(({ rooms }) => rooms.some(({ id }) => id === advised)));
   const g = scene.add.graphics().fillStyle(0x0d0a18, 0.78).fillRect(0, 0, VIEW_W, VIEW_H);
   panel(g, 130, 60, VIEW_W - 260, VIEW_H - 120);
   const layer = scene.add.container(0, 0, [g, centered(scene, VIEW_W / 2, 74, t('ui.travel.title'), COLOR.teal)]).setDepth(80);
@@ -42,7 +42,7 @@ export function openTravel(scene: Phaser.Scene, current: string, go: (room: Room
         at = (at + direction + regions.length) % regions.length;
         menu.show(items());
       } },
-      ...(region?.rooms ?? []).map((room) => ({ text: () => t(room.name), select: () => go(room) })),
+      ...(region?.rooms ?? []).map((room) => ({ text: () => (room.id === advised ? `◆ ${t(room.name)}` : t(room.name)), select: () => go(room) })),
       { text: () => t('menu.back'), select: close },
     ];
   };

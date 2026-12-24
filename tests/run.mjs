@@ -54,11 +54,22 @@ const seen = [];
 let since = Date.now();
 let failure = '';
 const begun = Date.now();
+/** Con --brujula se compara la sala que ella propone con la que de verdad sigue. */
+const guided = process.argv.includes('--brujula');
+if (guided) await g.page.evaluate(() => (window.ferralia.settings.compass = true));
+let advice;
+let advised = 0;
+const astray = [];
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
   if (info.flags.includes('ch3.done')) break;
   if (until && info.room === until) break;
+  if (guided && seen.at(-1) !== info.room && advice?.next) {
+    if (advice.next === info.room) advised++;
+    else astray.push(`${seen.at(-1)}: propuso ${advice.next}, siguió ${info.room}`);
+  }
+  if (guided) advice = await g.page.evaluate(() => ({ ...window.ferralia.game.scene.getScene('game').compass?.guide }));
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
     since = Date.now();
@@ -72,6 +83,7 @@ else await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();
+if (guided) console.log(`Brújula: ${advised} aciertos, ${astray.length} diferencias\n  ${astray.join('\n  ')}`);
 if (failure) console.error(failure);
 if (missing.length) console.error('Salas sin visitar:', missing.join(', '));
 if (g.errors.length) console.error('Errores:', g.errors.slice(0, 5));

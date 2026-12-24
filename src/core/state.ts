@@ -35,6 +35,8 @@ interface SaveData {
   kills: Record<string, number>;
   /** Chip con que Eco pelea, si tiene los dos. */
   chip?: 'ember' | 'frost';
+  /** Misión elegida para la brújula; sin ella, sigue la principal. */
+  tracked?: string;
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
   log: PlayLog;
@@ -67,6 +69,8 @@ export interface Settings {
   assist: boolean;
   /** Muestra los dibujos con el acabado original en vez del nuevo. */
   classicArt: boolean;
+  /** Brújula de misiones: una flecha hacia el objetivo. */
+  compass: boolean;
 }
 
 /** El almacenamiento puede fallar (modo privado, archivo local): el juego sigue sin él. */
@@ -128,12 +132,13 @@ class GameState {
 
   /**
    * Un hecho cumplido, en cualquiera de sus formas: suceso u objeto recogido por su nombre,
-   * «kill.tipo.n» para n enemigos vencidos y «count.prefijo.n» para n objetos de una serie.
+   * «kill.tipo.n» para n enemigos vencidos, «count.prefijo.n» para n objetos de una serie y «can.poder» para lo aprendido.
    */
   done(fact: string): boolean {
     const [form, name = '', amount] = fact.split('.');
     if (form === 'kill') return (this.data.kills[name] ?? 0) >= Number(amount);
     if (form === 'count') return this.data.pickups.filter((id) => id.startsWith(`${name}.`)).length >= Number(amount);
+    if (form === 'can') return this.can(name as Ability);
     return this.has(fact) || this.data.pickups.includes(fact);
   }
 
@@ -202,6 +207,7 @@ export const settings: Settings = {
   calm: false,
   assist: false,
   classicArt: false,
+  compass: false,
   ...read<Partial<Settings>>(SETTINGS_KEY),
 };
 

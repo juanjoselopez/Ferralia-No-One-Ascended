@@ -25,13 +25,15 @@ export interface QuestDef {
   reward?: { xp?: Partial<Record<WeaponId, number>>; bond?: number; ability?: Ability };
   /** Conversación al completarla. */
   talk?: string;
+  /** Hilo principal del capítulo: lo que sigue la brújula si no se elige otra misión. */
+  trunk?: boolean;
   /** Hecho que la cierra sin cumplirla. */
   lost?: string;
 }
 
 export const QUESTS: readonly QuestDef[] = [
   {
-    id: 'festival', kind: 'main', name: 'quest.festival', start: 'P-01',
+    id: 'festival', kind: 'main', trunk: true, name: 'quest.festival', start: 'P-01',
     steps: [
       { done: 'sink.gate', text: 'quest.festival.1', room: 'sink' },
       { done: 'P-03-speech', text: 'quest.festival.2', room: 'plaza' },
@@ -40,7 +42,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 3 } },
   },
   {
-    id: 'escape', kind: 'main', name: 'quest.escape', start: 'P-06',
+    id: 'escape', kind: 'main', trunk: true, name: 'quest.escape', start: 'P-06',
     steps: [
       { done: 'market.hacked', text: 'quest.escape.1', room: 'market' },
       { done: 'P-08', text: 'quest.escape.2', room: 'watch' },
@@ -49,7 +51,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { gauntlet: 4 } },
   },
   {
-    id: 'return', kind: 'main', name: 'quest.return', start: 'garm.fell',
+    id: 'return', kind: 'main', trunk: true, name: 'quest.return', start: 'garm.fell',
     steps: [
       { done: 'chamber.gate', text: 'quest.return.1', room: 'chamber' },
       { done: 'P-10-memory-3', text: 'quest.return.2', room: 'shaft' },
@@ -59,7 +61,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 6, gauntlet: 6 } },
   },
   {
-    id: 'water', kind: 'main', name: 'quest.water', start: 'prologue.done',
+    id: 'water', kind: 'main', trunk: true, name: 'quest.water', start: 'prologue.done',
     steps: [
       { done: 'C1-camp', text: 'quest.water.1', room: 'u_camp' },
       { done: 'stagnant.dead', text: 'quest.water.2', room: 'u_sump' },
@@ -137,7 +139,7 @@ export const QUESTS: readonly QuestDef[] = [
     talk: 'C1-eco-voices',
   },
   {
-    id: 'road', kind: 'main', name: 'quest.road', start: 'C2-01',
+    id: 'road', kind: 'main', trunk: true, name: 'quest.road', start: 'C2-01',
     steps: [
       { done: 'C2-inn', text: 'quest.road.1', room: 'g_inn' },
       { done: 'C2-wall', text: 'quest.road.2', room: 'g_wall' },
@@ -215,7 +217,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 15 }, bond: 3 },
   },
   {
-    id: 'furnace', kind: 'main', name: 'quest.furnace', start: 'crisol.gate',
+    id: 'furnace', kind: 'main', trunk: true, name: 'quest.furnace', start: 'crisol.gate',
     steps: [
       { done: 'C2-dorm', text: 'quest.furnace.1', room: 'f_dorm' },
       { done: 'colada.dead', text: 'quest.furnace.2', room: 'f_pit' },
@@ -250,7 +252,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 15, gauntlet: 15 }, bond: 5 },
   },
   {
-    id: 'river', kind: 'main', name: 'quest.river', start: 'C2-15',
+    id: 'river', kind: 'main', trunk: true, name: 'quest.river', start: 'C2-15',
     steps: [
       { done: 'C3-01', text: 'quest.river.1', room: 'g_inn' },
       { done: 'C3-lock', text: 'quest.river.2', room: 'u_lock' },
@@ -261,7 +263,7 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },
   },
   {
-    id: 'slow', kind: 'main', name: 'quest.slow', start: 'C3-05',
+    id: 'slow', kind: 'main', trunk: true, name: 'quest.slow', start: 'C3-05',
     steps: [
       { done: 'C3-intake', text: 'quest.slow.1', room: 'w_intake' },
       { done: 'drain.dead', text: 'quest.slow.2', room: 'w_drain' },

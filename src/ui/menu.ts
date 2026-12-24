@@ -69,7 +69,7 @@ export class Menu {
       settings[key] = Phaser.Math.Clamp(Math.round((settings[key] + direction * 0.1) * 10) / 10, 0, 1);
       audio.applyVolume();
     };
-    const toggle = (key: 'calm' | 'assist') => () => {
+    const toggle = (key: 'calm' | 'assist' | 'compass') => () => {
       settings[key] = !settings[key];
     };
     const swapLang = () => {
@@ -86,6 +86,7 @@ export class Menu {
       { text: () => `« ${t('opt.music')}: ${bar(settings.music)} »`, adjust: volume('music') },
       { text: () => `« ${t('opt.sfx')}: ${bar(settings.sfx)} »`, adjust: volume('sfx') },
       { text: () => `${t('opt.art')}: ${t(settings.classicArt ? 'opt.art.classic' : 'opt.art.fine')}`, select: swapArt, adjust: swapArt },
+      { text: () => `${t('opt.compass')}: ${yes(settings.compass)}`, select: toggle('compass'), adjust: toggle('compass') },
       { text: () => `${t('opt.calm')}: ${yes(settings.calm)}`, select: toggle('calm'), adjust: toggle('calm') },
       { text: () => `${t('opt.assist')}: ${yes(settings.assist)}`, select: toggle('assist'), adjust: toggle('assist') },
       this.back(),

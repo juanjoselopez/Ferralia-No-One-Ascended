@@ -114,7 +114,7 @@ const GALLERIES: RoomDef[] = [
     props: [...back('glasswall', 33, 12, 18, 37), ...row('makerlamp', 34, 9, 36), ...row('makerlamp', 18, 50), ...row('altar', 34, 21)],
     beacon: { x: 14, y: 34, spawn: 'beacon' },
     hints: [{ x: 38, range: 4, text: 'hint.frost' }, { x: 28, range: 4, text: 'hint.fall' }],
-    exits: [{ rect: [0, 30, 1, 4], to: 'w_drain', spawn: 'right' }, { rect: [63, 30, 1, 4], to: 'd_gate', spawn: 'left' }, { rect: [63, 14, 1, 4], to: 'c_falls', spawn: 'left' }],
+    exits: [{ rect: [0, 30, 1, 4], to: 'w_drain', spawn: 'right' }, { rect: [63, 30, 1, 4], to: 'd_gate', spawn: 'left' }, { rect: [63, 14, 1, 4], to: 'c_falls', spawn: 'left', needs: 'C3-recall-wheel' }],
     spawns: { left: [8, 34], right: [60.5, 34], beacon: [14, 34], top: [60.5, 18] },
   },
 ];

@@ -10,6 +10,7 @@ from font import build_font
 from forge import forge_frames
 from glass import glass_frames
 from harbor import harbor_frames
+from interface import interface_frames
 from mirrors import mirror_frames
 from people import people_frames
 from pixel import Canvas
@@ -29,7 +30,8 @@ def all_frames(style: str) -> dict:
     """Todos los dibujos en un acabado."""
     Canvas.style = style
     return {**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(),
-            **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames()}
+            **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames(),
+            **interface_frames()}
 
 
 def union(a: tuple, b: tuple) -> tuple:

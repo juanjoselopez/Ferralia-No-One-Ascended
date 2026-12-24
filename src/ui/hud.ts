@@ -10,6 +10,7 @@ import { WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
+import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
 import { centered, label, panel } from './widgets';
 
@@ -35,10 +36,12 @@ export class Hud {
   private current = '';
 
   readonly notices: Notices;
+  private readonly guide: GuideLabel;
   private readonly tools: { def: ToolDef; icon: Phaser.GameObjects.Image; text: Phaser.GameObjects.BitmapText }[];
 
   constructor(private readonly scene: Phaser.Scene) {
     this.notices = new Notices(scene);
+    this.guide = new GuideLabel(scene);
     // Bajo la vida: qué lleva Rook y con qué botón se usa.
     this.tools = TOOLS.filter((def) => def.keys).map((def) => ({
       def,
@@ -61,6 +64,11 @@ export class Hud {
     this.forced = { text, left: ms };
   }
 
+  /** Lo que dice la brújula, o nada si está apagada. */
+  point(bearing: Bearing | undefined): void {
+    this.guide.set(bearing);
+  }
+
   roomName(def: RoomDef): void {
     const text = centered(this.scene, VIEW_W / 2, 124, t(def.name), COLOR.cream).setDepth(12).setAlpha(0).setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 350, hold: 1500, yoyo: true, onComplete: () => text.destroy() });
@@ -74,6 +82,7 @@ export class Hud {
   tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean, heat?: number): void {
     this.bars.clear();
     this.notices.tick(dt, hidden);
+    this.guide.tick(hidden || Boolean(this.boss));
     this.bossName?.setVisible(!hidden);
     this.drawTools(hidden);
     if (!hidden) {

@@ -68,7 +68,7 @@ export const GLASS_ROOMS: RoomDef[] = [
     examine: [{ x: 21, y: 22, talk: 'C2-north', after: [{ when: ['mantle.got'], talk: 'C2-north-2' }] }],
     exits: [
       { rect: [91, 0, 1, 22], to: 'g_flats', spawn: 'left' }, { rect: [0, 11, 1, 11], to: 'g_dunes', spawn: 'right' },
-      { rect: [60, 19, 2, 3], to: 'g_cellar', spawn: 'top', door: true, by: 'down' }, { rect: [0, 0, 1, 9], to: 'g_shrine', spawn: 'top' },
+      { rect: [60, 19, 2, 3], to: 'g_cellar', spawn: 'top', door: true, by: 'down' }, { rect: [0, 0, 1, 9], to: 'g_shrine', spawn: 'top', needs: 'can.mantle' },
       { rect: [18, 0, 7, 1], to: 'g_rim', spawn: 'bottom', by: 'up', requires: 'C2-north-go' },
     ],
     spawns: { north: [25, 22], right: [89, 22], left: [3, 22], beacon: [53.5, 22], cellar: [61, 22], roof: [3.5, 9] },
@@ -86,7 +86,7 @@ export const GLASS_ROOMS: RoomDef[] = [
     pickups: [{ kind: 'gear', id: 'gear.cellar', x: 4.5, y: 19 }],
     examine: [{ x: 14, y: 19, talk: 'C2-cellar' }],
     exits: [{ rect: [39, 16, 2, 3], to: 'g_inn', spawn: 'cellar', door: true, by: 'up' },
-      { rect: [6, 16, 2, 3], to: 'g_mouth', spawn: 'top', door: true, by: 'down', requires: 'mantle.got' }, { rect: [45, 15, 1, 4], to: 'g_sunken', spawn: 'left' }],
+      { rect: [6, 16, 2, 3], to: 'g_mouth', spawn: 'top', door: true, by: 'down', requires: 'mantle.got' }, { rect: [45, 15, 1, 4], to: 'g_sunken', spawn: 'left', needs: 'can.charge' }],
     spawns: { top: [40, 19], hatch: [7, 19], right: [41, 19] },
   },
   {
@@ -174,7 +174,7 @@ export const GLASS_ROOMS: RoomDef[] = [
     props: [...row('cloaks', 38, 48), ...row('cairn', 38, 43, 16), ...row('cairn', 15, 54), ...row('shards', 38, 4, 57), ...row('sign', 15, 50), ...row('cloaks', 38, 9)],
     hints: [{ x: 41, range: 3, text: 'hint.draft' }],
     examine: [{ x: 16, y: 38, talk: 'C2-names' }],
-    exits: [{ rect: [63, 34, 1, 4], to: 'g_pass', spawn: 'left' }, { rect: [63, 0, 1, 15], to: 'g_inn', spawn: 'roof' }],
+    exits: [{ rect: [63, 34, 1, 4], to: 'g_pass', spawn: 'left' }, { rect: [63, 0, 1, 15], to: 'g_inn', spawn: 'roof', needs: 'can.mantle' }],
     spawns: { right: [60.5, 38], top: [60.5, 15] },
   },
 ];

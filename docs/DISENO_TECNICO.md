@@ -115,6 +115,15 @@ Con un chip puesto, el Disparo cargado toma ese elemento. Con dos, se elige con 
 
 Cinco páginas: **Estado** (vida, engranajes, niveles y totales), **Técnicas**, **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
 
+### Brújula de misiones
+
+Ayuda opcional: se enciende en Opciones y viene apagada. Señala el siguiente paso de una misión.
+
+- **Qué misión.** La que se elija en Cuaderno → Misiones con Enter; elegirla enciende la brújula y volver a elegirla la suelta. Sin elección sigue el hilo principal (`trunk` en `src/data/quests.ts`). Entre un capítulo y otro, `THREADS` dice hacia dónde sigue el camino.
+- **Dónde está.** Objetos, vecinos, enemigos y recuerdos se ubican solos desde los datos de las salas. Lo que ocurre en una escena se anota en `src/data/goals.ts`. **Todo paso nuevo necesita uno de los dos:** `tests/compass.mjs` lo exige.
+- **Por dónde.** `src/systems/route.ts` busca el camino más corto entre salas. Evita los pasos cerrados (`requires`) y los que piden algo que Rook aún no tiene (`needs`), y usa la red de Faros cuando existe.
+- **Cómo se ve.** `src/systems/compass.ts` dibuja la aguja en 24 direcciones y la marca sobre el destino; `src/ui/guideLabel.ts` escribe el rumbo. Se oculta en diálogos, escenas y peleas de jefe.
+
 ### Caritas de Eco
 
 Son un gesto ocasional, no un indicador. Cada grupo se agota antes de repetirse y ninguna sale a menos de 7 s de la anterior.
@@ -303,7 +312,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

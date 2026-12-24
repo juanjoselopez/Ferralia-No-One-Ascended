@@ -4,6 +4,7 @@ import { dev } from './dev';
 import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
+import { compass } from './compass';
 import { crisol } from './crisol';
 import { dam } from './dam';
 import { links } from './links';
@@ -15,6 +16,7 @@ import type { TextKey } from './index';
 export const en: Record<TextKey, string> = {
   ...chapter1.en,
   ...dev.en,
+  ...compass.en,
   ...notebook.en,
   ...undercity.en,
   ...glass.en,

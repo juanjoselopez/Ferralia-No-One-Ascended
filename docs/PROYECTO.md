@@ -18,7 +18,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-24 |
 | Etapa | Prólogo y capítulos 1, 2 y 3 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Revisar las notas de prueba del autor (F2 y F4), decidir si se queda el acabado nuevo de los dibujos y planear el capítulo 4 (Aserradero Caída Verde) |
+| Próximo paso | Capítulo 4 (Aserradero Caída Verde): plan y construcción. Revisar las notas de prueba del autor (F2 y F4) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -80,6 +80,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | Quien juega ve a Varro contento con cada fábrica que cae; los personajes no | Aprobado por el autor |
 | 2026-12-24 | Inés, la Tasadora, es una rival que vuelve en varios capítulos | Aprobado por el autor |
 | 2026-12-24 | Los dibujos tienen dos acabados y se cambian en Opciones | Pedido del autor: más bonitos, pero reversible |
+| 2026-12-24 | Se queda el acabado nuevo. El original sigue disponible en Opciones | Decisión del autor |
+| 2026-12-24 | Brújula de misiones opcional: se elige la misión y una flecha señala el camino | Pedido del autor. Viene apagada: explorar sin ayuda es la experiencia de base |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -113,7 +115,6 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 
 ## Preguntas abiertas
 
-- [ ] ¿Se queda el acabado nuevo de los dibujos o se vuelve al original?
 - [ ] Dónde está Elia Vantorre. El capítulo 3 deja la pista en Caída Verde; falta decidir qué se encuentra.
 - [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
@@ -146,6 +147,13 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Brújula de misiones
+
+- **Opciones → Brújula de misiones.** Una aguja gira alrededor de Rook y señala el objetivo en cualquier dirección, también si está justo encima o debajo. Arriba a la derecha se lee la misión, el rumbo y cuántas salas faltan.
+- **Se elige qué seguir** en Cuaderno → Misiones, con Enter. Sin elección, sigue la misión principal.
+- Con el objetivo a la vista, una marca queda sobre él. En el mapa se ve la sala, y la red de Faros recomienda a cuál viajar.
+- **Los dibujos nuevos se quedan**, por decisión del autor.
 
 ### 2026-12-24 · Capítulo 3 completo: Bombas Anegadas
 

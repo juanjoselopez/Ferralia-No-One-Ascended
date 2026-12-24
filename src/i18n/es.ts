@@ -7,6 +7,7 @@ import { dev } from './dev';
 import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
+import { compass } from './compass';
 import { crisol } from './crisol';
 import { dam } from './dam';
 import { links } from './links';
@@ -16,6 +17,7 @@ import { waste } from './waste';
 export const es = {
   ...chapter1.es,
   ...dev.es,
+  ...compass.es,
   ...notebook.es,
   ...undercity.es,
   ...glass.es,

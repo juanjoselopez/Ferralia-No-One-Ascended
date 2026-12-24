@@ -23,6 +23,7 @@ import { buildFixtures } from '../story/fixtures';
 import { buildMachinery } from '../story/machinery';
 import { buildWaterworks } from '../story/waterworks';
 import { Combat } from '../systems/combat';
+import { Compass } from '../systems/compass';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
@@ -53,9 +54,9 @@ interface Zone {
   run: () => void;
 }
 
-/** Distancia que Rook camina solo al entrar a una sala. */
 /** Espacio libre de enemigos alrededor de la entrada, en baldosas. */
 const DOOR_CLEARANCE = { columns: 7, rows: 4 } as const;
+/** Distancia que Rook camina solo al entrar a una sala. */
 const WALK_IN_PX = 44;
 const LOOK_AHEAD_PX = 46;
 
@@ -79,6 +80,7 @@ export class GameScene extends Phaser.Scene {
   flood?: Flood;
   mines!: Mines;
   recall!: RecallField;
+  compass!: Compass;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
@@ -163,6 +165,7 @@ export class GameScene extends Phaser.Scene {
     buildFixtures(this);
     buildMachinery(this);
     buildWaterworks(this);
+    this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
 
@@ -187,6 +190,7 @@ export class GameScene extends Phaser.Scene {
     this.checkHeals();
     this.checkExits();
     this.quests.tick(dt);
+    this.compass.tick(dt);
     this.watchers = this.watchers.filter((watcher) => {
       if (!watcher.done()) return true;
       watcher.resolve();

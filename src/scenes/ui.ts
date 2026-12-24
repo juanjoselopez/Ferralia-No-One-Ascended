@@ -13,6 +13,7 @@ import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
 import { DialogueBox } from '../ui/dialogueBox';
+import type { Bearing } from '../ui/guideLabel';
 import { Hud } from '../ui/hud';
 import { Menu } from '../ui/menu';
 import { Notebook, type PageId } from '../ui/notebook';
@@ -141,7 +142,7 @@ export class UiScene extends Phaser.Scene {
     this.menu = openTravel(this, this.room?.id ?? '', ({ id, beacon }) => {
       this.closeMenu();
       this.game_.travel({ room: id, spawn: beacon?.spawn ?? 'beacon', by: 'fade' });
-    }, () => this.closeMenu());
+    }, () => this.closeMenu(), this.game_.compass.guide?.travel);
   }
 
   private closeMenu(): void {
@@ -254,6 +255,11 @@ export class UiScene extends Phaser.Scene {
 
   levelUp(weapon: WeaponId, level: number, skill: SkillDef): void {
     this.hud.notices.push({ heading: `${t(WEAPONS[weapon].name)} · ${t('status.level')} ${level}: ${t(skill.name)}`, body: t(skill.text), color: COLOR.gold });
+  }
+
+  /** Rumbo de la brújula. */
+  guide(bearing: Bearing | undefined): void {
+    this.hud.point(bearing);
   }
 
   hint(key: TextKey, ms: number): void {

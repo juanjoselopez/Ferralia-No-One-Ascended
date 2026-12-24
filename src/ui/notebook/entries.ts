@@ -1,13 +1,14 @@
 /** Contenido de las páginas con lista. Todo sale de los registros de `data/` y del estado de la partida. */
 import { COLOR } from '../../config/display';
-import { state } from '../../core/state';
+import { saveSettings, settings, state } from '../../core/state';
 import { TOOLS, ABILITY_TEXT } from '../../data/abilities';
 import { COLLECTION } from '../../data/collection';
 import { QUESTS, type QuestDef } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
 import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
-import { t } from '../../i18n';
+import { t, type TextKey } from '../../i18n';
 import { questStatus, questStep } from '../../systems/progress';
+import { followedQuest } from '../../systems/route';
 
 export interface Entry {
   frame: string;
@@ -18,6 +19,10 @@ export interface Entry {
   /** Atenuada: aún no se consigue o ya terminó. */
   dim?: boolean;
   tint?: number;
+  /** La sigue la brújula. */
+  marked?: boolean;
+  /** Qué hace el botón de confirmar, y cómo se anuncia. */
+  pick?: { text: TextKey; run: () => void };
 }
 
 export function skillEntries(): Entry[] {
@@ -54,6 +59,21 @@ export function collectionEntries(): Entry[] {
   });
 }
 
+/** Elegir una misión enciende la brújula; volver a elegirla la suelta, y la aguja regresa a la principal. */
+function follow(quest: QuestDef): Required<Entry>['pick'] {
+  const chosen = settings.compass && state.data.tracked === quest.id;
+  return {
+    text: chosen ? 'notebook.unfollow' : 'notebook.follow',
+    run: () => {
+      if (chosen) delete state.data.tracked;
+      else state.data.tracked = quest.id;
+      settings.compass = true;
+      saveSettings();
+      state.keep();
+    },
+  };
+}
+
 function questEntry(quest: QuestDef): Entry {
   const done = questStatus(quest) === 'done';
   const step = questStep(quest);
@@ -66,6 +86,7 @@ function questEntry(quest: QuestDef): Entry {
     title: t(quest.name), heading: `${t(quest.kind === 'main' ? 'quest.main' : 'quest.side')}${done ? ` · ${t('quest.done')}` : ''}`,
     body: [...now, ...(now.length && past.length ? [''] : []), ...past].join('\n'), dim: done,
     tint: quest.kind === 'main' ? COLOR.gold : COLOR.cream,
+    marked: settings.compass && followedQuest() === quest, ...(!done && { pick: follow(quest) }),
   };
 }
 

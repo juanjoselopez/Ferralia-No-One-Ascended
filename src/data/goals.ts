@@ -1,0 +1,104 @@
+/**
+ * Dónde se cumple cada paso de una misión, para la brújula.
+ * Solo van aquí los que ocurren en una escena: objetos, vecinos, enemigos y recuerdos
+ * se ubican solos a partir de los datos de las salas (ver `systems/route.ts`).
+ */
+export interface Place {
+  room: string;
+  /** Columna y fila del suelo, en baldosas. */
+  x: number;
+  y: number;
+  /** Deja de contar cuando esto ocurre. */
+  until?: string;
+  /** Cuenta solo después de esto. */
+  needs?: string;
+  /** Depende de si Rook lleva un balde. */
+  carrying?: boolean;
+}
+
+/** Las arenas de jefe miden una pantalla: basta con señalar su centro. */
+const arena = (room: string, y = 19): Place[] => [{ room, x: 20, y }];
+const at = (room: string, x: number, y = 19): Place[] => [{ room, x, y }];
+
+export const GOALS: Readonly<Record<string, readonly Place[]>> = {
+  // Prólogo
+  'sink.gate': at('sink', 50, 16),
+  'P-03-speech': at('plaza', 70),
+  'P-05-view': at('roofs', 86),
+  'P-06': at('alley', 14),
+  'market.hacked': at('market', 88),
+  'P-08': at('watch', 20),
+  'garm.fell': arena('dock'),
+  'chamber.gate': [{ room: 'chamber', x: 38, y: 19, until: 'can.dash' }, { room: 'chamber', x: 73.4, y: 16, needs: 'can.dash' }],
+  'P-10-memory-1': at('chamber', 93),
+  'P-10-memory-2': at('shaft', 12, 60),
+  'P-10-memory-3': at('shaft', 24, 42),
+  'garm.dead': arena('dockfire'),
+  'prologue.done': at('abyss', 75),
+  // Capítulo 1
+  'C1-camp': at('u_camp', 52, 17),
+  'stagnant.dead': arena('u_sump'),
+  'C1-03': at('u_nest', 8),
+  'vault.clear': at('u_vault', 42, 25),
+  'rattigan.dead': arena('u_throne'),
+  'ch1.done': at('lantern', 60),
+  'C1-06': at('lantern', 60),
+  'C1-gauge-3': at('u_station', 14),
+  'C1-memory-1': at('u_station', 52),
+  'C1-memory-2': at('u_archive', 28, 23),
+  'C1-memory-3': at('u_shrine', 33, 17),
+  // Capítulo 2
+  'C2-01': at('g_door', 50),
+  'C2-inn': at('g_inn', 63.5, 22),
+  'C2-wall': at('g_wall', 27),
+  'caravan.dead': arena('g_pass'),
+  'mantle.got': at('g_shrine', 48, 38),
+  'C2-back': at('g_inn', 50, 22),
+  'mirrors.done': at('g_focus', 38),
+  'order.dead': arena('g_command'),
+  'C2-trench': arena('g_command'),
+  'breaker.dead': arena('g_well'),
+  'crisol.gate': at('g_gate', 73),
+  'C2-memory-1': at('g_camp', 49.5),
+  'C2-other': [...at('g_gallery', 60, 24), ...at('g_gallery', 10, 12)],
+  'C2-dorm': at('f_dorm', 9, 28),
+  'colada.dead': arena('f_pit'),
+  'brakk.dead': arena('f_bridge'),
+  'C2-archive': at('t_archive', 8),
+  'ossia.dead': arena('t_office'),
+  'crisol.fallen': at('f_escape', 172),
+  'saved.all': [40, 86, 126].map((x, i) => ({ room: 'f_escape', x, y: 19, until: `saved.${i + 1}` })),
+  'C2-15': at('lantern', 47.5),
+  // Capítulo 3
+  'C3-01': at('g_inn', 30, 22),
+  'C3-lock': at('r_lock', 8, 42),
+  'C3-quay': at('s_quay', 9, 22),
+  'ines.dead': arena('s_tower'),
+  'C3-05': at('s_square', 32, 22),
+  'C3-intake': at('w_intake', 8, 20),
+  'drain.dead': arena('w_drain', 15),
+  'gully.dead': arena('c_basin'),
+  'corwen.dead': arena('h_hall'),
+  'river.free': at('h_wall', 33, 12),
+  'C3-11': at('u_canal', 21),
+  'C3-marks': at('c_marks', 37),
+  'C3-moss-2': at('u_canal', 23),
+  'buckets.all': [
+    { room: 's_square', x: 42.4, y: 22, carrying: false },
+    { room: 's_stairs', x: 12.9, y: 46, carrying: true, until: 'bucket.1' },
+    { room: 's_stairs', x: 12.9, y: 30, carrying: true, until: 'bucket.2' },
+    { room: 's_stairs', x: 11.9, y: 14, carrying: true, until: 'bucket.3' },
+  ],
+  'leaks.open': [
+    { room: 'w_glass', x: 98, y: 14, until: 'leak.1' },
+    { room: 'w_stacks', x: 43, y: 38, until: 'leak.2' },
+    { room: 'd_school', x: 41, y: 11, until: 'leak.3' },
+    { room: 'c_locks', x: 41, y: 14, until: 'leak.4' },
+  ],
+};
+
+/** Entre un capítulo y otro no hay misión activa: hechos que la abren, en orden. */
+export const THREADS: readonly { after: string; next: string }[] = [
+  { after: 'P-05-view', next: 'P-06' },
+  { after: 'ch1.done', next: 'C2-01' },
+];

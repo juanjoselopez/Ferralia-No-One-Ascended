@@ -64,6 +64,8 @@ export interface ExitDef {
   by?: 'up' | 'down';
   /** Solo se puede cruzar después de este suceso. */
   requires?: string;
+  /** No está cerrada, pero la brújula no la propone antes de este hecho. */
+  needs?: string;
 }
 
 /** Objeto que se recoge una sola vez y queda registrado para siempre. */

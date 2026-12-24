@@ -27,6 +27,11 @@ export class Interactions {
   private readonly prompt: Phaser.GameObjects.BitmapText;
   private beaconGlow?: Phaser.GameObjects.Image;
 
+  /** Hay un aviso de botón sobre Rook. */
+  get prompting(): boolean {
+    return this.prompt.visible;
+  }
+
   constructor(private readonly game: GameScene) {
     this.prompt = game.add.bitmapText(0, 0, FONT, '', 20).setOrigin(0.5, 1).setDepth(DEPTH.light + 1).setTint(COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setVisible(false);
     const { def } = game.room;

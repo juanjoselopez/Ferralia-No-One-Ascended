@@ -8,6 +8,7 @@ import type { Entry } from './entries';
 
 const LIST = { x: 30, y: 48, w: 236, row: 22, visible: 12 } as const;
 const DETAIL = { x: 290, y: 56, w: 316 } as const;
+const FOOT = { x: 330, y: 326 } as const;
 
 export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: number): Phaser.GameObjects.GameObject[] {
   const chosen = entries[index];
@@ -21,6 +22,7 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     if (active) g.fillStyle(0x4a3560).fillRect(LIST.x - 4, y, LIST.w + 8, LIST.row - 1);
     return [
       scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame).setAlpha(entry.dim ? 0.55 : 1),
+      ...(entry.marked ? [scene.add.image(LIST.x + LIST.w - 8, y + 10, ATLAS, 'item/compass/0')] : []),
       label(scene, LIST.x + 24, y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
     ];
   });
@@ -35,5 +37,6 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     label(scene, DETAIL.x + 42, DETAIL.y - 2, chosen.title.trim(), COLOR.gold),
     label(scene, DETAIL.x + 42, DETAIL.y + 18, chosen.heading, COLOR.teal),
     label(scene, DETAIL.x, DETAIL.y + 52, wrap(scene, chosen.body, DETAIL.w)),
+    ...(chosen.pick ? [label(scene, FOOT.x, FOOT.y, t(chosen.pick.text), COLOR.teal)] : []),
   ];
 }

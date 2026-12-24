@@ -47,7 +47,7 @@ const ENTRANCE: RoomDef[] = [
     beacon: { x: 29, y: 28, spawn: 'beacon' },
     exits: [
       { rect: [0, 24, 1, 4], to: 'f_yard', spawn: 'right' }, { rect: [83, 24, 1, 4], to: 'f_first', spawn: 'left' },
-      { rect: [73, 25, 2, 3], to: 'f_bridge', spawn: 'hatch', door: true, by: 'up', requires: 'brakk.dead' }, { rect: [83, 17, 1, 4], to: 't_facade', spawn: 'left' },
+      { rect: [73, 25, 2, 3], to: 'f_bridge', spawn: 'hatch', door: true, by: 'up', requires: 'brakk.dead' }, { rect: [83, 17, 1, 4], to: 't_facade', spawn: 'left', needs: 'can.boots' },
     ],
     spawns: { left: [3, 28], right: [80.5, 28], beacon: [29, 28], bridge: [74, 28], tower: [80.5, 21] },
   },

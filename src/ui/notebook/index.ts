@@ -47,6 +47,10 @@ export class Notebook {
       const size = PAGES[this.page]?.entries?.().length ?? 0;
       if (!size) return;
       this.index = (this.index + move + size) % size;
+    } else if (input.pressed('interact') || input.pressed('jump') || input.pressed('attack')) {
+      const pick = PAGES[this.page]?.entries?.()[this.index]?.pick;
+      if (!pick) return;
+      pick.run();
     } else {
       return;
     }

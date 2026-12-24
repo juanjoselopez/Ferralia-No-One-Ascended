@@ -36,6 +36,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | Cambiar de chip | Abajo + V |
 | Hablar o usar | Enter o E |
 | Cuaderno: estado, técnicas y misiones | I |
+| Seguir una misión con la brújula | Cuaderno → Misiones → Enter |
 | Mapa / pausa | M / Esc |
 | Nota de prueba / lista de notas | F2 / F4 |
 

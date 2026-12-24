@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-CHARS = "".join(chr(i) for i in range(32, 127)) + "ÁÉÍÓÚÜÑáéíóúüñ¿¡«»…—–·’“”°▸▾▴×"
+CHARS = "".join(chr(i) for i in range(32, 127)) + "ÁÉÍÓÚÜÑáéíóúüñ¿¡«»…—–·’“”°▸▾▴◆×"
 SIZE = 20   # Múltiplo exacto de su cuadrícula: 2 px por punto.
 
 
@@ -29,6 +29,9 @@ def build_font(path: Path):
         elif ch == "▴":
             draw.polygon([(x, y + 13), (x + 8, y + 13), (x + 4, y + 9)], fill=255)
             width = 11
+        elif ch == "◆":
+            draw.polygon([(x, y + 11), (x + 4, y + 7), (x + 8, y + 11), (x + 4, y + 15)], fill=255)
+            width = 12
         else:
             draw.text((x + 1, y), ch, font=font, fill=255)
         chars[str(ord(ch))] = [x, y, width + 2, line, width]
