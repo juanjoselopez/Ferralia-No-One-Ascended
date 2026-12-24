@@ -77,6 +77,20 @@ export class Optics {
     return cell;
   }
 
+  get tilts(): number[] {
+    return this.mirrors.map(({ tilt }) => tilt);
+  }
+
+  /** Coloca los espejos de una vez, sin animación. */
+  aim(tilts: readonly number[]): void {
+    this.mirrors.forEach((mirror, i) => {
+      const tilt = tilts[i] === -1 ? -1 : 1;
+      if (tilts[i] === undefined) return;
+      mirror.tilt = tilt;
+      mirror.image.setAngle(tilt * -45);
+    });
+  }
+
   turn(mirror: Mirror): void {
     mirror.tilt = mirror.tilt === 1 ? -1 : 1;
     this.warm = 0;

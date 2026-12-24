@@ -56,6 +56,12 @@ export class Pool {
     Object.assign(this, { def: { ...this.def, low, high } });
   }
 
+  /** Retoma un punto del ciclo; ver `src/dev`. */
+  resume({ clock = this.clock, solid = this.solid, surface = this.surface }: { clock?: number; solid?: number; surface?: number }): void {
+    Object.assign(this, { clock, solid, surface });
+    this.place();
+  }
+
   get cold(): boolean {
     return this.solid > 0;
   }

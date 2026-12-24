@@ -8,6 +8,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Historia y diálogos: [GUION.md](GUION.md)
 - Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
 - Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
+- Plan del capítulo 3, por validar: [CAPITULO_3.md](CAPITULO_3.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -17,7 +18,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-24 |
 | Etapa | Prólogo y capítulos 1 y 2 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor juegue el capítulo 2 y ajustar la dificultad. Después, plan del capítulo 3: Bombas Anegadas |
+| Próximo paso | Revisar las notas de prueba del autor (F2 y F4) y validar el [plan del capítulo 3](CAPITULO_3.md) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -70,6 +71,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Cada capítulo es una de las ocho fábricas, completa. Si es muy grande se divide en partes (2.1, 2.2) | Pedido del autor |
 | 2026-12-23 | El desierto quita vida; Recuerdo aprobado; Miri acompaña solo donde la trama lo permite | Respuesta del autor |
 | 2026-12-23 | El capítulo 2 es más grande que el 1: tres áreas, al menos tres subjefes y un jefe | Pedido del autor |
+| 2026-12-24 | El guion se escribe en español latinoamericano neutro, con frases claras y naturales | Pedido del autor: había diálogos confusos |
 | 2026-12-24 | Una fábrica apagada se puede volver a recorrer en frío | Propuesta: ningún secreto se pierde |
 | 2026-12-24 | Apagar una fábrica deja una ciudad a oscuras | Propuesta: el dilema del final empieza aquí |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
@@ -134,6 +136,13 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Guion revisado, modo desarrollador y plan del capítulo 3
+
+- **Guion:** más de 170 líneas reescritas en español e inglés. Se completaron frases cortadas, se quitaron dobles sentidos de «llave», Eco trata siempre de usted y se corrigió un cruce de radio en la entrada de Crisol.
+- **Modo desarrollador:** F2 deja una nota con la situación exacta y F4 la repite o exporta el informe (`src/dev/`).
+- **Corrección:** al reintentar la segunda fase de Ossia, ya no cae al horno durante la presentación.
+- **Plan del capítulo 3,** con cinco decisiones por validar.
 
 ### 2026-12-24 · Capítulo 2 completo: Fundición Crisol
 

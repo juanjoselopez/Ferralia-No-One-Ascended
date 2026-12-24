@@ -86,6 +86,8 @@ function write(key: string, value: unknown): boolean {
 
 class GameState {
   data: SaveData = freshSave();
+  /** Repetición de una nota de prueba: se juega, pero no se guarda. */
+  sandbox = false;
 
   hasSave(): boolean {
     return read<SaveData>(SAVE_KEY)?.version === SAVE_VERSION;
@@ -107,12 +109,13 @@ class GameState {
   /** Guarda en un punto de control. Devuelve false si el navegador no lo permite. */
   save(checkpoint: Checkpoint): boolean {
     this.data.checkpoint = checkpoint;
+    if (this.sandbox) return true;
     return write(SAVE_KEY, this.data);
   }
 
   /** Actualiza el guardado sin mover el punto de regreso. */
   keep(): void {
-    if (this.hasSave()) write(SAVE_KEY, this.data);
+    if (!this.sandbox && this.hasSave()) write(SAVE_KEY, this.data);
   }
 
   has(flag: string): boolean {

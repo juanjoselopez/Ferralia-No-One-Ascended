@@ -49,6 +49,11 @@ class AudioEngine {
     this.music(wanted);
   }
 
+  /** Calla todo mientras el juego está congelado. */
+  hush(on: boolean): void {
+    void (on ? this.ctx?.suspend() : this.ctx?.resume());
+  }
+
   applyVolume(): void {
     if (this.musicBus) this.musicBus.gain.value = settings.music * 0.5;
     if (this.sfxBus) this.sfxBus.gain.value = settings.sfx * 0.7;

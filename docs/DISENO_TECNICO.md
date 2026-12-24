@@ -204,6 +204,7 @@ src/
   systems/           Combate, salas, efectos, controles e interacciones
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
+  dev/               Modo desarrollador: notas de prueba y repetición
   ui/                Cuadro de diálogo, menús, avisos y vida
     notebook/        Páginas del cuaderno
   audio/             Efectos y música sintetizados
@@ -286,7 +287,28 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
 - **Automáticas:** `tests/run.mjs` juega los capítulos 1 y 2 con su prólogo (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
+- **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
+
+### Modo desarrollador: notas de prueba
+
+Sirve para que quien juega avise de una falla sin tener que explicar dónde estaba.
+
+| Tecla | Qué hace |
+| --- | --- |
+| **F2** | Congela el juego y abre una nota. Enter la guarda, Esc la cancela |
+| **F4** | Lista de notas: ir a ese momento, repetir los segundos previos, vida infinita, descargar o copiar el informe |
+
+Sin teclado se abre desde *Pausa → Notas de prueba*.
+
+- **Qué guarda cada nota:** texto, imagen, versión, sala, posición, velocidad, vida, poderes, misiones y sucesos, enemigos con su vida y su turno, metal, cadenas y espejos, diálogo abierto, errores del navegador y los botones de los últimos 9 segundos.
+- **En la consola** (F12) aparece cada nota con sus datos completos. También se puede usar `notas.lista()`, `notas.repetir(3)`, `notas.repetir(3, true)`, `notas.informe()` y `notas.salir()`.
+- **Repetir no toca la partida guardada.** Al salir, se vuelve a ella.
+- **Para revisar un informe:** `npm run replay -- informe.json 3 --antes` vuelve a la nota 3 unos segundos antes, repite los botones y deja imágenes.
+- **Límite:** repite la situación, no el azar. Un jefe vuelve con su vida y su fase, pero elige sus ataques de nuevo.
+- Nada se envía solo: las notas quedan en el navegador hasta que alguien descarga el informe.
+
+El código está en `src/dev/` y lo vigila `tests/dev.mjs`.
 
 ## 10. Riesgos
 

@@ -6,6 +6,7 @@ import { ATLAS } from '../core/assets';
 import { getRoom } from '../data/rooms';
 import { type SkillDef, type WeaponId, WEAPONS } from '../data/skills';
 import { listen } from '../core/listen';
+import { DEV_EVENT } from '../dev/event';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import type { BossView } from '../entities/boss';
@@ -123,6 +124,7 @@ export class UiScene extends Phaser.Scene {
       { text: () => t('menu.controls'), select: () => menu.openControls() },
       { text: () => t('menu.options'), select: () => menu.openOptions() },
       { text: () => t('menu.log'), select: () => menu.openLog() },
+      { text: () => t('menu.dev'), select: () => dispatchEvent(new Event(DEV_EVENT)) },
       { text: () => t('menu.retry'), select: () => this.retry() },
       { text: () => t('menu.quit'), select: () => this.quit() },
     ]);

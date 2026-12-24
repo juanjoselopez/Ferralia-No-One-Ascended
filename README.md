@@ -34,6 +34,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | Hablar o usar | Enter o E |
 | Cuaderno: estado, técnicas y misiones | I |
 | Mapa / pausa | M / Esc |
+| Nota de prueba / lista de notas | F2 / F4 |
 
 ## Documentación
 
@@ -43,6 +44,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
+| [Plan del capítulo 3](docs/CAPITULO_3.md) | Trama, jefes y poderes propuestos. **Revela la trama** |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia

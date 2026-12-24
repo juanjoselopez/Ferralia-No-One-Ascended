@@ -55,6 +55,18 @@ class Input {
     });
   }
 
+  /** Suelta todo, por ejemplo al abrir una ventana encima del juego. */
+  release(): void {
+    this.held.clear();
+    this.touched.clear();
+    this.queued.clear();
+  }
+
+  /** Acciones activas en este cuadro. */
+  active(): Action[] {
+    return [...this.now].sort();
+  }
+
   touch(action: Action, down: boolean): void {
     this.device = 'touch';
     if (down) {

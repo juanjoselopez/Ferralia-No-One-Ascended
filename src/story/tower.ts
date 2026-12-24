@@ -50,7 +50,11 @@ const office: Story = (game) => {
   const [column, row] = stage === 2 ? PERCHES[1] : [27, 19];
   const boss = addBoss(game, new Ossia(game, column * TILE, row * TILE, stage));
   let fire: (() => void) | undefined;
-  if (stage === 2) openFurnace();
+  if (stage === 2) {
+    // Al reintentar espera sobre la repisa, no cae al horno.
+    boss.body.setAllowGravity(false);
+    openFurnace();
+  }
   if (stage === 3) fire = squeeze(game, boss);
   boss.onStage = (next) => void turn(next);
   void run();

@@ -82,21 +82,21 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Los Hacedores. Humanos, les decían. Construyeron todo lo que yo desarmo.
 
-**ROOK:** Su mundo se moría, lo arreglaron y subieron al cielo. Eso se aprende antes que caminar.
+**ROOK:** Su mundo se moría, lo arreglaron y subieron al cielo. Eso te lo enseñan antes que a caminar.
 
-**ROOK:** A eso le llaman ascender. Nunca me pareció raro.
+**ROOK:** A eso le dicen ascender. La historia nunca me pareció rara.
 
-**ROOK:** Raro es que no se llevaran nada.
+**ROOK:** Lo raro es que no se hayan llevado nada.
 
 ### P-02 · Tragadero
 
 *Las ratas de chatarra bloquean el paso.*
 
-**ROOK:** Yo llegué primero.
+**ROOK:** Esta chatarra es mía. Yo llegué primero.
 
 *Al mirar la cornisa inalcanzable:*
 
-**ROOK:** Otro día. Con otras piernas.
+**ROOK:** Muy alto. Volveré cuando pueda trepar.
 
 ### P-03 · Plaza de Cogsend
 
@@ -104,11 +104,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **VECINA:** Tres horas de fila para medio balde.
 
-**OBRERO:** Agradece. En el turno de noche ni eso.
+**OBRERO:** Da las gracias. A los del turno de noche ni eso nos dan.
 
-**VECINA:** Esa fábrica te está secando los pulmones.
+**VECINA:** Esa fábrica te está arruinando los pulmones.
 
-**OBRERO:** Esa fábrica paga la cena. ¿Tú qué ofreces?
+**OBRERO:** Esa fábrica me paga la cena. ¿Tú me la vas a pagar?
 
 *El predicador Olmo habla sobre un cajón.*
 
@@ -116,7 +116,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **OLMO:** Salvaron su mundo y dejaron el cuerpo atrás. Si tenemos fe, nos salvarán a nosotros.
 
-**OLMO:** Enciende tu farol, para que nos encuentren cuando vuelvan.
+**OLMO:** Enciendan sus faroles, para que nos encuentren cuando vuelvan.
 
 *Una viajera, junto a la fuente seca:*
 
@@ -124,7 +124,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **VECINA:** ¿Quién le pone soldados a un río?
 
-**VIAJERA:** Quien ya hizo la cuenta de cuánto queda.
+**VIAJERA:** Alguien que ya sacó la cuenta de cuánta agua queda.
 
 *Lía tira del abrigo de Rook.*
 
@@ -132,36 +132,36 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 - ▸ «Una vez. Desde muy arriba.»
   - **LÍA:** ¡Lo sabía! *cof, cof* Lo sabía.
-- ▸ «Son un cuento para dormir.»
-  - **LÍA:** Entonces cuéntamelo bien.
+- ▸ «Las estrellas son un cuento para dormir.»
+  - **LÍA:** Entonces cuéntamelo completo.
 
 *La pantalla de la plaza se enciende. Aldric Vantorre sonríe con sinceridad.*
 
 **ALDRIC:** Buena gente de Cogsend. Esta noche recordamos a los Hacedores.
 
-**ALDRIC:** Su mundo se agotaba, como hoy tememos por el nuestro. Y no cayeron: ascendieron.
+**ALDRIC:** Su mundo se agotaba, igual que hoy tememos que se agote el nuestro. Pero no cayeron: ascendieron.
 
-**ALDRIC:** Nos dejaron la llama de sus máquinas. Con ella, nada puede faltarnos.
+**ALDRIC:** Nos dejaron la llama de sus máquinas. Mientras siga encendida, nada nos va a faltar.
 
-**ALDRIC:** Vantorre solo la mantiene encendida. Este año, más que nunca.
+**ALDRIC:** Vantorre solo cuida esa llama. Este año, más que nunca.
 
 *La imagen parpadea por falta de energía. La plaza aplaude igual.*
 
-**LÍA:** ¿Y por qué huele tan mal?
+**LÍA:** ¿Y por qué esa llama huele tan mal?
 
 **LÍA:** ¿Y por qué los Hacedores no se llevaron sus cosas?
 
-**ROOK:** Viajarían con poco.
+**ROOK:** Supongo que viajaban con poco equipaje.
 
 ### P-04 · Pozo seco *(opcional)*
 
 *Barnaby revisa la bomba. En la puerta de una casa hay una marca de tiza: cuatro rayas cruzadas por una quinta.*
 
-**BARNABY:** No es la bomba. La bomba está perfecta. Es que abajo no hay nada.
+**BARNABY:** La bomba no está rota. Ya la revisé tres veces. Es que allá abajo ya no queda agua.
 
 **ROOK:** ¿Y esa marca?
 
-**BARNABY:** …Niños. Serán niños.
+**BARNABY:** …Cosas de niños. Seguro.
 
 *Si Rook examina la marca:*
 
@@ -169,13 +169,13 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Si vuelve a hablar con Barnaby:*
 
-**BARNABY:** Que tengas buena noche, Rook. Enciende algo.
+**BARNABY:** Buenas noches, Rook. Y enciende un farol, aunque sea uno.
 
 > **Reliquia Hacedora 1.** *«Día 212. Hoy racionaron el agua. Dicen que es temporal.»*
 
 *Al leerla:*
 
-**ROOK:** Letra de Hacedor. ¿Ellos racionaban?
+**ROOK:** Esto lo escribió un Hacedor. ¿Ellos también racionaban el agua?
 
 **ROOK:** Habrá sido antes de arreglarlo todo.
 
@@ -183,13 +183,13 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Una compuerta corta el paso. El interruptor cuelga muy arriba.*
 
-**ROOK:** Muy alto para la llave.
+**ROOK:** Está muy alto. Golpeando no llego.
 
 **ROOK:** Menos mal que el guantelete todavía dispara.
 
 *Murciélagos de óxido sobre el mercado.*
 
-**ROOK:** Bajen de ahí. O subo yo a cobrarles.
+**ROOK:** Bajen de ahí o subo yo a bajarlos.
 
 *Desde lo alto se ve la plaza, ya iluminada.*
 
@@ -204,9 +204,9 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 *Tres drones doblan la esquina. La luz roja barre el muro.*
 
 - ▸ «Detrás de mí.» **[Vínculo +5]**
-  - **MIRI:** ¿En serio? Bueno. Sí. Detrás es excelente.
+  - **MIRI:** ¿En serio? Bueno. Sí. Detrás de ti suena excelente.
 - ▸ «No te vi. Sigue corriendo.»
-  - **MIRI:** Qué encanto. Te lo voy a recordar.
+  - **MIRI:** Qué amable. Me voy a acordar de esto.
 
 **DRON:** Testigo detectado. Objetivos: dos.
 
@@ -218,7 +218,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¡Vienen más! ¡Por el mercado!
 
-**MIRI:** Tengo una mochila voladora. Robada. Bueno… heredada.
+**MIRI:** Por mí no te preocupes: tengo una mochila voladora. Robada. Bueno… heredada.
 
 ### P-07 · Mercado en fuga
 
@@ -232,7 +232,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Quién lee el manual?
 
-**MIRI:** ¡Quien creció donde los fabrican!
+**MIRI:** ¡Alguien que creció donde los fabrican!
 
 *Miri abre una compuerta con su terminal.*
 
@@ -240,7 +240,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Rook la defiende hasta que la compuerta cede.*
 
-**MIRI:** ¡Abierta! Once segundos. Me subestimé.
+**MIRI:** ¡Abierta! ¡Once segundos! Soy mejor de lo que creía.
 
 ### P-08 · Faro de Señal
 
@@ -256,18 +256,18 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Pausa.*
 
-**MIRI:** Le llevé pruebas a mi padre. De lo que hacen sus fábricas.
+**MIRI:** Le llevé pruebas a mi padre de lo que hacen sus fábricas.
 
 **MIRI:** Me dio las gracias, me besó la frente y cerró la puerta con llave.
 
-**ROOK:** Al menos tienes puerta.
+**ROOK:** Al menos tú tienes puerta.
 
-**MIRI:** …Eres horrible consolando. *(Se ríe sin querer.)*
+**MIRI:** …Eres horrible para consolar. *(Se ríe sin querer.)*
 
 - ▸ «No estaba consolando.»
   - **MIRI:** Eso lo explica.
 - ▸ «¿Qué dicen las pruebas?» **[Vínculo +3]**
-  - **MIRI:** Que la llave de tu plaza no gotea por vieja.
+  - **MIRI:** Que el agua de tu plaza no falta por casualidad.
 
 *Al fondo, algo metálico aúlla.*
 
@@ -301,7 +301,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Las mismas figuras. Pero aquí hacen fila.
 
-**ROOK:** La fila para subir, será.
+**ROOK:** Supongo que es la fila para subir.
 
 *El guantelete vibra y se ilumina. Una voz gastada sale de la pared.*
 
@@ -317,15 +317,15 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Con calma, dice.
 
-**ROOK:** Sigue arriba. Y Miri también.
+**ROOK:** Esa cosa sigue arriba. Y Miri también.
 
 ### P-10A · Eco
 
 *Más allá del primer rayo hay un dron pequeño, gastado, tirado contra un pilar. Se enciende.*
 
-**ECO:** Hola. Hola. Hola. …Perdón. Llevo mucho tiempo practicando.
+**ECO:** Hola. Hola. Hola. …Perdón. Llevo mucho tiempo practicando para cuando llegara alguien.
 
-**ROOK:** La chatarra me habla.
+**ROOK:** Ahora la chatarra me habla.
 
 **ECO:** Unidad de memoria ECO. Guardo las voces de los Hacedores.
 
@@ -335,7 +335,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Yo solo quiero subir. Hay alguien arriba.
 
-**ECO:** Volver por alguien. Eso sí lo recuerdo. Te ayudo.
+**ECO:** Volver por alguien. Eso sí lo recuerdo. Cuente conmigo.
 
 > **Poder elemental: Chispa.** *Eco enciende nodos y paraliza máquinas.*
 
@@ -343,7 +343,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 > **Memoria 1, una mujer:** «Día 340. Medio litro por persona. La fila ya no cabe en el andén.»
 
-**ROOK:** ¿Medio litro? Si los Hacedores lo tenían todo.
+**ROOK:** ¿Medio litro? Pero si los Hacedores lo tenían todo.
 
 **ECO:** Fecha del registro: correcta. La revisé nueve veces.
 
@@ -363,9 +363,9 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **VOZ:** Salida de emergencia: nivel superior. Mantengan la fila.
 
-**ROOK:** ¿La fila de quién?
+**ROOK:** ¿Qué fila?
 
-**ECO:** De todos. Eso dice mi registro: «de todos».
+**ECO:** La de todos. Eso dice mi registro: «la fila de todos».
 
 *A media subida, Eco se detiene.*
 
@@ -395,7 +395,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¡Volviste!
 
-**ROOK:** Se me quedó la chatarra aquí.
+**ROOK:** Se me olvidó la chatarra.
 
 *GARM-7 cae. Del núcleo sale una voz vieja, llena de estática. No es de la máquina.*
 
@@ -411,7 +411,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Eco. Estaba abajo. Guarda voces.
 
-**ROOK:** También oí a la niña. Lo esperaba esa noche.
+**ROOK:** Allá abajo oí a su hija. Lo estaba esperando esa noche.
 
 **MIRI:** …Vámonos de aquí. Por favor.
 
@@ -441,11 +441,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** El de la pantalla.
 
-**MIRI:** Esas ocho columnas de humo son suyas. Algún día serían mías.
+**MIRI:** Esas ocho columnas de humo son suyas. Algún día iban a ser mías.
 
-**MIRI:** Robé sus informes. Cinco años, Rook. Después no habrá agua para nadie.
+**MIRI:** Robé sus informes. Quedan cinco años, Rook. Después no va a haber agua para nadie.
 
-- ▸ «Igual huiste. Eso cuenta.» **[Vínculo +5]**
+- ▸ «Pero te fuiste. Eso cuenta.» **[Vínculo +5]**
   - **MIRI:** Gracias. No sabía cuánto necesitaba oír eso.
 - ▸ «Podrías haberlo dicho antes.»
   - **MIRI:** Tenía miedo de que me dejaras en el callejón. Perdón.
@@ -494,21 +494,21 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **VARRO:** Los reviso yo mismo, señor. Cada cifra.
 
-**ALDRIC:** Entonces dobla los turnos. Y tráela a casa. Que nadie la toque.
+**ALDRIC:** Entonces duplica los turnos. Y tráela a casa. Que nadie le haga daño.
 
 *Aldric sale. De la sombra aparece un Tasador.*
 
-**TASADOR:** ¿Doblamos los turnos, Senescal?
+**TASADOR:** ¿Duplicamos los turnos, Senescal?
 
 **VARRO:** Y cierra el agua de Cogsend. Un pueblo con sed no hace preguntas: busca culpables.
 
 **VARRO:** La heredera irá al Subsuelo. Avísale a Rattigan. A ella la quiero viva.
 
-**TASADOR:** ¿Y quien la acompaña?
+**TASADOR:** ¿Y qué hacemos con quien la acompaña?
 
 **VARRO:** Eso es lo que me preocupa. Algo despertó bajo el andén, y habla.
 
-**VARRO:** Que Olmo predique más fuerte. Mientras miren al cielo, nadie mira la llave.
+**VARRO:** Que Olmo predique más fuerte. Mientras la gente mire al cielo, nadie va a mirar las tuberías.
 
 *Dibuja cuatro rayas de tiza en la pared. Las cruza con una quinta.*
 
@@ -560,9 +560,9 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ECO:** Aviso: salidas de vapor a presión. Sostienen a una persona de peso medio.
 
-**ROOK:** ¿Y a una que carga chatarra?
+**ROOK:** ¿Y a alguien que carga chatarra?
 
-**ECO:** Con entusiasmo.
+**ECO:** Con un poco más de presión.
 
 ### C1-02B · Campamento de la fila
 
@@ -572,19 +572,19 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **TULA:** Alto ahí. ¿Vienen a cobrar?
 
-**ROOK:** Vengo a pasar.
+**ROOK:** Solo voy de paso.
 
 **TULA:** Entonces pasen. Aquí solo mordemos a los de la tiza.
 
 **MIRI:** ¿Cuánta gente vive aquí abajo?
 
-**TULA:** Treinta y una personas. Antes subíamos a la fila. Un día no alcanzó, y alguien tenía que dejar de subir.
+**TULA:** Treinta y una personas. Antes subíamos a hacer la fila, como todos. Un día el agua no alcanzó, y alguien tenía que dejar de ir.
 
 **MIRI:** Eso no sale en ningún informe.
 
 **TULA:** Los informes los hacen arriba, hija.
 
-**TULA:** Cuidado hacia el oeste. En el Colector hay algo que crece con todo lo que botan.
+**TULA:** Cuidado hacia el oeste. En el Colector hay algo que crece con la basura que tiran de arriba.
 
 *Más tarde, junto a la estufa. Rook se arrodilla; Miri se sienta en el suelo.*
 
@@ -598,12 +598,12 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Estoy practicando.
 
-**MIRI:** Rook. ¿Tú crees en el ascenso? De verdad.
+**MIRI:** Rook. ¿Tú de verdad crees en el ascenso?
 
 - ▸ «Nunca me hizo falta pensarlo.»
   - **MIRI:** Qué envidia. A mí me lo preguntaban en los exámenes.
-- ▸ «Esta mañana creía.» **[Vínculo +3]**
-  - **MIRI:** Yo también. Esta mañana.
+- ▸ «Hasta esta mañana, sí.» **[Vínculo +3]**
+  - **MIRI:** Yo también. Hasta esta mañana.
 
 **MIRI:** Mi madre me lo contaba antes de dormir. Decía que, cuando algo se acaba, alguien ya encontró la salida.
 
@@ -631,7 +631,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ECO:** Composición: aceite, tinta y ciento doce avisos de cobro.
 
-**MIRI:** Todo eso lo tiran arriba. Pensé que se iba. No se va: se junta.
+**MIRI:** Todo eso lo tiran allá arriba. Yo creía que desaparecía. No desaparece: se junta aquí.
 
 **ROOK:** Como la gente en la fila.
 
@@ -653,7 +653,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¿Reparto de qué?
 
-**ECO:** Sin datos. Las bancas miran hacia los grifos.
+**ECO:** Sin datos. Todas las bancas miran hacia las llaves de agua.
 
 *Primera regla de nivel:*
 
@@ -661,7 +661,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Día 1, arriba de todo. Día 90, a la altura de tu hombro.
 
-**ROOK:** Sigue hacia allá.
+**ROOK:** Hay más marcas hacia allá.
 
 *Segunda regla:*
 
@@ -669,7 +669,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Rook. Yo conozco esta curva.
 
-**MIRI:** Es la de los informes de mi padre. Otra escala, la misma forma.
+**MIRI:** Es la misma de los informes de mi padre. Cambian los números, pero la forma es igual.
 
 **ROOK:** Casualidad.
 
@@ -685,11 +685,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Del uno al doscientos doce.
 
-**MIRI:** ¿Y qué tiene eso?
+**MIRI:** ¿Y qué tiene de raro?
 
 **ROOK:** Que aquí hay cuatro mil asientos.
 
-**MIRI:** …Serían varios viajes.
+**MIRI:** …Habrán hecho varios viajes.
 
 *Tercera regla, al fondo:*
 
@@ -697,7 +697,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¿Y después?
 
-**ROOK:** Después no hay más regla.
+**ROOK:** Después se acaba la regla.
 
 **MIRI:** Quizás ya no la necesitaron. Quizás ascendieron ese día.
 
@@ -725,7 +725,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Eso no lo pintan en los murales.
 
-**MIRI:** Habría otras estaciones. Otras ciudades. Esto es un solo papel.
+**MIRI:** Seguro había otras estaciones. Otras ciudades. Esto es un solo papel.
 
 **ROOK:** Puede ser.
 
@@ -733,7 +733,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Así cómo?
 
-**MIRI:** Como quien tapa a alguien con una manta.
+**MIRI:** Como si me taparas con una manta.
 
 ### C1-02F · Túnel de hilos
 
@@ -747,7 +747,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Un morral de correo. Todavía está tibio.
 
-**MIRI:** Entonces su dueño también.
+**MIRI:** Entonces su dueño no puede estar lejos.
 
 **ROOK:** Apuremos el paso.
 
@@ -778,7 +778,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 - ▸ «No te puedo prometer nada.»
   - **PIP:** Ya. Es la primera respuesta honesta que me dan.
 
-**PIP:** Toma, mi punzón de correo. Abre buzones, candados y cabezas duras. Se usa cayendo.
+**PIP:** Toma, mi punzón de correo. Abre buzones, candados y cabezas duras. Se usa dejándote caer.
 
 **PIP:** Se me cayeron tres cartas huyendo de ella. Si las ves, son mías. Bueno, de alguien.
 
@@ -820,11 +820,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **GRABACIÓN:** «Subí con los primeros. Arriba no hay nada todavía, pero dicen que ya viene. Volví por mi hermana. La puerta solo abre para los que suben.»
 
-**MIRI:** No dice que no llegaran.
+**MIRI:** Eso no quiere decir que no hayan llegado.
 
 **ROOK:** No.
 
-**MIRI:** Dice que esperaban. Uno puede esperar, y que algo llegue.
+**MIRI:** Dice que estaban esperando. A veces uno espera y al final sí llega algo.
 
 **ROOK:** Miri.
 
@@ -835,11 +835,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 - ▸ «Dejaron gente abajo.»
   - **MIRI:** Ya sé. Sé restar, Rook.
 
-**MIRI:** Dame un momento. Después seguimos con el agua. Esa sí sé de dónde sale.
+**MIRI:** Dame un momento. Después seguimos con lo del agua. Ahí por lo menos sé qué estoy buscando.
 
 *Si se examina el altar:*
 
-**ROOK:** Farolitos. Alguien los repone cada semana.
+**ROOK:** Farolitos. Alguien los cambia cada semana.
 
 ### C1-04 · Salón de los medidores
 
@@ -853,7 +853,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Ollas. Relojes. ¿Embargó una cuna?
 
-**ROOK:** Embarga todo lo que se deja cargar.
+**ROOK:** Embarga todo lo que pueda cargar.
 
 **MIRI:** Cada cosa tiene un número de casa.
 
@@ -873,7 +873,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Un salón hecho de medidores de agua robados.*
 
-**RATTIGAN:** Peaje. Todo lo que pasa por abajo es mío.
+**RATTIGAN:** Peaje. Todo lo que pasa por aquí abajo es mío.
 
 **ROOK:** ¿El agua también?
 
@@ -881,7 +881,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¿Quién?
 
-**RATTIGAN:** Gente de tiza y buenos modales. No preguntan. No regatean.
+**RATTIGAN:** Gente de buenos modales, con las manos llenas de tiza. No preguntan. No regatean.
 
 **RATTIGAN:** Y hoy pagan el triple por una lince viva. ¿Tú sabes cuánto es el triple?
 
@@ -901,7 +901,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Se acabó. Abre las válvulas.
 
-**RATTIGAN:** ¿Creen que la máquina es el rey? ¡Yo nací en estas tuberías!
+**RATTIGAN:** ¿Creen que el rey era la máquina? ¡Yo nací en estas tuberías!
 
 *Al vencerlo:*
 
@@ -911,17 +911,17 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **RATTIGAN:** A los complejos. A los ocho. Tienen sed, niña. Más que tu pueblo.
 
-**RATTIGAN:** Cuando yo llegué, este túnel iba lleno hasta el techo. Ahora robo lo que queda en el fondo.
+**RATTIGAN:** Cuando yo llegué, este túnel estaba lleno de agua hasta el techo. Ahora robo lo que queda en el fondo.
 
 **ROOK:** ¿Has oído las voces de la estación?
 
 **RATTIGAN:** Todas las noches. Piden agua. Por eso puse mi salón lejos.
 
-**RATTIGAN:** El predicador dice que ascendieron. Yo digo que nadie deja tantos baldes si sabe adónde va.
+**RATTIGAN:** El predicador dice que ascendieron. Yo digo que nadie abandona tantos baldes si se va a un lugar mejor.
 
 **ROOK:** Abre las válvulas.
 
-**RATTIGAN:** Ya están abiertas. Eso es todo lo que hay. Llévate las garras: total, ya no queda nada que trepar.
+**RATTIGAN:** Ya están abiertas. Esa es toda el agua que hay. Llévate mis garras de trepar. Total, aquí ya no queda nada que robar.
 
 > **Nueva habilidad: Agarre de muro.**
 
@@ -933,15 +933,15 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Un observatorio humano sepultado hasta la cúpula. Barnaby espera con una lámpara.*
 
-**BARNABY:** Vi caer medio andén y pensé: Rook.
+**BARNABY:** Vi caer medio andén y pensé: esto es cosa de Rook.
 
 **MIRI:** ¿Qué es este lugar?
 
-**BARNABY:** Un sitio para mirar estrellas. Cuando había.
+**BARNABY:** Un lugar para mirar las estrellas. Cuando todavía se veían.
 
 **ECO:** Observatorio. Último registro: «Ya no queda nada que mirar. Miramos igual».
 
-**BARNABY:** Aquí cabe quien haga falta. Nadie de arriba sabe que existe.
+**BARNABY:** Aquí cabe cualquiera que lo necesite. Nadie de arriba sabe que este lugar existe.
 
 **MIRI:** Hay una radio. ¡Funciona! Bueno… va a funcionar. Me quedo, solo por esta noche.
 
@@ -953,12 +953,12 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Noche. Miri descifra el último anexo junto a la radio.*
 
-**MIRI:** Terminé el último anexo. Pensé que mi padre no sabía cuánto daño hacía. Aquí dice que alguien sí.
+**MIRI:** Terminé de descifrar los informes. Yo creía que nadie en mi casa sabía cuánto daño hacen las fábricas. Alguien sí lo sabe.
 
 **MIRI:** Hay dos versiones del informe. La que él firmó… y esta.
 
-- ▸ «Entonces no lo sabe.» **[Vínculo +3]**
-  - **MIRI:** O no quiso preguntar. No sé cuál es peor.
+- ▸ «Entonces tu padre no lo sabe.» **[Vínculo +3]**
+  - **MIRI:** O no quiso preguntar. No sé qué es peor.
 - ▸ «Lo firmó igual.»
   - **MIRI:** Sí. Lo firmó igual.
 
@@ -974,7 +974,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Un rato después. Miri tiene una hoja llena de tachones. Barnaby escucha desde la escalera.*
 
-**MIRI:** Hice una lista. Teoría A: ascendieron todos, y nosotros vimos una mala semana.
+**MIRI:** Hice una lista. Teoría A: ascendieron todos, y lo que vimos fue solo una mala semana.
 
 **MIRI:** Teoría B: ascendieron doscientos doce.
 
@@ -982,9 +982,9 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** La C no la escribo. Todavía no.
 
-**BARNABY:** Hay preguntas que llevan mucho tiempo bien cerradas, niña.
+**BARNABY:** Hay puertas que llevan mucho tiempo cerradas, niña. Y están bien así.
 
-**MIRI:** Eso mismo dijo mi padre. Y cerró con llave.
+**MIRI:** Eso mismo dijo mi padre. Y me encerró con llave.
 
 **BARNABY:** …Voy a calentar agua.
 
@@ -994,11 +994,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *El Conducto alto sale por el Pozo seco.*
 
-**ROOK:** El Pozo seco. Así que aquí terminaba.
+**ROOK:** El Pozo seco. Así que el túnel salía aquí.
 
 *La Plaza, sin agua y con la mitad de los faroles apagados.*
 
-**ROOK:** La fuente está seca. Lo hicieron.
+**ROOK:** La fuente está seca. Al final cerraron el agua.
 
 **VECINA:** Cortaron todo. Dicen que alguien secuestró a la heredera y rompió las bombas.
 
@@ -1006,7 +1006,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **VIAJERA:** Así empezó en Puerto Salvia. Primero el agua. Después los soldados.
 
-**OLMO:** La fe también se riega, criatura. Hoy me cuesta.
+**OLMO:** La fe también necesita agua, criatura. Hoy me cuesta encontrarla.
 
 **LÍA:** Mi abuela me dio su vaso. *cof* Dice que no tiene sed.
 
@@ -1020,7 +1020,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Alguien tiene que leer el manual. Vuelve de una pieza.
 
-**MIRI:** Con las garras puedes volver a sitios donde antes no llegabas. Yo miraría el Tragadero.
+**MIRI:** Con las garras puedes volver a lugares donde antes no llegabas. Yo empezaría por el Tragadero.
 
 **BARNABY:** El conducto de afuera sube hasta mi pozo. Con esas garras, llegas a la plaza en un suspiro.
 
@@ -1028,7 +1028,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **PIP:** Cartas para todos y ninguna de Nela. Mañana pregunto más fuerte.
 
-**ROOK:** Apunta a una estrella que ya no se ve.
+**ROOK:** El telescopio apunta a una estrella que ya no se ve.
 
 **ROOK:** Ocho alfileres, uno por complejo. Crisol, Bombas, Caída Verde, Pozo Negro.
 
@@ -1060,9 +1060,9 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **TULA:** Tú no lo oyes. Yo sí.
 
-**TULA:** Le pegas a esa llave como quien pide permiso. Mi marido era herrero. Mira: así.
+**TULA:** Golpeas con esa llave como si pidieras permiso. Mi marido era herrero. Mira: así.
 
-*Después:* **TULA:** Duermo mejor. Dicen que roncar es de la edad. Mentira: es de la paz.
+*Después:* **TULA:** Duermo mejor. Dicen que ronco por vieja. Mentira: ronco porque duermo tranquila.
 
 **Plaga en las tuberías**
 
@@ -1188,7 +1188,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Y el tuyo?
 
-**MIRI:** Linterna. Presta atención.
+**MIRI:** Linterna. Te lo acabo de decir.
 
 **ROOK:** Son cuarenta pasos, Miri. Te estoy viendo por la ventana.
 
@@ -1212,7 +1212,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Y nadie se quemó.
 
-**MIRI:** Es… una luz buena. Supongo. Nunca lo pregunté así.
+**MIRI:** Sería… una luz buena. Supongo. Nunca lo había pensado así.
 
 ### C2-heat · Sombra
 
@@ -1234,7 +1234,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Carpas alrededor de un pozo tapado. Huele a pan duro y a polvo.*
 
-**SERA:** Paz a quien camina. Pasa a la sombra antes de hablar.
+**SERA:** Paz a quien camina. Primero pasa a la sombra. Después hablamos.
 
 **ROOK:** ¿Este camino llega a Crisol?
 
@@ -1246,7 +1246,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **DUNIA:** Once carros, Sera. Once. Mi hermano iba en el primero.
 
-**SERA:** El camino corto está cortado. Queda el Mar de Vidrio, hacia el oeste. Los nuestros van a rezar al muro y vuelven. Casi siempre.
+**SERA:** El camino directo está cortado. Queda el Mar de Vidrio, hacia el oeste. Los peregrinos van a rezar al muro y vuelven. Casi siempre.
 
 **ROOK:** ¿Y más allá del muro?
 
@@ -1270,21 +1270,21 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Sí.
 
-**SERA:** Mi maestra decía que lloraba de alegría. Yo lo repito. Me sale cada vez más bajo.
+**SERA:** Mi maestra decía que lloraba de alegría. Yo repito lo mismo, pero cada vez en voz más baja.
 
 ### C2-dunia-1 · Dunia
 
-**DUNIA:** ¿Vas al oeste? Hay algo en la ruta que lleva nuestra marca y no lleva a nadie.
+**DUNIA:** ¿Vas al oeste? En la ruta anda algo con la marca de nuestra caravana, pero sin nadie adentro.
 
 **ROOK:** ¿Un carro?
 
-**DUNIA:** Un tren entero. Pasa de noche. La primera vez corrí a saludar.
+**DUNIA:** El tren entero. Pasa de noche. La primera vez corrí a saludar.
 
-**DUNIA:** Y ten cuidado con las colas de vidrio. Si bajas diez, los míos vuelven a dormir.
+**DUNIA:** Y cuidado con los escorpiones de vidrio. Si acabas con diez, mi gente va a poder dormir.
 
 ### C2-dunia-2 · Dunia, otra vez
 
-**DUNIA:** Las colas de vidrio no se ven quietas. Mira el suelo, no el horizonte.
+**DUNIA:** Los escorpiones casi no se ven cuando están quietos. Mira el suelo, no el horizonte.
 
 ### C2-dunia-hunt · Diez colas
 
@@ -1292,7 +1292,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** La agarro bien.
 
-**DUNIA:** La agarras como quien no espera visita.
+**DUNIA:** La agarras como si fueras a arreglar una silla.
 
 ### C2-dunia-3 · Dunia, después del tren
 
@@ -1302,15 +1302,15 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** No. Hacía tiempo que no.
 
-**DUNIA:** Entonces iba buscándolos. Como yo.
+**DUNIA:** Entonces los andaba buscando. Igual que yo.
 
 **ROOK:** Encontré esto.
 
-**DUNIA:** La insignia de Teo. Se la bordé torcida y nunca se la quiso cambiar… Había tres guías. Si ves las otras dos, tráemelas.
+**DUNIA:** La insignia de Teo, mi hermano. La bordé torcida y nunca quiso que se la arreglara… Había tres guías. Si ves las otras dos, tráemelas.
 
 ### C2-dunia-4 · Dunia, al final
 
-**DUNIA:** Los carros estaban enteros, dices. Nadie deja un carro entero. No si le queda tiempo.
+**DUNIA:** Dices que los carros estaban enteros. Nadie abandona un carro entero, a menos que tenga que salir corriendo.
 
 ### C2-bruno-1 · Bruno
 
@@ -1324,7 +1324,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### C2-bruno-2 · Bruno, otra vez
 
-**BRUNO:** Tres lonas y cabemos todos. Los carros viejos siempre traen.
+**BRUNO:** Con tres lonas cabemos todos. Los carros viejos siempre traen alguna.
 
 ### C2-bruno-done · Sombra para diez
 
@@ -1332,11 +1332,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Seguro que quieres ir a Crisol?
 
-**BRUNO:** Tengo dos hijos. No es una pregunta de querer.
+**BRUNO:** Tengo dos hijos. Lo que yo quiera no importa mucho.
 
 ### C2-bruno-3 · Bruno, a la sombra
 
-**BRUNO:** Mi señora dice que las fábricas se comen a la gente. Yo digo que primero le dan sopa.
+**BRUNO:** Mi esposa dice que las fábricas se comen a la gente. Yo le digo que por lo menos primero le dan sopa.
 
 ### C2-pilgrims · Peregrinos del Parador
 
@@ -1348,17 +1348,17 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### C2-cellar · Cisterna
 
-**ROOK:** La marca dice «lleno». Está seca.
+**ROOK:** El medidor marca «lleno», pero está seca.
 
 **ECO:** Sensor de nivel: funcional. Alguien lo desconectó desde adentro.
 
 **ROOK:** ¿Para qué?
 
-**ECO:** Para que nadie viniera a buscar más. O para que nadie dejara de venir. No tengo suficientes datos.
+**ECO:** Quizás para que nadie supiera que se había vaciado. No tengo suficientes datos.
 
 ### C2-north · Camino del norte
 
-**ROOK:** El camino del norte. Aire caliente y nada donde pisar.
+**ROOK:** El camino del norte. Hay aire caliente, pero nada donde pisar.
 
 ### C2-north-2 · Camino del norte, con el Manto
 
@@ -1417,15 +1417,15 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Bueno. Con los brazos arriba se saluda. Se celebra.
 
-**ROOK:** También se para algo que cae.
+**ROOK:** También te proteges de algo que cae.
 
 *La radio queda en silencio un momento.*
 
-**MIRI:** Voy a anotar las dos.
+**MIRI:** Voy a anotar las dos cosas.
 
 ### C2-pilgrim-2 · La peregrina del muro
 
-**PEREGRINA:** Hay treinta y cuatro huellas. Ninguna de pájaro. Siempre me pareció raro.
+**PEREGRINA:** Hay treinta y cuatro huellas. Siempre me pregunté por qué tan pocas, si subieron todos.
 
 > **Reliquia Hacedora: Placa de advertencia.** *«Zona cerrada. Si puede leer esto, ya está demasiado cerca.»*
 
@@ -1469,7 +1469,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Lo escuchan dos veces más.*
 
-**MIRI:** Suena como quien no ha dormido.
+**MIRI:** Suena como alguien que no ha dormido.
 
 ### C2-caravan · Sin conductor
 
@@ -1487,7 +1487,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *La máquina se detiene con un suspiro de vapor.*
 
-**ECO:** Registro de viajes: ida, mil cuatrocientas once. Vuelta, ninguna.
+**ECO:** Viajes de ida: mil cuatrocientos once. Viajes de vuelta: ninguno.
 
 **ROOK:** Ya está. Llegaste.
 
@@ -1499,7 +1499,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Mantos colgados al viento. Muchos llevan años ahí.*
 
-**ROOK:** Son de los que siguieron de largo.
+**ROOK:** Son de la gente que pasó por aquí antes.
 
 **ECO:** Hay un letrero: «Toma uno. Deja algo tuyo. Devuélvelo si puedes».
 
@@ -1509,7 +1509,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ECO:** Es la tuerca que guarda desde el primer día.
 
-**ROOK:** …Es para que se note que voy a volver.
+**ROOK:** …Por eso. Así me acuerdo de volver.
 
 ### C2-names · Los que siguieron
 
@@ -1523,19 +1523,19 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **SERA:** Un manto del santuario. Hacía dos años que no veía bajar uno.
 
-**DUNIA:** El suelo no tembló anoche. Fue la primera vez.
+**DUNIA:** Anoche no pasó el tren. Es la primera vez en meses.
 
-**ROOK:** El tren está quieto. Pero lo otro sigue abajo. Lo oí.
+**ROOK:** El tren ya se detuvo. Pero hay algo más, y sigue ahí abajo. Lo oí.
 
-**SERA:** ¿Lo otro?
+**SERA:** ¿Algo más?
 
 **ROOK:** Lo que rompió el vidrio.
 
 *Sera mira hacia el norte, donde algo brilla.*
 
-**SERA:** Del norte llega un brillo cada tarde. Decimos que es una bendición. Nadie ha ido a preguntar.
+**SERA:** Del norte llega un brillo cada tarde. Decimos que es una bendición. Nadie ha ido a mirar.
 
-**MIRI:** Rook, los espejos están en un plano que yo conozco. Tiene el sello de mi familia.
+**MIRI:** Rook, eso que brilla son espejos. Los vi en un plano con el sello de mi familia.
 
 **MIRI:** No te muevas de ahí. Voy yo.
 
@@ -1577,11 +1577,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Es el sombrero de Barnaby.
 
-**MIRI:** Es un préstamo que él todavía no conoce.
+**MIRI:** Me lo prestó. Todavía no lo sabe.
 
 **DUNIA:** ¿Esta es la de la radio?
 
-**MIRI:** Linterna, mucho gusto.
+**MIRI:** Soy Linterna. Mucho gusto.
 
 **ROOK:** Se llama Miri.
 
@@ -1619,7 +1619,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Cuánto aguantas?
 
-**MIRI:** Lo que tarde en cansarme el brazo. No pares a mirar cosas.
+**MIRI:** Hasta que se me canse el brazo. Así que no te detengas a mirar cosas.
 
 ### C2-relay-2 · Del otro lado
 
@@ -1629,7 +1629,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Casi me aplasta la puerta.
 
-**MIRI:** Casi. Es la parte buena de «casi».
+**MIRI:** Casi. «Casi» es mi palabra favorita.
 
 ### C2-control · El sello
 
@@ -1637,11 +1637,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** Ese sello es de Vantorre.
 
-**ROOK:** ¿De ahora?
+**ROOK:** ¿Es reciente?
 
 **MIRI:** De hace nueve años. «Terreno sin valor. Retirar de los mapas públicos.»
 
-**ROOK:** No parece que no valga nada.
+**ROOK:** A mí no me parece un terreno sin valor.
 
 **MIRI:** Yo tenía diez años. Ese verano mi padre me enseñó a leer mapas. Me decía que un mapa nunca miente.
 
@@ -1662,7 +1662,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Ahora no hay.
 
-**MIRI:** …Aves, a lo mejor. Las aves se estrellan contra los paneles.
+**MIRI:** …Pájaros, a lo mejor. Para que no se estrellaran contra los paneles.
 
 ### C2-master · El Espejista Mayor
 
@@ -1698,11 +1698,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Vas a estar bien?
 
-**MIRI:** Es raro que lo preguntes tú.
+**MIRI:** Qué raro que tú me preguntes eso.
 
 *Le deja el sombrero puesto a Rook. Dura tres segundos. Se lo vuelve a llevar.*
 
-**MIRI:** Es un préstamo.
+**MIRI:** Es prestado.
 
 ### C2-trench-1 · La Zanja
 
@@ -1744,7 +1744,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Lo conocías?
 
-**ECO:** No lo recuerdo. Eso no responde su pregunta.
+**ECO:** No lo recuerdo. Quizás debería.
 
 *Eco toca el cable. Por un instante, el túnel está lleno de gente.*
 
@@ -1758,7 +1758,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### C2-recall-2 · Se puede pisar
 
-**ECO:** Curioso. Lo que muestro sostiene peso. No lo pondré en el informe.
+**ECO:** Curioso. Lo que muestro sostiene peso. No tengo una explicación.
 
 ### C2-memory-3 · Lista de abordaje
 
@@ -1780,7 +1780,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Esta puerta solo se abre desde adentro.
 
-**ECO:** La Chispa atraviesa el muro. La cortesía, no.
+**ECO:** Mi Chispa puede atravesar el muro y abrirla desde aquí.
 
 ### C2-doors-2 · Las marcas
 
@@ -1814,7 +1814,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** No sabes si llegaron.
 
-**ECO:** No. Creo que por primera vez entiendo para qué sirve no decirlo.
+**ECO:** No. Creo que por primera vez entiendo para qué sirve una mentira.
 
 ### C2-order · Mantener posición
 
@@ -1832,7 +1832,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ECO:** Protegía la orden.
 
-**MIRI:** ¿Contra quién construyes algo así?
+**MIRI:** ¿De quién te defiendes con algo así?
 
 **ROOK:** Ladrones, quizás. Gente que quería entrar.
 
@@ -1884,7 +1884,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¿Cuánta?
 
-**ROOK:** Toda.
+**ROOK:** Toda la que quieras.
 
 ### C2-well · La tubería
 
@@ -1902,7 +1902,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Las dos radios quedan en silencio.*
 
-**MIRI:** Alguien sabe usar las llaves de los Hacedores. Alguien de ahora.
+**MIRI:** Entonces alguien de ahora sabe engañar a las máquinas de los Hacedores.
 
 **ROOK:** Vuelvo. Hay que contarlo en el Parador.
 
@@ -1934,7 +1934,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Se va a revisar una bomba que no está rota.*
 
-**ROOK:** Empecemos por la Fundición.
+**ROOK:** Esa tubería va directo a Crisol. Empecemos por ahí.
 
 ### C2-06 · Informe a Varro
 
@@ -1976,7 +1976,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** Y ella mira hacia acá.
 
-**ROOK:** No estaba llorando.
+**ROOK:** No lloraba de alegría.
 
 **ECO:** ¿Debo guardar esto?
 
@@ -2013,7 +2013,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### C2-water-1 · El Parador, con agua
 
-**SERA:** Los niños no paran de beber. Les duele la barriga y siguen bebiendo.
+**SERA:** Los niños no paran de beber. Les duele el estómago y siguen bebiendo.
 
 ### C2-water-2 · Dunia, con agua
 
@@ -2039,7 +2039,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **ROOK:** ¿Es bueno?
 
-**TULA:** Hoy sí. Mira, te enseño algo: si tiras contra lo que brilla, vuelve. Mi padre cazaba ratas así.
+**TULA:** Hoy sí. Mira, te enseño algo: con el ángulo justo, un disparo rebota en la pared. Mi padre cazaba ratas así.
 
 ### C2-tula-mirror-3 · Tula, después
 
@@ -2061,7 +2061,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### C2-bread-3 · Se equivocaron de puerta
 
-**ROOK:** Creo que esto es de otra casa.
+**ROOK:** Creo que este pan era para otra casa. Quédatelo.
 
 **VECINA:** …Sí. Debe ser un error.
 
@@ -2123,11 +2123,11 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **ROOK:** ¿Y los guardias?
 
-**BRUNO:** ¿Qué guardias? La puerta está abierta. Los que sobran son los que quieren entrar.
+**BRUNO:** ¿Qué guardias? La puerta está abierta. Aquí nadie se escapa: sobra gente que quiere entrar.
 
-**MIRI:** Rook, tengo los planos de la obra. Los de mi casa. No sé si siguen sirviendo.
+**MIRI:** Rook, tengo los planos que saqué de mi casa. Son viejos. Dicen que a tu derecha hay un jardín.
 
-**ROOK:** Se nota. Aquí dice «jardín».
+**ROOK:** A mi derecha hay una montaña de escoria.
 
 **MIRI:** …Había un jardín.
 
@@ -2141,7 +2141,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **ROOK:** ¿Un barco? El mar queda a dos semanas.
 
-**OBRERO:** Por eso pregunté. Me dijeron que preguntar no lleva extra.
+**OBRERO:** Eso mismo pregunté. Me dijeron que por preguntar no pagan extra.
 
 ### C2-ship-2 · Partes de barco, después
 
@@ -2171,7 +2171,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **ROOK:** No vengo por comida.
 
-**NADIA:** Entonces eres la primera persona. ¿Ves ese tablero? Cada raya es alguien que terminó su turno.
+**NADIA:** Entonces eres la primera persona que viene a otra cosa. ¿Ves ese tablero? Cada raya es alguien que terminó su turno.
 
 **NADIA:** Hay tres que no terminaron. Arriba los anotan de otra manera. Yo quiero anotarlos bien.
 
@@ -2189,7 +2189,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 *Los escribe en el tablero con letra grande. Los que comen dejan la cuchara.*
 
-**NADIA:** Ceferino cantaba mal. Todas las noches. Llevamos un año durmiendo peor.
+**NADIA:** Ceferino cantaba mal. Todas las noches. Desde que no está, dormimos peor.
 
 **ROOK:** ¿Cómo los anotaban arriba?
 
@@ -2203,7 +2203,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **BRUNO:** La sopa es agua con recuerdo de papa. Pero está caliente.
 
-**BRUNO:** Mi señora me hizo prometer que volvía el domingo. Aquí nadie sabe qué día es.
+**BRUNO:** Mi esposa me hizo prometer que volvía el domingo. Aquí nadie sabe qué día es.
 
 ### C2-bruno-6 · Bruno pregunta
 
@@ -2237,7 +2237,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 ### C2-first · El primer horno
 
-**ECO:** Temperatura superior a la recomendada para tener cuerpo.
+**ECO:** Temperatura superior a la recomendada para seres vivos.
 
 **ROOK:** Sube y baja.
 
@@ -2307,17 +2307,17 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 *Un puente sobre el vacío. Un jabalí enorme espera sentado en su martillo. Se pone de pie sin apuro.*
 
-**BRAKK:** Tres días mirándote desde la baranda. Pudiste romper cualquier cosa. Rompiste solo lo que mordía.
+**BRAKK:** Te vengo mirando desde la baranda. Pudiste romper cualquier cosa. Rompiste solo lo que te atacaba.
 
-**ROOK:** Pudiste avisar.
+**ROOK:** Podías dar la alarma.
 
 **BRAKK:** Quería saber a qué venías.
 
-**ROOK:** A apagarla.
+**ROOK:** A apagar la fábrica.
 
 **BRAKK:** Tengo doscientos obreros y un horno que no puede enfriarse.
 
-**ROOK:** Sácalos.
+**ROOK:** Sácalos de aquí.
 
 **BRAKK:** ¿Y mañana qué comen?
 
@@ -2335,11 +2335,11 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 *Brakk se apoya en el martillo. Respira. Después se sienta y empieza a desatarse las botas.*
 
-**BRAKK:** Pegas como quien no quiere.
+**BRAKK:** Golpeas como si no quisieras.
 
 **ROOK:** No quiero.
 
-**BRAKK:** Yo tampoco quería ser capataz. Pero si no era yo, ponían a uno que no los contara.
+**BRAKK:** Yo tampoco quería ser capataz. Pero si no aceptaba, iban a poner a alguien que no los contara al salir.
 
 **BRAKK:** Toma. Son para trabajar en altura. Te van a hacer falta: la Torre se sube por fuera.
 
@@ -2365,7 +2365,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **MIRI:** ¿Cómo se ve?
 
-**ROOK:** Chico. Con luz.
+**ROOK:** Pequeño. Pero con luz.
 
 ### C2-archive · El archivo
 
@@ -2375,7 +2375,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **MIRI:** ¿Qué cosa?
 
-**ROOK:** Nada. Ni las prensas. Hicieron la pared gruesa.
+**ROOK:** La fábrica. Ni una prensa. Hicieron las paredes gruesas a propósito.
 
 **MIRI:** Busca informes. Mi padre recibe un resumen por mes. Quiero ver qué quedó fuera del resumen.
 
@@ -2450,7 +2450,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **ROOK:** Ya no hay fábrica que defender. Baja conmigo.
 
-**OSSIA:** Yo no pierdo. No tengo una columna para eso.
+**OSSIA:** Yo no pierdo. En mis libros no hay una columna para eso.
 
 ### C2-12-end · La factura
 
@@ -2462,7 +2462,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **OSSIA:** …No. Yo tampoco.
 
-**OSSIA:** En el cajón hay una factura. Bombas Anegadas. Lleve también eso que cuelga: lo usábamos para abrir los hornos trabados.
+**OSSIA:** En el cajón hay una factura de Bombas Anegadas. Y llévese lo que cuelga en la pared: con eso abríamos los hornos trabados.
 
 **ROOK:** ¿No vienes?
 
@@ -2494,7 +2494,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **OBRERO:** Te estoy preguntando. ¿Dónde cobro?
 
-**NADIA:** Basta. Esa pregunta es para arriba, no para acá.
+**NADIA:** Basta. Eso pregúntaselo a los Vantorre.
 
 *Brakk, descalzo, reparte mantas. Pasa junto a Rook y no dice nada.*
 
@@ -2532,9 +2532,9 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 *Nadie contesta. Rook deja la factura sobre la mesa.*
 
-**MIRI:** «Bombas Anegadas. Suministro continuo.» Crisol no tenía agua propia. Ninguna debe tener todo.
+**MIRI:** «Bombas Anegadas. Suministro continuo.» Crisol no tenía agua propia. Seguro que a las otras también les falta algo.
 
-**MIRI:** Dependen unas de otras. Como una fila.
+**MIRI:** Dependen unas de otras. Si una se detiene, las demás lo sienten.
 
 **ROOK:** Entonces ya sabemos quién sigue.
 
@@ -2563,13 +2563,13 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 ### C2-bruno-5 · Bruno, libre
 
-**BRUNO:** Era martes. Llegué tarde, pero llegué. Mis hijos ya vienen para acá.
+**BRUNO:** Resulta que era martes. Llegué tarde, pero llegué. Mi familia ya viene para acá.
 
 **BRUNO:** Aprendí a soldar en Crisol. ¿Sabes qué necesita soldadura? Un pozo con doscientas personas alrededor.
 
 ### C2-angry · Quien reclama
 
-**OBRERO:** Dicen que hiciste lo correcto. Será. Mi casa queda en la ciudad que se apagó.
+**OBRERO:** Dicen que hiciste lo correcto. Puede ser. Mi casa queda en la ciudad que se apagó.
 
 ### C2-numbers · Los números de Ossia
 
@@ -3347,7 +3347,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **[Vínculo alto]** *Miri baja apenas la bufanda de Rook, de espaldas a la cámara, y le besa la mejilla.*
 
-**MIRI:** Horrible consolando. Excelente en todo lo demás.
+**MIRI:** Horrible para consolar. Excelente en todo lo demás.
 
 *Afuera, el planeta entero enciende sus faroles. Fin.*
 

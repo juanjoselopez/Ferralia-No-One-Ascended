@@ -224,6 +224,8 @@ Entrada ─ Patio ─ Dormitorios ─ Primer horno ─ Válvulas ─ Fuelles ─
 
 ### 5.2 Bombas Anegadas
 
+*Plan detallado, por validar, en [CAPITULO_3.md](CAPITULO_3.md).*
+
 - **Se ve y se siente:** represas, compuertas y agua clara encerrada tras vidrio.
 - **Peligro y acertijo:** corrientes que arrastran; se cambia el nivel del agua de salas completas.
 - **Enemigos:** Anguila de cobre (electrifica el agua al tocarla), Buzo sin aire (abraza y no suelta), Tortuga válvula (solo vulnerable volteada), Medusa de presión (estalla en burbujas que sirven para subir).

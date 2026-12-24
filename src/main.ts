@@ -11,6 +11,7 @@ import { GameScene } from './scenes/game';
 import { CreditsScene, TitleScene } from './scenes/title';
 import { UiScene } from './scenes/ui';
 import { input } from './systems/input';
+import { mountDevMode } from './dev';
 import { mountTouchControls } from './ui/touch';
 
 class BootScene extends Phaser.Scene {
@@ -61,6 +62,7 @@ input.start();
 game.events.on(Phaser.Core.Events.PRE_STEP, () => input.poll());
 for (const gesture of ['keydown', 'pointerdown'] as const) addEventListener(gesture, () => audio.unlock());
 mountTouchControls();
+mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
 if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, input, rooms: ROOMS, quests: QUESTS } });
