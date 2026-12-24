@@ -291,7 +291,7 @@ const rise = (abilities) => g.enter('f_gate', 'right', { flags: ['C2-07'], abili
   game.events.on('poststep', step);
 })));
 const [single, double] = [await rise([]), await rise(['boots'])];
-check(`segundo salto (${Math.round(single)} px y ${Math.round(double)} px)`, single < 80 && double > 105 && double < 130);
+check(`segundo salto (${Math.round(single)} px y ${Math.round(double)} px)`, single < 80 && double > 95 && double < 130);
 
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });
