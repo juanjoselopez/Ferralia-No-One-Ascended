@@ -89,7 +89,8 @@ function perform([start, moves]) {
         if (state.has(b)) next();
       } else if (kind === 'spark') {
         set({ spark: frame % 50 < 10 });
-        if (state.has(a)) next();
+        // Una raíz tarda en consumirse; un nodo responde al instante.
+        if (state.has(a) && (!a.endsWith('root') || frame > 80)) next();
       }
     };
     game.events.on('poststep', step);

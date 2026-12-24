@@ -227,6 +227,56 @@ const broken = await g.page.evaluate(() => {
 });
 check(`imágenes y salidas de las salas ${broken}`, !broken.length);
 
+// Crisol: el metal avisa antes de subir, enfriado sostiene a Rook, y el segundo salto suma altura una sola vez.
+await g.enter('f_first', 'left', { flags: ['C2-first'], abilities: ['dash', 'spark'] });
+await g.wait(900);
+const metal = await g.page.evaluate(() => new Promise((resolve) => {
+  const { game } = window.ferralia;
+  const pool = game.scene.getScene('game').molten.pools[1];
+  let warned = 0;
+  let last = pool.surface;
+  const step = () => {
+    if (pool.warning) warned += game.loop.delta;
+    if (pool.surface < last - 0.5 && warned) {
+      game.events.off('poststep', step);
+      resolve(warned);
+    }
+    if (pool.surface > last) warned = 0;
+    last = pool.surface;
+  };
+  game.events.on('poststep', step);
+}));
+check(`el metal avisa ${Math.round(metal)} ms antes de subir`, metal > 700);
+const crust = await g.page.evaluate(() => {
+  const scene = window.ferralia.game.scene.getScene('game');
+  scene.molten.pools[0].cool();
+  scene.player.body.reset(19 * 16, 20 * 16);
+  return true;
+}) && (await g.wait(900), await g.page.evaluate(() => {
+  const { player } = window.ferralia.game.scene.getScene('game');
+  return player.grounded && Math.abs(player.y - 21 * 16) < 6;
+}));
+check('el metal frío sostiene a Rook', crust);
+const rise = (abilities) => g.enter('f_gate', 'right', { flags: ['C2-07'], abilities }).then(() => g.wait(1200)).then(() => g.page.evaluate(() => new Promise((resolve) => {
+  const { game, input } = window.ferralia;
+  const { player } = game.scene.getScene('game');
+  const floor = player.y;
+  let frame = 0;
+  let top = floor;
+  const step = () => {
+    frame++;
+    input.touch('jump', frame > 2 && frame % 26 > 2);
+    top = Math.min(top, player.y);
+    if (frame < 60) return;
+    game.events.off('poststep', step);
+    input.touch('jump', false);
+    resolve(floor - top);
+  };
+  game.events.on('poststep', step);
+})));
+const [single, double] = [await rise([]), await rise(['boots'])];
+check(`segundo salto (${Math.round(single)} px y ${Math.round(double)} px)`, single < 80 && double > 105 && double < 130);
+
 // Al morir aparece la pantalla de derrota y se puede volver.
 await g.enter('sink', 'left', { hp: 1, flags: ['P-01', 'P-01-mural'] });
 await g.wait(900);

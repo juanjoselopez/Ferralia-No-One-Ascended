@@ -143,6 +143,8 @@ export interface HintDef {
   /** Alcance horizontal en baldosas. */
   range: number;
   text: TextKey;
+  /** Deja de mostrarse tras este suceso. */
+  until?: string;
 }
 
 export interface RoomDef {

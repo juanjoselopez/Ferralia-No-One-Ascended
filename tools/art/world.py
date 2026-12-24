@@ -493,6 +493,10 @@ def backdrops() -> dict:
     crisol.flat([poly((140, 290), (146, 226), (250, 226), (258, 290)), poly((178, 230), (181, 172), (191, 172), (194, 230)), poly((206, 230), (209, 172), (219, 172), (222, 230)), poly((150, 228), (170, 208), (174, 228))], "#6E9EA4")
     for x in (158, 176, 200, 224, 240):
         crisol.dot(x, 246, "#F0A060", 3, 4)
+    # Tras la caída: sin humo ni luces, y una chimenea partida.
+    ruin = Canvas(BW, BH)
+    ruin.px = skyline(61, "#8AB8B8", 286, "dunes")
+    ruin.flat([poly((140, 290), (148, 250), (166, 236), (182, 246), (204, 230), (222, 252), (246, 240), (258, 290)), poly((178, 246), (181, 206), (187, 212), (191, 200), (194, 246)), poly((206, 246), (209, 232), (220, 226), (222, 246))], "#6E9EA4")
     # Campo de Espejos: hileras de paneles y la torre que recibe su luz.
     rows = Canvas(BW, BH)
     rows.px = haze(skyline(65, "#7AAAB0", 296, "dunes"), "#D8E4C8", 270)
@@ -516,7 +520,7 @@ def backdrops() -> dict:
         "trench/sky": trench, "trench/far": beams.px, "trench/near": skyline(67, "#18221E", 320, "dunes"),
         "forge/sky": forge, "forge/far": haze(skyline(71, "#5A2428", 232, "factory"), "#A8462C", 226), "forge/near": skyline(73, "#2A141C", 296, "pipes"),
         "office/sky": office, "office/far": haze(skyline(75, "#6A2E3C", 290, "factory"), "#B0523E", 262), "office/near": window.px,
-        "glass/sky": glass, "glass/far": haze(crisol.px, "#D8E4C8", 262), "glass/near": haze(skyline(63, "#5C949C", 312, "dunes"), "#A8CCC0", 300),
+        "glass/sky": glass, "glass/far": haze(crisol.px, "#D8E4C8", 262), "glassfallen/far": haze(ruin.px, "#D8E4C8", 262), "glass/near": haze(skyline(63, "#5C949C", 312, "dunes"), "#A8CCC0", 300),
         "sewer/sky": sewer, "sewer/far": haze(skyline(51, "#1E3432", 230, "pipes"), "#26443A", 220), "sewer/near": skyline(53, "#142422", 300, "pipes"),
         "dome/sky": dome, "dome/far": ribs.px, "dome/near": skyline(57, "#1E1C38", 352, "dunes"),
         "dump/sky": dump, "dump/far": haze(skyline(4, "#8A4258", 262, "factory"), "#C8684E", 240), "dump/near": skyline(8, "#5A2E48", 304, "dunes"),

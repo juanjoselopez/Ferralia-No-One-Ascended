@@ -384,7 +384,8 @@ export function installBot({ immortal }) {
     press('shoot', false);
 
     // Si la sala está cerrada, sale a buscar a quien falte.
-    const target = (scene.locked || frame - anchor.frame > 240) && combat.enemies.find((enemy) => enemy.active && enemy.kind !== 'anvil');
+    const ambush = ['f_press', 't_hall'].includes(room.def.id) && frame - anchor.frame > 240;
+    const target = (scene.locked || ambush) && combat.enemies.find((enemy) => enemy.active && enemy.kind !== 'anvil');
     if (target) return walk(Math.sign(target.x - player.x));
 
     walk(way);

@@ -9,11 +9,10 @@ import { MOLTEN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { PoolDef } from '../core/types';
+import { COLD_FLAG } from '../core/world';
 import type { GameScene } from '../scenes/game';
 import { platformStrip } from '../story/fixtures';
 
-/** Suceso tras el cual ya no hay metal líquido en Crisol. */
-export const COLD_FLAG = 'crisol.fallen';
 const HOT = { body: 0xb8381c, top: 0xffc94a, glow: 0xf0702a } as const;
 const COLD = { body: 0x4a4658, top: 0x8a94a8, glow: 0x5a5a70 } as const;
 
@@ -88,7 +87,9 @@ export class Pool {
 
   private place(): void {
     this.crust.forEach((piece, i) => {
-      piece.setVisible(this.cold).setPosition((this.def.x + i * 3) * TILE, Math.round(this.surface) - 1).refreshBody();
+      // Bajo un suelo macizo la costra no se ve.
+      const buried = this.game.room.isSolid((this.def.x + i * 3 + 1) * TILE, this.surface + 4);
+      piece.setVisible(this.cold && !buried).setPosition((this.def.x + i * 3) * TILE, Math.round(this.surface) - 1).refreshBody();
       piece.body.enable = this.cold;
     });
   }

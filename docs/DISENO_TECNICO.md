@@ -215,6 +215,8 @@ tests/               Jugador automático, reglas y secretos
 docs/                Esta documentación
 ```
 
+**Cambios del mundo.** Cuando un suceso altera cómo se ve una zona entera (Crisol apagada, el horizonte sin humo), se declara en `src/core/world.ts`. Las salas no se duplican.
+
 ### Cómo agregar contenido
 
 - **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Secretos, agua, boyas y compuertas de Chispa también son datos. Si ocurre algo en ella, se escribe en `src/story/`.

@@ -4,6 +4,7 @@ import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
 import type { RoomDef, Theme, TileRect } from '../core/types';
+import { layerLook, propLook } from '../core/world';
 import type { Effects } from './effects';
 
 const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8 };
@@ -118,10 +119,13 @@ export class Room {
   private drawBackdrop(): void {
     const { backdrop } = this.def;
     const travelY = Math.max(0, this.heightPx - VIEW_H);
-    this.scene.add.image(0, 0, `${backdrop}-sky`).setOrigin(0).setScrollFactor(0).setDepth(DEPTH.backdrop);
+    const sky = layerLook(backdrop, 'sky');
+    this.scene.add.image(0, 0, sky.key).setTint(sky.tint ?? 0xffffff).setOrigin(0).setScrollFactor(0).setDepth(DEPTH.backdrop);
     [['far', 0.18], ['near', 0.42]].forEach(([name, factor], i) => {
+      const look = layerLook(backdrop, String(name));
       const strip = this.scene.add
-        .tileSprite(0, 0, VIEW_W, VIEW_H, `${backdrop}-${name}`)
+        .tileSprite(0, 0, VIEW_W, VIEW_H, look.key)
+        .setTint(look.tint ?? 0xffffff)
         .setOrigin(0)
         .setScrollFactor(0)
         .setDepth(DEPTH.backdrop + 1 + i);
@@ -136,7 +140,7 @@ export class Room {
   private drawProps(): void {
     for (const prop of this.def.props ?? []) {
       const image = this.scene.add
-        .image(Math.round(prop.x * TILE), Math.round(prop.y * TILE) + 1, ATLAS, prop.frame)
+        .image(Math.round(prop.x * TILE), Math.round(prop.y * TILE) + 1, ATLAS, propLook(prop.frame))
         .setOrigin(0.5, 1)
         .setFlipX(prop.flip ?? false)
         .setAlpha(prop.alpha ?? 1)
