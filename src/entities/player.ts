@@ -1,6 +1,6 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
-import { DEPTH } from '../config/display';
+import { DEPTH, TILE } from '../config/display';
 import { BOOTS, RECALL, ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
@@ -149,9 +149,17 @@ export class Player extends Actor {
         this.handleEco(dt);
       }
     }
+    if (this.hurtTime > -ROOK.reelMs) this.stayInside();
     this.applyFall();
     this.trackGround();
     this.animate();
+  }
+
+  /** Un golpe junto a una puerta no cambia de sala: el retroceso se detiene antes de la salida. */
+  private stayInside(): void {
+    const { x: speed } = this.body.velocity;
+    const edge = 1.5 * TILE + this.body.width;
+    if ((this.x < edge && speed < 0) || (this.x > this.game.room.widthPx - edge && speed > 0)) this.body.setVelocityX(0).setAccelerationX(0);
   }
 
   private countDown(dt: number): void {
@@ -345,6 +353,7 @@ export class Player extends Actor {
     this.onHurt?.();
     this.body.setAllowGravity(true);
     this.body.setVelocity(this.x < fromX ? -150 : 150, -190);
+    this.stayInside();
     this.game.fx.shake(6, 180);
     this.game.combat.hitStop(80);
     audio.sfx('hurt');

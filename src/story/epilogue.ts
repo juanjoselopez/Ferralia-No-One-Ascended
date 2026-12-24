@@ -45,10 +45,23 @@ function joinBeacons(game: GameScene): void {
   });
 }
 
+/** Las dos escenas del mapa ajeno: cuál está pendiente, si hay alguna. */
+const pending = () => ({ first: state.has('C2-15') && !state.has('C2-16') && !state.has('C3-01'), second: state.has('C3-13') && !state.has('C3-14') });
+
+/**
+ * Lleva a la escena del mapa a quien cerró el juego antes de verla,
+ * o guardó al final del capítulo 2 cuando todavía no existía.
+ */
+export function returnToPins(game: GameScene): boolean {
+  const { first, second } = pending();
+  if (!first && !second) return false;
+  game.travel({ room: 'study', spawn: 'start', by: 'fade' });
+  return true;
+}
+
 /** Un mapa como el de Miri, en otra habitación. La primera vez no se ve de quién es la mano. */
 export function pins(game: GameScene): boolean {
-  const first = state.has('C2-15') && !state.has('C2-16');
-  const second = state.has('C3-13') && !state.has('C3-14');
+  const { first, second } = pending();
   if (!first && !second) return false;
   const left = second ? 6 : 7;
   drawPins(game, left + 1);

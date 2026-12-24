@@ -10,7 +10,7 @@ import { BOSS_XP } from '../data/skills';
 import { Ines } from '../entities/bosses/ines';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
-import { afterRiver } from './epilogue';
+import { afterRiver, returnToPins } from './epilogue';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
 
@@ -86,7 +86,7 @@ const quay: Story = (game) => {
 
 const square: Story = (game) => {
   streetlights(game);
-  if (afterRiver(game)) return;
+  if (afterRiver(game) || returnToPins(game)) return;
   carryBucket(game);
   bucketStand(game);
   if (state.has('ines.dead') && !state.has('C3-05')) void photo(game);

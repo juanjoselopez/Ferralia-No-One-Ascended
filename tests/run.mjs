@@ -45,6 +45,9 @@ if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { 
 else await g.enter('dump', 'start');
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
+/** Pisar tantas veces la misma sala es dar vueltas; el Parador, la más transitada, se pisa seis. */
+const MAX_VISITS = 12;
+
 /** Detiene la prueba al llegar a una sala: --hasta=sala */
 const until = process.argv.find((arg) => arg.startsWith('--hasta='))?.slice(8);
 const seen = [];
@@ -61,7 +64,7 @@ while (!failure) {
     since = Date.now();
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
-  if (seen.length > ORDER.length + 24) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
+  if (seen.filter((room) => room === info.room).length > MAX_VISITS) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
   if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
 }
 if (failure) await g.shot(`atasco-${from ?? 'todo'}`);

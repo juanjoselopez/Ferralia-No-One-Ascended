@@ -228,6 +228,20 @@ const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
 const [plain, burst] = [await blast(0), await blast(400)];
 check(`Estallido alcanza a quien está al lado (${plain} y ${burst})`, plain[0] < 40 && plain[1] === 40 && burst[1] < 40);
 
+// Un golpe en la entrada empuja, pero no saca a Rook de la sala.
+await g.enter('g_doors', 'left', { flags: ['prologue.done', 'garm.dead', 'miri.base', 'C2-back'], abilities: ['dash', 'spark'] });
+await g.wait(600);
+for (let i = 0; i < 3; i++) {
+  await g.page.evaluate(() => {
+    const { player } = window.ferralia.game.scene.getScene('game');
+    player.invulnerable = 0;
+    player.hurt(0, player.x + 10);
+  });
+  await g.wait(700);
+}
+const shoved = await g.info();
+check(`un golpe junto a la puerta no cambia de sala (${shoved.room}, columna ${(shoved.x / 16).toFixed(1)})`, shoved.room === 'g_doors' && shoved.x < 48);
+
 // Cada paso de cada misión apunta a una sala real y a textos existentes.
 const quests = await g.page.evaluate(() => window.ferralia.quests.flatMap((quest) => quest.steps.filter((step) => !window.ferralia.rooms.has(step.room)).map((step) => `${quest.id}: ${step.room}`)));
 check(`misiones con salas válidas ${quests}`, !quests.length);

@@ -1,0 +1,70 @@
+/**
+ * Comprueba que nadie pierda su partida: un guardado hecho al final de un capítulo,
+ * también con una versión anterior del juego, sigue donde corresponde.
+ */
+import { openGame } from './browser.mjs';
+
+const g = await openGame();
+const failures = [];
+const check = (name, ok) => {
+  console.log(`${ok ? 'bien ' : 'FALLA'} · ${name}`);
+  if (!ok) failures.push(name);
+};
+
+/** Guardado tal como lo dejaba la versión del capítulo 2: sin chip ni nada del capítulo 3. */
+const CHAPTER_2 = {
+  version: 1,
+  checkpoint: { room: 'lantern', spawn: 'beacon' },
+  hp: 7,
+  maxHp: 7,
+  abilities: ['dash', 'spark', 'dive', 'grip', 'mantle', 'charge', 'recall', 'ricochet', 'ember', 'boots', 'lance'],
+  flags: ['prologue.done', 'garm.dead', 'alley.done', 'C1-06', 'C1-shrine', 'miri.base', 'ch1.done', 'C2-inn', 'C2-back', 'crisol.fallen', 'C2-13', 'C2-14', 'C2-15', 'ch2.done'],
+  visited: ['dump', 'plaza', 'u_gate', 'u_camp', 'lantern', 'g_inn', 'g_flats', 'f_dorm'],
+  pickups: ['gear.canyon', 'gear.chamber'],
+  xp: { wrench: 260, gauntlet: 190 },
+  kills: {},
+  bond: 48,
+  log: { rooms: {}, shots: 0, swings: 0 },
+};
+
+/** Escribe un guardado y elige «Continuar» en la portada. */
+async function resume(save) {
+  await g.page.evaluate((save) => localStorage.setItem('ferralia.save', JSON.stringify(save)), save);
+  await g.page.reload();
+  await g.page.waitForFunction(() => window.ferralia?.game.scene.isActive('title'), null, { timeout: 20_000 });
+  await g.wait(500);
+  await g.tap('Enter');
+  await g.wait(700);
+  await g.tap('Enter');
+  await g.wait(1500);
+}
+
+/** Avanza escenas hasta que se cumpla un hecho. */
+async function until(flag, seconds = 60) {
+  for (let i = 0; i < seconds * 4; i++) {
+    if ((await g.info()).flags.includes(flag)) return true;
+    await g.tap('Enter', 40);
+    await g.wait(150);
+  }
+  return false;
+}
+
+await resume(CHAPTER_2);
+check('un guardado del capítulo 2 muestra la escena que faltaba', await until('C2-16'));
+await g.wait(4500);
+await g.skipTalk();
+const back = await g.info();
+check(`y vuelve a la Linterna con la vida y el control de siempre (${back.room})`, back.room === 'lantern' && !back.frozen && back.hp === 7);
+
+const chapter3 = { ...CHAPTER_2, flags: [...CHAPTER_2.flags, 'C2-16', 'C3-01', 'C3-beacons'] };
+await resume({ ...CHAPTER_2, checkpoint: { room: 'g_inn', spawn: 'beacon' }, flags: [...CHAPTER_2.flags, 'C2-16'] });
+await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').player.body.reset(31 * 16, 22 * 16));
+check('en el Parador empieza el capítulo 3', await until('C3-01'));
+
+const ENDING = ['C3-lock', 'C3-siren', 'C3-quay', 'C3-ines-1', 'ines.dead', 'C3-05', 'gully.dead', 'corwen.dead', 'river.free', 'C3-11', 'C3-12', 'C3-13'];
+await resume({ ...chapter3, checkpoint: { room: 's_square', spawn: 'beacon' }, flags: [...chapter3.flags, ...ENDING] });
+check('quien cerró antes del final del capítulo 3 lo ve al volver', await until('ch3.done'));
+
+await g.browser.close();
+if (g.errors.length) console.error(g.errors);
+process.exit(failures.length || g.errors.length ? 1 : 0);

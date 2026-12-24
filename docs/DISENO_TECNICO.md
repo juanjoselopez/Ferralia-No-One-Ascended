@@ -303,7 +303,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

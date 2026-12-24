@@ -46,6 +46,8 @@ export const ROOK = {
   /** Uno de cada tantos disparos golpea doble. */
   heavyShotEvery: 4,
   hurtLockMs: 260,
+  /** Después del golpe, cuánto más se evita que el retroceso lo saque de la sala. */
+  reelMs: 220,
   invulnerableMs: 1000,
   startHp: 5,
 } as const;
