@@ -255,8 +255,19 @@ export function installBot({ immortal }) {
       if (same && same.i > follow.step) follow.step = same.i;
       else if (same && same.i < follow.step && up > 72 && same.i < follow.step - 1) follow.step = same.i;
     }
+    // Si el metal lo devolvió a la orilla, espera otra vez a que baje.
+    const [edgeX, , kind, index, level] = route[follow.step - 1] ?? [];
+    if (kind === 'metal' && level > 0 && player.grounded && Math.abs(player.x - edgeX * 16) < 40 && molten.pools[index].surface < level * 16) return void follow.step--;
+    // El destino está justo debajo de una plataforma: se deja caer.
+    if (player.grounded && up < -20 && Math.abs(dx) < 16 && room.isPlatform(player.x, player.y + 4)) {
+      walk(0);
+      press('down', true);
+      return pulse('jump', 10);
+    }
     walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
-    if (near && player.grounded) {
+    // Quien se cubre de frente no cae a golpes: tras un rato, sigue de largo.
+    follow.brawl = near ? (follow.brawl ?? 0) + 1 : 0;
+    if (near && player.grounded && follow.brawl % 300 < 180) {
       walk(Math.sign(near.x - player.x) !== player.facing ? Math.sign(near.x - player.x) : 0);
       return pulse('attack', 18);
     }
@@ -323,7 +334,7 @@ export function installBot({ immortal }) {
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
       // Quien está del otro lado de un muro no cuenta.
-      .filter((enemy) => enemy.active && enemy.kind !== 'anvil' && !(enemy.kind === 'sapper' && enemy.mode !== 'up') && !(player.grounded && enemy.grounded && room.isSolid(player.x + Math.sign(enemy.x - player.x) * 16, player.y - 20) && Math.abs(enemy.x - player.x) > 24) && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (['scorpion', 'roller', 'slag', 'bellows', 'welder'].includes(enemy.kind) ? 24 : 100))
+      .filter((enemy) => enemy.active && enemy.kind !== 'anvil' && !(enemy.kind === 'sapper' && enemy.mode !== 'up') && !(player.grounded && enemy.grounded && room.isSolid(player.x + Math.sign(enemy.x - player.x) * 16, player.y - 20) && Math.abs(enemy.x - player.x) > 24) && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (['scorpion', 'roller', 'slag', 'bellows', 'welder', 'sentry'].includes(enemy.kind) ? 24 : 100))
       .sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
 
     if (room.def.id === 'sink' && !state.has('sink.gate') && player.x > 49.6 * 16) {
