@@ -155,7 +155,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Tres misiones principales y ocho secundarias,** siete personajes con encargos y vecinos que cambian según lo que pase.
 - **Dibujos:** nuevo acabado con volumen para todos, con el original a un botón en Opciones.
 - **Repaso de lo anterior:** escenas nuevas en la Linterna, el Parador y Cogsend que preparan el capítulo 3; Faros en los Fuelles y las Prensas; secretos nuevos en salas antiguas; una plataforma más en las Esclusas para llegar a la salida de arriba.
-- **Corregido en todo el juego:** un golpe junto a una puerta ya no saca a Rook de la sala. Quien cerró el juego antes de una escena final la ve al volver, y los guardados del capítulo 2 siguen sirviendo.
+- **Corregido en todo el juego:** un golpe junto a una puerta ya no saca a Rook de la sala, y ningún enemigo aparece a menos de siete baldosas de la puerta por la que se entra. Quien cerró el juego antes de una escena final la ve al volver, y los guardados del capítulo 2 siguen sirviendo.
 - **Sin validar por una persona:** dificultad de los jefes, ritmo de las crecidas y el recorrido con el balde. El bot juega con vida infinita.
 
 ### 2026-12-24 · Guion revisado, modo desarrollador y plan del capítulo 3

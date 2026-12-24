@@ -228,6 +228,14 @@ const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
 const [plain, burst] = [await blast(0), await blast(400)];
 check(`Estallido alcanza a quien está al lado (${plain} y ${burst})`, plain[0] < 40 && plain[1] === 40 && burst[1] < 40);
 
+// Nadie espera pegado a la puerta: al entrar a las Vías por la izquierda, el escorpión de ese lado no está; por la derecha, sí.
+const scorpions = async (spawn) => {
+  await g.enter('g_tracks', spawn, { flags: ['prologue.done', 'miri.base', 'C2-inn'], abilities: ['dash', 'spark'] });
+  return g.page.evaluate(() => window.ferralia.game.scene.getScene('game').combat.enemies.length);
+};
+const [nearby, away] = [await scorpions('left'), await scorpions('right')];
+check(`la entrada queda libre de enemigos (${nearby} y ${away})`, nearby === away - 1);
+
 // Un golpe en la entrada empuja, pero no saca a Rook de la sala.
 await g.enter('g_doors', 'left', { flags: ['prologue.done', 'garm.dead', 'miri.base', 'C2-back'], abilities: ['dash', 'spark'] });
 await g.wait(600);

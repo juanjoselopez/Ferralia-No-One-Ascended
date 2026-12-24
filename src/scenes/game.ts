@@ -54,6 +54,8 @@ interface Zone {
 }
 
 /** Distancia que Rook camina solo al entrar a una sala. */
+/** Espacio libre de enemigos alrededor de la entrada, en baldosas. */
+const DOOR_CLEARANCE = { columns: 7, rows: 4 } as const;
 const WALK_IN_PX = 44;
 const LOOK_AHEAD_PX = 46;
 
@@ -133,7 +135,11 @@ export class GameScene extends Phaser.Scene {
     if (def.sun) this.sun = new Sun(this);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
-    for (const [kind, ex, ey] of def.enemies ?? []) if (lingers(kind)) this.spawn(kind, ex, ey);
+    for (const [kind, ex, ey] of def.enemies ?? []) {
+      // Nadie espera pegado a la puerta por la que entra Rook.
+      const atDoor = Math.abs(ex - x) < DOOR_CLEARANCE.columns && Math.abs(ey - y) < DOOR_CLEARANCE.rows;
+      if (lingers(kind) && !atDoor) this.spawn(kind, ex, ey);
+    }
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, this.room.widthPx, this.room.heightPx).setRoundPixels(true);
