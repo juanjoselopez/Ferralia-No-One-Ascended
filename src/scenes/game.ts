@@ -8,6 +8,7 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
+import { cleanWater, lingers } from '../core/world';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
 import type { Actor } from '../entities/actor';
@@ -20,16 +21,20 @@ import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildMachinery } from '../story/machinery';
+import { buildWaterworks } from '../story/waterworks';
 import { Combat } from '../systems/combat';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
+import { Mines } from '../systems/mines';
 import { Molten } from '../systems/molten';
 import { QuestTracker } from '../systems/progress';
 import { Optics } from '../systems/optics';
 import { RecallField } from '../systems/recall';
+import { addFlood, drawMud, type Flood } from '../systems/river';
 import { Room } from '../systems/room';
 import { Sun } from '../systems/sun';
+import { Water } from '../systems/water';
 import type { UiScene } from './ui';
 
 /** Cómo se cruza de una sala a otra. */
@@ -66,6 +71,11 @@ export class GameScene extends Phaser.Scene {
   optics?: Optics;
   /** Solo en salas con metal fundido. */
   molten?: Molten;
+  /** Solo donde hay agua limpia o cascadas. */
+  water?: Water;
+  /** Solo en el Cauce. */
+  flood?: Flood;
+  mines!: Mines;
   recall!: RecallField;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
@@ -104,9 +114,12 @@ export class GameScene extends Phaser.Scene {
     delete this.sun;
     delete this.optics;
     delete this.molten;
+    delete this.water;
+    delete this.flood;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
+    this.mines = new Mines(this);
     this.room = new Room(this, def, this.fx);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
@@ -120,7 +133,7 @@ export class GameScene extends Phaser.Scene {
     if (def.sun) this.sun = new Sun(this);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
-    for (const [kind, ex, ey] of def.enemies ?? []) this.spawn(kind, ex, ey);
+    for (const [kind, ex, ey] of def.enemies ?? []) if (lingers(kind)) this.spawn(kind, ex, ey);
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, this.room.widthPx, this.room.heightPx).setRoundPixels(true);
@@ -136,8 +149,14 @@ export class GameScene extends Phaser.Scene {
     const visiting = def.escort && state.has('C2-north-go') && !state.has('mirrors.done');
     if ((state.withMiri || visiting) && !def.cutscene) this.bringMiri();
     if (def.molten) this.molten = new Molten(this, def.molten);
+    const water = cleanWater(def);
+    if (water.length || def.falls) this.water = new Water(this, water, def.falls);
+    const flood = addFlood(this);
+    if (flood) this.flood = flood;
+    drawMud(this);
     buildFixtures(this);
     buildMachinery(this);
+    buildWaterworks(this);
     STORIES[def.id]?.(this);
   }
 
@@ -153,6 +172,9 @@ export class GameScene extends Phaser.Scene {
     this.sun?.tick(dt);
     this.optics?.tick(dt);
     this.molten?.tick(dt);
+    this.water?.tick(dt);
+    this.flood?.tick(dt);
+    this.mines.tick(dt);
     this.recall.tick(dt);
     this.checkFalls();
     this.checkZones();

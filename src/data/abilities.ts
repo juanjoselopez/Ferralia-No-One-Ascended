@@ -25,7 +25,12 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'recall', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
   { ability: 'boots', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
   { ability: 'lance', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
+  { ability: 'roll', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
+  { ability: 'mines', frame: 'item/mines/0', keys: { keyboard: '▾C', gamepad: '▾B', touch: '▾C' } },
+  { ability: 'rise', frame: 'item/rise/0', keys: same('▴X…') },
   { ability: 'ember', frame: 'item/ember/0' },
+  { ability: 'frost', frame: 'item/frost/0' },
+  { ability: 'sound', frame: 'item/sound/0' },
   { ability: 'counter', frame: 'item/counter/0' },
   { ability: 'ricochet', frame: 'item/ricochet/0' },
 ];
@@ -43,4 +48,9 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   ember: { name: 'ability.ember', text: 'ability.ember.text', heading: 'ui.element' },
   boots: { name: 'ability.boots', text: 'ability.boots.text', heading: 'ui.ability' },
   lance: { name: 'ability.lance', text: 'ability.lance.text', heading: 'ui.ability' },
+  rise: { name: 'ability.rise', text: 'ability.rise.text', heading: 'ui.technique' },
+  frost: { name: 'ability.frost', text: 'ability.frost.text', heading: 'ui.element' },
+  sound: { name: 'ability.sound', text: 'ability.sound.text', heading: 'ui.eco' },
+  roll: { name: 'ability.roll', text: 'ability.roll.text', heading: 'ui.ability' },
+  mines: { name: 'ability.mines', text: 'ability.mines.text', heading: 'ui.ability' },
 };

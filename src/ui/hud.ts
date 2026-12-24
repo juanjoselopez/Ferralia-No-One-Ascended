@@ -19,6 +19,10 @@ const BOSS_X = VIEW_W - BOSS_W - 14;
 /** Espacio entre herramientas. */
 const TOOL_GAP = 26;
 
+/** Movimientos que se aprenden pronto y ya no hace falta recordar en pantalla. */
+const BASICS = ['grip', 'mantle', 'dive', 'boots'];
+const MANY = 13;
+
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
   private readonly hintBack: Phaser.GameObjects.Graphics;
@@ -88,11 +92,14 @@ export class Hud {
   private drawTools(hidden: boolean): void {
     let x = 20;
     for (const { def, icon, text } of this.tools) {
-      // En una pelea de jefe, lo que se usa solo para moverse deja lugar a su barra.
-      const crowded = this.boss && (['grip', 'mantle', 'dive', 'boots'].includes(def.ability ?? '') || x + text.width > BOSS_X - 12);
+      // Con muchas herramientas, lo que se usa solo para moverse pasa al cuaderno; en una pelea de jefe, también.
+      const basic = BASICS.includes(def.ability ?? '');
+      const crowded = (basic && (this.boss || state.data.abilities.length >= MANY)) || (this.boss && x + text.width > BOSS_X - 12);
       const visible = !hidden && !crowded && (!def.ability || state.can(def.ability));
       icon.setVisible(visible).setX(x);
       text.setVisible(visible).setX(x + 10);
+      // La Chispa muestra el chip con el que Eco pelea.
+      if (def.ability === 'spark' && state.chip) icon.setFrame(`item/${state.chip}/0`);
       if (!visible) continue;
       const key = def.keys?.[input.device] ?? '';
       if (text.text !== key) text.setText(key);

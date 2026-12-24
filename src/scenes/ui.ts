@@ -16,6 +16,7 @@ import { DialogueBox } from '../ui/dialogueBox';
 import { Hud } from '../ui/hud';
 import { Menu } from '../ui/menu';
 import { Notebook, type PageId } from '../ui/notebook';
+import { openTravel } from '../ui/travel';
 import { bigTitle, centered, panel, wrap } from '../ui/widgets';
 import type { GameScene, Passage } from './game';
 
@@ -130,6 +131,17 @@ export class UiScene extends Phaser.Scene {
     ]);
     menu.setDepth(81);
     this.menu = { menu, layer };
+  }
+
+  /** Elige un Faro al que viajar. */
+  openTravel(): void {
+    if (this.menu) return;
+    this.scene.pause('game');
+    audio.sfx('select');
+    this.menu = openTravel(this, this.room?.id ?? '', ({ id, beacon }) => {
+      this.closeMenu();
+      this.game_.travel({ room: id, spawn: beacon?.spawn ?? 'beacon', by: 'fade' });
+    }, () => this.closeMenu());
   }
 
   private closeMenu(): void {

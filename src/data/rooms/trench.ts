@@ -28,6 +28,7 @@ const TUNNELS: RoomDef[] = [
     spikes: [[52, 22, 15]],
     brittle: [[52, 19, 15]],
     echoes: [[21, 15, 3], [14, 13, 3]],
+    recalls: [{ x: 28, y: 19, talk: 'C3-recall-trench', needs: 'sound.got' }],
     props: [...row('bunk', 19, 84, 78, 72, 33, 28, 23), ...row('sacks', 19, 48.5, 14), ...row('bedroll', 19, 69), ...row('crate', 19, 88)],
     enemies: [['sentry', 40, 19], ['sapper', 74, 19], ['sentry', 9, 19]],
     pickups: [{ kind: 'gear', id: 'gear.bunks', x: 6, y: 10 }],
@@ -52,11 +53,14 @@ const TUNNELS: RoomDef[] = [
   {
     // Aquí Eco aprende a recordar. El foso solo se cruza con lo que hubo.
     ...BASE, id: 'g_signal', name: 'room.g_signal', music: 'chamber', width: 74, height: 23, map: [20.5, 6, 2.5, 1],
-    solids: [[0, 19, 74, 4], [0, 0, 74, 4], [0, 4, 1, 11], [73, 4, 1, 11]],
+    solids: [[0, 19, 74, 4], [0, 0, 74, 4], [0, 4, 1, 11], [73, 4, 1, 11], [40, 11, 14, 1], [40, 4, 1, 7], [46, 4, 1, 3]],
     carve: [[8, 19, 24, 4]],
     spikes: [[8, 22, 24]],
     echoes: [[8, 19, 24]],
     runners: [[58, 19, -1, 8]],
+    cracks: [{ id: 'crack.signal', column: 46, floor: 11 }],
+    platforms: [[52, 15, 4]],
+    pickups: [{ kind: 'gear', id: 'gear.signal', x: 43, y: 11 }],
     props: [...row('console', 19, 47), ...row('sacks', 19, 36, 69), ...row('table', 19, 60)],
     beacon: { x: 65, y: 19, spawn: 'beacon' },
     hints: [{ x: 35, range: 4, text: 'hint.recall' }],

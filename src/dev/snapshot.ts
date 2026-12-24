@@ -35,6 +35,11 @@ export interface Snapshot {
   miri?: { x: number; y: number; mode: string };
   foes: FoeShot[];
   pools: Loose[];
+  basins: Loose[];
+  falls: Loose[];
+  flood?: Loose;
+  /** Rook llevaba un balde lleno. */
+  bucket: boolean;
   rafts: [x: number, y: number][];
   mirrors: number[];
   /** Conversación abierta en ese momento, tal como se leía. */
@@ -44,8 +49,10 @@ export interface Snapshot {
 }
 
 /** Campos internos de un enemigo que definen qué está por hacer. */
-const INNER = ['mode', 'time', 'clock', 'fired', 'turn', 'stunned', 'trail', 'home'] as const;
+const INNER = ['mode', 'time', 'clock', 'fired', 'turn', 'stunned', 'trail', 'home', 'rest', 'warn', 'swell', 'lost'] as const;
 const POOL = ['clock', 'solid', 'surface'] as const;
+const BASIN = ['surface', 'goal'] as const;
+const FLOOD = ['clock', 'held'] as const;
 
 const peek = (source: object, keys: readonly string[]): Loose =>
   Object.fromEntries(keys.map((key) => [key, (source as Loose)[key]] as const).filter(([, value]) => ['number', 'string', 'boolean'].includes(typeof value)));
@@ -79,6 +86,10 @@ export function capture(game: Phaser.Game): Snapshot {
       animation: foe.anims.currentAnim?.key ?? '', inner: peek(foe, INNER),
     })),
     pools: molten?.pools.map((pool) => peek(pool, POOL)) ?? [],
+    basins: scene.water?.basins.map((basin) => peek(basin, BASIN)) ?? [],
+    falls: scene.water?.falls.map((fall) => peek(fall, ['left'])) ?? [],
+    ...(scene.flood && { flood: peek(scene.flood, FLOOD) }),
+    bucket: game.registry.get('bucket') === true,
     rafts: scene.rafts.map((raft) => [round(raft.x), round(raft.y)]),
     mirrors: optics?.tilts ?? [],
     ...(said && { dialogue: said }),
@@ -112,6 +123,10 @@ function placePlayer({ player, miri }: GameScene, shot: Snapshot): void {
 function placeWorld(scene: GameScene, shot: Snapshot): void {
   scene.molten?.pools.forEach((pool, i) => pool.resume(shot.pools[i] ?? {}));
   scene.optics?.aim(shot.mirrors);
+  scene.water?.basins.forEach((basin, i) => basin.resume(shot.basins?.[i] ?? {}));
+  scene.water?.falls.forEach((fall, i) => fall.resume(shot.falls?.[i] ?? {}));
+  if (shot.flood) scene.flood?.resume(shot.flood);
+  scene.registry.set('bucket', shot.bucket);
   scene.rafts.forEach((raft, i) => {
     const at = shot.rafts[i];
     if (at) raft.body?.reset(...at);

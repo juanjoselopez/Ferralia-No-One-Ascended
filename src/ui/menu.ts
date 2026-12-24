@@ -35,6 +35,12 @@ export class Menu {
     this.draw();
   }
 
+  /** Cambia las entradas sin mover la elección. */
+  show(items: MenuItem[]): void {
+    this.items = items;
+    this.draw();
+  }
+
   private back(): MenuItem {
     return { text: () => t('menu.back'), select: () => this.open(this.root()) };
   }

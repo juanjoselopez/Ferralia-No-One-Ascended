@@ -11,11 +11,24 @@ import { centered } from './widgets';
 const CELL_W = 12;
 const CELL_H = 28;
 const ORIGIN = { x: 50, y: 58 } as const;
+/** Espacio para dibujar, en px. Una hoja más grande se encoge hasta caber. */
+const ROOMY = { w: 550, h: 190 } as const;
 
 interface Box { x: number; y: number; w: number; h: number }
 
-function boxOf({ map: [mx, my, mw, mh] }: RoomDef): Box {
-  return { x: Math.round(ORIGIN.x + mx * CELL_W), y: Math.round(ORIGIN.y + (my - 1) * CELL_H), w: Math.round(mw * CELL_W) - 2, h: mh * CELL_H - 3 };
+interface Fit { top: number; cellW: number; cellH: number }
+
+/** Encuadra la hoja entera, visitada o no: así no se mueve al explorar. */
+function fitSheet(rooms: RoomDef[]): Fit {
+  const drawn = rooms.map(({ map }) => map).filter(([, , w]) => w);
+  const top = Math.min(1, ...drawn.map(([, y]) => y));
+  const right = Math.max(...drawn.map(([x, , w]) => x + w));
+  const bottom = Math.max(...drawn.map(([, y, , h]) => y + h));
+  return { top, cellW: Math.min(CELL_W, ROOMY.w / right), cellH: Math.min(CELL_H, ROOMY.h / (bottom - top)) };
+}
+
+function boxOf({ map: [mx, my, mw, mh] }: RoomDef, { top, cellW, cellH }: Fit): Box {
+  return { x: Math.round(ORIGIN.x + mx * cellW), y: Math.round(ORIGIN.y + (my - top) * cellH), w: Math.round(mw * cellW) - 2, h: Math.round(mh * cellH) - 3 };
 }
 
 export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObjects.GameObject[] {
@@ -23,10 +36,12 @@ export function drawMap(scene: Phaser.Scene, current: string): Phaser.GameObject
   const parts: Phaser.GameObjects.GameObject[] = [g];
   const { visited } = state.data;
   const sheet = biomeOf(current)?.sheet;
-  for (const biome of BIOMES.filter((item) => item.sheet === sheet)) {
+  const shown = BIOMES.filter((item) => item.sheet === sheet);
+  const fit = fitSheet(shown.flatMap(({ rooms }) => rooms));
+  for (const biome of shown) {
     for (const room of biome.rooms) {
       if (!visited.includes(room.id) || !room.map[2]) continue;
-      const { x, y, w, h } = boxOf(room);
+      const { x, y, w, h } = boxOf(room, fit);
       const here = room.id === current;
       g.fillStyle(here ? COLOR.rust : biome.color).fillRect(x, y, w, h);
       g.lineStyle(1, here ? COLOR.cream : 0x9a94a8).strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);

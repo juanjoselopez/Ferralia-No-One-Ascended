@@ -232,11 +232,32 @@ def voice() -> Canvas:
     return c
 
 
+def corwen() -> Canvas:
+    """La Dama: cuello largo, pico firme y la mirada de quien lleva cuarenta años contando."""
+    c = Canvas(S, S)
+    c.part([poly((2, 73), (8, 60), (26, 54), (46, 55), (60, 64), (64, 73))], "#4A6A8A", shade=4)
+    c.part([poly((2, 73), (8, 60), (22, 55), (20, 73))], "#7A94AC", shade=2)
+    c.part([cap(32, 60, 28, 44, 8, 6.4), cap(28, 44, 32, 30, 6.4, 7)], "#E4E8EC", shade=3)
+    c.part([poly((30, 14), (4, 8), (10, 19), (22, 26))], "#2E3A50", shade=2)
+    c.part([poly((28, 20), (8, 24), (20, 29))], "#2E3A50", shade=1)
+    c.part([ell(35, 25, 13, 11.5)], "#E4E8EC", shade=3)
+    c.part([poly((24, 17), (38, 11), (47, 18), (44, 21), (30, 21))], "#2E3A50", shade=1)
+    c.part([poly((44, 20), (71, 30), (45, 34))], "#E8B048", shade=3)
+    c.crease([cap(46, 28, 66, 30, .7)], "#E8B048")
+    eye(c, LOOKS["olmo"], 37, 22, False)
+    c.part([cap(20, 58, 46, 58, 3)], "#D8D0A8", shade=1)
+    c.part([ell(33, 59, 3)], "#4FA8C0", shade=1)
+    return c
+
+
 def portrait_frames() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
     crown = out["rattigan"]
     crown.part([poly((17, 20), (13, 1), (24, 9), (33, 0), (41, 9), (53, 2), (50, 19))], "#D8B048", shade=3)
     for x in (20, 33, 46):
         crown.part([ell(x, 15, 2.2)], "#E8505A", shade=1)
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco())
+    gully = out["gully"]
+    for y in (41, 44):   # Bigotes de nutria
+        gully.flat([cap(50, y, 61, y + (y - 42) * 1.4, .5)], "#F4E8D8")
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen())
     return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}

@@ -181,4 +181,72 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'sine', gain: 0.2, length: 2.6, attack: 0.2, notes: FESTIVAL_BASS },
     ],
   },
+  /** El Cauce: la melodía de la fiesta, muy lenta y con huecos, como un río que falta. */
+  river: {
+    stepS: 0.3,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 1.4, attack: 0.02, notes: seq(`
+        E4 . . G4 . . A4 . | . . G4 . . . E4 . | C4 . . D4 . . E4 . | . . . . D4 . . . |
+        A3 . . C4 . . E4 . | . . D4 . . . C4 . | G3 . . A3 . . C4 . | . . . . . . . .`) },
+      { wave: 'sine', gain: 0.22, length: 2.6, attack: 0.1, notes: seq(`
+        A2 . . . . . . . | C3 . . . . . . . | F2 . . . . . . . | G2 . . . . . . . |
+        A2 . . . . . . . | D3 . . . . . . . | C3 . . . . . . . | E2 . . . . . . .`) },
+      { wave: 'sawtooth', gain: 0.026, length: 2.4, attack: 0.7, notes: seq(`
+        A3+C4+E4 . . . . . . . | . . . . . . . . | F3+A3+C4 . . . . . . . | G3+B3+D4 . . . . . . .`) },
+      { wave: 'drum', gain: 0.16, length: 0.12, notes: seq('k . . . . . h . | . . . . k . . .') },
+    ],
+  },
+  /** Puerto Salvia: un vals de acordeón a media luz. */
+  harbor: {
+    stepS: 0.24,
+    tracks: [
+      { wave: 'square', gain: 0.05, length: 0.6, attack: 0.03, notes: seq(`
+        A4 . C5 | E5 . D5 | C5 . B4 | A4 . . | F4 . A4 | C5 . B4 | A4 . G#4 | A4 . . |
+        E5 . F5 | G5 . E5 | D5 . C5 | B4 . . | C5 . A4 | F4 . E4 | G#4 . B4 | A4 . .`) },
+      { wave: 'triangle', gain: 0.26, length: 0.6, notes: seq(`
+        A2 . . | A2 . . | E2 . . | A2 . . | F2 . . | D3 . . | E3 . . | A2 . . |
+        C3 . . | C3 . . | G2 . . | G2 . . | F2 . . | D3 . . | E3 . . | A2 . .`) },
+      { wave: 'sawtooth', gain: 0.03, length: 0.3, attack: 0.02, notes: seq(`
+        . A3+C4 A3+C4 | . A3+C4 A3+C4 | . G#3+B3 G#3+B3 | . A3+C4 A3+C4 | . A3+C4 A3+C4 | . A3+D4 A3+D4 | . G#3+D4 G#3+D4 | . A3+C4 A3+C4 |
+        . G3+E4 G3+E4 | . G3+E4 G3+E4 | . G3+B3 G3+B3 | . G3+D4 G3+D4 | . A3+C4 A3+C4 | . A3+D4 A3+D4 | . G#3+D4 G#3+D4 | . A3+C4 A3+C4`) },
+    ],
+  },
+  /** Galerías: arpegios que gotean. */
+  gallery: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'sine', gain: 0.2, length: 1.5, notes: seq(`
+        D4 A4 F5 A4 E5 A4 D5 A4 | C4 G4 E5 G4 D5 G4 C5 G4 | A#3 F4 D5 F4 C5 F4 A#4 F4 | A3 E4 C#5 E4 B4 E4 A4 E4`) },
+      { wave: 'triangle', gain: 0.13, length: 2.2, attack: 0.05, notes: seq(`
+        . . . . A5 . . . | . . . . . . G5 . | . . . . F5 . . . | . . E5 . . . . . |
+        D6 . . . . . C6 . | . . . . G5 . . . | A#5 . . . . . A5 . | . . . . . . . .`) },
+      { wave: 'sawtooth', gain: 0.028, length: 1.8, attack: 0.5, notes: seq(`
+        D3+A3 . . . . . . . | C3+G3 . . . . . . . | A#2+F3 . . . . . . . | A2+E3 . . . . . . .`) },
+    ],
+  },
+  /** Pueblo hundido: el canto de la Cámara, oído desde el fondo. */
+  drowned: {
+    stepS: 0.42,
+    tracks: [
+      { wave: 'sine', gain: 0.2, length: 3.2, attack: 0.12, notes: seq(`
+        E4 . . G4 . . | A4 . . . . . | G4 . . E4 . . | C4 . . . . . | D4 . . E4 . . | D4 . . C4 . . | A3 . . . . . | . . . . . .`) },
+      { wave: 'triangle', gain: 0.18, length: 3, attack: 0.2, notes: seq(`
+        A2 . . . . . | F2 . . . . . | C3 . . . . . | A2 . . . . . | D3 . . . . . | G2 . . . . . | F2 . . . . . | E2 . . . . .`) },
+      { wave: 'sine', gain: 0.07, length: 1.2, notes: seq('. . . . B5 . | . . . . . . | . . E6 . . . | . . . . . .') },
+    ],
+  },
+  /** Compuertas: ruedas que giran a tiempo. */
+  sluice: {
+    stepS: 0.15,
+    tracks: [
+      { wave: 'triangle', gain: 0.27, length: 0.24, notes: seq(`
+        D2 . D3 . D2 . A2 . | D2 . D3 . F2 . A2 . | A#1 . A#2 . A#1 . F2 . | C2 . C3 . C2 . G2 .`) },
+      { wave: 'square', gain: 0.055, length: 0.42, notes: seq(`
+        A4 . . D5 . . F5 . | E5 . . D5 . . A4 . | A#4 . . D5 . . F5 . | G5 . . E5 . . C5 . |
+        A4 . . . . . D5 . | F5 . . E5 . . D5 . | D5 . . F5 . . A#5 . | G5 . . . . . E5 .`) },
+      { wave: 'sawtooth', gain: 0.026, length: 1.1, attack: 0.1, notes: seq(`
+        D3+F3+A3 . . . . . . . | D3+F3+A3 . . . . . . . | A#2+D3+F3 . . . . . . . | C3+E3+G3 . . . . . . .`) },
+      { wave: 'drum', gain: 0.32, length: 0.1, notes: seq('k . h . s . h . | k . h h s . h .') },
+    ],
+  },
 };

@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit';
 
 export interface PropDef {
   frame: string;
@@ -76,6 +76,8 @@ export interface PickupDef {
   y: number;
   /** Conversación al recogerlo. */
   talk?: string;
+  /** Aparece después de este suceso. */
+  needs?: string;
 }
 
 /** Compuerta que se abre para siempre al dar energía a su nodo. */
@@ -130,6 +132,34 @@ export interface ChainDef {
 
 export type PressDef = readonly [x: number, floor: number, top: number, ms: number, offsetMs: number];
 
+/** Agua limpia: Rook flota. Las filas son la altura de la superficie. */
+export interface WaterDef {
+  x: number;
+  w: number;
+  level: number;
+  /** Otro nivel posible; se cambia con cualquiera de las ruedas. */
+  other?: number;
+  wheels?: ReadonlyArray<readonly [x: number, y: number]>;
+  /** Compuertas de 4 baldosas que solo se abren cuando el agua baja: columna y fila del suelo. */
+  shutters?: ReadonlyArray<readonly [column: number, floorRow: number]>;
+  /** Corriente, en px por segundo; negativa hacia la izquierda. */
+  flow?: number;
+  /** Solo hay agua después de este suceso. */
+  needs?: string;
+  /** Tapón del fondo que abre una mina: el agua baja a `other` para siempre. */
+  plug?: { id: string; x: number };
+}
+
+/** Cascada de tres baldosas: centro, fila de arriba y fila donde cae. */
+export type FallDef = readonly [x: number, top: number, floor: number];
+
+/** Algo que se abre una sola vez y queda registrado. */
+export interface LatchDef {
+  id: string;
+  column: number;
+  floor: number;
+}
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -164,6 +194,8 @@ export interface RoomDef {
   spikes?: readonly TileStrip[];
   /** Agua contaminada: daña y devuelve al último lugar firme. */
   liquids?: readonly TileRect[];
+  /** El río la limpia al final del capítulo 3. */
+  rinses?: boolean;
   pickups?: readonly PickupDef[];
   sparkDoors?: readonly SparkDoorDef[];
   /** Columnas de vapor que elevan a Rook desde el suelo hasta una fila. */
@@ -194,6 +226,20 @@ export interface RoomDef {
   presses?: readonly PressDef[];
   /** Raíces y ceras que solo cede el fuego. */
   seals?: readonly { id: string; column: number; floor: number }[];
+  water?: readonly WaterDef[];
+  falls?: readonly FallDef[];
+  /** Barro que hunde a quien se queda quieto: superficie y ancho. Pide un hueco de dos filas debajo. */
+  mud?: readonly TileStrip[];
+  /** Crecidas con sirena: fila hasta donde sube el agua, ciclo y desfase. */
+  flood?: { high: number; ms: number; offset?: number; until?: string; warnMs?: number };
+  /** Techos agrietados que abre la Alzada: ancho múltiplo de 3. */
+  lids?: readonly { id: string; strip: TileStrip }[];
+  /** Muros agrietados que abren las Minas. */
+  cracks?: readonly LatchDef[];
+  /** Fugas que Gully deja escondidas. */
+  leaks?: readonly { id: string; x: number; y: number }[];
+  /** Viento constante, en px por segundo. */
+  gale?: number;
   /** Solo se ve cerca de Rook. */
   dark?: boolean;
   /** Miri acompaña aquí mientras dura su visita al Yermo. */

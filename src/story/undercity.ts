@@ -14,6 +14,7 @@ import { Weaver } from '../entities/bosses/weaver';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
+import { riverArrives } from './epilogue';
 import type { Story } from './index';
 import { countSeven } from './tower';
 import { readPlate } from './waste';
@@ -56,6 +57,9 @@ const gate: Story = (game) => {
 
 const canal: Story = (game) => {
   drips(game);
+  if (riverArrives(game)) return;
+  // Moss espera en la orilla para su primer baño.
+  if (state.has('C3-moss-1') && !state.has('C3-moss-2')) game.things.addNpc({ id: 'moss', x: 23, y: 19, talk: 'C3-moss-2' });
   talkOnce(game, 88, 'C1-02');
 };
 

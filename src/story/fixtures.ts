@@ -16,7 +16,7 @@ const CORE_XP = 12;
 
 export function buildFixtures(game: GameScene): void {
   const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light, dark } = game.room.def;
-  pickups.filter(({ id }) => !state.data.pickups.includes(id)).forEach((pickup) => addPickup(game, pickup));
+  pickups.filter(({ id, needs }) => !state.data.pickups.includes(id) && (!needs || state.has(needs))).forEach((pickup) => addPickup(game, pickup));
   sparkDoors.forEach((door) => addSparkDoor(game, door));
   buoys.forEach(([x, y]) => addBuoy(game, x, y));
   vents.forEach(([x, floor, top]) => addVent(game, x, floor, top));

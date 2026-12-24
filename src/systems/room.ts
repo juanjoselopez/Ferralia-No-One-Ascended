@@ -4,10 +4,10 @@ import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
 import type { RoomDef, Theme, TileRect } from '../core/types';
-import { layerLook, propLook } from '../core/world';
+import { foulWater, layerLook, propLook } from '../core/world';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;
@@ -151,7 +151,7 @@ export class Room {
 
   /** Agua contaminada: un cuerpo translúcido con una superficie que ondula. */
   private drawLiquids(): void {
-    for (const [x, y, w, h] of this.def.liquids ?? []) {
+    for (const [x, y, w, h] of foulWater(this.def)) {
       for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
       const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);
       const [left, top, width, height] = [x * TILE, y * TILE + LIQUID_DROP_PX, w * TILE, h * TILE - LIQUID_DROP_PX];

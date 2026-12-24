@@ -30,7 +30,8 @@ export class Lance {
   /** Devuelve true cuando sale la lanza. */
   tick(dt: number): boolean {
     if (!state.can('lance')) return false;
-    if (input.down('attack')) {
+    // Con arriba pulsado, mantener es la Alzada.
+    if (input.down('attack') && !input.down('up')) {
       const before = this.full;
       this.held += dt;
       if (this.full && !before) audio.sfx('pickup');

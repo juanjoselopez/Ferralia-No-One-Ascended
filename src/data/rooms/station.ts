@@ -14,18 +14,20 @@ export const STATION_ROOMS: RoomDef[] = [
   {
     // Esclusas: se baja a pie, se cruza en balsa y se vuelve a subir con vapor.
     ...SEWER, id: 'u_lock', name: 'room.u_lock', width: 44, height: 44, map: [36, 4, 1.5, 2],
-    solids: [[0, 0, 44, 4], [0, 0, 2, 44], [42, 0, 2, 44], [0, 40, 44, 4], [26, 13, 16, 2], [10, 22, 22, 2], [0, 26, 5, 2]],
-    carve: [[42, 9, 2, 4], [0, 22, 2, 4], [13, 40, 17, 3]],
+    solids: [[0, 0, 44, 4], [0, 0, 2, 44], [42, 0, 2, 44], [0, 40, 44, 4], [26, 13, 16, 2], [10, 22, 22, 2], [0, 26, 5, 2], [2, 10, 6, 1]],
+    carve: [[0, 6, 2, 4], [42, 9, 2, 4], [0, 22, 2, 4], [13, 40, 17, 3]],
     liquids: [[13, 40, 17, 3]],
-    platforms: [[14, 19, 5], [20, 16, 5], [2, 17, 7]],
+    rinses: true,
+    seals: [{ id: 'seal.river', column: 3, floor: 10 }],
+    platforms: [[14, 19, 5], [20, 16, 5], [2, 17, 7], [10, 13, 3]],
     vents: [[7.5, 40, 19.5]],
     rafts: [[15.6, 27.4, 39.6]],
     props: [...back('pipe/v', 13, 36), ...back('pipe/v', 36, 38), ...back('pipe/v', 22, 24), ...back('pipe/h', 32, 20), ...row('valve', 20.4, 13), ...row('barrel', 13, 39), ...row('drain', 34, 22)],
     enemies: [['meter', 16, 22], ['blob', 26, 22], ['crawler', 36, 17.6], ['blob', 36, 40]],
     pickups: [{ kind: 'gear', id: 'gear.lock', x: 3.4, y: 17 }, { kind: 'item', id: 'letter.1', x: 40, y: 40 }],
     hints: [{ x: 31, range: 4, text: 'hint.raft' }, { x: 9, range: 4, text: 'hint.steam' }],
-    exits: [{ rect: [43, 9, 1, 4], to: 'u_canal', spawn: 'left' }, { rect: [0, 22, 1, 4], to: 'u_camp', spawn: 'right' }],
-    spawns: { right: [39.5, 13], left: [3, 26] },
+    exits: [{ rect: [43, 9, 1, 4], to: 'u_canal', spawn: 'left' }, { rect: [0, 22, 1, 4], to: 'u_camp', spawn: 'right' }, { rect: [0, 6, 1, 4], to: 'r_lock', spawn: 'bottom', requires: 'C3-01' }],
+    spawns: { right: [39.5, 13], left: [3, 26], river: [5.4, 10] },
   },
   {
     // Campamento: primer refugio, con quienes dejaron de subir a la fila.
@@ -41,11 +43,11 @@ export const STATION_ROOMS: RoomDef[] = [
       {
         id: 'tula', x: 47.5, y: 19, talk: 'C1-tula-1', again: 'C1-tula-2', requires: 'C1-camp',
         after: [{ when: ['C1-tula-clock'], talk: 'C1-tula-3' }, { when: ['C1-tula-1', 'item.clock'], talk: 'C1-tula-clock', once: true }, { when: ['C1-plaza-lia', 'item.filter'], talk: 'C1-tula-water', once: true },
-          { when: ['C2-01'], talk: 'C2-tula-mirror-1', once: true }, { when: ['C2-tula-mirror-1', 'item.mirror'], talk: 'C2-tula-mirror-2', once: true }, { when: ['C2-tula-mirror-2'], talk: 'C2-tula-mirror-3' }],
+          { when: ['C2-01'], talk: 'C2-tula-mirror-1', once: true }, { when: ['C2-tula-mirror-1', 'item.mirror'], talk: 'C2-tula-mirror-2', once: true }, { when: ['C2-tula-mirror-2'], talk: 'C2-tula-mirror-3' }, { when: ['C3-11'], talk: 'C3-tula' }],
       },
       {
         id: 'moss', x: 27, y: 19, talk: 'C1-moss', again: 'C1-moss-2',
-        after: [{ when: ['C1-moss', 'kill.blob.8'], talk: 'C1-moss-done', once: true }, { when: ['C1-moss-done'], talk: 'C1-moss-3' }],
+        after: [{ when: ['C1-moss', 'kill.blob.8'], talk: 'C1-moss-done', once: true }, { when: ['C1-moss-done'], talk: 'C1-moss-3' }, { when: ['C3-11'], talk: 'C3-moss-1', once: true }, { when: ['C3-moss-2'], talk: 'C3-moss-3' }],
       },
     ],
     beacon: { x: 11, y: 19, spawn: 'beacon' },
@@ -63,7 +65,7 @@ export const STATION_ROOMS: RoomDef[] = [
       ...row('mural/truth', 16.6, 50), ...row('drain', 13, 90, 78, 40, 28), ...row('barrel', 19, 92),
     ],
     enemies: [['rat', 98, 19], ['rat', 93, 19], ['bat', 84, 9], ['tallyman', 71, 19], ['rat', 60, 19], ['bat', 46, 9], ['collector', 38, 19], ['bat', 24, 9]],
-    recalls: [{ x: 40, y: 19, talk: 'C2-recall-queue' }],
+    recalls: [{ x: 40, y: 19, talk: 'C2-recall-queue' }, { x: 40, y: 19, talk: 'C3-recall-station', needs: 'sound.got' }],
     runners: [[58, 19, -1, 9]],
     exits: [{ rect: [121, 15, 1, 4], to: 'u_junction', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_archive', spawn: 'right' }],
     spawns: { right: [118.5, 19], left: [3, 19] },
@@ -100,7 +102,10 @@ export const STATION_ROOMS: RoomDef[] = [
   {
     // Capilla: sin enemigos. La puerta por la que «ascendieron» lleva un solo piso más arriba.
     ...MAKER, id: 'u_shrine', name: 'room.u_shrine', width: 58, height: 23, map: [16, 4, 1.5, 1],
-    solids: [[0, 19, 58, 4], [0, 0, 58, 5], [0, 5, 1, 14], [57, 5, 1, 14], [22, 17, 16, 2]],
+    solids: [[0, 19, 58, 4], [0, 0, 58, 5], [0, 5, 1, 14], [57, 5, 1, 14], [22, 17, 16, 2], [45, 5, 1, 5], [52, 5, 1, 5], [49, 9, 3, 1]],
+    lids: [{ id: 'lid.shrine', strip: [46, 9, 3] }],
+    platforms: [[45, 14, 5]],
+    pickups: [{ kind: 'core', id: 'core.shrine', x: 50.5, y: 9 }],
     carve: [[0, 15, 1, 4], [57, 15, 1, 4]],
     props: [...back('pillar', 19, 50, 44, 16), ...row('elevator', 17, 30), ...row('altar', 17, 25.6), ...row('bench', 19, 42, 19), ...row('mural/myth', 16.6, 46)],
     lanterns: [[18, 42, 8, 9]],

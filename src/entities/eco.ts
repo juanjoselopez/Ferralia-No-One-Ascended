@@ -25,6 +25,8 @@ export interface Conductor {
   x: number;
   y: number;
   energize(): void;
+  /** Si falta el chip que necesita, la Chispa busca otra cosa. */
+  ready?(): boolean;
 }
 
 export class Eco extends Phaser.GameObjects.Sprite {
@@ -89,12 +91,15 @@ export class Eco extends Phaser.GameObjects.Sprite {
     audio.sfx('spark');
     const { player, combat } = this.game;
     const near = ({ x, y }: { x: number; y: number }) => Math.hypot(x - player.x, y - (player.y - 24));
-    const node = this.conductors.filter((item) => near(item) < SPARK_RANGE_PX).sort((a, b) => near(a) - near(b))[0];
+    const node = this.conductors.filter((item) => near(item) < SPARK_RANGE_PX && (item.ready?.() ?? true)).sort((a, b) => near(a) - near(b))[0];
     if (node) {
       this.bolt(node.x, node.y);
       node.energize();
       return;
     }
+    const close = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX * 0.6);
+    // Sin nadie encima, el agua va primero.
+    if (state.can('frost') && !close?.conductive && this.game.water?.freeze()) return;
     const enemy = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX);
     if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.body.center.y);
@@ -105,11 +110,27 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.game.fx.spark(this.x, this.y);
   }
 
-  /** Con el Chip de Brasa, la Chispa también quema. Al Eco Roto no: con él se conversa. */
+  /** Con el Chip de Brasa, la Chispa también quema; con el de Escarcha, congela. Al Eco Roto no: con él se conversa. */
   private scorch(enemy: Enemy): void {
-    if (!state.can('ember') || enemy.scripted || enemy.kind === 'broken') return;
+    if (enemy.scripted || enemy.kind === 'broken') return;
+    if (state.chip === 'frost') {
+      audio.sfx('freeze');
+      return enemy.freeze();
+    }
+    if (state.chip !== 'ember') return;
     this.game.fx.boom(enemy.x, enemy.body.center.y, 0.6);
     enemy.takeHit({ damage: EMBER.damage, x: this.x, y: this.y, kind: 'shot' });
+  }
+
+  /** Elige con qué chip pelea. Los objetos no dependen de esto: Eco usa el que haga falta. Devuelve false si solo hay uno. */
+  swapChip(): boolean {
+    if (!state.can('ember') || !state.can('frost')) return false;
+    state.data.chip = state.chip === 'ember' ? 'frost' : 'ember';
+    audio.sfx('select');
+    this.game.ui.toast(state.chip === 'ember' ? 'ui.chip.ember' : 'ui.chip.frost');
+    this.setTint(state.chip === 'ember' ? 0xffb080 : 0x9ae4ff);
+    this.game.time.delayedCall(500, () => this.active && this.clearTint());
+    return true;
   }
 
   /** Muestra lo que hubo en este lugar. */

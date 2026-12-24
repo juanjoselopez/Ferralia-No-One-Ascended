@@ -1,0 +1,207 @@
+/**
+ * Inés, la Tasadora. Reparte la azotea en cinco franjas y las hace estallar en el orden de la cuenta.
+ * La defensa es memorizarla. A media vida, borra las marcas antes de tiempo.
+ */
+import * as Phaser from 'phaser';
+import { audio } from '../../audio/engine';
+import { DEPTH, TILE } from '../../config/display';
+import { ATLAS } from '../../core/assets';
+import type { GameScene } from '../../scenes/game';
+import { Boss } from '../boss';
+import type { Hit, HitResult } from '../enemy';
+
+const HP = 88;
+/** Cinco franjas que cubren todo el suelo, de borde a borde. */
+const ZONES = 5;
+const ZONE_W = (38 * TILE) / ZONES;
+const ZONE_H = 6.4 * TILE;
+const COUNT = { writeMs: 300, thinkMs: 900, everyMs: 470, blastMs: 320 } as const;
+const STAB = { warnMs: 520, ms: 300, speed: 430 } as const;
+/** Techos donde se sube: centro y fila. También los usa la sala. */
+export const LEDGES = [[9, 15], [20, 12], [31, 15]] as const;
+
+export class Ines extends Boss {
+  readonly title = 'boss.ines';
+  readonly marks = [0.5];
+  onHalf?: () => void;
+  private halved = false;
+  private turn = 0;
+  private readonly floor: number;
+
+  constructor(game: GameScene, x: number, y: number) {
+    super(game, x, y, 'ines/idle/0', { w: 20, h: 40, feet: 62 }, HP);
+    this.floor = y;
+    this.loop('ines/idle');
+  }
+
+  begin(): void {
+    this.stalk();
+  }
+
+  /** Mantiene la distancia justa para contar. */
+  private stalk(): void {
+    this.body.setAllowGravity(true);
+    this.perform(() => {
+      const dx = this.game.player.x - this.x;
+      this.face(dx);
+      const away = Math.abs(dx) < 110 ? -1 : Math.abs(dx) > 210 ? 1 : 0;
+      const cornered = away < 0 && (dx > 0 ? this.x < 4 * TILE : this.x > 36 * TILE);
+      this.body.setVelocityX(cornered ? 0 : away * this.facing * 104);
+      this.loop(!this.grounded ? 'ines/fall' : this.body.velocity.x ? 'ines/run' : 'ines/idle');
+      if (this.time > 0 || !this.grounded) return;
+      this.body.setVelocityX(0);
+      this.turn++;
+      const step = this.turn % 4;
+      if (step === 1) this.count();
+      else if (step === 3) this.vault();
+      else this.aim(this.halved ? 2 : 1);
+    }, this.halved ? 560 : 900);
+  }
+
+  /** Escribe uno, dos, tres, cuatro, cinco. Después, en ese orden, estallan. */
+  private count(): void {
+    const { game } = this;
+    const order = Phaser.Utils.Array.Shuffle([0, 1, 2, 3, 4]);
+    const signs = order.map((zone, n) => {
+      const x = TILE + (zone + 0.5) * ZONE_W;
+      const sign = game.add.image(x, this.floor - 40, ATLAS, `fx/count/${n}`).setDepth(DEPTH.fx).setScale(1.5).setVisible(false);
+      const area = game.add.rectangle(x, this.floor, ZONE_W - 4, ZONE_H, 0xe8e0d0, 0.13).setOrigin(0.5, 1).setDepth(DEPTH.prop + 6).setVisible(false);
+      return { x, sign, area, shown: false, blown: false };
+    });
+    const clear = () => signs.forEach(({ sign, area }) => {
+      sign.destroy();
+      area.destroy();
+    });
+    this.once('destroy', clear);
+    const writing = COUNT.writeMs * ZONES;
+    const total = writing + COUNT.thinkMs + COUNT.everyMs * ZONES + 500;
+    this.perform(() => {
+      const past = total - this.time;
+      this.face(this.towardsPlayer());
+      signs.forEach((item, n) => {
+        if (!item.shown && past > n * COUNT.writeMs) {
+          item.shown = true;
+          item.sign.setVisible(true);
+          item.area.setVisible(true);
+          audio.sfx('chalk');
+          game.tweens.add({ targets: item.sign, scale: { from: 2.2, to: 1.5 }, duration: 160 });
+          // A media vida hay que acordarse.
+          if (this.halved) game.tweens.add({ targets: item.sign, alpha: 0, delay: 620, duration: 260 });
+        }
+        if (!item.blown && past > writing + COUNT.thinkMs + n * COUNT.everyMs) {
+          item.blown = true;
+          item.sign.setVisible(false);
+          this.blast(item.x, item.area);
+        }
+      });
+      if (this.time > 0) return;
+      clear();
+      this.off('destroy', clear);
+      this.rest(this.halved ? 750 : 1050);
+    }, total, 'ines/write');
+  }
+
+  private blast(x: number, area: Phaser.GameObjects.Rectangle): void {
+    const { game } = this;
+    audio.sfx('boom');
+    game.fx.shake(4, 130);
+    for (let i = 0; i < 5; i++) game.fx.boom(x + (i - 2) * 25, this.floor - 14 - (i % 3) * 30, 1);
+    area.setFillStyle(0xfff4e0, 0.55);
+    game.tweens.add({ targets: area, alpha: 0, duration: COUNT.blastMs });
+    let left: number = COUNT.blastMs * 0.5;
+    const sprite = game.add.sprite(x, this.floor, ATLAS, 'fx/dot/0').setVisible(false);
+    game.combat.hazards.list.push({ sprite, tick: (dt) => {
+      left -= dt;
+      game.combat.hazards.strike({ x: x - ZONE_W / 2 + 8, y: this.floor - ZONE_H, w: ZONE_W - 16, h: ZONE_H }, x);
+      return left > 0;
+    } });
+  }
+
+  private aim(thrusts: number): void {
+    this.face(this.towardsPlayer());
+    audio.sfx('warn');
+    this.game.fx.spark(this.x, this.y - 36);
+    this.perform(() => this.time <= 0 && this.stab(thrusts), this.halved ? STAB.warnMs * 0.82 : STAB.warnMs, 'ines/wind');
+  }
+
+  /** La vara de medir también sirve para esto. */
+  private stab(thrusts: number): void {
+    const way = this.facing;
+    audio.sfx('slash');
+    this.perform(() => {
+      const out = way > 0 ? this.x > 37 * TILE : this.x < 3 * TILE;
+      this.body.setVelocityX(out ? 0 : way * STAB.speed);
+      this.game.combat.hazards.strike({ x: way > 0 ? this.x : this.x - 46, y: this.y - 34, w: 46, h: 20 }, this.x);
+      if (this.time > 0) return;
+      this.body.setVelocityX(0);
+      if (thrusts > 1) this.aim(thrusts - 1);
+      else this.rest(850);
+    }, STAB.ms, 'ines/stab');
+  }
+
+  /** Salta a un techo y lanza las hojas de su cuaderno. */
+  private vault(): void {
+    const { player } = this.game;
+    const spots = [...LEDGES].sort((a, b) => Math.abs(b[0] * TILE - player.x) - Math.abs(a[0] * TILE - player.x));
+    const [column, row] = spots[this.halved ? 1 : 0] ?? LEDGES[1];
+    const from = { x: this.x, y: this.y };
+    const to = { x: column * TILE, y: row * TILE };
+    this.face(to.x - from.x);
+    this.body.setAllowGravity(false);
+    audio.sfx('jump');
+    this.perform(() => {
+      const k = Math.min(1, 1 - this.time / 520);
+      this.body.reset(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 50);
+      if (this.time <= 0) this.scatter(this.halved ? 3 : 2);
+    }, 520, 'ines/jump');
+  }
+
+  private scatter(volleys: number): void {
+    let thrown = 0;
+    const total = 420 + volleys * 520;
+    audio.sfx('warn');
+    this.perform(() => {
+      this.face(this.towardsPlayer());
+      const past = total - this.time;
+      if (past > 420 + thrown * 520 && thrown < volleys) {
+        thrown++;
+        this.sheets();
+      }
+      if (this.time > 0) return;
+      this.body.setAllowGravity(true);
+      this.rest(1100);
+    }, total, 'ines/throw');
+  }
+
+  private sheets(): void {
+    const { player, combat } = this.game;
+    audio.sfx('missile');
+    const angle = Math.atan2(player.y - 18 - (this.y - 26), player.x - this.x);
+    for (const turn of [-0.3, 0, 0.3]) {
+      combat.hazards.spit(this.x, this.y - 26, Math.cos(angle + turn) * 215, Math.sin(angle + turn) * 215);
+      combat.hazards.list[combat.hazards.list.length - 1]?.sprite.setTexture(ATLAS, 'item/mark/0');
+    }
+  }
+
+  /** Recupera el aliento: es el momento de atacar. */
+  private rest(ms: number): void {
+    this.body.setAllowGravity(true);
+    this.perform(() => {
+      this.body.setVelocityX(0);
+      if (this.time <= 0 && this.grounded) this.stalk();
+    }, ms, 'ines/tired');
+  }
+
+  override shock(): void {
+    this.flash(120);
+  }
+
+  override takeHit(hit: Hit): HitResult {
+    const result = super.takeHit(hit);
+    if (!this.halved && this.vigor <= 0.5 && this.hp > 0) {
+      this.halved = true;
+      this.onHalf?.();
+    }
+    return result;
+  }
+}

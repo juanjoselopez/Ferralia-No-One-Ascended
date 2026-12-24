@@ -12,11 +12,13 @@ import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
 import { gainXp } from './progress';
 
+export type Blow = 'rise' | 'mine';
+
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
   rect: Rect;
-  /** `charged` si lo alcanzó un Disparo cargado. */
-  onHit(charged?: boolean): void;
+  /** `charged` si lo alcanzó un Disparo cargado; `blow` distingue lo que abre techos y muros. */
+  onHit(charged?: boolean, blow?: Blow): void;
 }
 
 /** Qué tan cerca debe estar un enemigo para contar como pelea. */
@@ -96,29 +98,29 @@ export class Combat {
   private touchDamage(): void {
     const { player, miri } = this.game;
     for (const enemy of this.enemies) {
-      if (!enemy.active || !enemy.touchDamage) continue;
+      if (!enemy.active || !enemy.touchDamage || enemy.frozen) continue;
       if (overlaps(enemy.hitbox(), player.hitbox())) player.hurt(enemy.touchDamage, enemy.x);
       if (miri?.mode === 'follow' && overlaps(enemy.hitbox(), miri.hitbox())) miri.hurt();
     }
   }
 
-  melee(rect: Rect, { damage, heavy }: Pick<Hit, 'damage' | 'heavy'>, swing: number): void {
+  melee(rect: Rect, { damage, heavy, launch }: Pick<Hit, 'damage' | 'heavy' | 'launch'>, swing: number): void {
     const { player } = this.game;
     if (swing !== this.lastSwing) {
       this.lastSwing = swing;
       this.struck.clear();
     }
-    const hit: Hit = { damage, heavy: heavy === true, x: player.x, y: player.y - 20, kind: 'melee' };
+    const hit: Hit = { damage, heavy: heavy === true, launch: launch === true, x: player.x, y: player.y - 20, kind: 'melee' };
     for (const enemy of [...this.enemies]) {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
       this.struck.add(enemy);
       const { x, y } = enemy.body.center;
       this.feedback(enemy.takeHit(hit), (x + player.x) / 2 + player.facing * 8, y);
     }
-    for (const target of this.hittables) {
+    for (const target of [...this.hittables]) {
       if (this.struck.has(target) || !overlaps(rect, target.rect)) continue;
       this.struck.add(target);
-      target.onHit();
+      target.onHit(false, launch ? 'rise' : undefined);
     }
   }
 
@@ -196,10 +198,21 @@ export class Combat {
       shot.left -= dt;
       sprite.x += (shot.vx * dt) / 1000;
       sprite.y += (shot.vy * dt) / 1000;
-      if (shot.left > 0 && !this.shotLands(shot) && view.contains(sprite.x, sprite.y)) return true;
+      const landed = shot.left > 0 && this.shotLands(shot);
+      if (shot.left > 0 && !landed && view.contains(sprite.x, sprite.y)) return true;
+      if (landed && shot.charged && shot.kind === 'shot' && state.skill('burst')) this.burst(shot);
       sprite.destroy();
       return false;
     });
+  }
+
+  /** Estallido del Disparo cargado: alcanza a quienes el disparo no tocó. */
+  private burst({ sprite: { x, y }, struck }: Shot): void {
+    this.game.fx.boom(x, y, 1.1);
+    for (const enemy of [...this.enemies]) {
+      if (!enemy.active || struck.has(enemy) || !overlaps(around(x, y, CHARGE.burstRadius), enemy.hitbox())) continue;
+      enemy.takeHit({ damage: CHARGE.burstDamage, x, y, kind: 'shot' });
+    }
   }
 
   private shotLands(shot: Shot): boolean {

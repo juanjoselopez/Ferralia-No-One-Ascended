@@ -3,6 +3,8 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { audio } from '../audio/engine';
 import { state } from '../core/state';
+import { RIVER_FLAG } from '../core/world';
+import { fountainWakes } from './epilogue';
 import type { Story } from './index';
 import { addGate, addSwitch } from './devices';
 
@@ -40,8 +42,9 @@ const sink: Story = (game) => {
 
 const plaza: Story = (game) => {
   game.fx.motes(0xffd890, true, 8);
+  if (fountainWakes(game)) return;
   // Sin agua no hay vapor para todos: el pueblo raciona también la luz.
-  if (state.has('prologue.done')) game.room.lanterns.filter((_, i) => i % 3).forEach((lantern) => {
+  if (state.has('prologue.done') && !state.has(RIVER_FLAG)) game.room.lanterns.filter((_, i) => i % 3).forEach((lantern) => {
     lantern.image.setFrame('prop/lantern/off');
     lantern.glow.setVisible(false);
   });

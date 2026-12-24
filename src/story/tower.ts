@@ -267,7 +267,7 @@ export function countSeven(game: GameScene): boolean {
     await game.wait(500);
     await ui.titleCard('chapter.2.end', 'chapter.2.end.sub', 3);
     ui.letterbox(false);
-    game.travel({ room: 'lantern', spawn: 'beacon', by: 'fade' });
+    game.travel({ room: 'study', spawn: 'start', by: 'fade' });
   });
   return true;
 }

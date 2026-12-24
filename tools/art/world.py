@@ -18,7 +18,14 @@ THEMES = {
     "trench": ("#33403A", "#4A5A4C", "#7FB09A", "#6A5A3C"),
     "forge": ("#3A2A34", "#5A3A3A", "#C8643A", "#7A5048"),
     "office": ("#4A2A38", "#6A3E4A", "#D8B070", "#8A5A3C"),
+    "river": ("#5E4236", "#7E5C46", "#C89A6A", "#8A5A3C"),
+    "harbor": ("#2A3650", "#3C4C6A", "#8A9AB0", "#6A4E44"),
+    "gallery": ("#2C4A60", "#40667E", "#A8D4DC", "#6A7690"),
+    "drowned": ("#3A5A66", "#547C82", "#A8C8B8", "#7A8A7A"),
+    "sluice": ("#36444C", "#4C5E66", "#9AACB0", "#7A5A44"),
 }
+# Temas que comparten la trama de otro, con sus propios colores.
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 
@@ -28,7 +35,23 @@ def fill_tile(theme, rng):
     dark = mix(base, (16, 10, 28), .35)
     px = np.zeros((T, T, 3), np.uint8)
     px[:] = base
-    if theme == "scrap":
+    theme = PATTERNS.get(theme, theme)
+    if theme == "river":   # Barro seco: placas partidas.
+        x, y = int(rng.integers(4, 12)), int(rng.integers(4, 12))
+        for k in range(T):
+            px[k, int(np.clip(x + round(1.6 * sin(k * .9 + x)), 0, 15))] = dark
+            px[int(np.clip(y + round(1.4 * sin(k * .8 + y)), 0, 15)), k] = dark
+        for _ in range(3):
+            a, b = rng.integers(0, 14), rng.integers(0, 14)
+            px[a:a + 2, b:b + 3] = mix(base, detail, .6)
+    elif theme == "sluice":   # Hormigón: juntas anchas y chorreaduras.
+        px[15], px[:, 15] = dark, dark
+        px[0, :15] = mix(base, detail, .7)
+        if rng.random() < .5:
+            px[rng.integers(0, 5):rng.integers(9, 15), rng.integers(2, 13)] = mix(base, (150, 180, 170), .28)
+        if rng.random() < .4:
+            px[rng.integers(3, 12), 3:rng.integers(6, 13)] = mix(base, detail, .5)
+    elif theme == "scrap":
         for _ in range(3):
             x, y, w, h = rng.integers(0, 11), rng.integers(0, 12), rng.integers(3, 7), rng.integers(2, 5)
             px[y:y + h, x:x + w] = mix(base, detail, .7)
@@ -235,12 +258,17 @@ def well():
     return c.outline()
 
 
-def fountain():
+def fountain(on=False):
     c = Canvas(88, 46)
+    if on:   # Dos arcos de agua y una gota que se escapa
+        for side in (-1, 1):
+            c.flat([cap(44 + side * k * 4, 10 - 6 * sin(k * .52) + k * k * .55, 44 + side * (k + 1) * 4, 10 - 6 * sin((k + 1) * .52) + (k + 1) ** 2 * .55, 1.5) for k in range(6)], "#9FE8F4")
     c.part([cap(44, 8, 44, 32, 4, 6)], "#7A7086", shade=2)
     c.part([ell(44, 14, 15, 4)], "#8A8098", shade=2)
     c.part([poly((4, 28), (84, 28), (78, 46), (10, 46))], "#6A6078", shade=4)
-    c.part([ell(44, 28, 38, 3)], "#4A4058", shade=0)
+    c.part([ell(44, 28, 38, 3)], "#4FA8C0" if on else "#4A4058", shade=0)
+    if on:
+        c.flat([cap(16, 28, 34, 27.6, .8), cap(52, 28.4, 70, 28, .8)], "#D8FBFF")
     return c.outline()
 
 
@@ -306,7 +334,7 @@ def prop_frames() -> dict:
     p = {
         "lantern/on": lantern(True), "lantern/off": lantern(False), "mural/myth": mural(True), "mural/truth": mural(False),
         "stall": stall(), "screen/off": screen(0), "screen/on": screen(1), "beacon/off": beacon(False), "beacon/on": beacon(True),
-        "well": well(), "fountain": fountain(), "crane": crane(), "wagon": wagon(), "chalk": chalk_mark(),
+        "well": well(), "fountain": fountain(), "fountain/on": fountain(True), "crane": crane(), "wagon": wagon(), "chalk": chalk_mark(),
         "heap/0": heap(1, 110, 60), "heap/1": heap(5, 150, 84), "heap/2": heap(9, 70, 40),
     }
     for i in range(3):

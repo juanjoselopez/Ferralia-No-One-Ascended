@@ -249,4 +249,98 @@ export const QUESTS: readonly QuestDef[] = [
     ],
     reward: { xp: { wrench: 15, gauntlet: 15 }, bond: 5 },
   },
+  {
+    id: 'river', kind: 'main', name: 'quest.river', start: 'C2-15',
+    steps: [
+      { done: 'C3-01', text: 'quest.river.1', room: 'g_inn' },
+      { done: 'C3-lock', text: 'quest.river.2', room: 'u_lock' },
+      { done: 'C3-quay', text: 'quest.river.3', room: 'r_dredge' },
+      { done: 'ines.dead', text: 'quest.river.4', room: 's_roofs' },
+      { done: 'C3-05', text: 'quest.river.5', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },
+  },
+  {
+    id: 'slow', kind: 'main', name: 'quest.slow', start: 'C3-05',
+    steps: [
+      { done: 'C3-intake', text: 'quest.slow.1', room: 'w_intake' },
+      { done: 'drain.dead', text: 'quest.slow.2', room: 'w_drain' },
+      { done: 'gully.dead', text: 'quest.slow.3', room: 'c_basin' },
+      { done: 'corwen.dead', text: 'quest.slow.4', room: 'h_hall' },
+      { done: 'river.free', text: 'quest.slow.5', room: 'h_wall' },
+      { done: 'C3-11', text: 'quest.slow.6', room: 'u_canal' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 6 },
+  },
+  {
+    id: 'letter', kind: 'main', name: 'quest.letter', start: 'C3-05',
+    steps: [
+      { done: 'C3-marks', text: 'quest.letter.1', room: 'c_marks' },
+      { done: 'count.mark.6', text: 'quest.letter.2', room: 'h_ledger' },
+      { done: 'C3-letter', text: 'quest.letter.3', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 20 }, bond: 6 },
+  },
+  {
+    id: 'buckets', kind: 'side', name: 'quest.buckets', start: 'C3-celia-1',
+    steps: [
+      { done: 'buckets.all', text: 'quest.buckets.1', room: 's_stairs' },
+      { done: 'C3-celia-3', text: 'quest.buckets.2', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 10 } },
+  },
+  {
+    id: 'leaks', kind: 'side', name: 'quest.leaks', start: 'C3-leak',
+    steps: [
+      { done: 'leaks.open', text: 'quest.leaks.1', room: 'w_stacks' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'guild', kind: 'side', name: 'quest.guild', start: 'C3-mateo-1',
+    steps: [
+      { done: 'count.part.3', text: 'quest.guild.1', room: 'f_hooks' },
+      { done: 'C3-mateo-3', text: 'quest.guild.2', room: 's_pump' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'names', kind: 'side', name: 'quest.names', start: 'C3-tobias-1',
+    steps: [
+      { done: 'count.name.2', text: 'quest.names.1', room: 'r_wreck' },
+      { done: 'C3-recall-nico', text: 'quest.names.2', room: 'r_nets' },
+      { done: 'C3-tobias-4', text: 'quest.names.3', room: 'r_crosses' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'eels', kind: 'side', name: 'quest.eels', start: 'C3-ramona-1',
+    steps: [
+      { done: 'kill.eel.8', text: 'quest.eels.1', room: 'w_glass' },
+      { done: 'C3-ramona-3', text: 'quest.eels.2', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 25 } },
+  },
+  {
+    id: 'nela', kind: 'side', name: 'quest.nela', start: 'C3-pip-1',
+    steps: [
+      { done: 'C3-ramona-nela', text: 'quest.nela.1', room: 's_square' },
+      { done: 'C3-pip-2', text: 'quest.nela.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 } },
+  },
+  {
+    id: 'bath', kind: 'side', name: 'quest.bath', start: 'C3-moss-1',
+    steps: [
+      { done: 'C3-moss-2', text: 'quest.bath.1', room: 'u_canal' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 } },
+  },
+  {
+    id: 'account', kind: 'side', name: 'quest.account', start: 'item.ledger',
+    steps: [
+      { done: 'C3-account-1', text: 'quest.account.1', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 }, bond: 3 },
+  },
 ];

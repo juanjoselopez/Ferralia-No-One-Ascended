@@ -33,6 +33,8 @@ interface SaveData {
   xp: Record<WeaponId, number>;
   /** Enemigos vencidos, por tipo. */
   kills: Record<string, number>;
+  /** Chip con que Eco pelea, si tiene los dos. */
+  chip?: 'ember' | 'frost';
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
   log: PlayLog;
@@ -151,6 +153,13 @@ class GameState {
 
   can(ability: Ability): boolean {
     return this.data.abilities.includes(ability);
+  }
+
+  /** Chip activo de Eco, o nada si aún no tiene ninguno. */
+  get chip(): 'ember' | 'frost' | undefined {
+    const [ember, frost] = [this.can('ember'), this.can('frost')];
+    if (ember && frost) return this.data.chip ?? 'ember';
+    return ember ? 'ember' : frost ? 'frost' : undefined;
   }
 
   learn(ability: Ability): void {

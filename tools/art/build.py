@@ -9,12 +9,15 @@ from emotes import emote_frames
 from font import build_font
 from forge import forge_frames
 from glass import glass_frames
+from harbor import harbor_frames
 from mirrors import mirror_frames
 from people import people_frames
 from pixel import Canvas
 from portraits import portrait_frames
 from stations import station_frames
+from tide import tide_frames
 from undercity import undercity_frames
+from waterland import water_backdrops
 from world import backdrops, prop_frames, tileset
 
 HERE = Path(__file__).parent
@@ -26,7 +29,7 @@ def all_frames(style: str) -> dict:
     """Todos los dibujos en un acabado."""
     Canvas.style = style
     return {**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(),
-            **mirror_frames(), **forge_frames(), **prop_frames(), **portrait_frames()}
+            **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames()}
 
 
 def union(a: tuple, b: tuple) -> tuple:
@@ -77,7 +80,7 @@ def main():
     save(classic, "atlas-classic.webp")
     (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
     save(tileset(), "tiles.png")
-    for name, px in backdrops().items():
+    for name, px in {**backdrops(), **water_backdrops()}.items():
         save(Image.fromarray(px, "RGBA"), f"bg/{name.replace('/', '-')}.png", 64)
     image, metrics = build_font(HERE / "jersey-10.ttf")
     save(image, "font.png")

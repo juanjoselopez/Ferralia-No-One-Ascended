@@ -5,6 +5,10 @@ import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { crisol } from './crisol';
+import { dam } from './dam';
+import { links } from './links';
+import { river } from './river';
+import { tide } from './tide';
 import { waste } from './waste';
 import type { TextKey } from './index';
 
@@ -16,13 +20,17 @@ export const en: Record<TextKey, string> = {
   ...glass.en,
   ...waste.en,
   ...crisol.en,
+  ...links.en,
+  ...river.en,
+  ...tide.en,
+  ...dam.en,
   'title.name': 'FERRALIA',
   'title.sub': 'No One Ascended',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 2 · test version',
+  'title.version': 'Prologue to Chapter 3 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

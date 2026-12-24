@@ -1,6 +1,9 @@
 /** Contrato común de los enemigos. Los tipos concretos viven en `enemies/`, uno por bioma. */
+import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import { FROST, RISE } from '../config/physics';
+import { ATLAS } from '../core/assets';
 import type { EnemyKind } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { Actor, type BodyBox } from './actor';
@@ -15,6 +18,8 @@ export interface Hit {
   heavy?: boolean;
   /** Disparo cargado: atraviesa blindajes. */
   charged?: boolean;
+  /** Lanza al aire, como la Alzada. */
+  launch?: boolean;
 }
 
 export type HitResult = 'hurt' | 'blocked' | 'ignored';
@@ -33,6 +38,8 @@ export abstract class Enemy extends Actor {
   /** La Chispa de Eco le hace efecto. */
   readonly conductive: boolean = true;
   protected stunned = 0;
+  /** Bloque de hielo que lo encierra y sirve de escalón. */
+  private ice?: Phaser.Types.Physics.Arcade.ImageWithStaticBody | undefined;
 
   constructor(protected readonly game: GameScene, x: number, y: number, frame: string, box: BodyBox, public hp: number) {
     super(game, x, y, frame, box);
@@ -43,6 +50,7 @@ export abstract class Enemy extends Actor {
 
   tick(dt: number): void {
     this.stunned -= dt;
+    if (this.ice) return this.tickIce();
     // El agua contaminada disuelve lo que cae en ella.
     if (!this.scripted && this.game.room.isLiquid(this.x, this.y - 4)) return this.die();
     if (this.stunned > 0 || this.game.player.frozen) return;
@@ -53,11 +61,45 @@ export abstract class Enemy extends Actor {
     this.act(dt);
   }
 
+  /** El hielo lo detiene; mientras tanto se puede pisar. Un golpe pesado lo rompe y duele el doble. */
+  freeze(): void {
+    if (this.ice) return;
+    this.stunned = FROST.foeMs;
+    this.setTint(0x9adcf4);
+    const { x, y, width, height } = this.body;
+    const ice = this.game.physics.add.staticImage(x + width / 2, y + height / 2, ATLAS, 'fx/iceblock/0').setDepth(DEPTH.enemy + 1).setAlpha(0.75);
+    ice.setDisplaySize(width + 12, height + 8).refreshBody();
+    ice.body.checkCollision.down = ice.body.checkCollision.left = ice.body.checkCollision.right = false;
+    this.game.physics.add.collider(this.game.player, ice, undefined, () => !this.game.player.dropping);
+    this.ice = ice;
+  }
+
+  private tickIce(): void {
+    this.body.setVelocity(0, 0);
+    if (this.stunned > 0) return;
+    this.thaw();
+  }
+
+  private thaw(): void {
+    this.ice?.destroy();
+    this.ice = undefined;
+    if (!this.active) return;
+    this.clearTint();
+    this.game.fx.puff(this.x, this.body.center.y, 1.2);
+  }
+
+  get frozen(): boolean {
+    return this.ice !== undefined;
+  }
+
   takeHit(hit: Hit): HitResult {
-    this.hp -= hit.damage;
+    const shattered = this.frozen && hit.heavy === true;
+    if (shattered) this.thaw();
+    this.hp -= hit.damage * (shattered ? 2 : 1);
     this.lastHit = hit.kind;
     this.flash();
-    this.stunned = 160;
+    if (!this.frozen) this.stunned = hit.launch ? RISE.stunMs : 160;
+    if (hit.launch && this.body.allowGravity) this.body.setVelocityY(RISE.launch);
     this.body.setVelocityX((this.x < hit.x ? -1 : 1) * (hit.heavy ? 250 : hit.kind === 'melee' ? 170 : 60));
     if (this.hp <= 0) this.die();
     return 'hurt';
@@ -71,6 +113,8 @@ export abstract class Enemy extends Actor {
   }
 
   protected die(): void {
+    this.ice?.destroy();
+    this.ice = undefined;
     audio.sfx('kill');
     this.game.fx.boom(this.x, this.body.center.y, 0.9);
     this.game.combat.onKill(this);

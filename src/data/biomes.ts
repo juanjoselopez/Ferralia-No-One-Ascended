@@ -7,9 +7,13 @@ import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
+import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
 import { GLASS_ROOMS } from './rooms/glass';
 import { MIRROR_ROOMS } from './rooms/mirrors';
+import { RIVER_ROOMS } from './rooms/riverbed';
 import { RUIN_ROOMS } from './rooms/ruins';
+import { SALVIA_ROOMS } from './rooms/salvia';
+import { CREST_ROOMS, SLUICE_ROOMS } from './rooms/sluice';
 import { TOWER_ROOMS } from './rooms/tower';
 import { TOWN_ROOMS } from './rooms/town';
 import { TRENCH_ROOMS } from './rooms/trench';
@@ -37,6 +41,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'forge', name: 'biome.forge', color: 0x9a4a34, rooms: FURNACE_ROOMS, sheet: 'crisol' },
   { id: 'chains', name: 'biome.chains', color: 0x5a6288, rooms: CHAIN_ROOMS, sheet: 'crisol' },
   { id: 'tower', name: 'biome.tower', color: 0x6a4a7a, rooms: TOWER_ROOMS, sheet: 'crisol' },
+  { id: 'river', name: 'biome.river', color: 0x9a6a48, rooms: RIVER_ROOMS, sheet: 'river' },
+  { id: 'salvia', name: 'biome.salvia', color: 0x4a5e8a, rooms: SALVIA_ROOMS, sheet: 'river' },
+  { id: 'gallery', name: 'biome.gallery', color: 0x3a7a94, rooms: GALLERY_ROOMS, sheet: 'dam' },
+  { id: 'drowned', name: 'biome.drowned', color: 0x3a5e6e, rooms: DROWNED_ROOMS, sheet: 'dam' },
+  { id: 'sluice', name: 'biome.sluice', color: 0x5a6e78, rooms: SLUICE_ROOMS, sheet: 'dam' },
+  { id: 'crest', name: 'biome.crest', color: 0x7a7a9a, rooms: CREST_ROOMS, sheet: 'dam' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

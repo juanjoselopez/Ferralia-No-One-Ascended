@@ -85,8 +85,9 @@ const FURNACES: RoomDef[] = [
     props: [...row('furnace', 19, 10, 44), ...row('mold', 19, 106)],
     enemies: [['bellows', 35, 19], ['slag', 46, 19], ['bellows', 85, 19]],
     pickups: [{ kind: 'item', id: 'plate.1', x: 98, y: 14 }],
+    beacon: { x: 102.6, y: 19, spawn: 'beacon' },
     exits: [{ rect: [0, 15, 1, 4], to: 'f_valves', spawn: 'right' }, { rect: [111, 15, 1, 4], to: 'f_sluice', spawn: 'left' }],
-    spawns: { left: [3, 19], right: [108.5, 19] },
+    spawns: { left: [3, 19], right: [108.5, 19], beacon: [102.6, 19] },
   },
   {
     // Subida en zigzag. Los yunques caen sobre quien se detiene debajo, y después sirven de escalón.
@@ -124,10 +125,13 @@ const FURNACES: RoomDef[] = [
 const CHAINS: RoomDef[] = [
   {
     ...FORGE, id: 'f_hooks', name: 'room.f_hooks', width: 112, height: 28, map: [26, 4, 4, 1],
-    solids: [[0, 19, 14, 9], [49, 19, 9, 9], [96, 19, 16, 9], [0, 0, 112, 3], [0, 3, 1, 12], [111, 3, 1, 12]],
+    solids: [[0, 19, 14, 9], [49, 19, 9, 9], [96, 19, 16, 9], [0, 0, 112, 3], [0, 3, 1, 12], [111, 3, 1, 12], [49, 3, 1, 6], [57, 3, 1, 6], [49, 9, 3, 1], [55, 9, 3, 1]],
+    lids: [{ id: 'lid.hooks', strip: [52, 9, 3] }],
+    platforms: [[51, 14, 5]],
     chains: [{ from: [15, 19], to: [47, 19], gap: 8, speed: 62 }, { from: [59, 18], to: [95, 18], gap: 9, speed: -58 }],
     props: [...row('mold', 19, 8, 54), ...row('crate', 19, 106)],
     enemies: [['slag', 55, 19], ['scout', 78, 9], ['slag', 102, 19]],
+    pickups: [{ kind: 'gear', id: 'gear.hooks', x: 50.6, y: 9 }, { kind: 'item', id: 'part.1', x: 52, y: 19, needs: 'C3-mateo-1' }],
     exits: [{ rect: [0, 15, 1, 4], to: 'f_embers', spawn: 'right' }, { rect: [111, 15, 1, 4], to: 'f_reverse', spawn: 'left' }],
     spawns: { left: [3, 19], right: [108.5, 19] },
   },
@@ -139,6 +143,7 @@ const CHAINS: RoomDef[] = [
     chains: [{ from: [15, 19], to: [54, 19], gap: 7.8, speed: -128, lever: 'one' }, { from: [66, 18], to: [91, 18], gap: 8.3, speed: -128, lever: 'two' }],
     props: [...row('mold', 19, 102)],
     enemies: [['scout', 36, 9], ['scout', 74, 8], ['bellows', 103.5, 19]],
+    pickups: [{ kind: 'item', id: 'part.2', x: 57, y: 19, needs: 'C3-mateo-1' }],
     hints: [{ x: 9, range: 5, text: 'hint.lever' }],
     exits: [{ rect: [0, 15, 1, 4], to: 'f_hooks', spawn: 'right' }, { rect: [107, 15, 1, 4], to: 'f_press', spawn: 'left' }],
     spawns: { left: [3, 19], right: [104.5, 19] },
@@ -149,9 +154,10 @@ const CHAINS: RoomDef[] = [
     presses: [[16, 19, 13, 2700, 0], [23, 19, 13, 2700, 700], [30, 19, 13, 2700, 1400], [37, 19, 13, 2700, 2100], [85, 19, 13, 2300, 0], [92, 19, 13, 2300, 1100]],
     props: [...row('mold', 19, 8, 56, 70)],
     enemies: [['anvil', 63, 10]],
-    pickups: [{ kind: 'item', id: 'plate.2', x: 33.5, y: 19 }],
+    pickups: [{ kind: 'item', id: 'plate.2', x: 33.5, y: 19 }, { kind: 'item', id: 'part.3', x: 73, y: 19, needs: 'C3-mateo-1' }],
+    beacon: { x: 97, y: 19, spawn: 'beacon' },
     exits: [{ rect: [0, 15, 1, 4], to: 'f_reverse', spawn: 'right' }, { rect: [101, 15, 1, 4], to: 'f_lift', spawn: 'left' }],
-    spawns: { left: [3, 19], right: [98.5, 19] },
+    spawns: { left: [3, 19], right: [98.5, 19], beacon: [97, 19] },
   },
   {
     ...FORGE, id: 'f_lift', name: 'room.f_lift', width: 40, height: 62, map: [37.5, 3, 2, 2],

@@ -23,6 +23,8 @@ interface BossFight {
   gates?: readonly Gate[];
   /** Queda otra fase: la arena sigue cerrada y no hay cura completa. */
   more?: boolean;
+  /** Fila del suelo donde caen las compuertas. */
+  floor?: number;
   /** Música al terminar. */
   after?: MusicId;
 }
@@ -36,13 +38,13 @@ export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
 }
 
 export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
-  const { boss, flag, subtitle, intro, hint, xp, more = false, after = 'sewer' } = fight;
+  const { boss, flag, subtitle, intro, hint, xp, more = false, after = 'sewer', floor = 19 } = fight;
   const { player } = game;
   game.locked = true;
   player.frozen = true;
   await game.wait(fight.gates ? 200 : 900);
   player.frozen = true;
-  const gates = fight.gates ?? [0, 39].map((column) => dropGate(game, column, 19));
+  const gates = fight.gates ?? [0, 39].map((column) => dropGate(game, column, floor));
   if (game.miri) game.miri.mode = 'stay';
   if (intro && game.once(intro)) await game.talk(intro);
   player.frozen = true;

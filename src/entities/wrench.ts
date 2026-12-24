@@ -3,7 +3,7 @@
  * y estoca durante el Impulso, según el nivel alcanzado.
  */
 import { audio } from '../audio/engine';
-import { COUNTER, ROOK, WRENCH } from '../config/physics';
+import { COUNTER, RISE, ROOK, TEMPER_DAMAGE, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
 import type { Rect } from '../core/types';
@@ -21,6 +21,7 @@ const LOOK: Record<MoveId, { pose: string; arc: string; dx: number; dy: number; 
   third: { pose: 'rook/slash3', arc: 'fx/archeavy', dx: 14, dy: -26, box: { x: -8, y: -64, w: 60, h: 64 } },
   up: { pose: 'rook/upslash', arc: 'fx/arcup', dx: 0, dy: -34, box: { x: -24, y: -76, w: 48, h: 46 } },
   spin: { pose: 'rook/spin', arc: 'fx/arcspin', dx: 0, dy: -22, box: { x: -36, y: -56, w: 72, h: 66 } },
+  rise: { pose: 'rook/rise', arc: 'fx/arcup', dx: 4, dy: -40, box: { x: -16, y: -88, w: 46, h: 78 } },
   thrust: { pose: 'rook/thrust', arc: 'fx/arcthrust', dx: 30, dy: -20, box: { x: 0, y: -34, w: 58, h: 28 } },
 };
 
@@ -84,6 +85,8 @@ export class Wrench {
       this.buffered = false;
       this.begin(this.choose());
     }
+    // Alzada: tras el golpe hacia arriba, mantener el botón.
+    if (this.move === 'up' && this.link === 0 && this.left > 0 && this.left < 60 && input.down('attack') && input.down('up') && this.rook.grounded && state.can('rise')) this.begin('rise');
     this.strike();
   }
 
@@ -111,9 +114,10 @@ export class Wrench {
     // Entre golpes de la cadena se puede girar.
     rook.face(Number(input.down('right')) - Number(input.down('left')));
     rook.anims.stop();
+    if (move === 'rise') rook.leap(ROOK.jumpSpeed * RISE.factor);
     const { arc, dx, dy } = LOOK[move];
     this.game.fx.slash(rook, arc, dx, dy);
-    audio.sfx(move === 'third' || move === 'thrust' ? 'slashHeavy' : 'slash');
+    audio.sfx(move === 'third' || move === 'thrust' || move === 'rise' ? 'slashHeavy' : 'slash');
   }
 
   private strike(): void {
@@ -123,7 +127,7 @@ export class Wrench {
     const { rook, game } = this;
     const { box } = LOOK[this.move];
     const x = rook.facing > 0 ? rook.x + box.x : rook.x - box.x - box.w;
-    game.combat.melee({ x, y: rook.y + box.y, w: box.w, h: box.h }, { damage, heavy }, this.swing);
+    game.combat.melee({ x, y: rook.y + box.y, w: box.w, h: box.h }, { damage: damage + rook.roll.bonus + (state.skill('temper') ? TEMPER_DAMAGE : 0), heavy, launch: this.move === 'rise' }, this.swing);
     if (this.move !== 'third' || this.quaked) return;
     this.quaked = true;
     game.fx.shake(4, 120);

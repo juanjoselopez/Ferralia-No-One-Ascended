@@ -64,6 +64,21 @@ const SOUNDS = {
     { wave: 'sine', from: 300, to: 90, time: 0.3, gain: 0.2 },
   ],
   grip: [{ wave: 'noise', from: 2600, to: 1500, time: 0.07, gain: 0.25 }],
+  /** La sirena de la represa: la misma en el Cauce y en el Pueblo hundido. */
+  siren: [
+    { wave: 'sawtooth', from: 330, to: 587, time: 0.9, gain: 0.16 },
+    { wave: 'sawtooth', from: 587, to: 330, time: 1.1, gain: 0.16, delay: 0.9 },
+    { wave: 'triangle', from: 165, to: 293, time: 0.9, gain: 0.3 },
+    { wave: 'triangle', from: 293, to: 165, time: 1.1, gain: 0.3, delay: 0.9 },
+  ],
+  freeze: [
+    { wave: 'triangle', from: 1400, to: 2600, time: 0.16, gain: 0.25 },
+    { wave: 'triangle', from: 2100, to: 3300, time: 0.2, gain: 0.18, delay: 0.07 },
+    { wave: 'noise', from: 5200, to: 2600, time: 0.22, gain: 0.25 },
+  ],
+  roll: [{ wave: 'noise', from: 500, to: 1500, time: 0.26, gain: 0.4 }],
+  bubble: [{ wave: 'sine', from: 260, to: 620, time: 0.12, gain: 0.3 }],
+  chalk: [{ wave: 'noise', from: 3800, to: 2600, time: 0.09, gain: 0.35 }],
   /** Aviso de ataque: el mismo timbre para todos los jefes. */
   warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
   roar: [

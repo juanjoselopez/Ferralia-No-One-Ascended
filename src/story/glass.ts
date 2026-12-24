@@ -7,6 +7,7 @@ import { Caravan } from '../entities/bosses/caravan';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
+import { startRiver } from './epilogue';
 import type { Story } from './index';
 import { reachInn } from './tower';
 import { forceMemory } from './station';
@@ -54,6 +55,7 @@ async function rumble(game: GameScene): Promise<void> {
 const inn: Story = (game) => {
   dust(game);
   if (reachInn(game)) return;
+  startRiver(game);
   if (!state.has('C2-inn')) {
     const people = [game.things.addPerson('sera', 63.5, 22), game.things.addPerson('dunia', 46, 22)];
     game.when(68, () => void welcome(people));

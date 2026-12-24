@@ -6,7 +6,7 @@ import type { EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
 
 export type WeaponId = 'wrench' | 'gauntlet';
-export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'rapid' | 'pierce' | 'heavyshot';
+export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst';
 
 export interface SkillDef {
   id: SkillId;
@@ -33,6 +33,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'finisher', xp: 60, name: 'skill.finisher', text: 'skill.finisher.text' },
       { id: 'thrust', xp: 110, name: 'skill.thrust', text: 'skill.thrust.text' },
       { id: 'quake', xp: 190, name: 'skill.quake', text: 'skill.quake.text' },
+      { id: 'temper', xp: 320, name: 'skill.temper', text: 'skill.temper.text' },
     ],
   },
   gauntlet: {
@@ -41,6 +42,8 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'rapid', xp: 15, name: 'skill.rapid', text: 'skill.rapid.text' },
       { id: 'pierce', xp: 65, name: 'skill.pierce', text: 'skill.pierce.text' },
       { id: 'heavyshot', xp: 160, name: 'skill.heavyshot', text: 'skill.heavyshot.text' },
+      { id: 'quickcharge', xp: 270, name: 'skill.quickcharge', text: 'skill.quickcharge.text' },
+      { id: 'burst', xp: 400, name: 'skill.burst', text: 'skill.burst.text' },
     ],
   },
 };
@@ -48,6 +51,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
 /** Experiencia que deja cada enemigo al arma que lo vence. */
 export const ENEMY_XP: Record<EnemyKind, number> = {
   rat: 1, bat: 1, scout: 2, shield: 3, tallyman: 4, blob: 2, crawler: 2, meter: 3, collector: 4, scorpion: 3, roller: 3, vulture: 2, mirrorer: 4, moth: 1, helio: 3, sapper: 3, sentry: 3, broken: 4, slag: 3, bellows: 3, anvil: 4, welder: 5,
+  lamprey: 3, net: 3, soldier: 5, eel: 4, jelly: 3, turtle: 5, suit: 5,
 };
 
 /** Lo que enseña un jefe. La reciben las dos armas. */

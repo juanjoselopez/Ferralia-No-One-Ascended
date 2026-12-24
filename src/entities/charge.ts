@@ -19,14 +19,18 @@ export class Charge {
   constructor(game: GameScene, rook: Player) {
     this.glow = game.add.circle(0, 0, 5, 0x4fe0c0).setStrokeStyle(2, 0xffffff).setDepth(DEPTH.fx).setVisible(false);
     listen(game, 'postupdate', () => {
-      const k = Math.min(1, this.held / CHARGE.ms);
+      const k = Math.min(1, this.held / this.needed);
       const pulse = this.full ? 1 + Math.sin(game.time.now / 50) * 0.2 : k;
       this.glow.setVisible(this.held > SHOW_MS).setPosition(rook.x + rook.facing * 13, rook.y - 20).setScale(pulse * 1.3).setFillStyle(this.full ? 0xfff0b0 : 0x4fe0c0);
     });
   }
 
   private get full(): boolean {
-    return this.held >= CHARGE.ms;
+    return this.held >= this.needed;
+  }
+
+  private get needed(): number {
+    return state.skill('quickcharge') ? CHARGE.quickMs : CHARGE.ms;
   }
 
   reset(): void {

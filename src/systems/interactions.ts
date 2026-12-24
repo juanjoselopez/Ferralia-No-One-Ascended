@@ -9,6 +9,7 @@ import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { PERSON_FEET, PERSON_HEIGHT } from '../entities/actor';
 import { input } from './input';
+import { NETWORK, reachable } from '../ui/travel';
 
 export interface Interaction {
   x: number;
@@ -84,11 +85,15 @@ export class Interactions {
     const here = () => state.data.checkpoint.room === this.game.room.def.id;
     const image = this.game.add.image(x, y + 1, ATLAS, here() ? 'prop/beacon/on' : 'prop/beacon/off').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4);
     this.beaconGlow = this.game.fx.glow(x, y - 56, 1, true).setVisible(here());
+    const { id } = this.game.room.def;
+    // Quien ya descansó aquí y no necesita nada, puede viajar.
+    const rested = () => here() && state.data.hp === state.data.maxHp && state.has(NETWORK) && reachable(id).length > 0;
     this.add({
-      x, y, range: 24, label: 'ui.rest',
+      x, y, range: 24, get label(): TextKey { return rested() ? 'ui.travel' : 'ui.rest'; },
       run: () => {
+        if (rested()) return this.game.ui.openTravel();
         state.healFully();
-        const saved = state.save({ room: this.game.room.def.id, spawn });
+        const saved = state.save({ room: id, spawn });
         image.setFrame('prop/beacon/on');
         this.beaconGlow?.setVisible(true);
         this.game.player.pose('rook/kneel');

@@ -413,6 +413,16 @@ LOOKS = {
     "ossia": Look("#D0A070", "#F6E6D0", "#3A2A44", pants="#2A2230", boots="#5A2A3A", eye="#E0A030", ears="long", muzzle=2.8, trim="#D8B070", coat_len=11, tail="cat"),
     "nadia": Look("#B0A8A0", "#E8E0D8", "#7A5A3C", ears="round", muzzle=3, eye="#4A6A5A", scarf="#A84A3A", coat_len=5, bulk=.6),
     "tallyman": Look("#5A5048", "#8A7C6C", "#3A3A44", ears="round", muzzle=5, mask="#E4DCC8", hat="#26242E", coat_len=11, trim="#E4DCC8", pants="#26242E"),
+    "fermin": Look("#9A8068", "#D8C4A8", "#6A7A4A", ears="round", muzzle=4.4, eye="#4A3020", scarf="#C46A3A", coat_len=7, tail="cat"),
+    "amparo": Look("#C89A6A", "#F0DCB8", "#A85A6A", ears="long", muzzle=2.6, eye="#4A7A4A", coat_len=11, trim="#E8D8A8"),
+    "beto": Look("#7A5E4A", "#D8C0A0", "#C8904A", ears="round", muzzle=3.6, eye="#2A3A2A", scarf="#4A8A8A", coat_len=6),
+    "celia": Look("#D8A878", "#F6E4C8", "#4A7A8A", ears="pointy", muzzle=3, eye="#8A4A2A", scarf="#E8C878", coat_len=10, tail="fluffy"),
+    "ramona": Look("#6A5A5A", "#E8E0D8", "#C8604A", ears="round", muzzle=5, eye="#2A1A20", coat_len=9, bulk=2, trim="#F4ECD8"),
+    "tobias": Look("#A8A098", "#E8E4DC", "#5A6A5A", ears="horns", muzzle=5.4, eye="#4A6A7A", hat="#4A5A6A", coat_len=10),
+    "mateo": Look("#8A6A4A", "#D8BC94", "#3E5A6A", ears="round", muzzle=4, eye="#2A3A2A", coat_len=6, goggles=True, bulk=.8, satchel=True),
+    "soldier": Look("#7A7068", "#B8A898", "#3E5A7A", ears="round", muzzle=5, eye="#2A1A20", hat="#2E4460", trim="#C8D8E0", coat_len=8, pants="#2E3A4A", bulk=1),
+    "ines": Look("#B8B4BC", "#ECE8EC", "#7A7A88", ears="long", muzzle=3, eye="#6A7AB8", coat_len=12.5, trim="#E4DCC8", pants="#3A3A46", boots="#4A4450", tail="cat"),
+    "gully": Look("#8A5A3A", "#EACBA2", "#2E7A80", ears="round", muzzle=3.4, eye="#2A3A2A", trim="#E8C84A", coat_len=5, tail="cat", pants="#3A4A5A", boots="#4A3A2C"),
 }
 
 
@@ -420,16 +430,31 @@ LOOKS = {
 SIZES = {"brakk": 1.34}
 
 
+def rolled(fur: str, scarf: str, light: str, i: int):
+    """Hecho una bola: el pelaje, una franja de tela y la punta de la cola que gira."""
+    c = Canvas(W, H)
+    x, y, a = W / 2, 53, i * pi / 2
+    c.part([ell(x, y, 9.4, 8.8)], fur, shade=4)
+    c.part([cap(x + cos(a) * 7, y + sin(a) * 6.4, x - cos(a) * 2, y - sin(a) * 2, 2.6, 1.6)], scarf, shade=1)
+    c.part([cap(x + cos(a + 2.4) * 7, y + sin(a + 2.4) * 6.4, x + cos(a + 3.1) * 7.4, y + sin(a + 3.1) * 6.8, 2.6, 1.4)], light, shade=1)
+    return c.outline().image()
+
+
 def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
-                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE},
+                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE,
+                 "swim": [Pose(bob=1 + b, lean=.25, legs=((.7 - k, .5), (-.5 + k, .7)), arm=1.3 + k, elbow=.3, back_arm=-1.2 - k, flare=2) for b, k in ((0, 0), (.6, .5), (0, .9), (.6, .5))],
+                 "rise": [Pose(bob=-1, lean=.2, legs=((.9, 1.2), (-.3, .5)), arm=2.9, elbow=.1, back_arm=-.8, tool=3.1, flare=3), Pose(bob=-2, lean=.1, legs=((.5, .9), (-.7, .3)), arm=3.1, elbow=0, back_arm=-1, tool=3.3, flare=5)]},
         "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
         "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},
         "brakk": {"idle": idle({"tool": 2.7}), "run": run(), "wind": [SLASH3[0]], "slam": [SLASH3[2], SLASH3[3]], "jump": JUMP, "charge": [Pose(bob=2, lean=1.7, legs=((a, .6), (-a, .4)), arm=1.2, elbow=.4, tool=1.9, flare=3) for a in (1.0, -.8)], "tired": [Pose(crouch=4, lean=.6, arm=.4, tool=.3, blink=b) for b in (False, True)]},
         "ossia": {"idle": idle(), "run": run(), "wind": [Pose(lean=-.7, legs=((.5, .3), (-.5, .2)), arm=2.6, elbow=.6, back_arm=-1.2, flare=1)], "stab": [Pose(bob=2, lean=1.5, legs=((1.1, .6), (-1.2, .3)), arm=1.55, elbow=0, back_arm=-1.4, flare=4)], "cast": [Pose(arm=2.9, elbow=0, back_arm=-2.6, flare=2, bob=b) for b in (0, -.5)], "jump": JUMP, "tired": [Pose(crouch=4, lean=.4, arm=.3, blink=b) for b in (False, True)]},
+        "soldier": {"idle": idle(), "run": run(), "wind": [Pose(lean=-.5, legs=((.4, .3), (-.5, .2)), arm=1.9, elbow=.7, back_arm=-1)], "stab": [Pose(bob=1, lean=1.1, legs=((.9, .5), (-1.0, .2)), arm=1.55, elbow=0, back_arm=-1.2, flare=3)], "hurt": HURT},
+        "ines": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [Pose(lean=-.6, legs=((.5, .3), (-.5, .2)), arm=2.7, elbow=.5, back_arm=-1.2, flare=1)], "stab": [Pose(bob=2, lean=1.4, legs=((1.1, .6), (-1.2, .3)), arm=1.55, elbow=0, back_arm=-1.4, flare=4)], "throw": THROW, "write": [Pose(arm=1.2, elbow=1.5, back_arm=.8, bob=b) for b in (0, .6)], "tired": [Pose(crouch=4, lean=.4, arm=.3, blink=b) for b in (False, True)]},
+        "gully": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [Pose(crouch=4, lean=-.4, arm=2.2, elbow=.5, back_arm=-1)], "stab": [DASH[0]], "tired": [Pose(crouch=4, lean=.4, arm=.3, blink=b) for b in (False, True)]},
         "tallyman": {"idle": idle(), "run": run(), "throw": THROW, "hurt": HURT},
     }
     for name in LOOKS:
@@ -439,12 +464,15 @@ def people_frames() -> dict:
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
                 image = draw_person(LOOKS[name], pose, SIZES.get(name, 1)).image()
-                if name in ("lia", "moss"):   # Son niños: misma figura, más pequeña.
+                if name in ("lia", "moss", "beto"):   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()
                     image.paste((0, 0, 0, 0), (0, 0, W, H))
                     image.paste(small, (W // 8, H - H * 3 // 4 - 1))
                 out[f"{name}/{anim}/{i}"] = image
+    for i in range(4):
+        out[f"rook/roll/{i}"] = rolled(LOOKS["rook"].fur, LOOKS["rook"].scarf, LOOKS["rook"].belly, i)
+        out[f"gully/roll/{i}"] = rolled(LOOKS["gully"].fur, LOOKS["gully"].coat, LOOKS["gully"].belly, i)
     return out
 
 

@@ -47,7 +47,7 @@ export class RecallField {
   /** Devuelve false si todavía descansa. */
   show(): boolean {
     if (this.active || this.rest > 0) return false;
-    this.left = RECALL.ms;
+    this.left = state.can('sound') ? RECALL.soundMs : RECALL.ms;
     this.apply(true);
     audio.sfx('eco');
     const { player, tweens, add } = this.game;
@@ -58,8 +58,22 @@ export class RecallField {
       person.sprite.x = person.home;
       tweens.add({ targets: person.sprite, alpha: 0.75, duration: 400 });
     }
+    if (state.can('sound')) this.echo();
     this.speak();
     return true;
+  }
+
+  /** Con sonido, lo escondido se oye: un eco viaja hacia cada secreto que falta en la sala. */
+  private echo(): void {
+    const { player, tweens, add, room } = this.game;
+    const hidden = (room.def.pickups ?? []).filter(({ id }) => !state.data.pickups.includes(id));
+    hidden.forEach(({ x, y }, i) => {
+      const [dx, dy] = [x * TILE - player.x, (y - 1) * TILE - (player.y - 24)];
+      const far = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(far, 210);
+      const ping = add.image(player.x, player.y - 24, ATLAS, 'fx/ping/0').setDepth(DEPTH.light).setRotation(Math.atan2(dy, dx));
+      tweens.add({ targets: ping, x: player.x + (dx / far) * reach, y: player.y - 24 + (dy / far) * reach, delay: 300 + i * 220, duration: 1100, repeat: 1, ease: 'Cubic.out', onRepeat: () => audio.sfx('eco'), onComplete: () => ping.destroy() });
+    });
   }
 
   /** Lo que se ve de cerca se comenta una sola vez. */

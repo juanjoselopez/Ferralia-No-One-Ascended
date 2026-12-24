@@ -8,6 +8,10 @@ import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { crisol } from './crisol';
+import { dam } from './dam';
+import { links } from './links';
+import { river } from './river';
+import { tide } from './tide';
 import { waste } from './waste';
 export const es = {
   ...chapter1.es,
@@ -17,13 +21,17 @@ export const es = {
   ...glass.es,
   ...waste.es,
   ...crisol.es,
+  ...links.es,
+  ...river.es,
+  ...tide.es,
+  ...dam.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Nadie ascendió',
   'title.continue': 'Continuar',
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo a capítulo 2 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 3 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',

@@ -154,7 +154,7 @@ export const CRISOL: Record<string, Step[]> = {
   'C2-brakk-2': [...say('brakk', 'C2-brakk-2.1'), ...say('brakk', 'C2-brakk-2.2')],
   'C2-nadia-4': [...say('nadia', 'C2-nadia-4.1')],
   'C2-bruno-5': [...say('bruno', 'C2-bruno-5.1'), ...say('bruno', 'C2-bruno-5.2')],
-  'C2-angry': [...say('worker', 'C2-angry.1')],
+  'C2-angry': [...say('fermin', 'C2-angry.1')],
   'C2-numbers': [
     ...say('miri', 'C2-numbers.1'),
     ...say('miri', 'C2-numbers.2'),

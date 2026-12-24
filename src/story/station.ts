@@ -6,10 +6,12 @@ import type { EnemyKind } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { addLightPlatforms, addMemory, addNode, dropGate } from './devices';
 import type { Story } from './index';
+import { riverGate } from './riverbed';
 import { drips, talkOnce } from './undercity';
 
 const lock: Story = (game) => {
   drips(game);
+  riverGate(game);
   talkOnce(game, 37, 'C1-lock');
 };
 

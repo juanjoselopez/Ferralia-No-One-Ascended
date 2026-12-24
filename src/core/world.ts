@@ -1,23 +1,52 @@
-/** Cambios del mundo que alteran cómo se ve más de una zona. */
+/** Cambios del mundo que alteran cómo se ve, o cómo es, más de una zona. */
 import { state } from './state';
+import type { EnemyKind, RoomDef, TileRect, WaterDef } from './types';
 
 /** Suceso tras el cual ya no hay metal líquido en Crisol. */
 export const COLD_FLAG = 'crisol.fallen';
+/** El río vuelve a correr, desde la represa hasta el Canal negro. */
+export const RIVER_FLAG = 'river.free';
+/** Puerto Salvia tiene luz propia. */
+export const LIGHT_FLAG = 'C3-mateo-3';
 
-const FALLEN = {
-  /** Fondos que cambian, por capa. */
-  layers: new Map([['glass-far', 'glassfallen-far']]),
-  props: new Map([['prop/furnace', 'prop/furnace/cold']]),
-  /** La fábrica pierde su resplandor. */
-  tint: 0x8088a8,
-} as const;
+/** Crisol apagada pierde su resplandor. */
+const FALLEN_TINT = 0x8088a8;
+/** Fondos que cambian tras un suceso, por capa. */
+const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
+  { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
+  { flag: RIVER_FLAG, keys: new Map([['river-far', 'riverfree-far'], ['harbor-far', 'harborfree-far']]) },
+  { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
+];
+/** Enemigos que solo vivían en el barro. */
+const MUD_DWELLERS: readonly EnemyKind[] = ['lamprey'];
+
+/** Objetos que cambian de dibujo tras un suceso. */
+const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = [
+  { flag: COLD_FLAG, frames: new Map([['prop/furnace', 'prop/furnace/cold']]) },
+  { flag: RIVER_FLAG, frames: new Map([['prop/fountain', 'prop/fountain/on']]) },
+  { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
+];
 
 /** Con qué se dibuja una capa del fondo. */
 export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {
   const key = `${backdrop}-${layer}`;
-  if (!state.has(COLD_FLAG)) return { key };
-  if (backdrop === 'forge') return { key, tint: FALLEN.tint };
-  return { key: FALLEN.layers.get(key) ?? key };
+  if (backdrop === 'forge' && state.has(COLD_FLAG)) return { key, tint: FALLEN_TINT };
+  return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? key };
 }
 
-export const propLook = (frame: string): string => (state.has(COLD_FLAG) ? (FALLEN.props.get(frame) ?? frame) : frame);
+/** Con el río de vuelta no queda barro donde esconderse. */
+export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));
+
+export const propLook = (frame: string): string => LOOKS.find(({ flag, frames }) => frames.has(frame) && state.has(flag))?.frames.get(frame) ?? frame;
+
+/** El río limpió esta sala: lo que hacía daño ahora se puede nadar. */
+const rinsed = (def: RoomDef): boolean => def.rinses === true && state.has(RIVER_FLAG);
+
+/** Agua contaminada que queda en la sala. */
+export const foulWater = (def: RoomDef): readonly TileRect[] => (rinsed(def) ? [] : (def.liquids ?? []));
+
+/** Agua limpia de la sala, con la que trajo el río. */
+export const cleanWater = (def: RoomDef): readonly WaterDef[] => [
+  ...(def.water ?? []),
+  ...(rinsed(def) ? (def.liquids ?? []).map(([x, y, w]): WaterDef => ({ x, w, level: y + 0.3 })) : []),
+];
