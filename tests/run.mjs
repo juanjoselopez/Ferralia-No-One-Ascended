@@ -67,7 +67,10 @@ while (!failure) {
   if (until && info.room === until) break;
   if (guided && seen.at(-1) !== info.room && advice?.next) {
     if (advice.next === info.room) advised++;
-    else astray.push(`${seen.at(-1)}: propuso ${advice.next}, siguió ${info.room}`);
+    else {
+      astray.push(`${seen.at(-1)}: propuso ${advice.next}, siguió ${info.room}`);
+      console.log(`  brújula · ${astray.at(-1)}`);
+    }
   }
   if (guided) advice = await g.page.evaluate(() => ({ ...window.ferralia.game.scene.getScene('game').compass?.guide }));
   if (seen.at(-1) !== info.room) {
@@ -83,7 +86,7 @@ else await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();
-if (guided) console.log(`Brújula: ${advised} aciertos, ${astray.length} diferencias\n  ${astray.join('\n  ')}`);
+if (guided) console.log(`Brújula: ${advised} aciertos, ${astray.length} diferencias`);
 if (failure) console.error(failure);
 if (missing.length) console.error('Salas sin visitar:', missing.join(', '));
 if (g.errors.length) console.error('Errores:', g.errors.slice(0, 5));
