@@ -4,10 +4,12 @@
  */
 import * as Phaser from 'phaser';
 import atlasData from '../assets/atlas.json';
-import atlasUrl from '../assets/atlas.png?inline';
+import classicUrl from '../assets/atlas-classic.webp?inline';
+import fineUrl from '../assets/atlas.webp?inline';
 import fontData from '../assets/font.json';
 import fontUrl from '../assets/font.png?inline';
 import tilesUrl from '../assets/tiles.png?inline';
+import { settings } from './state';
 
 const BACKDROPS = import.meta.glob<string>('../assets/bg/*.png', { query: '?inline', import: 'default', eager: true });
 
@@ -63,13 +65,31 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 
 type FrameBox = [x: number, y: number, w: number, h: number, trimX: number, trimY: number, fullW: number, fullH: number];
 
-function addAtlas(textures: Phaser.Textures.TextureManager, image: HTMLImageElement): void {
-  const texture = textures.addImage(ATLAS, image);
+/** Los dos acabados de los dibujos son dos imágenes de una misma textura, con cada cuadro en el mismo lugar. */
+const FINE = 0;
+const CLASSIC = 1;
+
+/** Pasa todos los dibujos al acabado elegido en Opciones. Vale para lo que ya está en pantalla. */
+export function applyArt(textures: Phaser.Textures.TextureManager): void {
+  const texture = textures.get(ATLAS);
+  const index = settings.classicArt ? CLASSIC : FINE;
+  const source = texture.source[index];
+  if (!source) return;
+  for (const name of texture.getFrameNames(true)) {
+    const frame = texture.get(name);
+    frame.source = source;
+    frame.sourceIndex = index;
+  }
+}
+
+function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement): void {
+  const texture = textures.create(ATLAS, [fine, classic] as unknown as HTMLImageElement[], fine.width, fine.height);
   if (!texture) return;
   for (const [name, box] of Object.entries(atlasData as unknown as Record<string, FrameBox>)) {
     const [x, y, w, h, trimX, trimY, fullW, fullH] = box;
-    texture.add(name, 0, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
+    texture.add(name, FINE, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
   }
+  applyArt(textures);
 }
 
 /** Convierte las medidas de la fuente al formato que entiende Phaser. */
@@ -107,11 +127,11 @@ function addAnimations(anims: Phaser.Animations.AnimationManager): void {
 }
 
 export async function loadAssets(scene: Phaser.Scene): Promise<void> {
-  const [atlas, tiles, font, ...backdrops] = await Promise.all(
-    [atlasUrl, tilesUrl, fontUrl, ...Object.values(BACKDROPS)].map(loadImage),
+  const [fine, classic, tiles, font, ...backdrops] = await Promise.all(
+    [fineUrl, classicUrl, tilesUrl, fontUrl, ...Object.values(BACKDROPS)].map(loadImage),
   );
-  if (!atlas || !tiles || !font) throw new Error('Faltan recursos gráficos');
-  addAtlas(scene.textures, atlas);
+  if (!fine || !classic || !tiles || !font) throw new Error('Faltan recursos gráficos');
+  addAtlas(scene.textures, fine, classic);
   scene.textures.addImage(TILES, tiles);
   addFont(scene, font);
   Object.keys(BACKDROPS).forEach((path, i) => {

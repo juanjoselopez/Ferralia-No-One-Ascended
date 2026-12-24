@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 from math import cos, pi, sin
 
-from pixel import Canvas, cap, ell, poly
+from pixel import Canvas, cap, ell, mix, poly, ramp, rgb
 
 W, H = 72, 64
 CX, FLOOR = 34, 61
@@ -66,6 +66,10 @@ def draw_leg(c, look, hx, hy, angles, back):
     c.part([cap(hx, hy, kx, ky, 3.2, 2.6), cap(kx, ky, fx, fy - 1, 2.6, 2.1)], look.pants, light=0)
     c.part([cap(kx + (fx - kx) * .55, ky + (fy - ky) * .55, fx, fy, 2.2), cap(fx, fy, fx + 3, fy + .4, 2.0, 1.6)],
            look.boots, light=0 if back else 1)
+    if c.fine and not back:
+        # Vuelta de la bota y suela.
+        mx, my = kx + (fx - kx) * .55, ky + (fy - ky) * .55
+        c.crease([cap(mx - 1.6, my, mx + 1.8, my + .3, .7)], look.boots, light=True)
 
 
 def draw_tail(c, look, x, y, swing):
@@ -74,6 +78,12 @@ def draw_tail(c, look, x, y, swing):
         tip = (x - 16, y - 9 + swing * 5)
         c.part([cap(x, y, *mid, 2.5, 4.6), cap(*mid, *tip, 4.8, 1.2)], look.fur)
         c.part([cap(mid[0] - 4, mid[1] - 3, *tip, 4.0, 1.0)], look.belly, line=0)
+        if c.fine:
+            # Mechones: la punta deja de ser un borde liso.
+            bx, by = mid[0] - 4, mid[1] - 3
+            for k in (-1, 0, 1):
+                c.flat([poly((bx + 3.4 + k * 2.2, by - 3 + k * 2.6), (bx + 5.6 + k * 1.4, by + 1 + k * 1.6), (bx + 1.4 + k * 1.6, by + 1 + k * 2.4))], ramp(look.belly)[2])
+            c.crease([cap(x - 2, y + 1.4, mid[0] + 1, mid[1] + 1.8, .5)], look.fur)
     elif look.tail == "cat":
         mid = (x - 8, y + 3 + swing * 2)
         tip = (x - 14, y - 6 + swing * 5)
@@ -88,11 +98,53 @@ def draw_ear(c, look, x, y, side, droop):
         color = look.fur
         c.part([poly((x - wide, y + 3), (x + lean, y - tall), (x + wide, y + 3))], color, shade=1)
         c.flat([poly((x - wide * .35, y + 2), (x + lean * .9, y - tall * .68), (x + wide * .55, y + 2))], look.ear_inner)
+        if c.fine:
+            c.flat([cap(x + wide * .42, y + 2, x + lean * .3, y - tall * .3, .5)], ramp(look.ear_inner)[1])
+            c.flat([cap(x - wide * .3, y + 2, x - wide * .1 + lean * .2, y - tall * .16, .6)], ramp(look.belly)[2])
     elif look.ears == "round":
         c.part([ell(x, y - 3, 3.4)], look.fur)
         c.flat([ell(x + .3, y - 2.6, 1.6)], look.ear_inner)
     elif look.ears == "horns":
         c.part([cap(x, y, x - 5, y - 6, 2.2, 1.6), cap(x - 5, y - 6, x - 8, y - 3, 1.6, .8)], "#C9B892")
+
+
+def fur_details(c, look, x, y):
+    """Mechones de la mejilla, mancha clara y rubor. Quien lleva capucha o caparazón no los necesita."""
+    if look.shell:
+        c.crease([cap(x - 4, y + 4, x - 1, y + 5.4, .5), cap(x - 6, y - 1, x - 5, y + 1, .5)], look.fur)
+        return
+    if not look.hood and not look.hair:
+        c.part([poly((x - 5, y + 3), (x - 8.6, y + 8.4), (x - 3.4, y + 7.4), (x - 3.6, y + 11), (x + 2, y + 7.4), (x + 1, y + 3))], look.fur, shade=1, light=0, line=0)
+        c.crease([cap(x - 2.6, y + 5.2, x - 2.4, y + 8, .5)], look.fur)
+    c.flat([ell(x + 5.4, y - 5, 2, .8)], ramp(look.fur)[3])
+    if look.muzzle < 3:
+        c.flat([ell(x + 1.6, y + 3.4, 1.5, .8)], mix(ramp(look.fur)[2], rgb("#F08A78"), .45))
+
+
+def fine_eye(c, look, ex, ey, blink):
+    """Ojo de cuatro por cinco: pestaña, iris en dos tonos, pupila y brillo. Mira siempre al frente."""
+    x, y = int(ex * c.k) - 1, int(ey * c.k) - 1
+    dark, iris = "#22141E", ramp(look.eye)
+
+    def dot(dx, dy, color, w=1, h=1):
+        value = rgb(color) if isinstance(color, str) else color
+        c.px[y + dy:y + dy + h, x + dx:x + dx + w] = (*value, 255)
+
+    if blink:
+        dot(0, 2, dark, 4)
+        dot(0, 1, ramp(look.fur)[1], 4)
+        return
+    dot(0, 0, "#FFF6E6", 4, 4)
+    dot(1, 0, iris[0], 3)
+    dot(1, 1, iris[2], 3, 2)
+    dot(1, 3, iris[3], 3)
+    dot(2, 1, dark, 1, 2)
+    dot(1, 1, "#FFFFFF")
+    dot(0, 3, "#D8C8C0")
+    dot(0, -1, dark, 4)
+    if look.hair:   # Pestaña de Miri
+        dot(-1, -1, dark)
+        dot(-1, 0, dark)
 
 
 def draw_head(c, look, x, y, pose):
@@ -104,17 +156,26 @@ def draw_head(c, look, x, y, pose):
     head = [ell(x, y, 8.6, 8.4), cap(x + 4, y + 2.6, x + 5 + look.muzzle, y + 3.4, 4.6, 2.3)]
     c.part(head, look.fur)
     c.part([cap(x + 5, y + 4.6, x + 5 + look.muzzle, y + 4.4, 2.8, 1.7)], look.belly, light=0, line=0, shade=1)
+    if c.fine:
+        fur_details(c, look, x, y)
     if look.hood:
         c.part([ell(x - 2.2, y - 1, 9.4, 9.6), poly((x - 10, y), (x - 9, y + 11), (x + 1, y + 9), (x + 1, y - 9))],
                look.coat, clip=~c.mask([ell(x + 6.6, y + 2, 8, 7)]))
     if look.hair:
         c.part([poly((x - 9, y - 3), (x - 5, y - 10), (x + 4, y - 9.4), (x + 8.5, y - 4), (x + 3, y - 5.4), (x - 2, y - 2),
                      (x - 4, y + 5), (x - 9, y + 6))], look.hair, shade=1)
+        if c.fine:
+            for a in ((x - 7, y - 3, x - 1, y - 8), (x - 7.4, y + 2, x - 4.4, y - 3), (x + 1, y - 7.6, x + 5, y - 5.6)):
+                c.crease([cap(*a, .55)], look.hair, light=True)
+            c.crease([cap(x - 8, y + 8, x - 8.6 - pose.flare, y + 12, .6), cap(x - 5.6, y + 1, x - 6, y + 5, .5)], look.hair)
     draw_ear(c, look, x - 3.2, y - 7, 1, pose.ears)
     if look.hat == "crown":
         c.part([poly((x - 7, y - 6), (x - 8, y - 14), (x - 4, y - 10), (x, y - 15), (x + 4, y - 10), (x + 8, y - 14), (x + 7, y - 6))], "#D8B048", shade=1)
     elif look.hat:
         c.part([poly((x - 8, y - 6), (x - 6, y - 13), (x + 6, y - 13), (x + 7.5, y - 6))], look.hat)
+        if c.fine:
+            c.flat([poly((x - 7.6, y - 8.6), (x + 7, y - 8.6), (x + 7.4, y - 6), (x - 8, y - 6))], ramp(look.hat)[0])
+            c.crease([cap(x - 3, y - 12, x + 2, y - 12, .6)], look.hat)
         c.part([cap(x - 11, y - 5.6, x + 12, y - 5.6, 1.3)], look.hat, shade=1)
     if look.mask:
         c.part([poly((x - 1, y - 5), (x + 8, y - 4), (x + 7 + look.muzzle, y + 3), (x + 4, y + 8), (x - 1, y + 5))], look.mask)
@@ -123,13 +184,20 @@ def draw_head(c, look, x, y, pose):
                      (x + 5, y + 10), (x - 5, y + 9.5), (x - 4, y + 5))], look.scarf)
         c.part([cap(x - 7, y + 9, x + 5, y + 10, 2.7)], look.scarf)
         c.part([cap(x - 7, y + 9.5, x - 13 - pose.flare, y + 11 - pose.flare * .8, 1.9, 1.2)], look.scarf, shade=1)
+        if c.fine:
+            # Pliegues del tejido y flecos.
+            c.crease([cap(x + 1, y + 6, x + 4 + look.muzzle, y + 4.6, .5), cap(x - 4, y + 9.8, x + 3, y + 10.6, .5)], look.scarf)
+            tx, ty = x - 13 - pose.flare, y + 11 - pose.flare * .8
+            c.flat([cap(tx, ty - .8, tx - 2, ty - 1, .5), cap(tx, ty + 1, tx - 2, ty + 1.4, .5)], ramp(look.scarf)[3])
     else:
         nx = x + 6.6 + look.muzzle
         c.dot(nx - 1, y + 1.6, "#2A1A20", 2, 2)
         c.dot(nx - 3, y + 5.6, "#6A3A3A", 2, 1)
     # Ojo: dos pixeles de alto con brillo, legible a tamaño real.
     ex, ey = x + 5, y - 1.6
-    if pose.blink:
+    if c.fine and not look.mask:
+        fine_eye(c, look, ex, ey, pose.blink)
+    elif pose.blink:
         c.dot(ex - 1, ey + 1, "#2A1A20", 3, 1)
     elif not look.mask:
         c.dot(ex - 1, ey - 1, "#FFF4E0", 3, 4)
@@ -145,6 +213,8 @@ def draw_head(c, look, x, y, pose):
             c.part([ell(gx, gy, 3)], "#B8863B", shade=1)
             c.flat([ell(gx, gy, 1.7)], "#F2B84B")
             c.dot(gx, gy - 1, "#FFF0C0")
+            if c.fine:
+                c.dot(gx + 1, gy + 1, "#C8743A")
 
 
 def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
@@ -164,11 +234,28 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
     if front and look.gauntlet:
         c.part([cap(ex, ey, hx, hy, 3.2, 3.4)], "#6A4636")
         c.part([ell(hx, hy, 3.1)], "#B8863B", shade=1)
+        if c.fine:
+            # Remaches y borde de metal.
+            c.crease([cap(ex + sin(low + 1.57) * 2.4, ey + cos(low + 1.57) * 2.4, ex - sin(low + 1.57) * 2.4, ey - cos(low + 1.57) * 2.4, .6)], "#B8863B", light=True)
+            c.dot((ex + hx) / 2, (ey + hy) / 2 - 1, "#E8C878")
         c.part([cap(hx + sin(low) * 2.4, hy + cos(low) * 2.4, hx + sin(low) * 3.6, hy + cos(low) * 3.6, 1.9)],
                "#BFFFF0" if pose.glow else "#4FC7B4", shade=0 if pose.glow else 1)
     else:
         c.part([cap(ex, ey, hx, hy, 2.6, 2.3)], look.coat, light=0)
+        if c.fine and front:
+            wx, wy = ex + (hx - ex) * .62, ey + (hy - ey) * .62
+            c.crease([cap(wx - cos(low) * 2, wy + sin(low) * 2, wx + cos(low) * 2, wy - sin(low) * 2, .65)], look.trim or look.coat, light=True)
         c.part([ell(hx, hy, 2.1)], look.fur, shade=1, light=0)
+
+
+def coat_details(c, look, neck, hip, b, f, tail_len):
+    """Costura, dobladillo y dos pliegues que siguen el vuelo del abrigo."""
+    hem = hip[1] + tail_len
+    c.crease([cap(hip[0] + 5.4 + b * .7, hem - 4, hip[0] + 1, hem - 3, .6), cap(hip[0] + 1, hem - 3, hip[0] - 7 - b - f * 2, hem - 1.4 - f * 1.4, .6)], look.coat, light=.55)
+    c.crease([cap(hip[0] - 3 - b * .5, hip[1], hip[0] - 5.4 - b * .6 - f * 1.4, hem - 4 - f, .55)], look.coat)
+    if tail_len > 7:
+        c.crease([cap(hip[0] + 1.4, hip[1] + 1, hip[0] + .6 - f * .5, hem - 5, .55)], look.coat)
+    c.crease([cap(neck[0] - 3 - b, neck[1] + 3, hip[0] - 4.6 - b, hip[1] - 4, .5)], look.coat)
 
 
 def draw_person(look: Look, pose: Pose, k: float = 1) -> Canvas:
@@ -194,20 +281,31 @@ def draw_person(look: Look, pose: Pose, k: float = 1) -> Canvas:
     if look.shell:
         c.part([ell(hip[0] - 5, neck[1] + 7, 8.5, 10)], "#6B7A4A")
         c.part([ell(hip[0] - 7, neck[1] + 6, 4, 5)], "#8A9A5C", shade=1, line=.3)
+        if c.fine:
+            sx, sy = hip[0] - 5, neck[1] + 7
+            c.crease([cap(sx - 1, sy - 8, sx - 3, sy + 8, .5), cap(sx - 8, sy + 1, sx - 1, sy - 1, .5), cap(sx - 7, sy + 5, sx - 1, sy + 4, .5)], "#6B7A4A")
     b, f, tail_len = look.bulk, pose.flare, look.coat_len
     c.part([poly((neck[0] - 4.5 - b, neck[1] + 1), (neck[0] + 4 + b, neck[1] + 1), (hip[0] + 5.5 + b, hip[1] - 2),
                  (hip[0] + 6 + b * .7, hip[1] + tail_len - 3), (hip[0] + 1, hip[1] + tail_len - 2),
                  (hip[0] - 8 - b - f * 2, hip[1] + tail_len - f * 1.4), (hip[0] - 6 - b, hip[1] - 2))], look.coat)
+    if c.fine:
+        coat_details(c, look, neck, hip, b, f, tail_len)
     if look.trim:
         c.flat([cap(neck[0] + 3, neck[1] + 3, hip[0] + 4 + b, hip[1] + tail_len - 4, .8)], look.trim)
     if look.scarf and look.hood:   # Parches del abrigo de Rook
         c.part([poly((hip[0] - 5, hip[1] + 1), (hip[0] - 1, hip[1]), (hip[0], hip[1] + 4), (hip[0] - 4, hip[1] + 5))],
                "#8A6250", shade=1, light=0, line=.4)
     c.part([cap(hip[0] - 5 - b, hip[1] - 2, hip[0] + 5 + b, hip[1] - 2, 1.1)], "#5A3A2C", shade=1, light=0, line=0)
+    if c.fine:
+        c.dot(hip[0] + 2 + b, hip[1] - 3, "#D8B060", 2, 2)
+        c.dot(hip[0] + 3 + b, hip[1] - 2, "#8A5A2C")
     if look.satchel:
         c.flat([cap(neck[0] + 3, neck[1] + 2, hip[0] - 5, hip[1], .7)], "#5A3420")
         c.part([poly((hip[0] - 9, hip[1] - 2), (hip[0] - 2, hip[1] - 2), (hip[0] - 2, hip[1] + 5), (hip[0] - 9, hip[1] + 5))],
                "#8A5A34")
+        if c.fine:
+            c.part([poly((hip[0] - 9, hip[1] - 2), (hip[0] - 2, hip[1] - 2), (hip[0] - 2, hip[1] + 1), (hip[0] - 9, hip[1] + .4))], "#A06A3C", shade=1, line=.5)
+            c.dot(hip[0] - 6, hip[1] + 1, "#E8C878")
         c.dot(hip[0] + 3, hip[1], "#3FE0A0", 2, 2)
     draw_head(c, look, *head, pose)
     if look.trim and not look.scarf:

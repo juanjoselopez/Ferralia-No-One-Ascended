@@ -1,7 +1,7 @@
 """Campo de Espejos, la Zanja y el Pozo: enemigos, jefes, objetos y poderes nuevos."""
 from math import cos, pi, sin
 
-from pixel import Canvas, cap, ell, poly
+from pixel import Canvas, cap, ell, poly, ramp
 from stations import simple
 
 STEEL, DARK, BRASS, WOOD, PALE = "#6A7090", "#3A3E54", "#B8863B", "#7A4A34", "#D8F4EC"
@@ -16,6 +16,9 @@ def mirrorer(step=0.0, bash=0):
         swing = sin(step + k * pi) * 4
         c.part([cap(x, 38, x + swing * .5, 45, 3), cap(x + swing * .5, 45, x + swing, 53, 2.6, 3)], DARK, shade=1)
     c.part([poly((17, 40), (19, 22), (37, 20), (39, 40))], BRASS, shade=3)
+    if c.fine:
+        c.crease([cap(20, 30, 37, 29, .6), cap(28, 22, 28, 39, .5)], BRASS)
+        c.rivets([(21, 25), (21, 35), (33, 34)], BRASS)
     c.part([ell(29, 15, 8, 7)], STEEL, shade=2)
     c.flat([poly((30, 13), (38, 13), (37, 17), (30, 17))], "#FFD24A")
     c.part([cap(34, 27, 43 + bash, 30, 2.6)], STEEL, shade=1)
@@ -94,6 +97,15 @@ def master(cast=0, tired=False, i=0):
     c = Canvas(84, 92)
     b = 4 if tired else i
     c.part([poly((26, 90), (32, 40 + b), (52, 40 + b), (60, 90))], "#4A5A7A", shade=4)
+    if c.fine:
+        # Túnica: pliegues, faja y orla de latón.
+        for x1, x2 in ((37, 33), (39, 38), (46, 49), (48, 54)):
+            c.crease([cap(x1, 56 + b, x2, 87, .7)], "#4A5A7A")
+        for x1, x2 in ((35, 31), (44, 45), (50, 57)):
+            c.crease([cap(x1, 58 + b, x2, 86, .5)], "#4A5A7A", light=.8)
+        c.flat([poly((28, 85), (58, 85), (59, 88), (27, 88))], ramp(BRASS)[1])
+        c.flat([cap(28, 85, 58, 85, .5)], ramp(BRASS)[3])
+        c.part([cap(33, 54 + b, 51, 54 + b, 1.8)], BRASS, shade=1)
     c.flat([cap(42, 48 + b, 42, 86, .8)], BRASS)
     for side in (-1, 1):
         reach = 25 if cast else 16
@@ -102,6 +114,9 @@ def master(cast=0, tired=False, i=0):
         c.part([poly((42 + side * (reach - 3), 34 + b + lift), (42 + side * (reach + 10), 38 + b + lift), (42 + side * (reach + 9), 62 + b + lift), (42 + side * (reach - 2), 66 + b + lift))], MIRROR, shade=2)
         c.flat([cap(42 + side * (reach + 2), 42 + b + lift, 42 + side * (reach + 5), 52 + b + lift, .8)], "#FFFFFF")
     c.part([ell(42, 28 + b, 9, 11)], "#D8C8A0", shade=3)
+    if c.fine:
+        c.crease([cap(38, 34 + b, 46, 34 + b, .5), cap(35, 24 + b, 34, 33 + b, .5), cap(49, 24 + b, 50, 33 + b, .5)], "#D8C8A0")
+        c.rivets([(35, 31 + b), (48, 31 + b)], BRASS)
     c.part([poly((30, 22 + b), (42, 2 + b), (54, 22 + b))], BRASS, shade=3)
     c.part([ell(42, 14 + b, 5)], LIGHT if cast else MIRROR, shade=1)
     if not tired:
@@ -143,6 +158,15 @@ def breaker(mouth=0, dim=False):
     c.part([ell(58, 58, 50, 46)], "#5A6478", shade=6)
     for k in range(4):
         c.part([poly((14 + k * 22, 22 - (k % 2) * 6), (24 + k * 22, 2), (32 + k * 22, 20))], "#8A94A8", shade=2)
+    if c.fine:
+        # Blindaje por planchas, remaches y dos escapes.
+        for a in ((16, 42, 34, 96), (58, 14, 62, 40), (26, 24, 60, 18)):
+            c.crease([cap(*a, .8)], "#5A6478")
+            c.crease([cap(a[0] + 2, a[1], a[2] + 2, a[3], .5)], "#5A6478", light=.7)
+        c.crease([cap(12, 62, 60, 66, .8)], "#5A6478")
+        c.rivets([(20, 50), (26, 66), (32, 84), (56, 24), (40, 21), (64, 30), (14, 60), (54, 70), (62, 90)], "#5A6478")
+        for y in (44, 50, 56):
+            c.flat([cap(18, y, 27, y + 1, 1)], "#2A2438")
     jaw = 6 + mouth * 14
     c.part([poly((62, 58 - jaw), (128, 44 - jaw), (134, 56 - jaw // 2), (74, 62 - jaw // 3))], "#7A8498", shade=3)
     c.part([poly((62, 60 + jaw), (128, 74 + jaw), (134, 62 + jaw // 2), (74, 58 + jaw // 3))], "#7A8498", shade=3)
@@ -153,6 +177,9 @@ def breaker(mouth=0, dim=False):
     for k in range(3):
         c.part([poly((90 + k * 13, 50 - jaw + k), (95 + k * 13, 60 - jaw * .5), (101 + k * 13, 48 - jaw + k))], PALE, shade=1)
         c.part([poly((90 + k * 13, 68 + jaw - k), (95 + k * 13, 58 + jaw * .5), (101 + k * 13, 70 + jaw - k))], PALE, shade=1)
+    if c.fine:
+        c.crease([cap(66, 56 - jaw, 126, 45 - jaw, .7), cap(66, 62 + jaw, 126, 75 + jaw, .7)], "#7A8498", light=.8)
+        c.rivets([(72, 57 - jaw), (72, 62 + jaw), (88, 53 - jaw), (88, 66 + jaw)], "#7A8498")
     c.part([ell(48, 36, 8)], DARK, shade=1)
     c.flat([ell(49, 36, 4.6)], "#4A3A44" if dim else "#FF4A3A")
     c.part([poly((22, 74), (50, 80), (46, 94), (24, 88))], BRASS, shade=2)

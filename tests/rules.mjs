@@ -289,6 +289,22 @@ await g.wait(1500);
 const back = await g.info();
 check('vuelve al punto de guardado con vida completa', back.room === 'dump' && back.hp === 5 && !back.frozen);
 
+// Los dos acabados de los dibujos se cambian en plena partida y comparten cada cuadro.
+const art = await g.page.evaluate(() => {
+  const { game, settings, applyArt } = window.ferralia;
+  const { textures, player } = game.scene.getScene('game');
+  const shown = () => player.frame.sourceIndex;
+  const seen = [shown()];
+  for (const classic of [true, false]) {
+    settings.classicArt = classic;
+    applyArt(textures);
+    seen.push(shown());
+  }
+  const [fine, original] = textures.get('atlas').source;
+  return { seen, same: fine.width === original.width && fine.height === original.height };
+});
+check('los dibujos cambian de acabado y vuelven', art.same && art.seen.join() === '0,1,0');
+
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);
 process.exit(failures.length || g.errors.length ? 1 : 0);

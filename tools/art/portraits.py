@@ -1,6 +1,6 @@
 """Retratos de diálogo (72 x 72). Usan la misma paleta que los sprites."""
 from people import LOOKS, Look
-from pixel import Canvas, cap, ell, poly, rgb
+from pixel import Canvas, cap, ell, mix, poly, ramp, rgb
 
 S = 72
 
@@ -11,6 +11,9 @@ def ear(c, look, x, y, k=1.0):
         w = 8 * k
         c.part([poly((x - w, y + 8), (x - 3 * k, y - tall), (x + w, y + 5))], look.fur, shade=2)
         c.part([poly((x - w * .45, y + 6), (x - 2.4 * k, y - tall * .72), (x + w * .5, y + 4))], look.ear_inner, shade=2, light=0, line=.2)
+        if c.fine:
+            for dx in (-.32, -.05, .2):
+                c.flat([cap(x + w * dx, y + 6, x + w * dx - 1.4 * k, y - tall * .18, .8, .3)], ramp(look.belly)[2])
     elif look.ears == "round":
         c.part([ell(x, y - 2, 8 * k)], look.fur)
         c.part([ell(x + 1, y - 1, 4.4 * k)], look.ear_inner, light=0, line=.2)
@@ -28,6 +31,10 @@ def eye(c, look, x, y, big, lash=False):
     c.dot(x + 1, y, tuple(int(v * .55) for v in rgb(look.eye)), w - 1, 3)
     c.dot(x + 2, y + 1, dark, 2, h - 2)
     c.dot(x + 1, y + 1, "#FFFFFF", 2, 2)
+    if c.fine:   # Iris con luz abajo, y sombra del párpado sobre lo blanco.
+        c.dot(x + 1, y + h - 2, ramp(look.eye)[3], w - 1, 1)
+        c.dot(x + w - 1, y + h - 3, ramp(look.eye)[4], 1, 1)
+        c.dot(x, y + 1, "#D8C4C0", 1, 1)
     c.dot(x - 1, y - 1, dark, w + 2, 2)
     c.dot(x, y + h, dark, w - 1, 1)
     if lash:
@@ -54,6 +61,16 @@ def bust(c, look):
         c.part([poly((22, 55), (34, 64), (47, 55), (45, 53), (34, 59), (24, 53))], "#D8C8A8", shade=1)
 
 
+def fur(c, look, x, y, side=-1):
+    """Mechones de la mejilla: rompen el óvalo de la cara."""
+    if not c.fine or look.shell:
+        return
+    for dx, dy, long in ((0, 0, 7), (2.5, 5, 7.5), (7, 9, 6.5)):
+        c.part([poly((x + dx, y + dy - 3), (x + dx + side * long * .7, y + dy + long * .55), (x + dx + 4, y + dy + 3.4))], look.fur, shade=1, light=0, line=0)
+    for dx, dy in ((3, 1), (6, 6)):
+        c.crease([cap(x + dx, y + dy, x + dx - 3, y + dy + 3, .55)], look.fur)
+
+
 def generic(look: Look) -> Canvas:
     c = Canvas(S, S)
     bust(c, look)
@@ -61,6 +78,11 @@ def generic(look: Look) -> Canvas:
     ear(c, look, 46, 18, .85)
     c.part([ell(34, 34, 19, 18), cap(42, 40, 44 + m * 1.7, 42, 10, 5.4)], look.fur, shade=3)
     c.part([cap(43, 44, 45 + m * 1.7, 44, 6.4, 4.2), ell(40, 47, 8, 4)], look.belly, shade=2, light=0, line=0)
+    fur(c, look, 17, 38)
+    if c.fine:
+        c.flat([ell(36, 26, 5, 1.3), ell(47, 26, 2.6, 1)], ramp(look.fur)[3])
+        if m < 2.7:
+            c.flat([ell(31, 43, 3.6, 1.5)], mix(ramp(look.fur)[2], rgb("#F08A78"), .35))
     ear(c, look, 23, 18)
     if look.hat.startswith("#"):
         c.part([poly((17, 21), (21, 3), (47, 3), (51, 20))], look.hat, shade=3)
@@ -98,6 +120,11 @@ def rook() -> Canvas:
     c.part([ell(42, 36, 16.5, 15)], "#8A3A24", shade=0, light=0)
     c.part([ell(43, 37, 15, 13.4), cap(48, 40, 58, 42, 8, 5)], look.fur, shade=0, light=0, line=0)
     c.flat([ell(36, 42, 5, 4), ell(50, 28, 4, 2.4), ell(38, 28, 4.5, 2.4)], look.belly, clip=face)
+    if c.fine:
+        for a in ((17, 40, 13, 47), (21, 44, 17, 51), (16, 32, 13, 37)):
+            c.crease([cap(*a, .6)], look.coat)
+        for a in ((20, 24, 26, 18), (17, 29, 20, 23)):
+            c.crease([cap(*a, .6)], look.coat, light=.8)
     eye(c, look, 35, 33, True)
     eye(c, look, 48, 33, False)
     brow(c, 33, 29, 8, "#6A2A1C", 2)
@@ -138,6 +165,10 @@ def miri() -> Canvas:
            look.hair, shade=3)
     for x1, y1, x2, y2 in ((19, 24, 34, 15), (17, 32, 26, 22), (40, 14, 51, 19)):
         c.flat([cap(x1, y1, x2, y2, .8)], "#D0793F")
+    if c.fine:
+        for a in ((16, 28, 22, 18), (23, 30, 33, 20), (45, 14, 54, 23), (15, 36, 18, 44)):
+            c.crease([cap(*a, .6)], look.hair)
+        c.flat([cap(24, 17, 33, 12.6, .7), cap(42, 12, 48, 13.8, .7)], "#EFA468")
     ear(c, look, 24, 17)
     c.part([cap(14, 46, 13, 61, 5.6, 3)], look.hair, shade=2)
     return c

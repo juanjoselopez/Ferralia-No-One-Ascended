@@ -5,8 +5,8 @@ import * as Phaser from 'phaser';
 import { audio } from './audio/engine';
 import { VIEW_H, VIEW_W } from './config/display';
 import { GRAVITY } from './config/physics';
-import { loadAssets } from './core/assets';
-import { state } from './core/state';
+import { applyArt, loadAssets } from './core/assets';
+import { settings, state } from './core/state';
 import { GameScene } from './scenes/game';
 import { CreditsScene, TitleScene } from './scenes/title';
 import { UiScene } from './scenes/ui';
@@ -65,4 +65,4 @@ mountTouchControls();
 mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, input, rooms: ROOMS, quests: QUESTS } });
+if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, quests: QUESTS } });

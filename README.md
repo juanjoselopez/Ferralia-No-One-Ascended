@@ -18,7 +18,7 @@ npm run dev      # abre el juego en modo desarrollo
 npm run build    # genera dist/index.html, un solo archivo que se abre con doble clic
 npm test         # un bot juega todo y comprueba los secretos (necesita Chrome)
 npm run docs     # comprueba que la documentación coincida con el juego
-npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
+npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y OpenCV)
 ```
 
 | Acción | Tecla |

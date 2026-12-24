@@ -3,6 +3,7 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, VIEW_H } from '../config/display';
 import { copyText, playlog } from '../core/playlog';
+import { applyArt } from '../core/assets';
 import { saveSettings, settings } from '../core/state';
 import { t } from '../i18n';
 import { input } from '../systems/input';
@@ -68,12 +69,17 @@ export class Menu {
     const swapLang = () => {
       settings.lang = settings.lang === 'es' ? 'en' : 'es';
     };
+    const swapArt = () => {
+      settings.classicArt = !settings.classicArt;
+      applyArt(this.scene.textures);
+    };
     const yes = (value: boolean) => t(value ? 'opt.yes' : 'opt.no');
     const bar = (value: number) => `${Math.round(value * 10)}/10`;
     this.open([
       { text: () => t('opt.lang'), select: swapLang, adjust: swapLang },
       { text: () => `« ${t('opt.music')}: ${bar(settings.music)} »`, adjust: volume('music') },
       { text: () => `« ${t('opt.sfx')}: ${bar(settings.sfx)} »`, adjust: volume('sfx') },
+      { text: () => `${t('opt.art')}: ${t(settings.classicArt ? 'opt.art.classic' : 'opt.art.fine')}`, select: swapArt, adjust: swapArt },
       { text: () => `${t('opt.calm')}: ${yes(settings.calm)}`, select: toggle('calm'), adjust: toggle('calm') },
       { text: () => `${t('opt.assist')}: ${yes(settings.assist)}`, select: toggle('assist'), adjust: toggle('assist') },
       this.back(),

@@ -49,6 +49,8 @@ def scout(i):
         w = 7 if i % 2 else 3
         c.flat([cap(x - w, 6, x + w, 6, .8)], "#C8D0E0")
     c.part([poly((11, 13), (16, 9), (27, 9), (31, 14), (30, 24), (24, 29), (15, 28), (10, 22))], "#5A6078", shade=3)
+    c.crease([cap(12, 22, 17, 27, .5), cap(13, 14, 17, 11, .5)], "#5A6078", light=.8) if c.fine else None
+    c.rivets([(14, 19), (26, 26)], "#5A6078")
     c.part([ell(24, 18, 5.4)], "#262838", shade=1)
     c.flat([ell(25, 18, 3)], "#E8343A")
     c.dot(25, 16, "#FFD0C0", 2, 2)
@@ -64,6 +66,8 @@ def shield(i):
         c.part([ell(x, 43, 3.2)], "#26283A", shade=1)
         c.dot(x + round(cos(i * pi / 2)), 43 + round(sin(i * pi / 2)), "#8890A8", 1, 1)
     c.part([poly((13, 12 + bob), (20, 6 + bob), (31, 8 + bob), (34, 20 + bob), (32, 35), (15, 35), (11, 24 + bob))], "#6A7090", shade=3)
+    c.rivets([(16, 14 + bob), (15, 30), (29, 31), (22, 9 + bob)], "#6A7090")
+    c.crease([cap(14, 25 + bob, 31, 25 + bob, .5)], "#6A7090") if c.fine else None
     c.part([ell(27, 17 + bob, 4.6, 3.4)], "#262838", shade=0)
     c.dot(26, 16 + bob, "#FF5A3A", 4, 2)
     c.part([poly((9, 16 + bob), (13, 15 + bob), (13, 30 + bob), (9, 29 + bob))], "#E8A83A", shade=1)   # Batería: su punto débil
@@ -94,6 +98,13 @@ def garm(legs=(0, 0, 0, 0), y=0, head=(0, 0), jaw=0, core=1, tilt=0, eye="#FF403
         x = rear[0] + 2 + i * 11
         yy = rear[1] + (front[1] - rear[1]) * i / 4 - 15
         c.part([poly((x - 5, yy + 2), (x - 2, yy - 6), (x + 6, yy + 1))], PLATE, shade=1)
+    if c.fine:
+        # Placas del lomo, costillas y remaches.
+        mx, my = (rear[0] + front[0]) / 2, (rear[1] + front[1]) / 2
+        c.crease([cap(rear[0] - 10, rear[1], front[0] - 8, front[1] + 2, .6), cap(mx - 6, my - 14, mx - 9, my + 9, .6), cap(mx + 8, my - 15, mx + 6, my + 11, .6)], STEEL)
+        c.crease([cap(mx - 4, my - 13, mx - 7, my - 2, .5), cap(mx + 10, my - 14, mx + 8, my - 1, .5)], STEEL, light=.7)
+        c.rivets([(rear[0] - 6, rear[1] - 6), (rear[0] - 7, rear[1] + 4), (mx - 1, my - 9), (mx - 2, my + 5), (mx + 12, my - 9)], STEEL)
+        c.flat([cap(front[0] + 8, front[1] - 10, front[0] + 13, front[1] - 5, .8)], "#A8483A")
     c.part([ell(front[0] + 2, front[1] + 1, 8)], "#262838", shade=0)
     glow = ("#2A5A5A", "#4FC7B4", "#CFFFF4")[core]
     c.part([ell(front[0] + 2, front[1] + 1, 5.4)], glow, shade=2 if core < 2 else 0)
@@ -105,6 +116,9 @@ def garm(legs=(0, 0, 0, 0), y=0, head=(0, 0), jaw=0, core=1, tilt=0, eye="#FF403
     for i in range(4):
         c.flat([poly((hx + 4 + i * 4, hy + 6), (hx + 7 + i * 4, hy + 6), (hx + 5.5 + i * 4, hy + 9.5))], "#E8E4D8")
     c.part([poly((hx - 2, hy - 9), (hx + 1, hy - 21), (hx + 6, hy - 7))], STEEL, shade=1)
+    if c.fine:
+        c.crease([cap(hx + 6, hy + 3, hx + 19, hy + 3, .5), cap(hx - 6, hy - 2, hx - 7, hy + 5, .5)], STEEL)
+        c.crease([cap(hx + 5, hy - 7, hx + 17, hy - 1, .5)], STEEL, light=1)
     c.part([poly((hx - 2, hy - 4), (hx + 9, hy - 2), (hx + 8, hy + 2), (hx - 1, hy + 1))], "#1E1A2C", shade=0)
     c.dot(hx + 1, hy - 3, eye, 6, 3)
     c.dot(hx + 2, hy - 3, "#FFE0C0", 2, 1)

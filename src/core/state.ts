@@ -63,6 +63,8 @@ export interface Settings {
   calm: boolean;
   /** Modo asistido: Rook recibe daño la mitad de las veces. */
   assist: boolean;
+  /** Muestra los dibujos con el acabado original en vez del nuevo. */
+  classicArt: boolean;
 }
 
 /** El almacenamiento puede fallar (modo privado, archivo local): el juego sigue sin él. */
@@ -190,6 +192,7 @@ export const settings: Settings = {
   sfx: 0.8,
   calm: false,
   assist: false,
+  classicArt: false,
   ...read<Partial<Settings>>(SETTINGS_KEY),
 };
 

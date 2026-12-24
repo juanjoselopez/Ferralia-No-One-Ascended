@@ -225,6 +225,7 @@ docs/                Esta documentación
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
 - **Una técnica:** se suma en `src/data/skills.ts` y se usa con `state.skill`.
+- **Los dos acabados de los dibujos.** Cada dibujo se genera dos veces con las mismas formas: `fine` (nuevo, con volumen y detalle) y `classic` (el original, intacto). Los dos ocupan el mismo lugar en `atlas.webp` y `atlas-classic.webp`, y `applyArt` cambia de uno a otro en plena partida desde Opciones → Dibujos. Lo que solo existe en el acabado nuevo va detrás de `if c.fine`. Para volver atrás del todo: poner `classicArt: true` por defecto en `core/state.ts`, o borrar `fine` de `build.py`.
 - **Un personaje:** se describe en `LOOKS`, en `tools/art/people.py`, y se ejecuta `npm run art`.
 
 ### Reglas
