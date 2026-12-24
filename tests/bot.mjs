@@ -2,7 +2,7 @@
  * Jugador automático. Corre dentro de la página y decide en cada cuadro con las mismas
  * acciones que un jugador: moverse, saltar, golpear, disparar e impulsarse.
  */
-export function installBot({ immortal }) {
+export function installBot({ immortal, routes: ROUTES }) {
   const { game, state, input } = window.ferralia;
   const held = new Map();
   const log = { hurts: 0, rooms: [] };
@@ -26,48 +26,6 @@ export function installBot({ immortal }) {
   /** Puntos de paso del pozo: columna y fila donde pisar, en orden. */
   const CLIMB = [[11.5, 57], [19.5, 54], [30, 51], [20, 48], [16.5, 45], [8, 42], [25, 42], [36, 42], [36, 39], [36, 36], [36, 33], [29, 30],
     [16, 30], [6.5, 27], [13.5, 24], [6.5, 21], [14.5, 18], [23.5, 15], [31, 12]];
-
-  /**
-   * Rutas del Subsuelo. Cada paso es [columna, fila, modo]: sin modo, pisar ahí; «boya» rebota
-   * en picada; «balsa» espera una y cruza en ella; «vapor» sube hasta esa fila; «aire» sube planeando y «planea» llega hasta pisar ahí; «muro+» y «muro-» trepan por la derecha o la izquierda hasta esa fila; «chispa» enciende un nodo y, si se nombra, espera su suceso.
-   */
-  const ROUTES = {
-    u_gate: [[34, 8], [22, 11], [18, 14], [13, 17], [10, 20], [23, 20], [27, 23], [32, 26], [36, 29], [17, 29], [12, 31], [6, 34], [11, 37], [6, 40], [12, 43], [6, 46], [0, 46]],
-    u_pipes: [[80, 21], [68.6, 21], [64, 20.4, 'boya'], [58.5, 20.4, 'boya'], [52, 21], [36.6, 21], [31, 20.4, 'boya'], [26.5, 20.2, 'boya'], [22, 19], [20.4, 19], [15, 20.4, 'boya'], [8, 21], [0, 21]],
-    u_works: [[45, 13], [28, 15], [25, 20, 'chispa', 'works.upper'], [34.5, 20], [38, 23], [40, 32], [25, 32, 'chispa', 'works.lower'], [4, 32], [0, 32]],
-    u_lock: [[39, 13], [28, 13], [22, 16], [27, 22], [31, 22], [36, 40], [31.4, 40], [11, 40, 'balsa'], [7.5, 23, 'vapor'], [3.5, 26], [0, 26]],
-    u_archive: [[39, 32], [10, 32], [7, 29], [8, 26], [14, 23], [31, 23, 'chispa'], [36, 20], [29, 17], [22, 15], [15, 13], [0, 13]],
-    g_canyon: [[36, 44], [30, 41], [22, 38], [14, 35], [8, 32], [15, 29], [23, 26], [31, 23], [23, 20], [16, 17], [8, 14], [0, 14]],
-    g_shrine: [[60, 38], [48, 38], [30, 7, 'aire'], [52, 15, 'planea'], [63, 15]],
-    inn_north: [[25, 22], [21, 22], [21, -4, 'aire']],
-    inn_cellar: [[25, 22], [61, 22, 'puerta']],
-    cellar_west: [[40, 19], [29.5, 17], [26.8, 15], [26.5, 15, 'chispa', 'cellar.vault'], [7, 19, 'puerta']],
-    cellar_east: [[40, 19], [41, 19, 'carga', 'cellar.pane'], [45, 19]],
-    g_field: [[3, 22], [23, 19], [24, 16], [28, 13], [28.4, 13, 'gira', 0], [38, 22], [43, 22], [45.5, 19], [48.6, 17], [48.7, 17, 'gira', 1], [58.5, 19], [62.6, 17], [62.7, 17, 'gira', 2], [74, 22], [80, 22], [103, 22]],
-    g_relay: [[3, 19], [13, 19, 'consola'], [66, 19], [72, 19], [87, 19]],
-    g_tower: [[3, 56], [8, 40, 'aire'], [16, 42, 'planea'], [26, 39], [31, 36], [35, 33], [29, 30], [22, 28], [13, 26], [23, 9, 'aire'], [36, 14, 'planea'], [43, 14]],
-    g_focus: [[3, 19], [20, 19], [29, 19, 'carga', 'focus.pane'], [40, 19], [48.5, 25]],
-    g_mouth: [[40, 9], [34, 9], [8, 48, 'planea'], [0, 48]],
-    g_signal: [[70, 19], [48, 19], [34, 19], [33.4, 19, 'recuerdo'], [5, 19], [0, 19]],
-    g_gallery: [[98, 24], [90, 24], [89.4, 24, 'recuerdo'], [61, 24], [42, 24], [37, 24], [36.4, 24, 'recuerdo'], [32, 21], [24, 18], [17, 15], [10, 12], [0, 12]],
-    g_doors: [[72, 19], [44, 19], [43.4, 19, 'chispa', 'doors.in'], [30, 19], [0, 19]],
-    g_command: [[36, 19], [33, 19, 'puerta']],
-    g_sunken: [[3, 24], [16.4, 24], [17, 24, 'recuerdo'], [44, 24], [55, 7, 'aire'], [63, 9, 'planea'], [70, 24], [87, 24, 'carga', 'sunken.pane'], [107, 24]],
-    g_gate: [[3, 19], [41, 19], [70, 19, 'carga', 'crisol.gate'], [91, 19]],
-    dorm_tower: [[74, 28], [63, 28], [69, 21], [83, 21]],
-    f_first: [[3, 19], [14, 19], [22.5, 17], [34, 19], [44, 19, 'metal', 1, 24.5], [51, 22], [60, 22], [69, 22], [77, 19], [101, 19]],
-    f_valves: [[3, 19], [12.8, 19, 'valvula', 0], [34, 19], [38.8, 19, 'valvula', 1], [76, 19], [79, 19, 'metal', 2, -20.6], [98, 19], [109, 19]],
-    f_bellows: [[3, 19], [17, 19], [30, 19], [48, 19], [57, 18], [66, 18], [74.5, 18], [82, 19], [111, 19]],
-    f_sluice: [[3, 50], [13.5, 47], [21.5, 44], [29.5, 41], [21.5, 38], [13.5, 35], [5.5, 32], [13.5, 29], [21.5, 26], [29.5, 23], [21.5, 20], [13.5, 17], [21.5, 14], [31, 12], [39, 12]],
-    f_embers: [[3, 19], [15, 19], [23.5, 19, 'chispa', 'embers.root'], [47, 19]],
-    f_hooks: [[3, 19], [12.5, 19], [52, 19, 'cadena'], [56, 19], [99, 19, 'cadena'], [111, 19]],
-    f_reverse: [[3, 19], [8.6, 19, 'palanca', 'x'], [12.5, 19], [58, 19, 'cadena'], [59.6, 19, 'palanca', 'x'], [63.5, 19], [95, 19, 'cadena'], [107, 19]],
-    f_lift: [[3, 54], [9.6, 54, 'palanca', 'y'], [13.4, 54], [28, 16, 'monta'], [39, 16]],
-    f_bridge: [[3, 19], [34, 19, 'puerta']],
-    t_facade: [[3, 72], [12, 72], [17, 66], [8, 60], [18, 54], [8, 48], [16, 42], [9, 36], [9, 19.5, 'aire'], [17, 22, 'planea'], [9, 16], [17, 12], [27, 8], [49, 8]],
-    f_escape: [[3, 19], [40, 19, 'jaula', 'saved.1'], [86, 19, 'jaula', 'saved.2'], [126, 19, 'jaula', 'saved.3'], [174, 19]],
-    u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
-  };
 
   function follow({ player, combat, room }, id) {
     const route = ROUTES[id];
@@ -115,6 +73,66 @@ export function installBot({ immortal }) {
       if (state.has(flag)) return next();
       if (player.facing < 0) return walk(1);
       return press('shoot', follow.waited % 70 < 56);
+    }
+    const { flood, water } = game.scene.getScene('game');
+    const next = () => Object.assign(follow, { step: follow.step + 1, waited: 0 });
+    if (mode === 'crecida' && player.grounded && Math.abs(dx) < 20 && Math.abs(up) < 4) {
+      walk(Math.abs(dx) > 8 ? Math.sign(dx) : 0);
+      press('jump', false);
+      // Sale apenas pasó el agua: es cuando más tiempo hay.
+      if (!flood || flood.held || (!flood.running && !flood.warning && flood.clock < 1600)) next();
+      return;
+    }
+    if (mode === 'rueda') {
+      const basin = water.basins[flag];
+      if (Math.abs(basin.goal - goal[4] * 16) < 2) return next();
+      if (Math.abs(dx) > 7) {
+        walk(Math.sign(dx));
+        return press('jump', player.grounded || player.wade.afloat ? room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && frame % 4 !== 0 : player.body.velocity.y < 0);
+      }
+      if (player.grounded && up < -20) {
+        walk(0);
+        press('down', true);
+        return pulse('jump', 10);
+      }
+      walk(player.facing < 0 ? 1 : 0);
+      press('jump', false);
+      return pulse('attack', 40);
+    }
+    if (mode === 'congela') {
+      if (water.falls[flag].frozen && water.falls[flag].left > 7600) return next();
+      if (Math.abs(dx) > 40 || !player.grounded) {
+        walk(Math.sign(dx));
+        return press('jump', player.grounded ? room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && frame % 4 !== 0 : player.body.velocity.y < 0);
+      }
+      walk(0);
+      press('jump', false);
+      return pulse('spark', 120);
+    }
+    if (mode === 'trepa') {
+      if (player.grounded && Math.abs(up) < 4) return next();
+      // Se derritió a mitad de camino: vuelve a congelar.
+      if (!water.falls[route[follow.step - 1][3]].frozen && player.grounded) return void follow.step--;
+      walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
+      return press('jump', player.grounded ? frame % 4 !== 0 : player.body.velocity.y < 0);
+    }
+    if (mode === 'bola') {
+      if (dx < 6 && !player.roll.active) return next();
+      walk(1);
+      press('down', true);
+      return pulse('dash', 8);
+    }
+    if (mode === 'lee') {
+      if (state.has(flag)) return next();
+      if (Math.abs(dx) > 10) return walk(Math.sign(dx));
+      walk(0);
+      return pulse('interact', 20);
+    }
+    if (mode === 'golpea' && player.grounded && Math.abs(dx) < 8 && Math.abs(up) < 4) {
+      walk(0);
+      follow.waited = (follow.waited ?? 0) + 1;
+      if (follow.waited > 26) return next();
+      return pulse('attack', 12);
     }
     const { rafts, molten } = game.scene.getScene('game');
     if (mode === 'metal' || mode === 'valvula' || mode === 'palanca') {
@@ -171,18 +189,19 @@ export function installBot({ immortal }) {
       return press('jump', player.body.velocity.y < 0);
     }
     if (mode === 'cadena') {
+      const reach = flag ? 120 : 200;
       if (player.grounded && Math.abs(up) < 4 && dx < 60) return void follow.step++;
-      if (player.grounded && player.body.velocity.y >= 0) {
+      if (player.grounded && player.body.velocity.y > -60) {
         // Elige la próxima bandeja que le quede a un salto.
-        follow.pan = rafts.filter((item) => item.x - player.x > 45 && item.x - player.x < 210 && item.alpha > 0.8).sort((a, b) => a.x - b.x)[0];
-        const land = dx < 200;
+        follow.pan = rafts.filter((item) => item.x - player.x > 45 && item.x - player.x < (flag ?? 210) && item.alpha > 0.8).sort((a, b) => a.x - b.x)[0];
+        const land = dx < reach;
         // Una cadena rápida a favor se cabalga: la bandeja de adelante no se alcanza.
-        const ride = rafts.find((item) => item.body.velocity.x > 90 && Math.abs(item.x - player.x) < 34 && Math.abs(item.y + 46 - player.y) < 6);
+        const ride = rafts.find((item) => item.body.velocity.x > (flag ? 30 : 90) && Math.abs(item.x - player.x) < 34 && Math.abs(item.y + 46 - player.y) < 6);
         if (ride && !land) return walk(Math.abs(ride.x - player.x) > 6 ? Math.sign(ride.x - player.x) : 0), press('jump', false);
         walk(follow.pan || land ? 1 : 0);
         return press('jump', Boolean(follow.pan || land) && frame % 4 !== 0);
       }
-      const aim = dx < 200 ? dx : (follow.pan?.x ?? player.x) - player.x;
+      const aim = dx < reach ? dx : (follow.pan?.x ?? player.x) - player.x;
       walk(Math.abs(aim) > 6 ? Math.sign(aim) : 0);
       return press('jump', Math.abs(aim) > 26 || player.body.velocity.y < 0);
     }
@@ -245,15 +264,22 @@ export function installBot({ immortal }) {
       return;
     }
     if (player.grounded && Math.abs(dx) > 100 && route[follow.step - 1]?.[2] === 'boya') return void follow.step--;
-    if (player.grounded && Math.abs(dx) < 12 && Math.abs(up) < 4) follow.step++;
+    if ((player.grounded && Math.abs(dx) < 12 && Math.abs(up) < 4) || (player.wade.afloat && Math.abs(dx) < 12 && Math.abs(up) < 14)) follow.step++;
     else if (player.grounded && Math.abs(up) > 4) {
       // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
       // Nunca se salta algo que hay que accionar.
-      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo', 'metal', 'valvula', 'palanca', 'cadena', 'monta', 'jaula'].includes(m));
+      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo', 'metal', 'valvula', 'palanca', 'cadena', 'monta', 'jaula', 'crecida', 'rueda', 'congela', 'trepa', 'bola', 'lee', 'golpea'].includes(m));
+      // Tampoco vuelve atrás de una rueda ya girada: el agua cambió el camino.
+      const turned = route.slice(0, follow.step).findLastIndex(([, , m]) => m === 'rueda');
       const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: Math.abs(r * 16 - player.y) < 4 && ((!m || m === 'chispa' || m === 'planea') && (action < 0 || i < action) || (i === action && m === 'chispa' && Math.abs(c * 16 - player.x) < 120)) }))
-        .filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
+        .filter((point) => point.ok && point.i > turned).sort((a, b) => a.off - b.off)[0];
       if (same && same.i > follow.step) follow.step = same.i;
       else if (same && same.i < follow.step && up > 72 && same.i < follow.step - 1) follow.step = same.i;
+    }
+    // Flotando se salta igual que desde el suelo.
+    if (player.wade.afloat && !player.grounded) {
+      walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
+      return press('jump', frame % 12 < 9 && (up > 0 || room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) || player.wade.medium === 'mud'));
     }
     // Si el metal lo devolvió a la orilla, espera otra vez a que baje.
     const [edgeX, , kind, index, level] = route[follow.step - 1] ?? [];
@@ -289,8 +315,16 @@ export function installBot({ immortal }) {
 
   /** A dónde va según lo ya hecho en el Yermo: norte, abajo y al final hacia el agua. */
   function errand(id) {
+    if (state.has('C3-01')) {
+      if (id === 'u_lock') return 'lock_river';
+      if (id === 's_square') return state.has('C3-05') ? 'square_dam' : 'square_up';
+      if (id === 'w_frost') return state.has('C3-recall-wheel') ? 'frost_up' : 'frost_town';
+      return ROUTES[id] ? id : null;
+    }
     if (!state.has('C2-back')) return ROUTES[id] ? id : null;
     if (id === 'f_dorm') return state.has('brakk.dead') ? 'dorm_tower' : null;
+    // Terminado el capítulo 2, en el Parador esperan con la noticia del río.
+    if (id === 'g_inn' && state.has('C2-15')) return 'inn_river';
     if (id === 'g_inn') return state.has('mirrors.done') ? 'inn_cellar' : 'inn_north';
     if (id === 'g_cellar') return state.has('order.dead') ? 'cellar_east' : 'cellar_west';
     return ROUTES[id] ? id : null;
@@ -328,7 +362,9 @@ export function installBot({ immortal }) {
     if (scene.room.def.id === 'shaft') return climb(scene);
     const route = errand(scene.room.def.id);
     if (route) return follow(scene, route);
-    const back = (scene.room.def.id === 'g_inn' && state.can('mantle')) || (state.has('order.dead') && ['g_wall', 'g_tracks', 'g_dunes'].includes(scene.room.def.id));
+    // Los Faros ya se conocen entre ellos: el bot viaja como quien lo elige en el menú.
+    if (scene.room.def.id === 'g_inn' && state.has('C3-beacons')) return scene.travel({ room: 'u_camp', spawn: 'beacon', by: 'fade' });
+    const back = (scene.room.def.id === 'g_inn' && state.can('mantle') && !state.has('C2-15')) || (scene.room.def.id === 'u_camp' && state.has('C3-01')) || (state.has('order.dead') && ['g_wall', 'g_tracks', 'g_dunes'].includes(scene.room.def.id));
     const way = WESTWARD.includes(scene.room.def.id) && !back ? -1 : 1;
     const { player, room, combat } = scene;
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
@@ -523,7 +559,24 @@ export function installBot({ immortal }) {
     else press('jump', !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0 || Math.abs(dx) > 30);
   }
 
+  /** Las tres ruedas del muro: va a la que falte y salta de repisa en repisa. */
+  function open(scene, boss) {
+    const { player, room } = scene;
+    ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
+    const goal = boss.wheels.filter((wheel) => !wheel.open).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    if (!goal) return;
+    const dx = goal.x - player.x;
+    const up = player.y - goal.y;
+    if (Math.abs(dx) < 24 && up < 60) return pulse('attack', 16);
+    walk(Math.abs(dx) > 12 ? Math.sign(dx) : 0);
+    const free = player.grounded || player.wade.afloat;
+    const edge = !room.isSolid(player.x + Math.sign(dx) * 10, player.y + 4) && !room.isPlatform(player.x + Math.sign(dx) * 10, player.y + 4);
+    if (free) press('jump', frame % 8 < 6 && (up > 46 || edge));
+    else press('jump', !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0);
+  }
+
   function fight(scene, boss) {
+    if (boss.wheels) return open(scene, boss);
     if (boss.coolers) return cool(scene, boss);
     if (boss.onStage) return audit(scene, boss);
     if (boss.phase_) return dig(scene, boss);

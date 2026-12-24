@@ -8,7 +8,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Historia y diálogos: [GUION.md](GUION.md)
 - Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
 - Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
-- Plan del capítulo 3, por validar: [CAPITULO_3.md](CAPITULO_3.md)
+- Plan del capítulo 3, construido: [CAPITULO_3.md](CAPITULO_3.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -17,8 +17,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-24 |
-| Etapa | Prólogo y capítulos 1 y 2 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Revisar las notas de prueba del autor (F2 y F4) y validar el [plan del capítulo 3](CAPITULO_3.md) |
+| Etapa | Prólogo y capítulos 1, 2 y 3 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Revisar las notas de prueba del autor (F2 y F4), decidir si se queda el acabado nuevo de los dibujos y planear el capítulo 4 (Aserradero Caída Verde) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -74,6 +74,13 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | El guion se escribe en español latinoamericano neutro, con frases claras y naturales | Pedido del autor: había diálogos confusos |
 | 2026-12-24 | Una fábrica apagada se puede volver a recorrer en frío | Propuesta: ningún secreto se pierde |
 | 2026-12-24 | Apagar una fábrica deja una ciudad a oscuras | Propuesta: el dilema del final empieza aquí |
+| 2026-12-24 | La madre de Miri, Elia, viajó con Barnaby y midió el río | Aprobado por el autor |
+| 2026-12-24 | Gully es hija adoptiva de Corwen, en espejo con Aldric y Miri | Aprobado por el autor |
+| 2026-12-24 | La represa no explota: se vacía despacio y cae sola | Aprobado por el autor |
+| 2026-12-24 | Quien juega ve a Varro contento con cada fábrica que cae; los personajes no | Aprobado por el autor |
+| 2026-12-24 | Inés, la Tasadora, es una rival que vuelve en varios capítulos | Aprobado por el autor |
+| 2026-12-24 | Los dibujos tienen dos acabados y se cambian en Opciones | Pedido del autor: más bonitos, pero reversible |
+| 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
@@ -99,12 +106,15 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
 - [x] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Falta la opinión del autor.*
-- [ ] Meta 3: los siete complejos que quedan, uno por capítulo.
+- [x] Meta 2c: capítulo 3 (Bombas Anegadas). *Falta la opinión del autor.*
+- [ ] Meta 3: los seis complejos que quedan, uno por capítulo.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas
 
+- [ ] ¿Se queda el acabado nuevo de los dibujos o se vuelve al original?
+- [ ] Dónde está Elia Vantorre. El capítulo 3 deja la pista en Caída Verde; falta decidir qué se encuentra.
 - [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
@@ -136,6 +146,16 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Capítulo 3 completo: Bombas Anegadas
+
+- **Cuarenta salas** en seis zonas: el Cauce, Puerto Salvia, las Galerías, el Pueblo hundido, las Compuertas y la Represa alta. Cuatro subjefes y la Dama Corwen, de tres fases.
+- **Sistemas:** agua limpia con niveles y compuertas, hielo, cascadas, barro, crecidas, minas, ráfagas y viaje entre Faros.
+- **Poderes:** Alzada, Chip de Escarcha, Recuerdo con sonido, Rodada y Minas de marea.
+- **Tres misiones principales y ocho secundarias,** siete personajes con encargos y vecinos que cambian según lo que pase.
+- **Dibujos:** nuevo acabado con volumen para todos, con el original a un botón en Opciones.
+- **Repaso de lo anterior:** escenas nuevas en la Linterna, el Parador y Cogsend que preparan el capítulo 3; Faros en los Fuelles y las Prensas; secretos nuevos en salas antiguas; una plataforma más en las Esclusas para llegar a la salida de arriba.
+- **Sin validar por una persona:** dificultad de los jefes, ritmo de las crecidas y el recorrido con el balde. El bot juega con vida infinita.
 
 ### 2026-12-24 · Guion revisado, modo desarrollador y plan del capítulo 3
 

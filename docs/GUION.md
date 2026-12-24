@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1 y 2 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1, 2 y 3 ya están en el juego; lo que sigue se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 3 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 4 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -23,6 +23,8 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Teorías (C1-06) | Miri no escribe la C | Se niega a escribirla |
 | Foto del paro (C2-relic-8) | Hacedores en huelga, con casco | La foto no dice si los escucharon |
 | Informe 3 (C2-numbers) | Metal que nadie compra, y una raya de tiza | Un robo de ahora |
+| La rueda del pueblo (C3-recall-wheel) | Alguien abrió la represa con el pueblo abajo | Quizás quería cerrarla |
+| La cuenta de Elia (C3-marks) | La madre de Miri ya había medido el final | Nadie le hizo caso, y nada más |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C5-05) | Nadie ascendió | — |
 
@@ -42,7 +44,8 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 - [Prólogo. La noche de los faroles](#prólogo-la-noche-de-los-faroles)
 - [Capítulo 1. Lo que corre abajo](#capítulo-1-lo-que-corre-abajo)
 - [Capítulo 2. Fundición Crisol](#capítulo-2-fundición-crisol)
-- [Capítulos 3 a 9. Siete fuegos](#capítulos-3-a-9-siete-fuegos)
+- [Capítulo 3. Bombas Anegadas](#capítulo-3-bombas-anegadas)
+- [Capítulos 4 a 9. Seis fuegos](#capítulos-4-a-9-seis-fuegos)
 - [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
 - [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
 - [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
@@ -63,6 +66,13 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Predicador Olmo | Cabra | Enseña que los Hacedores ascendieron |
 | Lía | Zorra | Niña de Cogsend. Tose y pregunta demasiado |
 | Eco | Dron de los Hacedores | Guarda sus voces y recuerda de a poco. Acompaña a Rook |
+| Fermín y Amparo | Varias | Matrimonio de Puerto Salvia. Él trabajaba en Crisol; ella sigue tras la puerta torcida |
+| Celia, Ramona y Mateo | Varias | Sostienen Puerto Salvia a oscuras: los baldes, la olla y la bomba del gremio |
+| Tobías | Carnero viejo | Cuida las cruces del Cauce y les pone nombre |
+| Inés, la Tasadora | Liebre | Cuenta casas con tiza roja. No recuerda qué le pasó a su pueblo |
+| Gully | Nutria | Supervisora de la represa. Abre fugas de noche para que llegue agua abajo |
+| Dama Corwen Marea | Garza | Gerente de Bombas Anegadas y madre adoptiva de Gully. Raciona para que alcance |
+| Elia Vantorre | Lince | Madre de Miri. Midió el río seis años seguidos con Barnaby |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -845,7 +855,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Antes, en la Sala de válvulas (opcional):*
 
-**MIRI:** Estas válvulas no están rotas. Alguien las cerró con llave.
+**MIRI:** Estas válvulas no están rotas. Alguien las cerró a propósito.
 
 **ROOK:** Barnaby lleva un año revisando la bomba. Nunca fue la bomba.
 
@@ -2569,7 +2579,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 ### C2-angry · Quien reclama
 
-**OBRERO:** Dicen que hiciste lo correcto. Puede ser. Mi casa queda en la ciudad que se apagó.
+**FERMÍN:** Dicen que hiciste lo correcto. Puede ser. Mi casa queda en la ciudad que se apagó.
 
 ### C2-numbers · Los números de Ossia
 
@@ -2601,52 +2611,1263 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 > **Reliquia Hacedora: Foto del paro.** *Hacedores con casco frente a un horno apagado. «Paramos todos. Mañana nos escuchan.»*
 
+### Ecos entre capítulos
+
+*Lo que cambia en la Linterna, el Parador y Cogsend cuando cae Crisol.*
+
+### C2-hum · Una canción
+
+*La Linterna, después del pozo. Al fondo, Barnaby tararea.*
+
+**MIRI:** Barnaby tararea cuando cree que nadie lo oye. Siempre la misma canción.
+
+**ROOK:** ¿Y qué tiene?
+
+**MIRI:** Que me la cantaba mi madre. Nunca se la oí a nadie más.
+
+**ROOK:** ¿Le preguntaste?
+
+**MIRI:** Dice que la oyó en la radio. Después estuvo una hora sin tararear nada.
+
+**MIRI:** Mi madre murió cuando yo tenía siete años. De fiebre, me dijeron. A esa edad una cree lo que le dicen.
+
+**ROOK:** ¿Y ahora?
+
+**MIRI:** Ahora reviso todo dos veces.
+
+### C2-nadia-5 · La mujer del abrigo gris
+
+*El Parador, tras la caída de Crisol.*
+
+**NADIA:** Vino una mujer de abrigo gris. Muy amable. Quería copiar mi tablero.
+
+**ROOK:** ¿Los nombres?
+
+**NADIA:** No. Los nombres se los saltó. Solo quería saber cuántos eran.
+
+**ROOK:** ¿Y qué le dijiste?
+
+**NADIA:** Que se fuera. Se fue sin discutir. Después noté que me faltaba una tiza.
+
+### C2-plaza-queue · Un humo menos
+
+*Cogsend, tras la caída de Crisol. En la fila.*
+
+**VECINA:** Anoche el cielo se puso rojo por el oeste. Y esta mañana había una columna de humo menos.
+
+**OBRERO:** Mi primo trabaja en Crisol.
+
+**ROOK:** Salieron todos.
+
+**OBRERO:** ¿Cómo lo sabes?
+
+**ROOK:** Alguien los contó. Tres veces.
+
+**OBRERO:** …Gracias.
+
+### C2-plaza-lia · Siete humos
+
+**LÍA:** ¡Siete! Antes había ocho humos. Los cuento todas las mañanas.
+
+**ROOK:** ¿Y la tos?
+
+**LÍA:** Ayer tosí dos veces. Y una fue de risa.
+
+### C2-plaza-olmo · Un sermón nuevo
+
+**OLMO:** Me mandaron un sermón ya escrito. Dice que los Hacedores castigaron a Crisol por su soberbia.
+
+**ROOK:** ¿Y lo vas a leer?
+
+**OLMO:** Les dije que estoy ronco.
+
+**OLMO:** Llevo tres días ronco. Es lo más honesto que he hecho en años.
+
+### C2-plaza-traveler · Sin una sola luz
+
+**VIAJERA:** Fui a Puerto Salvia a ver a mi familia. No dejan entrar a nadie.
+
+**VIAJERA:** Desde la loma se ve la ciudad entera. No hay una sola luz encendida.
+
+**ROOK:** ¿Desde cuándo?
+
+**VIAJERA:** Desde la noche en que cayó Crisol.
+
+### C2-16 · El primer alfiler
+
+*Otra habitación, a oscuras. Un mapa igual al de Miri. Una mano saca un alfiler.*
+
+**DESCONOCIDO:** Crisol. Once años sin un solo paro, y se detuvo en una noche.
+
+**TASADOR:** ¿Mandamos a buscar a quien lo hizo, señor?
+
+**DESCONOCIDO:** Todavía no. Por ahora, manda a alguien a contar.
+
 ---
 
-## Capítulos 3 a 9. Siete fuegos
+## Capítulo 3. Bombas Anegadas
 
-*Los complejos. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Un río encerrado, una ciudad a oscuras y la letra de alguien que ya había hecho la cuenta. El plan y las decisiones están en [CAPITULO_3.md](CAPITULO_3.md).*
 
-### Complejo 2 · Bombas Anegadas
+### Parte 1 · El Cauce y Puerto Salvia
 
-*Miri acompaña a Rook.*
+Ya está en el juego. *Miri sigue a Rook por radio.*
 
-**C3-2A · Gully, nutria**
+### C3-01 · Falta pan
 
-**GULLY:** Yo nadaba aquí de niña. Ahora vendo el derecho a mojarse.
+*El Parador, una semana después de Crisol. Miri lleva puesta la mochila.*
+
+**FERMÍN:** Pan hay para mañana. Para pasado, ya no.
+
+**MIRI:** ¿De dónde lo traían antes?
+
+**FERMÍN:** De Puerto Salvia. La harina llegaba los jueves. Es la ciudad que se quedó a oscuras. Y es mi casa.
+
+**ROOK:** …
+
+**MIRI:** Bombas Anegadas queda justo encima de esa ciudad. Es la que le vendía el agua a Crisol.
+
+**FERMÍN:** La represa. Ahí tienen encerrado el río.
+
+**MIRI:** ¿Se puede encerrar un río?
+
+**FERMÍN:** Mi abuelo tampoco lo creía.
+
+**FERMÍN:** Por las esclusas viejas del Subsuelo se llega al cauce. Toma la manivela de la compuerta. Nunca la devolví.
+
+**FERMÍN:** Yo subiría, pero dejé la rodilla en Crisol.
+
+**MIRI:** Entonces vamos. Tengo la mochila lista desde hace ocho días.
+
+*La radio de la mochila chasquea.*
+
+**TASADOR:** …puestos dobles en las esclusas. Buscan a una lince. La quieren viva.
+
+**MIRI:** …La lince soy yo.
+
+**ROOK:** Ya me di cuenta.
+
+**MIRI:** Si me ven a mí, cierran todo. Si te ven a ti, ven a alguien que junta chatarra.
+
+**ROOK:** Es lo que hago.
+
+**MIRI:** Abre camino. Yo te sigo por la radio y subo en cuanto cambien la guardia.
+
+**ROOK:** La mochila te queda bien.
+
+**MIRI:** …Vete ya, antes de que me arrepienta.
+
+**FERMÍN:** Si ves una casa con la puerta torcida, es la mía. Dile a Amparo que estoy vivo.
+
+### C3-beacons · Los Faros se reconocen
+
+*El Parador. El Faro parpadea dos veces, espera, y vuelve a empezar.*
+
+**ECO:** Este Faro está llamando a los otros.
+
+**ROOK:** ¿Los Faros hablan?
+
+**ECO:** Hacen señales. Nadie les contestaba. Acabo de contestar.
+
+**ECO:** Si descansa en un Faro, puedo pedirle paso hacia cualquier otro que ya conozca.
+
+**ROOK:** ¿Cómo funciona?
+
+**ECO:** No lo sé. Pero funciona.
+
+### C3-fermin-1 · La puerta torcida
+
+**FERMÍN:** Las esclusas están junto al Campamento de la fila. Arriba hay una compuerta que solo se alcanza con esas botas.
+
+**FERMÍN:** Y si suena una sirena, no te quedes pensando. Busca algo alto.
+
+### C3-fermin-2 · Noticias de casa
+
+**FERMÍN:** ¿Viste mi casa?
+
+**ROOK:** Amparo está bien. Le subí agua.
+
+**FERMÍN:** ¿Y la puerta?
+
+**ROOK:** Torcida.
+
+**FERMÍN:** …Qué alegría.
+
+### C3-lock · Esclusa mayor
+
+*La esclusa mayor. Arriba se ve un cuadrado de cielo. Hay un barco acostado contra el muro.*
+
+**ECO:** Esclusa mayor. Capacidad: barcos de cuarenta metros. Barcos presentes: uno. Está de costado.
+
+**ROOK:** Miri tenía razón. Esto era un río.
+
+**MIRI:** ¿Puedes repetir eso? Se cortó la señal.
+
+**ROOK:** No se cortó nada.
+
+### C3-siren · La sirena
+
+*El Cauce: barro agrietado de orilla a orilla. A lo lejos empieza a sonar una sirena.*
+
+**ECO:** Se oye una sirena.
+
+**ROOK:** ¿Qué significa?
+
+**ECO:** Purga de la represa. Van a soltar agua por el cauce. Recomiendo no estar en el cauce.
+
+**ROOK:** ¿Cuánto falta?
+
+**ECO:** Lo suficiente, si deja de preguntar. Suba a un barco.
+
+### C3-flood · Ocho mil baldes
+
+*El agua pasa rugiendo y se pierde río abajo. Queda el barro, brillando.*
+
+**ROOK:** Eso era agua.
+
+**ECO:** Con barro, pero sí. Calculo ocho mil baldes.
+
+**ROOK:** En Cogsend hacen tres horas de fila por medio.
+
+### C3-boats · Dos pianos
+
+**ECO:** Registro de carga: «Salida: Puerto Salvia. Destino: Cogsend. Harina, velas y dos pianos».
+
+**ROOK:** A Cogsend ya no llegan ni las cartas.
+
+**ECO:** La fecha es de hace treinta años.
+
+**ROOK:** Barnaby tiene un piano en el taller. Dice que se lo dieron por error.
+
+### C3-nets · La última pesca
+
+**ECO:** Dron de pesca. Sigue lanzando la red. No saca nada desde hace treinta años.
+
+**ROOK:** Casi me saca a mí.
+
+### C3-tobias-1 · Las cruces
+
+*Una orilla alta. Once cruces de madera miran hacia el cauce. Un hombre mayor clava una más derecha.*
+
+**TOBÍAS:** Pisa con cuidado. Ahí hay gente.
+
+**ROOK:** ¿Qué les pasó?
+
+**TOBÍAS:** La sirena. Suena cuando el agua ya viene. A veces suena después.
+
+**ROOK:** ¿Y para qué la tocan?
+
+**TOBÍAS:** Para poder decir que avisaron.
+
+**TOBÍAS:** Tres cruces no tienen nombre. Los trajo la corriente y nadie supo decirme quiénes eran.
+
+**TOBÍAS:** Si por el cauce encuentras algo con un nombre, tráemelo. No pesa nada y hace mucha falta.
+
+### C3-tobias-2 · Un nombre
+
+**TOBÍAS:** La ciudad queda río arriba. Antes la oías desde aquí. Ahora solo se oye la sirena.
+
+**TOBÍAS:** Si encuentras algún nombre, aquí estoy. No me voy a mover.
+
+### C3-tobias-3 · Falta uno
+
+**TOBÍAS:** Julián, el maquinista. Y Berta, que vendía almuerzos en el puerto. Ya los pinté.
+
+**TOBÍAS:** Falta el tercero. Lo encontré junto a las redes. No traía nada encima.
+
+**ROOK:** Quizás el lugar se acuerde.
+
+### C3-recall-nico · Alguien llama
+
+*En las redes, el Recuerdo muestra a alguien pequeño corriendo por la orilla. Una voz grita desde lejos.*
+
+**VOZ GRABADA:** ¡Nico! ¡Nico, sube! ¡Deja la cometa!
+
+**ROOK:** …
+
+**ECO:** Tengo el nombre. ¿Se lo digo yo al señor Tobías?
+
+**ROOK:** No. Voy yo.
+
+### C3-tobias-4 · Nico
+
+**ROOK:** Se llamaba Nico.
+
+**TOBÍAS:** ¿Era un niño?
+
+**ROOK:** Sí.
+
+**TOBÍAS:** Le hice la cruz del tamaño de un hombre. No sabía.
+
+**TOBÍAS:** Mañana la cambio. Hoy me voy a sentar un rato. Toma. Era para cuando volviera el río, pero tú lo necesitas antes.
+
+### C3-tobias-5 · Once nombres
+
+**TOBÍAS:** Ya están los once. Con nombre se los cuida mejor.
+
+### C3-cross · Una cruz
+
+**ROOK:** «Marta. Hacía reír a cualquiera.»
+
+### C3-dredge · La Draga
+
+*Un barco enorme con ruedas de palas avanza por el cauce seco. Cava, descarga, cava.*
+
+**ECO:** Draga de los Hacedores. Misión: «Mantener hondo el río para que pasen los barcos».
+
+**ROOK:** No hay río.
+
+**ECO:** Hace treinta años que no. Nadie se lo ha dicho.
+
+**ROOK:** Y nos queda justo en medio.
+
+### C3-dredge-end · Profundidad correcta
+
+**ECO:** Se detuvo. Último registro: «Profundidad correcta. Esperando agua».
+
+**ROOK:** Se la vamos a traer.
+
+**ECO:** ¿Se lo está prometiendo a una máquina?
+
+**ROOK:** Tú no lo repitas.
+
+### C3-dredge-river · Esperando barcos
+
+*La Draga flota en el río nuevo. Las palas giran despacio, sin cavar.*
+
+**ECO:** Nuevo registro de la Draga: «Agua recibida. Esperando barcos».
+
+**ROOK:** Dije que se la íbamos a traer.
+
+**ECO:** Se lo dijo a ella. Yo no lo repetí.
+
+### C3-quay · A oscuras
+
+*Puerto Salvia. Una ciudad en terrazas sobre un muelle seco. Hay velas en algunas ventanas. Ningún farol.*
+
+**ROOK:** Llegué. Es la ciudad que se apagó.
+
+**MIRI:** ¿Cómo se ve?
+
+**ROOK:** No se ve. Por eso sé que es.
+
+### C3-soldier-1 · Un vaso por persona
+
+**SOLDADO:** Un vaso por persona. Órdenes de la Dama Corwen. ¿Vives aquí?
+
+**ROOK:** Voy de paso.
+
+**SOLDADO:** Entonces no hay vaso.
+
+**ROOK:** ¿Y a la gente quién la cuida?
+
+**SOLDADO:** A mí me mandaron a cuidar la llave de agua.
+
+### C3-soldier-2 · Se busca trabajo
+
+**SOLDADO:** El río pasa por ahí y nadie hace fila. Ya no hay nada que cuidar.
+
+**ROOK:** En las esclusas faltan manos.
+
+**SOLDADO:** ¿Pagan?
+
+**ROOK:** Dan sopa. Y nadie te cuenta.
+
+### C3-celia-1 · Dame uno
+
+**CELIA:** Hace una semana teníamos luz y poca agua. Ahora no tenemos ninguna de las dos.
+
+**ROOK:** ¿Qué pasó?
+
+**CELIA:** La bomba que subía el agua al barrio alto usaba la corriente de Crisol. Ahora la subimos a mano.
+
+**CELIA:** Ojalá quien apagó esa fábrica tenga que cargar mis baldes.
+
+**ROOK:** Dame uno.
+
+**CELIA:** ¿Tú? ¿Por qué?
+
+**ROOK:** Porque pesan.
+
+*Eco mira a Rook. No dice nada.*
+
+**CELIA:** Son tres casas, por las escaleras. Se camina, no se corre: con un golpe o un Impulso se derrama todo.
+
+### C3-celia-2 · Otro balde
+
+**CELIA:** Toma, lleno hasta arriba. La casa del farol, la de las macetas y la última, con la puerta torcida.
+
+### C3-house-1 · La casa del farol
+
+**VECINA:** Déjalo en la puerta, por favor. No salgo porque me quedé sin velas y me da vergüenza.
+
+**ROOK:** Aquí afuera tampoco se ve nada.
+
+**VECINA:** …Je. Gracias.
+
+### C3-house-2 · La casa de las macetas
+
+**VECINA:** ¿Cuánto es?
+
+**ROOK:** Nada.
+
+**VECINA:** ¿Y cuál es el truco?
+
+**ROOK:** Que hay que devolver el balde.
+
+### C3-house-3 · La puerta torcida
+
+**AMPARO:** Mi marido subía estos baldes de a dos. Se fue a Crisol porque pagaban mejor.
+
+**ROOK:** ¿Se llama Fermín?
+
+**AMPARO:** …¿Qué pasó?
+
+**ROOK:** Está vivo. Le duele una rodilla. Me habló de una puerta torcida.
+
+**AMPARO:** La torció él, el muy bruto. Entrando con un ropero.
+
+**AMPARO:** …Dile que no la he arreglado.
+
+### C3-celia-3 · Porque pesan
+
+**CELIA:** Los tres llegaron llenos. A mí siempre me falta un poco.
+
+**CELIA:** Nadie carga baldes ajenos porque sí. ¿Qué hiciste?
+
+- ▸ «Fui yo. Yo apagué Crisol.»
+  - **CELIA:** …Me lo imaginé. Pensé que iba a tener ganas de gritarte. Mejor sigue cargando.
+- ▸ «Nada que quiera contar.»
+  - **CELIA:** Está bien. Cuando quieras contarlo, trae el balde vacío y conversamos.
+
+### C3-celia-5 · Entre seis
+
+**CELIA:** Hoy subieron los baldes entre seis. No sé quién empezó.
+
+### C3-beto-1 · Escondidas
+
+**BETO:** A oscuras se juega mejor a las escondidas.
+
+**ROOK:** ¿Y quién busca?
+
+**BETO:** Nadie. Estamos todos escondidos.
+
+### C3-beto-2 · Me encuentran siempre
+
+**BETO:** Volvió la luz y ahora me encuentran siempre.
+
+**BETO:** Pero no quiero que se vaya otra vez.
+
+### C3-beto-3 · El mejor escondite
+
+**BETO:** El río tapó mi escondite. Era el mejor de todos.
+
+**ROOK:** ¿Y ahora qué hacen?
+
+**BETO:** Ahora nadamos.
+
+### C3-candle-1 · Grasa de motor
+
+**VECINA:** Hacemos las velas con grasa de motor. Alumbran poco y huelen mucho.
+
+**VECINA:** Mi puerta amaneció con una marca roja. La borré. A la noche siguiente estaba otra vez.
+
+### C3-candle-2 · Perder la cuenta
+
+**VECINA:** Anoche quise contar las ventanas encendidas. Perdí la cuenta.
+
+**VECINA:** Qué gusto, perder la cuenta.
+
+### C3-celia-4 · Agua sin balde
+
+**CELIA:** Hoy abrí la ventana y se oía el río. Mi hijo preguntó qué era ese ruido.
+
+### C3-ramona-1 · Sopa de piedra
+
+**RAMONA:** Hoy hay sopa de piedra. Ayer también. Le cambio la piedra los domingos.
+
+**RAMONA:** En la represa hay anguilas de cobre. Por fuera dan corriente. Por dentro saben a pollo.
+
+**RAMONA:** Si acabas con ocho, cena todo el muelle. Yo me encargo de ir a buscarlas.
+
+### C3-ramona-2 · Ocho
+
+**RAMONA:** Ocho anguilas. No hace falta que queden enteras.
+
+### C3-ramona-3 · La receta
+
+**RAMONA:** ¡Ocho! Esta receta era de mi abuela. Decía «anguila de río», así que la tenía guardada.
+
+**RAMONA:** Prueba. Hace diez años que no la hago.
+
+**ROOK:** …Quema.
+
+**RAMONA:** Eso quiere decir que está buena.
+
+### C3-ramona-4 · Cena
+
+**RAMONA:** Anoche repitieron plato. No sabía que la gente todavía repetía plato.
+
+### C3-ramona-nela · Orejas grandes
+
+**ROOK:** Busco a una fenec. Orejas grandes. Más grandes.
+
+**RAMONA:** Pasó hace cuatro meses, en un grupo. Iban a la Central. Caminaban en fila y nadie hablaba.
+
+**RAMONA:** Ella pidió dos platos y un papel. Me dijo: «Si alguien pregunta por mí, dele esto».
+
+**RAMONA:** Nadie había preguntado. Hasta hoy.
+
+### C3-pip-1 · Orejas grandes
+
+**PIP:** ¿Vas a Puerto Salvia? Nela me escribió desde ahí una vez. Decía que la sopa era de piedra.
+
+**PIP:** Si alguien la vio, va a ser la cocinera. ¿Le preguntas?
+
+### C3-pip-2 · No vengas
+
+**PIP:** «Si me estás buscando, estoy viva. No vengas.»
+
+**PIP:** …Es su letra. Es su letra, y es de hace cuatro meses.
+
+**ROOK:** ¿Vas a hacerle caso?
+
+**PIP:** Soy cartera. Las cartas se entregan en mano.
+
+### C3-mateo-1 · La bomba del gremio
+
+**MATEO:** Esta bomba la hizo mi gremio. Después nos conectaron a Crisol y la dejamos morir. Era más cómodo.
+
+**ROOK:** ¿Se puede arreglar?
+
+**MATEO:** Le faltan una correa, un fusible y una junta. En Crisol las tiraban por docenas.
+
+**ROOK:** Sé dónde queda.
+
+**MATEO:** Busca por las Cadenas. Ahí iba a parar todo lo que sobraba.
+
+### C3-mateo-2 · Tres piezas
+
+**MATEO:** Correa, fusible y junta. Por las Cadenas de Crisol, si es que algo quedó en pie.
+
+### C3-mateo-3 · Luz de gremio
+
+**MATEO:** La correa. El fusible. La junta… Tápate los oídos.
+
+*La bomba tose tres veces. En el barrio alto se enciende una ventana. Después otra.*
+
+**MATEO:** Treinta años apagada, y arranca a la primera. Bueno, a la tercera.
+
+**MATEO:** Las bombas del gremio llevan el nombre de quien las hizo andar. ¿Cuál pongo?
+
+- ▸ «Yo apagué Crisol. No pongas mi nombre.»
+  - **MATEO:** …Entonces pongo la fecha. Hoy volvió la luz. Eso no se lo debemos a nadie.
+- ▸ «Pon el del gremio.»
+  - **MATEO:** Buena respuesta. Un poco sospechosa, pero buena.
+
+### C3-mateo-4 · Clases
+
+**MATEO:** Tengo seis aprendices. Hace treinta años que no tenía ninguno.
+
+### C3-ines-1 · Treinta y nueve
+
+*Los tejados, de noche. Una mujer de abrigo gris marca una puerta con tiza. Se detiene, borra con el dedo y corrige.*
+
+**INÉS:** Treinta y ocho, treinta y nueve… No. Esa está vacía desde el jueves.
+
+**ROOK:** ¿Qué cuentas?
+
+**INÉS:** Casas. Es mi trabajo. ¿Vives en alguna?
+
+**ROOK:** No.
+
+**INÉS:** Entonces no te anoto. Buenas noches.
+
+### C3-04 · La Tasadora
+
+*La azotea del registro. La mujer guarda un cuaderno y saca una vara de medir.*
+
+**INÉS:** Me seguiste. Ahora tengo que anotarte, y no sé en qué columna.
+
+**ROOK:** ¿Para qué es la tiza?
+
+**INÉS:** Para no contar dos veces lo mismo. Contar no le hace daño a nadie.
+
+**ROOK:** Después de la tiza llegan los soldados.
+
+**INÉS:** Eso ya no es de mi departamento.
+
+**INÉS:** Voy a hacer cinco marcas. Fíjate bien en el orden. Es lo más justo que puedo ofrecerte.
+
+### C3-04-half · Empezar de cero
+
+**INÉS:** ¡Me hiciste perder la cuenta! ¿Sabes lo que es empezar de cero?
+
+### C3-04-end · Disponible
+
+**INÉS:** …Cuatrocientas… No. Nunca había perdido un número.
+
+**ROOK:** ¿De dónde eres?
+
+**INÉS:** De un pueblo que ya no está. Los Tasadores me recogieron cuando era niña.
+
+**ROOK:** ¿Y qué le pasó al pueblo?
+
+**INÉS:** No lo sé. Nunca lo… Qué pregunta tan rara.
+
+*Rompe una tiza contra el suelo. Cuando el polvo se asienta, solo quedan sus papeles.*
+
+**ECO:** Se le cayeron los papeles.
+
+**ROOK:** «Puerto Salvia. Cuatrocientas doce casas. Disponible.» Y una fecha.
+
+**ECO:** Esa fecha es dentro de nueve días.
+
+**ROOK:** ¿Disponible para qué?
+
+**ECO:** No lo dice.
+
+### C3-05 · La foto
+
+*La plaza del muelle, de madrugada. Miri baja de un trineo de madera, con barro hasta las orejas.*
+
+**MIRI:** Cambiaron la guardia. Un señor muy callado me trajo por el barro en trineo.
+
+**ROOK:** Tardaste.
+
+**MIRI:** Yo también te extrañé.
+
+**MIRI:** Varro sabe que estamos aquí. Lo oí por la radio. Y no mandó a nadie.
+
+**ROOK:** ¿A nadie?
+
+**MIRI:** A nadie. Eso es lo que me asusta.
+
+**MIRI:** Y encontré esto. Estaba en la caja de herramientas de Barnaby, debajo de todo.
+
+*Una foto gastada. Barnaby, mucho más joven, en la cubierta de un barco. A su lado, una lince se ríe con la boca abierta.*
+
+**ROOK:** Se parece a ti.
+
+**MIRI:** Es mi madre.
+
+**ROOK:** Barnaby dijo que una vez viajó con alguien que hacía muchas preguntas.
+
+**MIRI:** Sí. Y a mí me dijo que la canción la había oído en la radio.
+
+**MIRI:** La foto es de este río, Rook. Quiero saber qué vino a buscar.
+
+### C3-miri-1 · En la cocina de Ramona
+
+**MIRI:** Puse la radio en la cocina de Ramona. Si me necesitas, háblame. Y si no me necesitas, también.
+
+### C3-account-1 · La palabra «disponible»
+
+**MIRI:** A ver esos papeles. «Disponible»… Aquí hay más hojas iguales.
+
+**MIRI:** «Pozo del Yermo: disponible.» «Crisol, dormitorio B: disponible.»
+
+**ROOK:** ¿Qué tienen en común?
+
+**MIRI:** Que ahí ya no vive nadie.
+
+**MIRI:** …No. Espera. Mira las fechas. La palabra está escrita antes de que se fueran.
+
+**ROOK:** Primero lo anotan.
+
+**MIRI:** Y después pasa.
+
+### Parte 2 · La represa
+
+Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
+
+### C3-intake · Todo el que faltaba
+
+*Una galería de vidrio. Detrás hay agua clara, de piso a techo. La luz se mueve por las paredes.*
+
+**MIRI:** …
+
+**ROOK:** Di algo.
+
+**MIRI:** Es que no sé qué se dice.
+
+**ECO:** Volumen estimado: todo el que faltaba.
+
+**MIRI:** En Cogsend hacen fila por esto. Y aquí no hay nadie ni para mirarlo.
+
+**MIRI:** ¿Sabes nadar?
+
+**ROOK:** No.
+
+**MIRI:** Yo tampoco. Dicen que hay que quedarse quieto y flotar.
+
+### C3-gully-1 · Señorita Vantorre
+
+*El cuarto de guardia. Una nutria con chaleco de supervisora revisa un tablero. Ve a Miri y baja la mano.*
+
+**GULLY:** El baño se cobra por minuto y… Señorita Vantorre. No la esperábamos hasta la inspección.
+
+**MIRI:** …No vine a inspeccionar.
+
+**GULLY:** Entonces no la vi.
+
+**GULLY:** Yo nadaba aquí cuando era niña. Ahora vendo el derecho a mojarse.
 
 **MIRI:** ¿Y no te molesta?
 
 **GULLY:** Todos los días, señorita Vantorre.
 
-*Miri se queda quieta. Es la primera vez que alguien la reconoce.*
+*Gully se va sin mirar atrás.*
 
-> **Nueva habilidad: Rodada.**
+**ROOK:** Señorita Vantorre.
 
-**C3-2B · Dama Corwen Marea, garza**
+**MIRI:** No me digas así.
 
-**CORWEN:** Su padre me enseñó que el agua es de quien la cuida.
+**ROOK:** No sonó mal.
 
-**MIRI:** La está encerrando.
+**MIRI:** Por eso mismo.
 
-**CORWEN:** Es la forma más segura de cuidar algo.
+### C3-leak · Una fuga
 
-*Al caer:*
+*Detrás de una rejilla hay una llave de paso pequeña. Alguien la mantiene engrasada.*
 
-**CORWEN:** Sin árboles no hay lluvia que encerrar. Pregunten en Caída Verde.
+**ECO:** Esta tubería no figura en el plano. Baja directo al cauce. Lleva un balde por minuto.
 
-> **Minas de marea.** Pista: *Aserradero Caída Verde.*
+**ROOK:** Alguien quería que llegara algo abajo.
 
-**C3-2C · El agua vuelve**
+### C3-drain · El Desagüe
 
-*Un hilo de agua clara corre por el canal.*
+*Un remolino ocupa el centro de la sala. En la pared, una tubería enorme con una raya de tiza.*
+
+**ECO:** Por aquí se va un tercio del agua. No figura en ningún plano.
+
+**ROOK:** ¿Adónde va?
+
+**ECO:** No lo sé. Solo hay una marca de tiza.
+
+**ROOK:** Siempre hay una marca de tiza.
+
+*En el centro del remolino, algo mastica.*
+
+### C3-drain-end · Hambre
+
+**ROOK:** ¿Qué era eso?
+
+**ECO:** Todo lo que el agua arrastró en cuarenta años, apretado. No era un animal.
+
+**ROOK:** Mordía.
+
+**ECO:** Tenía hambre. No hace falta ser un animal para eso.
+
+### C3-frost · Chip de Escarcha
+
+**ECO:** Módulo de frío. Los Hacedores lo usaban para conservar comida.
+
+**ROOK:** ¿Te sirve?
+
+**ECO:** Congela el agua. Un trozo de superficie, o una cascada entera. Dura unos segundos.
+
+**ECO:** También hallé una carpeta que se llama «helado». La estoy leyendo con mucha atención.
+
+### C3-town · Calles bajo el agua
+
+*Una campana de vidrio en el fondo del lago. Adentro hay una calle, con faroles y puertas.*
+
+**MIRI:** Hay calles. Debajo del agua hay calles.
+
+**ECO:** Pueblo de la ribera. Habitantes: mil novecientos.
+
+**ROOK:** ¿Y el vidrio?
+
+**MIRI:** Es nuevo. Dice que lo mandó a poner la Dama Corwen, «para que no se siga mojando».
+
+**ROOK:** Cuida hasta esto.
+
+**MIRI:** O no sabe parar de cuidar.
+
+### C3-diver · Traje de trabajo
+
+**ECO:** Traje de buzo. Adentro no hay nadie. El traje no se ha enterado.
+
+### C3-memory-1 · La maestra
+
+**VOZ GRABADA:** Hoy practicamos otra vez. Cuando suena la sirena, se deja todo y se sube a la loma. Tardamos once minutos.
+
+**VOZ GRABADA:** Ayer fueron catorce. Van mejorando mucho.
+
+**MIRI:** Practicaban.
+
+**ROOK:** Sabían que podía pasar.
+
+**MIRI:** Claro. Vivían debajo de una represa. Es… lo normal.
+
+### C3-memory-2 · La mesa puesta
+
+**VOZ GRABADA:** Está sonando. Seguro es otra práctica. Dejo la sopa servida, así no se enfría la olla.
+
+**ECO:** Fin del registro.
+
+**ROOK:** Hay cuatro platos.
+
+### C3-sound · El Recuerdo suena
+
+*La plaza del pueblo. Una terminal entera, casi sin óxido.*
+
+**ECO:** Este registro tiene algo que a los otros les faltaba.
+
+**ROOK:** ¿Qué cosa?
+
+**ECO:** Ruido. …Perdón. Sonido.
+
+**ECO:** Desde ahora puedo mostrarle lo que hubo en un lugar, y también cómo sonaba.
+
+### C3-recall-siren · La misma nota
+
+*La plaza llena de gente. Suena una sirena. Algunos miran hacia arriba. Una mujer cuenta niños en voz alta.*
+
+**ROOK:** Es la misma.
+
+**ECO:** La misma nota que en el Cauce. Es la misma sirena. Nunca la cambiaron.
+
+**ROOK:** Catorce. Contó catorce niños.
+
+**ECO:** ¿Quiere que siga?
+
+**ROOK:** …No.
+
+### C3-memory-3 · La llamada
+
+**VOZ GRABADA:** Me llamaron por teléfono. Pregunté si el pueblo ya estaba vacío. Se cortó.
+
+**VOZ GRABADA:** Volvieron a llamar.
+
+**ECO:** Es lo último que grabó.
+
+### C3-recall-wheel · La rueda
+
+*La casa de la rueda. En el Recuerdo, alguien gira una rueda con las dos manos. Cuando termina, se sienta en el suelo y se tapa los oídos.*
+
+**MIRI:** Se rompió la represa. Pasa. Las represas se rompen.
+
+**ROOK:** Esa persona estaba abriendo la compuerta.
+
+**MIRI:** …Quizás quería cerrarla.
+
+**ROOK:** Quizás.
+
+**MIRI:** ¿Quién abriría una represa con un pueblo abajo?
+
+**ECO:** Más allá del pueblo había un puente. Esa noche lo estaba cruzando mucha gente. No sé quiénes eran.
+
+**MIRI:** …Vámonos arriba. Necesito ver el cielo.
+
+### C3-falls · Una cascada
+
+**ECO:** Con el Chip de Escarcha puedo congelar esa cascada. Súbala antes de que se arrepienta.
+
+**ROOK:** ¿Las cascadas se arrepienten?
+
+**ECO:** Todas.
+
+### C3-marks · E. V.
+
+*Un muro con rayas de pintura, una debajo de la otra. Junto a cada raya hay un número y dos letras. Miri está de pie enfrente.*
+
+**MIRI:** Hace los sietes con una rayita en medio. Igual que yo.
+
+**ROOK:** ¿Quién?
+
+**MIRI:** «E. V.» Elia Vantorre. Mi madre midió este río. Seis años seguidos.
+
+**MIRI:** Noventa y seis. Noventa y uno. Ochenta y tres… Es la misma cuenta que yo robé. Ella ya la había hecho.
+
+*Miri enciende la radio.*
+
+**MIRI:** Barnaby. Contesta.
+
+**BARNABY:** …Aquí estoy.
+
+**MIRI:** Me dijiste que no la conocías.
+
+**BARNABY:** Te dije que había preguntas que era mejor no hacer. Ella las hizo todas.
+
+**MIRI:** ¿Y tú qué hiciste?
+
+**BARNABY:** Me bajé del barco. Ella siguió.
+
+**MIRI:** ¿Adónde?
+
+**BARNABY:** …No le pregunté.
+
+*Miri apaga la radio.*
+
+**ROOK:** ¿Me quedo contigo?
+
+**MIRI:** Quiero que abras esa compuerta.
+
+### C3-gully-2 · Las dos cosas
+
+*La cuenca. Gully espera sentada en el borde, con los pies en el agua.*
+
+**GULLY:** Hasta aquí, por favor.
+
+**ROOK:** Las fugas las abres tú.
+
+**GULLY:** Abajo hay gente con sed. Arriba está mi madre. No sé cómo cuidar las dos cosas.
+
+**ROOK:** ¿La Dama Corwen es tu madre?
+
+**GULLY:** Me sacó del barro con las manos cuando tenía cinco años. ¿Tú qué harías?
+
+**ROOK:** No sé.
+
+**GULLY:** Yo tampoco. Así que vamos a pelear, y a ver si se me ocurre algo.
+
+### C3-gully-leaks · Las cuatro
+
+**GULLY:** Espera. Las cuatro fugas están abiertas. ¿Fuiste tú?
+
+**ROOK:** Estaban bien engrasadas.
+
+**GULLY:** …Las abría de noche. Pensé que nadie las iba a ver nunca.
+
+**GULLY:** Se acabó. No voy a pelear con quien hace mi trabajo mejor que yo.
+
+### C3-gully-end · Abrir despacio
+
+**GULLY:** Mira. Este es el plano completo.
+
+**GULLY:** Si rompes el muro, el agua tapa Puerto Salvia en diez minutos.
+
+**ROOK:** ¿Y si no lo rompo?
+
+**GULLY:** Entonces todo sigue igual. Un vaso por persona.
+
+**GULLY:** Hay otra forma. Abrir las compuertas de a una, en orden. El río baja despacio y la gente alcanza a subir.
+
+**ROOK:** ¿Y la represa?
+
+**GULLY:** No está hecha para quedarse vacía. Se va a caer sola. Y ya era hora.
+
+**GULLY:** Yo voy a tocar la sirena. Por una vez, va a sonar antes.
+
+**GULLY:** De niña me metía por los conductos así, hecha una bola. Mira, te enseño.
+
+### C3-gully-3 · Antes de subir
+
+**GULLY:** Mi madre no es mala. Te lo digo para que no te confíes.
+
+### C3-walk · El cielo dos veces
+
+*La cima de la represa. De un lado, el vacío. Del otro, el lago entero, quieto.*
+
+**ROOK:** Miri.
+
+**MIRI:** Te oigo.
+
+**ROOK:** Aquí se ve el cielo dos veces.
+
+**MIRI:** …Cuéntamelo bien.
+
+**ROOK:** El de arriba está sucio. El de abajo está un poco más limpio.
+
+**MIRI:** Me quedo con el de abajo.
+
+### C3-ledger · Diferencia: revisar
+
+*Un escritorio con un solo libro, enorme.*
+
+**ECO:** Libro de cuentas de la Dama Corwen. Cuarenta años sin una sola tachadura.
+
+**ROOK:** ¿Figura el tercio que se va por el Desagüe?
+
+**ECO:** No. Pero cada mes termina con la misma nota: «Diferencia: revisar».
+
+**ROOK:** ¿Y lo revisó?
+
+**ECO:** Hay cuatrocientas ochenta notas iguales.
+
+### C3-10 · Dama Corwen Marea
+
+*Un salón vacío frente al lago. Una garza alta mira por la ventana. A su lado hay dos sillas pequeñas. Nadie las usa.*
+
+**CORWEN:** Pasa. Cuidado con el escalón. Está mojado.
+
+**CORWEN:** Vienes a soltar mi agua.
+
+**ROOK:** Vengo a soltar el agua.
+
+**CORWEN:** Cuando era de todos, los de arriba se la llevaron en una semana. Mis hijos tenían cuatro y seis años.
+
+**CORWEN:** Desde entonces la cuido yo. Un vaso por persona. Nadie tiene mucho. Nadie se queda sin nada.
+
+**ROOK:** Abajo hay cruces.
+
+**CORWEN:** Antes había más.
+
+**CORWEN:** Haz la cuenta, si no me crees. Yo la hago todas las noches.
+
+### C3-10-two · Cuando nadie la mide
+
+**CORWEN:** ¿Querías agua? Toma. Mira lo que hace cuando nadie la mide.
+
+### C3-10-three · El muro
+
+*Un crujido recorre la pared. Afuera empieza a sonar la sirena.*
+
+**GULLY:** ¡Madre! ¡Ya subieron todos! ¡El barrio bajo está vacío! ¡Suéltala de a poco!
+
+**CORWEN:** ¡Gully, sal de ahí!
+
+**GULLY:** ¡Las tres ruedas, Rook! ¡Ábrelas antes de que ceda el muro!
+
+**CORWEN:** No. Otra vez no.
+
+### C3-10-end · La última rueda
+
+*La última rueda gira. Corwen tiene en la mano la palanca que lo cerraría todo. Por la ventana se ve a Gully, abajo, corriendo.*
+
+**CORWEN:** …Está corriendo hacia la gente.
+
+**ROOK:** Un tercio del agua se va por una tubería con tiza. No está en su libro.
+
+**CORWEN:** «Diferencia: revisar.» …Yo sabía. No quise saber cuánto.
+
+**CORWEN:** Vantorre me dijo: «El agua es de quien la cuida». Nunca le pregunté quién cuidaba lo que faltaba.
+
+*Corwen suelta la palanca.*
+
+**CORWEN:** Cada año el río trae menos. Sin árboles no hay lluvia que encerrar. Pregunten en Caída Verde.
+
+**CORWEN:** Llévate estas minas. Abren lo que el agua tapó. Y sube: esta rueda hay que sostenerla hasta el final.
+
+**ROOK:** ¿Y usted?
+
+**CORWEN:** Soy una garza. Sé estar de pie en el agua.
+
+### C3-wall · Compuerta uno
+
+**GULLY:** ¡Rook, por aquí! ¡Golpea cada rueda al pasar! ¡El agua viene detrás!
+
+### C3-11 · El río
+
+*El Canal negro. Un hilo de agua clara entra por las esclusas, se ensancha y empuja el agua negra hacia afuera.*
 
 **MIRI:** Rook. Mira. Mira.
 
-- ▸ «La veo.» **[Vínculo +4]**
-  - *Miri le toma la manga y no la suelta por un rato.*
-- ▸ «Falta mucho.»
-  - **MIRI:** Ya sé. Déjame este minuto.
+**ROOK:** La veo.
+
+*Miri le toma la manga y no la suelta por un rato.*
+
+**ECO:** Detecto peces.
+
+**MIRI:** ¿Peces?
+
+**ECO:** Uno. Detecto un pez.
+
+**MIRI:** Yo metí los pies en un río una vez. Creí que lo había soñado.
+
+### C3-12 · La fuente
+
+*Cogsend. La fuente tose, escupe barro y se queda callada. Después echa agua.*
+
+**LÍA:** ¡AGUA! ¡Y no hay que hacer fila!
+
+**VECINA:** Lía, no metas la cabeza, que te vas a mojar.
+
+**LÍA:** ¡Esa es la idea!
+
+### C3-13 · Un buen martes
+
+*Puerto Salvia. El agua corre por el muelle. Del barrio bajo solo se ven los techos.*
+
+**GULLY:** No murió nadie. Los conté tres veces. Pero hay cuarenta casas bajo el agua.
+
+**CELIA:** Una era de mi hermana. Está viva y está furiosa. Las dos cosas.
+
+**BRAKK:** Traje a los doscientos. Están en las esclusas, con pala. Hoy comieron por un trabajo que era para ellos.
+
+**ROOK:** ¿Esa es la respuesta?
+
+**BRAKK:** Es un buen martes. Pregúntame de nuevo cuando terminemos las esclusas.
+
+**MIRI:** Dos de ocho.
+
+**ROOK:** Dos de ocho.
+
+### C3-14 · El segundo alfiler
+
+*La habitación del mapa. Una mano saca el segundo alfiler y lo deja junto al primero. Ahora hay luz: es Varro.*
+
+**TASADOR:** Cayó la represa, Senescal. ¿Le aviso al señor Vantorre?
+
+**VARRO:** Dile que fue un accidente. Las represas se rompen.
+
+**TASADOR:** ¿Y quienes la abrieron?
+
+**VARRO:** Que sigan. Nos están ahorrando muchísimo trabajo.
+
+*Varro mira los seis alfileres que quedan. Está contento.*
+
+### C3-letter · Sexto año
+
+**MIRI:** Las seis mediciones. ¿Me lees la última? …No. Dámela. La leo yo.
+
+**MIRI:** «Sexto año. Cuarenta y uno. Se acaba. B. se bajó del barco. El río nace en Caída Verde. Voy a ver por qué.»
+
+**MIRI:** A mí me dijeron que murió en casa. De fiebre.
+
+**ROOK:** ¿La viste?
+
+**MIRI:** Me dijeron que era mejor que no.
+
+**MIRI:** Rook. Nadie me ha dicho nunca dónde está enterrada.
+
+**ROOK:** Entonces ya sabemos adónde ir.
+
+### C3-letter-1 · Busca la letra
+
+**MIRI:** Hay más mediciones de mi madre por el río y la represa. Son hojas chicas, con su letra. Si ves una, tráemela.
+
+### C3-barnaby · Le dolía la espalda
+
+*La Linterna, después de las marcas.*
+
+**BARNABY:** No me mires así.
+
+**ROOK:** No te estoy mirando de ninguna forma.
+
+**BARNABY:** Se llamaba Elia. Cantaba mal y remaba peor. Fueron los mejores seis años de mi vida.
+
+**BARNABY:** El último día me pidió que subiera con ella hasta Caída Verde. Le dije que me dolía la espalda.
+
+**ROOK:** ¿Te dolía?
+
+**BARNABY:** No.
+
+### C3-corwen-1 · Una silla
+
+**CORWEN:** Cuarenta casas bajo el agua. Las anoté todas. No me pidas que diga que tenías razón.
+
+**ROOK:** No la tenía toda.
+
+**CORWEN:** …Siéntate, si quieres. Traje una silla.
+
+### C3-ruin · Pase con cuidado
+
+*La toma de agua, después de la caída del muro.*
+
+**ECO:** El muro cayó durante la noche, de a poco. Las galerías aguantaron.
+
+**ROOK:** ¿Se puede entrar?
+
+**ECO:** Sí. Hay un letrero nuevo, con letra de Gully: «Pase con cuidado. Es gratis».
+
+### C3-gully-4 · Ruido de noche
+
+**GULLY:** El río hace ruido toda la noche. Nadie duerme. Nadie se queja.
+
+### C3-moss-1 · El primer baño
+
+**MOSS:** ¡Oye! ¿Es verdad que el canal ya no muerde?
+
+**ROOK:** Es verdad.
+
+**MOSS:** La abuela dice que puedo ir si va alguien conmigo. Tú eres alguien. Te espero en la orilla.
+
+### C3-moss-2 · Es gratis
+
+**MOSS:** ¿Y si me hundo?
+
+**ROOK:** Flotas.
+
+**MOSS:** ¿Cómo sabes?
+
+**ROOK:** Hace poco yo tampoco sabía.
+
+*Moss toma carrera y salta.*
+
+**MOSS:** ¡ESTÁ FRÍA! ¡Está fría y es GRATIS!
+
+### C3-moss-3 · Otra vez
+
+**MOSS:** Ya me bañé cuatro veces. La abuela dice que voy a encoger.
+
+### C3-tula · Demasiado cielo
+
+**TULA:** Subí a la plaza. Aguanté una hora. Hay demasiado cielo.
+
+**TULA:** Mañana voy a aguantar dos.
+
+### C3-plaza-queue · Sin fila
+
+**VECINA:** Vine a hacer la fila y no había fila. Me quedé un rato igual, por costumbre.
+
+**OBRERO:** Yo no sabía que mi vecina cantaba. En la fila nunca cantaba.
+
+### C3-plaza-lia · Seis
+
+**LÍA:** Seis humos. Y ayer no tosí. Nada. Ni de risa.
+
+### C3-plaza-olmo · Las manos mojadas
+
+**OLMO:** Ayer no subí al estrado. Me mojé las manos en la fuente, como todos.
+
+**OLMO:** Creo que fue mi mejor sermón.
+
+### C3-recall-station · Del uno al doscientos doce
+
+*La Estación. El Recuerdo, ahora con sonido.*
+
+**ECO:** Se oye una voz que lee números. Del uno al doscientos doce.
+
+**ROOK:** ¿Y después?
+
+**ECO:** Después se oye a cuatro mil personas que no dicen nada.
+
+### C3-recall-wall · Antes de la luz
+
+*El Muro de las huellas. El Recuerdo, ahora con sonido.*
+
+**ECO:** Primero, conversaciones. Alguien vende fruta. Después un zumbido, muy arriba.
+
+**ECO:** Y una niña pregunta: «¿Qué es eso?».
+
+**ROOK:** No sabían.
+
+**ECO:** No. No sabían.
+
+### C3-recall-trench · Cierren
+
+*La Zanja. El Recuerdo, ahora con sonido.*
+
+**ECO:** Pasos. Muchos. Una voz lee nombres y otra contesta «aquí».
+
+**ECO:** Al final faltan nombres por leer. La voz dice: «Cierren».
+
+**ROOK:** ¿De qué se escondían?
+
+**ECO:** De lo que hace ese zumbido.
+
+### Reliquias del capítulo
+
+> **9. Pizarrón de la escuela.** «Mañana, excursión al puente. Traer abrigo.»
+>
+> **10. Cartel de la represa.** «Esta represa da agua a tres ciudades. Constrúyase con orgullo. Consérvese con cuidado.»
+>
+> **11. Dibujo en la pared.** Un dibujo infantil: una casa, un río y cuatro personas. Arriba, algo negro con alas.
+>
+> **12. Tarjeta de turno.** «Operador de compuerta, turno de noche. En caso de duda, llame antes de girar.»
+
+### C3-relic-9 · Pizarrón
+
+**ROOK:** Un pizarrón chico. Dice: «Mañana, excursión al puente».
+
+---
+
+## Capítulos 4 a 9. Seis fuegos
+
+*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 3 · Aserradero Caída Verde
 

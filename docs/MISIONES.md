@@ -26,6 +26,9 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [El camino a Crisol](#el-camino-a-crisol) | Principal | Puerta oeste | Puerta de Crisol | Ambas armas +15 |
 | [Huellas en el muro](#huellas-en-el-muro) | Principal | Muro de las huellas | Puesto de mando | Vínculo +4 |
 | [Apagar el horno](#apagar-el-horno) | Principal | Puerta de Crisol | La Linterna | Ambas armas +25, vínculo +4 |
+| [El río que falta](#el-río-que-falta) | Principal | La Linterna | Plaza del muelle | Ambas armas +25, vínculo +4 |
+| [Abrir despacio](#abrir-despacio) | Principal | Plaza del muelle | Canal negro | Ambas armas +30, vínculo +6 |
+| [La letra de la pared](#la-letra-de-la-pared) | Principal | Plaza del muelle | Plaza del muelle | Ambas armas +20, vínculo +6 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -42,6 +45,14 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [El turno que falta](#el-turno-que-falta) | Secundaria | Dormitorios | Dormitorios o El Parador | Ambas armas +20 |
 | [Nadie se queda](#nadie-se-queda) | Secundaria | Pasillo de carga | Pasillo de carga | Ambas armas +25, vínculo +5 |
 | [Los números de Ossia](#los-números-de-ossia) | Secundaria | Archivo de cifras | La Linterna | Ambas armas +15, vínculo +5 |
+| [Mis baldes](#mis-baldes) | Secundaria | Plaza del muelle | Plaza del muelle | Llave +20, guantelete +10 |
+| [Las fugas de Gully](#las-fugas-de-gully) | Secundaria | Galería de vidrio | Represa | Ambas armas +25. Cambia la pelea con Gully |
+| [Luz de gremio](#luz-de-gremio) | Secundaria | Bomba del gremio | Bomba del gremio | Ambas armas +25. Vuelve la luz a Puerto Salvia |
+| [Las cruces del río](#las-cruces-del-río) | Secundaria | Las cruces | Las cruces | Ambas armas +25 |
+| [Ocho anguilas](#ocho-anguilas) | Secundaria | Plaza del muelle | Plaza del muelle | Llave +15, guantelete +25 |
+| [La respuesta de Pip](#la-respuesta-de-pip) | Secundaria | La Linterna | La Linterna | Ambas armas +15. Primera pista de Nela |
+| [El primer baño](#el-primer-baño) | Secundaria | Campamento de la fila | Canal negro | Ambas armas +15 |
+| [Cuenta pendiente](#cuenta-pendiente) | Secundaria | Azotea del registro | Plaza del muelle | Ambas armas +15, vínculo +3 |
 
 ## 3. Misiones principales
 
@@ -149,6 +160,44 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 5. Enfrenta a Ossia Flint | Oficina de Ossia | **Jefa del capítulo,** tres fases. Da la Lanza de fuego |
 | 6. Escapa de Crisol | Pasillo de carga | Correr delante del fuego |
 | 7. Vuelve a la Linterna | El Parador, La Linterna | Ver qué costó |
+
+### El río que falta
+
+*Capítulo 3, parte 1.* Crisol compraba el agua de una represa. La ciudad que hay debajo se quedó a oscuras, y ya no manda pan.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Terminar el capítulo 2 |
+| 1. Habla con Fermín en el Parador | El Parador | Acercarse a Miri y Fermín |
+| 2. Viaja por los Faros al Campamento de la fila y sube por las Esclusas viejas | Esclusas, salida de arriba a la izquierda | Fundir el sello con Brasa y subir con las Botas |
+| 3. Cruza el Cauce y encuentra Puerto Salvia | El bajo, Barcos acostados, Las redes, El fangal | Pasar la Draga |
+| 4. Sigue a la mujer del abrigo gris por los tejados | Las escaleras, Los tejados, Azotea del registro | Vencer a la Tasadora |
+| 5. Vuelve a la Plaza del muelle | Plaza del muelle | Ver la escena de la foto |
+
+### Abrir despacio
+
+*Capítulo 3, parte 2.* El río está encerrado. Si se suelta de golpe, tapa la ciudad.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Ver la escena de la foto |
+| 1. Entra a la represa por la toma de agua | La toma | Entrar |
+| 2. Encuentra adónde se va el agua en las Galerías | El Desagüe | Vencer al Desagüe |
+| 3. Sigue hasta las Compuertas y habla con Gully | Pueblo hundido, Compuertas, La cuenca | Vencer a Gully, o abrir antes sus cuatro fugas |
+| 4. Sube a lo alto de la represa y enfrenta a la Dama Corwen | Salón del lago | Abrir las tres ruedas del final |
+| 5. Escapa del muro | El muro | Llegar arriba antes que el agua |
+| 6. Mira llegar el río | Canal negro | Ver la escena |
+
+### La letra de la pared
+
+*Capítulo 3.* En la foto de Barnaby hay una lince que se ríe. Es la madre de Miri.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Ver la escena de la foto |
+| 1. Averigua por qué la madre de Miri vino al río | Las marcas | Mirar la pared con Miri |
+| 2. Reúne las seis mediciones de Elia | Las cruces, Muelle seco, Galería de vidrio, Las cascadas, Esclusas internas, El registro | Recogerlas; se leen en el cuaderno |
+| 3. Llévaselas a Miri | Plaza del muelle | Hablar con Miri |
 
 ## 4. Misiones secundarias
 
@@ -320,13 +369,97 @@ Si falta alguna, Brakk vuelve a entrar por ellos. Todos viven, pero la escena de
 | 1. Reúne los tres informes de la Torre | Archivo de cifras, Pasillo de alarmas, Antesala | Recogerlos; se leen en el cuaderno |
 | 2. Muéstraselos a Miri en la Linterna | La Linterna | Hablar con Miri al terminar el capítulo |
 
+### Mis baldes
+
+*Capítulo 3, parte 1.* La bomba del barrio alto se apagó con Crisol. Ahora el agua se sube a mano.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Hablar con Celia |
+| 1. Sube agua a las tres casas de las escaleras | Las escaleras | Tomar un balde junto a Celia y entregarlo. Un golpe, el Impulso o la Rodada lo derraman |
+| 2. Vuelve con Celia | Plaza del muelle | Hablar con Celia |
+
+La tercera casa es la de la puerta torcida: Fermín quiere saber de ella.
+
+### Las fugas de Gully
+
+*Capítulo 3, parte 2.* Alguien engrasa de noche unas llaves de paso que no figuran en ningún plano.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La primera fuga que se encuentre | Mirarla de cerca |
+| 1. Encuentra y abre las cuatro fugas escondidas de la represa | Galería de vidrio, Los decantadores, La escuela, Esclusas internas | Golpear cada llave |
+
+Con las cuatro abiertas, Gully deja de pelear a media vida.
+
+### Luz de gremio
+
+*Capítulo 3, parte 1.* La bomba del gremio lleva treinta años apagada. Le faltan tres piezas que en Crisol se tiraban.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Bomba del gremio | Hablar con Mateo |
+| 1. Busca una correa, un fusible y una junta en las Cadenas de Crisol | Ganchos, Cadena doble, Prensas | Recogerlos; se llega rápido por los Faros |
+| 2. Llévale las piezas a Mateo | Bomba del gremio | Hablar con Mateo |
+
+Al terminar, los faroles de Puerto Salvia se encienden y sus vecinos hablan distinto.
+
+### Las cruces del río
+
+*Capítulo 3.* Tres cruces no tienen nombre.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Las cruces | Hablar con Tobías |
+| 1. Encuentra dos objetos con nombre en el Cauce | Dentro del remolcador, El fangal | Recogerlos |
+| 2. Usa el Recuerdo con sonido en las redes | Las redes | Mantener V junto a la cometa, con la mejora del Pueblo hundido |
+| 3. Llévale los nombres a Tobías | Las cruces | Hablar con Tobías |
+
+### Ocho anguilas
+
+*Capítulo 3.* La sopa de piedra necesita algo más que piedra.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Hablar con Ramona |
+| 1. Acaba con ocho anguilas de cobre en la represa | Galerías y Compuertas | Se cuentan solas |
+| 2. Vuelve con Ramona | Plaza del muelle | Hablar con Ramona |
+
+### La respuesta de Pip
+
+*Capítulo 3.* Nela escribió una vez desde Puerto Salvia.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Hablar con Pip |
+| 1. Pregunta por Nela a la cocinera de Puerto Salvia | Plaza del muelle | Hablar con Ramona |
+| 2. Llévale la nota a Pip | La Linterna | Hablar con Pip |
+
+### El primer baño
+
+*Tras liberar el río.* Moss nunca vio agua que no mordiera.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Campamento de la fila | Hablar con Moss |
+| 1. Encuéntrate con Moss en la orilla del canal | Canal negro | Hablar con Moss |
+
+### Cuenta pendiente
+
+*Capítulo 3.* Los papeles de Inés dicen «Disponible». La palabra se repite.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Azotea del registro | Vencer a la Tasadora |
+| 1. Muéstrale a Miri los papeles de la Tasadora | Plaza del muelle | Hablar con Miri |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 3 a 9. Siete complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
+| 4 a 9. Seis complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; saber dónde está Elia |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
@@ -335,6 +468,6 @@ Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 1. Se describe en `src/data/quests.ts`: qué hecho la inicia y qué hecho cumple cada paso.
 2. Los hechos posibles son un suceso (`C1-camp`), un objeto (`item.clock`), enemigos vencidos (`kill.blob.8`) u objetos de una serie (`count.letter.3`).
-3. Sus textos van en `src/i18n/notebook.ts`, en ambos idiomas.
+3. Sus textos van en `src/i18n/`, en ambos idiomas: los generales en `notebook.ts`, los de un capítulo en su archivo.
 4. Si alguien la entrega o la recibe, su conversación se agrega en `after`, dentro de la sala.
 5. Se documenta aquí. `npm run docs` avisa si falta.

@@ -15,9 +15,11 @@ def texts(name: str) -> dict:
 def main() -> int:
     script = (ROOT / "docs/GUION.md").read_text()
     quests = (ROOT / "docs/MISIONES.md").read_text()
-    spoken = {**texts("es.ts"), **texts("chapter1.ts"), **texts("undercity.ts"), **texts("glass.ts"), **texts("waste.ts"), **texts("crisol.ts")}
-    missing = [f"GUION.md · {key}: {value}" for key, value in spoken.items() if re.match(r"(P|C\d)-", key) and value.strip("«».") not in script]
-    missing += [f"MISIONES.md · {key}: {value}" for key, value in {**texts("notebook.ts"), **texts("glass.ts"), **texts("waste.ts"), **texts("crisol.ts")}.items() if re.match(r"quest\.\w+(\.\d+)?$", key) and value not in quests
+    # Los rótulos en inglés y los del modo de desarrollo no van en los documentos.
+    files = [path.name for path in sorted((ROOT / "src/i18n").glob("*.ts")) if path.name not in ("index.ts", "en.ts", "dev.ts")]
+    every = {key: value for name in files for key, value in texts(name).items()}
+    missing = [f"GUION.md · {key}: {value}" for key, value in every.items() if re.match(r"(P|C\d)-", key) and value.strip("«».") not in script]
+    missing += [f"MISIONES.md · {key}: {value}" for key, value in every.items() if re.match(r"quest\.\w+(\.\d+)?$", key) and value not in quests
                 and key not in ("quest.main", "quest.side", "quest.done", "quest.where", "quest.new", "quest.newside", "quest.next", "quest.complete")]
     print("\n".join(missing) or "La documentación coincide con el juego")
     return 1 if missing else 0

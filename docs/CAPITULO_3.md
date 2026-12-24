@@ -1,6 +1,6 @@
-# Capítulo 3. Bombas Anegadas — Plan
+# Capítulo 3. Bombas Anegadas
 
-> **Estado: propuesta, por validar con el autor.** No hay nada construido. Las decisiones que necesitan un sí están en la [sección 11](#11-lo-que-necesito-que-decidas).
+> **Estado: construido y jugable de principio a fin.** El autor aprobó las cinco decisiones de la [sección 11](#11-decisiones-aprobadas). Lo que cambió respecto del plan está en la [sección 12](#12-qué-cambió-al-construirlo). Los diálogos definitivos están en [GUION.md](GUION.md).
 
 **Revela la trama del capítulo.**
 
@@ -250,10 +250,24 @@ Con las arenas, unas **46 salas**: parecido al capítulo 2.
 
 Se entrega una versión jugable al cerrar las etapas 3 y 8.
 
-## 11. Lo que necesito que decidas
+## 11. Decisiones aprobadas
 
-1. **La madre de Miri.** Propongo que sea quien acompañó a Barnaby al Yermo y quien midió el río. Le da a Miri una razón propia para seguir y prepara la confesión de Barnaby. ¿Te gusta, o la madre debería quedar fuera?
-2. **Corwen y Gully como madre e hija adoptiva,** en espejo con Aldric y Miri. ¿Va?
-3. **La fábrica no explota: se inunda.** El río se libera y la represa queda destruida, pero despacio. ¿Cumple con tu idea de destruir cada fábrica?
-4. **Varro contento con lo que hace Rook,** mostrado a quien juega pero no a los personajes. Adelanta el giro del capítulo 10. ¿Lo muestro o lo guardo?
-5. **Una rival que vuelve:** la Tasadora Inés, en varios capítulos. ¿La sumamos?
+1. **La madre de Miri,** Elia Vantorre, viajó con Barnaby y midió el río seis años.
+2. **Corwen y Gully son madre e hija adoptiva,** en espejo con Aldric y Miri.
+3. **La fábrica no explota: se inunda.** El río se libera despacio y la represa cae sola.
+4. **Varro contento con lo que hace Rook,** visible para quien juega y no para los personajes.
+5. **La Tasadora Inés es una rival que vuelve** en varios capítulos.
+
+## 12. Qué cambió al construirlo
+
+| Plan | Quedó | Por qué |
+| --- | --- | --- |
+| Unas 46 salas | 40 | Se fusionaron pasillos sin nada propio |
+| 12 engranajes y 4 núcleos | 13 engranajes y 6 núcleos, más 3 y 1 en salas antiguas | El total del mundo (40) completa corazones enteros |
+| Las minas flotan hacia arriba | Se hunden hasta el fondo | Lo que hay que abrir está abajo, y así caen donde se las suelta |
+| Volver al norte a pie | Viaje entre Faros ya visitados | El encargo de Mateo cruza medio mundo |
+| La pelea en el agua sin apoyo | Compuertas que aguantan el agua y una rueda de cada lado | Ningún cambio de nivel deja a Rook sin salida |
+| El Canal negro se congela | El Canal negro se limpia con el río | El agua que ya no hiere es el premio, no un acertijo más |
+| Vendedora sin nombre | Celia, Ramona, Mateo, Tobías, Fermín, Amparo y Beto | Puerto Salvia es una ciudad, no un decorado |
+
+**Sin validar por una persona:** dificultad de los jefes, tiempo de las crecidas y el recorrido con el balde.

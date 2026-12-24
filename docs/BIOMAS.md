@@ -4,7 +4,7 @@ Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volve
 
 Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
 
-Lo del prólogo, el capítulo 1 y la parte 1 del capítulo 2 ya se puede jugar. Lo demás es una propuesta y se ajusta al construirlo.
+El prólogo y los capítulos 1, 2 y 3 ya se pueden jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
 
@@ -58,6 +58,10 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Reliquia 2 | Tuberías mayores, boyas altas | Golpe en picada |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
+
+### Red de Faros *(desde el capítulo 3)*
+
+Al empezar el capítulo 3, Eco contesta a la señal de los Faros. Desde entonces, en cualquier Faro se puede viajar a otro que Rook ya haya pisado: arriba se elige la región, abajo el Faro. Hay al menos uno por área, también en las antiguas (`src/ui/travel.ts`).
 
 ### Caminos que esperan una habilidad futura
 
@@ -224,14 +228,59 @@ Entrada ─ Patio ─ Dormitorios ─ Primer horno ─ Válvulas ─ Fuelles ─
 
 ### 5.2 Bombas Anegadas
 
-*Plan detallado, por validar, en [CAPITULO_3.md](CAPITULO_3.md).*
+*Jugable. Capítulo 3.* Dos hojas en el mapa: **El río** y **La represa**. La historia de cada jefe y las decisiones están en [CAPITULO_3.md](CAPITULO_3.md).
 
-- **Se ve y se siente:** represas, compuertas y agua clara encerrada tras vidrio.
-- **Peligro y acertijo:** corrientes que arrastran; se cambia el nivel del agua de salas completas.
-- **Enemigos:** Anguila de cobre (electrifica el agua al tocarla), Buzo sin aire (abraza y no suelta), Tortuga válvula (solo vulnerable volteada), Medusa de presión (estalla en burbujas que sirven para subir).
-- **Jefes:** el Desagüe, remolino con dientes *(bestia)* · Gully *(supervisora)* · Corwen Marea *(gerente)*.
-- **Rodada:** pasos estrechos. **Minas de marea:** flotan y se detonan a distancia. **Eco: Escarcha**, congela agua para pisarla.
-- **Abre atrás:** canaletas del Tragadero; el agua del Canal negro se vuelve suelo.
+```text
+El Cauce       Esclusas ─ Esclusa mayor ─ El bajo ─ Barcos (└ Remolcador) ─ Redes ─ Cruces ─ Fangal ─ La Draga ─ Muelle
+Puerto Salvia  Muelle ─ Plaza (└ Bomba del gremio) ─ Escaleras ─ Tejados ─ Azotea
+Galerías       Plaza ─ La toma ─ Galería ─ Niveles ─ Guardia ─ Conductos ─ Decantadores ─ Desagüe ─ Cámara fría
+Pueblo         Cámara fría, abajo ─ Campana ─ Calle (└ Escuela) ─ Plaza hundida ─ Mesas puestas ─ Casa de la rueda ─ Marcas
+Compuertas     Cámara fría, arriba ─ Cascadas ─ Marcas ─ Ruedas ─ Esclusas internas ─ Hielo y brasa ─ Cuenca ─ Conductos de Gully
+Represa alta   Conductos de Gully ─ Escalera ─ Paseo ─ Registro ─ Salón del lago ─ El muro
+```
+
+**El Cauce. El barro y la crecida.** El barro frena y hunde a quien se queda quieto. Suena una sirena, pasan más de tres segundos y baja el agua: hay que estar en alto. Siempre hay un refugio a la vista. Se declara con `mud` y `flood` (`src/systems/river.ts`).
+
+**Puerto Salvia** *(refugio).* Ciudad en terrazas, a oscuras. Los baldes de Celia se suben caminando. Si se arregla la bomba del gremio, se encienden los faroles de todas sus salas.
+
+**Galerías. Cambiar el nivel.** Rook flota en el agua limpia y no se sumerge. Las ruedas suben o bajan el agua de una sala, y las compuertas la aguantan: están cerradas mientras hay agua y se abren cuando baja. Se declara con `water` (`src/systems/basin.ts`).
+
+**Pueblo hundido. Recordar y oír.** Penumbra, vidrio que cede y puertas que solo existen en el Recuerdo. Aquí el Recuerdo gana sonido.
+
+**Compuertas. Hielo.** Las cascadas empujan hacia abajo; congeladas, se trepan. Cangilones que viajan sobre el vacío.
+
+**Represa alta. Viento.** Las ráfagas frenan los saltos. Al final, una subida con el agua pisando los talones.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Lamprea de barro | Asoma bajo quien se queda quieto en el barro | Moverse; se la golpea cuando descansa afuera |
+| Red errante | Dron que lanza una red. Atrapa | Impulso, sacudirse golpeando, o quemarla con Brasa |
+| Soldado de la llave | Linterna y vara. Si ve a Rook, avanza cubierto | Entrar por la espalda o fuera de la luz |
+| Anguila de cobre | Electrifica el agua que la rodea | Salir del agua, o congelarla |
+| Medusa de presión | Al caer deja una burbuja | La burbuja sube a Rook |
+| Tortuga válvula | Gira dentro del caparazón | Darla vuelta con la Alzada |
+| Buzo sin aire | Abraza y no suelta | Sacudirse; con el Recuerdo activo se detiene |
+
+**Subjefe: la Draga.** Embiste con la rueda de palas. Contra el muro se le traban y se la puede herir. Cuando suena la sirena, el único refugio es su cubierta. **Da la Alzada:** arriba + X sostenido, rompe techos agrietados.
+
+**Subjefa: Inés, la Tasadora.** Escribe cinco marcas de tiza y estallan en el orden de la cuenta. A media vida, las marcas se borran y hay que acordarse. Escapa.
+
+**Subjefe: el Desagüe.** Un remolino tira hacia el centro. Los barriles que caen se empujan hasta atascarlo. **Da el Chip de Escarcha.**
+
+**Subjefa: Gully.** Nada bajo la superficie y salta donde no se la espera. Congelar el agua por donde va a salir la deja aturdida. Con sus cuatro fugas abiertas, se rinde a media vida. **Da la Rodada:** abajo + Impulso, pasa por huecos de una baldosa.
+
+**Jefa: Dama Corwen Marea, tres fases.** 1: avisa cada estocada y castiga a quien ataca mientras está en guardia. 2: el lago entra al salón; ella camina sobre el agua y Rook necesita hielo para tener piso. 3: ya no ataca a Rook, corre a cerrar las tres ruedas. **Da las Minas de marea:** abajo + C, abren muros agrietados.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(13)* | Esclusa mayor, Barcos, Fangal, Muelle, Bomba del gremio (Alzada), Tejados, Galería, Conductos, Decantadores, Mesas puestas, Ruedas, Hielo y brasa, Paseo |
+| Núcleos | Remolcador y Tejados (Alzada), Sala de niveles, Escuela (Rodada), Cascadas, Conductos de Gully |
+| Reliquias | Escuela, Los conductos, Mesas puestas, Casa de la rueda |
+| Mediciones de Elia | Las cruces, Muelle, Galería, Cascadas, Esclusas internas, Registro |
+
+**Abre atrás.** Llanura de vidrio (Rodada), Capilla del Ascensor y Ganchos de Crisol (Alzada), Puesto de señales (minas). El Recuerdo con sonido agrega escenas en la Estación, el Muro de las huellas y la Zanja.
+
+**Después.** El río corre por todo el Cauce y las crecidas terminan. La Draga flota. El Canal negro se aclara y deja de hacer daño, la fuente de Cogsend tiene agua y el Muelle se llena. En el horizonte, la represa queda partida; las galerías se pueden seguir recorriendo. Estos cambios se declaran en `src/core/world.ts`.
 
 ### 5.3 Aserradero Caída Verde
 

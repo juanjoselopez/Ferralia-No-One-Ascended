@@ -4,7 +4,7 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** prólogo y capítulos 1 y 2 jugables.
+> **Estado:** prólogo y capítulos 1, 2 y 3 jugables.
 
 ![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
 
@@ -31,6 +31,9 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | Golpe en picada | Abajo + X en el aire |
 | Trepar muros | Empujar el muro y saltar |
 | Planear, Disparo cargado, Recuerdo, Lanza | Mantener Z, C, V o X |
+| Alzada | Arriba + X, sostener |
+| Rodada / minas de marea | Abajo + Shift / abajo + C |
+| Cambiar de chip | Abajo + V |
 | Hablar o usar | Enter o E |
 | Cuaderno: estado, técnicas y misiones | I |
 | Mapa / pausa | M / Esc |
@@ -44,7 +47,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
-| [Plan del capítulo 3](docs/CAPITULO_3.md) | Trama, jefes y poderes propuestos. **Revela la trama** |
+| [Capítulo 3](docs/CAPITULO_3.md) | Trama, jefes, poderes y decisiones. **Revela la trama** |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia

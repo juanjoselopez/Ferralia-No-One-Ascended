@@ -2,37 +2,51 @@
 import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
+import { ROUTES } from './routes.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
   'u_gate', 'u_canal', 'u_lock', 'u_camp', 'u_sump', 'u_junction', 'u_station', 'u_archive', 'u_webs', 'u_nest', 'u_pipes', 'u_shrine', 'u_works',
   'u_vault', 'u_throne', 'u_climb', 'lantern', 'g_door', 'g_flats', 'g_inn', 'g_dunes', 'g_tracks', 'g_wall', 'g_canyon', 'g_camp', 'g_pass', 'g_shrine',
   'g_rim', 'g_field', 'g_relay', 'g_tower', 'g_control', 'g_lens', 'g_focus', 'g_cellar', 'g_mouth', 'g_bunks', 'g_sap', 'g_signal', 'g_gallery', 'g_doors', 'g_command', 'g_sunken', 'g_well', 'g_gate',
-  'f_gate', 'f_yard', 'f_dorm', 'f_first', 'f_valves', 'f_bellows', 'f_sluice', 'f_pit', 'f_embers', 'f_hooks', 'f_reverse', 'f_press', 'f_lift', 'f_bridge', 't_facade', 't_archive', 't_hall', 't_lobby', 't_office', 'f_escape'];
+  'f_gate', 'f_yard', 'f_dorm', 'f_first', 'f_valves', 'f_bellows', 'f_sluice', 'f_pit', 'f_embers', 'f_hooks', 'f_reverse', 'f_press', 'f_lift', 'f_bridge', 't_facade', 't_archive', 't_hall', 't_lobby', 't_office', 'f_escape',
+  'r_lock', 'r_shoal', 'r_boats', 'r_nets', 'r_crosses', 'r_silt', 'r_dredge', 's_quay', 's_square', 's_stairs', 's_roofs', 's_tower',
+  'w_intake', 'w_glass', 'w_levels', 'w_guard', 'w_ducts', 'w_stacks', 'w_drain', 'w_frost', 'd_gate', 'd_street', 'd_square', 'd_homes', 'd_wheel',
+  'c_marks', 'c_wheels', 'c_locks', 'c_cold', 'c_basin', 'c_ducts', 'h_stair', 'h_walk', 'h_ledger', 'h_hall', 'h_wall'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = 60_000;
-const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay', 'f_pit', 'f_press', 'f_bridge', 't_hall', 't_office', 'f_hooks', 'f_reverse', 'f_lift', 't_facade'];
+const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay', 'f_pit', 'f_press', 'f_bridge', 't_hall', 't_office', 'f_hooks', 'f_reverse', 'f_lift', 't_facade',
+  'r_shoal', 'r_boats', 'r_nets', 'r_silt', 'r_dredge', 's_tower', 'w_drain', 'c_basin', 'h_hall', 'h_wall'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
 const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
 if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
-if (/^[gft]_/.test(from ?? '')) {
+const THIRD = /^[rswdch]_/.test(from ?? '');
+if (THIRD || /^[gft]_/.test(from ?? '')) {
   DONE.abilities.push('grip');
   DONE.flags.push('C1-06', 'miri.base');
 }
 /** Hechos y poderes extra, para empezar en medio del Yermo: --poderes=mantle,charge */
 /** En Crisol se entra con todo lo del Yermo. */
-if (/^[ft]_/.test(from ?? '')) {
-  DONE.abilities.push('mantle', 'charge', 'recall', 'counter', ...(/^t_|escape/.test(from) ? ['ember', 'boots'] : []));
+if (THIRD || /^[ft]_/.test(from ?? '')) {
+  DONE.abilities.push('mantle', 'charge', 'recall', 'counter', ...(THIRD || /^t_|escape/.test(from) ? ['ember', 'boots'] : []));
   DONE.flags.push('C2-01', 'C2-02', 'C2-inn', 'C2-wall', 'caravan.dead', 'mantle.got', 'C2-back', 'C2-north-go', 'mirrors.done', 'order.dead', 'breaker.dead', 'C2-well', 'C2-05', 'C2-06', 'charge.core', 'crisol.gate');
+}
+/** El capítulo 3 empieza con la fábrica fría; cada parte suma lo que dejó la anterior. */
+if (THIRD) {
+  const past = (room) => ORDER.indexOf(from) > ORDER.indexOf(room);
+  DONE.abilities.push('lance', 'ricochet', ...(past('r_dredge') ? ['rise'] : []), ...(past('w_frost') ? ['frost'] : []), ...(past('d_square') ? ['sound'] : []), ...(past('c_basin') ? ['roll'] : []));
+  DONE.flags.push('colada.dead', 'brakk.dead', 'ossia.dead', 'crisol.fallen', 'C2-13', 'C2-14', 'C2-15', 'C2-16', 'ch2.done', 'C3-01', 'C3-beacons', ...(past('s_tower') ? ['ines.dead', 'C3-05'] : []), ...(past('d_wheel') ? ['C3-recall-wheel'] : []));
 }
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
 if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
 else await g.enter('dump', 'start');
-await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal') });
+await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
+/** Detiene la prueba al llegar a una sala: --hasta=sala */
+const until = process.argv.find((arg) => arg.startsWith('--hasta='))?.slice(8);
 const seen = [];
 let since = Date.now();
 let failure = '';
@@ -40,7 +54,8 @@ const begun = Date.now();
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch2.done')) break;
+  if (info.flags.includes('ch3.done')) break;
+  if (until && info.room === until) break;
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
     since = Date.now();
@@ -52,7 +67,7 @@ while (!failure) {
 if (failure) await g.shot(`atasco-${from ?? 'todo'}`);
 else await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
-const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0).filter((room) => !seen.includes(room));
+const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();
 if (failure) console.error(failure);
 if (missing.length) console.error('Salas sin visitar:', missing.join(', '));

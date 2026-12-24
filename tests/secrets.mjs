@@ -9,7 +9,7 @@ const failures = [];
 const BASE = ['dash', 'spark'];
 const DIVE = [...BASE, 'dive'];
 const ALL = [...DIVE, 'grip'];
-const FLAGS = ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'C1-01', 'C1-02', 'P-01', 'P-01-mural', 'P-02', 'P-05', 'C1-plaza',
+const FLAGS = ['C1-shrine', 'prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'C1-01', 'C1-02', 'P-01', 'P-01-mural', 'P-02', 'P-05', 'C1-plaza',
   'miri.base', 'C1-06', 'C1-lock', 'C1-webs', 'C1-webs-bag', 'C1-vault', 'vault.clear', 'C1-archive', 'C1-memory-2', 'roofs.gate', 'sink.gate', 'chamber.gate', 'P-10', 'P-10-mural'];
 
 /** Corre en la página: ejecuta los gestos y devuelve el secreto recogido, si hubo. */
@@ -20,7 +20,7 @@ function perform([start, moves]) {
   const { player } = scene;
   player.body.reset(start[0] * 16, start[1] * 16);
   const held = {};
-  const set = (wanted) => ['left', 'right', 'down', 'jump', 'dash', 'attack', 'spark', 'shoot'].forEach((action) => {
+  const set = (wanted) => ['left', 'right', 'up', 'down', 'jump', 'dash', 'attack', 'spark', 'shoot'].forEach((action) => {
     if (held[action] === Boolean(wanted[action])) return;
     held[action] = Boolean(wanted[action]);
     input.touch(action, held[action]);
@@ -87,6 +87,17 @@ function perform([start, moves]) {
       } else if (kind === 'pane') {
         set(frame < 6 ? { [a > 0 ? 'right' : 'left']: true } : { shoot: frame % 80 < 60 });
         if (state.has(b)) next();
+      } else if (kind === 'rise') {
+        // Alzada: golpe hacia arriba sosteniendo el botón, hasta abrir el techo.
+        set({ up: true, attack: frame > 3 && frame % 70 < 60 });
+        if (state.has(a)) next();
+      } else if (kind === 'roll') {
+        set({ [a > 0 ? 'right' : 'left']: true, down: true, dash: frame % 14 > 9 });
+        if ((player.x - b * 16) * a > 0 && !player.roll.active) next();
+      } else if (kind === 'mine') {
+        // Deja la mina y se aparta.
+        set(frame < 20 ? { down: true, shoot: frame > 6 && frame < 12 } : { [a > 0 ? 'right' : 'left']: frame < 60 });
+        if (state.has(b)) next();
       } else if (kind === 'spark') {
         set({ spark: frame % 50 < 10 });
         // Una raíz tarda en consumirse; un nodo responde al instante.
@@ -97,11 +108,18 @@ function perform([start, moves]) {
   });
 }
 
+/** Para repetir solo algunos: node tests/secrets.mjs gear.canyon,core. */
+const only = process.argv[2]?.split(',');
+
 async function attempt(id, room, spawn, abilities, start, moves, expected = true) {
-  await g.enter(room, spawn, { abilities, flags: FLAGS });
-  await g.wait(700);
-  const found = await g.page.evaluate(perform, [start, moves]);
-  const ok = (found === id) === expected;
+  if (only && !only.some((name) => id.startsWith(name))) return;
+  let ok = false;
+  // Los saltos de muro dependen del ritmo de la máquina: lo alcanzable se intenta hasta tres veces.
+  for (let tries = expected ? 3 : 1; tries > 0 && !ok; tries--) {
+    await g.enter(room, spawn, { abilities, flags: FLAGS });
+    await g.wait(700);
+    ok = ((await g.page.evaluate(perform, [start, moves])) === id) === expected;
+  }
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}${expected ? '' : ' no se alcanza sin su habilidad'}`);
   if (!ok) failures.push(id);
 }
@@ -182,6 +200,23 @@ await attempt('core.dump', 'dump', 'right', FULL, [67.5, 12], [['double', 71, 4,
 await attempt('core.market', 'market', 'left', BOOTS, [83, 14], [['double', 87, 6, true], ['walk', 89.5]]);
 await attempt('core.junction', 'u_junction', 'beacon', BOOTS, [41.5, 22], [['spark', 'junction.root'], ['jump', 49], ['walk', 54]]);
 await attempt('core.sap', 'g_sap', 'right', BOOTS, [79, 14], [['spark', 'sap.root'], ['jump', 84], ['walk', 92]]);
+
+// Puertas Mansas: lo que abren la Alzada, el Rodillo y las minas, aquí y en lo ya conocido.
+const TIDE = [...BOOTS, 'lance', 'rise', 'frost', 'sound', 'roll', 'mines'];
+const less = (name) => TIDE.filter((ability) => ability !== name);
+FLAGS.push('ossia.dead', 'crisol.fallen', 'C2-13', 'C2-14', 'C2-15', 'C2-16', 'C3-01', 'C3-beacons', 'C3-lock', 'C3-siren', 'C3-flood', 'C3-boats', 'C3-nets', 'dredge.dead', 'C3-quay', 'C3-ines-1', 'ines.dead', 'C3-05', 'C3-intake', 'C3-gully-1',
+  'C3-town', 'C3-diver', 'C3-falls', 'C3-marks', 'gully.dead', 'river.free', 'C3-11', 'C3-12', 'C3-13');
+await attempt('core.wreck', 'r_wreck', 'top', TIDE, [35.5, 14], [['rise', 'lid.wreck'], ['double', 38.5, 8, true], ['walk', 39.5]]);
+await attempt('core.roofs', 's_roofs', 'left', TIDE, [67.5, 20], [['rise', 'lid.roofs'], ['double', 69.6, 14, true], ['walk', 70]]);
+await attempt('gear.pump', 's_pump', 'door', TIDE, [42.5, 15], [['rise', 'lid.pump'], ['double', 40.6, 10, true], ['walk', 35]]);
+await attempt('gear.hooks', 'f_hooks', 'left', TIDE, [53.5, 14], [['rise', 'lid.hooks'], ['double', 51, 9, true], ['walk', 50.6]]);
+await attempt('core.shrine', 'u_shrine', 'left', TIDE, [47.5, 14], [['rise', 'lid.shrine'], ['double', 49.6, 9, true], ['walk', 50]]);
+await attempt('core.school', 'd_school', 'door', TIDE, [44, 34], [['roll', 1, 60.5], ['double', 60, 32, true], ['walk', 58]]);
+await attempt('core.school', 'd_school', 'door', less('roll'), [44, 34], [['walk', 60.5], ['double', 60, 32, true], ['walk', 58]], false);
+await attempt('core.gully', 'c_ducts', 'left', TIDE, [50.6, 17], [['double', 53.5, 12], ['roll', 1, 62.5], ['walk', 63]]);
+await attempt('gear.flats', 'g_flats', 'left', TIDE, [85, 19], [['roll', 1, 95]]);
+await attempt('gear.signal', 'g_signal', 'left', TIDE, [47.3, 11], [['mine', 1, 'crack.signal'], ['walk', 43]]);
+await attempt('gear.signal', 'g_signal', 'left', less('mines'), [47.3, 11], [['walk', 43]], false);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

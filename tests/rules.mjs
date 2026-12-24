@@ -1,6 +1,7 @@
 /** Comprueba reglas que ya fallaron una vez. */
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
+import { ROUTES } from './routes.mjs';
 
 const g = await openGame();
 const failures = [];
@@ -86,7 +87,7 @@ await g.page.evaluate(() => {
   });
 });
 await g.wait(1200);
-await g.page.evaluate(installBot, { immortal: true });
+await g.page.evaluate(installBot, { immortal: true, routes: ROUTES });
 await g.wait(9000);
 await g.page.evaluate(() => window.bot.stop());
 const { flying, total } = await g.page.evaluate(() => window.flights);
@@ -94,7 +95,7 @@ check(`Miri va a pie en suelo firme (vuela ${Math.round((100 * flying) / total)}
 
 await g.enter('abyss', 'left', { abilities: ['dash'] });
 await g.wait(1300);
-await g.page.evaluate(installBot, { immortal: true });
+await g.page.evaluate(installBot, { immortal: true, routes: ROUTES });
 let farthest = 0;
 let flew = 0;
 let deepest = 0;
@@ -163,18 +164,19 @@ check(`calma: ${faces.happy.length} caritas en 20 minutos, ${new Set(faces.happy
 check(`pelea: ${faces.angry.length} caritas en 5 minutos, ${new Set(faces.angry).size} distintas`, faces.angry.length < 30 && new Set(faces.angry).size >= 12);
 check('cada situación usa solo su grupo', faces.happy.every((name) => name.includes('happy')) && faces.angry.every((name) => name.includes('angry')));
 
-// Todo camino lleva a una sala y a un punto que existen, y ninguna sala es un callejón sin salida.
+// Todo camino lleva a una sala y a un punto que existen, y ninguna sala es un callejón sin salida. El muro es una huida: la termina la historia.
 const world = await g.page.evaluate(() => {
   const rooms = [...window.ferralia.rooms.values()];
   const broken = rooms.flatMap((room) => room.exits.filter(({ to, spawn }) => !window.ferralia.rooms.get(to)?.spawns[spawn]).map(({ to }) => `${room.id} → ${to}`));
-  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length).map((room) => room.id);
+  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && room.id !== 'h_wall').map((room) => room.id);
   const oneWay = rooms.flatMap((room) => room.exits.filter(({ to }) => !window.ferralia.rooms.get(to).exits.some((back) => back.to === room.id)).map(({ to }) => `${room.id} → ${to}`));
   return { broken, shut, oneWay };
 });
 check(`salidas válidas ${world.broken}`, !world.broken.length);
 check(`sin callejones ${world.shut}`, !world.shut.length);
 // Solo bajar por el boquete y volver por el pozo son de un sentido; el Condensador cae de vuelta al Parador; el Pasillo de carga sale por la entrada.
-check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape/.test(path)));
+// El mirador de Inés baja a la plaza, y la trampilla de los Conductos cae a ella.
+check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape|s_tower|c_ducts/.test(path)));
 
 // La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
 const chain = async (xp) => {
@@ -211,6 +213,20 @@ const growth = await g.page.evaluate(() => {
 });
 check(`experiencia por arma (${JSON.stringify(growth.xp)})`, growth.xp.gauntlet === 10 && growth.xp.wrench === 6);
 check('la caza de Lodos se cuenta sola', growth.hunted);
+
+// Estallido: el Disparo cargado también alcanza a quien está al lado del que recibe el golpe.
+const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
+  const { game, state } = window.ferralia;
+  const scene = game.scene.getScene('game');
+  [...scene.combat.enemies].forEach((enemy) => (scene.combat.retire(enemy), enemy.destroy()));
+  state.data.xp.gauntlet = xp;
+  const [front, back] = [22, 24].map((x) => Object.assign(scene.spawn('shield', x, 19), { hp: 40 }));
+  [front, back].forEach((enemy) => { enemy.tick = () => {}; enemy.takeHit = (hit) => ((enemy.hp -= hit.damage), 'blocked'); });
+  scene.combat.shootCharged(front.x - 50, front.body.center.y, 1, 0);
+  setTimeout(() => resolve([front.hp, back.hp]), 700);
+}), xp);
+const [plain, burst] = [await blast(0), await blast(400)];
+check(`Estallido alcanza a quien está al lado (${plain} y ${burst})`, plain[0] < 40 && plain[1] === 40 && burst[1] < 40);
 
 // Cada paso de cada misión apunta a una sala real y a textos existentes.
 const quests = await g.page.evaluate(() => window.ferralia.quests.flatMap((quest) => quest.steps.filter((step) => !window.ferralia.rooms.has(step.room)).map((step) => `${quest.id}: ${step.room}`)));

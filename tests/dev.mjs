@@ -68,6 +68,32 @@ check(`repite los segundos previos (${Math.round(early)} a ${Math.round(late.x)}
 await g.page.evaluate(() => window.notas.salir());
 await g.wait(400);
 check('al salir se recupera la partida', await g.page.evaluate(() => window.ferralia.state.data.checkpoint.room === 'f_first' && !window.ferralia.state.sandbox));
+
+// Lo mismo con lo que se mueve en la represa: nivel del agua y cascadas congeladas.
+const wet = () => g.page.evaluate(() => {
+  const { water } = window.ferralia.game.scene.getScene('game');
+  return { surface: water.basins[0]?.surface ?? 0, frozen: water.falls[0]?.frozen ?? false };
+});
+const again = async (text) => {
+  const before = await wet();
+  await g.tap('F2');
+  await g.page.waitForSelector('#dev textarea');
+  await g.page.keyboard.type(text);
+  await g.page.keyboard.press('Enter');
+  await g.wait(200);
+  await g.enter('dump', 'start');
+  await g.page.evaluate(() => window.notas.repetir(window.notas.lista?.().length ?? JSON.parse(window.notas.informe()).notes.length));
+  await g.wait(500);
+  return [before, await wet()];
+};
+await g.enter('c_locks', 'left', { flags: ['C2-15'], abilities: ['dash', 'spark', 'frost'] });
+await g.wait(600);
+await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').water.basins[0].setLevel(36));
+await g.wait(2500);
+const [level, levelBack] = await again('El agua no baja');
+check(`el agua vuelve a su nivel (${Math.round(level.surface)}, ${Math.round(levelBack.surface)})`, Math.abs(level.surface - levelBack.surface) < 70);
+await g.page.evaluate(() => window.notas.salir());
+await g.wait(300);
 check(`sin errores ${g.errors}`, !g.errors.length);
 await g.browser.close();
 process.exit(failures.length ? 1 : 0);

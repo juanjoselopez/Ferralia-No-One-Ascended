@@ -73,13 +73,15 @@ Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia
 | 2 | Segundo golpe: X, X | 8 | Recarga rápida: cinco disparos | 15 |
 | 3 | Giro aéreo: X en el aire | 25 | Disparo perforante | 65 |
 | 4 | Remate: X, X, X. Doble daño, rompe guardias | 60 | Carga doble: uno de cada cuatro | 160 |
-| 5 | Estocada de Impulso: X durante el Impulso | 110 | | |
-| 6 | Onda de choque del Remate | 190 | | |
+| 5 | Estocada de Impulso: X durante el Impulso | 110 | Carga rápida: la mitad del tiempo | 270 |
+| 6 | Onda de choque del Remate | 190 | Estallido: el Disparo cargado hiere alrededor | 400 |
+| 7 | Brazo firme: un punto más de daño por golpe | 320 | | |
 
 | Enemigo | Exp. | Enemigo | Exp. |
 | --- | --- | --- | --- |
 | Rata, murciélago | 1 | Dron escudo, Medidor, Escorpión, Rodador | 3 |
 | Dron explorador, Lodo, Araña, Buitre | 2 | Tasador, Cobrador | 4 |
+| Lamprea, Red, Medusa | 3 | Soldado, Tortuga, Buzo | 5 |
 | Subjefe | 10 a cada arma | Jefe | 18 a cada arma |
 
 Cada capítulo suma técnicas nuevas al final de la lista, en `src/data/skills.ts`.
@@ -97,7 +99,17 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Turbinas de secado |
 | Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
-Con un chip puesto, el Disparo cargado toma ese elemento. Por ahora la Brasa queda siempre activa; al llegar el segundo chip se elegirá uno en el cuaderno.
+Con un chip puesto, el Disparo cargado toma ese elemento. Con dos, se elige con abajo + V. Los objetos no dependen de esa elección: Eco usa el chip que haga falta.
+
+### Movimientos del capítulo 3
+
+| Movimiento | Botones | Para explorar | Para pelear |
+| --- | --- | --- | --- |
+| Alzada | Arriba + X, sostener | Rompe techos agrietados y suma un poco de altura | Lanza al enemigo al aire |
+| Rodada | Abajo + Impulso, en el suelo | Pasa por huecos de una baldosa | Esquiva por debajo; el golpe siguiente pega más |
+| Minas de marea | Abajo + C | Se hunden en el agua y abren muros agrietados | Hasta tres; con tres puestas, abajo + C las detona |
+
+**Agua limpia.** Rook flota: puede saltar desde la superficie y no se sumerge. El equipo de buceo es del Archivo Hundido. **Agua sucia y barro** se comportan distinto: una hiere, el otro frena y hunde.
 
 ### Cuaderno
 
@@ -119,13 +131,14 @@ En cinemáticas no aparecen.
 
 ### Poderes elementales de Eco
 
-Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos; solo la Brasa hace daño. Escarcha y Viento son una propuesta.
+Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos; solo la Brasa hace daño. Viento es una propuesta.
 
 | Poder | Dónde | Para qué sirve |
 | --- | --- | --- |
 | Chispa | Prólogo | Enciende nodos: compuertas y plataformas de luz. Paraliza máquinas y baja escudos |
 | Brasa | Fundición Crisol | Quema raíces y funde sellos. Suma 3 de daño a la Chispa. Al Eco Roto no lo quema |
-| Escarcha | Bombas Anegadas | Congela agua para pisarla |
+| Escarcha | Bombas Anegadas | Congela un trozo de superficie para pisarlo, una cascada para treparla o a un enemigo para usarlo de escalón. Dura unos segundos |
+| Recuerdo con sonido | Pueblo hundido | El Recuerdo dura más, se oye, y un pulso señala hacia lo escondido en la sala |
 | Viento | Aserradero Caída Verde | Mueve plataformas colgantes y despeja humo |
 
 ### Vínculo con Miri
@@ -201,7 +214,9 @@ src/
   entities/          Rook, Miri, Eco y bases de enemigo y jefe
     enemies/         Enemigos, un archivo por bioma
     bosses/          Jefes y subjefes
+    wade.ts, roll.ts Nadar, hundirse en el barro y rodar
   systems/           Combate, salas, efectos, controles e interacciones
+                     (agua: basin, falls y water; Cauce: river; minas y géiseres)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -212,7 +227,7 @@ src/
   assets/            Arte generado; no se edita a mano
 tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
-tests/               Jugador automático, reglas y secretos
+tests/               Jugador automático (bot y routes), reglas, agua, misiones y secretos
 docs/                Esta documentación
 ```
 
@@ -221,7 +236,9 @@ docs/                Esta documentación
 ### Cómo agregar contenido
 
 - **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Secretos, agua, boyas y compuertas de Chispa también son datos. Si ocurre algo en ella, se escribe en `src/story/`.
-- **Un diálogo:** los textos van en `src/i18n/es.ts` y `en.ts`; el orden y las respuestas, en `src/data/dialogues/`.
+- **Un diálogo:** los textos van en `src/i18n/`, en un archivo por capítulo con ambos idiomas; el orden y las respuestas, en `src/data/dialogues/`.
+- **Agua:** se declara en la sala con `water`. Un estanque puede tener otro nivel (`other`), ruedas (`wheels`), compuertas que lo aguantan (`shutters`), corriente (`flow`) o un tapón (`plug`). Las cascadas van en `falls`. Siempre debe haber una rueda del lado al que se puede llegar.
+- **Crecidas:** `flood` en la sala. `high` es la fila que alcanza: todo lo que esté más arriba es refugio.
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
 - **Una técnica:** se suma en `src/data/skills.ts` y se usa con `state.skill`.
@@ -286,7 +303,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega los capítulos 1 y 2 con su prólogo (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
@@ -302,7 +319,7 @@ Sirve para que quien juega avise de una falla sin tener que explicar dónde esta
 
 Sin teclado se abre desde *Pausa → Notas de prueba*.
 
-- **Qué guarda cada nota:** texto, imagen, versión, sala, posición, velocidad, vida, poderes, misiones y sucesos, enemigos con su vida y su turno, metal, cadenas y espejos, diálogo abierto, errores del navegador y los botones de los últimos 9 segundos.
+- **Qué guarda cada nota:** texto, imagen, versión, sala, posición, velocidad, vida, poderes, misiones y sucesos, enemigos con su vida y su turno, metal, cadenas, espejos, nivel del agua, cascadas congeladas y crecidas, diálogo abierto, errores del navegador y los botones de los últimos 9 segundos.
 - **En la consola** (F12) aparece cada nota con sus datos completos. También se puede usar `notas.lista()`, `notas.repetir(3)`, `notas.repetir(3, true)`, `notas.informe()` y `notas.salir()`.
 - **Repetir no toca la partida guardada.** Al salir, se vuelve a ella.
 - **Para revisar un informe:** `npm run replay -- informe.json 3 --antes` vuelve a la nota 3 unos segundos antes, repite los botones y deja imágenes.
