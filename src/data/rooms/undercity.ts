@@ -67,17 +67,18 @@ const TUNNELS: RoomDef[] = [
   {
     // Encrucijada: guarda, descansa y deja ver caminos que aún no se pueden tomar.
     ...BASE, id: 'u_junction', name: 'room.u_junction', width: 60, height: 36, map: [29.5, 5, 2.5, 1],
-    solids: [[0, 29, 60, 7], [0, 0, 60, 5], [0, 0, 2, 36], [58, 0, 2, 36], [2, 15, 11, 2]],
+    solids: [[0, 29, 60, 7], [0, 0, 60, 5], [0, 0, 2, 36], [58, 0, 2, 36], [2, 15, 11, 2], [47, 21, 11, 2], [47, 5, 1, 12]],
+    seals: [{ id: 'junction.root', column: 47, floor: 21 }],
     carve: [[0, 25, 2, 4], [58, 25, 2, 4], [40, 29, 8, 7]],
     liquids: [[40, 29, 8, 7]],
-    platforms: [[26, 26, 5], [32, 23, 5], [25, 20, 6]],
+    platforms: [[26, 26, 5], [32, 23, 5], [25, 20, 6], [40, 22, 3]],
     buoys: [[20.4, 19]],
     props: [
       ...pipes([10, 12], [38, 12], [55, 18], [16, 29]), ...mains([24, 11], [48, 13]), { frame: 'prop/drain', x: 44, y: 34 },
       { frame: 'prop/plank', x: 38, y: 29 }, { frame: 'prop/barrel', x: 56, y: 29 }, { frame: 'prop/crate', x: 12, y: 29 }, { frame: 'prop/heap/2', x: 6, y: 29 },
     ],
     enemies: [['blob', 24, 29], ['collector', 12, 29], ['crawler', 32, 7.6]],
-    pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }],
+    pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }, { kind: 'core', id: 'core.junction', x: 54, y: 21 }],
     examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood' }],
     beacon: { x: 53.5, y: 29, spawn: 'beacon' },
     hints: [{ x: 14, range: 6, text: 'hint.collector' }],
@@ -171,7 +172,7 @@ const TUNNELS: RoomDef[] = [
     npcs: [
       { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }], faceLeft: true, requires: 'C1-06' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06', until: 'C2-north-go' },
-      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'mirrors.done' },
+      { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }, { when: ['C2-15', 'count.report.3'], talk: 'C2-numbers', once: true }], requires: 'mirrors.done' },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },

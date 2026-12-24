@@ -7,7 +7,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 - Historia y diálogos: [GUION.md](GUION.md)
 - Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
-- Plan del capítulo 2, aprobado: [CAPITULO_2.md](CAPITULO_2.md)
+- Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -15,9 +15,9 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 | | |
 | --- | --- |
-| Última actualización | 2026-12-23 |
-| Etapa | Prólogo, capítulo 1 y parte 2.1 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Parte 2.2: Fundición Crisol, etapas 6 a 9 del [plan](CAPITULO_2.md) |
+| Última actualización | 2026-12-24 |
+| Etapa | Prólogo y capítulos 1 y 2 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Que el autor juegue el capítulo 2 y ajustar la dificultad. Después, plan del capítulo 3: Bombas Anegadas |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -70,6 +70,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Cada capítulo es una de las ocho fábricas, completa. Si es muy grande se divide en partes (2.1, 2.2) | Pedido del autor |
 | 2026-12-23 | El desierto quita vida; Recuerdo aprobado; Miri acompaña solo donde la trama lo permite | Respuesta del autor |
 | 2026-12-23 | El capítulo 2 es más grande que el 1: tres áreas, al menos tres subjefes y un jefe | Pedido del autor |
+| 2026-12-24 | Una fábrica apagada se puede volver a recorrer en frío | Propuesta: ningún secreto se pierde |
+| 2026-12-24 | Apagar una fábrica deja una ciudad a oscuras | Propuesta: el dilema del final empieza aquí |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
@@ -94,8 +96,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ### Metas siguientes
 
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
-- [ ] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Plan aprobado. Listas las etapas 1 a 5 de 9: la parte 2.1 completa.*
-- [ ] Meta 3: los ocho complejos, uno por entrega.
+- [x] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Falta la opinión del autor.*
+- [ ] Meta 3: los siete complejos que quedan, uno por capítulo.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
@@ -132,6 +134,15 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Capítulo 2 completo: Fundición Crisol
+
+- **Veinte salas:** entrada, Hornos, Cadenas, Torre de Dirección, la oficina de Ossia y el escape.
+- **Sistemas:** metal fundido, válvulas, cadenas con palanca, prensas, emboscadas, sellos que se queman y una sala que se derrumba.
+- **Poderes:** Chip de Brasa, Botas propulsoras y Lanza de fuego.
+- **Jefes:** la Colada, Brakk y Ossia Flint, con tres fases. **Enemigos:** Escoria, Fuellero, Yunque y Soldador.
+- **Historia:** la deuda con Brakk, la ciudad a oscuras y la factura de Bombas Anegadas.
+- **Tres misiones secundarias,** una de ellas cambia una escena, y cuatro Núcleos Hacedores en zonas antiguas.
 
 ### 2026-12-24 · Capítulo 2, parte 2.1 completa
 

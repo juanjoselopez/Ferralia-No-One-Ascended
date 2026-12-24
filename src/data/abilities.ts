@@ -23,6 +23,9 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'mantle', frame: 'item/mantle/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
   { ability: 'charge', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
   { ability: 'recall', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
+  { ability: 'boots', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
+  { ability: 'lance', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
+  { ability: 'ember', frame: 'item/ember/0' },
   { ability: 'counter', frame: 'item/counter/0' },
   { ability: 'ricochet', frame: 'item/ricochet/0' },
 ];
@@ -37,4 +40,7 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   recall: { name: 'ability.recall', text: 'ability.recall.text', heading: 'ui.eco' },
   counter: { name: 'ability.counter', text: 'ability.counter.text', heading: 'ui.technique' },
   ricochet: { name: 'ability.ricochet', text: 'ability.ricochet.text', heading: 'ui.technique' },
+  ember: { name: 'ability.ember', text: 'ability.ember.text', heading: 'ui.element' },
+  boots: { name: 'ability.boots', text: 'ability.boots.text', heading: 'ui.ability' },
+  lance: { name: 'ability.lance', text: 'ability.lance.text', heading: 'ui.ability' },
 };

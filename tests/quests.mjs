@@ -101,6 +101,18 @@ await speak('g_inn', 'beacon', 78);
 await speak('plaza', 'beacon', 39.5);
 await speak('lantern', 'beacon', 21);
 check('bread');
+progress.flags.push('crisol.gate', 'C2-07', 'C2-dorm');
+const NADIA = ['f_dorm', 'beacon', 19.5];
+await speak(...NADIA);
+gain('plate.1', 'plate.2', 'plate.3');
+await speak(...NADIA);
+check('shift');
+progress.flags.push('C2-archive', 'colada.dead', 'brakk.dead', 'ossia.dead', 'C2-13', 'saved.1', 'saved.2', 'saved.3', 'saved.all', 'crisol.fallen', 'C2-14', 'C2-15');
+gain('report.1', 'report.2', 'report.3');
+await speak('lantern', 'beacon', 47.5);
+check('numbers');
+check('nobody');
+check('furnace');
 console.log('experiencia final:', JSON.stringify(progress.xp));
 
 await g.browser.close();

@@ -89,7 +89,7 @@ export class Hud {
     let x = 20;
     for (const { def, icon, text } of this.tools) {
       // En una pelea de jefe, lo que se usa solo para moverse deja lugar a su barra.
-      const crowded = this.boss && (def.ability === 'grip' || def.ability === 'mantle' || def.ability === 'dive');
+      const crowded = this.boss && (['grip', 'mantle', 'dive', 'boots'].includes(def.ability ?? '') || x + text.width > BOSS_X - 12);
       const visible = !hidden && !crowded && (!def.ability || state.can(def.ability));
       icon.setVisible(visible).setX(x);
       text.setVisible(visible).setX(x + 10);

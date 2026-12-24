@@ -4,7 +4,7 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** prólogo, capítulo 1 y parte 1 del capítulo 2 jugables.
+> **Estado:** prólogo y capítulos 1 y 2 jugables.
 
 ![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
 
@@ -30,6 +30,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow y NumPy)
 | Chispa de Eco | V |
 | Golpe en picada | Abajo + X en el aire |
 | Trepar muros | Empujar el muro y saltar |
+| Planear, Disparo cargado, Recuerdo, Lanza | Mantener Z, C, V o X |
 | Hablar o usar | Enter o E |
 | Cuaderno: estado, técnicas y misiones | I |
 | Mapa / pausa | M / Esc |

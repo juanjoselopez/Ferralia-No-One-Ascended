@@ -19,10 +19,12 @@ import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
+import { buildMachinery } from '../story/machinery';
 import { Combat } from '../systems/combat';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Interactions } from '../systems/interactions';
+import { Molten } from '../systems/molten';
 import { QuestTracker } from '../systems/progress';
 import { Optics } from '../systems/optics';
 import { RecallField } from '../systems/recall';
@@ -62,6 +64,8 @@ export class GameScene extends Phaser.Scene {
   sun?: Sun;
   /** Solo donde hay rayos y espejos. */
   optics?: Optics;
+  /** Solo en salas con metal fundido. */
+  molten?: Molten;
   recall!: RecallField;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
@@ -99,6 +103,7 @@ export class GameScene extends Phaser.Scene {
     delete this.eco;
     delete this.sun;
     delete this.optics;
+    delete this.molten;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
@@ -130,7 +135,9 @@ export class GameScene extends Phaser.Scene {
     camera.centerOn(this.player.x, this.player.y);
     const visiting = def.escort && state.has('C2-north-go') && !state.has('mirrors.done');
     if ((state.withMiri || visiting) && !def.cutscene) this.bringMiri();
+    if (def.molten) this.molten = new Molten(this, def.molten);
     buildFixtures(this);
+    buildMachinery(this);
     STORIES[def.id]?.(this);
   }
 
@@ -145,6 +152,7 @@ export class GameScene extends Phaser.Scene {
     this.things.tick();
     this.sun?.tick(dt);
     this.optics?.tick(dt);
+    this.molten?.tick(dt);
     this.recall.tick(dt);
     this.checkFalls();
     this.checkZones();
@@ -237,7 +245,9 @@ export class GameScene extends Phaser.Scene {
     const spiked = this.room.isSpike(player.x, player.y - 4);
     const soaked = this.room.isLiquid(player.x, player.y - 8);
     if (soaked) audio.sfx('splash');
-    if (!spiked && !soaked && player.y < this.room.heightPx + 50) return;
+    const burnt = this.molten?.burns(player.x, player.y) ?? false;
+    if (burnt) this.fx.boom(player.x, player.y - 8, 0.9);
+    if (!spiked && !soaked && !burnt && player.y < this.room.heightPx + 50) return;
     player.hurt(1, player.x + 1, false);
     if (state.data.hp <= 0) return;
     this.cameras.main.fadeIn(260, 13, 10, 24);

@@ -21,6 +21,7 @@ export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.5', 'relic.5', 'C2-relic.2'),
   relic('relic.6', 'relic.6', 'C2-relic.3'),
   relic('relic.7', 'relic.7', 'C2-relic.4'),
+  relic('relic.8', 'relic.8', 'C2-relic.5'),
   record('P-10-memory-1', 'record.1', 'P-10.30'),
   record('P-10-memory-2', 'record.2', 'P-10.32'),
   record('P-10-memory-3', 'record.3', 'P-10.35'),
@@ -41,6 +42,8 @@ export const COLLECTION: readonly CollectionDef[] = [
   { id: 'badge.2', kind: 'item', frame: 'item/badge/0', name: 'badge.2', text: 'badge.2.text' },
   { id: 'badge.3', kind: 'item', frame: 'item/badge/0', name: 'badge.3', text: 'badge.3.text' },
   { id: 'item.mirror', kind: 'item', frame: 'item/mirror/0', name: 'item.mirror', text: 'item.mirror.text' },
+  ...(['plate.1', 'plate.2', 'plate.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/plate/0', name: id, text: `${id}.text` })),
+  ...(['report.1', 'report.2', 'report.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/report/0', name: id, text: `${id}.text` })),
   ...(['cloth.1', 'cloth.2', 'cloth.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/cloth/0', name: id, text: 'cloth.text' })),
 ];
 

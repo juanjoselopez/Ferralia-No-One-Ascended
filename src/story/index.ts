@@ -2,9 +2,11 @@ import type { GameScene } from '../scenes/game';
 import { chaseStories } from './chase';
 import { depthStories } from './depths';
 import { endingStories } from './ending';
+import { forgeStories } from './forge';
 import { garmStories } from './garm';
 import { glassStories } from './glass';
 import { stationStories } from './station';
+import { towerStories } from './tower';
 import { townStories } from './town';
 import { undercityStories } from './undercity';
 import { wasteStories } from './waste';
@@ -12,4 +14,4 @@ import { wasteStories } from './waste';
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories };

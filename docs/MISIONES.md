@@ -10,7 +10,7 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 
 1. **Avanzan solas.** Se cumplen por lo que Rook hace, no por aceptar un encargo. Si un objeto ya estaba en la mochila, cuenta.
 2. **Siempre dicen adónde ir.** Cada objetivo nombra su lugar. No se pierde nada por explorar en otro orden.
-3. **Ninguna secundaria bloquea la historia** y ninguna caduca.
+3. **Ninguna secundaria bloquea la historia** y ninguna caduca, salvo *Nadie se queda*: es una carrera contra el derrumbe. Fallarla cambia una escena, no el final.
 4. **Dan experiencia.** La llave y el guantelete suben de nivel también con misiones, no solo peleando.
 5. **Cada secundaria cuenta algo.** Todas tocan una de dos preguntas: quién paga el costo del agua, y qué pasó con los Hacedores.
 
@@ -25,6 +25,7 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Adónde iba la fila](#adónde-iba-la-fila) | Principal | Estación de reparto | La Linterna | Vínculo +3 |
 | [El camino a Crisol](#el-camino-a-crisol) | Principal | Puerta oeste | Puerta de Crisol | Ambas armas +15 |
 | [Huellas en el muro](#huellas-en-el-muro) | Principal | Muro de las huellas | Puesto de mando | Vínculo +4 |
+| [Apagar el horno](#apagar-el-horno) | Principal | Puerta de Crisol | La Linterna | Ambas armas +25, vínculo +4 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -38,6 +39,9 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Un espejo para Tula](#un-espejo-para-tula) | Secundaria | Campamento de la fila | Campamento de la fila | Técnica: Rebote |
 | [Lo que dijo el otro](#lo-que-dijo-el-otro) | Secundaria | Puesto de señales | Galería hundida | Guantelete +25 |
 | [Pan para la casa 40](#pan-para-la-casa-40) | Secundaria | La Linterna | La Linterna | Llave +15, Vínculo +3 |
+| [El turno que falta](#el-turno-que-falta) | Secundaria | Dormitorios | Dormitorios o El Parador | Ambas armas +20 |
+| [Nadie se queda](#nadie-se-queda) | Secundaria | Pasillo de carga | Pasillo de carga | Ambas armas +25, vínculo +5 |
+| [Los números de Ossia](#los-números-de-ossia) | Secundaria | Archivo de cifras | La Linterna | Ambas armas +15, vínculo +5 |
 
 ## 3. Misiones principales
 
@@ -130,6 +134,21 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 1. Escucha el terminal de la caravana varada | Caravana varada | Suena al pasar |
 | 2. Compara notas con Miri en La Linterna | La Linterna | Hablar con Miri |
 | 3. Busca qué hacían los Hacedores en la Zanja | Puesto de mando | Ver qué había detrás de la puerta |
+
+### Apagar el horno
+
+*Capítulo 2, parte 2.* Rook entra a la primera fábrica. Nadie está preso: la gente tiene miedo de quedarse sin trabajo.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Puerta de Crisol | Romper el vidrio de la entrada |
+| 1. Entra a Crisol con el turno de noche y busca los Dormitorios | Entrada de servicio, Patio de carga | Llegar al refugio |
+| 2. Cruza los Hornos hasta el foso | Primer horno a Foso de la Colada | **Subjefe:** la Colada. Después, el Chip de Brasa |
+| 3. Atraviesa las Cadenas y encuentra al capataz | Ganchos a Puente del capataz | **Subjefe:** Brakk. Da las Botas propulsoras |
+| 4. Sube la Torre de Dirección por fuera | Dormitorios, Fachada | Entrar al Archivo de cifras |
+| 5. Enfrenta a Ossia Flint | Oficina de Ossia | **Jefa del capítulo,** tres fases. Da la Lanza de fuego |
+| 6. Escapa de Crisol | Pasillo de carga | Correr delante del fuego |
+| 7. Vuelve a la Linterna | El Parador, La Linterna | Ver qué costó |
 
 ## 4. Misiones secundarias
 
@@ -270,13 +289,43 @@ La da **Eco**, sin decirlo: quiere recordar.
 | 2. Llévaselo a la vecina de la fila, en Cogsend | Plaza de Cogsend | Hablar con la vecina |
 | 3. Cuéntale a Pip | La Linterna | Hablar con Pip |
 
+### El turno que falta
+
+*Capítulo 2, parte 2.* Nadia lleva la cuenta de quienes terminan su turno. Tres no terminaron.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Dormitorios | Hablar con Nadia |
+| 1. Encuentra las placas de Ceferino, Ulises y Alma | Los Fuelles, Las Prensas, Fachada de la Torre | Recoger las tres, una por área |
+| 2. Llévaselas a Nadia | Dormitorios; tras la caída, El Parador | Hablar con Nadia |
+
+### Nadie se queda
+
+*Capítulo 2, parte 2.* Tres cuadrillas quedaron encerradas mientras Crisol se derrumba.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Pasillo de carga | Oír a Brakk |
+| 1. Abre las jaulas de las tres cuadrillas durante el derrumbe | Pasillo de carga | Dos golpes a cada jaula, o un Disparo cargado |
+
+Si falta alguna, Brakk vuelve a entrar por ellos. Todos viven, pero la escena del Parador es otra.
+
+### Los números de Ossia
+
+*Capítulo 2, parte 2.* Las cifras de Ossia son impecables. Sumadas, no cierran.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Archivo de cifras | Entrar |
+| 1. Reúne los tres informes de la Torre | Archivo de cifras, Pasillo de alarmas, Antesala | Recogerlos; se leen en el cuaderno |
+| 2. Muéstraselos a Miri en la Linterna | La Linterna | Hablar con Miri al terminar el capítulo |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 2. Fundición Crisol | Apagar el horno | El turno que falta; Nadie se queda. Detalle en [CAPITULO_2.md](CAPITULO_2.md) |
 | 3 a 9. Siete complejos | Una por complejo: supervisor, sabotaje y gerente | La respuesta que Rook le debe a Brakk; encontrar a Nela; volver a poblar Caída Verde |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |

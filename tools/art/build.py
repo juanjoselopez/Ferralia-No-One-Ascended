@@ -7,6 +7,7 @@ from PIL import Image
 from creatures import creature_frames
 from emotes import emote_frames
 from font import build_font
+from forge import forge_frames
 from glass import glass_frames
 from mirrors import mirror_frames
 from people import people_frames
@@ -48,7 +49,7 @@ def save(image: Image.Image, name: str, colors=0):
 
 def main():
     (OUT / "bg").mkdir(parents=True, exist_ok=True)
-    sheet, data = pack({**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(), **mirror_frames(), **prop_frames(), **portrait_frames()})
+    sheet, data = pack({**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(), **mirror_frames(), **forge_frames(), **prop_frames(), **portrait_frames()})
     save(sheet, "atlas.png")
     (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
     save(tileset(), "tiles.png")

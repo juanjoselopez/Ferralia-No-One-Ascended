@@ -47,6 +47,9 @@ const ANIMATION: Record<string, { fps: number; loop?: boolean }> = {
   arcup: { fps: 22, loop: false },
   fire: { fps: 12 },
   shot: { fps: 16 },
+  lance: { fps: 16 },
+  boost: { fps: 14, loop: false },
+  flame: { fps: 11 },
 };
 
 function loadImage(url: string): Promise<HTMLImageElement> {

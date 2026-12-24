@@ -3,7 +3,7 @@ import type { TextKey } from '../../i18n';
 
 export type Speaker =
   | 'rook' | 'miri' | 'unknown' | 'barnaby' | 'olmo' | 'lia' | 'neighbor' | 'worker'
-  | 'traveler' | 'aldric' | 'varro' | 'tallyman' | 'drone' | 'garm' | 'voice' | 'eco' | 'pip' | 'rattigan' | 'tula' | 'moss' | 'sera' | 'dunia' | 'bruno' | 'pilgrim'
+  | 'traveler' | 'aldric' | 'varro' | 'tallyman' | 'drone' | 'garm' | 'voice' | 'eco' | 'pip' | 'rattigan' | 'tula' | 'moss' | 'sera' | 'dunia' | 'bruno' | 'pilgrim' | 'brakk' | 'ossia' | 'nadia'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
   | 'record';
 

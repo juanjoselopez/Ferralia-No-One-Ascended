@@ -71,6 +71,16 @@ function perform([start, moves]) {
         // Con el Manto: subir por el aire caliente o cruzar hasta pisar.
         set({ ...towards(dx, 5), jump: player.grounded ? frame % 6 > 0 : true });
         if (kind === 'draft' ? player.y < b * 16 : player.grounded && frame > 12) next();
+      } else if (kind === 'double') {
+        // Dos saltos y, si hace falta, las manos en el borde. Con `extra`, primero hacia arriba.
+        const airborne = !player.grounded || velocity.y < 0;
+        set({ ...(extra && player.y > (b + 3.6) * 16 ? {} : towards(dx)), jump: !airborne ? frame % 6 > 0 : player.aerial.grip ? frame % 8 < 4 : velocity.y > -30 ? frame % 4 < 2 : true });
+        if (player.grounded && player.y < b * 16 + 2 && frame > 12) next();
+      } else if (kind === 'cool') {
+        // Espera a que el metal baje de una fila y lo enfría con la válvula.
+        const pool = scene.molten.pools[a];
+        set({ attack: !pool.cold && pool.surface > b * 16 && frame % 20 < 6 });
+        if (pool.cold) next();
       } else if (kind === 'recall') {
         set({ spark: frame % 60 < 45 });
         if (scene.recall.active) next();
@@ -148,6 +158,29 @@ await attempt('relic.6', 'g_doors', 'left', BASE, [30, 19], [['walk', 34.5]]);
 await attempt('gear.sunken', 'g_sunken', 'right', WIND, [63, 9], [['glide', 77], ['walk', 78]]);
 await attempt('relic.7', 'g_gate', 'left', BASE, [5, 19], [['walk', 10]]);
 await attempt('relic.5', 'g_control', 'right', BASE, [58, 19], [['walk', 53]]);
+
+// Crisol y lo que se abre al volver con sus poderes.
+const BOOTS = [...FULL, 'ember', 'boots'];
+FLAGS.push('crisol.gate', 'C2-07', 'C2-dorm', 'C2-first', 'C2-valves', 'colada.dead', 'C2-hooks', 'C2-lift', 'brakk.dead', 'C2-facade', 'C2-archive', 'C2-hall', 'C2-lobby', 'press.clear', 'hall.one', 'hall.two');
+await attempt('gear.yard', 'f_yard', 'left', BOOTS, [57, 16], [['double', 63.5, 8], ['walk', 68]]);
+await attempt('gear.yard', 'f_yard', 'left', FULL, [57, 16], [['double', 63.5, 8], ['walk', 68]], false);
+await attempt('gear.valves', 'f_valves', 'right', FULL, [79, 19], [['cool', 2, 26], ['walk', 98]]);
+await attempt('plate.1', 'f_bellows', 'right', BASE, [90, 16], [['jump', 95], ['walk', 98]]);
+await attempt('gear.sluice', 'f_sluice', 'right', [...FULL, 'ember'], [12, 17], [['spark', 'sluice.root'], ['jump', 4.5], ['walk', 3]]);
+await attempt('gear.sluice', 'f_sluice', 'right', FULL, [12, 17], [['walk', 8], ['walk', 3]], false);
+await attempt('plate.2', 'f_press', 'left', BASE, [27, 19], [['walk', 33.5]]);
+await attempt('gear.lift', 'f_lift', 'left', FULL, [19, 28], [['jump', 9], ['walk', 4]]);
+await attempt('gear.facade', 't_facade', 'left', BOOTS, [20, 54], [['pane', 1, 'facade.pane'], ['walk', 28.5]]);
+await attempt('plate.3', 't_facade', 'left', BOOTS, [15, 42], [['jump', 4.5, true], ['walk', 3]]);
+await attempt('report.1', 't_archive', 'left', BASE, [23, 19], [['jump', 27], ['walk', 29.4]]);
+await attempt('relic.8', 't_archive', 'right', BASE, [49, 15], [['jump', 57, true], ['walk', 60]]);
+await attempt('report.2', 't_hall', 'right', BASE, [56, 19], [['walk', 53]]);
+await attempt('report.3', 't_lobby', 'beacon', BASE, [28, 19], [['walk', 33]]);
+await attempt('core.dump', 'dump', 'right', BOOTS, [67.5, 12], [['double', 71, 4, true], ['walk', 73]]);
+await attempt('core.dump', 'dump', 'right', FULL, [67.5, 12], [['double', 71, 4, true], ['walk', 73]], false);
+await attempt('core.market', 'market', 'left', BOOTS, [83, 14], [['double', 87, 6, true], ['walk', 89.5]]);
+await attempt('core.junction', 'u_junction', 'beacon', BOOTS, [41.5, 22], [['spark', 'junction.root'], ['jump', 49], ['walk', 54]]);
+await attempt('core.sap', 'g_sap', 'right', BOOTS, [79, 14], [['spark', 'sap.root'], ['jump', 84], ['walk', 92]]);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

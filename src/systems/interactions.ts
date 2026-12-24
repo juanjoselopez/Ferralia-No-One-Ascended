@@ -7,7 +7,7 @@ import { state } from '../core/state';
 import type { NpcDef } from '../core/types';
 import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
-import { PERSON_FEET } from '../entities/actor';
+import { PERSON_FEET, PERSON_HEIGHT } from '../entities/actor';
 import { input } from './input';
 
 export interface Interaction {
@@ -71,7 +71,8 @@ export class Interactions {
   /** Coloca a un personaje que solo está de pie. */
   addPerson(id: string, x: number, y: number, faceLeft = false): Phaser.GameObjects.Sprite {
     const sprite = this.game.add.sprite(x * TILE, y * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc).setFlipX(faceLeft);
-    sprite.setOrigin(0.5, PERSON_FEET / sprite.height);
+    // La proporción vale también para quienes son más grandes.
+    sprite.setOrigin(0.5, PERSON_FEET / PERSON_HEIGHT);
     sprite.play({ key: `${id}/idle`, startFrame: Math.floor(Math.random() * 4) });
     this.npcs.set(id, sprite);
     return sprite;

@@ -27,6 +27,12 @@ export class Effects {
     this.once('fx/boom', x, y, scale);
   }
 
+  /** Llama de las botas al dar el segundo salto. */
+  boost(x: number, y: number): void {
+    this.once('fx/boost', x, y + 8);
+    this.puff(x, y + 4, 0.8);
+  }
+
   /** La estela sigue a quien golpea mientras dura. */
   slash(owner: Actor, key: string, dx: number, dy: number): void {
     const arc = this.once(key, owner.x, owner.y);

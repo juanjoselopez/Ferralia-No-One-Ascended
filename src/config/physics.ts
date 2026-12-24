@@ -75,6 +75,18 @@ export const CHARGE = { ms: 620, damage: 5, coreDamage: 8 } as const;
 /** Contragolpe: margen tras iniciar un golpe de llave, daño a jefes y aturdimiento al resto. */
 export const COUNTER = { windowMs: 170, damage: 4, stunMs: 1300 } as const;
 
+/** Metal fundido: tramos del ciclo (de 0 a 1), aviso antes de subir y tiempo que aguanta frío. */
+export const MOLTEN = { rise: 0.42, top: 0.54, fall: 0.76, warnMs: 850, coolMs: 6200, crackMs: 1300 } as const;
+
+/** Botas propulsoras: parte del salto normal que da el segundo. */
+export const BOOTS = { factor: 0.9, landingPx: 12 } as const;
+
+/** Chip de Brasa: lo que quema la Chispa a quien alcanza. */
+export const EMBER = { damage: 3 } as const;
+
+/** Lanza de fuego: cuánto se mantiene el golpe, daño y alcance. */
+export const LANCE = { ms: 560, showMs: 260, damage: 7, speed: 620, flightMs: 420 } as const;
+
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */
 export const BOSS_TELEGRAPH_MS = 550;

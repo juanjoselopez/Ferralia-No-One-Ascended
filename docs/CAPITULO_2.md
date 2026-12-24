@@ -1,6 +1,6 @@
 # Capítulo 2. Fundición Crisol — Plan
 
-> **Estado: aprobado por el autor el 2026-12-23.** Las etapas 1 a 5 (parte 2.1 completa) ya se juegan. Lo construido se documenta en [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md).
+> **Estado: aprobado por el autor el 2026-12-23.** Las nueve etapas ya se juegan: el capítulo está completo, a falta de la opinión del autor sobre la dificultad. Lo construido se documenta en [GUION.md](GUION.md), [MISIONES.md](MISIONES.md) y [BIOMAS.md](BIOMAS.md).
 
 **Revela la trama del capítulo.**
 
@@ -203,7 +203,7 @@ Una carrera hacia afuera mientras Crisol se derrumba. Hay tres grupos de obreros
 
 | Coleccionable | Cantidad | Reparto |
 | --- | --- | --- |
-| Engranajes Corazón | 12 | Yermo: dos por área, uno en el Parador, uno en el Pozo. Crisol: cuatro |
+| Engranajes Corazón | 13 | Yermo: dos por área, uno en el Parador, uno en el Pozo. Crisol: cinco |
 | Reliquias | 5 | Una por área del Yermo, la orden del Rompecaravanas y una en Crisol |
 | Grabaciones | 3 | Una por área del Yermo |
 | Informes de Ossia | 3 | Crisol. Muestran quién compra y a quién le compra |
@@ -256,10 +256,10 @@ Cada etapa termina en algo que se puede jugar y probar.
 | 2.1 | **3. Campo de Espejos** ✓ | 7 salas, espejos, 3 enemigos, Espejista Mayor, Disparo cargado, Miri | Los acertijos se resuelven con y sin fallar |
 | 2.1 | **4. La Zanja** ✓ | 7 salas, Recuerdo, 3 enemigos, la Última Orden | Las áreas 2 y 3 se completan en cualquier orden |
 | 2.1 | **5. Pozo y Rompecaravanas** ✓ | 3 salas, tres fases, cierre de la parte | Cada fase se puede ganar sin recibir daño |
-| 2.2 | **6. Hornos** | Puerta, patio, Dormitorios, 6 salas de hornos, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
-| 2.2 | **7. Las Cadenas** | 5 salas, 2 enemigos, Brakk, Botas | Las Botas abren la Torre y lugares antiguos |
-| 2.2 | **8. Torre, Ossia y escape** | 6 salas, tres fases, la caída, cierre del capítulo | El escape se puede ganar salvando a todos |
-| Ambas | **9. Secundarias y revisión** | 10 misiones, secretos, regreso, inglés, documentos | Prólogo a capítulo 2 completo, sin errores |
+| 2.2 | **6. Hornos** ✓ | Puerta, patio, Dormitorios, 6 salas de hornos, la Colada, Chip de Brasa | El metal siempre avisa antes de subir |
+| 2.2 | **7. Las Cadenas** ✓ | 5 salas, 2 enemigos, Brakk, Botas | Las Botas abren la Torre y lugares antiguos |
+| 2.2 | **8. Torre, Ossia y escape** ✓ | 6 salas, tres fases, la caída, cierre del capítulo | El escape se puede ganar salvando a todos |
+| Ambas | **9. Secundarias y revisión** ✓ | 10 misiones, secretos, regreso, inglés, documentos | Prólogo a capítulo 2 completo, sin errores |
 
 Se entrega una versión jugable al cerrar las etapas 2, 4, 5, 7 y 9.
 
@@ -270,6 +270,14 @@ Se entrega una versión jugable al cerrar las etapas 2, 4, 5, 7 y 9.
 - La **Caravana** y el **Espejista Mayor** se mantienen. Se suma **la Última Orden**. El Rompecaravanas cierra la parte 2.1, y Ossia es la jefa del capítulo.
 - **Manto** y **Recuerdo** son nuevos. Ninguno repite lo que dan los complejos: el Manto planea; las Botas de Crisol dan un segundo salto.
 - La escena de la peregrina, la del Rompecaravanas y la pregunta de Miri a Barnaby siguen como estaban, con más espacio alrededor.
+
+### Ajustes hechos al construir la parte 2.2
+
+- **Crisol tiene cinco engranajes** en vez de cuatro: uno por sala con un camino alterno claro.
+- **Lo que se abre al volver con Botas y Brasa da Núcleos Hacedores,** un premio nuevo de experiencia, para no inflar la vida.
+- **La fábrica no desaparece.** Se apaga y se puede recorrer en frío, así ningún secreto se pierde.
+- **Apagarla tiene un costo:** una de las tres ciudades del norte queda a oscuras. Era cierto lo que decía Aldric.
+- **Nadie muere si se falla el escape.** Brakk vuelve a entrar por quienes faltan.
 
 ## 12. Los capítulos que siguen
 

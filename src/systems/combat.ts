@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { CHARGE, COUNTER, HIT_STOP_MS, ROOK } from '../config/physics';
+import { CHARGE, COUNTER, HIT_STOP_MS, LANCE, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { overlaps, type Rect } from '../core/types';
@@ -166,6 +166,12 @@ export class Combat {
       sprite, vx: dx * ROOK.shotSpeed, vy: dy * ROOK.shotSpeed, damage: core ? CHARGE.coreDamage : CHARGE.damage, kind: 'shot', charged: true,
       pierce: core ? Infinity : 1, struck: new Set(), left: Infinity, bounces: 0,
     });
+  }
+
+  /** Lanza de fuego: recta, corta y sin freno. */
+  lance(x: number, y: number, direction: 1 | -1): void {
+    const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/lance/0').setDepth(DEPTH.fx).play('fx/lance').setFlipX(direction < 0);
+    this.shots.push({ sprite, vx: direction * LANCE.speed, vy: 0, damage: LANCE.damage, kind: 'melee', charged: true, pierce: Infinity, struck: new Set(), left: LANCE.flightMs, bounces: 0 });
   }
 
   /** Contragolpe: quien atacó queda expuesto. */

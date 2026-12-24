@@ -11,7 +11,7 @@ const SAVE_KEY = 'ferralia.save';
 const SETTINGS_KEY = 'ferralia.settings';
 const SAVE_VERSION = 1;
 export const GEARS_PER_LIFE = 4;
-export type PickupKind = 'gear' | 'relic' | 'item';
+export type PickupKind = 'gear' | 'relic' | 'item' | 'core';
 
 export interface Checkpoint {
   room: string;

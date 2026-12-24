@@ -24,6 +24,7 @@ export const questStep = (quest: QuestDef): QuestStep | undefined => quest.steps
 
 export function questStatus(quest: QuestDef): QuestStatus {
   if (state.has(`quest.${quest.id}`)) return 'done';
+  if (quest.lost && state.has(quest.lost)) return 'hidden';
   return state.done(quest.start) ? 'active' : 'hidden';
 }
 

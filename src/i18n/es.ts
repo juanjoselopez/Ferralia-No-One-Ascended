@@ -6,6 +6,7 @@ import { chapter1 } from './chapter1';
 import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
+import { crisol } from './crisol';
 import { waste } from './waste';
 export const es = {
   ...chapter1.es,
@@ -13,6 +14,7 @@ export const es = {
   ...undercity.es,
   ...glass.es,
   ...waste.es,
+  ...crisol.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Nadie ascendió',
   'title.continue': 'Continuar',

@@ -25,7 +25,7 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
                           │                                             │ ▲          │
                       Pozo seco                                 Cámara ─ Pozo     Compuerta
                           │                                    Hacedora  evac.       │
- (Yermo) ┄ La Linterna ─ Conducto alto                                             Canal
+ (Yermo) ─ La Linterna ─ Conducto alto                                             Canal
                           │                                                          │
                         Salón ─ Bodega ─ Válvulas ─ Capilla ─ Tuberías ─ Nido     Esclusas
                                                                           │          │
@@ -64,7 +64,6 @@ Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bi
 | Lugar | Llave | Lleva a |
 | --- | --- | --- |
 | Encrucijada, túnel inundado | Equipo de buceo | Archivo Hundido, por debajo |
-| La Linterna, puerta oeste | Terminar el capítulo 1 | Yermo de Vidrio |
 
 ## 3. Subsuelo *(capítulo 1, jugable)*
 
@@ -181,12 +180,47 @@ Cada uno se divide en dos mitades. La primera termina con el **supervisor**, que
 
 ### 5.1 Fundición Crisol
 
-- **Se ve y se siente:** hornos, cadenas y metal al rojo. Todo se mueve hacia arriba.
-- **Peligro y acertijo:** metal fundido que sube y baja a un ritmo; se enfría con válvulas para crear suelo.
-- **Enemigos:** Escoria (deja un rastro ardiente), Fuellero (empuja con ráfagas), Yunque (cae a plomo y sirve de plataforma), Soldador (suelda la salida hasta vencerlo).
-- **Jefes:** la Colada, serpiente de metal *(bestia)* · Brakk *(supervisor)* · Ossia Flint *(gerente)*.
-- **Botas propulsoras:** doble salto. **Lanza de fuego:** atraviesa enemigos en línea. **Eco: Brasa**, quema raíces y funde sellos.
-- **Abre atrás:** cumbre del Vertedero, repisas altas del Mercado.
+*Jugable. Capítulo 2, parte 2.* Hoja propia en el mapa, a la que se llega por la Puerta de Crisol.
+
+```text
+                     Fachada ─ Archivo ─ Alarmas ─ Antesala ─ Oficina de Ossia ─ (escape) ─ Entrada
+                        │ Botas
+Entrada ─ Patio ─ Dormitorios ─ Primer horno ─ Válvulas ─ Fuelles ─ Canal ─ Foso ─ Cenicero
+                        │ escotilla                                                     │
+                     Puente del capataz ─ Montacargas ─ Prensas ─ Cadena doble ─ Ganchos
+```
+
+**Hornos. El metal fundido** sube y baja en su foso; burbujea casi un segundo antes de subir. Una válvula azul lo enfría seis segundos **a la altura en que estaba**: conviene elegir el momento. Se declara con `molten`; la lógica está en `src/systems/molten.ts`.
+
+**Las Cadenas.** Bandejas que viajan sobre el vacío. Una palanca invierte el sentido. Las prensas tiemblan antes de caer. Se declaran con `chains`, `levers` y `presses` (`src/story/machinery.ts`).
+
+**Torre de Dirección.** Se sube por fuera, con Botas y Manto. Adentro, las alarmas cierran las puertas hasta que no queda nadie.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Escoria | Avanza y deja fuego por donde pasa | Atacar de frente, no perseguirla |
+| Fuellero | Casi no hiere: empuja hacia los fosos y devuelve los disparos mientras sopla | Esperar a que pare, cruzar con Impulso o usar un Disparo cargado |
+| Yunque | Cae sobre quien pasa por debajo | Hacerlo caer y usarlo de escalón |
+| Soldador | Cierra la salida y ataca con soplete. La careta aguanta los disparos | Golpear después de la llamarada, o por la espalda |
+
+**Subjefe: la Colada.** Al rojo no hay quien la hiera. Sale debajo de Rook: hay que esperarla bajo un enfriador y dispararle al enfriador. Fría, se golpea.
+
+**Subjefe: Brakk.** Martillo, embestida y salto. Contra el muro queda aturdido. No ataca a quien le da la espalda. A media vida pide que suelten la carga. **Da las Botas propulsoras:** otro salto en el aire.
+
+**Jefa: Ossia Flint, tres fases.** 1: esquiva el primer golpe, aparece a la espalda y manda cerrar compuertas. 2: cae el piso y se pelea sobre el horno; las válvulas de las paredes lo enfrían. 3: sin agua, el fuego cierra los lados. **Da la Lanza de fuego:** atraviesa todo en línea.
+
+**El derrumbe.** El fuego avanza detrás de Rook y hay tres jaulas en el camino.
+
+**Después.** Se puede volver. El metal queda frío y las cadenas siguen andando. Los obreros están en el Parador.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes | Patio de carga (Botas), Sala de válvulas (enfriar el último foso cuando está abajo), Canal de colada (Brasa), Montacargas, Fachada (Disparo cargado) |
+| Reliquia | Archivo de cifras |
+| Placas | Los Fuelles, Las Prensas, Fachada |
+| Informes | Archivo de cifras, Pasillo de alarmas, Antesala |
+
+**Abre atrás.** Cuatro **Núcleos Hacedores**, que dan experiencia a las dos armas: cumbre del Vertedero y tejado del Mercado (Botas), Encrucijada y Zapadores (Brasa).
 
 ### 5.2 Bombas Anegadas
 

@@ -5,6 +5,7 @@ import type { Rect } from '../core/types';
 
 /** Todos los sprites de personaje miden 72 × 64 y pisan en la fila 62. */
 export const PERSON_FEET = 62;
+export const PERSON_HEIGHT = 64;
 
 export interface BodyBox {
   w: number;

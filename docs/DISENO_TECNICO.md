@@ -16,6 +16,8 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Planear con el Manto | Mantener Z al caer | Mantener A | Botón |
 | Disparo cargado | Mantener C y soltar | Mantener B y soltar | Botón |
 | Recuerdo de Eco | Mantener V | Mantener LB | Botón |
+| Segundo salto | Z otra vez en el aire | A otra vez | Botón |
+| Lanza de fuego | Mantener X y soltar | Mantener X y soltar | Botón |
 | Contragolpe | X justo al recibir el golpe | X | Botón |
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Hablar o usar | Enter | Y | Tocar |
@@ -59,7 +61,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
-Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Celdas** (más energía) y **Reliquias Hacedoras** (notas de historia).
+Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Núcleos Hacedores** (experiencia para las dos armas) y **Reliquias Hacedoras** (notas de historia).
 
 ### Niveles de arma
 
@@ -90,12 +92,12 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | --- | --- | --- |
 | Chispa *(dron)* | Prólogo, Cámara Hacedora | Eco despierta |
 | Disparo cargado *(guantelete)* | 2, Yermo de Vidrio | La arena fundida muestra qué hacía esa energía sin freno |
-| Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Sale del horno de Brakk |
+| Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Estaba entre las cenizas de la Colada |
 | Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
 | Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Turbinas de secado |
 | Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
-Con un chip puesto, el Disparo cargado toma ese elemento. Solo se lleva uno a la vez, y se cambia en el cuaderno.
+Con un chip puesto, el Disparo cargado toma ese elemento. Por ahora la Brasa queda siempre activa; al llegar el segundo chip se elegirá uno en el cuaderno.
 
 ### Cuaderno
 
@@ -117,12 +119,12 @@ En cinemáticas no aparecen.
 
 ### Poderes elementales de Eco
 
-Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos, pero no hacen daño. Los que siguen a la Chispa son una propuesta.
+Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos; solo la Brasa hace daño. Escarcha y Viento son una propuesta.
 
 | Poder | Dónde | Para qué sirve |
 | --- | --- | --- |
 | Chispa | Prólogo | Enciende nodos: compuertas y plataformas de luz. Paraliza máquinas y baja escudos |
-| Brasa | Fundición Crisol | Quema raíces y funde sellos |
+| Brasa | Fundición Crisol | Quema raíces y funde sellos. Suma 3 de daño a la Chispa. Al Eco Roto no lo quema |
 | Escarcha | Bombas Anegadas | Congela agua para pisarla |
 | Viento | Aserradero Caída Verde | Mueve plataformas colgantes y despeja humo |
 
@@ -280,7 +282,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega prólogo y capítulo 1 (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega los capítulos 1 y 2 con su prólogo (con `--desde=sala` empieza más adelante), `tests/secrets.mjs` confirma qué habilidad abre cada secreto y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
 

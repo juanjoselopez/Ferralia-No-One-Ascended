@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance';
 export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office';
 export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'none';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder';
 
 export interface PropDef {
   frame: string;
@@ -68,7 +68,8 @@ export interface ExitDef {
 
 /** Objeto que se recoge una sola vez y queda registrado para siempre. */
 export interface PickupDef {
-  kind: 'gear' | 'relic' | 'item';
+  /** `core` da experiencia a las dos armas. */
+  kind: 'gear' | 'relic' | 'item' | 'core';
   /** Identificador único en todo el juego. */
   id: string;
   x: number;
@@ -102,6 +103,32 @@ export interface LightDef {
   /** Espejo que gira Miri desde una consola, por un tiempo. */
   asked?: { mirror: number; x: number; y: number; ms: number };
 }
+
+/** Foso de metal fundido. Filas de la superficie en reposo y en su punto más alto; `ms` es el ciclo completo. */
+export interface PoolDef {
+  x: number;
+  /** Ancho múltiplo de 3. */
+  w: number;
+  low: number;
+  high?: number;
+  ms?: number;
+  /** Desfase del ciclo, de 0 a 1. */
+  offset?: number;
+  valve?: readonly [x: number, y: number];
+}
+
+/** Cadena con bandejas. La fila es la altura donde se pisa. El largo debe ser múltiplo de `gap`. */
+export interface ChainDef {
+  from: readonly [x: number, y: number];
+  to: readonly [x: number, y: number];
+  gap: number;
+  /** Px por segundo. */
+  speed: number;
+  /** Palanca que la invierte. */
+  lever?: string;
+}
+
+export type PressDef = readonly [x: number, floor: number, top: number, ms: number, offsetMs: number];
 
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
@@ -159,6 +186,12 @@ export interface RoomDef {
   runners?: readonly (readonly [x: number, y: number, direction: 1 | -1, count: number])[];
   /** Suelo que se quiebra bajo los pies y vuelve después. Ancho múltiplo de 3. */
   brittle?: readonly TileStrip[];
+  molten?: readonly PoolDef[];
+  chains?: readonly ChainDef[];
+  levers?: readonly { id: string; x: number; y: number }[];
+  presses?: readonly PressDef[];
+  /** Raíces y ceras que solo cede el fuego. */
+  seals?: readonly { id: string; column: number; floor: number }[];
   /** Solo se ve cerca de Rook. */
   dark?: boolean;
   /** Miri acompaña aquí mientras dura su visita al Yermo. */

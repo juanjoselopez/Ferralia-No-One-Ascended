@@ -5,12 +5,13 @@ export const TOWN_ROOMS: RoomDef[] = [
   {
     id: 'dump', name: 'room.dump', theme: 'scrap', backdrop: 'dump', music: 'dump',
     width: 76, height: 23, map: [0, 2, 4, 1],
-    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 15, 2], [38, 2, 15, 2], [38, 4, 1, 4]],
+    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 15, 2], [38, 2, 15, 2], [38, 4, 1, 4], [69, 4, 7, 2]],
     carve: [[38, 19, 4, 2]],
     platforms: [[60, 15, 5], [66, 12, 5], [57, 9, 6]],
     // Bóveda Hacedora: se ve desde el primer minuto y se abre al volver con la Chispa.
     sparkDoors: [{ id: 'dump.vault', column: 50, floor: 8, node: [53, 5.6] }],
-    pickups: [{ kind: 'gear', id: 'gear.dump', x: 41, y: 8 }],
+    // La cumbre pide dos saltos.
+    pickups: [{ kind: 'gear', id: 'gear.dump', x: 41, y: 8 }, { kind: 'core', id: 'core.dump', x: 73, y: 4 }],
     props: [
       { frame: 'prop/heap/1', x: 9, y: 19 }, { frame: 'prop/mural/myth', x: 36, y: 17.4 }, { frame: 'prop/heap/0', x: 45, y: 19 },
       { frame: 'prop/barrel', x: 23, y: 17 }, { frame: 'prop/crate', x: 29, y: 15 }, { frame: 'prop/heap/2', x: 55, y: 13 },

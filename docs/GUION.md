@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo, el capítulo 1 y la parte 1 del capítulo 2 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1 y 2 ya están en el juego; lo que sigue se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 2 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 3 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -21,6 +21,8 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Archivo (C1-02E) | 212 cupos, 40.600 solicitudes | Habría otras estaciones |
 | Ascensor (C1-03A) | Subía un piso | Esperar no es fracasar |
 | Teorías (C1-06) | Miri no escribe la C | Se niega a escribirla |
+| Foto del paro (C2-relic-8) | Hacedores en huelga, con casco | La foto no dice si los escucharon |
+| Informe 3 (C2-numbers) | Metal que nadie compra, y una raya de tiza | Un robo de ahora |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C5-05) | Nadie ascendió | — |
 
@@ -2105,11 +2107,213 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 >
 > **Reliquia Hacedora: Placa de la máquina.** *«Unidad autónoma. Objetivo: que nadie llegue al agua.»*
 
-### Parte 2 · Fundición Crisol *(borrador)*
+### Parte 2 · Fundición Crisol
 
-*Miri da apoyo por radio.*
+Ya está en el juego. *Miri da apoyo por radio.*
 
-**C3-1A · Capataz Brakk, jabalí**
+### C2-07 · Turno de noche
+
+*La entrada de servicio de Crisol. Una fila de obreros con el casco en la mano. Bruno está entre ellos.*
+
+**BRUNO:** ¡Ey! Tú eres de las lonas. ¿También vienes por la sopa?
+
+**ROOK:** Vengo a mirar.
+
+**BRUNO:** Mirar no paga. Ponte en la fila y di que eres del turno de noche. Nadie cuenta a los del turno de noche.
+
+**ROOK:** ¿Y los guardias?
+
+**BRUNO:** ¿Qué guardias? La puerta está abierta. Los que sobran son los que quieren entrar.
+
+**MIRI:** Rook, tengo los planos de la obra. Los de mi casa. No sé si siguen sirviendo.
+
+**ROOK:** Se nota. Aquí dice «jardín».
+
+**MIRI:** …Había un jardín.
+
+### C2-ship · Partes de barco
+
+**OBRERO:** Cuidado con esa. Pesa lo que veinte.
+
+**ROOK:** ¿Qué es?
+
+**OBRERO:** Dicen que es parte de un barco.
+
+**ROOK:** ¿Un barco? El mar queda a dos semanas.
+
+**OBRERO:** Por eso pregunté. Me dijeron que preguntar no lleva extra.
+
+### C2-ship-2 · Partes de barco, después
+
+**OBRERO:** Salen seis al día. Nunca vi volver una.
+
+### C2-dorm · Dormitorios
+
+*Literas en tres pisos, ropa colgada, una olla enorme. Alguien canta bajito. La puerta que da al patio no tiene cerradura.*
+
+**ROOK:** Miri. Las puertas no tienen llave.
+
+**MIRI:** ¿Ninguna?
+
+**ROOK:** Ninguna. Nadie encierra a esta gente.
+
+**MIRI:** Entonces puedes decirles que se vayan.
+
+**ROOK:** ¿Adónde?
+
+*La radio queda en silencio.*
+
+**MIRI:** …No tengo un plano para eso.
+
+### C2-nadia-1 · Nadia pasa lista
+
+**NADIA:** Un plato por casco. Tú no tienes casco.
+
+**ROOK:** No vengo por comida.
+
+**NADIA:** Entonces eres la primera persona. ¿Ves ese tablero? Cada raya es alguien que terminó su turno.
+
+**NADIA:** Hay tres que no terminaron. Arriba los anotan de otra manera. Yo quiero anotarlos bien.
+
+**ROOK:** ¿Qué necesitas?
+
+**NADIA:** Sus placas. Llevan el nombre. Una quedó en los Fuelles, otra bajo las Prensas. La tercera, en la Torre: Alma limpiaba las ventanas por fuera.
+
+### C2-nadia-2 · Nadia espera
+
+**NADIA:** Los Fuelles, las Prensas y la fachada de la Torre. No apures el paso por mí. Ya esperaron bastante.
+
+### C2-nadia-done · El turno que falta
+
+**NADIA:** Ceferino. Ulises. Alma.
+
+*Los escribe en el tablero con letra grande. Los que comen dejan la cuchara.*
+
+**NADIA:** Ceferino cantaba mal. Todas las noches. Llevamos un año durmiendo peor.
+
+**ROOK:** ¿Cómo los anotaban arriba?
+
+**NADIA:** «Consumo.»
+
+### C2-nadia-3 · Nadia, después
+
+**NADIA:** El tablero está completo. Hoy, por lo menos.
+
+### C2-bruno-4 · Bruno en Crisol
+
+**BRUNO:** La sopa es agua con recuerdo de papa. Pero está caliente.
+
+**BRUNO:** Mi señora me hizo prometer que volvía el domingo. Aquí nadie sabe qué día es.
+
+### C2-bruno-6 · Bruno pregunta
+
+**BRUNO:** Dicen que Brakk bajó del puente sin las botas. Nunca lo vi sin las botas.
+
+**BRUNO:** ¿Tengo que ir juntando mis cosas?
+
+**ROOK:** Sí.
+
+**BRUNO:** …Mis cosas son una cuchara.
+
+### C2-tools · Herramientas para la Colada
+
+**OBRERO:** ¿Tienes una herramienta que no uses? Déjala en el foso. A ella le gusta.
+
+**ROOK:** ¿A quién?
+
+**OBRERO:** A la Colada. Lo que sobra del metal se tira ahí desde antes de que yo naciera. Un día empezó a moverse.
+
+**OBRERO:** Si le dejas algo, no sube. Casi nunca.
+
+### C2-tools-2 · El foso en calma
+
+**OBRERO:** Dejé mi martillo en el foso y seguía ahí en la mañana. ¿Ahora qué hago con un martillo?
+
+### C2-board · El tablero
+
+**ROOK:** Rayas de tiza. Grupos de cinco.
+
+**ECO:** Doscientas once rayas. Doscientas catorce literas.
+
+### C2-first · El primer horno
+
+**ECO:** Temperatura superior a la recomendada para tener cuerpo.
+
+**ROOK:** Sube y baja.
+
+**ECO:** Burbujea antes de subir. Es un aviso. Quien diseñó esto quería que alguien sobreviviera.
+
+### C2-valves · Las válvulas
+
+**MIRI:** En el plano hay válvulas azules. Traen agua de afuera para enfriar los moldes.
+
+**ROOK:** El agua del pozo.
+
+**MIRI:** Toda. Golpea una y el metal se vuelve piso. Por un rato.
+
+### C2-08 · La Colada
+
+*Un foso redondo. En el borde hay martillos, llaves y tenazas, ordenados con cuidado. Algo respira abajo.*
+
+**ROOK:** Son ofrendas.
+
+**ECO:** Son herramientas.
+
+**ROOK:** Aquí es lo mismo.
+
+*El metal se levanta y mira.*
+
+### C2-08-end · El foso vacío
+
+**ECO:** No tenía núcleo. Ni órdenes. Nadie la construyó.
+
+**ROOK:** La hicieron entre todos. De a poco.
+
+**ECO:** ¿Eso es peor?
+
+**ROOK:** Es más común.
+
+### C2-ember · Chip de Brasa
+
+*Entre las cenizas brilla un chip Hacedor, intacto.*
+
+**ECO:** Módulo de encendido. Los Hacedores lo usaban en cocinas y en hornos.
+
+**ROOK:** ¿Te sirve?
+
+**ECO:** Ya lo estoy usando. Me siento… cálido. No es un diagnóstico.
+
+**ROOK:** No quemes nada importante.
+
+**ECO:** Defina «importante».
+
+### C2-hooks · Las Cadenas
+
+*Un vacío enorme. Ganchos y bandejas cruzan sin parar, cargados de moldes.*
+
+**MIRI:** Eso son tres kilómetros de cadena. No se detiene nunca.
+
+**ROOK:** ¿Y si alguien se cae?
+
+**MIRI:** …Hay una línea para eso en el presupuesto. No la voy a leer.
+
+### C2-lift · La palanca
+
+**ROOK:** Esta cadena baja. Necesito que suba.
+
+**MIRI:** Todas tienen palanca. La gente que las repara también tiene que volver a casa.
+
+### C2-09 · Brakk
+
+*Un puente sobre el vacío. Un jabalí enorme espera sentado en su martillo. Se pone de pie sin apuro.*
+
+**BRAKK:** Tres días mirándote desde la baranda. Pudiste romper cualquier cosa. Rompiste solo lo que mordía.
+
+**ROOK:** Pudiste avisar.
+
+**BRAKK:** Quería saber a qué venías.
+
+**ROOK:** A apagarla.
 
 **BRAKK:** Tengo doscientos obreros y un horno que no puede enfriarse.
 
@@ -2117,27 +2321,285 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **BRAKK:** ¿Y mañana qué comen?
 
-*Rook no tiene respuesta. Pelean.*
+*Rook abre la boca. No sale nada.*
 
-**BRAKK:** Llévate las botas. Yo abro las puertas. Pero me debes una respuesta.
+**BRAKK:** Eso pensé. Date vuelta si quieres irte. Yo no le pego a nadie por la espalda.
 
-> **Nueva habilidad: Botas propulsoras.**
+### C2-09-half · Brakk se cansa
 
-**C3-1B · Directora Ossia Flint, lince**
+**BRAKK:** ¿Sabes cuántas botas mandé a sus casas sin nadie adentro?
 
-**OSSIA:** Mis cifras son impecables. Pregúntale a cualquiera que siga con vida.
+**BRAKK:** ¡Suelten la carga!
 
-*Al caer:*
+### C2-09-end · La pregunta
 
-**OSSIA:** Un horno sin agua se funde solo. ¿Nunca pensaste de dónde la traen?
+*Brakk se apoya en el martillo. Respira. Después se sienta y empieza a desatarse las botas.*
 
-> **Lanza de fuego.** Pista: *Bombas Anegadas.*
+**BRAKK:** Pegas como quien no quiere.
 
-**C3-1C · Después**
+**ROOK:** No quiero.
+
+**BRAKK:** Yo tampoco quería ser capataz. Pero si no era yo, ponían a uno que no los contara.
+
+**BRAKK:** Toma. Son para trabajar en altura. Te van a hacer falta: la Torre se sube por fuera.
+
+**BRAKK:** Yo abro las puertas y voy juntando a la gente. Pero me debes una respuesta.
+
+**ROOK:** No la tengo.
+
+**BRAKK:** Ya sé. Por eso es una deuda.
+
+### C2-brakk-1 · Brakk en los Dormitorios
+
+**BRAKK:** Les dije que hay simulacro. Es el primero en once años. Están contentos.
+
+**BRAKK:** La ventana de la dirección queda arriba de todo. Ossia no grita. Si te ofrece una silla, no te sientes.
+
+### C2-facade · La fachada
+
+*El viento del Yermo pega contra el muro. Abajo, Crisol parece un animal dormido.*
+
+**MIRI:** Por fuera. Claro. Adentro hay alfombra y no quieren que nadie la pise.
+
+**ROOK:** Desde aquí se ve el Parador.
+
+**MIRI:** ¿Cómo se ve?
+
+**ROOK:** Chico. Con luz.
+
+### C2-archive · El archivo
+
+*Alfombra. Una planta de verdad, recién regada. No se oye nada de la fábrica.*
+
+**ROOK:** Aquí no se escucha.
+
+**MIRI:** ¿Qué cosa?
+
+**ROOK:** Nada. Ni las prensas. Hicieron la pared gruesa.
+
+**MIRI:** Busca informes. Mi padre recibe un resumen por mes. Quiero ver qué quedó fuera del resumen.
+
+### C2-hall · Alarma
+
+**ECO:** Las puertas se cierran cuando detectan a alguien sin tarjeta.
+
+**ROOK:** ¿Y cuándo se abren?
+
+**ECO:** Cuando ya no detectan a nadie.
+
+### C2-lobby · La antesala
+
+*Una sala de espera con seis sillas. Nadie las usó nunca.*
+
+**MIRI:** Rook. Si cortas el agua, el horno se funde. Y si se funde, se cae todo.
+
+**ROOK:** Brakk está juntando a la gente.
+
+**MIRI:** Doscientos once. Me lo repito para que no sea un número. No funciona.
+
+- ▸ «Uno se llama Bruno. Tiene una cuchara.»
+  - **MIRI:** …Gracias. Eso sí sirve.
+- ▸ «Después contamos. Ahora hay que subir.»
+  - **MIRI:** Sube. Aquí estoy.
+
+### C2-12 · Ossia Flint
+
+*Una oficina impecable. Una lince riega una planta de espaldas a la puerta. No se da vuelta.*
+
+**OSSIA:** No tiene cita. Pero pasó por mi foso, por mi capataz y por mi fachada, así que supongo que es urgente.
+
+**ROOK:** Vengo a apagar el horno.
+
+**OSSIA:** Mis cifras son impecables. Pregúntele a cualquiera que siga con vida.
+
+**ROOK:** Ceferino, Ulises y Alma.
+
+**OSSIA:** Eso no es una cifra.
+
+**ROOK:** No.
+
+*Ossia deja la regadera.*
+
+**OSSIA:** Tome asiento.
+
+### C2-12-two · El horno
+
+*Un golpe de Ossia abre una compuerta. El piso cae y abajo ruge el horno.*
+
+**OSSIA:** ¿Quería ver el horno? Este es. Doce mil toneladas al mes.
+
+**ROOK:** Con agua robada de un pozo del Yermo.
+
+**OSSIA:** El agua llega por contrato. De Bombas Anegadas.
+
+**ROOK:** Hay un pozo. Había una máquina para que nadie se acercara. La gente moría de sed al lado.
+
+*Por primera vez, Ossia no contesta enseguida.*
+
+**OSSIA:** …Eso no figura en ninguna parte.
+
+### C2-12-three · Sin agua
+
+*Rook golpea la válvula madre. El agua deja de correr. El horno empieza a gritar.*
+
+**OSSIA:** ¿Qué hizo?
+
+**ROOK:** Le corté el agua.
+
+**OSSIA:** Once años. ¡Once años sin un solo paro!
+
+**ROOK:** Ya no hay fábrica que defender. Baja conmigo.
+
+**OSSIA:** Yo no pierdo. No tengo una columna para eso.
+
+### C2-12-end · La factura
+
+*Ossia queda sentada en el piso, junto a la planta volcada. Endereza la maceta.*
+
+**OSSIA:** Un horno sin agua se funde solo. ¿Nunca se preguntó de dónde la traen?
+
+**ROOK:** Tú tampoco.
+
+**OSSIA:** …No. Yo tampoco.
+
+**OSSIA:** En el cajón hay una factura. Bombas Anegadas. Lleve también eso que cuelga: lo usábamos para abrir los hornos trabados.
+
+**ROOK:** ¿No vienes?
+
+**OSSIA:** Hay una escalera privada. Nunca pensé que fuera un privilegio.
+
+**ECO:** Tiempo hasta el derrumbe: el que tardemos en discutirlo.
+
+### C2-13 · El derrumbe
+
+**BRAKK:** ¡Por el pasillo de carga! ¡Tres cuadrillas quedaron encerradas, las jaulas se trabaron!
+
+**ROOK:** ¿Cuántos?
+
+**BRAKK:** ¡Todos los que faltan!
+
+### C2-14 · El Parador, de madrugada
+
+*El humo de Crisol tapa las estrellas. Doscientas personas llenan el refugio sin hacer ruido.*
+
+**DUNIA:** Hay agua. Agua sí hay.
+
+**DUNIA:** Pan hay para cuarenta.
+
+**BRUNO:** Salimos todos los de mi cuadrilla. Mira. La cuchara.
+
+**OBRERO:** ¿Y ahora dónde cobro?
+
+**ROOK:** …
+
+**OBRERO:** Te estoy preguntando. ¿Dónde cobro?
+
+**NADIA:** Basta. Esa pregunta es para arriba, no para acá.
+
+*Brakk, descalzo, reparte mantas. Pasa junto a Rook y no dice nada.*
+
+### C2-14-saved · Las tres cuadrillas
+
+**NADIA:** Conté tres veces. Doscientos once. No falta nadie.
+
+### C2-14-lost · Los que salieron después
+
+**NADIA:** Conté tres veces. Falta una parte. Brakk volvió a entrar.
+
+**NADIA:** Salió al rato con ellos al hombro. Están vivos. Van a tardar en caminar.
+
+### C2-15 · Uno menos
+
+*La Linterna. En el mapa de la pared, Miri saca un alfiler. Se queda con él en la mano.*
 
 **MIRI:** Uno menos. ¿Cómo te sientes?
 
 **ROOK:** Con hollín.
+
+**MIRI:** Yo pensé que iba a estar contenta.
+
+**BARNABY:** Vengan a ver esto.
+
+*Por el telescopio: al norte, donde había tres manchas de luz, hay dos.*
+
+**BARNABY:** Una ciudad se quedó a oscuras.
+
+**MIRI:** Mi padre siempre decía eso. «Si un complejo se detiene, hay gente que se queda a oscuras.» Creí que era una excusa.
+
+**ROOK:** Era cierto.
+
+**MIRI:** Las dos cosas pueden ser ciertas, ¿no?
+
+*Nadie contesta. Rook deja la factura sobre la mesa.*
+
+**MIRI:** «Bombas Anegadas. Suministro continuo.» Crisol no tenía agua propia. Ninguna debe tener todo.
+
+**MIRI:** Dependen unas de otras. Como una fila.
+
+**ROOK:** Entonces ya sabemos quién sigue.
+
+- ▸ «¿Vienes esta vez?»
+  - **MIRI:** Ya tengo la mochila lista. Desde ayer. No lo menciones.
+- ▸ «Primero hay que llevar pan al Parador.»
+  - **MIRI:** …Sí. Eso primero.
+
+### C2-cold · Crisol en frío
+
+*El metal quedó quieto, negro. Las cadenas todavía se mueven.*
+
+**ECO:** Las cadenas siguen. Nadie les avisó.
+
+**ROOK:** Déjalas.
+
+### C2-brakk-2 · Brakk en el Parador
+
+**BRAKK:** Ayer comieron todos. Hoy también, creo.
+
+**BRAKK:** No vengas a preguntarme si hiciste bien. Ven cuando tengas la respuesta.
+
+### C2-nadia-4 · Nadia en el Parador
+
+**NADIA:** Traje el tablero. No sé para qué. No supe dejarlo.
+
+### C2-bruno-5 · Bruno, libre
+
+**BRUNO:** Era martes. Llegué tarde, pero llegué. Mis hijos ya vienen para acá.
+
+**BRUNO:** Aprendí a soldar en Crisol. ¿Sabes qué necesita soldadura? Un pozo con doscientas personas alrededor.
+
+### C2-angry · Quien reclama
+
+**OBRERO:** Dicen que hiciste lo correcto. Será. Mi casa queda en la ciudad que se apagó.
+
+### C2-numbers · Los números de Ossia
+
+**MIRI:** Los tres informes. A ver.
+
+**MIRI:** Este dice cuánto entra. Este dice cuánto sale. Y no coinciden.
+
+**MIRI:** Se funde más metal del que se vende. Alguien lo recibe y no lo paga.
+
+**ROOK:** ¿Quién?
+
+**MIRI:** El nombre está en blanco. Pero la hoja tiene una marca.
+
+*Una raya de tiza roja.*
+
+**MIRI:** Mi padre firma el primero y el segundo. El tercero no lleva su firma.
+
+**MIRI:** No sabe. Rook, creo que no sabe.
+
+### C2-relic-8 · Reliquia
+
+**ROOK:** Una foto vieja. Hacedores con casco, frente a un horno apagado.
+
+**ECO:** Al dorso dice: «Paramos todos. Mañana nos escuchan.»
+
+**ROOK:** ¿Y los escucharon?
+
+**ECO:** La foto no lo dice.
+
+> **Reliquia Hacedora: Foto del paro.** *Hacedores con casco frente a un horno apagado. «Paramos todos. Mañana nos escuchan.»*
 
 ---
 

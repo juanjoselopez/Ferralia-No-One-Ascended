@@ -25,6 +25,8 @@ export interface QuestDef {
   reward?: { xp?: Partial<Record<WeaponId, number>>; bond?: number; ability?: Ability };
   /** Conversación al completarla. */
   talk?: string;
+  /** Hecho que la cierra sin cumplirla. */
+  lost?: string;
 }
 
 export const QUESTS: readonly QuestDef[] = [
@@ -211,5 +213,40 @@ export const QUESTS: readonly QuestDef[] = [
       { done: 'C2-pip-bread-4', text: 'quest.bread.3', room: 'lantern' },
     ],
     reward: { xp: { wrench: 15 }, bond: 3 },
+  },
+  {
+    id: 'furnace', kind: 'main', name: 'quest.furnace', start: 'crisol.gate',
+    steps: [
+      { done: 'C2-dorm', text: 'quest.furnace.1', room: 'f_dorm' },
+      { done: 'colada.dead', text: 'quest.furnace.2', room: 'f_pit' },
+      { done: 'brakk.dead', text: 'quest.furnace.3', room: 'f_bridge' },
+      { done: 'C2-archive', text: 'quest.furnace.4', room: 't_facade' },
+      { done: 'ossia.dead', text: 'quest.furnace.5', room: 't_office' },
+      { done: 'crisol.fallen', text: 'quest.furnace.6', room: 'f_escape' },
+      { done: 'C2-15', text: 'quest.furnace.7', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },
+  },
+  {
+    id: 'shift', kind: 'side', name: 'quest.shift', start: 'C2-nadia-1',
+    steps: [
+      { done: 'count.plate.3', text: 'quest.shift.1', room: 'f_bellows' },
+      { done: 'C2-nadia-done', text: 'quest.shift.2', room: 'f_dorm' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 20 } },
+  },
+  {
+    id: 'nobody', kind: 'side', name: 'quest.nobody', start: 'C2-13',
+    steps: [{ done: 'saved.all', text: 'quest.nobody.1', room: 'f_escape' }],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 5 },
+    lost: 'saved.some',
+  },
+  {
+    id: 'numbers', kind: 'side', name: 'quest.numbers', start: 'C2-archive',
+    steps: [
+      { done: 'count.report.3', text: 'quest.numbers.1', room: 't_archive' },
+      { done: 'C2-numbers', text: 'quest.numbers.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 15, gauntlet: 15 }, bond: 5 },
   },
 ];

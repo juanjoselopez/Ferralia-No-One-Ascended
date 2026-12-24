@@ -173,8 +173,8 @@ const world = await g.page.evaluate(() => {
 });
 check(`salidas válidas ${world.broken}`, !world.broken.length);
 check(`sin callejones ${world.shut}`, !world.shut.length);
-// Solo bajar por el boquete y volver por el pozo son de un sentido; el Condensador cae de vuelta al Parador.
-check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus/.test(path)));
+// Solo bajar por el boquete y volver por el pozo son de un sentido; el Condensador cae de vuelta al Parador; el Pasillo de carga sale por la entrada.
+check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape/.test(path)));
 
 // La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
 const chain = async (xp) => {

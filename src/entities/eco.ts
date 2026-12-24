@@ -5,9 +5,11 @@
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, DEPTH } from '../config/display';
+import { EMBER } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { Emotes, type Mood } from './emotes';
+import type { Enemy } from './enemy';
 import type { GameScene } from '../scenes/game';
 
 const SPARK_RANGE_PX = 130;
@@ -97,9 +99,17 @@ export class Eco extends Phaser.GameObjects.Sprite {
     if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.body.center.y);
       enemy.shock(STUN_MS);
+      this.scorch(enemy);
       return;
     }
     this.game.fx.spark(this.x, this.y);
+  }
+
+  /** Con el Chip de Brasa, la Chispa también quema. Al Eco Roto no: con él se conversa. */
+  private scorch(enemy: Enemy): void {
+    if (!state.can('ember') || enemy.scripted || enemy.kind === 'broken') return;
+    this.game.fx.boom(enemy.x, enemy.body.center.y, 0.6);
+    enemy.takeHit({ damage: EMBER.damage, x: this.x, y: this.y, kind: 'shot' });
   }
 
   /** Muestra lo que hubo en este lugar. */

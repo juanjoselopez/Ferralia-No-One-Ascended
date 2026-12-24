@@ -139,6 +139,30 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.12, length: 0.1, notes: seq('k . . . . . . . | k k . . . . . .') },
     ],
   },
+  /** Crisol: martillos a compás. La melodía entra donde el metal deja un hueco. */
+  forge: {
+    stepS: 0.15,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.085, length: 0.16, notes: seq(`
+        E2 . E2 . G2 . E2 . | E2 . E2 . A2 . G2 . | C2 . C2 . E2 . C2 . | D2 . D2 . F#2 . D2 .`) },
+      { wave: 'triangle', gain: 0.2, length: 0.5, notes: seq(`
+        . . . . E4 . G4 . | B4 . . A4 . . G4 . | . . . . E4 . G4 . | F#4 . . D4 . . . . |
+        . . . . E4 . B4 . | C5 . . B4 . . A4 . | G4 . . E4 . . C4 . | D4 . . F#4 . . . .`) },
+      { wave: 'sine', gain: 0.1, length: 0.12, notes: seq('E6 . . . . . B5 . | . . . . E6 . . .') },
+      { wave: 'drum', gain: 0.4, length: 0.1, notes: seq('k . . s . . k . | k . . s . h s .') },
+    ],
+  },
+  /** La Torre: un vals de salón, un poco demasiado tranquilo. */
+  office: {
+    stepS: 0.26,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 0.8, notes: seq(`
+        E5 . . D#5 . . | E5 . . B4 . . | C5 . . B4 . . | A4 . . . . . | G4 . . A4 . . | B4 . . E4 . . | F#4 . . G4 . . | F#4 . . . . .`) },
+      { wave: 'sine', gain: 0.18, length: 0.5, notes: seq(`
+        E2 . B3 . B3 . | G2 . B3 . B3 . | A2 . C4 . C4 . | A2 . C4 . C4 . | E2 . B3 . B3 . | E2 . G3 . G3 . | B2 . D#4 . D#4 . | B2 . D#4 . D#4 .`) },
+      { wave: 'drum', gain: 0.09, length: 0.1, notes: seq('h . . . . . | . . . . . . | . . h . . . | . . . . . .') },
+    ],
+  },
   inn: {
     stepS: 0.2,
     tracks: [

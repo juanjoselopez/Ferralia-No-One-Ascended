@@ -31,6 +31,7 @@ class Look:
     mask: str = ""
     trim: str = ""
     coat_len: float = 9
+    hammer: bool = False
     bulk: float = 0
     scale: float = 1.0
 
@@ -154,7 +155,11 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
         t = pose.tool
         bx, by = hx + sin(t) * 13, hy + cos(t) * 13
         c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
-        c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
+        if look.hammer:
+            nx, ny = cos(t) * 6, -sin(t) * 6
+            c.part([cap(bx - nx, by - ny, bx + nx, by + ny, 4.6)], "#6A7090", shade=2)
+        else:
+            c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
     c.part([cap(sx, sy, ex, ey, 2.9, 2.6)], look.coat, light=1 if front else 0)
     if front and look.gauntlet:
         c.part([cap(ex, ey, hx, hy, 3.2, 3.4)], "#6A4636")
@@ -166,8 +171,8 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
         c.part([ell(hx, hy, 2.1)], look.fur, shade=1, light=0)
 
 
-def draw_person(look: Look, pose: Pose) -> Canvas:
-    c = Canvas(W, H)
+def draw_person(look: Look, pose: Pose, k: float = 1) -> Canvas:
+    c = Canvas(round(W * k), round(H * k), k)
     drop = pose.bob + pose.crouch
     hip = (CX, FLOOR - 13 + drop)
     neck = (CX + 1.5 + pose.lean * 5, hip[1] - 11 + abs(pose.lean))
@@ -306,8 +311,15 @@ LOOKS = {
     "dunia": Look("#B88A5C", "#F0D8B0", "#A8482E", ears="round", muzzle=3.6, eye="#6A4020", tail="cat", scarf="#E8C070", coat_len=9),
     "bruno": Look("#6A5A58", "#A89488", "#5A6A7A", ears="horns", muzzle=5.4, bulk=2, eye="#3A2A20", coat_len=5),
     "pilgrim": Look("#C8C0B8", "#F0ECE4", "#8A7A9A", ears="long", muzzle=2.6, eye="#4A3A5A", coat_len=13, hood=True),
+    "brakk": Look("#6A4A40", "#A8806A", "#5A5048", pants="#3A3A44", ears="round", muzzle=6.4, bulk=3, eye="#C84A2A", coat_len=5, hat="#D8A03C", hammer=True),
+    "ossia": Look("#D0A070", "#F6E6D0", "#3A2A44", pants="#2A2230", boots="#5A2A3A", eye="#E0A030", ears="long", muzzle=2.8, trim="#D8B070", coat_len=11, tail="cat"),
+    "nadia": Look("#B0A8A0", "#E8E0D8", "#7A5A3C", ears="round", muzzle=3, eye="#4A6A5A", scarf="#A84A3A", coat_len=5, bulk=.6),
     "tallyman": Look("#5A5048", "#8A7C6C", "#3A3A44", ears="round", muzzle=5, mask="#E4DCC8", hat="#26242E", coat_len=11, trim="#E4DCC8", pants="#26242E"),
 }
+
+
+# Quienes son más grandes que el resto.
+SIZES = {"brakk": 1.34}
 
 
 def people_frames() -> dict:
@@ -318,6 +330,8 @@ def people_frames() -> dict:
         "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
         "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},
+        "brakk": {"idle": idle({"tool": 2.7}), "run": run(), "wind": [SLASH3[0]], "slam": [SLASH3[2], SLASH3[3]], "jump": JUMP, "charge": [Pose(bob=2, lean=1.7, legs=((a, .6), (-a, .4)), arm=1.2, elbow=.4, tool=1.9, flare=3) for a in (1.0, -.8)], "tired": [Pose(crouch=4, lean=.6, arm=.4, tool=.3, blink=b) for b in (False, True)]},
+        "ossia": {"idle": idle(), "run": run(), "wind": [Pose(lean=-.7, legs=((.5, .3), (-.5, .2)), arm=2.6, elbow=.6, back_arm=-1.2, flare=1)], "stab": [Pose(bob=2, lean=1.5, legs=((1.1, .6), (-1.2, .3)), arm=1.55, elbow=0, back_arm=-1.4, flare=4)], "cast": [Pose(arm=2.9, elbow=0, back_arm=-2.6, flare=2, bob=b) for b in (0, -.5)], "jump": JUMP, "tired": [Pose(crouch=4, lean=.4, arm=.3, blink=b) for b in (False, True)]},
         "tallyman": {"idle": idle(), "run": run(), "throw": THROW, "hurt": HURT},
     }
     for name in LOOKS:
@@ -326,7 +340,7 @@ def people_frames() -> dict:
     for name, animations in sets.items():
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
-                image = draw_person(LOOKS[name], pose).image()
+                image = draw_person(LOOKS[name], pose, SIZES.get(name, 1)).image()
                 if name in ("lia", "moss"):   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()

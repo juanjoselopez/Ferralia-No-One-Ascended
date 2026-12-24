@@ -54,6 +54,18 @@ export function installBot({ immortal }) {
     g_command: [[36, 19], [33, 19, 'puerta']],
     g_sunken: [[3, 24], [16.4, 24], [17, 24, 'recuerdo'], [44, 24], [55, 7, 'aire'], [63, 9, 'planea'], [70, 24], [87, 24, 'carga', 'sunken.pane'], [107, 24]],
     g_gate: [[3, 19], [41, 19], [70, 19, 'carga', 'crisol.gate'], [91, 19]],
+    dorm_tower: [[74, 28], [63, 28], [69, 21], [83, 21]],
+    f_first: [[3, 19], [14, 19], [22.5, 17], [34, 19], [44, 19, 'metal', 1, 24.5], [51, 22], [60, 22], [69, 22], [77, 19], [101, 19]],
+    f_valves: [[3, 19], [12.8, 19, 'valvula', 0], [34, 19], [38.8, 19, 'valvula', 1], [76, 19], [79, 19, 'metal', 2, -20.6], [98, 19], [109, 19]],
+    f_bellows: [[3, 19], [17, 19], [30, 19], [48, 19], [57, 18], [66, 18], [74.5, 18], [82, 19], [111, 19]],
+    f_sluice: [[3, 50], [13.5, 47], [21.5, 44], [29.5, 41], [21.5, 38], [13.5, 35], [5.5, 32], [13.5, 29], [21.5, 26], [29.5, 23], [21.5, 20], [13.5, 17], [21.5, 14], [31, 12], [39, 12]],
+    f_embers: [[3, 19], [15, 19], [23.5, 19, 'chispa', 'embers.root'], [47, 19]],
+    f_hooks: [[3, 19], [12.5, 19], [52, 19, 'cadena'], [56, 19], [99, 19, 'cadena'], [111, 19]],
+    f_reverse: [[3, 19], [8.6, 19, 'palanca', 'x'], [12.5, 19], [58, 19, 'cadena'], [59.6, 19, 'palanca', 'x'], [63.5, 19], [95, 19, 'cadena'], [107, 19]],
+    f_lift: [[3, 54], [9.6, 54, 'palanca', 'y'], [13.4, 54], [28, 16, 'monta'], [39, 16]],
+    f_bridge: [[3, 19], [34, 19, 'puerta']],
+    t_facade: [[3, 72], [12, 72], [17, 66], [8, 60], [18, 54], [8, 48], [16, 42], [9, 36], [9, 19.5, 'aire'], [17, 22, 'planea'], [9, 16], [17, 12], [27, 8], [49, 8]],
+    f_escape: [[3, 19], [40, 19, 'jaula', 'saved.1'], [86, 19, 'jaula', 'saved.2'], [126, 19, 'jaula', 'saved.3'], [174, 19]],
     u_climb: [[26, 56], [10, 56], [8, 40, 'muro-'], [4, 40], [0, 40]],
   };
 
@@ -66,7 +78,7 @@ export function installBot({ immortal }) {
     const [column, row, mode, flag] = goal;
     const dx = column * 16 - player.x;
     const up = player.y - row * 16;
-    const near = combat.enemies.find((enemy) => Math.abs(enemy.x - player.x) < 40 && Math.abs(enemy.y - player.y) < 30);
+    const near = combat.enemies.find((enemy) => Math.abs(enemy.x - player.x) < 40 && enemy.y - player.y > -30 && enemy.y - player.y < 12);
     if (mode === 'chispa') {
       if (player.grounded && up > 20) return void follow.step--;
       if (Math.abs(dx) > 8 || !player.grounded) return walk(Math.sign(dx));
@@ -103,6 +115,82 @@ export function installBot({ immortal }) {
       if (state.has(flag)) return next();
       if (player.facing < 0) return walk(1);
       return press('shoot', follow.waited % 70 < 56);
+    }
+    const { rafts, molten } = game.scene.getScene('game');
+    if (mode === 'metal' || mode === 'valvula' || mode === 'palanca') {
+      if (Math.abs(dx) > 5 || !player.grounded) {
+        walk(Math.sign(dx));
+        return press('jump', player.grounded ? room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) : player.body.velocity.y < 0);
+      }
+      walk(0);
+      press('jump', false);
+      const pool = molten?.pools[flag];
+      if (mode === 'metal') {
+        const row = goal[4];
+        // Positivo: espera a que baje de esa fila; negativo, a que suba.
+        if (row > 0 ? pool.surface > row * 16 && pool.clock % pool.def.ms < pool.def.ms * 0.1 : pool.surface < -row * 16) follow.step++;
+      } else if (mode === 'valvula') {
+        if (pool.cold && pool.solid > 5400) return void follow.step++;
+        pulse('attack', 40);
+      } else {
+        const pan = [...rafts].sort((a, b) => Math.abs(a.x - player.x - 60) - Math.abs(b.x - player.x - 60))[0];
+        if (flag === 'x' ? pan.body.velocity.x > 10 : pan.body.velocity.y < -10) return void follow.step++;
+        if (follow.step === 1 && player.facing < 0) return walk(1);
+        pulse('attack', 60);
+      }
+      return;
+    }
+    if (mode === 'jaula') {
+      if (state.has(flag)) return void follow.step++;
+      if (Math.abs(dx) > 34) {
+        walk(Math.sign(dx));
+        return hop();
+      }
+      if (Math.sign(dx) !== player.facing) return walk(Math.sign(dx));
+      walk(0);
+      press('jump', false);
+      return pulse('attack', 18);
+    }
+    if (mode === 'monta') {
+      const pan = rafts.find((item) => player.grounded && Math.abs(item.x - player.x) < 30 && Math.abs(item.y + 46 - player.y) < 6);
+      if (player.grounded && Math.abs(up) < 4 && Math.abs(dx) < 40) return void follow.step++;
+      if (pan) {
+        walk(up > -8 && up < 40 ? 1 : Math.abs(pan.x - player.x) > 5 ? Math.sign(pan.x - player.x) : 0);
+        return press('jump', up > -8 && up < 40);
+      }
+      if (player.grounded) {
+        const ready = rafts.some((item) => item.y + 46 - player.y > 30 && item.y + 46 - player.y < 66);
+        walk(ready ? 1 : player.x > 13.9 * 16 ? -1 : 0);
+        return press('jump', ready);
+      }
+      if (up < 60) {
+        walk(1);
+        return press('jump', true);
+      }
+      walk(Math.abs(rafts[0].x - player.x) > 5 ? Math.sign(rafts[0].x - player.x) : 0);
+      return press('jump', player.body.velocity.y < 0);
+    }
+    if (mode === 'cadena') {
+      if (player.grounded && Math.abs(up) < 4 && dx < 60) return void follow.step++;
+      if (player.grounded && player.body.velocity.y >= 0) {
+        // Elige la próxima bandeja que le quede a un salto.
+        follow.pan = rafts.filter((item) => item.x - player.x > 45 && item.x - player.x < 210 && item.alpha > 0.8).sort((a, b) => a.x - b.x)[0];
+        const land = dx < 200;
+        // Una cadena rápida a favor se cabalga: la bandeja de adelante no se alcanza.
+        const ride = rafts.find((item) => item.body.velocity.x > 90 && Math.abs(item.x - player.x) < 34 && Math.abs(item.y + 46 - player.y) < 6);
+        if (ride && !land) return walk(Math.abs(ride.x - player.x) > 6 ? Math.sign(ride.x - player.x) : 0), press('jump', false);
+        walk(follow.pan || land ? 1 : 0);
+        return press('jump', Boolean(follow.pan || land) && frame % 4 !== 0);
+      }
+      const aim = dx < 200 ? dx : (follow.pan?.x ?? player.x) - player.x;
+      walk(Math.abs(aim) > 6 ? Math.sign(aim) : 0);
+      return press('jump', Math.abs(aim) > 26 || player.body.velocity.y < 0);
+    }
+    function hop() {
+      const side = Math.sign(dx) * 16;
+      const drop = !room.isSolid(player.x + side * 0.7, player.y + 4);
+      if (player.grounded) press('jump', frame % 4 !== 0 && (drop || room.isSolid(player.x + side, player.y - 6)));
+      else press('jump', true);
     }
     if (mode === 'aire' || mode === 'planea') {
       walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
@@ -161,19 +249,26 @@ export function installBot({ immortal }) {
     else if (player.grounded && Math.abs(up) > 4) {
       // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
       // Nunca se salta algo que hay que accionar.
-      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo'].includes(m));
-      const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: (!m || (m === 'chispa' && action !== i)) && Math.abs(r * 16 - player.y) < 4 && (action < 0 || i < action) }))
+      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo', 'metal', 'valvula', 'palanca', 'cadena', 'monta', 'jaula'].includes(m));
+      const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: Math.abs(r * 16 - player.y) < 4 && ((!m || m === 'chispa' || m === 'planea') && (action < 0 || i < action) || (i === action && m === 'chispa' && Math.abs(c * 16 - player.x) < 120)) }))
         .filter((point) => point.ok).sort((a, b) => a.off - b.off)[0];
       if (same && same.i > follow.step) follow.step = same.i;
-      else if (same && same.i < follow.step && up > 72) follow.step = same.i;
+      else if (same && same.i < follow.step && up > 72 && same.i < follow.step - 1) follow.step = same.i;
     }
     walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
-    if (near && player.grounded) return pulse('attack', 18);
+    if (near && player.grounded) {
+      walk(Math.sign(near.x - player.x) !== player.facing ? Math.sign(near.x - player.x) : 0);
+      return pulse('attack', 18);
+    }
     const wall = room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && Math.abs(dx) > 20;
     const ahead = player.x + Math.sign(dx) * 10;
     const edge = !room.isSolid(ahead, player.y + 4) && !room.isPlatform(ahead, player.y + 4) && up > -8;
-    if (player.grounded) press('jump', frame % 4 !== 0 && ((up > 8 && Math.abs(dx) < 110) || edge || wall));
-    else press('jump', player.body.velocity.y < 0);
+    // Contra un Fuellero se espera a que termine de soplar.
+    const gale = combat.enemies.find((enemy) => enemy.kind === 'bellows' && (enemy.mode !== 'rest' || enemy.time > 1200) && (enemy.x - player.x) * dx > 0 && Math.abs(enemy.x - player.x) < 210 && Math.abs(enemy.y - goal[1] * 16) < 60);
+    if (gale && player.grounded && (edge || up > 8)) return walk(0), press('jump', false);
+    // Recién despegado, el cuerpo aún figura en el suelo: soltar ahí recortaría el salto.
+    if (player.grounded && player.body.velocity.y >= 0) press('jump', frame % 4 !== 0 && ((up > 8 && Math.abs(dx) < 110) || edge || wall));
+    else press('jump', state.can('boots') && !player.airJumpUsed && player.body.velocity.y > -30 && up > -6 ? frame % 4 < 2 : player.body.velocity.y < 0);
     press('dash', frame % 4 < 2 && !player.grounded && player.body.velocity.y > 20 && Math.abs(dx) > 60 && Math.abs(up) < 70);
   }
 
@@ -184,6 +279,7 @@ export function installBot({ immortal }) {
   /** A dónde va según lo ya hecho en el Yermo: norte, abajo y al final hacia el agua. */
   function errand(id) {
     if (!state.has('C2-back')) return ROUTES[id] ? id : null;
+    if (id === 'f_dorm') return state.has('brakk.dead') ? 'dorm_tower' : null;
     if (id === 'g_inn') return state.has('mirrors.done') ? 'inn_cellar' : 'inn_north';
     if (id === 'g_cellar') return state.has('order.dead') ? 'cellar_east' : 'cellar_west';
     return ROUTES[id] ? id : null;
@@ -227,7 +323,7 @@ export function installBot({ immortal }) {
     const ground = (dx, dy = 4) => room.isSolid(player.x + dx, player.y + dy) || room.isPlatform(player.x + dx, player.y + dy);
     const foe = combat.enemies
       // Quien está del otro lado de un muro no cuenta.
-      .filter((enemy) => enemy.active && !(enemy.kind === 'sapper' && enemy.mode !== 'up') && !(player.grounded && enemy.grounded && room.isSolid(player.x + Math.sign(enemy.x - player.x) * 16, player.y - 20) && Math.abs(enemy.x - player.x) > 24) && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (enemy.kind === 'scorpion' || enemy.kind === 'roller' ? 24 : 100))
+      .filter((enemy) => enemy.active && enemy.kind !== 'anvil' && !(enemy.kind === 'sapper' && enemy.mode !== 'up') && !(player.grounded && enemy.grounded && room.isSolid(player.x + Math.sign(enemy.x - player.x) * 16, player.y - 20) && Math.abs(enemy.x - player.x) > 24) && Math.abs(enemy.x - player.x) < 120 && Math.abs(enemy.y - player.y) < (['scorpion', 'roller', 'slag', 'bellows', 'welder'].includes(enemy.kind) ? 24 : 100))
       .sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
 
     if (room.def.id === 'sink' && !state.has('sink.gate') && player.x > 49.6 * 16) {
@@ -288,7 +384,7 @@ export function installBot({ immortal }) {
     press('shoot', false);
 
     // Si la sala está cerrada, sale a buscar a quien falte.
-    const target = scene.locked && combat.enemies.find((enemy) => enemy.active);
+    const target = (scene.locked || frame - anchor.frame > 240) && combat.enemies.find((enemy) => enemy.active && enemy.kind !== 'anvil');
     if (target) return walk(Math.sign(target.x - player.x));
 
     walk(way);
@@ -376,7 +472,48 @@ export function installBot({ immortal }) {
     pulse('attack', 17);
   }
 
+  /** La Colada: espera bajo un enfriador, le dispara cuando sale y golpea el metal frío. */
+  function cool(scene, boss) {
+    const { player, combat } = scene;
+    ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
+    const dx = boss.x - player.x;
+    if (boss.cold) {
+      if (Math.abs(dx) > 44) walk(Math.sign(dx));
+      else if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+      return pulse('attack', 17);
+    }
+    const cooler = [...boss.coolers].filter(({ ready }) => ready < scene.time.now + 900).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    if (!cooler) return;
+    const side = cooler.x + (player.x < cooler.x ? -36 : 36) - player.x;
+    if (Math.abs(side) > 5) return walk(Math.sign(side));
+    if (!boss.hidden && Math.abs(boss.x - cooler.x) < 40 && boss.y < boss.floor - 60) {
+      press('up', true);
+      pulse('shoot', 20);
+    }
+    if (combat.hazards.list.some(({ sprite }) => Math.abs(sprite.x - player.x) < 30)) press('jump', true);
+  }
+
+  /** Ossia: la sigue a donde esté; sobre el horno cruza por las repisas con dos saltos. */
+  function audit(scene, boss) {
+    const { player } = scene;
+    ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
+    const dx = boss.x - player.x;
+    const up = player.y - boss.y;
+    if (boss.stage !== 2 || Math.abs(up) < 30) {
+      if (Math.abs(dx) > 48) walk(Math.sign(dx));
+      else if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+      if (Math.abs(dx) < 60) pulse('attack', 17);
+    } else walk(Math.abs(dx) > 20 ? Math.sign(dx) : 0);
+    if (boss.stage !== 2) return press('jump', scene.combat.hazards.list.some(({ sprite }) => Math.abs(sprite.x - player.x) < 60 && sprite.visible));
+    const { room } = scene;
+    const edge = !room.isSolid(player.x + Math.sign(dx) * 10, player.y + 4) && !room.isPlatform(player.x + Math.sign(dx) * 10, player.y + 4);
+    if (player.grounded) press('jump', frame % 4 !== 0 && Math.abs(dx) > 40 && (edge || up > 20));
+    else press('jump', !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0 || Math.abs(dx) > 30);
+  }
+
   function fight(scene, boss) {
+    if (boss.coolers) return cool(scene, boss);
+    if (boss.onStage) return audit(scene, boss);
     if (boss.phase_) return dig(scene, boss);
     if (boss.cars) return board(scene, boss);
     if (boss.perform) return duel(scene, boss);

@@ -6,9 +6,11 @@
 import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
 import { CHASE_ROOMS } from './rooms/chase';
+import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { GLASS_ROOMS } from './rooms/glass';
 import { MIRROR_ROOMS } from './rooms/mirrors';
 import { RUIN_ROOMS } from './rooms/ruins';
+import { TOWER_ROOMS } from './rooms/tower';
 import { TOWN_ROOMS } from './rooms/town';
 import { TRENCH_ROOMS } from './rooms/trench';
 import { UNDERCITY_ROOMS } from './rooms/undercity';
@@ -32,6 +34,9 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'glass', name: 'biome.glass', color: 0x4a8a92, rooms: GLASS_ROOMS, sheet: 'glass' },
   { id: 'mirrors', name: 'biome.mirrors', color: 0xa8864a, rooms: MIRROR_ROOMS, sheet: 'glass' },
   { id: 'trench', name: 'biome.trench', color: 0x4a6a54, rooms: TRENCH_ROOMS, sheet: 'glass' },
+  { id: 'forge', name: 'biome.forge', color: 0x9a4a34, rooms: FURNACE_ROOMS, sheet: 'crisol' },
+  { id: 'chains', name: 'biome.chains', color: 0x5a6288, rooms: CHAIN_ROOMS, sheet: 'crisol' },
+  { id: 'tower', name: 'biome.tower', color: 0x6a4a7a, rooms: TOWER_ROOMS, sheet: 'crisol' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

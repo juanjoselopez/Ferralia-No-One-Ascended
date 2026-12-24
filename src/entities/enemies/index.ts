@@ -3,6 +3,7 @@ import type { EnemyKind } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
 import type { Enemy } from '../enemy';
 import { Diver, Rat, ShieldDrone, Tallyman } from './cogsend';
+import { Anvil, Bellows, Slag, Welder } from './forge';
 import { Roller, Scorpion, Vulture } from './glass';
 import { Helio, Mirrorer, Moth } from './mirrors';
 import { BrokenEcho, Sapper, Sentry } from './trench';
@@ -29,6 +30,10 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   sapper: (game, x, y) => new Sapper(game, x, y),
   sentry: (game, x, y) => new Sentry(game, x, y),
   broken: (game, x, y) => new BrokenEcho(game, x, y),
+  slag: (game, x, y) => new Slag(game, x, y),
+  bellows: (game, x, y) => new Bellows(game, x, y),
+  anvil: (game, x, y) => new Anvil(game, x, y),
+  welder: (game, x, y) => new Welder(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

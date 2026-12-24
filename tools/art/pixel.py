@@ -49,13 +49,14 @@ def cap(x1, y1, x2, y2, r1, r2=None):
 
 
 class Canvas:
-    def __init__(self, width: int, height: int):
-        self.w, self.h = width, height
+    def __init__(self, width: int, height: int, k: float = 1):
+        # `k` agranda las formas sin perder nitidez: el lienzo se da ya en su tamaño final.
+        self.w, self.h, self.k = width, height, k
         self.px = np.zeros((height, width, 4), np.uint8)
 
     def mask(self, shapes) -> np.ndarray:
-        s = SUPERSAMPLE
-        image = Image.new("L", (self.w * s, self.h * s))
+        image = Image.new("L", (self.w * SUPERSAMPLE, self.h * SUPERSAMPLE))
+        s = SUPERSAMPLE * self.k
         draw = ImageDraw.Draw(image)
         for shape in shapes:
             kind = shape[0]
@@ -100,7 +101,7 @@ class Canvas:
         return mask
 
     def dot(self, x, y, color, w=1, h=1):
-        x, y = int(round(x)), int(round(y))
+        x, y, w, h = (int(round(v * self.k)) for v in (x, y, w, h))
         self.px[max(y, 0):y + h, max(x, 0):x + w] = (*(rgb(color) if isinstance(color, str) else color), 255)
 
     def outline(self, color=OUTLINE):

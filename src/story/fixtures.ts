@@ -8,7 +8,11 @@ import { GEARS_PER_LIFE, state } from '../core/state';
 import type { LightDef, PickupDef, SparkDoorDef, TileStrip } from '../core/types';
 import { collectionEntry } from '../data/collection';
 import type { GameScene } from '../scenes/game';
+import { gainXp } from '../systems/progress';
 import { addGate, addNode, addPane } from './devices';
+
+/** Experiencia de un núcleo Hacedor, para cada arma. */
+const CORE_XP = 12;
 
 export function buildFixtures(game: GameScene): void {
   const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light, dark } = game.room.def;
@@ -107,7 +111,7 @@ function addPickup(game: GameScene, def: PickupDef): void {
   const x = def.x * TILE;
   const y = def.y * TILE;
   const entry = collectionEntry(def.id);
-  const image = game.add.image(x, y - 14, ATLAS, def.kind === 'gear' ? 'item/gear/0' : (entry?.frame ?? 'item/relic/0')).setDepth(DEPTH.item);
+  const image = game.add.image(x, y - 14, ATLAS, def.kind === 'gear' ? 'item/gear/0' : def.kind === 'core' ? 'item/core/0' : (entry?.frame ?? 'item/relic/0')).setDepth(DEPTH.item);
   const glow = game.fx.glow(x, y - 14, 0.5, true);
   game.tweens.add({ targets: image, y: y - 19, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   void game.until(() => Math.hypot(game.player.x - x, game.player.y - y) < 20).then(async () => {
@@ -117,7 +121,10 @@ function addPickup(game: GameScene, def: PickupDef): void {
     const { extraLife } = state.collect(def.id, def.kind);
     state.keep();
     game.eco?.celebrate();
-    if (def.kind === 'relic' && entry) {
+    if (def.kind === 'core') {
+      game.ui.notice('ui.found', 'item.core');
+      for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, CORE_XP);
+    } else if (def.kind === 'relic' && entry) {
       game.player.frozen = true;
       await game.ui.showRelic(entry.text);
       game.player.frozen = false;
@@ -165,7 +172,7 @@ function addVent(game: GameScene, column: number, floor: number, top: number): v
     if (player.frozen || player.dashing || Math.abs(player.x - x) > STEAM_HALF_PX || player.y > low + 4 || player.y < high - 12) return;
     // Cerca del borde superior la fuerza se apaga y Rook queda flotando.
     player.body.setVelocityY(player.y > high + 6 ? Math.min(player.body.velocity.y, -STEAM_RISE) : Math.min(player.body.velocity.y, 0) - 22);
-    player.airDashUsed = false;
+    player.airDashUsed = player.airJumpUsed = false;
   });
 }
 
@@ -181,7 +188,7 @@ function addDraft(game: GameScene, column: number, floor: number, top: number): 
     if (!player.gliding || player.frozen || player.dashing || Math.abs(player.x - x) > DRAFT_HALF_PX || player.y > low + 4) return;
     // Al llegar arriba, el aire se enfría y solo sostiene.
     player.body.setVelocityY(player.y > high + 8 ? -ROOK.draftRise : -18);
-    player.airDashUsed = false;
+    player.airDashUsed = player.airJumpUsed = false;
   });
 }
 
