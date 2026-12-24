@@ -505,7 +505,7 @@ export function installBot({ immortal, routes: ROUTES }) {
       if (boss.open) press('shoot', false);
       else {
         if (Math.sign(dx) !== player.facing) walk(Math.sign(dx));
-        return press('shoot', !(boss.charging && player.charge.held > 640));
+        return press('shoot', !(boss.charging && player.gauntlet.charge.held > 640));
       }
     }
     if (boss.phase_ === 3) {
