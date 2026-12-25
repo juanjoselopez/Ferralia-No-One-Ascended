@@ -191,7 +191,7 @@ const chain = async (xp) => {
     let frame = 0;
     const step = () => {
       input.touch('attack', frame % 16 < 6);
-      if (player.wrench.busy) poses.add(player.wrench.pose.split('/')[1]);
+      if (player.wrench.busy) poses.add(player.wrench.frame.split('/')[1]);
       if (++frame < 130) return;
       input.touch('attack', false);
       game.events.off('poststep', step);
