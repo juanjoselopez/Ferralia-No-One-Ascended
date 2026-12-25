@@ -106,12 +106,20 @@ export function installQuarry() {
 
     /** Salta hasta una repisa. */
     sube(it) {
-      const { player, room, walk, press, frame, dx, up, next } = it;
+      const { player, room, walk, press, frame, dx, up, next, route, follow } = it;
       if (player.grounded && Math.abs(dx) < 14 && Math.abs(up) < 5) return next();
+      // Cayó más de lo que alcanza un salto: retoma desde el paso de esa altura.
+      if (player.grounded && up > 104 && route) {
+        const back = route.slice(0, follow.step).findLastIndex(([, row]) => Math.abs(row * T - player.y) < 5);
+        if (back >= 0) return void Object.assign(follow, { step: back, waited: 0 });
+        // En una repisa que no está en la ruta: sigue por el paso más cercano que alcance de un salto.
+        const near = route.map(([column, row], i) => ({ i, off: Math.abs(column * T - player.x), rise: player.y - row * T })).filter(({ rise, i }) => i <= follow.step && rise > 8 && rise < 104).sort((a, b) => a.off - b.off)[0];
+        if (near && near.off < 200) return void Object.assign(follow, { step: near.i, waited: 0 });
+      }
       walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
       const edge = !room.isSolid(player.x + Math.sign(dx) * 10, player.y + 4) && !room.isPlatform(player.x + Math.sign(dx) * 10, player.y + 4);
       const wall = room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6);
-      if (player.grounded && up < -20 && room.isPlatform(player.x, player.y + 4)) return press('down', true), press('jump', frame % 10 < 5);
+      if (player.grounded && up < -20 && Math.abs(dx) < 40 && room.isPlatform(player.x, player.y + 4)) return press('down', true), press('jump', frame % 10 < 5);
       press('down', false);
       if (player.grounded) return press('jump', frame % 8 < 6 && ((up > 8 && Math.abs(dx) < 120) || edge || wall));
       press('jump', !player.airJumpUsed && player.body.velocity.y > -30 && up > -6 ? frame % 4 < 2 : player.body.velocity.y < 0);

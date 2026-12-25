@@ -61,7 +61,7 @@ const CASES = [
   ['core.branch', 'u_junction', 'right', [28, 20], [[28, 20], [14.6, 21], [13.2, 21, 'martillo', 'hard.junction', -1], [4.5, 21]], 'hammer'],
   ['gear.sump', 'u_junction', 'right', [44, 36], [[44, 36], [53, 36]], 'seal'],
   ['gear.webs.deep', 'u_webs', 'left', [40, 25], [[40, 25], [53, 25]], 'seal'],
-  ['gear.silt', 'u_pipes', 'right', [20, 25], [[20, 25], [4.5, 25]], 'seal'],
+  ['gear.pipes.deep', 'u_pipes', 'right', [20, 25], [[20, 25], [4.5, 25]], 'seal'],
   ['core.relay', 'g_relay', 'right', [72, 19], [[72, 19], [74, 19, 'refleja', 'mirror.relay', 1], [73, 15, 'sube'], [78, 11, 'sube'], [83, 11]], 'mirror'],
   ['core.control', 'g_control', 'left', [24, 19], [[24, 19], [26, 19, 'refleja', 'mirror.control', 1], [17.6, 14, 'sube'], [11, 9, 'sube'], [4, 9]], 'mirror'],
   ['gear.lake', 'li_lake', 'left', [55.5, 21], [[55.5, 21], [63.5, 20, 'sube'], [60.5, 14, 'sube']]],

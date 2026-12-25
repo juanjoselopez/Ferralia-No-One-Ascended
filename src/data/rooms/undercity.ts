@@ -112,7 +112,7 @@ const TUNNELS: RoomDef[] = [
       { frame: 'prop/barrel', x: 40, y: 21 }, { frame: 'prop/plank', x: 6, y: 21 },
     ],
     enemies: [['crawler', 74, 6.6], ['blob', 43, 21], ['crawler', 40, 6.6], ['meter', 5, 21]],
-    pickups: [{ kind: 'relic', id: 'relic.2', x: 47, y: 11 }, { kind: 'gear', id: 'gear.silt', x: 4.5, y: 25 }],
+    pickups: [{ kind: 'relic', id: 'relic.2', x: 47, y: 11 }, { kind: 'gear', id: 'gear.pipes.deep', x: 4.5, y: 25 }],
     hints: [{ x: 70, range: 6, text: 'hint.buoy' }],
     exits: [{ rect: [83, 17, 1, 4], to: 'u_nest', spawn: 'left' }, { rect: [0, 17, 1, 4], to: 'u_shrine', spawn: 'right' }],
     spawns: { right: [80.5, 21], left: [3, 21] },
