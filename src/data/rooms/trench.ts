@@ -95,7 +95,7 @@ const TUNNELS: RoomDef[] = [
     spawns: { right: [72.5, 19], left: [3, 19] },
   },
   {
-    theme: 'trench', backdrop: 'trench', music: 'boss', id: 'g_command', name: 'room.g_command', width: 40, height: 23, autosave: true, map: [11.5, 6, 2, 1],
+    theme: 'trench', backdrop: 'trench', music: 'trench', id: 'g_command', name: 'room.g_command', width: 40, height: 23, autosave: true, map: [11.5, 6, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19], [0, 0, 40, 3]],
     carve: [[39, 15, 1, 4]],
     props: [...row('innerdoor', 19, 3), ...row('ladder', 19, 33), ...row('ladder', 17, 33), ...row('ladder', 15, 33), ...row('ladder', 13, 33), ...row('drain', 12, 33)],
@@ -123,7 +123,7 @@ const WELL: RoomDef[] = [
     spawns: { left: [3, 24], right: [105, 24], beacon: [100, 24] },
   },
   {
-    theme: 'glass', backdrop: 'glass', music: 'boss', id: 'g_well', name: 'room.g_well', width: 40, height: 23, autosave: true, map: [37, 4, 2, 1],
+    theme: 'glass', backdrop: 'glass', music: 'glass', id: 'g_well', name: 'room.g_well', width: 40, height: 23, autosave: true, map: [37, 4, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19]],
     carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     platforms: [[11, 15, 6], [23, 15, 6]],

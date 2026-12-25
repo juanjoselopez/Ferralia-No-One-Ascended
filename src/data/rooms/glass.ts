@@ -160,7 +160,7 @@ export const GLASS_ROOMS: RoomDef[] = [
     spawns: { right: [95, 19], left: [3, 19] },
   },
   {
-    ...BASE, music: 'boss', id: 'g_pass', name: 'room.g_pass', width: 40, height: 23, autosave: true, map: [8, 2, 2, 1],
+    ...BASE, id: 'g_pass', name: 'room.g_pass', width: 40, height: 23, autosave: true, map: [8, 2, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19], [0, 0, 40, 4]],
     carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     exits: [{ rect: [39, 15, 1, 4], to: 'g_camp', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'g_shrine', spawn: 'right', requires: 'caravan.dead' }],

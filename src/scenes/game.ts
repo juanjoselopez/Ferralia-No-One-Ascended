@@ -36,7 +36,7 @@ import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
-import { Gloom, isDark } from '../systems/gloom';
+import { Gloom, shadeOf } from '../systems/gloom';
 import { Interactions } from '../systems/interactions';
 import { Lamp } from '../systems/lamp';
 import { Mines } from '../systems/mines';
@@ -173,7 +173,8 @@ export class GameScene extends Phaser.Scene {
     this.collide(this.player);
 
     if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
-    if (isDark(def)) this.gloom = new Gloom(this, def.dark === 'deep');
+    const shade = shadeOf(def);
+    if (shade) this.gloom = new Gloom(this, shade);
     this.lamp = new Lamp(this);
     this.gas = new Gas(this, def.gas ?? []);
     this.recall = new RecallField(this);

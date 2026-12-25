@@ -157,7 +157,7 @@ const core: Story = (game) => {
       if (game.once('C6-awoken-half')) void game.talk('C6-awoken-half').then(() => game.ui.hint('hint.awoken2', 9000));
       else game.ui.hint('hint.awoken2', 9000);
     };
-    await bossFight(game, { boss, flag: 'awoken.beaten', subtitle: 'boss.awoken.sub', intro: 'C6-awoken', hint: 'hint.awoken', xp: BOSS_XP.minor, after: 'none' });
+    await bossFight(game, { boss, flag: 'awoken.beaten', music: 'dread', subtitle: 'boss.awoken.sub', intro: 'C6-awoken', hint: 'hint.awoken', xp: BOSS_XP.minor, after: 'none' });
     const { player } = game;
     player.frozen = true;
     game.locked = true;

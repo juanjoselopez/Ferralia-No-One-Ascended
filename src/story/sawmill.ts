@@ -12,20 +12,42 @@ import type { Story } from './index';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
 
+/** Columna y fila del alféizar por donde entra Miri. */
+const WINDOW = { x: 46.6, y: 7.4 } as const;
+
+/** Miri entra por la ventana de la oficina. Se la ve llegar, asomarse y entrar. */
 const gate: Story = (game) => {
   sawdust(game);
+  const frame = game.add.image(WINDOW.x * TILE, WINDOW.y * TILE, ATLAS, 'prop/openwindow').setOrigin(0.5, 1).setDepth(DEPTH.tiles + 2);
+  const glow = game.fx.glow(frame.x, frame.y - 22, 1.1);
   if (state.has('C4-mill')) return;
   game.when(30, () => void (async () => {
-    const { miri } = game;
-    if (miri) await miri.runTo(game.player.x + 34);
+    const { miri, player } = game;
+    player.frozen = true;
+    if (miri) await miri.runTo(player.x + 34);
     miri?.face(-1);
     await game.talk('C4-mill');
     state.set('C4-mill');
     state.keep();
     if (!miri) return;
-    await miri.leapTo(miri.x + 150, 9 * TILE, 900);
+    player.frozen = true;
+    miri.face(1);
+    await game.wait(260);
+    await miri.leapTo(frame.x, frame.y - 4, 1250);
+    // Se da vuelta un momento, para que quede claro adónde fue.
+    miri.mode = 'stay';
+    miri.body.setEnable(false);
+    miri.face(-1);
+    miri.setDepth(DEPTH.tiles + 3).anims.play('miri/idle', true);
+    await game.wait(650);
+    miri.face(1);
+    await new Promise<void>((resolve) => {
+      game.tweens.add({ targets: miri, alpha: 0, scale: 0.82, duration: 380, onComplete: () => resolve() });
+    });
     miri.destroy();
     delete game.miri;
+    game.tweens.add({ targets: glow, alpha: 0.7, duration: 160, yoyo: true });
+    player.frozen = false;
   })());
 };
 
@@ -99,6 +121,20 @@ function hangDecks(game: GameScene): Decks {
     }
   });
   return {
+    restore: () => {
+      const { player } = game;
+      for (const plank of planks) {
+        const { image, x } = plank;
+        plank.clock = 0;
+        image.body.enable = true;
+        const carries = Math.abs(player.x - x) < (DECK.width / 2) * TILE + 10 && player.y > y + 2;
+        // Si Rook iba cayendo, la plataforma lo trae de vuelta.
+        if (carries) image.setY(Math.min(y + 260, Math.max(image.y, player.y)));
+        game.tweens.add({ targets: image, x, y, duration: Math.max(200, (image.y - y) * 3.4), ease: 'Sine.out', onUpdate: () => {
+          if (carries) player.body.reset(player.x, image.y);
+        } });
+      }
+    },
     cut: (at) => {
       const plank = over(at);
       if (!plank || plank.clock) return false;
@@ -120,17 +156,25 @@ const cutting: Story = (game) => {
     await bossFight(game, { boss, flag: 'hackett.dead', subtitle: 'boss.hackett.sub', intro: 'C4-hackett', hint: 'hint.hackett', xp: BOSS_XP.minor, after: 'mill' });
     const { player } = game;
     player.frozen = true;
-    // La charla ocurre en el borde firme de la izquierda.
-    await game.ui.closeCurtain('fade');
-    player.body.reset(4.6 * TILE, DECK.row * TILE);
-    player.face(-1);
-    const hackett = game.things.addPerson('hackett', 2.6, DECK.row);
-    const miri = game.things.addPerson('miri', 6.6, DECK.row, true);
-    game.ui.openCurtain('fade');
-    await game.wait(900);
+    game.locked = true;
+    // La charla ocurre donde terminó la pelea: las plataformas vuelven y nadie cambia de lugar.
+    decks.restore();
+    const at = Math.min(31, Math.max(9, boss.x / TILE));
+    const side = player.x < at * TILE ? -1 : 1;
+    const hackett = game.things.addPerson('hackett', at, DECK.row, side < 0);
+    hackett.play('hackett/tired');
+    game.fx.puff(hackett.x, hackett.y - 6, 1.4);
+    await game.wait(1100);
+    await player.walkTo((at + side * 3.6) * TILE);
+    player.face(-side);
+    const miri = game.things.addPerson('miri', side < 0 ? -1 : 0, DECK.row).play('miri/run');
+    const near = (at + side * (side < 0 ? 5.9 : 1.9)) * TILE;
+    game.tweens.add({ targets: miri, x: side < 0 ? near : (at - 2.6) * TILE, duration: 1900, delay: 500, onComplete: () => miri.play('miri/idle') });
+    await game.wait(700);
     await game.talk('C4-hackett-end');
     await teach(game, 'hook');
     state.keep();
+    game.locked = false;
     game.ui.hint('hint.hook', 12_000);
     game.tweens.add({ targets: [hackett, miri], alpha: 0, delay: 4000, duration: 900, onComplete: () => [hackett, miri].forEach((person) => person.destroy()) });
   })();

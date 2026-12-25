@@ -19,7 +19,10 @@ export function buildAirworks(game: GameScene): void {
 
 const HANGER = { ms: 4200, goMs: 900, ropePx: 150 } as const;
 
-/** Bandeja de secado: el soplido la lleva hasta el otro extremo; a los segundos vuelve. */
+/** El molinete dice que esto se mueve con viento: gira solo un poco, y a toda marcha cuando le soplan. */
+const PINWHEEL = { idle: 0.12, blown: 1.6, calm: 0.0009 } as const;
+
+/** Bandeja de secado: va hacia donde sopla Rook. Llega hasta el otro extremo y a los segundos vuelve. */
 function addHanger(game: GameScene, { x, y, push, ms = HANGER.ms }: HangerDef): void {
   const [home, far] = [x * TILE, (x + push) * TILE];
   const pan = game.physics.add.image(home, y * TILE, ATLAS, 'prop/tray').setOrigin(0.5, 0).setDepth(DEPTH.prop + 4);
@@ -28,11 +31,16 @@ function addHanger(game: GameScene, { x, y, push, ms = HANGER.ms }: HangerDef): 
   game.rafts.push(pan);
   game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= -1);
   const rope = game.add.graphics().setDepth(DEPTH.prop + 1);
+  const pinwheel = game.add.sprite(home, y * TILE, ATLAS, 'prop/pinwheel/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3).play('prop/pinwheel');
   let away = 0;
+  let spin: number = PINWHEEL.idle;
   const conductor = { x: home, y: y * TILE, ready: () => state.can('wind'), energize: () => {
-    away = ms;
+    const { facing } = game.player;
+    // A favor la empuja; en contra la trae de vuelta.
+    away = facing === Math.sign(push) ? ms : 0;
+    spin = PINWHEEL.blown;
     audio.sfx('gust');
-    game.fx.gust(pan.x, pan.y, Math.sign(push));
+    game.fx.gust(pan.x, pan.y, facing);
   } };
   game.eco?.conductors.push(conductor);
   listen(game, 'update', () => {
@@ -41,6 +49,8 @@ function addHanger(game: GameScene, { x, y, push, ms = HANGER.ms }: HangerDef): 
     const gap = goal - pan.x;
     pan.setVelocityX(game.player.frozen ? 0 : Math.sign(gap) * Math.min(Math.abs(far - home) / (HANGER.goMs / 1000), Math.abs(gap) * 6));
     [conductor.x, conductor.y] = [pan.x, pan.y];
+    spin = Math.max(PINWHEEL.idle, spin - game.game.loop.delta * PINWHEEL.calm);
+    pinwheel.setPosition(pan.x - pan.width / 2 + 7, pan.y + 1).anims.timeScale = spin;
     // Mientras vuelve, tiembla en el último segundo.
     const tremble = away > 0 && away < 1000 ? (Math.floor(away / 60) % 2) * 2 - 1 : 0;
     rope.clear();

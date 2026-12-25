@@ -4,6 +4,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from arsenal import arsenal_frames
 from creatures import creature_frames
 from emotes import emote_frames
 from faces import portrait_frames
@@ -38,7 +39,7 @@ def all_frames(style: str) -> dict:
     Canvas.style = style
     return {**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(),
             **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames(),
-            **interface_frames(), **timber_frames(), **grove_frames(), **refinery_frames(), **quarry_frames()}
+            **interface_frames(), **timber_frames(), **grove_frames(), **refinery_frames(), **quarry_frames(), **arsenal_frames()}
 
 
 def union(a: tuple, b: tuple) -> tuple:

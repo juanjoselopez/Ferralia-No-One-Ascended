@@ -104,7 +104,7 @@ const dome: Story = (game) => {
     for (let i = 0; i < 4; i++) game.fx.puff((16 + i * 2.6) * TILE, 8 * TILE, 1.4);
   };
   void (async () => {
-    await bossFight(game, { boss, flag: 'cardo.dead', subtitle: stage === 1 ? 'boss.cardo.sub' : stage === 2 ? 'boss.cardo2.sub' : 'boss.cardo3.sub', intro: 'C4-cardo', hint: stage === 1 ? 'hint.cardo' : stage === 2 ? 'hint.cardo2' : 'hint.cardo3', xp: BOSS_XP.major, quiet: true, after: 'none' });
+    await bossFight(game, { boss, flag: 'cardo.dead', music: 'boss', subtitle: stage === 1 ? 'boss.cardo.sub' : stage === 2 ? 'boss.cardo2.sub' : 'boss.cardo3.sub', intro: 'C4-cardo', hint: stage === 1 ? 'hint.cardo' : stage === 2 ? 'hint.cardo2' : 'hint.cardo3', xp: BOSS_XP.major, quiet: true, after: 'none' });
     player.frozen = true;
     game.locked = true;
     glass.setFrame('prop/dome/2');

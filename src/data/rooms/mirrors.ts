@@ -79,7 +79,7 @@ export const MIRROR_ROOMS: RoomDef[] = [
     spawns: { left: [3, 19], right: [63, 19], beacon: [9, 19] },
   },
   {
-    ...BASE, music: 'boss', id: 'g_lens', name: 'room.g_lens', width: 40, height: 23, autosave: true, map: [43, 1, 1.5, 1],
+    ...BASE, id: 'g_lens', name: 'room.g_lens', width: 40, height: 23, autosave: true, map: [43, 1, 1.5, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19], [0, 0, 40, 3]],
     carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     exits: [{ rect: [0, 15, 1, 4], to: 'g_control', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'g_focus', spawn: 'left', requires: 'master.dead' }],

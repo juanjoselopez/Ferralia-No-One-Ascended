@@ -14,7 +14,7 @@ export function nightPlan(game: GameScene): boolean {
   void game.wait(900).then(async () => {
     ui.letterbox(true);
     audio.music('miri');
-    player.body.reset(43 * TILE, 19 * TILE);
+    await player.walkTo(43 * TILE);
     player.face(1);
     await ui.talk('C5-01');
     state.set('C5-01');

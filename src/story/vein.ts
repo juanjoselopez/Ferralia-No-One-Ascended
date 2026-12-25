@@ -56,7 +56,7 @@ const office: Story = (game) => {
       game.ui.hint(next === 2 ? 'hint.basalto2' : 'hint.basalto3', 9000);
       boss.resume();
     })();
-    await bossFight(game, { boss, flag: 'basalto.beaten', subtitle: 'boss.basalto.sub', intro: 'C6-basalto', hint: 'hint.basalto', xp: BOSS_XP.major, quiet: true, after: 'none' });
+    await bossFight(game, { boss, flag: 'basalto.beaten', music: 'boss', subtitle: 'boss.basalto.sub', intro: 'C6-basalto', hint: 'hint.basalto', xp: BOSS_XP.major, quiet: true, after: 'none' });
     await warn(game);
   })();
 };
@@ -101,7 +101,7 @@ async function warn(game: GameScene): Promise<void> {
   await game.wait(420);
   boss.play('basalto/run').setFlipX(true);
   const safe = 15.4 * TILE;
-  if (player.x > safe - 3 * TILE) player.body.reset(11 * TILE, y);
+  if (player.x > safe - 3 * TILE) void player.walkTo(11 * TILE);
   game.tweens.add({ targets: boss, x: safe, duration: 620 });
   await game.wait(520);
   await new Promise<void>((resolve) => {

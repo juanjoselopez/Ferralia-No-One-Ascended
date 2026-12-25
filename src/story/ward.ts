@@ -15,11 +15,11 @@ import { dropGate } from './devices';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
 
-const empty = (): boolean => state.has('leak.dead');
+/** El Goteo ya no está: las escenas de la primera visita no se repiten, pero la oscuridad y las sombras siguen. */
+const calmed = (): boolean => state.has('leak.dead');
 
 /** Gotas, metal que se acomoda y alguien que respira: nunca del mismo lado dos veces seguidas. */
 function unease(game: GameScene): void {
-  if (empty()) return audio.music('chamber');
   let wait = 2600;
   let side = 1;
   listen(game, 'update', () => {
@@ -35,7 +35,7 @@ function unease(game: GameScene): void {
 const door: Story = (game) => {
   unease(game);
   if (!state.can('lamp')) return turnBack(game);
-  if (empty() || state.has('C5-07-gone')) return;
+  if (calmed() || state.has('C5-07-gone')) return;
   if (!state.has('C5-07')) void game.wait(900).then(async () => {
     state.set('C5-07');
     game.player.frozen = true;
@@ -80,7 +80,7 @@ function watcher(game: GameScene): void {
 
 const lockers: Story = (game) => {
   unease(game);
-  if (!empty()) talkOnce(game, 13, 'C5-lockers');
+  if (!calmed()) talkOnce(game, 13, 'C5-lockers');
 };
 
 const FOLLOW = { behindPx: 200, checkMs: 900 } as const;
@@ -88,7 +88,7 @@ const FOLLOW = { behindPx: 200, checkMs: 900 } as const;
 /** Las lámparas que quedan atrás se apagan de a una. */
 const corridor: Story = (game) => {
   unease(game);
-  if (empty()) return;
+  if (calmed()) return;
   talkOnce(game, 19, 'C5-corridor');
   let wait = 0;
   listen(game, 'update', () => {
@@ -107,7 +107,7 @@ const corridor: Story = (game) => {
 /** La primera que toma cuerpo no se puede evitar: algo tapa la lente en el peor momento. */
 const showers: Story = (game) => {
   unease(game);
-  if (empty() || state.has('C5-showers-end')) return;
+  if (calmed() || state.has('C5-showers-end')) return;
   game.when(31, () => void (async () => {
     const { player, lamp } = game;
     const gates = [21, 45].map((column) => dropGate(game, column, 19));
@@ -140,7 +140,10 @@ const lit: Story = (game) => {
     await game.wait(500);
     ines.setFlipX(true);
     await ui.talk('C5-08');
+    // Eco baja la luz para no encandilar a Inés, y la recupera al salir.
+    const shone = game.lamp.on;
     game.lamp.set(false);
+    if (shone) game.events.once('shutdown', () => game.lamp.set(true));
     state.set('C5-08');
     state.healFully();
     state.save({ room: 'a_lit', spawn: 'beacon' });
@@ -153,7 +156,7 @@ const lit: Story = (game) => {
 
 const mess: Story = (game) => {
   unease(game);
-  if (!empty()) talkOnce(game, 26, 'C5-mess');
+  if (!calmed()) talkOnce(game, 26, 'C5-mess');
 };
 
 const THIEF = { from: 14, until: 66 } as const;
@@ -161,7 +164,7 @@ const THIEF = { from: 14, until: 66 } as const;
 /** Un Farolero se queda con la luz y va adelante: la bolsa brilla, y es la única guía. */
 const engine: Story = (game) => {
   unease(game);
-  if (empty() || state.has('C5-engine-done')) return;
+  if (calmed() || state.has('C5-engine-done')) return;
   game.when(THIEF.from, () => {
     game.lamp.set(true);
     const thief = game.spawn('lamper', THIEF.from + 4, 11) as Lamper;
@@ -177,8 +180,8 @@ const engine: Story = (game) => {
 };
 
 const back: Story = (game) => {
-  if (empty()) return audio.music('chamber');
   audio.music('none');
+  if (calmed()) return;
   talkOnce(game, 41, 'C5-back');
 };
 
@@ -202,7 +205,7 @@ const bottom: Story = (game) => {
       game.ui.hint('hint.leak2', 9000);
       boss.resume();
     })();
-    await bossFight(game, { boss, flag: 'leak.dead', subtitle: 'boss.leak.sub', intro: 'C5-leak', hint: 'hint.leak', xp: BOSS_XP.minor, quiet: true, after: 'none' });
+    await bossFight(game, { boss, flag: 'leak.dead', music: 'dread', subtitle: 'boss.leak.sub', intro: 'C5-leak', hint: 'hint.leak', xp: BOSS_XP.minor, quiet: true, after: 'none' });
     const { player, gloom, lamp } = game;
     player.frozen = true;
     lamp.covered = false;
@@ -210,7 +213,8 @@ const bottom: Story = (game) => {
     game.tweens.add({ targets: puddle, scaleX: 1.6, alpha: 0.5, duration: 3000 });
     await game.wait(900);
     audio.sfx('gate');
-    if (gloom) game.tweens.add({ targets: gloom, level: 0, duration: 1800 });
+    // Las lámparas vuelven a dar algo de luz; el ala, no.
+    gloom?.lights.push({ x: 20 * TILE, y: 17 * TILE, r: 90, on: true, strength: 0.7 });
     audio.music('chamber');
     await game.wait(1500);
     await game.talk('C5-leak-end');

@@ -1,7 +1,7 @@
 /** Oído Nueve, capítulo 6.2: una estación hecha para escuchar a quienes cavaban del otro lado. */
 import type { PropDef, RoomDef } from '../../core/types';
 
-const POST = { theme: 'listen', backdrop: 'listen', music: 'listen', quiet: true } as const;
+const POST = { theme: 'listen', backdrop: 'listen', music: 'listen', quiet: true, dark: true } as const;
 
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
 

@@ -3,7 +3,7 @@ import type { TextKey } from '../i18n';
 export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer';
 export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein';
 export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'none';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
@@ -402,9 +402,7 @@ export interface RoomDef {
   turbines?: readonly TriggerDef[];
   ropes?: readonly TriggerDef[];
   /** Solo se ve cerca de Rook. Con `deep` no se ve casi nada sin el Foco. */
-  dark?: boolean | 'deep';
-  /** Deja de ser oscura tras este suceso. */
-  bright?: string;
+  dark?: boolean | 'dim' | 'deep';
   /** Lo que hay en `mud` es petróleo. */
   tar?: boolean;
   pumps?: readonly PumpDef[];

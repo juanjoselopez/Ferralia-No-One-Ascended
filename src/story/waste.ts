@@ -256,7 +256,7 @@ export function readPlate(game: GameScene): boolean {
   void game.wait(700).then(async () => {
     const { player, ui } = game;
     player.frozen = true;
-    player.body.reset(43.5 * TILE, 19 * TILE);
+    await player.walkTo(43.5 * TILE);
     player.face(1);
     ui.letterbox(true);
     await ui.talk('C2-05');

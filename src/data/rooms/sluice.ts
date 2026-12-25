@@ -83,7 +83,7 @@ export const SLUICE_ROOMS: RoomDef[] = [
     spawns: { left: [3, 50], right: [56.5, 12] },
   },
   {
-    ...SLUICE, id: 'c_basin', name: 'room.c_basin', music: 'boss', width: 40, height: 23, autosave: true, map: [40.5, 1, 1.5, 1],
+    ...SLUICE, id: 'c_basin', name: 'room.c_basin', width: 40, height: 23, autosave: true, map: [40.5, 1, 1.5, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19]], carve: [[0, 15, 1, 4], [39, 15, 1, 4], [10, 19, 20, 3]],
     water: [{ x: 1, w: 9, level: 19 }, { x: 10, w: 20, level: 19 }, { x: 30, w: 9, level: 19 }],
     props: [...back('bigwheel', 16, 20)],
@@ -148,7 +148,7 @@ export const CREST_ROOMS: RoomDef[] = [
   },
   {
     // El salón: agua hasta donde haga falta, y tres ruedas para la última parte.
-    ...CREST, id: 'h_hall', name: 'room.h_hall', music: 'boss', width: 40, height: 23, autosave: true, map: [51, 0, 2, 1],
+    ...CREST, id: 'h_hall', name: 'room.h_hall', width: 40, height: 23, autosave: true, map: [51, 0, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19]], carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     water: [{ x: 1, w: 38, level: 19 }],
     platforms: [[3, 12, 5], [32, 12, 5], [17, 8, 6]],

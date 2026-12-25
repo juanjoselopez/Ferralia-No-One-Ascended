@@ -78,7 +78,14 @@ export class Eco extends Phaser.GameObjects.Sprite {
     if (ui.talking) return 'wonder';
     if (player.frozen) return null;
     if (combat.fighting) this.tension = CALM_DOWN_MS;
-    return this.tension > 0 ? 'angry' : 'happy';
+    if (this.tension > 0) return 'angry';
+    return this.uneasy ? 'fear' : 'happy';
+  }
+
+  /** Está donde casi no se ve. La penumbra común no le molesta. */
+  private get uneasy(): boolean {
+    const { gloom, lamp } = this.game;
+    return Boolean(gloom && gloom.level > 0.5 && (gloom.shade === 'deep' || (gloom.shade === 'dim' && !lamp.shining)));
   }
 
   /** Se preocupa si Rook queda con poca vida y celebra al terminar una pelea de verdad. */
@@ -100,7 +107,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
 
   /** Algo lo asustó. */
   fret(): void {
-    this.emotes.react('worry');
+    this.emotes.react(this.uneasy ? 'fear' : 'worry');
   }
 
   spark(): void {

@@ -19,7 +19,7 @@ export const RUIN_ROOMS: RoomDef[] = [
     exits: [
       { rect: [0, 15, 1, 4], to: 'watch', spawn: 'right', requires: 'garm.dead' }, { rect: [39, 15, 1, 4], to: 'abyss', spawn: 'left', requires: 'garm.dead' },
       { rect: [19, 16, 2, 3], to: 'chamber', spawn: 'fall', door: true, by: 'down', requires: 'garm.dead' },
-      { rect: [28, 16, 2, 3], to: 'p_halt', spawn: 'train', door: true, requires: 'C5-02', until: 'C5-10' },
+      { rect: [28, 16, 2, 3], to: 'p_halt', spawn: 'train', door: true, requires: 'C5-03', until: 'C5-10' },
     ],
     spawns: { left: [4, 19], right: [36.5, 19], hatch: [23, 19], train: [29, 19] },
   },

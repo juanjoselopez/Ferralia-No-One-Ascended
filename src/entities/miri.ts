@@ -208,7 +208,15 @@ export class Miri extends Actor {
     const level = support - rook.safe.y;
     const useful = support < room.heightPx && support - this.y < DROP_PX && level < 24 && level > -LEVEL_PX;
     // Bajarse lejos de Rook, aunque sea a la misma altura, puede ser quedar del otro lado de un muro.
-    if (this.flight > MIN_FLIGHT_MS && useful && left < NEAR_PX && !room.isSolid(this.x, this.y - 8)) this.stopFlight();
+    const together = this.path.length > 0 || this.clearTo(goal);
+    if (this.flight > MIN_FLIGHT_MS && useful && together && left < NEAR_PX && !room.isSolid(this.x, this.y - 8)) this.stopFlight();
+  }
+
+  /** No hay un muro entre ella y ese punto. */
+  private clearTo({ x, y }: Point): boolean {
+    const steps = Math.ceil(Math.hypot(x - this.x, y - this.y) / 8);
+    for (let i = 1; i < steps; i++) if (this.game.room.isSolid(this.x + ((x - this.x) * i) / steps, this.y - 16 + ((y - this.y) * i) / steps)) return false;
+    return true;
   }
 
   private land(y: number): void {

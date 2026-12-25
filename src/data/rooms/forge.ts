@@ -104,7 +104,7 @@ const FURNACES: RoomDef[] = [
     spawns: { left: [3, 50], right: [36.5, 12] },
   },
   {
-    ...FORGE, id: 'f_pit', name: 'room.f_pit', music: 'boss', width: 40, height: 23, autosave: true, map: [22, 4, 2, 1],
+    ...FORGE, id: 'f_pit', name: 'room.f_pit', width: 40, height: 23, autosave: true, map: [22, 4, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19], [0, 0, 40, 2]],
     carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     platforms: [[13, 15, 4], [24, 15, 4]],
@@ -172,7 +172,7 @@ const CHAINS: RoomDef[] = [
     spawns: { left: [3, 54], right: [36.5, 16] },
   },
   {
-    ...FORGE, id: 'f_bridge', name: 'room.f_bridge', music: 'boss', width: 40, height: 23, autosave: true, map: [39.5, 3, 2, 1],
+    ...FORGE, id: 'f_bridge', name: 'room.f_bridge', width: 40, height: 23, autosave: true, map: [39.5, 3, 2, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19]],
     carve: [[0, 15, 1, 4]],
     platforms: [[8, 15, 4], [28, 15, 4]],

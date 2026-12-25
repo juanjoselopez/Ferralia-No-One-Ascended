@@ -98,7 +98,8 @@ export const STUMP_ROOMS: RoomDef[] = [
   },
   {
     ...FIELD, id: 'l_camp', name: 'room.l_camp', width: 92, height: 23, map: [17.5, 4, 3, 1],
-    solids: [[0, 19, 92, 4], [0, 0, 1, 15], [91, 0, 1, 15]],
+    // La empalizada sigue hasta arriba: así las compuertas de la emboscada cierran de verdad.
+    solids: [[0, 19, 92, 4], [0, 0, 1, 15], [91, 0, 1, 15], [54, 0, 1, 15], [86, 0, 1, 15]],
     platforms: [[42, 11, 7]],
     props: [...row('hut/1', 19, 12), ...row('hut/0', 19, 32), ...row('mailbag', 19, 27.5, 37.6), ...row('clothesline', 14.5, 22), ...row('sawbench', 19, 52), ...row('axestump', 19, 60), ...row('logpile', 19, 74), ...row('cookpot', 19, 44), ...row('stump/0', 19, 82), ...row('leaves', 19, 66)],
     enemies: [['saw', 45, 11]],

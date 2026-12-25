@@ -12,16 +12,26 @@ export interface Light {
   y: number;
   r: number;
   on: boolean;
+  /** Cuánto abre el velo: 1 del todo. Un cristal dormido apenas se adivina. */
+  strength?: number;
 }
 
 /** El velo se pinta a la mitad de tamaño: la luz es suave y no hace falta más. */
 const SCALE = 2;
 const KEY = 'gloom';
 /** Qué tan negro se pone, y el claro que siempre hay alrededor de Rook. */
-const VEIL = { half: { dark: 0.66, near: 88, far: 312 }, deep: { dark: 0.955, near: 16, far: 74 }, soft: { dark: 0.84, near: 40, far: 150 } } as const;
+const VEIL = { half: { dark: 0.66, near: 88, far: 312 }, dim: { dark: 0.84, near: 44, far: 176 }, deep: { dark: 0.955, near: 16, far: 74 }, soft: { dark: 0.84, near: 40, far: 150 } } as const;
+/** Cuánto se abre el velo alrededor de Rook. */
+const HALO: Record<Shade, number> = { half: 1, dim: 0.9, deep: 0.72 };
 const INK = '7,8,18';
+/** Penumbra, cueva en la que casi no se ve, y oscuridad total. */
+export type Shade = 'half' | 'dim' | 'deep';
 
-export const isDark = ({ dark, bright }: RoomDef): boolean => Boolean(dark) && !(bright && state.has(bright));
+/** Qué tan oscura es la sala, o nada si tiene luz. */
+export function shadeOf({ dark }: RoomDef): Shade | undefined {
+  if (!dark) return undefined;
+  return dark === true ? 'half' : dark;
+}
 
 export class Gloom {
   readonly lights: Light[] = [];
@@ -31,7 +41,7 @@ export class Gloom {
   private readonly context: CanvasRenderingContext2D;
   private readonly texture: Phaser.Textures.CanvasTexture;
 
-  constructor(private readonly game: GameScene, private readonly deep: boolean) {
+  constructor(private readonly game: GameScene, readonly shade: Shade) {
     const { textures } = game;
     const canvas = textures.exists(KEY) ? (textures.get(KEY) as Phaser.Textures.CanvasTexture) : textures.createCanvas(KEY, VIEW_W / SCALE, VIEW_H / SCALE);
     if (!canvas) throw new Error('No se pudo crear la penumbra');
@@ -46,9 +56,9 @@ export class Gloom {
     this.flashes.push({ x, y, r, left: ms, ms });
   }
 
-  /** Una luz fija alcanza este punto. */
+  /** Una luz fija alcanza este punto. Un brillo débil no cuenta. */
   lit(x: number, y: number): boolean {
-    return this.lights.some((light) => light.on && Math.hypot(light.x - x, light.y - y) < light.r * 0.82);
+    return this.lights.some((light) => light.on && (light.strength ?? 1) > 0.6 && Math.hypot(light.x - x, light.y - y) < light.r * 0.82);
   }
 
   private hole(x: number, y: number, near: number, far: number, strength = 1): void {
@@ -88,16 +98,16 @@ export class Gloom {
 
   private draw(): void {
     const { context, game } = this;
-    const { dark, near, far } = this.deep ? (settings.soft ? VEIL.soft : VEIL.deep) : VEIL.half;
+    const { dark, near, far } = VEIL[this.shade === 'deep' && settings.soft ? 'soft' : this.shade];
     const dt = game.game.loop.delta;
     context.globalCompositeOperation = 'source-over';
     context.clearRect(0, 0, VIEW_W, VIEW_H);
     context.fillStyle = `rgba(${INK},${dark * this.level})`;
     context.fillRect(0, 0, VIEW_W, VIEW_H);
     context.globalCompositeOperation = 'destination-out';
-    this.hole(game.player.x, game.player.y - 22, near, far, this.deep ? 0.72 : 1);
+    this.hole(game.player.x, game.player.y - 22, near, far, HALO[this.shade]);
     this.beam();
-    for (const { x, y, r, on } of this.lights) if (on) this.hole(x, y, r * 0.2, r + Math.sin(game.time.now / 90 + x) * 2, 0.95);
+    for (const { x, y, r, on, strength = 0.95 } of this.lights) if (on) this.hole(x, y, r * 0.2, r + Math.sin(game.time.now / 90 + x) * 2, strength);
     if (state.skill('tracer')) for (const shot of game.combat.tracers) this.hole(shot.x, shot.y, 6, 62, 0.8);
     this.flashes = this.flashes.filter((flash) => {
       this.hole(flash.x, flash.y, flash.r * 0.3, flash.r, Math.max(0, flash.left / flash.ms));

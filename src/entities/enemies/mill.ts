@@ -25,7 +25,9 @@ export class LooseSaw extends Enemy {
   }
 
   private solid(dx: number, dy: number): boolean {
-    return this.game.room.isSolid(this.x + dx, this.y + dy);
+    // También muerde una plataforma delgada: si no la siente, gira loca en el mismo lugar.
+    const { room } = this.game;
+    return room.isSolid(this.x + dx, this.y + dy) || room.isPlatform(this.x + dx, this.y + dy);
   }
 
   protected act(dt: number): void {

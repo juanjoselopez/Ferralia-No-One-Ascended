@@ -186,6 +186,10 @@ export const grove = {
     'C4-relic.1': '«Vivero municipal. Se regalan árboles. Uno por familia. Quedan muchos.»',
     'C4-relic.2': '«Reunión de vecinos: se aprueba talar la plaza para ampliar el refugio. Un voto en contra.»',
     'C4-relic.3': '«Para quien encuentre esto: el roble grande es bueno para trepar. Me llamo Ada y tengo ocho.»',
+    'C4-miri-grave-2.1': 'Todavía necesito un poco más de tiempo.',
+    'C4-miri-grave-2.2': 'Le estoy contando cosas. Voy por los nueve años.',
+    'C4-miri-grave-3.1': 'Voy por los diez. Fue un año largo.',
+    'C4-miri-grave-3.2': 'Sigue tú. Yo te alcanzo.',
   },
   en: {
     'C4-edge.1': 'Rook.',
@@ -373,5 +377,9 @@ export const grove = {
     'C4-relic.1': '"City nursery. Free trees. One per family. Plenty left."',
     'C4-relic.2': '"Neighbors\' meeting: motion passed to clear the square and expand the shelter. One vote against."',
     'C4-relic.3': '"To whoever finds this: the big oak is good for climbing. My name is Ada and I\'m eight."',
+    'C4-miri-grave-2.1': 'I still need a little more time.',
+    'C4-miri-grave-2.2': 'I\'m telling her things. I\'m up to when I was nine.',
+    'C4-miri-grave-3.1': 'I\'m up to ten. It was a long year.',
+    'C4-miri-grave-3.2': 'You go on. I\'ll catch up.',
   },
 } as const;

@@ -1,14 +1,14 @@
 /** La Geoda, capítulo 6.1: la luz se vuelve sonido y el sonido, luz. */
 import type { PropDef, RoomDef } from '../../core/types';
 
-const GEODE = { theme: 'geode', backdrop: 'geode', music: 'geode', quiet: true } as const;
+const GEODE = { theme: 'geode', backdrop: 'geode', music: 'geode', quiet: true, dark: 'dim' } as const;
 
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
 
 export const GEODE_ROOMS: RoomDef[] = [
   {
     // Después de horas callando, aquí conviene hacer ruido.
-    ...GEODE, id: 'i_crack', name: 'room.i_crack', width: 80, height: 23, map: [1, 1, 3, 1], dark: true,
+    ...GEODE, id: 'i_crack', name: 'room.i_crack', width: 80, height: 23, map: [1, 1, 3, 1],
     solids: [[0, 19, 80, 4], [0, 0, 80, 5], [0, 5, 1, 10], [79, 5, 1, 10]], carve: [[46, 19, 8, 4]],
     spikes: [[46, 22, 8]],
     chimes: [[21, 19], [33, 5], [43, 19], [57, 19], [68, 5]],
@@ -74,7 +74,7 @@ export const GEODE_ROOMS: RoomDef[] = [
   },
   {
     // Bajada entre agujas. Los colgantes se confunden con cualquier cosa.
-    ...GEODE, id: 'i_well', name: 'room.i_well', width: 48, height: 66, map: [18, 1, 2, 3], dark: true,
+    ...GEODE, id: 'i_well', name: 'room.i_well', width: 48, height: 66, map: [18, 1, 2, 3],
     solids: [[0, 12, 20, 2], [30, 22, 18, 2], [0, 32, 20, 2], [30, 43, 18, 2], [0, 53, 18, 2], [0, 62, 48, 4], [0, 0, 1, 8], [0, 12, 1, 54], [47, 0, 1, 58], [0, 0, 48, 3]],
     platforms: [[22, 16, 4], [26, 19, 4], [24, 26, 4], [22, 29, 3], [22, 36, 4], [26, 40, 4], [24, 47, 4], [20, 50, 4], [22, 57, 5]],
     chimes: [[12, 12], [40, 22], [8, 32], [38, 43], [10, 53], [36, 62]],

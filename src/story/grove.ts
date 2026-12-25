@@ -60,7 +60,7 @@ const inside: Story = (game) => {
     const miri = game.miri ?? game.addMiri(11, 19);
     miri.mode = 'stay';
     // Rook se aparta: el marco de la puerta es de ella.
-    player.body.reset(12.4 * TILE, 19 * TILE);
+    await player.walkTo(12.4 * TILE);
     player.face(-1);
     ui.letterbox(true);
     await miri.runTo(9.8 * TILE);
@@ -85,7 +85,10 @@ const inside: Story = (game) => {
 /** Donde terminan las cintas. La escena respira: hay pausas sin texto. */
 const grave: Story = (game) => {
   leaves(game);
-  if (state.has('C4-grave')) return;
+  if (state.has('C4-grave')) {
+    if (!state.has('roots.dead')) game.things.npcs.get('miri')?.play('miri/scared');
+    return;
+  }
   game.when(24, () => void (async () => {
     const { player, miri, ui } = game;
     player.frozen = true;
@@ -97,12 +100,11 @@ const grave: Story = (game) => {
     miri?.face(1);
     miri?.anims.play('miri/scared', true);
     await game.wait(1200);
-    player.body.reset(28.6 * TILE, 19 * TILE);
+    await player.walkTo(28.6 * TILE);
     player.face(1);
     player.pose('rook/kneel');
-    await game.wait(3200);
-    audio.music('song');
-    await game.wait(2600);
+    // Solo silencio: es un pedido del autor.
+    await game.wait(4600);
     await ui.talk('C4-grave');
     player.frozen = true;
     audio.sfx('roar');

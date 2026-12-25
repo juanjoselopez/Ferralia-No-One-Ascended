@@ -108,7 +108,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     spawns: { left: [3, 18], right: [122.5, 16] },
   },
   {
-    ...HARBOR, id: 's_tower', name: 'room.s_tower', music: 'boss', width: 40, height: 23, autosave: true, map: [38.5, 1, 1.5, 1],
+    ...HARBOR, id: 's_tower', name: 'room.s_tower', width: 40, height: 23, autosave: true, map: [38.5, 1, 1.5, 1],
     solids: [[0, 19, 40, CELL], [0, 0, 1, 19], [39, 0, 1, 19]], carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     platforms: [[6, 15, 6], [17, 12, 6], [28, 15, 6]],
     props: [...row('lamp/off', 19, 5, 35)],

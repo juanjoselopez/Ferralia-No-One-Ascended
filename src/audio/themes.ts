@@ -90,6 +90,29 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.55, length: 0.1, notes: seq('k . h k s . h . | k k h . s . h s') },
     ],
   },
+  // Subjefes: un duelo entre dos que se miden.
+  rival: {
+    stepS: 0.108,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.1, length: 0.12, notes: seq(
+        `${times('G1 . G1 G2 . G1 D2 G1', 2)} D#1 . D#1 D#2 . D#1 A#1 D#1 F1 . F1 F2 . F1 C2 F1 G1 . G1 G2 . G1 D2 G1 C2 . C2 C3 . C2 G2 C2 ${times('D2 . D2 D3 . D2 A2 D2', 2)}`) },
+      { wave: 'square', gain: 0.065, length: 0.2, notes: seq(`
+        G4 . A#4 D5 . C5 . A#4 | D5 . . F5 . D5 C5 . | D#5 . D5 . A#4 . G4 . | A4 . C5 . F5 . . . |
+        G5 . F5 D5 . F5 . D5 | D#5 . . G5 . D#5 C5 . | D5 . F#5 . A5 . F#5 . | D5 . . . A4 . . .`) },
+      { wave: 'drum', gain: 0.5, length: 0.1, notes: seq('k . h k s . k h') },
+    ],
+  },
+  // Lo que caza a oscuras: un latido y una melodía que sube medio tono y se arrepiente.
+  dread: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'sine', gain: 0.24, length: 0.22, notes: seq('D2 . D2 . . . . . | D2 . D2 . . . . . | D#2 . D#2 . . . . . | D#2 . D#2 . . . . .') },
+      { wave: 'triangle', gain: 0.16, length: 0.9, attack: 0.05, notes: seq(`
+        D3 . . . . . F3 . | D3 . . . . . . . | D#3 . . . . . G3 . | D#3 . . . . . . . |
+        A3 . . . F3 . . . | D3 . . . . . F3 . | G3 . . . A#3 . . . | A3 . . . C#3 . . .`) },
+      { wave: 'drum', gain: 0.4, length: 0.12, notes: seq('k . k . . . . .') },
+    ],
+  },
   miri: {
     stepS: 0.27,
     tracks: [

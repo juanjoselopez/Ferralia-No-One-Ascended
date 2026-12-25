@@ -7,17 +7,17 @@ import atlas from '../assets/atlas.json';
 import { DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
 
-/** Estados que duran: calma, pelea y conversación. */
-export type Mood = 'happy' | 'angry' | 'wonder';
+/** Estados que duran: calma, pelea, conversación y oscuridad. */
+export type Mood = 'happy' | 'angry' | 'wonder' | 'fear';
 /** Reacciones a algo puntual: un golpe recibido, una victoria, un secreto. */
-export type Reaction = 'worry' | 'cheer';
+export type Reaction = 'worry' | 'cheer' | 'fear';
 type Group = Mood | Reaction;
 
 const SHOW_MS = 1500;
 /** Pausa entre caritas mientras dura el mismo estado. */
-const PAUSE_MS: Record<Mood, readonly [min: number, max: number]> = { happy: [28_000, 60_000], angry: [11_000, 20_000], wonder: [60_000, 90_000] };
+const PAUSE_MS: Record<Mood, readonly [min: number, max: number]> = { happy: [28_000, 60_000], angry: [11_000, 20_000], wonder: [60_000, 90_000], fear: [9_000, 19_000] };
 /** Probabilidad de reaccionar al entrar en un estado. */
-const ENTER_CHANCE: Record<Mood, number> = { happy: 0, angry: 0.65, wonder: 0.4 };
+const ENTER_CHANCE: Record<Mood, number> = { happy: 0, angry: 0.65, wonder: 0.4, fear: 0.7 };
 /** Ninguna carita sale antes de este tiempo desde la anterior. */
 const REST_MS = 7000;
 

@@ -159,7 +159,30 @@ def both(c):
     c.flat([cap(14, 5, 18, 5.6, 1.1), cap(18, 5.6, 17, 9, 1.1), cap(17, 9, 16, 11.4, 1.1), ell(16, 16, 1.5)], BLUE)
 
 
+def candle(c):
+    c.part([poly((9, 9), (15, 9), (15, 18), (9, 18))], "#F4ECD8", shade=2, line=.4)
+    c.flat([poly((12, 1), (14.6, 6), (12, 9), (9.4, 6))], ORANGE)
+    c.flat([ell(12, 6.4, 1.2, 1.8)], GOLD)
+
+
+def stares(c):
+    """Ojos que miran desde lo oscuro."""
+    c.flat([poly((2, 2), (22, 2), (22, 18), (2, 18))], "#1E1A2E")
+    for x, y in ((5, 5), (13, 9), (6, 13)):
+        c.dot(x, y, GOLD, 2, 2)
+        c.dot(x + 4, y, GOLD, 2, 2)
+
+
+def ghost(c):
+    c.part([poly((5, 18), (5, 9), (8, 4), (12, 2.6), (16, 4), (19, 9), (19, 18), (16, 15.6), (13.6, 18), (12, 15.6), (10, 18), (8, 15.6))], "#D8E4F0", shade=2, line=.4)
+    c.dot(9, 8, INK, 2, 3)
+    c.dot(14, 8, INK, 2, 3)
+
+
 SETS = {
+    # A oscuras: susto, sospecha y un enojo que disimula mal.
+    "fear": [face("#A8C0E0", "tall", "wave", sweat), face("#A8C0E0", "tall", "open", sweat), face("#C8D4E8", "side", "wave"), face("#A8C0E0", "cross", "wave", tear), face(ORANGE, "glare", "wave", sweat),
+             face("#C8D4E8", "tall", "teeth", sweat), face("#A8C0E0", "side", "small", sweat), face(RED, "side", "flat", steam), bubble(candle), bubble(stares), bubble(ghost), bubble(lambda c: (mark(c, 8), mark(c, 16)))],
     # Caminar y explorar en calma.
     "happy": [face(GOLD, "dot", "smile"), face(GOLD, "joy", "laugh"), face(GOLD, "wink", "smile"), face(GOLD, "joy", "cat", blush), face(GOLD, "shut", "smile"),
               face(GOLD, "tall", "cat"), bubble(heart), bubble(note), bubble(lambda c: star(c)), bubble(leaf), bubble(sun), face("#BFE8D8", "dot", "cat", blush)],

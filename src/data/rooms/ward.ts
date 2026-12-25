@@ -1,8 +1,8 @@
 /** El Ala Cerrada, capítulo 5.2. Aquí se tapió un accidente con la gente adentro. */
 import type { PropDef, RoomDef } from '../../core/types';
 
-/** Al caer el Goteo vuelve la luz y el ala queda vacía. */
-const WARD = { theme: 'ward', backdrop: 'ward', music: 'ward', dark: 'deep', bright: 'leak.dead', tar: true } as const;
+/** El ala se queda a oscuras para siempre, también después del Goteo: esa es su gracia. */
+const WARD = { theme: 'ward', backdrop: 'ward', music: 'ward', dark: 'deep', tar: true } as const;
 
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
 

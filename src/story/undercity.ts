@@ -138,7 +138,7 @@ const throne: Story = (game) => {
     const king = addBoss(game, new King(game, 14 * TILE));
     game.fx.puff(king.x, king.y - 10, 1.6);
     audio.music('boss');
-    await bossFight(game, { boss: king, flag: 'rattigan.beaten', subtitle: 'boss.rattigan2.sub', intro: 'C1-04-mech', hint: 'hint.king', xp: BOSS_XP.major, ...(gates && { gates }) });
+    await bossFight(game, { boss: king, flag: 'rattigan.beaten', music: 'boss', subtitle: 'boss.rattigan2.sub', intro: 'C1-04-mech', hint: 'hint.king', xp: BOSS_XP.major, ...(gates && { gates }) });
   }
 
   async function surrender(): Promise<void> {

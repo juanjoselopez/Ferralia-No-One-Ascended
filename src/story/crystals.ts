@@ -19,12 +19,24 @@ export function buildCrystals(game: GameScene): void {
   choirs.forEach((choir) => addChoir(game, choir));
   horns.forEach(([a, b]) => addHorns(game, a, b));
   hushes.forEach((hush) => addHush(game, hush));
+  addSparkle(game);
+}
+
+/** Los racimos de la Geoda guardan un poco de luz: marcan el camino sin alumbrarlo. */
+function addSparkle(game: GameScene): void {
+  for (const { frame, x, y } of game.room.def.props ?? []) {
+    if (frame.startsWith('prop/crystalbed')) game.gloom?.lights.push({ x: x * TILE, y: y * TILE - 12, r: 58, on: true, strength: 0.5 });
+  }
 }
 
 // ---------------------------------------------------------- cristales
 
 /** Melodía de una puerta: cada cuánto la repite, separación entre notas y cuánto brilla cada una. */
 const SONG = { everyMs: 5200, gapMs: 460, showMs: 340, litMs: 1300, nearPx: 560 } as const;
+
+/** Dormido, el cristal apenas se adivina; cantando, alumbra el tramo entero. */
+const ASLEEP = { r: 40, on: true, strength: 0.42 };
+const AWAKE = { r: CHIME.r, on: true, strength: 0.95 };
 
 const NOTES = ['chime0', 'chime1', 'chime2', 'chime3', 'chime4'] as const;
 
@@ -48,7 +60,7 @@ export class Chime {
     this.y = base + (hangs ? 18 : -18);
     this.image = game.add.image(x, base + (hangs ? -1 : 1), ATLAS, 'prop/chime/0').setOrigin(0.5, 1).setScale(1, hangs ? -1 : 1).setDepth(DEPTH.prop + 5);
     this.glow = game.fx.glow(x, this.y, 0.9, true).setVisible(false);
-    this.light = { x, y: this.y, r: CHIME.r, on: false };
+    this.light = { x, y: this.y, ...ASLEEP };
     game.gloom?.lights.push(this.light);
     this.image.once('destroy', game.noise.add(this));
     listen(game, 'update', () => this.tick(game.game.loop.delta));
@@ -66,7 +78,7 @@ export class Chime {
     const { game } = this;
     this.left = this.litMs;
     this.heat = 0;
-    this.light.on = true;
+    Object.assign(this.light, AWAKE);
     this.image.setFrame('prop/chime/1');
     this.glow.setVisible(true);
     audio.sfx(NOTES[this.index % NOTES.length] ?? 'chime0', panned(game, this.x, this.y));
@@ -84,12 +96,12 @@ export class Chime {
   private tick(dt: number): void {
     this.left -= dt;
     this.shown -= dt;
-    if (this.light.on) {
+    if (this.glow.visible) {
       if (this.left > 0) {
         this.glow.setAlpha(0.32 + Math.sin(this.left / 70) * 0.1);
         return;
       }
-      this.light.on = false;
+      Object.assign(this.light, ASLEEP);
       this.image.setFrame('prop/chime/0');
       this.glow.setVisible(false);
     }

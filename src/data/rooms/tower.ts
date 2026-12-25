@@ -50,7 +50,7 @@ export const TOWER_ROOMS: RoomDef[] = [
   },
   {
     // Bajo la alfombra está el horno: en la segunda etapa el suelo cae y queda el metal.
-    ...OFFICE, id: 't_office', name: 'room.t_office', music: 'boss', width: 40, height: 28, autosave: true, map: [19.5, 2, 2, 1],
+    ...OFFICE, id: 't_office', name: 'room.t_office', width: 40, height: 28, autosave: true, map: [19.5, 2, 2, 1],
     solids: [[0, 19, 40, 9], [0, 0, 1, 19], [39, 0, 1, 19]],
     carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     platforms: [[7, 16, 5], [18, 13, 4], [28, 16, 5]],

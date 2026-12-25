@@ -25,8 +25,6 @@ const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
 /** La Refinería agotó lo que le quedaba en las tuberías. */
 export const PIT_FLAG = 'pit.closed';
 
-/** Con la luz de vuelta, en el Ala Cerrada no queda nadie. */
-const DARK_DWELLERS: readonly EnemyKind[] = ['absent', 'dropper', 'queue'];
 /** Enemigos que solo vivían en el barro. */
 const MUD_DWELLERS: readonly EnemyKind[] = ['lamprey'];
 
@@ -61,7 +59,7 @@ export function layerLook(backdrop: string, layer: string): { key: string; tint?
 }
 
 /** Con el río de vuelta no queda barro donde esconderse. */
-export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG)) && !(DARK_DWELLERS.includes(kind) && state.has('leak.dead'));
+export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));
 
 export const propLook = (frame: string): string => LOOKS.find(({ flag, frames }) => frames.has(frame) && state.has(flag))?.frames.get(frame) ?? frame;
 

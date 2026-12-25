@@ -27,6 +27,8 @@ interface BossFight {
   floor?: number;
   /** Termina sin explosiones: quien pelea se detiene, no cae. */
   quiet?: boolean;
+  /** Música de la pelea. Los subjefes tienen la suya; la de jefe se guarda para quien cierra un capítulo. */
+  music?: MusicId;
   /** Música al terminar. */
   after?: MusicId;
 }
@@ -40,7 +42,7 @@ export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
 }
 
 export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
-  const { boss, flag, subtitle, intro, hint, xp, more = false, after = 'sewer', floor = 19 } = fight;
+  const { boss, flag, subtitle, intro, hint, xp, more = false, music = 'rival', after = 'sewer', floor = 19 } = fight;
   const { player } = game;
   game.locked = true;
   player.frozen = true;
@@ -50,6 +52,7 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
   if (game.miri) game.miri.mode = 'stay';
   if (intro && game.once(intro)) await game.talk(intro);
   player.frozen = true;
+  audio.music(music);
   await game.ui.bossIntro(boss.title, subtitle);
   game.ui.trackBoss(boss);
   player.frozen = false;

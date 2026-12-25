@@ -20,6 +20,8 @@ const BONUS = 1.5;
 
 /** Lo que la pelea necesita de la sala: plataformas que se pueden cortar. */
 export interface Decks {
+  /** Al terminar la pelea, todo vuelve a su lugar. */
+  restore(): void;
   /** Corta la que está bajo esa columna de px. Devuelve false si ahí no hay ninguna colgada. */
   cut(x: number): boolean;
   /** Se puede pisar. */

@@ -4254,17 +4254,25 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **PICO:** Ayer inventé otra canción. No es buena, pero es otra.
 
-### C4-mill · La puerta de atrás
+### C4-mill · La ventana
 
-*El portón del Aserradero. Se oyen las sierras desde afuera.*
+*El portón del Aserradero. Se oyen las sierras desde afuera. Arriba, en la pared, hay una ventana con luz.*
 
-**MIRI:** Las oficinas están de aquel lado. Yo voy por los papeles y tú, por las máquinas.
+**MIRI:** ¿Ves esa ventana con luz? Es la oficina. Ahí tienen que estar los libros de entregas.
+
+**ROOK:** Está a cinco metros del suelo.
+
+**MIRI:** Por eso nadie le puso reja.
+
+**MIRI:** Yo entro por arriba y busco los papeles. Tú sigue por las máquinas, y nos juntamos en la oficina.
 
 **ROOK:** ¿Vas a estar bien?
 
 **MIRI:** Es una oficina, Chatarra. Me crie en una.
 
 **ECO:** Le recomiendo no poner los dedos en nada.
+
+*Miri enciende la mochila, sube hasta la ventana y entra.*
 
 ### C4-belts · Al ritmo de la cinta
 
@@ -4320,17 +4328,37 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C4-hackett-end · Dos por cada uno
 
-*Hackett se sienta en el borde, sin hacha. Miri llega corriendo.*
+*Las plataformas vuelven a su lugar. Hackett se sienta donde cayó, sin hacha. Miri llega corriendo.*
 
-**HACKETT:** Mi abuelo plantaba dos por cada uno que cortaba. Yo firmo por cada mil.
+**HACKETT:** …No me tiraste.
 
-**HACKETT:** Hace años apareció una señora. Yo cortaba y ella plantaba detrás de mí. Cinco inviernos así.
+**ROOK:** No vine a eso.
 
-**HACKETT:** Nunca me gritó. Me preguntaba cómo se llamaba cada árbol, y después lo escribía.
+**HACKETT:** La gente del Barón no me habría dejado sentarme.
+
+**HACKETT:** Entonces me equivoqué contigo. Disculpa el hacha.
+
+**HACKETT:** ¿Y quiénes son? ¿Qué se les perdió en esa ladera?
+
+**MIRI:** Busco a alguien que ponía cintas azules.
+
+*Hackett la mira un rato largo.*
+
+**HACKETT:** Aquí nadie pregunta por las cintas. Preguntan cuánto falta para terminar.
+
+**HACKETT:** ¿Para qué la buscas?
+
+**MIRI:** Para saber si es mi mamá.
+
+**HACKETT:** …
+
+**HACKETT:** Tienes sus ojos. Debí empezar por ahí.
+
+**HACKETT:** Yo cortaba y ella plantaba detrás de mí. Cinco inviernos así. Nunca me gritó. Me preguntaba cómo se llamaba cada árbol, y después lo escribía.
+
+**HACKETT:** Mi abuelo plantaba dos por cada uno que cortaba. Yo firmo por cada mil. No sabía qué contestarle.
 
 **MIRI:** ¿Dónde está?
-
-**HACKETT:** …Tienes sus ojos.
 
 **HACKETT:** Arriba. Donde se terminan las cintas. Le hice una cerca. No sé hacer cercas, solo sé cortar.
 
@@ -4482,6 +4510,20 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 **MIRI:** Eso no fue una sierra.
 
 **ROOK:** Voy a ver.
+
+### C4-miri-grave-2 · Un poco más
+
+*Miri sigue sentada junto al árbol.*
+
+**MIRI:** Todavía necesito un poco más de tiempo.
+
+**MIRI:** Le estoy contando cosas. Voy por los nueve años.
+
+### C4-miri-grave-3 · Los diez
+
+**MIRI:** Voy por los diez. Fue un año largo.
+
+**MIRI:** Sigue tú. Yo te alcanzo.
 
 ### C4-miri-grave-1 · Escribía mejor que yo
 
@@ -5365,9 +5407,9 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C5-ines-3 · Hasta terminar
 
-*Después del Goteo, con la luz de vuelta.*
+*Después del Goteo. El ala sigue a oscuras.*
 
-**INÉS:** Volvió la luz. Se ve mejor lo mal que escribo.
+**INÉS:** Abajo ya no gotea. Los demás siguen esperando su turno.
 
 **INÉS:** Me quedo hasta terminar. Si preguntan, no me vio.
 
@@ -5445,11 +5487,13 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C5-leak-end · Ausente sin aviso
 
-*El Goteo se deshace. En el fondo hay un libro.*
+*El Goteo se deshace. Las lámparas no vuelven del todo. En el fondo hay un libro.*
 
 **ROOK:** Se dejó caer.
 
-**ECO:** Volvió la luz.
+**ECO:** Dejó de gotear. Las lámparas siguen apagadas.
+
+**ROOK:** Me quedo con la tuya.
 
 **ROOK:** Hay un libro. Es la lista del turno.
 

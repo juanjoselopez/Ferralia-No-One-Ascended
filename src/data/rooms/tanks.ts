@@ -16,7 +16,7 @@ export const TANK_ROOMS: RoomDef[] = [
     examine: [{ x: 32, y: 19, talk: 'C5-billboard' }],
     exits: [
       { rect: [0, 15, 1, 4], to: 'e_pier', spawn: 'right' }, { rect: [77, 15, 1, 4], to: 'o_rows', spawn: 'left' },
-      { rect: [77, 3, 1, 4], to: 'o_beacon', spawn: 'high' }, { rect: [38, 16, 2, 3], to: 'a_door', spawn: 'door', door: true, needs: 'can.lamp' },
+      { rect: [77, 3, 1, 4], to: 'o_beacon', spawn: 'high', needs: 'can.lamp' }, { rect: [38, 16, 2, 3], to: 'a_door', spawn: 'door', door: true, needs: 'can.lamp' },
       { rect: [53, 16, 2, 3], to: 'q_foot', spawn: 'lift', door: true, requires: 'C5-09' },
     ],
     spawns: { left: [3, 19], right: [74.5, 19], beacon: [17, 19], high: [74, 7], wing: [39, 19], lift: [54, 19] },

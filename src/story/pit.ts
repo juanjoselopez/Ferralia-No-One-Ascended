@@ -164,7 +164,7 @@ const board: Story = (game) => {
   const boss = addBoss(game, new Varga(game, 29 * TILE, FLOORS[stage] * TILE, stage));
 
   const goDark = (): void => {
-    if (!game.gloom) game.gloom = new Gloom(game, true);
+    if (!game.gloom) game.gloom = new Gloom(game, 'deep');
     game.gloom.level = 0;
     game.tweens.add({ targets: game.gloom, level: 1, duration: 900 });
     audio.sfx('lampOff');
@@ -220,7 +220,7 @@ const board: Story = (game) => {
       shadows();
     }
     const [subtitle, hint] = ([['boss.varga.sub', 'hint.varga'], ['boss.varga2.sub', 'hint.varga'], ['boss.varga3.sub', 'hint.varga3']] as const)[stage - 1] ?? (['boss.varga.sub', 'hint.varga'] as const);
-    await bossFight(game, { boss, flag: 'varga.beaten', subtitle, intro: 'C5-varga', hint, xp: BOSS_XP.major, quiet: true, after: 'none', floor: FLOORS[stage] });
+    await bossFight(game, { boss, flag: 'varga.beaten', music: 'boss', subtitle, intro: 'C5-varga', hint, xp: BOSS_XP.major, quiet: true, after: 'none', floor: FLOORS[stage] });
     await mercy(game);
   })();
 };
@@ -233,7 +233,7 @@ async function mercy(game: GameScene): Promise<void> {
   const [x, y] = [20 * TILE, FLOORS[3] * TILE];
   player.frozen = true;
   game.locked = true;
-  if (!game.gloom) game.gloom = new Gloom(game, true);
+  if (!game.gloom) game.gloom = new Gloom(game, 'deep');
   const varga = game.add.sprite(x, y + 1, ATLAS, 'varga/fallen/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).play('varga/fallen');
   const ring = MERCY.ring.map((dx) => game.add.sprite(x + dx * 1.5, y + 1, ATLAS, 'absent/shade/0').setOrigin(0.5, 1).setDepth(DEPTH.front + 2).play('absent/shade').setFlipX(dx > 0).setAlpha(0.7));
   if (Math.abs(player.x - x) < 90) player.body.reset(x - 128, y);

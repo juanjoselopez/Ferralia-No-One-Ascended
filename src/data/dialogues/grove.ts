@@ -185,4 +185,12 @@ export const GROVE: Record<string, Step[]> = {
   'C4-olmo': [...say('olmo', 'C4-olmo.1')],
   'C4-bruno': [...say('bruno', 'C4-bruno.1'), ...say('rook', 'C4-bruno.2'), ...say('bruno', 'C4-bruno.3')],
   'C4-relic': [...say('record', 'C4-relic.1'), ...say('record', 'C4-relic.2'), ...say('record', 'C4-relic.3')],
+  'C4-miri-grave-2': [
+    ...say('miri', 'C4-miri-grave-2.1'),
+    ...say('miri', 'C4-miri-grave-2.2'),
+  ],
+  'C4-miri-grave-3': [
+    ...say('miri', 'C4-miri-grave-3.1'),
+    ...say('miri', 'C4-miri-grave-3.2'),
+  ],
 };

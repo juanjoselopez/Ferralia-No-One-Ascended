@@ -91,6 +91,7 @@ const flume: Story = (game) => {
 const camp: Story = (game) => {
   sawdust(game);
   talkOnce(game, 22, 'C4-camp');
+  for (const column of [54, 86]) game.add.image((column + 0.5) * TILE, 15 * TILE + 2, ATLAS, 'prop/palisade').setOrigin(0.5, 1).setDepth(DEPTH.tiles + 3);
   ambush(game, { flag: 'camp.clear', between: [54, 86], floor: 19, foes: [['feller', 78, 19], ['feller', 62, 19], ['logworm', 70, 19]] });
 };
 

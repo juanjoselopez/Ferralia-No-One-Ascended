@@ -38,6 +38,8 @@ class Look:
     hammer: bool = False
     axe: bool = False
     cane: bool = False
+    spear: bool = False                        # la Lanza de fuego, encendida
+    maul: bool = False                         # el Martillo sísmico
     bulk: float = 0
     # Solo en el acabado nuevo: cabeza de su especie, prendas y proporciones propias.
     species: str = ""
@@ -243,7 +245,21 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
         t = pose.tool
         bx, by = hx + sin(t) * 13, hy + cos(t) * 13
         c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
-        if look.hammer:
+        if look.spear:
+            tx, ty = hx + sin(t) * 16, hy + cos(t) * 16
+            c.part([cap(hx - sin(t) * 9, hy - cos(t) * 9, tx, ty, 1.2)], "#C8963C", shade=1)
+            c.part([cap(hx + sin(t) * 7, hy + cos(t) * 7, hx + sin(t) * 9, hy + cos(t) * 9, 2.1)], "#8A5A34", shade=0)
+            nx, ny = cos(t) * 2.9, -sin(t) * 2.9
+            c.part([poly((tx + nx, ty + ny), (tx + sin(t) * 7.4, ty + cos(t) * 7.4), (tx - nx, ty - ny), (tx - sin(t) * 2.6, ty - cos(t) * 2.6))], "#F0702A", shade=1)
+            c.flat([cap(tx, ty, tx + sin(t) * 4, ty + cos(t) * 4, .8)], "#FFE8A0")
+        elif look.maul:
+            nx, ny, ax, ay = cos(t), -sin(t), sin(t), cos(t)
+            block = lambda a, b, h: poly(*[(bx + nx * u + ax * v, by + ny * u + ay * v) for u, v in ((a, -h), (b, -h), (b, h), (a, h))])
+            c.part([cap(hx - ax * 5, hy - ay * 5, bx, by, 1.5)], "#8A5A34", shade=1)
+            c.part([block(-9, 9, 4.4)], "#7A86A0", shade=2)
+            c.part([block(-9.6, -6.6, 5.2), block(6.6, 9.6, 5.2)], "#5A6480", shade=1)
+            c.part([block(-1.4, 1.4, 4.6)], "#FFD24A", shade=0)
+        elif look.hammer:
             nx, ny = cos(t) * 6, -sin(t) * 6
             c.part([cap(bx - nx, by - ny, bx + nx, by + ny, 4.6)], "#6A7090", shade=2)
         elif look.axe:
@@ -503,6 +519,22 @@ def framed(look: Look, pose: Pose, k: float):
     return out
 
 
+def armed_frames() -> dict:
+    """Rook con la Lanza y con el Martillo: los mismos cuerpos, otras herramientas y otro peso."""
+    look = look_of("rook")
+    stab = [Pose(lean=-.7, legs=((.4, .3), (-.6, .3)), arm=1.2, elbow=.9, tool=1.57, back_arm=.6, flare=.6),
+            Pose(bob=1, lean=1.3, legs=((1.1, .7), (-1.0, .2)), arm=1.55, elbow=0, tool=1.57, back_arm=-1, flare=3),
+            Pose(bob=1, lean=1.1, legs=((1.0, .6), (-.9, .2)), arm=1.5, elbow=.1, tool=1.55, back_arm=-.8, flare=2)]
+    slow = [SLASH3[0], SLASH3[0], SLASH3[1], SLASH3[2], SLASH3[3]]
+    sets = {
+        "spear": (replace(look, spear=True), {"stab": stab, "sweep": SLASH2, "up": UPSLASH, "spin": SPIN, "dash": THRUST, "dive": DIVE,
+                                               "wind": [replace(stab[0], bob=b) for b in (0, .6)]}),
+        "maul": (replace(look, maul=True), {"swing": slow, "back": [SLASH2[0], *SLASH2], "up": UPSLASH, "spin": SPIN, "dive": DIVE}),
+    }
+    out = {f"{name}/{anim}/{i}": framed(person, pose, 1) for name, (person, moves) in sets.items() for anim, poses in moves.items() for i, pose in enumerate(poses)}
+    return out
+
+
 def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
@@ -539,11 +571,12 @@ def people_frames() -> dict:
     }
     for name in LOOKS:
         sets.setdefault(name, {"idle": idle()})
-    out = {}
+    out = armed_frames()
     for name, animations in sets.items():
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
-                image = framed(look_of(name), pose, SIZES.get(name, 1))
+                look = replace(look_of(name), maul=True) if name == "rook" and anim == "hammer" else look_of(name)
+                image = framed(look, pose, SIZES.get(name, 1))
                 if name in ("lia", "moss", "beto", "yema", "tita") and Canvas.style == "classic":   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()

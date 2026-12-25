@@ -11,7 +11,7 @@ const BASE = { theme: 'sewer', backdrop: 'sewer', music: 'sewer' } as const;
 
 /** Arena de una pantalla con salida a ambos lados; las compuertas las pone la pelea. */
 const ARENA = {
-  ...BASE, music: 'boss', width: 40, height: 23, autosave: true,
+  ...BASE, width: 40, height: 23, autosave: true,
   solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19], [0, 0, 40, 5]] as TileRect[],
   carve: [[0, 15, 1, 4], [39, 15, 1, 4]] as TileRect[],
   spawns: { left: [3, 19], right: [36.5, 19] } as RoomDef['spawns'],

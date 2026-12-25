@@ -66,7 +66,8 @@ export const ABSENT: Record<string, Step[]> = {
     ...say('ines', 'C5-ines-2.1'),
   ],
   'C5-ines-3': [
-    ...say('ines', 'C5-ines-3.1', 'C5-ines-3.2'),
+    ...say('ines', 'C5-ines-3.1'),
+    ...say('ines', 'C5-ines-3.2'),
   ],
   'C5-wall': [
     ...say('rook', 'C5-wall.1'),
@@ -107,9 +108,11 @@ export const ABSENT: Record<string, Step[]> = {
   'C5-leak-end': [
     ...say('rook', 'C5-leak-end.1'),
     ...say('eco', 'C5-leak-end.2'),
-    ...say('rook', 'C5-leak-end.3', 'C5-leak-end.4'),
-    ...say('eco', 'C5-leak-end.5'),
-    ...say('rook', 'C5-leak-end.6'),
+    ...say('rook', 'C5-leak-end.3'),
+    ...say('rook', 'C5-leak-end.4'),
+    ...say('rook', 'C5-leak-end.5'),
+    ...say('eco', 'C5-leak-end.6'),
+    ...say('rook', 'C5-leak-end.7'),
   ],
   'C5-09': [
     ...say('miri', 'C5-09.1'),

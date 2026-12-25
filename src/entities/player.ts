@@ -21,6 +21,8 @@ const SAFE_GAP_PX = 20;
 /** Parte de la velocidad que queda bajo una red. */
 const SNARED = 0.25;
 const STRUGGLE_MS = 260;
+/** Paso tranquilo de las cinemáticas, y cuánto puede durar como mucho. */
+const WALK_TO = { speed: 118, longestMs: 2400 } as const;
 
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
@@ -32,6 +34,8 @@ export class Player extends Actor {
   /** Lo usa quien lleva algo que se puede derramar. */
   onHurt?: () => void;
 
+  /** Una cinemática lo lleva caminando. */
+  private led = false;
   /** Dirección en que camina solo al entrar o salir de una sala. */
   private stroll: { direction: 1 | -1; until: number } | null = null;
   private coyote = 0;
@@ -96,6 +100,30 @@ export class Player extends Actor {
   walkIn(direction: 1 | -1, distance: number): void {
     this.body.reset(this.x - direction * distance, this.y);
     this.startStroll(direction, this.x + direction * distance);
+  }
+
+  /**
+   * Camina hasta un punto durante una cinemática. Es la forma de mover a Rook a la vista de quien juega:
+   * `body.reset` lo hace aparecer de golpe y solo sirve con el telón cerrado.
+   */
+  walkTo(x: number): Promise<void> {
+    const far = Math.abs(x - this.x);
+    if (far < 3) return Promise.resolve();
+    this.led = true;
+    this.body.setVelocityX(0).setAccelerationX(0);
+    this.face(x - this.x);
+    return new Promise((resolve) => {
+      this.scene.tweens.add({
+        targets: this, x, duration: Math.min(WALK_TO.longestMs, (far / WALK_TO.speed) * 1000),
+        onUpdate: () => this.loop(this.grounded ? 'rook/run' : 'rook/fall'),
+        onComplete: () => {
+          this.led = false;
+          this.body.reset(x, this.y);
+          this.loop('rook/idle');
+          resolve();
+        },
+      });
+    });
   }
 
   walkOut(direction: 1 | -1): void {
@@ -360,6 +388,7 @@ export class Player extends Actor {
   }
 
   private animate(): void {
+    if (this.led) return;
     if (this.hurtTime > 0) return this.loop('rook/hurt');
     if (this.wrench.thrusting) return this.loop(this.wrench.pose);
     if (this.roll.active) return this.loop('rook/roll');

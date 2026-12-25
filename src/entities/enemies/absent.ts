@@ -12,8 +12,10 @@ import { panned } from '../../systems/hearing';
 import type { BodyBox } from '../actor';
 import { Enemy, type Hit, type HitResult } from '../enemy';
 
-const SHADE = { speed: 44, nearPx: 62, formMs: 2500, meltMs: 420, awayMs: 5200, alpha: 0.86 } as const;
-const BODY = { hp: 10, speed: 74, slow: 0.35, reachPx: 34, warnMs: 560, lungeMs: 260, lunge: 230, restMs: 900 } as const;
+const SHADE = { speed: 66, nearPx: 78, formMs: 1600, meltMs: 520, awayMs: 3400, alpha: 0.86 } as const;
+const BODY = { hp: 12, speed: 96, slow: 0.42, reachPx: 38, warnMs: 480, lungeMs: 280, lunge: 285, restMs: 620 } as const;
+/** Cuántas veces vuelve por la espalda antes de juntarse donde nació, y a qué distancia. */
+const RETURN = { most: 2, farPx: 176, clearPx: 60 } as const;
 const BOX: BodyBox = { w: 18, h: 40, feet: 54 };
 
 type State = 'shade' | 'gone' | 'body';
@@ -30,6 +32,7 @@ export class Absent extends Enemy {
   protected form = 0;
   private melt = 0;
   private drip = 0;
+  private returns = 0;
   private clock = 0;
   private phase: 'walk' | 'warn' | 'lunge' = 'walk';
   protected readonly home: { x: number; y: number };
@@ -134,10 +137,28 @@ export class Absent extends Enemy {
     this.game.fx.puff(this.x, this.y - 20, 1.2);
   }
 
-  /** Vuelve a juntarse donde nació, lejos de Rook y a oscuras. */
+  /** Deshecha una vez, vuelve por la espalda de quien la alumbró: mirar a un solo lado no alcanza. */
+  private behind(): number | undefined {
+    const { player, room } = this.game;
+    if (settings.soft || !this.game.gloom || this.returns >= RETURN.most || Math.abs(player.y - this.home.y) > 48) return undefined;
+    const x = player.x - player.facing * RETURN.farPx;
+    const open = x > RETURN.clearPx && x < room.def.width * TILE - RETURN.clearPx && !room.isSolid(x, this.home.y - 20) && this.game.isFirmGround(x, this.home.y);
+    return open && !lit(this.game, x, this.home.y - 24) ? x : undefined;
+  }
+
+  /** Vuelve a juntarse, siempre a oscuras. */
   private wait(): void {
     if (this.clock > 0) return;
     const { player } = this.game;
+    const back = this.behind();
+    if (back !== undefined) {
+      this.returns++;
+      this.body.reset(back, this.home.y);
+      this.mode = 'shade';
+      this.setVisible(true).setAlpha(0);
+      audio.sfx('breath', panned(this.game, back, this.y, 1));
+      return;
+    }
     if (Math.hypot(player.x - this.home.x, player.y - this.home.y) < 150 || lit(this.game, this.home.x, this.home.y - 24)) return;
     this.body.reset(this.home.x, this.home.y);
     this.mode = 'shade';
@@ -195,7 +216,7 @@ export class Absent extends Enemy {
 
 // ------------------------------------------------------------- del techo
 
-const CEILING = { speed: 62, fallMs: 700 } as const;
+const CEILING = { speed: 88, fallMs: 520 } as const;
 
 /** Del techo: gatea arriba y se deja caer cuando ya tiene cuerpo. Hay que inclinar el Foco. */
 export class Dropper extends Absent {
@@ -243,7 +264,7 @@ export class Dropper extends Absent {
 
 // --------------------------------------------------------------- la fila
 
-const QUEUE = { speed: 96 } as const;
+const QUEUE = { speed: 124 } as const;
 
 /** La fila: solo avanza cuando nadie la mira. La luz la detiene, pero no la deshace. */
 export class Queued extends Absent {

@@ -114,7 +114,7 @@ export const RIVER_ROOMS: RoomDef[] = [
     spawns: { left: [3, 19], right: [120.5, 19] },
   },
   {
-    ...RIVER, id: 'r_dredge', name: 'room.r_dredge', music: 'boss', width: 40, height: 23, autosave: true, map: [22.5, 4, 1.5, 1],
+    ...RIVER, id: 'r_dredge', name: 'room.r_dredge', width: 40, height: 23, autosave: true, map: [22.5, 4, 1.5, 1],
     water: [{ x: 1, w: 38, level: 17.2, needs: 'river.free' }],
     solids: [[0, 19, 40, 4], [0, 0, 1, 19], [39, 0, 1, 19]], carve: [[0, 15, 1, 4], [39, 15, 1, 4]],
     flood: { high: 17, ms: 24000, warnMs: 2600, until: 'dredge.dead' },

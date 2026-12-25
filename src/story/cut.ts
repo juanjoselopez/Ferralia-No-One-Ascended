@@ -21,7 +21,7 @@ export function breach(game: GameScene): boolean {
   player.frozen = true;
   void game.wait(900).then(async () => {
     ui.letterbox(true);
-    player.body.reset(43 * TILE, 19 * TILE);
+    await player.walkTo(43 * TILE);
     player.face(1);
     audio.sfx('quake');
     fx.shake(4, 1500);

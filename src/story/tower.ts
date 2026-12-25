@@ -112,7 +112,7 @@ const office: Story = (game) => {
 
   async function run(): Promise<void> {
     const { player } = game;
-    if (!state.has('ossia.beaten')) await bossFight(game, { boss, flag: 'ossia.beaten', subtitle: 'boss.ossia.sub', intro: 'C2-12', hint: stage === 3 ? 'hint.ossia3' : stage === 2 ? 'hint.ossia2' : 'hint.ossia', xp: BOSS_XP.major, after: 'none' });
+    if (!state.has('ossia.beaten')) await bossFight(game, { boss, flag: 'ossia.beaten', music: 'boss', subtitle: 'boss.ossia.sub', intro: 'C2-12', hint: stage === 3 ? 'hint.ossia3' : stage === 2 ? 'hint.ossia2' : 'hint.ossia', xp: BOSS_XP.major, after: 'none' });
     else boss.destroy();
     fire?.();
     game.locked = true;
@@ -120,7 +120,7 @@ const office: Story = (game) => {
     const ossia = game.things.addPerson('ossia', 32, 19, true);
     ossia.play('ossia/tired');
     player.frozen = true;
-    if (player.x > 29 * TILE) player.body.reset(28 * TILE, 19 * TILE);
+    if (player.x > 29 * TILE) await player.walkTo(28 * TILE);
     player.face(1);
     await game.wait(500);
     await game.talk('C2-12-end');
@@ -257,7 +257,7 @@ export function countSeven(game: GameScene): boolean {
   const { player, ui } = game;
   player.frozen = true;
   void game.wait(700).then(async () => {
-    player.body.reset(43.5 * TILE, 19 * TILE);
+    await player.walkTo(43.5 * TILE);
     player.face(1);
     ui.letterbox(true);
     await ui.talk('C2-15');

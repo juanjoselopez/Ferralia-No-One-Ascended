@@ -97,7 +97,7 @@ const GALLERIES: RoomDef[] = [
     spawns: { left: [3, 56], right: [44.5, 12] },
   },
   {
-    ...GALLERY, id: 'w_drain', name: 'room.w_drain', music: 'boss', width: 40, height: 23, autosave: true, map: [19.5, 2, 2, 1],
+    ...GALLERY, id: 'w_drain', name: 'room.w_drain', width: 40, height: 23, autosave: true, map: [19.5, 2, 2, 1],
     solids: [[0, 15, 7, 8], [33, 15, 7, 8], [0, 21, 40, 2], [0, 0, 40, 1], [0, 0, 1, 15], [39, 0, 1, 15]], carve: [[0, 11, 1, 4], [39, 11, 1, 4]],
     water: [{ x: 7, w: 26, level: 15.2 }],
     platforms: [[13, 10, 4], [23, 10, 4]],

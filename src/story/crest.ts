@@ -41,7 +41,7 @@ const hall: Story = (game) => {
         game.ui.hint('hint.corwen.water', 6000);
         if (game.once('C3-10-two')) void game.talk('C3-10-two');
       };
-      gates = await bossFight(game, { boss, flag: 'corwen.beaten', subtitle: 'boss.corwen.sub', intro: 'C3-10', hint: 'hint.corwen', xp: BOSS_XP.major, more: true });
+      gates = await bossFight(game, { boss, flag: 'corwen.beaten', music: 'boss', subtitle: 'boss.corwen.sub', intro: 'C3-10', hint: 'hint.corwen', xp: BOSS_XP.major, more: true });
       state.healFully();
       state.keep();
     }
@@ -51,7 +51,7 @@ const hall: Story = (game) => {
     game.fx.shake(6, 900);
     const keeper = addBoss(game, new Keeper(game, 26 * TILE, 13 * TILE));
     if (game.once('C3-10-three')) await game.talk('C3-10-three');
-    await bossFight(game, { boss: keeper, flag: 'wheels.open', subtitle: 'boss.corwen.sub', hint: 'hint.corwen.wheels', xp: BOSS_XP.minor, more: true, ...(gates ? { gates } : {}) });
+    await bossFight(game, { boss: keeper, flag: 'wheels.open', music: 'boss', subtitle: 'boss.corwen.sub', hint: 'hint.corwen.wheels', xp: BOSS_XP.minor, more: true, ...(gates ? { gates } : {}) });
     player.frozen = true;
     game.locked = true;
     const corwen = game.things.addPerson('corwen', 24, 12, player.x < 24 * TILE);
