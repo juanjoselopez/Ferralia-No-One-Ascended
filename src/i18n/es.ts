@@ -80,6 +80,9 @@ export const es = {
   'opt.lang': 'Idioma: Español',
   'opt.music': 'Música',
   'opt.sfx': 'Efectos',
+  'opt.tunes': 'Estilo de música',
+  'opt.tunes.fine': 'Nuevo',
+  'opt.tunes.classic': 'Original',
   'opt.art': 'Dibujos',
   'opt.art.fine': 'Nuevos',
   'opt.art.classic': 'Originales',
@@ -342,4 +345,5 @@ export const es = {
 
   'end.idea': 'Idea original y dirección creativa: juanjoselopez',
   'end.made': 'Desarrollo con asistencia de Claude',
+  'end.sounds': 'Instrumentos: FluidR3 GM, de Frank Wen (CC BY 3.0)',
 } as const;

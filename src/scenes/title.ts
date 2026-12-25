@@ -93,7 +93,9 @@ export class CreditsScene extends Phaser.Scene {
     centered(this, VIEW_W / 2, 140, t('end.idea'));
     centered(this, VIEW_W / 2, 162, t('end.made'));
     centered(this, VIEW_W / 2, 186, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey);
-    this.menu = new Menu(this, VIEW_W / 2, 238, () => [
+    centered(this, VIEW_W / 2, 208, t('end.sounds'), COLOR.grey);
+    centered(this, VIEW_W / 2, 224, 'VCSL · Virtuosity Drums (CC0)', COLOR.grey);
+    this.menu = new Menu(this, VIEW_W / 2, 262, () => [
       { text: () => t('menu.quit'), select: () => this.scene.start('title') },
     ]);
   }

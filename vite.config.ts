@@ -17,6 +17,7 @@ function version(): string {
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(version()) },
   base: './',
+  assetsInclude: ['**/*.bin'],
   plugins: [viteSingleFile()],
   build: { assetsInlineLimit: 100_000_000, chunkSizeWarningLimit: 4000 },
 });

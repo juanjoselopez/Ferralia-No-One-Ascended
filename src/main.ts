@@ -4,6 +4,8 @@ import { placesOf, seek } from './systems/route';
 import { ROOMS } from './data/rooms';
 import * as Phaser from 'phaser';
 import { audio } from './audio/engine';
+import { perform, type Score } from './audio/music/arrange';
+import { SCORES } from './audio/music/scores';
 import { VIEW_H, VIEW_W } from './config/display';
 import { GRAVITY } from './config/physics';
 import { applyArt, loadAssets } from './core/assets';
@@ -66,4 +68,4 @@ mountTouchControls();
 mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, quests: QUESTS, route: { seek, placesOf } } });
+if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

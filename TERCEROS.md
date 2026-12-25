@@ -27,6 +27,18 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+## Instrumentos grabados
+
+La música es propia. Lo que viene de terceros son las notas sueltas de cada instrumento, que el juego toca según sus partituras.
+
+| Colección | Autor | Licencia | Qué se usa |
+| --- | --- | --- | --- |
+| [FluidR3 GM](https://github.com/gleitz/midi-js-soundfonts) | Frank Wen; notas separadas por Benjamin Gleitzman | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | Pianos, cuerdas, vientos, guitarras, bajos, coros y teclados |
+| [VCSL](https://github.com/sgossner/VCSL) | Versilian Studios | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Percusión de mano, metales y platillos |
+| [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) | Versilian Studios y Virtuosity | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Batería |
+
+**Cambios hechos:** se eligieron algunas notas, se recortaron, se igualó su volumen, se les hizo un tramo que se repite y se comprimieron juntas. La lista completa está en [`tools/audio/catalog.py`](tools/audio/catalog.py).
+
 ## Jersey 10
 
 Tipografía de los textos. Se distribuye convertida en imagen dentro del juego.

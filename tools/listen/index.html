@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ferralia: la música, antes y ahora</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>La música de Ferralia</h1>
+      <p>Las mismas melodías, con otros instrumentos. Toca un tema y cambia entre <b>Antes</b> y <b>Ahora</b> mientras suena.</p>
+    </header>
+    <main id="list"></main>
+    <footer>
+      Música de Ferralia: CC BY-NC-SA 4.0. Instrumentos grabados: FluidR3 GM, de Frank Wen
+      (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), recortados y nivelados; VCSL y Virtuosity Drums (CC0).
+    </footer>
+    <section id="player" aria-live="polite">
+      <button id="toggle" type="button" aria-label="Pausar" disabled>▶</button>
+      <div class="now">
+        <strong id="title">Elige un tema</strong>
+        <span id="detail">La primera vez tarda un segundo en cargar</span>
+        <div id="progress" aria-hidden="true"></div>
+      </div>
+      <div class="era" role="group" aria-label="Versión">
+        <button type="button" data-era="old">Antes</button>
+        <button type="button" data-era="new" class="on">Ahora</button>
+      </div>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,29 +1,29 @@
-/** Sonido sintetizado: todo se genera con Web Audio, sin archivos. */
+/** Sonido del juego. Los efectos se sintetizan; la música la toca music/song.ts con instrumentos grabados. */
 import { settings } from '../core/state';
 import type { MusicId } from '../core/types';
 import { SFX, type SfxId } from './sfx';
-import { THEMES, type Theme, type Track } from './themes';
+import { Chiptune } from './classic';
+import { perform, type Score } from './music/arrange';
+import { keepOnly } from './music/instruments';
+import { SCORES } from './music/scores';
+import { Song } from './music/song';
 
-const LOOKAHEAD_S = 0.15;
-const TICK_MS = 40;
-const SEMITONES: Record<string, number> = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
-
-/** «A4» → 440 */
-function frequency(note: string): number {
-  const match = /^([A-G]#?)(\d)$/.exec(note);
-  if (!match?.[1]) return 0;
-  return 440 * 2 ** (((SEMITONES[match[1]] ?? 0) - 9) / 12 + Number(match[2]) - 4);
-}
+const TICK_MS = 60;
+/** Lo que tarda un tema en irse: menos cuando entra otro, más cuando queda el silencio. */
+const CHANGE_FADE_S = 0.9;
+const SILENCE_FADE_S = 1.4;
 
 class AudioEngine {
   private ctx?: AudioContext;
   private musicBus?: GainNode;
+  /** La música original pasa por donde pasaba, para sonar igual que siempre. */
+  private chipBus?: GainNode;
   private sfxBus?: GainNode;
   private noise?: AudioBuffer;
   private current: MusicId = 'none';
   private timer?: number;
-  private step = 0;
-  private nextTime = 0;
+  private chip?: Chiptune;
+  private song?: Song | undefined;
 
   /** Los navegadores solo permiten sonido tras un gesto del usuario. */
   unlock(): void {
@@ -38,15 +38,23 @@ class AudioEngine {
     master.connect(ctx.destination);
     this.musicBus = ctx.createGain();
     this.sfxBus = ctx.createGain();
-    this.musicBus.connect(master);
+    // La música tiene su propio freno, suave: el de los efectos la haría encogerse con cada golpe.
+    const leash = ctx.createDynamicsCompressor();
+    leash.threshold.value = -10;
+    leash.knee.value = 8;
+    leash.ratio.value = 4;
+    leash.attack.value = 0.008;
+    leash.release.value = 0.18;
+    this.musicBus.connect(leash).connect(ctx.destination);
+    this.chipBus = ctx.createGain();
+    this.chipBus.connect(master);
     this.sfxBus.connect(master);
     this.applyVolume();
     this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const samples = this.noise.getChannelData(0);
     for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-    const wanted = this.current;
-    this.current = 'none';
-    this.music(wanted);
+    this.chip = new Chiptune(ctx, this.chipBus, this.noise);
+    this.cue();
   }
 
   /** Calla todo mientras el juego está congelado. */
@@ -56,6 +64,7 @@ class AudioEngine {
 
   applyVolume(): void {
     if (this.musicBus) this.musicBus.gain.value = settings.music * 0.5;
+    if (this.chipBus) this.chipBus.gain.value = settings.music * 0.5;
     if (this.sfxBus) this.sfxBus.gain.value = settings.sfx * 0.7;
   }
 
@@ -101,71 +110,50 @@ class AudioEngine {
   music(id: MusicId): void {
     if (id === this.current) return;
     this.current = id;
+    this.cue();
+  }
+
+  /** Vuelve a empezar el tema, por ejemplo al cambiar entre la música nueva y la original. */
+  restart(): void {
+    this.cue();
+  }
+
+  private cue(): void {
+    const { ctx, current: id } = this;
     clearInterval(this.timer);
-    if (!this.ctx || id === 'none') return;
-    this.step = 0;
-    this.nextTime = this.ctx.currentTime + 0.1;
-    this.timer = window.setInterval(() => this.schedule(THEMES[id]), TICK_MS);
+    this.chip?.stop();
+    this.song?.leave(id === 'none' ? SILENCE_FADE_S : CHANGE_FADE_S);
+    const before = this.song;
+    this.song = undefined;
+    if (!ctx || !this.musicBus || id === 'none') return;
+    if (settings.classicMusic) return this.chip?.play(id);
+    const song = new Song(ctx, SCORES[id], this.musicBus);
+    this.song = song;
+    const starts = ctx.currentTime + (before ? CHANGE_FADE_S * 0.6 : 0.1);
+    keepOnly(new Set([...song.instruments, ...(before?.instruments ?? [])]));
+    void song.load().then(() => {
+      // Mientras cargaba pudo cambiar el tema.
+      if (this.song !== song) return;
+      song.begin(Math.max(starts, ctx.currentTime + 0.08));
+      song.tick();
+      this.timer = window.setInterval(() => ctx.state === 'running' && song.tick(), TICK_MS);
+    });
   }
 
-  /** Programa las notas un poco antes de que suenen, para que el ritmo no dependa de los cuadros. */
-  private schedule(theme: Theme): void {
-    const { ctx } = this;
-    if (!ctx || ctx.state !== 'running') return;
-    if (this.nextTime < ctx.currentTime) this.nextTime = ctx.currentTime + 0.05;
-    while (this.nextTime < ctx.currentTime + LOOKAHEAD_S) {
-      for (const track of theme.tracks) {
-        const note = track.notes[this.step % track.notes.length];
-        if (note && note !== '.') this.note(track, note, this.nextTime);
-      }
-      this.nextTime += theme.stepS;
-      this.step++;
-    }
-  }
-
-  private note(track: Track, note: string, start: number): void {
-    const { ctx, musicBus } = this;
-    if (!ctx || !musicBus) return;
-    const gain = ctx.createGain();
-    gain.connect(musicBus);
-    if (track.wave === 'drum') {
-      this.drum(note, gain, track.gain, start);
-      return;
-    }
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.linearRampToValueAtTime(track.gain, start + (track.attack ?? 0.008));
-    gain.gain.exponentialRampToValueAtTime(0.0008, start + track.length);
-    for (const pitch of note.split('+')) {
-      const osc = ctx.createOscillator();
-      osc.type = track.wave;
-      osc.frequency.value = frequency(pitch);
-      osc.connect(gain);
-      osc.start(start);
-      osc.stop(start + track.length + 0.02);
-    }
-  }
-
-  /** k = bombo, s = caja, h = platillo */
-  private drum(kind: string, gain: GainNode, level: number, start: number): void {
-    const { ctx } = this;
-    if (!ctx) return;
-    const time = kind === 'k' ? 0.16 : kind === 's' ? 0.14 : 0.04;
-    gain.gain.setValueAtTime(level * (kind === 'h' ? 0.35 : 1), start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + time);
-    if (kind === 'k') {
-      const osc = ctx.createOscillator();
-      osc.frequency.setValueAtTime(150, start);
-      osc.frequency.exponentialRampToValueAtTime(42, start + time);
-      osc.connect(gain);
-      osc.start(start);
-      osc.stop(start + time);
-      return;
-    }
-    const filter = ctx.createBiquadFilter();
-    filter.type = kind === 'h' ? 'highpass' : 'bandpass';
-    filter.frequency.value = kind === 'h' ? 7000 : 1800;
-    filter.connect(gain);
-    this.playNoise(filter, start, time);
+  /** Graba un tema sin reproducirlo, programándolo de a poco como en la partida. Lo usan las pruebas. */
+  async render(score: Score, seconds?: number, rate = 32_000): Promise<AudioBuffer> {
+    const whole = perform(score).steps * score.stepS;
+    const length = seconds ?? whole + 0.1;
+    const ctx = new OfflineAudioContext(2, Math.ceil(length * rate), rate);
+    const song = new Song(ctx, score, ctx.destination);
+    await song.load();
+    song.begin(0.05);
+    song.tick(0);
+    for (let at = 0.25; at < length; at += 0.25) void ctx.suspend(at).then(() => {
+      song.tick(at);
+      void ctx.resume();
+    });
+    return ctx.startRendering();
   }
 
   private playNoise(target: AudioNode, start: number, time: number): void {

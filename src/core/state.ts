@@ -73,6 +73,8 @@ export interface Settings {
   assist: boolean;
   /** Muestra los dibujos con el acabado original en vez del nuevo. */
   classicArt: boolean;
+  /** Toca la música original, de ondas de chip. */
+  classicMusic: boolean;
   /** Terror suave: más claro, más lento y sin sonidos bruscos. */
   soft: boolean;
   /** Brújula de misiones: una flecha hacia el objetivo. */
@@ -216,6 +218,7 @@ export const settings: Settings = {
   calm: false,
   assist: false,
   classicArt: false,
+  classicMusic: false,
   soft: false,
   compass: false,
   ...read<Partial<Settings>>(SETTINGS_KEY),

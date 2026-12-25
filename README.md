@@ -18,6 +18,7 @@ npm run dev      # abre el juego en modo desarrollo
 npm run build    # genera dist/index.html, un solo archivo que se abre con doble clic
 npm test         # un bot juega todo y comprueba los secretos (necesita Chrome)
 npm run docs     # comprueba que la documentación coincida con el juego
+npm run listen   # genera dist-listen/index.html, para escuchar la música sin jugar
 npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y OpenCV)
 ```
 
@@ -67,6 +68,6 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 
 Puedes verlo, aprender de él, modificarlo y compartirlo sin fines comerciales y dando crédito. Para cualquier uso comercial, pide permiso al autor.
 
-Phaser y la tipografía Jersey 10 conservan sus propias licencias: ver [TERCEROS.md](TERCEROS.md).
+Phaser, la tipografía Jersey 10 y las notas grabadas de los instrumentos conservan sus propias licencias: ver [TERCEROS.md](TERCEROS.md).
 
 Idea original y dirección creativa: [juanjoselopez](https://github.com/juanjoselopez).

@@ -9,6 +9,9 @@ import { t } from '../i18n';
 import { input } from '../systems/input';
 import { centered, LINE_HEIGHT, panel } from './widgets';
 
+/** Panel para las listas que no caben bajo el título. Lo cubre entero. */
+const SHEET = { w: 440, y: 42, h: 276 } as const;
+
 export interface MenuItem {
   text: () => string;
   /** Se ejecuta al confirmar. */
@@ -79,11 +82,16 @@ export class Menu {
       settings.classicArt = !settings.classicArt;
       applyArt(this.scene.textures);
     };
+    const swapMusic = () => {
+      settings.classicMusic = !settings.classicMusic;
+      audio.restart();
+    };
     const yes = (value: boolean) => t(value ? 'opt.yes' : 'opt.no');
     const bar = (value: number) => `${Math.round(value * 10)}/10`;
     this.open([
       { text: () => t('opt.lang'), select: swapLang, adjust: swapLang },
       { text: () => `« ${t('opt.music')}: ${bar(settings.music)} »`, adjust: volume('music') },
+      { text: () => `${t('opt.tunes')}: ${t(settings.classicMusic ? 'opt.tunes.classic' : 'opt.tunes.fine')}`, select: swapMusic, adjust: swapMusic },
       { text: () => `« ${t('opt.sfx')}: ${bar(settings.sfx)} »`, adjust: volume('sfx') },
       { text: () => `${t('opt.art')}: ${t(settings.classicArt ? 'opt.art.classic' : 'opt.art.fine')}`, select: swapArt, adjust: swapArt },
       { text: () => `${t('opt.compass')}: ${yes(settings.compass)}`, select: toggle('compass'), adjust: toggle('compass') },
@@ -106,6 +114,12 @@ export class Menu {
       panel(back, this.x - 200, note.y - 12, 400, height + 24, 1);
       this.layer.add([back, note]);
       y = note.y + note.height + 12;
+    }
+    if (!this.note && y + this.items.length * LINE_HEIGHT > SHEET.y + SHEET.h + 8) {
+      const back = this.scene.add.graphics();
+      panel(back, this.x - SHEET.w / 2, SHEET.y, SHEET.w, SHEET.h, 1);
+      this.layer.add(back);
+      y = Math.round(SHEET.y + (SHEET.h - this.items.length * LINE_HEIGHT) / 2) + 4;
     }
     this.items.forEach((item, i) => {
       const chosen = i === this.index;

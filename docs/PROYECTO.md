@@ -98,6 +98,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | Subtítulo nuevo: *Echoes of the Makers* / «Ecos de los Hacedores». «Nadie ascendió» queda como nombre del capítulo 11 | Elegido por el autor. De paso, el título ya no adelanta el final |
 | 2026-12-25 | Los personajes no sonríen por defecto. Sonríe quien tiene un motivo: Elia, Rattigan, Varro, Gully y Cardo | Pedido del autor: parecía un libro infantil y no un mundo sin agua |
 | 2026-12-25 | Retratos rehechos al nivel del intento de Google Playground. Cada personaje tiene especie y silueta propias, y su sprite se ve igual que su retrato | Pedido del autor: los personajes parecían primos |
+| 2026-12-25 | Música con instrumentos grabados y arreglos más complejos, con las mismas melodías. La original queda como opción | Pedido del autor: le gustan los temas, pero sonaban a consola de 8 bits |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -171,6 +172,17 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-25 · Música con instrumentos grabados
+
+- **Pedido del autor:** conservar los temas, pero que dejaran de sonar a Atari y se acercaran a PlayStation 1, con arreglos como los de *Solatorobo*, *Mega Man Zero*, la saga *X* y *Hollow Knight*.
+- **Los 37 temas** conservan su melodía y ahora la tocan instrumentos reales: piano, cuerdas, acordeón, flautas, guitarras, coro, batería y percusión de mano, entre 50 instrumentos y 35 golpes.
+- **Arreglos nuevos:** acordes, contracantos, bajos que se mueven, secciones intermedias y percusión que varía. Cada zona tiene su grupo de instrumentos y su sala: seca en la Linterna, enorme en la Cámara.
+- **Los cambios de tema se funden** en vez de cortarse.
+- **Opciones → Estilo de música** alterna entre la nueva y la original.
+- **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
+- **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
+- **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
 
 ### 2026-12-25 · Capítulo 6 completo: Cantera Veta Hueca
 

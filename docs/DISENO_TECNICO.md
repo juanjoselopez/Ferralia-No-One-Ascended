@@ -258,8 +258,12 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 
 ## 5. Sonido
 
-- Efectos y música sintetizados con Web Audio, sin muestras de terceros.
-- Cinco temas en el prólogo: vertedero, fiesta, persecución, jefe y Miri.
+- **Música:** 37 temas propios, tocados en vivo por el juego con instrumentos grabados, como en las consolas de 32 bits. No son canciones ya grabadas: el juego lee una partitura y hace sonar cada nota.
+- **Efectos:** sintetizados con Web Audio.
+- **Referencias de estilo, sin copiar melodías:** *Solatorobo* (acordeón, cuerdas y pueblos cálidos), *Mega Man X* y *Zero* (guitarra, bajo y batería en la acción), *Hollow Knight* (piano, cuerdas y coro con mucho aire).
+- **Las melodías no cambiaron** respecto de la primera versión. Lo nuevo es quién las toca, los acordes, las segundas voces, los bajos y la percusión. Cada tema tiene varias secciones antes de repetirse.
+- **Opciones → Estilo de música** vuelve al sonido original en plena partida.
+- **Peso:** los instrumentos suman 3,7 MB. El juego completo pasa de 4,7 a 9,7 MB.
 - La melodía de la fiesta vuelve lenta y triste en la Cámara Hacedora. En el Archivo Hundido se descubre que era un canto fúnebre humano.
 
 ## 6. Código
@@ -290,11 +294,15 @@ src/
   dev/               Modo desarrollador: notas de prueba y repetición
   ui/                Cuadro de diálogo, menús, avisos y vida
     notebook/        Páginas del cuaderno
-  audio/             Efectos y música sintetizados
+  audio/             Motor de sonido, efectos (sfx) y música original (classic y themes)
+    music/           Música nueva: acordes, estilos de acompañamiento, instrumentos y reproductor
+      scores/        Partituras, un archivo por zona
   i18n/              Textos en español e inglés
   assets/            Arte generado; no se edita a mano
 tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
+tools/audio/         Recorta y empaqueta los instrumentos grabados
+tools/listen/        Página para escuchar toda la música sin jugar
 tests/               Jugador automático (bot, bot-mill, bot-refinery, bot-quarry y routes), reglas, agua, misiones y secretos
 docs/                Esta documentación
 ```
@@ -319,6 +327,11 @@ docs/                Esta documentación
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
 - **Una técnica:** se suma en `src/data/skills.ts` y se usa con `state.skill`.
+- **Un tema musical.**
+  1. **Partitura:** se escribe en `src/audio/music/scores/` y se suma a `index.ts`. `sections` tiene los acordes de cada parte; `form`, el orden en que suenan; `parts`, quién toca y qué hace en cada sección.
+  2. **Estilos:** una melodía se escribe nota por nota con `tune`. Lo demás se adapta solo a los acordes: `pad` (sostenido), `arp`, `strum`, `stab`, `power`, `bass` y `beat`. Todos están explicados en `arrange.ts`.
+  3. **Un instrumento nuevo** se declara en `tools/audio/catalog.py` y se genera con `python3 tools/audio/build.py`. Si es de otra colección, su licencia va en `TERCEROS.md`.
+  4. **Revisión:** `npm run listen` crea la página para escucharlo y `node tests/music.mjs` avisa si hay choques de notas o volúmenes fuera de lugar. Las dos cosas miden: si es bonito, lo decide una persona.
 - **Los dos acabados de los dibujos.** Cada dibujo se genera dos veces con las mismas formas: `fine` (nuevo, con volumen y detalle) y `classic` (el original, intacto). Los dos ocupan el mismo lugar en `atlas.webp` y `atlas-classic.webp`, y `applyArt` cambia de uno a otro en plena partida desde Opciones → Dibujos. Lo que solo existe en el acabado nuevo va detrás de `if c.fine`. Para volver atrás del todo: poner `classicArt: true` por defecto en `core/state.ts`, o borrar `fine` de `build.py`.
 - **Un personaje.** Tiene tres partes, y al final se ejecuta `npm run art`:
   1. **Cuerpo:** colores en `LOOKS` (`people.py`, acabado clásico) y en `NEW` (`wardrobe.py`, acabado nuevo: ropa, cola, cuello y tamaño).
@@ -385,7 +398,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 6; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas o Martillo, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 6; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas o Martillo, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
@@ -428,6 +441,8 @@ El código está en `src/dev/` y lo vigila `tests/dev.mjs`.
 | Título «Ferralia» y logotipo | Derechos reservados | [`README.md`](../README.md) |
 | Phaser | MIT, de Phaser Studio | [`TERCEROS.md`](../TERCEROS.md) |
 | Tipografía Jersey 10 | OFL 1.1 | [`TERCEROS.md`](../TERCEROS.md) |
+| Notas de instrumentos: FluidR3 GM | CC BY 3.0, de Frank Wen | [`TERCEROS.md`](../TERCEROS.md) |
+| Notas de instrumentos: VCSL y Virtuosity Drums | CC0 | [`TERCEROS.md`](../TERCEROS.md) |
 
 En simple: cualquiera puede ver, aprender, modificar y compartir sin ganar dinero, dando crédito. Para vender se necesita permiso. El autor sí puede venderlo cuando quiera.
 

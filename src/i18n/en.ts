@@ -79,6 +79,9 @@ export const en: Record<TextKey, string> = {
   'opt.lang': 'Language: English',
   'opt.music': 'Music',
   'opt.sfx': 'Sound effects',
+  'opt.tunes': 'Music style',
+  'opt.tunes.fine': 'New',
+  'opt.tunes.classic': 'Original',
   'opt.art': 'Artwork',
   'opt.art.fine': 'New',
   'opt.art.classic': 'Original',
@@ -341,4 +344,5 @@ export const en: Record<TextKey, string> = {
 
   'end.idea': 'Original idea and creative direction: juanjoselopez',
   'end.made': 'Developed with assistance from Claude',
+  'end.sounds': 'Instruments: FluidR3 GM by Frank Wen (CC BY 3.0)',
 };
