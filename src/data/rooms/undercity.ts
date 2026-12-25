@@ -182,7 +182,7 @@ const TUNNELS: RoomDef[] = [
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06', until: 'C2-north-go' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }, { when: ['C2-15', 'count.report.3'], talk: 'C2-numbers', once: true }, { when: ['C2-05'], talk: 'C2-hum', once: true }], requires: 'mirrors.done', until: 'C3-05' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C4-cards-1', after: MIRI_LETTERS, requires: 'C4-end', away: [['C5-01', 'C5-10'], ['C6-01', 'C6-12'], ['C7-01', 'C7-12']] },
-      { id: 'lia', x: 33.6, y: 17, talk: 'C7-lia-1', after: [{ when: ['C7-13'], talk: 'C7-lia-2' }], requires: 'C7-01' },
+      { id: 'lia', x: 33.6, y: 17, talk: 'C7-lia-1', after: [{ when: ['C7-13'], talk: 'C7-lia-2' }], requires: 'C7-01', until: 'ch7.done' },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },

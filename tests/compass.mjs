@@ -53,6 +53,8 @@ check(`los lugares se pueden pisar ${places.buried.join(' | ')}`, !places.buried
 const roads = await g.page.evaluate(() => {
   const { rooms, quests, route, state } = window.ferralia;
   const facts = [...new Set([...rooms.values()].flatMap(({ exits }) => exits.flatMap(({ requires, needs }) => [requires, needs])).filter(Boolean))];
+  // Quien se fue por un tiempo ya volvió.
+  facts.push(...[...rooms.values()].flatMap(({ npcs = [] }) => npcs.flatMap(({ away = [] }) => away.map(([, back]) => back))));
   const cut = [];
   for (const quest of quests) {
     for (const step of quest.steps) {
