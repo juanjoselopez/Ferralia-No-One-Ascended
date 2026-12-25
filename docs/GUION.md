@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1 a 4 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1 a 6 ya están en el juego; lo que sigue se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 5 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 7 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -27,6 +27,8 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 | La cuenta de Elia (C3-marks) | La madre de Miri ya había medido el final | Nadie le hizo caso, y nada más |
 | Las chapas del bosque (C4-names) | Un árbol por persona; miles de árboles, y subieron 212 | Un homenaje de despedida |
 | Programa Retoño (C4-memory-1) | «Uno por cada persona que no contestó» | Falta el principio del registro: no se sabe qué se preguntó |
+| El medidor de la roca (C5-memory-1) | Alcanzaba para doscientos años. «Corrección: para once» | Se apuraron para irse antes |
+| Oído Nueve (C6-memory) | Dos lados que cavaban uno hacia el otro, y la orden de informar la posición | «Si se iban para arriba, ¿por qué cavaban para abajo?» Nadie contesta |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C11-05) | Nadie ascendió | — |
 
@@ -97,10 +99,10 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 | Mabel Crudo | Armadillo | Supervisora de Pozo Negro. Tapó un accidente, y después otro para que no se notara el primero |
 | Varga | Zorrillo | Vicepresidente de Pozo Negro. Compra y vende todo, y prefiere no preguntar |
 | Los ausentes | Lo que el petróleo guardó de treinta y un turnos | No atacan por odio. Buscan la salida y no saben que ya no la necesitan |
-| Cándida, Gaspar y Tita | Lechuza, tapir y ajolote | Viven en Candil, el pueblo sin noche: la farolera, un obrero que olvida que cenó y una niña que nunca vio la oscuridad |
-| Mabel Crudo | Armadillo | Supervisora de Pozo Negro. Tapó un accidente, y después otro para que no se notara el primero |
-| Varga | Zorrillo | Vicepresidente de Pozo Negro. Compra y vende todo, y prefiere no preguntar |
-| Los ausentes | Lo que el petróleo guardó de treinta y un turnos | No atacan por odio. Buscan la salida y no saben que ya no la necesitan |
+| Grit | Tejón | Supervisor de Veta Hueca. Escucha el suelo con una trompetilla. Avisó tres veces del derrumbe del Pozo Viejo y nadie le hizo caso. Desde entonces cree que lo tiró su grito |
+| Basalto | Rinoceronte | Supervisora general de Veta Hueca. Lleva dos años sin oír y no se lo dijo a nadie |
+| Vera, Timo y Rocco | Zorra voladora, lémur y wombat | Viven en Susurro, el pueblo que no hace ruido: la guardiana de una campana sin badajo, un niño que traduce y agrega cosas, y un minero que le pide perdón al piso |
+| El Metal que Despertó | Zapadora Hacedora | Cava hacia cualquier sonido. Nadie le dijo que parara |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -6070,33 +6072,637 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ---
 
-## Capítulos 6 a 9. Cuatro fuegos
+## Capítulo 6. Cantera Veta Hueca
 
-*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Un pueblo que aprendió a vivir sin hacer ruido, alguien que avisó y no fue oído, y una máquina que cava hacia cualquier sonido.*
 
-### Complejo 5 · Cantera Veta Hueca
+### Parte 1 · En voz baja
 
-*Miri acompaña a Rook.*
+*Lo que va entre paréntesis se dice en voz baja. Lo de Vera, con las manos: si nadie traduce, son puntos suspensivos.*
 
-**C3-5A · Grit, topo**
+### C6-01 · Un temblor con horario
 
-**GRIT:** Escucho el suelo desde niño. Antes roncaba. Ahora cruje.
+*La Linterna, de noche. Cae polvo de la cúpula. Moss llega corriendo.*
+
+**MIRI:** ¿Eso fue un temblor?
+
+**BARNABY:** El cuarto de hoy. Siempre a la misma hora.
+
+**MIRI:** Un temblor no tiene horario. Una máquina, sí.
+
+**MOSS:** ¡Rook! ¡Rook! ¡Se abrió la pared!
+
+**ROOK:** ¿Cuál pared?
+
+**MOSS:** La del campamento. Al lado de la cama de la abuela. Hay un hueco, y del hueco sale aire.
+
+**MOSS:** Huele a… no sé. Yo conozco ese olor, y nunca lo había olido.
+
+**MIRI:** Hacia ese lado está Veta Hueca.
+
+**ROOK:** ¿Cuánto falta para que se abra otra pared?
+
+**BARNABY:** Depende de si alguien apaga lo que está haciendo eso.
+
+**MIRI:** Esta vez voy contigo.
+
+**ROOK:** Son túneles. A oscuras.
+
+**MIRI:** Ya sé cómo son los túneles. Traje dos lámparas.
+
+### C6-02 · Una ventana nueva
+
+*El campamento bajo Cogsend. En la pared hay un hueco, al lado de la cama de Tula.*
+
+**TULA:** Estaba durmiendo y de golpe tuve una ventana.
+
+**MOSS:** ¡Una puerta!
+
+**TULA:** Las puertas las abre uno. Esto se abrió solo.
+
+**MIRI:** No es una grieta. Es un túnel viejo que estaba tapado.
+
+**ROOK:** ¿Desde cuándo?
+
+**TULA:** Desde antes del chico. Ahí mismo lo encontré, sentado contra esa pared, con un casco que le llegaba a la nariz.
+
+**MOSS:** Todavía me llega.
+
+**MIRI:** ¿Y no dijo de dónde venía?
+
+**TULA:** No hablaba. Hacía cosas con las manos. Pensé que tenía frío.
+
+### C6-03 · Dos carteles
+
+*Un túnel viejo, apuntalado con madera.*
+
+**MIRI:** Un cartel. «SILENCIO».
+
+**ROOK:** Más allá hay otro.
+
+**MIRI:** ¿Qué dice?
+
+**ROOK:** «SILENCIO».
+
+### C6-03-fall · El techo oye
+
+*Rook golpea una rata y se les viene encima medio techo.*
+
+**ROOK:** …
+
+**MIRI:** (Creo que ya entendí los carteles.)
+
+**ROOK:** (El techo oye.)
+
+**MIRI:** (¿Por qué hablamos en voz baja?)
+
+**ROOK:** (No sé. Empezaste tú.)
+
+### C6-rim · Una montaña al revés
+
+*La salida del túnel. Una mina a cielo abierto, en escalones.*
+
+**MIRI:** (Es una montaña al revés.)
+
+**ROOK:** (La sacaron y no la devolvieron.)
+
+**ECO:** El techo de este túnel se sostiene por costumbre.
+
+**MIRI:** (¡Eco! ¡Más bajo!)
+
+**ECO:** (El techo de este túnel se sostiene por costumbre.)
+
+### C6-mole · Los ojos cerrados
+
+*Un topo ciego levanta la nariz.*
+
+**ECO:** (Ese animal tiene los ojos cerrados.)
+
+**ROOK:** (Entonces no nos ve.)
+
+**ECO:** (No. Pero acaba de girar una oreja cuando usted lo dijo.)
+
+### C6-wheels · Medias para una vagoneta
+
+*Unas vagonetas viejas, con las ruedas forradas.*
+
+**ECO:** (Las ruedas de esta vagoneta tienen una funda de fieltro, cosida a mano.)
+
+**ROOK:** (¿Quién le pone medias a una vagoneta?)
+
+**ECO:** (Hay una letra en la costura. Una «N».)
+
+### C6-gate · A quién le pide perdón
+
+*Una puerta forrada en fieltro. Rocco, wombat, tropieza y se disculpa con el piso.*
+
+**ROCCO:** (Perdón.)
+
+**MIRI:** (¿A quién le pide perdón?)
+
+**ROCCO:** (A la montaña. Me tropecé.)
+
+**ROCCO:** (¿Vienen de la empresa?)
+
+**ROOK:** (No.)
+
+**ROCCO:** (Mejor. Los de la empresa hablan como si el techo fuera de ellos.)
+
+**ROCCO:** (Pasen. Susurro está ahí adentro. Si estornudan, que sea para afuera.)
+
+### C6-04 · Hablar con las manos
+
+*Susurro. Casas de tela, una campana enorme y nadie que levante la voz. Vera saluda con las manos y Timo traduce.*
+
+**MIRI:** (Todo el pueblo está forrado en tela.)
+
+**VERA:** «…»
+
+**TIMO:** (Dice que bienvenidos. Y que no toquen nada.)
+
+**VERA:** «…»
+
+**TIMO:** (Bueno, eso último lo dije yo.)
+
+**ROOK:** (¿Ella no habla?)
+
+**TIMO:** (Habla todo el día. Con las manos.)
+
+**TIMO:** (Es sorda de nacimiento. Dice que no pongan esa cara, y que hay sopa.)
+
+**MIRI:** (¿Y los demás? Nadie hace un ruido.)
+
+**TIMO:** (Hace ocho años alguien pegó un grito en el Pozo Viejo. Se cayó el Pozo Viejo.)
+
+**TIMO:** (Ese día aprendimos todos a hablar como ella.)
+
+**VERA:** «…»
+
+**TIMO:** (Dice que con miedo éramos mejores alumnos.)
+
+**ROOK:** (¿Por qué tiembla la montaña?)
+
+**TIMO:** (Pregúntale a Grit. Escucha el suelo. Vive en la Geoda, detrás de las galerías, y no quiere visitas.)
+
+**MIRI:** (Rook. Aquí vive un montón de gente, y hay una sola salida.)
+
+**ROOK:** (¿Te quedas?)
+
+**MIRI:** (Alguien tiene que contarlos y enseñarles por dónde. Y yo tengo que aprender a preguntar.)
+
+**MIRI:** (Te hablo por las tuberías. Un golpe es «sí». Dos, «no». Muchos, «corre».)
+
+### C6-05 · Un golpe es sí
+
+*Boca de galería. Miri se quedó en Susurro y contesta por las tuberías, con golpecitos.*
+
+**ROOK:** (Miri, ¿me oyes?)
+
+**ECO:** (Un golpe. Según lo acordado, «sí».)
+
+**ROOK:** (¿Todo bien por ahí?)
+
+**ECO:** (Un golpe.)
+
+**ROOK:** (¿Qué estás aprendiendo?)
+
+**ECO:** (Once golpes. Eso no estaba en el acuerdo.)
+
+### C6-props · ¿Y eso es malo?
+
+*Un puntal sostiene una losa.*
+
+**ECO:** (Este puntal sostiene esa losa. Si lo rompe, la losa baja.)
+
+**ROOK:** (¿Y eso es malo?)
+
+**ECO:** (Depende de dónde esté usted.)
+
+### C6-old · Donde termina el mapa
+
+*El fondo de las galerías. Una pared de piedras caídas y un túnel chico, tapado.*
+
+**ECO:** (Aquí termina el mapa. Detrás de esa pared estaba el Pozo Viejo.)
+
+**ROOK:** (Hay un túnel chico, tapado.)
+
+**ECO:** (Mide sesenta centímetros. Por ahí no pasa un adulto.)
+
+### C6-heap · Las piedras no respiran
+
+*Un nido de cascotes, al final de las galerías.*
+
+**ECO:** (Ese montón de piedras respira.)
+
+**ROOK:** (Las piedras no respiran.)
+
+**ECO:** (Las piedras, no.)
+
+### C6-heap-half · Por eso se viste
+
+*El Montón se queda casi sin piedras.*
+
+**ROOK:** (Debajo es blando.)
+
+**ECO:** (Por eso se viste.)
+
+### C6-heap-end · Ponte esto
+
+*El animal tiembla en un rincón, sin nada encima.*
+
+**ROOK:** …
+
+**ROOK:** (Toma. Ponte esto.)
+
+**ECO:** (Le dio un balde.)
+
+**ROOK:** (Es redondo, es duro y no se cae del techo.)
+
+**ECO:** (Parece satisfecho. No tengo cómo medirlo.)
+
+### C6-06 · La misma nota
+
+*La Geoda. Los cristales suenan cuando alguien hace ruido.*
+
+**ECO:** (Estos cristales suenan en la misma nota que mi lente.)
+
+**ROOK:** (¿Y eso es bueno?)
+
+**ECO:** (Me hace cosquillas. No sabía que podía.)
+
+### C6-07 · Contesta
+
+*Eco apunta la lente a un cristal lejano, y el cristal canta.*
+
+**ECO:** (Si alumbro este punto, contesta.)
+
+**ROOK:** (¿Qué dice?)
+
+**ECO:** (La misma nota que le di.)
+
+**ROOK:** (Entonces no contesta. Repite.)
+
+**ECO:** (Es más de lo que recibo casi siempre.)
+
+> **Nuevo poder de Eco: Resonancia.**
+
+### C6-dark · Haga ruido
+
+*Una galería sin luz.*
+
+**ROOK:** (Aquí no se ve nada.)
+
+**ECO:** (Haga ruido.)
+
+**ROOK:** (Llevo una hora tratando de no hacerlo.)
+
+**ECO:** (Lo sé. Este es el lugar.)
+
+### C6-song · Cinco notas
+
+*La puerta repite una melodía.*
+
+**ECO:** (La puerta está cantando.)
+
+**ROOK:** (Son cinco notas.)
+
+**ECO:** (Alguien la afinó. Los cristales, solos, no se ponen de acuerdo.)
+
+### C6-grit · Dos pies que no saben pisar
+
+*El puesto de Grit. Un tejón viejo, con una trompetilla apoyada en el suelo.*
+
+**GRIT:** Una herramienta en la mano. Algo que flota detrás. Y dos pies que no saben pisar.
+
+**ROOK:** (¿Grit?)
+
+**GRIT:** Aquí puedes hablar normal. A este techo lo conozco.
+
+**ROOK:** Necesito saber por qué tiembla la montaña.
+
+**GRIT:** Porque abajo hay una máquina que la muele. Se lo dije a Basalto. Dos veces, en persona.
+
+**ROOK:** ¿Y qué contestó?
+
+**GRIT:** Dijo que sí con la cabeza.
+
+**ROOK:** Entonces la apago yo.
+
+**GRIT:** Cuatro fábricas. Cada una se cayó con un ruido que oí desde aquí.
+
+**GRIT:** ¿Sabes qué se cae si haces ese ruido en esta?
+
+**ROOK:** Todo.
+
+**GRIT:** Un pueblo.
+
+**GRIT:** La salida está detrás de ti. Te la voy a mostrar.
+
+### C6-grit-half · Hazlo con miedo
+
+*Grit guarda la trompetilla.*
+
+**GRIT:** Estás pisando más bajo. Bien.
+
+**GRIT:** Ahora hazlo con miedo.
+
+### C6-grit-end · Las cuatro y diez
+
+*Grit se sienta. Hace ocho años que no dice tantas palabras juntas.*
+
+**GRIT:** …Ya está.
+
+**GRIT:** Podías haberme tirado el techo encima.
+
+**ROOK:** Arriba vive gente.
+
+**GRIT:** Eso ya lo sé yo. Que lo sepas tú es otra cosa.
+
+**ROOK:** ¿Por qué dejaste de avisar?
+
+**GRIT:** Porque el grito del Pozo Viejo fue mío.
+
+**GRIT:** Crujía. Fui tres veces a la oficina. El último día no fui: grité. Salieron todos, y se cayó detrás.
+
+**ROOK:** Entonces sirvió.
+
+**GRIT:** Todos menos uno. Un chiquito que era de todos: cada semana dormía en una casa distinta.
+
+**GRIT:** Le puse mi casco y lo metí por un túnel de este ancho. El túnel también se cerró.
+
+**ROOK:** …¿Un casco que le llegaba a la nariz?
+
+**GRIT:** ¿Cómo sabes?
+
+**ROOK:** Cuando esto termine, quiero que conozcas a alguien. No quiero equivocarme antes.
+
+**GRIT:** …
+
+**GRIT:** Toma. Cargas sísmicas. La onda va por el suelo y rompe la roca marcada. Nada más.
+
+**GRIT:** El truco no es la fuerza. Es saber qué hay detrás.
+
+**GRIT:** Debajo de mi puesto hay una estación más vieja que la mina. Por ahí se llega a la Veta. Yo no bajo: ahí hay otra cosa escuchando.
 
 > **Nueva habilidad: Cargas sísmicas.**
 
-**C3-5B · Supervisora general Basalto, rinoceronte**
+### Parte 2 · Quién escucha
 
-**BASALTO:** Me ordenaron cavar hasta encontrar metal Hacedor. Nadie me dijo qué hacer si el metal despertaba.
+*Debajo de la cantera hay un lugar hecho para oír.*
 
-*Al caer:*
+### C6-08 · Dos golpes
 
-**BASALTO:** Lo que sale de aquí viaja a Verdín. Vuelve en frascos. Los frascos no tienen nombre.
+*Oído Nueve. Hormigón, bocinas y una puerta. Rook avisa por la tubería.*
 
-> **Martillo sísmico.** Pista: *Química Verdín.*
+**ROOK:** (Miri. Encontré a Grit. Voy más abajo.)
 
-**C3-5C · Derrumbe**
+**ECO:** (Dos golpes. «No».)
 
-*Rook sostiene una viga. Miri podría salir. Se queda.*
+**ROOK:** (¿Cómo que no?)
+
+**ECO:** (Ahora son muchos. «Corre».)
+
+**ROOK:** (¿Que corra hacia dónde?)
+
+**ECO:** (Un golpe. «Sí».)
+
+**ROOK:** (El código necesita trabajo.)
+
+### C6-hush · Nada
+
+*La puerta tiene un micrófono.*
+
+**ECO:** (La puerta tiene un micrófono. Está escuchando.)
+
+**ROOK:** (¿Qué quiere oír?)
+
+**ECO:** (Nada.)
+
+### C6-memory-1 · Turno cuarenta
+
+*Grabación, en la sala de bocinas.*
+
+**VOZ GRABADA:** Turno cuarenta. Seis horas con la oreja contra la pared.
+
+**VOZ GRABADA:** Del otro lado también cavan. Van más rápido que nosotros.
+
+**ROOK:** ¿Del otro lado de qué?
+
+### C6-memory-2 · Tres, pausa, tres
+
+*Grabación, en las literas.*
+
+**VOZ GRABADA:** Esta noche golpearon. Tres, pausa, tres.
+
+**VOZ GRABADA:** No es una máquina. Una máquina no espera.
+
+**VOZ GRABADA:** Contesté.
+
+### C6-memory-3 · La posición
+
+*Grabación, junto a la pared.*
+
+**VOZ GRABADA:** Me ordenaron informar la posición. Con la posición mandan la carga.
+
+**VOZ GRABADA:** Esta noche no la informé.
+
+**VOZ GRABADA:** Del otro lado tampoco informaron la mía. Lo sé porque sigo aquí.
+
+### C6-memory-4 · Ya no contestan
+
+*Grabación, al fondo de la pared.*
+
+**VOZ GRABADA:** Golpeé tres veces.
+
+**VOZ GRABADA:** Golpeé otras tres.
+
+**VOZ GRABADA:** Ya no contestan.
+
+### C6-wall · Del ancho de un dedo
+
+*La pared que separaba un lado del otro.*
+
+**ROOK:** (Hay marcas de este lado, a la altura de una oreja.)
+
+**ECO:** (Y un agujero del ancho de un dedo. Atraviesa la pared.)
+
+**ROOK:** (Si se iban para arriba, ¿por qué cavaban para abajo?)
+
+**ECO:** (No tengo un dato que una las dos cosas.)
+
+### C6-hunt · En paralelo
+
+*Un pasillo largo. Algo avanza por dentro de la roca.*
+
+**ECO:** (Algo avanza dentro de la roca. En paralelo a nosotros.)
+
+**ROOK:** (¿Nos vio?)
+
+**ECO:** (No creo que vea. Le sugiero no comprobar si oye.)
+
+### C6-awoken · ¿En cuál?
+
+*El oído: una sala redonda con cuatro columnas. No hay nadie.*
+
+**ECO:** (No está en la sala. Está en la pared.)
+
+**ROOK:** (¿En cuál?)
+
+**ECO:** (Ahora, en la otra.)
+
+### C6-awoken-half · Por abajo
+
+*Las orugas dejan de sonar en las paredes.*
+
+**ECO:** (Ya no viene por los costados.)
+
+**ROOK:** (¿Por dónde, entonces?)
+
+**ECO:** (Le sugiero no quedarse donde está.)
+
+### C6-10 · ¿Hay alguien escuchando?
+
+*La zapadora se apaga. En un parlante roto, la estación repite su última transmisión.*
+
+**ECO:** La placa dice: «Zapadora nueve. Avanza hacia el sonido».
+
+**ROOK:** ¿Y nadie le dijo que parara?
+
+**ECO:** Estaba apagada. La encendieron hace un mes, desde la Veta.
+
+**VOZ GRABADA:** ¿Hay alguien escuchando?
+
+**ECO:** Sí.
+
+**ROOK:** Eco. Eso es una grabación.
+
+**ECO:** Lo sé.
+
+**ECO:** Nadie le había contestado.
+
+### C6-11 · Hablar normal
+
+*La Veta. Una caverna roja y una máquina que la muele desde adentro.*
+
+**ROOK:** (Qué ruido.)
+
+**ECO:** Es la Quebrantadora. Muele cuarenta toneladas por hora. Con ella en marcha, aquí no nos oye nadie.
+
+**ROOK:** Por fin puedo hablar normal.
+
+**ECO:** No nos oye nadie. Eso incluye a quien tendría que oírnos.
+
+### C6-basalto · El turno está cerrado
+
+*Una cabina colgada de cuatro cables. Basalto, rinoceronte, no levanta la vista de los papeles.*
+
+**BASALTO:** El turno está cerrado. Salga.
+
+**ROOK:** La montaña se está cayendo. Hay un pueblo arriba.
+
+**BASALTO:** Sí.
+
+**ROOK:** ¿Sí?
+
+**BASALTO:** Sí, sí. Déjelo en la mesa.
+
+**ROOK:** …No traje nada para dejar en la mesa.
+
+**BASALTO:** Me ordenaron cavar hasta encontrar metal Hacedor. Lo encontré. Nadie me dijo qué hacer si el metal despertaba.
+
+**ROOK:** Apáguelo.
+
+**BASALTO:** Perfecto. Hasta mañana, entonces.
+
+**ECO:** Sus respuestas no corresponden a lo que usted pregunta.
+
+**BASALTO:** ¿Eso es una llave?
+
+**BASALTO:** Ya veo. Usted viene a cerrar.
+
+### C6-basalto-two · Ni se dio vuelta
+
+*Basalto apoya la mano en el piso.*
+
+**BASALTO:** No me hace falta verte. Te siento los pies.
+
+**ROOK:** Eco. Le grité «cuidado» y ni se dio vuelta.
+
+**ECO:** Lo noté. No creo que sea mala educación.
+
+### C6-basalto-three · Todavía hay turno
+
+*El techo empieza a caer sobre los dos.*
+
+**ECO:** El techo está cediendo. Esto ya no depende de la pelea.
+
+**BASALTO:** ¡Todavía hay turno!
+
+### C6-basalto-fall · No se da vuelta
+
+*Una losa cruje sobre Basalto, que está de espaldas. Gritar no sirve. Hay que alumbrarla.*
+
+**ROOK:** ¡Basalto! ¡Levántese! ¡La losa!
+
+**ECO:** No se da vuelta.
+
+**ROOK:** ¡BASALTO!
+
+**ECO:** Rook. No la oye.
+
+### C6-basalto-end · Había una luz
+
+*La losa cae donde Basalto estaba hace un segundo.*
+
+**BASALTO:** …Había una luz.
+
+**BASALTO:** ¿Hace cuánto que me estaba gritando?
+
+**ROOK:** Desde que entré.
+
+**BASALTO:** Más despacio. Y de frente.
+
+**ROOK:** Desde. Que. Entré.
+
+**BASALTO:** Ah.
+
+**BASALTO:** Hace dos años que no oigo. Una jefa que no oye no es jefa, así que no se lo dije a nadie.
+
+**BASALTO:** Decía que sí con la cabeza. Casi siempre acertaba.
+
+**ROOK:** Vino un tejón. Dos veces.
+
+**BASALTO:** Me acuerdo. Movía mucho la boca. Le dije que sí.
+
+**ROOK:** Le estaba avisando de esto.
+
+**BASALTO:** …
+
+**ROOK:** En el pueblo hay una mujer que nació sorda. Les enseñó a todos a hablar con las manos.
+
+**BASALTO:** Nadie me lo contó.
+
+**ROOK:** Creo que sí se lo contaron.
+
+**BASALTO:** Tome. El Martillo de la Quebrantadora. Sin él no vuelve a arrancar.
+
+**BASALTO:** Yo voy por el tejón. Le debo una conversación.
+
+> **Nueva habilidad: Martillo sísmico.**
+
+### C6-beam · ¿Qué haces aquí?
+
+*El túnel de salida. Cae una viga y Rook la sostiene. Miri entra con dos lámparas.*
+
+**MIRI:** ¡Rook!
+
+**ROOK:** ¿Qué haces aquí?
+
+**MIRI:** ¡Dejaste de contestar los golpes!
+
+### C6-beam-hold · No
+
+*Rook sostiene la viga. Miri podría salir.*
 
 **ROOK:** Sal.
 
@@ -6106,12 +6712,536 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **MIRI:** Estoy pensando. Pensar me sale mejor contigo que sin ti.
 
-*Miri encuentra la palanca. Salen a la vez, con polvo hasta las orejas.*
+**MIRI:** Esa viga tiene un gato debajo. Si encuentro la palanca…
+
+### C6-beam-end · Los dos
+
+*Miri encuentra la palanca del gato hidráulico.*
+
+**MIRI:** ¡Ahora! ¡Los dos!
+
+**ROOK:** …
+
+**MIRI:** Tienes polvo hasta en las orejas.
 
 - ▸ «No vuelvas a hacer eso.»
   - **MIRI:** ¿Salvarte? Lo anoto.
 - ▸ «Gracias.» **[Vínculo +5]**
   - **MIRI:** …De nada, Chatarra.
+
+**MIRI:** Arriba están todos listos, cada uno con su bulto. Y nadie sabe cuándo correr.
+
+**ROOK:** Hace falta algo que se oiga hasta en la última casa.
+
+**MIRI:** En ese pueblo nadie hace ruido hace ocho años.
+
+**ROOK:** Hoy sí.
+
+### Cierre · La cuenta
+
+*Todo el capítulo se pidió silencio. Ahora hace falta el ruido más grande posible.*
+
+### C6-bell · Que le pegues fuerte
+
+*La campana de Susurro. Vera pone la mano sobre el metal.*
+
+**VERA:** «…»
+
+**MIRI:** (Dice que no tiene badajo. Se lo sacó ella misma.)
+
+**ROOK:** (Traje uno.)
+
+**VERA:** «…»
+
+**ROOK:** (¿Qué dijo?)
+
+**MIRI:** (Que le pegues fuerte. Que ella también la quiere sentir.)
+
+### C6-bell-end · ¿Qué te pasa?
+
+*El pueblo entero sale a la calle. Timo grita por primera vez en su vida.*
+
+**TIMO:** ¡¡AAAAAAH!!
+
+**ROOK:** ¿Qué te pasa?
+
+**TIMO:** ¡Nada! ¡Llevaba toda la vida guardándomelo!
+
+**MIRI:** ¡Todos al túnel! ¡Corran! ¡Y griten si quieren!
+
+### C6-count · No empujen
+
+*La boca del túnel, en el campamento. Inés cuenta a los que pasan.*
+
+**INÉS:** Cuarenta y tres. Cuarenta y cuatro. No empujen. Cuarenta y cinco.
+
+**ROOK:** ¿Inés?
+
+**INÉS:** Me escribió la señorita Vantorre. Dijo que hacía falta alguien que supiera contar.
+
+**INÉS:** Falta uno.
+
+**MIRI:** Grit.
+
+### C6-count-2 · Pisa como un derrumbe
+
+*Grit sale último, con Basalto del brazo.*
+
+**GRIT:** Esta señora pisa como un derrumbe.
+
+**BASALTO:** Está hablando de mí. Lo veo.
+
+**INÉS:** Cuarenta y seis. Y una que no estaba en la lista.
+
+**ROOK:** Entonces ya están todos.
+
+**INÉS:** No. En la lista vieja son cuarenta y siete.
+
+**GRIT:** Ese falta hace ocho años. Sáquelo.
+
+**INÉS:** Yo ya no saco a nadie de una lista.
+
+### C6-count-3 · ¿Este es suyo?
+
+*Moss se saca el casco.*
+
+**MOSS:** …
+
+**MOSS:** ¿Este es suyo?
+
+**GRIT:** …
+
+**GRIT:** Te llegaba a la nariz.
+
+**MOSS:** Todavía me llega.
+
+**INÉS:** Cuarenta y siete.
+
+**INÉS:** Cuadra.
+
+### C6-12 · Nadie ha hecho un ruido
+
+*Puerto Salvia, al día siguiente. Cuarenta puertas nuevas, y gente detrás.*
+
+**CELIA:** Llevan una hora aquí y nadie ha hecho un ruido.
+
+**MIRI:** Dales tiempo.
+
+**TIMO:** (¿Aquí qué se cae si grito?)
+
+**CELIA:** Nada. Un par de gaviotas, como mucho.
+
+**TIMO:** ¡HOLA!
+
+**TIMO:** …No se cayó nada.
+
+**BASALTO:** ¿Qué está haciendo ella?
+
+**MIRI:** Le está enseñando una palabra. Dice que la repita, con las dos manos.
+
+**BASALTO:** ¿Qué significa?
+
+**GRIT:** «Perdón».
+
+**BASALTO:** …
+
+**GRIT:** Más despacio. Y de frente.
+
+### C6-12-2 · Vuelve en frascos
+
+*Basalto, un poco aparte.*
+
+**ROOK:** Lo que salía de la Veta, ¿adónde iba?
+
+**BASALTO:** A Química Verdín. Vuelve en frascos.
+
+**ROOK:** ¿Frascos de qué?
+
+**BASALTO:** Nunca supe. Los frascos no tienen nombre.
+
+### C6-13 · «Sopa»
+
+*La Linterna, esa noche. Miri practica señas.*
+
+**ROOK:** ¿Qué es eso que haces con las manos?
+
+**MIRI:** «Escucha.» Esta es «cuidado». Esta, «sopa».
+
+**ROOK:** ¿Y la última?
+
+**MIRI:** Esa es un nombre. Los nombres no se eligen: te los pone otro.
+
+**ROOK:** ¿De quién es?
+
+**MIRI:** …De nadie.
+
+**ECO:** La hizo once veces, siempre mirando hacia aquí.
+
+**MIRI:** Eco, baja la voz.
+
+**ECO:** (La hizo once veces.)
+
+### C6-pin · Faltantes: ninguno
+
+*El despacho del Senescal. Sale el quinto alfiler.*
+
+**CONTADOR:** Veta Hueca, Senescal. Cerrada.
+
+**VARRO:** Tres. ¿Faltantes?
+
+**CONTADOR:** Ninguno.
+
+**VARRO:** ¿Ninguno?
+
+**CONTADOR:** Alguien los contó a la salida. Uno por uno.
+
+**VARRO:** …
+
+**VARRO:** Entonces hay alguien contando antes que yo.
+
+**CONTADOR:** ¿Quiere que averigüe quién?
+
+**VARRO:** No. Averigua cómo le cuadra.
+
+### Voces de Susurro y del camino
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C6-miri-1 · Con eso se vive
+
+*Miri, en la plaza de Susurro.*
+
+**MIRI:** (Ya sé decir «hola», «sopa» y «cuidado». Con eso se vive.)
+
+### C6-miri-2 · Un solo túnel
+
+*Miri, después de que Rook encuentra a Grit.*
+
+**MIRI:** (Conté las casas. Son cuarenta y cinco personas y un solo túnel.)
+
+**MIRI:** (Le escribí a alguien que sabe contar mejor que yo.)
+
+### C6-miri-3 · Una piedra en el bulto
+
+*Miri, cuando la zapadora ya no cava.*
+
+**MIRI:** (Ya tiene cada uno su bulto listo. Timo metió una piedra. Dice que la va a extrañar.)
+
+### C6-vera-1 · Sin traducción
+
+*Vera, junto a la campana.*
+
+**VERA:** «…»
+
+**ROOK:** (No entiendo, pero gracias.)
+
+### C6-vera-2 · Sé quién viene
+
+*Vera, cuando Rook ya sabe cuatro señas. Sus manos se leen por primera vez.*
+
+**VERA:** «Caminas fuerte. Lo siento en los pies. Me gusta: así sé quién viene.»
+
+**ROOK:** («Escucha. Aquí estoy.»)
+
+**VERA:** «Tienes acento. Pero sí.»
+
+### C6-vera-nela · La que cose fundas
+
+*Vera, si Rook vio las vagonetas forradas.*
+
+**ROOK:** (¿Conocen a una fenec? Cose fundas para las ruedas.)
+
+**VERA:** «…»
+
+**TIMO:** (¡La de las orejas! Viene todas las primaveras a cambiar el fieltro. Nunca cobra.)
+
+**TIMO:** (Este año no vino.)
+
+**VERA:** «…»
+
+**TIMO:** (Dice que dejó un encargo, por si alguien preguntaba: un gorro. Es para su hermana.)
+
+### C6-vera-4 · El mar se siente en las tablas
+
+*Vera en Puerto Salvia, para quien aprendió las señas.*
+
+**VERA:** «El mar se siente en las tablas. Nadie me avisó que era tan conversador.»
+
+### C6-vera-5 · El mar habla demasiado
+
+*Vera en Puerto Salvia, para quien no las aprendió.*
+
+**VERA:** «…»
+
+**TIMO:** Dice que el mar habla demasiado. Y que le cae bien.
+
+### C6-bell-look · Sin badajo
+
+*La campana, de cerca.*
+
+**ECO:** (A la campana le falta el badajo.)
+
+**ROOK:** (Una campana que no suena.)
+
+**ECO:** (La lustran todos los días. El borde está gastado de tanto lustrarlo.)
+
+### C6-homes · Las sillas tienen medias
+
+*Una de las casas calladas.*
+
+**ROOK:** (Las sillas tienen medias.)
+
+**ECO:** (La mesa también. Y el gato, que está dibujado.)
+
+### C6-timo-1 · Manos amarillas
+
+*Timo, lémur, traduce a Vera y agrega cosas.*
+
+**TIMO:** (¿Quieres aprender? Para empezar son cuatro.)
+
+**TIMO:** (Hay manos amarillas pintadas por toda la mina, para los que se pierden. Encuéntralas.)
+
+**ROOK:** (¿Y por qué no me las enseñas tú?)
+
+**TIMO:** (Porque así no te las olvidas.)
+
+### C6-timo-2 · Difíciles de entender
+
+**TIMO:** (Cuatro manos amarillas. No son difíciles de ver. Son difíciles de entender.)
+
+### C6-timo-3 · Tienes acento
+
+*Con las cuatro señas.*
+
+**ROOK:** («Cuidado». «Escucha». «Aquí estoy». «Por aquí».)
+
+**TIMO:** (Tienes acento.)
+
+**ROOK:** (¿Las manos tienen acento?)
+
+**TIMO:** (Las tuyas, sí. Te falta un nombre, pero ese no se elige: te lo pone otro.)
+
+### C6-timo-5 · Practica «perdón»
+
+*Después, en Susurro.*
+
+**TIMO:** (Practica «perdón». Aquí se usa mucho.)
+
+### C6-timo-4 · ¡Hola, Rook!
+
+*En Puerto Salvia.*
+
+**TIMO:** ¡HOLA, ROOK! …Perdón. Todavía estoy probando.
+
+### C6-rocco-1 · Los que repiten todo
+
+*Rocco, en la puerta de fieltro.*
+
+**ROCCO:** (Perdón. No es contigo, es con el piso.)
+
+**ROCCO:** (Los murciélagos eco nos tienen mal. Repiten todo lo que oyen, y más fuerte.)
+
+**ROCCO:** (Ayer uno repitió un estornudo. Perdimos una cornisa.)
+
+**ROCCO:** (Con ocho menos podríamos dormir.)
+
+### C6-rocco-2 · Después se marean
+
+**ROCCO:** (Si les disparas, te devuelven el tiro. Pero justo después se marean.)
+
+### C6-rocco-3 · No oí nada
+
+*Con ocho murciélagos menos.*
+
+**ROCCO:** (¿Ocho? No oí nada.)
+
+**ROCCO:** (Es lo más lindo que le he dicho a alguien.)
+
+### C6-rocco-5 · Soñé con un ruido
+
+*Después, en la puerta de fieltro.*
+
+**ROCCO:** (Anoche dormí seis horas. Soñé con un ruido.)
+
+### C6-rocco-4 · Un balde
+
+*En Puerto Salvia.*
+
+**ROCCO:** Me tropecé con un balde y no pasó nada. Le pedí perdón igual.
+
+### C6-grit-1 · Testigos de yeso
+
+*Grit, en su puesto.*
+
+**GRIT:** En las galerías dejé testigos: un poco de yeso sobre cada grieta, con la hora. Si el yeso se parte, la montaña se movió.
+
+**GRIT:** Nunca volví a leerlos. No quiero saber a qué hora grité.
+
+**ROOK:** Yo sí.
+
+### C6-grit-2 · Donde nadie mira
+
+**GRIT:** Son cinco. Están donde nadie mira, que es donde se rompe todo.
+
+### C6-grit-3 · A qué hora grité
+
+*Con los cinco testigos leídos.*
+
+**ROOK:** El último testigo se partió a las cuatro y diez.
+
+**GRIT:** …¿Y?
+
+**ECO:** En Susurro todos recuerdan el grito. Fue en el cambio de turno, a las cuatro y cuarto.
+
+**GRIT:** …
+
+**ECO:** Cuando usted gritó, el Pozo Viejo llevaba cinco minutos cayendo.
+
+**GRIT:** Entonces no lo tiré yo.
+
+**ECO:** No. Usted lo anunció.
+
+**GRIT:** Ocho años callado por cinco minutos.
+
+### C6-grit-5 · Para creérmelo
+
+*Después de saberlo.*
+
+**GRIT:** Cuatro y diez. Lo repito cada tanto, para creérmelo.
+
+### C6-grit-4 · No se lo digas
+
+*Grit, en el campamento.*
+
+**GRIT:** El chico me está enseñando a distinguir tuercas. Ya sabía. No se lo digas.
+
+### C6-basalto-1 · Más despacio
+
+*Basalto, en Puerto Salvia. Lee los labios.*
+
+**BASALTO:** Más despacio. Y de frente.
+
+**BASALTO:** …Gracias. Ya me sé treinta palabras. Con «sopa» y «perdón» me alcanza para casi todo.
+
+### C6-tula · Una ventana y un tejón
+
+*Tula, después de la cuenta.*
+
+**TULA:** Tengo una ventana, un tejón y cuarenta y seis consuegros.
+
+**TULA:** Y el chico sigue sin lavarse las orejas.
+
+### C6-moss · Un cuaderno
+
+*Moss, sin casco.*
+
+**MOSS:** ¡Dormí en una casa distinta cada semana y no me acuerdo de ninguna!
+
+**MOSS:** Dicen que todos me van a contar cómo era yo. Voy a necesitar un cuaderno.
+
+### C6-celia-1 · Por si hacen falta casas
+
+*Celia, en Puerto Salvia. Miri le escribió antes de que nadie saliera.*
+
+**CELIA:** Miri mandó una carta: «Puede que hagan falta casas. Todavía no sé cuándo».
+
+**CELIA:** Madera hay, y paredes también. Lo que no tenemos son bisagras: aquí se oxidan en un mes.
+
+**ROOK:** En una mina tiene que haber.
+
+**CELIA:** Tráeme tres cajas de las buenas. Con eso armo cuarenta puertas.
+
+### C6-celia-2 · Una pared con ganas
+
+**CELIA:** Una puerta sin bisagras es una pared con ganas.
+
+### C6-celia-3 · No chirrían
+
+*Con las tres cajas.*
+
+**CELIA:** Estas son buenas. Y no chirrían.
+
+**ROOK:** Vienen de un lugar donde no puede chirriar nada.
+
+**CELIA:** ¿Y si al final no viene nadie?
+
+**ROOK:** Entonces van a sobrar puertas.
+
+**CELIA:** Ojalá sobren.
+
+### C6-celia-4 · No sobró ninguna
+
+*Después de la llegada, si hubo bisagras.*
+
+**CELIA:** No sobró ninguna.
+
+### C6-celia-5 · Con alambre
+
+*Después de la llegada, si no las hubo.*
+
+**CELIA:** Armé las puertas con alambre. Cierran, si uno no es exigente.
+
+### C6-pico-1 · Un hueco, como un diente
+
+*Pico, en Nudo.*
+
+**PICO:** Al instrumento le falta una nota. Lo toco y queda un hueco, como un diente.
+
+**ROOK:** ¿Qué nota?
+
+**PICO:** La más alta. La madera no llega. Haría falta algo más duro, que cante igual.
+
+### C6-pico-2 · No me lo explico
+
+**PICO:** Dicen que en la Cantera hay piedras que cantan. También dicen que ahí no se puede hacer ruido. No me lo explico.
+
+### C6-pico-3 · Llega
+
+*Con la esquirla de la Geoda.*
+
+**PICO:** …Llega.
+
+**PICO:** Ahora la canción de la señora suena entera.
+
+**PICO:** Es más alegre de lo que yo creía.
+
+### C6-pip-1 · Dos agujeros para las orejas
+
+*Pip, en la Linterna.*
+
+**ROOK:** Tengo algo para ti. Lo dejó Nela en la Cantera.
+
+**PIP:** Un gorro. Tiene dos agujeros para las orejas.
+
+**PIP:** …Me queda justo.
+
+**PIP:** Lo hizo hace un año. ¿Cómo sabía cuánto me iban a crecer?
+
+**ROOK:** Habrá medido las suyas.
+
+### C6-barnaby · Lo que no se oye
+
+*Barnaby, cuando ya no tiembla.*
+
+**BARNABY:** Escucha.
+
+**ROOK:** No oigo nada.
+
+**BARNABY:** Eso. Ayer a esta hora temblaba.
+
+### C6-relic · Reliquias
+
+**Audífonos de guardia:** La espuma está gastada solo del lado izquierdo.
+
+**Diapasón:** Tiene grabado: «Si la roca contesta, no cave».
+
+**Taza ajena:** Está en este lado de la pared, y las iniciales son del otro.
+
+---
+
+## Capítulos 7 a 9. Tres fuegos
+
+*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 6 · Química Verdín
 

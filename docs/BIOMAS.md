@@ -4,7 +4,7 @@ Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volve
 
 Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
 
-El prólogo y los capítulos 1 a 5 ya se pueden jugar. Lo demás es una propuesta y se ajusta al construirlo.
+El prólogo y los capítulos 1 a 6 ya se pueden jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
 
@@ -444,17 +444,59 @@ Los números son valores iniciales y se ajustan jugando. La oscuridad se dibuja 
 
 ### 5.5 Cantera Veta Hueca
 
-- **Se ve y se siente:** cavernas, cristales y ecos. El suelo respira.
-- **Peligro y acertijo:** el ruido provoca derrumbes; se avanza en silencio o se elige qué derribar.
-- **Enemigos:** Topo ciego (ataca lo que oye), Gólem de veta (se arma con las rocas cercanas), Murciélago eco (devuelve el último ataque recibido), Prospector (deja minas de sonar).
-- **Jefes:** el Metal que Despertó *(bestia)* · Grit *(supervisor)* · Basalto *(gerente)*.
-- **Vuelve el Foco, junto con el sonido** *(pedido del autor; se profundiza al planear el capítulo 6)*. Ideas para empezar:
-  - La luz muestra lo que está cerca y el sonido, lo que está lejos. Hacen falta los dos.
-  - Alumbrar no hace ruido, pero los cristales reparten la luz y pueden delatar a Rook.
-  - El Topo ciego no ve el Foco: solo oye. Otras criaturas, al revés.
-  - No repetir el Ala Cerrada: allá daba miedo la oscuridad; aquí, el silencio.
-- **Cargas sísmicas:** abren roca marcada. **Martillo sísmico:** golpe lento que rompe guardias.
-- **Abre atrás:** paredes de la Cámara Hacedora, túneles del Subsuelo.
+*Jugable. Capítulo 6.* La historia de cada jefe y las decisiones están en [CAPITULO_6.md](CAPITULO_6.md).
+
+```text
+El Tajo          Campamento de la fila ─ La grieta ─ El borde ─ Vagonetas ─ Escalones ─ Las grúas ─ Puerta de fieltro
+Susurro          Puerta de fieltro ─ Susurro (├ Casas calladas └ La campana) ─ Boca de galería
+Galerías mudas   Boca de galería ─ Puntales ─ Costillas ─ Losas ─ Techo bajo (└ Pozo Viejo) ─ El nido
+La Geoda         El nido ─ La primera nota ─ El coro ─ A oscuras ─ Ecos ─ La puerta que canta ─ Pozo de cristal ─ El puesto de Grit
+Oído Nueve       El puesto ─ Oído Nueve ─ Bocinas ─ Literas ─ La pared ─ En paralelo ─ El oído
+La Veta          El oído ─ La Veta ─ Cintas ─ Filones ─ Cuatro cables ─ Cabina ─ La viga ─ Cuesta arriba ─ La campana
+```
+
+**La regla: el ruido.** Lo que hace Rook suena hasta cierta distancia, y lo que tenga oídos reacciona. Donde importa se dibuja un círculo que llega hasta donde llega el sonido, así que también se juega sin sonido. Caminar, saltar y planear no suenan. Suenan los golpes que aciertan, los disparos, las caídas largas y, sobre todo, las explosiones. Se activa con `quiet` y vive en `src/systems/noise.ts`.
+
+**El Tajo. Techo suelto y vagonetas.** El techo suelto tiembla y suelta polvo antes de caer. También les cae a los enemigos. Las vagonetas arrancan con el peso de Rook y vuelven solas. Se declaran con `loose` y `carts`.
+
+**Susurro** *(refugio).* Un pueblo forrado en fieltro, colgado de la pared. Nadie levanta la voz.
+
+**Galerías mudas. Puntales.** Al romper un puntal, la losa que sostenía baja y queda de suelo. A veces conviene y a veces no. Se declaran con `struts`.
+
+**La Geoda. Luz que suena.** El ruido enciende los cristales y ellos lo repiten. Con Resonancia, el Foco también los hace cantar. Las compuertas se abren cuando cantan los suyos, juntos o en orden. Se declaran con `chimes` y `choirs`. Combina el Foco con el sonido, como pidió el autor.
+
+**Oído Nueve. Quedarse quieto.** Unas puertas se abren solo si nadie hace ruido. Las bocinas llevan un sonido de un lado a otro. Se declaran con `hushes` y `horns`.
+
+**La Veta. Todo junto.** Cintas, prensas, techo suelto y roca marcada.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Topo ciego | Corre hacia el último ruido y muerde lo que haya ahí | Callar, o hacer ruido en otro lado |
+| Gólem de veta | Lanza piedras. Los golpes livianos le rebotan | Golpe pesado, picada, Disparo cargado o Martillo |
+| Murciélago eco | Devuelve los disparos | La llave, o aprovechar que después se marea |
+| Prospector | Clava sonares que hacen ruido por él | Romperlos de lejos |
+| Colgante | Parece una piedra más. Cae si oye algo | Hacer ruido desde lejos |
+| Oyente | No se mueve. Si oye algo, dispara una onda | Pasar en silencio |
+
+**Subjefe: el Montón.** Cada golpe le quita una piedra, y el ruido de la pelea le devuelve otras. Hay que llevarlo donde el techo ya cayó.
+
+**Subjefe: Grit.** Va hacia el último ruido y se cubre de frente. Si un cristal canta, se da vuelta. **Da las Cargas sísmicas:** abajo + C sostenido.
+
+**Subjefe: el Metal que Despertó.** Embiste hacia donde suena algo. Un disparo a una columna lo hace chocar. En la segunda mitad sale desde abajo.
+
+**Jefa: Basalto, tres fases.** 1: embiste y martilla; las ondas van por el suelo. 2: siente los pies de Rook y hace estallar la roca donde pisa; en el aire o sobre una plataforma no lo encuentra. 3: todo junto, y el techo también le cae a ella. Termina con el Foco: gritarle no sirve. **Da el Martillo sísmico:** abajo + X en el suelo.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(15)* | El borde, Vagonetas, Escalones, Las grúas, Casas calladas, Puntales, Losas, Pozo Viejo, El coro, A oscuras, Pozo de cristal, Bocinas, En paralelo, Cintas, Filones |
+| Reliquias | La campana, Pozo Viejo, La pared |
+| Señas *(4)* | Casas calladas, Puntales, Pozo Viejo, La Veta |
+| Testigos *(5)* | Puntales, Costillas, Losas, Techo bajo, Pozo Viejo |
+| Bisagras *(3)* | Escalones, Costillas, Literas |
+
+**Abre atrás.** Con las Cargas, la roca marcada del Conducto alto, la Boca de la Zanja y el Pozo de evacuación, que se ve ya en el prólogo. Con el Martillo, la roca dura de la Encrucijada. Con la Resonancia, la compuerta de la Capilla del Ascensor. Son un engranaje y cuatro núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** La Quebrantadora se detiene y la montaña deja de temblar. Susurro queda vacío: su gente vive en Puerto Salvia. Grit se muda al campamento, con Tula y Moss.
 
 ### 5.6 Química Verdín
 

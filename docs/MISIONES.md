@@ -10,7 +10,7 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 
 1. **Avanzan solas.** Se cumplen por lo que Rook hace, no por aceptar un encargo. Si un objeto ya estaba en la mochila, cuenta.
 2. **Siempre dicen adónde ir.** Cada objetivo nombra su lugar. No se pierde nada por explorar en otro orden.
-3. **Ninguna secundaria bloquea la historia** y ninguna caduca, salvo *Nadie se queda*: es una carrera contra el derrumbe. Fallarla cambia una escena, no el final.
+3. **Ninguna secundaria bloquea la historia** y ninguna caduca, salvo dos. *Nadie se queda* es una carrera contra el derrumbe, y *Cuarenta puertas* se cierra cuando la gente llega. Fallarlas cambia una escena, no el final.
 4. **Dan experiencia.** La llave y el guantelete suben de nivel también con misiones, no solo peleando.
 5. **Cada secundaria cuenta algo.** Todas tocan una de dos preguntas: quién paga el costo del agua, y qué pasó con los Hacedores.
 
@@ -32,6 +32,10 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Donde nace el río](#donde-nace-el-río) | Principal | La Linterna | Plataforma de corte | Ambas armas +30, vínculo +5 |
 | [Lo último que queda](#lo-último-que-queda) | Principal | La orilla verde | La Linterna | Ambas armas +35, vínculo +6 |
 | [Cintas azules](#cintas-azules) | Principal | Los Tocones | La cabaña o La Linterna | Ambas armas +20, vínculo +8 |
+| [El turno de noche](#el-turno-de-noche) | Principal | La Linterna | El Faro que no contesta | Ambas armas +25 |
+| [Los ausentes](#los-ausentes) | Principal | El Faro que no contesta | La Linterna | Ambas armas +40, vínculo +8 |
+| [En voz baja](#en-voz-baja) | Principal | La Linterna | El puesto de Grit | Ambas armas +45, vínculo +5 |
+| [Quién escucha](#quién-escucha) | Principal | El puesto de Grit | La Linterna | Ambas armas +50, vínculo +8 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -62,6 +66,18 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Madera con voz](#madera-con-voz) | Secundaria | Nudo | Nudo | Llave +20, guantelete +25, vínculo +4 |
 | [Ocho sierras](#ocho-sierras) | Secundaria | Nudo | Nudo | Llave +40 |
 | [Fila tres](#fila-tres) | Secundaria | La sembradora | Las chapas | Llave +15, guantelete +25 |
+| [Treinta y una lámparas](#treinta-y-una-lámparas) | Secundaria | Candil | Candil | Ambas armas +35, vínculo +6 |
+| [Cómo es la oscuridad](#cómo-es-la-oscuridad) | Secundaria | Candil | Candil | Llave +20, guantelete +25, vínculo +3 |
+| [La cena de Gaspar](#la-cena-de-gaspar) | Secundaria | Candil | Candil | Llave +25, guantelete +20 |
+| [Media docena de faroles](#media-docena-de-faroles) | Secundaria | La Linterna | La Linterna | Guantelete +40 |
+| [La que arregla y no cobra](#la-que-arregla-y-no-cobra) | Secundaria | Tuberías | La Linterna | Llave +25, vínculo +3 |
+| [El tablero de al lado](#el-tablero-de-al-lado) | Secundaria | El fondo | El Parador | Ambas armas +25, vínculo +4 |
+| [Señas](#señas) | Secundaria | Susurro | Susurro o Puerto Salvia | Ambas armas +30, vínculo +5. Se entiende a Vera |
+| [El Pozo Viejo](#el-pozo-viejo) | Secundaria | El puesto de Grit | Donde esté Grit | Ambas armas +45, vínculo +5 |
+| [La piedra que canta](#la-piedra-que-canta) | Secundaria | Nudo | Nudo | Llave +25, guantelete +30, vínculo +4 |
+| [Ocho ecos](#ocho-ecos) | Secundaria | Puerta de fieltro | Donde esté Rocco | Llave +45 |
+| [Ruedas de fieltro](#ruedas-de-fieltro) | Secundaria | Vagonetas | La Linterna | Ambas armas +25, vínculo +4. Otra pista de Nela |
+| [Cuarenta puertas](#cuarenta-puertas) | Secundaria | Plaza del muelle | Plaza del muelle | Ambas armas +30, vínculo +4 |
 
 ## 3. Misiones principales
 
@@ -266,6 +282,34 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 6. Baja hasta el fondo del Pozo | Sala de juntas | Vencer a Varga y alumbrarlo; él entrega la **Celda mayor** |
 | 7. Encuentra la salida | La salida | Seguir a las sombras que señalan |
 | 8. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
+
+### En voz baja
+
+*Capítulo 6, parte 1.* El suelo tiembla todos los días a la misma hora. Un temblor no tiene horario; una máquina, sí.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 5 |
+| 1. Vuelve a la Linterna | La Linterna | Ver la escena |
+| 2. Mira qué se abrió en el campamento bajo Cogsend | Campamento de la fila | Ver la escena; el hueco de la pared lleva a la Cantera |
+| 3. Cruza el Tajo hasta Susurro | Susurro | Llegar a la plaza |
+| 4. Pasa por las Galerías mudas | El nido | Quitarle las piedras al Montón. En la Geoda, Eco aprende **Resonancia** |
+| 5. Encuentra a Grit, el que escucha el suelo | El puesto de Grit | Vencerlo; él entrega las **Cargas sísmicas** |
+
+### Quién escucha
+
+*Capítulo 6, parte 2.* Algo cava hacia cualquier ruido, y una máquina muele la montaña desde adentro.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El puesto de Grit | Vencer a Grit |
+| 1. Baja a Oído Nueve | Oído Nueve | Romper la roca marcada del puesto |
+| 2. Averigua qué cava hacia el ruido | El oído | Apagar al Metal que Despertó |
+| 3. Habla con Basalto, en la Veta | Cabina | Vencerla y alumbrarla; ella entrega el **Martillo sísmico** |
+| 4. Sal de la Veta | La viga y Cuesta arriba | Sostener la viga y correr con Miri |
+| 5. Que Susurro oiga la campana | La campana | Golpearla con el Martillo |
+| 6. Cuéntalos a la salida | Campamento de la fila | Ver la escena |
+| 7. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
 
 ### Cintas azules
 
@@ -650,13 +694,73 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | **Inicio** | El fondo | Vencer al Goteo |
 | 1. Llévale el libro de turnos a Nadia, en el Parador | El Parador | Hablar con Nadia |
 
+### Señas
+
+*Capítulo 6.* En Susurro se habla con las manos. Al aprender cuatro señas, lo que dice Vera deja de ser puntos suspensivos.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Susurro | Hablar con Timo |
+| 1. Encuentra las cuatro manos amarillas | Casas calladas, Puntales, Pozo Viejo, La Veta | Recogerlas |
+| 2. Muéstrale las señas a Timo | Susurro o Puerto Salvia | Hablar con Timo |
+
+### El Pozo Viejo
+
+*Capítulo 6.* Hace ocho años que Grit cree que su grito tiró el Pozo Viejo. Los testigos de yeso saben a qué hora se rompió.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El puesto de Grit o el Campamento de la fila | Hablar con Grit |
+| 1. Lee los cinco testigos de yeso | Puntales, Costillas, Losas, Techo bajo, Pozo Viejo | Recogerlos; aparecen al empezar la misión |
+| 2. Dile a Grit a qué hora se partió el último | Donde esté Grit | Hablar con Grit |
+
+### La piedra que canta
+
+*Capítulo 6.* Al instrumento de Pico le falta la nota más alta. Hace falta haber terminado *Madera con voz*.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Nudo | Hablar con Pico, después de llegar a Susurro |
+| 1. Encuentra algo que cante más agudo que la madera | Ecos | Abrir la compuerta de los tres cristales |
+| 2. Llévaselo a Pico | Nudo | Hablar con Pico |
+
+### Ocho ecos
+
+*Capítulo 6.* Los murciélagos eco repiten todo lo que oyen, y más fuerte.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Puerta de fieltro | Hablar con Rocco |
+| 1. Quita de en medio ocho murciélagos eco | La Geoda | Se cuentan solos |
+| 2. Avísale a Rocco, en voz baja | Puerta de fieltro o Puerto Salvia | Hablar con Rocco |
+
+### Ruedas de fieltro
+
+*Capítulo 6.* Otra pista de Nela: alguien le cosió medias a una vagoneta.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Vagonetas | Mirar las ruedas forradas |
+| 1. Pregunta en Susurro quién cose las fundas | Susurro o Puerto Salvia | Hablar con Vera |
+| 2. Llévale el gorro a Pip | La Linterna | Hablar con Pip |
+
+### Cuarenta puertas
+
+*Capítulo 6.* Miri le escribió a Celia: puede que hagan falta casas. Hay madera y paredes, pero no bisagras. **Caduca** cuando el pueblo llega: Celia arma las puertas con alambre.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Hablar con Celia, después de llegar a Susurro |
+| 1. Junta tres cajas de bisagras en la Cantera | Escalones, Costillas, Literas | Recogerlas |
+| 2. Llévaselas a Celia | Plaza del muelle | Hablar con Celia antes de tocar la campana |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 6 a 9. Cuatro complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
+| 7 a 9. Tres complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
