@@ -19,8 +19,8 @@ export const CHASE_ROOMS: RoomDef[] = [
     id: 'market', name: 'room.market', theme: 'town', backdrop: 'roofs', music: 'chase',
     width: 126, height: 23, map: [21, 1, 6, 1], ambient: 0xc8c0e8,
     carve: [[0, 15, 1, 4]],
-    solids: [[0, 19, 126, 4], [0, 0, 1, 19], [36, 17, 5, 2], [66, 16, 4, 3], [92, 0, 3, 15], [112, 17, 4, 2], [85, 6, 7, 2], [99, 0, 11, 2], [99, 6, 11, 1], [109, 2, 1, 4]],
-    platforms: [[18, 15, 6], [48, 15, 6], [78, 14, 7], [96, 13, 4]],
+    solids: [[0, 19, 126, 4], [0, 0, 1, 19], [36, 17, 5, 2], [66, 16, 4, 3], [92, 0, 3, 15], [112, 17, 4, 2], [85, 6, 7, 2], [99, 0, 11, 2], [101, 6, 9, 1], [109, 2, 1, 4]],
+    platforms: [[18, 15, 6], [48, 15, 6], [78, 14, 7], [96, 13, 4], [97, 6, 4]],
     ropes: [{ id: 'market.rope', x: 100.4, y: 3.7, gate: [102, 6] }],
     props: [
       { frame: 'prop/stall', x: 12, y: 19 }, { frame: 'prop/stall', x: 21, y: 19 }, { frame: 'prop/house/2', x: 31, y: 19 },
