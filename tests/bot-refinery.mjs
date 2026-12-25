@@ -300,7 +300,9 @@ export function installRefinery() {
   /** Lo que no es sala ni pelea: el final de Varga y el tiempo de las llamas. */
   window.botTick = (it) => {
     const { scene, player, walk, press } = it;
-    scene.flareClock = (scene.flareClock ?? 0) + (player.frozen ? 0 : scene.game.loop.delta);
+    // El reloj de las llamas empieza de cero en cada sala.
+    if (scene.flareRoom !== scene.room) Object.assign(scene, { flareRoom: scene.room, flareClock: 0 });
+    scene.flareClock += player.frozen ? 0 : scene.game.loop.delta;
     if (scene.room.def.id !== 'z_lift' || !state.has('varga.beaten') || state.has('varga.dead') || player.frozen) return false;
     clear(press);
     lampOn(scene);
