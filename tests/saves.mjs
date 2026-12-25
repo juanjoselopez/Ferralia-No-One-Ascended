@@ -81,6 +81,14 @@ const NIGHT = ['C5-01', 'C5-02', 'C5-03', 'nodder.dead', 'C5-04', 'C5-05', 'C5-0
 await resume({ ...chapter5, checkpoint: { room: 'e_pier', spawn: 'beacon' }, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT] });
 check('quien cerró tras el Pozo ve el final del capítulo 5', await until('ch5.done', 120));
 
+const chapter6 = { ...chapter5, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT, 'pit.closed', 'C5-10', 'C5-11', 'C5-12', 'C5-pin', 'ch5.done'] };
+await resume({ ...chapter6, checkpoint: { room: 'lantern', spawn: 'beacon' } });
+check('en la Linterna empieza el capítulo 6', await until('C6-01'));
+
+const QUARRY = ['C6-01', 'C6-02', 'C6-03', 'C6-03-fall', 'C6-gate', 'C6-04', 'heap.dead', 'grit.dead', 'C6-grit-end', 'C6-08', 'awoken.dead', 'basalto.dead', 'C6-beam', 'C6-beam-end', 'vein.out'];
+await resume({ ...chapter6, checkpoint: { room: 'u_camp', spawn: 'beacon' }, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end'] });
+check('quien cerró tras la campana ve el final del capítulo 6', await until('ch6.done', 150));
+
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);
 process.exit(failures.length || g.errors.length ? 1 : 0);

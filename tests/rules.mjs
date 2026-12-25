@@ -168,7 +168,7 @@ check('cada situación usa solo su grupo', faces.happy.every((name) => name.incl
 const world = await g.page.evaluate(() => {
   const rooms = [...window.ferralia.rooms.values()];
   const broken = rooms.flatMap((room) => room.exits.filter(({ to, spawn }) => !window.ferralia.rooms.get(to)?.spawns[spawn]).map(({ to }) => `${room.id} → ${to}`));
-  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && !['h_wall', 'm_run'].includes(room.id)).map((room) => room.id);
+  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && !['h_wall', 'm_run', 'ba_run'].includes(room.id)).map((room) => room.id);
   const oneWay = rooms.flatMap((room) => room.exits.filter(({ to }) => !window.ferralia.rooms.get(to).exits.some((back) => back.to === room.id)).map(({ to }) => `${room.id} → ${to}`));
   return { broken, shut, oneWay };
 });
@@ -327,6 +327,64 @@ await g.tap('Enter');
 await g.wait(1500);
 const back = await g.info();
 check('vuelve al punto de guardado con vida completa', back.room === 'dump' && back.hp === 5 && !back.frozen);
+
+// Cada objeto tiene un nombre propio, y los engranajes completan vidas enteras.
+const things = await g.page.evaluate(() => [...window.ferralia.rooms.values()].flatMap(({ pickups = [] }) => pickups.map(({ id, kind }) => ({ id, kind }))));
+const twice = things.map(({ id }) => id).filter((id, i, all) => all.indexOf(id) !== i);
+check(`ningún objeto se repite ${twice}`, !twice.length);
+const gears = things.filter(({ kind }) => kind === 'gear').length;
+check(`los engranajes suman vidas enteras (${gears})`, gears % 4 === 0);
+
+// Veta Hueca: caminar no hace caer el techo; un golpe que acierta, sí. Quieto, la puerta de silencio se abre; golpeando, no.
+const QUARRY = ['ch5.done', 'C6-01', 'C6-02', 'C6-03', 'C6-03-fall', 'C6-gate', 'C6-04', 'heap.dead', 'grit.dead', 'C6-08', 'C6-hush'];
+const rocks = () => g.page.evaluate(() => window.ferralia.game.scene.getScene('game').rocks.filter(({ mode }) => ['fall', 'gone'].includes(mode)).length);
+await g.enter('j_crack', 'door', { abilities: ['dash'], flags: QUARRY });
+await g.skipTalk();
+await g.page.evaluate(() => {
+  const scene = window.ferralia.game.scene.getScene('game');
+  [...scene.combat.enemies].forEach((enemy) => (scene.combat.retire(enemy), enemy.destroy()));
+  scene.miri?.destroy();
+});
+await g.page.evaluate(() => {
+  const { game, rooms } = window.ferralia;
+  const [[x, , w]] = rooms.get('j_crack').loose;
+  const scene = game.scene.getScene('game');
+  scene.player.body.reset((x - 4) * 16, 19 * 16);
+  window.span = [x, w];
+});
+await g.page.evaluate(() => window.ferralia.input.touch('right', true));
+await g.wait(1500);
+await g.page.evaluate(() => window.ferralia.input.touch('right', false));
+check('caminar no hace caer el techo', (await rocks()) === 0);
+await g.page.evaluate(() => {
+  const { player, noise } = window.ferralia.game.scene.getScene('game');
+  noise.make(player.x, player.y - 20, 150);
+});
+await g.wait(200);
+check('el techo avisa antes de caer', (await rocks()) === 0);
+await g.wait(2200);
+check('el ruido hace caer el techo', (await rocks()) > 0);
+
+const silent = async (noisy) => {
+  await g.enter('tu_door', 'left', { abilities: ['dash'], flags: QUARRY });
+  await g.skipTalk();
+  await g.page.evaluate(() => {
+    const { game, rooms } = window.ferralia;
+    const [{ x, floor }] = rooms.get('tu_door').hushes;
+    const { player } = game.scene.getScene('game');
+    player.body.reset(x * 16, floor * 16);
+  });
+  for (let i = 0; i < 16; i++) {
+    if (noisy && i % 4 === 0) await g.page.evaluate(() => {
+      const { player, noise } = window.ferralia.game.scene.getScene('game');
+      noise.make(player.x, player.y - 20, 150);
+    });
+    await g.wait(300);
+  }
+  return g.page.evaluate(() => window.ferralia.state.has(window.ferralia.rooms.get('tu_door').hushes[0].id));
+};
+check('la puerta de silencio se abre si nadie hace ruido', await silent(false));
+check('la puerta de silencio no se abre con ruido', !(await silent(true)));
 
 // Los dos acabados de los dibujos se cambian en plena partida y comparten cada cuadro.
 const art = await g.page.evaluate(() => {

@@ -382,7 +382,7 @@ export function installBot({ immortal, routes: ROUTES }) {
   }
 
   function travel(scene) {
-    if (scene.room.def.id === 'shaft') return climb(scene);
+    if (scene.room.def.id === 'shaft' && !state.can('chime')) return climb(scene);
     // Del capítulo 3 al 4 se cruza el mundo por la red de Faros.
     if (state.has('ch3.done') && !state.has('C4-03')) {
       if (scene.room.def.id === 's_square' && !state.has('C4-01')) return scene.travel({ room: 'lantern', spawn: 'beacon', by: 'fade' });
