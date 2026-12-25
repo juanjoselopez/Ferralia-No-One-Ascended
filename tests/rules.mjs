@@ -302,11 +302,15 @@ const rise = (abilities) => g.enter('f_gate', 'right', { flags: ['C2-07'], abili
   const floor = player.y;
   let frame = 0;
   let top = floor;
+  let apex = 0;
   const step = () => {
     frame++;
-    input.touch('jump', frame > 2 && frame % 26 > 2);
+    // Suelta en lo más alto y vuelve a pulsar: contar cuadros fallaba en una máquina cargada.
+    const { y: vy } = player.body.velocity;
+    if (!apex && frame > 6 && !player.grounded && vy > -20) apex = frame;
+    input.touch('jump', apex ? frame > apex + 1 : frame > 2);
     top = Math.min(top, player.y);
-    if (frame < 60) return;
+    if (frame < 100) return;
     game.events.off('poststep', step);
     input.touch('jump', false);
     resolve(floor - top);
