@@ -51,7 +51,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
-| [Capítulo 3](docs/CAPITULO_3.md) y [capítulo 4](docs/CAPITULO_4.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
+| [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md) y [plan del 5](docs/CAPITULO_5.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia

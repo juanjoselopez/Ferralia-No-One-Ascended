@@ -10,6 +10,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
 - Plan del capítulo 3, construido: [CAPITULO_3.md](CAPITULO_3.md)
 - Plan del capítulo 4, construido: [CAPITULO_4.md](CAPITULO_4.md)
+- Plan del capítulo 5, sin construir: [CAPITULO_5.md](CAPITULO_5.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -19,7 +20,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-25 |
 | Etapa | Prólogo y capítulos 1 a 4 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Confirmar las decisiones de historia del capítulo 4 y escribir el plan del 5 (Refinería Pozo Negro), con su área de terror. Revisar las notas de prueba del autor (F2 y F4) |
+| Próximo paso | Confirmar las decisiones de historia de los capítulos 4 y 5, y construir el 5 (Refinería Pozo Negro). Revisar las notas de prueba del autor (F2 y F4) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -89,7 +90,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | El Bosque con Nombres es un cementerio que nadie reconoce como tal | Propuesta de Claude, por confirmar |
 | 2026-12-24 | Al Barón Cardo no se lo vence a golpes: se deja entrar el viento | Propuesta de Claude, por confirmar |
 | 2026-12-25 | Habrá un área de terror: Eco alumbra, y las sombras que no se iluminan toman cuerpo y hieren a Rook | Pedido del autor |
-| 2026-12-25 | Esa área es el Ala Cerrada, en el capítulo 5 (Refinería Pozo Negro). El poder se llama Foco, porque «la Linterna» ya es el refugio de Miri | Propuesta de Claude, por confirmar. La Refinería ya estaba planeada a oscuras y con enemigos que apagan la luz |
+| 2026-12-25 | Esa área es el Ala Cerrada, en el capítulo 5 (Refinería Pozo Negro). Las sombras son los trabajadores que Mabel escondió. El poder se llama Foco, porque «la Linterna» ya es el refugio de Miri | Aprobado por el autor |
+| 2026-12-25 | El Foco vuelve en el capítulo 6, combinado con el sonido, y en el 11. Cada idea se profundiza al llegar a ese capítulo | Pedido del autor |
 | 2026-12-25 | Subtítulo nuevo: *Echoes of the Makers* / «Ecos de los Hacedores». «Nadie ascendió» queda como nombre del capítulo 11 | Elegido por el autor. De paso, el título ya no adelanta el final |
 | 2026-12-25 | Los personajes no sonríen por defecto. Sonríe quien tiene un motivo: Elia, Rattigan, Varro, Gully y Cardo | Pedido del autor: parecía un libro infantil y no un mundo sin agua |
 | 2026-12-25 | Retratos rehechos al nivel del intento de Google Playground. Cada personaje tiene especie y silueta propias, y su sprite se ve igual que su retrato | Pedido del autor: los personajes parecían primos |
@@ -128,8 +130,9 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
-- [ ] ¿Se aprueba el Ala Cerrada en el capítulo 5: que las sombras tengan la forma de los trabajadores que Mabel escondió, y el nombre Foco? Está en [BIOMAS.md](BIOMAS.md#54-refinería-pozo-negro).
-- [ ] Los capítulos 5 a 9 traen personajes de especies que ya usa otro (Mabel, Grit, Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
+- [ ] ¿Se aprueban las propuestas del capítulo 5? Están en [CAPITULO_5.md](CAPITULO_5.md#12-decisiones-por-confirmar).
+- [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco.
+- [ ] Los capítulos 6 a 9 traen personajes de especies que ya usa otro (Grit, Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
 - [ ] Qué será Inés ahora que perdió la cuenta: aliada, rival o ninguna de las dos.
 - [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
@@ -167,7 +170,9 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 - **Pedido del autor:** un área donde Eco alumbra y las sombras sin iluminar se vuelven enemigos.
 - **Se registra** el Ala Cerrada en la Refinería Pozo Negro: el poder Foco, los Ausentes, las reglas del miedo y el Goteo como subjefe del área. Todavía no hay código.
-- **Archivos:** `BIOMAS.md` (5.4), `DISENO_TECNICO.md` (progresión, poderes y accesibilidad) y `GUION.md` (borrador de escenas).
+- **Plan completo del capítulo** en `CAPITULO_5.md`: seis áreas, tres subjefes, Varga en tres fases y personajes nuevos.
+- **El Foco vuelve** en los capítulos 6 y 11. Las primeras ideas quedaron anotadas en `BIOMAS.md`.
+- **Archivos:** `CAPITULO_5.md`, `BIOMAS.md` (5.4, 5.5 y 6), `DISENO_TECNICO.md` (progresión, poderes y accesibilidad) y `GUION.md` (borrador de escenas).
 
 ### 2026-12-25 · Retratos nuevos y sprites con especie propia
 

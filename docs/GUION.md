@@ -4886,7 +4886,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### Complejo 4 · Refinería Pozo Negro
 
-*Borrador. El área y sus reglas están en [BIOMAS.md](BIOMAS.md#54-refinería-pozo-negro).*
+*Borrador. El plan completo, más reciente que estas líneas, está en [CAPITULO_5.md](CAPITULO_5.md).*
 
 **C3-4 · La puerta tapiada**
 

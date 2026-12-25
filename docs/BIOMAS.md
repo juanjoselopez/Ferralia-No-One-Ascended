@@ -345,7 +345,7 @@ Casa Cardo    Azotea ─ Vestíbulo ─ Sala de maderas ─ Escalera de caoba �
 - **Se ve y se siente:** petróleo, llamaradas lejanas y oscuridad casi total.
 - **Peligro y acertijo:** gas que se enciende con disparos; una luz que alcanza para un solo lado.
 - **Enemigos:** Mechero (explota si se le dispara: conviene cerca de otros), Alquitrán (frena y pega), Farolero (le tapa el ojo a Eco y lo deja sin luz), Bomba andante (se devuelve a golpes), **Ausentes** (sombras; ver abajo).
-- **Jefes:** el Goteo *(bestia, cierra el Ala Cerrada)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*. Falta definir un tercer subjefe, para cumplir la regla de tres por capítulo.
+- **Jefes:** el Cabeceador *(bestia)* · el Goteo *(cierra el Ala Cerrada)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*. El plan completo está en [CAPITULO_5.md](CAPITULO_5.md).
 - **Foco** *(poder de Eco)*: ilumina hacia donde mira Rook. **Taladro:** la picada rompe suelos agrietados. **Celda mayor:** más energía.
 - **Abre atrás:** con el Taladro, suelos del Vertedero y de la Plaza y sótanos de Cogsend. Con el Foco, lugares que ya son oscuros: la Zanja, Dentro del remolcador, La escuela y Bajo las raíces.
 
@@ -355,7 +355,7 @@ Idea del autor: un área oscura donde Eco alumbra y las sombras que no se ilumin
 
 **Por qué aquí.** Mabel presume de treinta años sin un accidente. Los hubo, y los escondió: tapió el ala entera y anotó a la gente como «ausente sin aviso». El petróleo que se filtró ahí tomó la forma de quienes tragó.
 
-`Patio de tanques (se ve la puerta) ─ Faro muerto (Foco) ─ Ala Cerrada, unas 8 salas ─ El Goteo ─ Oficina de Mabel`
+`Patio de tanques (se ve la puerta) ─ Faro muerto (Foco) ─ Ala Cerrada, 9 salas con el Goteo ─ Torres de quema`
 
 **Antes de poder.** La puerta del ala se ve al llegar. Si Rook entra sin luz, a los pocos pasos no distingue nada, algo respira cerca y Eco pide volver. No hay daño: solo se entiende que falta algo.
 
@@ -393,11 +393,11 @@ Idea del autor: un área oscura donde Eco alumbra y las sombras que no se ilumin
 6. Eco también tiene miedo. Se le nota en las caritas y en que se pega a Rook.
 7. Opción «Terror suave»: penumbra más clara, sombras más lentas y sin sonidos bruscos.
 
-**Las placas.** Leer con el Foco la placa de un Ausente le devuelve el nombre, y ese ya no ataca: se queda junto a la puerta. Con todas las placas, el ala se vacía. Los nombres van al tablero que Nadia empezó en Crisol.
+**Las placas.** Leer con el Foco la placa de un Ausente le devuelve el nombre, y ese ya no ataca: se queda junto a la puerta. Los nombres van al tablero que Nadia empezó en Crisol.
 
 **Subjefe: el Goteo.** Una sola masa hecha de todos. Hay tres lámparas y las va apagando. Alumbrado de cerca se encoge y deja ver el núcleo; a oscuras se reparte en Ausentes. En la segunda mitad le tapa el ojo a Eco, y hay que pelear guiándose por el sonido y las chispas de los golpes.
 
-**Después.** El ala queda encendida y vacía. El Foco vuelve a servir en el Archivo Hundido.
+**Después.** El ala queda encendida y vacía. El Foco vuelve combinado con el sonido en la Cantera (5.5) y otra vez en el Archivo Hundido (6).
 
 Los números son valores iniciales y se ajustan jugando. La penumbra que ya existe (`dark` en la sala, en `src/story/fixtures.ts`) es la base.
 
@@ -407,6 +407,11 @@ Los números son valores iniciales y se ajustan jugando. La penumbra que ya exis
 - **Peligro y acertijo:** el ruido provoca derrumbes; se avanza en silencio o se elige qué derribar.
 - **Enemigos:** Topo ciego (ataca lo que oye), Gólem de veta (se arma con las rocas cercanas), Murciélago eco (devuelve el último ataque recibido), Prospector (deja minas de sonar).
 - **Jefes:** el Metal que Despertó *(bestia)* · Grit *(supervisor)* · Basalto *(gerente)*.
+- **Vuelve el Foco, junto con el sonido** *(pedido del autor; se profundiza al planear el capítulo 6)*. Ideas para empezar:
+  - La luz muestra lo que está cerca y el sonido, lo que está lejos. Hacen falta los dos.
+  - Alumbrar no hace ruido, pero los cristales reparten la luz y pueden delatar a Rook.
+  - El Topo ciego no ve el Foco: solo oye. Otras criaturas, al revés.
+  - No repetir el Ala Cerrada: allá daba miedo la oscuridad; aquí, el silencio.
 - **Cargas sísmicas:** abren roca marcada. **Martillo sísmico:** golpe lento que rompe guardias.
 - **Abre atrás:** paredes de la Cámara Hacedora, túneles del Subsuelo.
 
@@ -440,6 +445,8 @@ Los números son valores iniciales y se ajustan jugando. La penumbra que ya exis
 ## 6. Archivo Hundido y Cumbres Aurelia
 
 - **Archivo Hundido:** ruinas humanas bajo el mar, con la gravedad del agua como mecánica. Tres subjefes y dos jefes, según la idea original. Da buceo, Salto espiral y Cañón Hacedor. Su salida lateral es el túnel inundado de la Encrucijada.
+  - **Vuelve el Foco** *(pedido del autor; se profundiza al planear el capítulo 11)*. Ideas para empezar: bajo el agua alumbra menos, revela lo que las grabaciones no dicen y sirve para encender la sala de SIBYL, que tiene miles de luces apagadas.
+  - **Por resolver:** en el borrador, Rook despierta ahí sin Eco. Hay que decidir cómo llega, o de dónde sale esa luz.
 - **Cumbres Aurelia:** la mansión combina las mecánicas de los ocho complejos, una por ala.
 
 ## 7. Cómo sumar un bioma al código
