@@ -40,7 +40,7 @@ export const PROLOGUE: Record<string, Step[]> = {
     },
   ],
   'P-06-drones': [...say('drone', 'P-06.3'), ...say('rook', 'P-06.4'), ...say('drone', 'P-06.5')],
-  'P-06-run': say('unknown', 'P-06.6', 'P-06.7'),
+  'P-06-run': [...say('unknown', 'P-06.6'), ...say('rook', 'P-06.7'), ...say('unknown', 'P-06.8'), ...say('rook', 'P-06.9'), ...say('unknown', 'P-06.10'), ...say('rook', 'P-06.11')],
 
   'P-07': [
     ...say('unknown', 'P-07.1'), ...say('rook', 'P-07.2'), ...say('unknown', 'P-07.3'),

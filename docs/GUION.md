@@ -55,7 +55,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 | Personaje | Especie | Quién es |
 | --- | --- | --- |
-| Rook | Canino | Vive de la chatarra. Habla poco y con humor seco |
+| Rook | Canino | Vive de la chatarra. Habla poco y con humor seco. De lo único que habla de más es de máquinas viejas: se sabe los modelos de memoria |
 | Miri Vantorre | Felina | Hija de Aldric. Lista, terca y burlona |
 | Aldric Vantorre | Felino | Dueño del consorcio. Cree en sus cifras |
 | Senescal Varro | Chacal | Consejero de Aldric y líder secreto de los Tasadores |
@@ -228,7 +228,17 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 **MIRI:** ¡Vienen más! ¡Por el mercado!
 
-**MIRI:** Por mí no te preocupes: tengo una mochila voladora. Robada. Bueno… heredada.
+*Rook no corre. Mira la espalda de Miri.*
+
+**ROOK:** Espera. ¿Eso es una mochila propulsora MK-12? ¿Con las toberas originales?
+
+**MIRI:** Eh… sí. Creo. La robé. Bueno, la heredé.
+
+**ROOK:** Hicieron cuarenta. Las otras explotaron.
+
+**MIRI:** ¿Cómo que explotaron?
+
+**ROOK:** Por el mercado, dijiste.
 
 ### P-07 · Mercado en fuga
 

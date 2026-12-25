@@ -193,7 +193,11 @@ export const es = {
   'P-06.5': 'Corrección: es su problema.',
   'P-06.6': '¡Vienen más! ¡Por el mercado!',
 
-  'P-06.7': 'Por mí no te preocupes: tengo una mochila voladora. Robada. Bueno… heredada.',
+  'P-06.7': 'Espera. ¿Eso es una mochila propulsora MK-12? ¿Con las toberas originales?',
+  'P-06.8': 'Eh… sí. Creo. La robé. Bueno, la heredé.',
+  'P-06.9': 'Hicieron cuarenta. Las otras explotaron.',
+  'P-06.10': '¿Cómo que explotaron?',
+  'P-06.11': 'Por el mercado, dijiste.',
   'P-07.1': '¡El escudo solo cubre por delante!',
   'P-07.2': '¿Y tú cómo sabes eso?',
   'P-07.3': '¡Leí el manual!',

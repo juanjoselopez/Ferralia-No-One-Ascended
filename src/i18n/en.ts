@@ -192,7 +192,11 @@ export const en: Record<TextKey, string> = {
   'P-06.5': 'Correction: it is your problem.',
   'P-06.6': 'More are coming! Through the market!',
 
-  'P-06.7': 'Don\'t worry about me: I have a jetpack. Stolen. Well… inherited.',
+  'P-06.7': 'Hold on. Is that an MK-12 jetpack? With the original nozzles?',
+  'P-06.8': 'Uh… yes. I think so. I stole it. Well, inherited it.',
+  'P-06.9': 'They made forty. The others exploded.',
+  'P-06.10': 'What do you mean, exploded?',
+  'P-06.11': 'Through the market, you said.',
   'P-07.1': 'The shield only covers the front!',
   'P-07.2': 'How do you know that?',
   'P-07.3': 'I read the manual!',
