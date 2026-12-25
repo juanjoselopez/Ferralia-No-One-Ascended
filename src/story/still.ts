@@ -108,13 +108,13 @@ async function receipts(game: GameScene): Promise<void> {
   player.frozen = true;
   game.locked = true;
   await ui.closeCurtain('fade');
-  player.body.reset(28 * TILE, 14 * TILE);
+  player.body.reset(27.2 * TILE, 14 * TILE);
   player.face(1);
   player.pose('rook/idle');
   game.miri?.destroy();
   delete game.miri;
-  game.things.addPerson('gowned', 29.8, 14);
-  game.add.sprite(34 * TILE, 14 * TILE + 5, ATLAS, 'lucanne/fallen/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).setFlipX(true).play('lucanne/fallen');
+  game.things.addPerson('gowned', 28.9, 14);
+  game.add.sprite(34.7 * TILE, 14 * TILE + 5, ATLAS, 'lucanne/fallen/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).setFlipX(true).play('lucanne/fallen');
   game.cameras.main.centerOn(30 * TILE, 10 * TILE);
   audio.music('chamber');
   await game.wait(500);
