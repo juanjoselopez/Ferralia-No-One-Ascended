@@ -55,7 +55,7 @@ export function installBot({ immortal, routes: ROUTES }) {
     const special = window.botModes?.[mode];
     if (special) {
       const scene = game.scene.getScene('game');
-      return special({ route, scene, player, room, combat, goal, follow, dx, up, frame, walk, press, pulse, next: () => Object.assign(follow, { step: follow.step + 1, waited: 0 }) });
+      return special({ idle: frame - anchor.frame, route, scene, player, room, combat, goal, follow, dx, up, frame, walk, press, pulse, next: () => Object.assign(follow, { step: follow.step + 1, waited: 0 }) });
     }
     const { recall, optics } = game.scene.getScene('game');
     if (['puerta', 'consola', 'carga', 'gira', 'recuerdo'].includes(mode)) {

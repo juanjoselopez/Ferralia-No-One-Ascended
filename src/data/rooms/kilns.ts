@@ -110,9 +110,10 @@ export const MANOR_ROOMS: RoomDef[] = [
   {
     // La escalera se cayó. Quedan las lámparas.
     ...MANOR, id: 'v_stairs', name: 'room.v_stairs', width: 46, height: 66, map: [45, 0, 1.5, 3],
-    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [29, 46, 16, 2], [1, 32, 14, 2], [30, 21, 15, 2], [30, 12, 16, 2], [1, 13, 7, 1]],
+    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [34, 46, 11, 2], [1, 32, 11, 2], [34, 21, 11, 2], [34, 12, 12, 2], [1, 13, 7, 1]],
     rings: [[14, 49], [24, 40], [20, 32], [24, 25], [18, 17], [25, 9]],
-    platforms: [[4, 54, 6]],
+    // Los bordes se atraviesan desde abajo: quien sale volando de una lámpara no se golpea la cabeza.
+    platforms: [[4, 54, 6], [29, 46, 5], [12, 32, 4], [29, 21, 5], [29, 12, 5]],
     props: [lamp(14, 49), lamp(24, 40), lamp(20, 32), lamp(24, 25), lamp(18, 17), lamp(25, 9), ...row('bookcase', 60, 32), ...row('armchair', 46, 41), ...row('bookcase', 32, 6), ...row('armchair', 21, 40)],
     enemies: [['pruner', 20, 36], ['pruner', 22, 13], ['bramble', 38, 46], ['bramble', 8, 32]],
     pickups: [{ kind: 'gear', id: 'gear.stairs', x: 4, y: 13 }],

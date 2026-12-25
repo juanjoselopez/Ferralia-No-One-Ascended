@@ -31,6 +31,8 @@ export function installMill() {
       const { player, room, follow, goal, walk, press, next, frame, dx, up } = it;
       const list = goal[3].map((i) => room.def.rings[i]);
       follow.ring ??= 0;
+      // Lleva mucho dando vueltas: suelta todo, cae y empieza de nuevo.
+      if (it.idle > 800 && it.idle % 900 < 140) return ['up', 'dash', 'jump', 'left', 'right'].forEach((action) => press(action, false));
       const done = () => ((follow.ring = undefined), (follow.hung = 0), next());
       if (landed(it) && (follow.ring > 0 || Math.abs(dx) < 10)) return done();
       const ring = list[follow.ring];
@@ -96,6 +98,8 @@ export function installMill() {
       if (player.body.velocity.y < -(power ?? 500) * 0.7) follow.sprung = true;
       if (player.grounded) {
         follow.sprung = false;
+        // Cayó por debajo del hongo: vuelve al anterior.
+        if (player.y > y * T + 60) return void (follow.step = Math.max(1, it.route.slice(0, follow.step).findLastIndex(([, r]) => near(r * T, player.y, 4)) + 1));
         const gap = x * T - player.x;
         walk(Math.abs(gap) > 5 ? Math.sign(gap) : 0);
         const wall = room.isSolid(player.x + Math.sign(gap) * 16, player.y - 6);
