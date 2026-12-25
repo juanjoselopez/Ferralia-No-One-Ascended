@@ -42,11 +42,11 @@ export const MIRROR_ROOMS: RoomDef[] = [
   {
     // La consola queda lejos de la puerta: alguien sostiene y alguien corre.
     ...BASE, theme: 'maker', id: 'g_relay', name: 'room.g_relay', width: 88, height: 23, map: [37, 2, 2.5, 1],
-    solids: [[0, 19, 88, 4], [0, 0, 88, 4], [68, 0, 1, 15], [25, 17, 3, 2], [37, 16, 3, 3], [45, 17, 3, 2], [0, 4, 2, 9], [2, 11, 10, 2], [11, 4, 1, 3]],
-    relays: [{ id: 'mirror.relay', column: 11, floor: 11, from: [36.4, 17.8], direction: -1 }],
-    platforms: [[14, 15, 4]],
-    pickups: [{ kind: 'core', id: 'core.relay', x: 4, y: 11 }],
-    hints: [{ x: 32, range: 3, text: 'hint.relay' }],
+    solids: [[0, 19, 88, 4], [0, 0, 88, 4], [68, 0, 1, 15], [25, 17, 3, 2], [37, 16, 3, 3], [45, 17, 3, 2], [76, 11, 12, 2], [86, 4, 2, 7], [76, 4, 1, 3]],
+    relays: [{ id: 'mirror.relay', column: 76, floor: 11, from: [82, 17.6], direction: -1 }],
+    platforms: [[71, 15, 4]],
+    pickups: [{ kind: 'core', id: 'core.relay', x: 83, y: 11 }],
+    hints: [{ x: 73, range: 3, text: 'hint.relay' }],
     carve: [[57, 19, 4, 4]],
     spikes: [[57, 22, 4]],
     light: {

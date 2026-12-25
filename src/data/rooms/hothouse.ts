@@ -48,13 +48,13 @@ export const HOTHOUSE_ROOMS: RoomDef[] = [
   {
     // Por arriba de las copas. Abajo hay años de riego sin cambiar.
     ...HOUSE, id: 'in_canopy', name: 'room.in_canopy', width: 116, height: 34, map: [10, 0, 4, 1],
-    solids: [[0, 22, 16, 12], [100, 22, 16, 12], [16, 31, 84, 3], [0, 0, 1, 18], [115, 0, 1, 18], [44, 20, 10, 11], [74, 18, 8, 13], [58, 8, 8, 1]],
+    solids: [[0, 22, 16, 12], [100, 22, 16, 12], [16, 31, 84, 3], [0, 0, 1, 18], [115, 0, 1, 18], [44, 20, 10, 11], [74, 18, 8, 13]],
     puddles: [[17, 31, 26], [55, 31, 18], [83, 31, 16]],
-    platforms: [[20, 20, 6], [30, 17, 6], [58, 17, 5], [66, 20, 5], [86, 16, 6], [94, 20, 5], [22, 27, 4], [38, 25, 4], [56, 26, 4], [70, 24, 3], [84, 25, 4], [95, 26, 4]],
+    platforms: [[20, 20, 6], [30, 17, 6], [58, 17, 5], [66, 20, 5], [86, 16, 6], [94, 20, 5], [22, 27, 4], [38, 25, 4], [56, 26, 4], [70, 24, 3], [84, 25, 4], [95, 26, 4], [60, 8, 5]],
     rings: [[40, 12], [70, 10]],
     props: [...row('bigpot/0', 22, 9), ...row('bigpot/1', 20, 49), ...row('bigpot/0', 18, 78), ...row('bigpot/1', 22, 108)],
     enemies: [['vine', 47, 20], ['bat', 36, 9], ['bat', 64, 13], ['vine', 80, 18], ['vial', 104, 22]],
-    pickups: [{ kind: 'gear', id: 'gear.canopy', x: 62, y: 8 }],
+    pickups: [{ kind: 'gear', id: 'gear.canopy.glass', x: 62, y: 8 }],
     exits: [{ rect: [0, 18, 1, 4], to: 'in_twins', spawn: 'right' }, { rect: [115, 18, 1, 4], to: 'in_tray', spawn: 'left' }],
     spawns: { left: [3, 22], right: [112.5, 22] },
   },
@@ -62,7 +62,7 @@ export const HOTHOUSE_ROOMS: RoomDef[] = [
     // La espuma vieja no cede a golpes. Un Frasco verde roto a su lado, sí; una mina, también.
     ...HOUSE, id: 'in_tray', name: 'room.in_tray', width: 90, height: 26, map: [14, 0, 3.5, 1],
     solids: [[0, 22, 90, 4], [0, 0, 90, 4], [0, 4, 1, 14], [89, 4, 1, 14], [38, 4, 1, 14], [66, 4, 1, 14], [70, 12, 19, 1]],
-    platforms: [[60, 17, 5], [79, 17, 5]],
+    platforms: [[60, 17, 5], [67, 17, 3]],
     foams: [{ id: 'foam.tray', column: 38, floor: 22 }, { id: 'foam.vat', column: 66, floor: 22 }],
     spouts: [['green', 62.5, 6, 3200, 0.3]],
     props: [...row('compost', 22, 14, 52, 78), ...row('glassrib', 22, 26), ...row('jars', 12, 76), ...row('bigpot/1', 22, 46)],

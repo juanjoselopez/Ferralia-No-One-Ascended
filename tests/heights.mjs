@@ -7,6 +7,7 @@
 import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
+import { installVerdin } from './bot-verdin.mjs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
@@ -14,6 +15,8 @@ const BASE = ['dash', 'spark', 'dive', 'grip', 'mantle', 'charge', 'recall', 'co
 const FLAGS = ['prologue.done', 'C1-06', 'miri.base', 'garm.dead', 'garm.fell', 'alley.done', 'roofs.gate', 'market.hacked', 'P-07', 'P-08', 'crisol.fallen', 'river.free', 'C2-01', 'C2-02', 'C2-heat', 'C2-inn', 'C2-14', 'C2-15', 'C2-16', 'C2-north-go', 'mirrors.done', 'gully.dead',
   'C3-01', 'C3-beacons', 'C3-nets', 'C3-05', 'ines.dead', 'C3-12', 'C3-13', 'C3-14', 'ch3.done', 'C4-01', 'C4-02', 'C4-03', 'C4-ribbon', 'C4-logs', 'C4-rings', 'C4-flume', 'C4-camp', 'carcoma.dead', 'C4-nudo', 'C4-mill', 'C4-belts', 'C4-weights', 'C4-ledger', 'hackett.dead',
   'C4-edge', 'C4-hook', 'C4-names', 'C4-spores', 'C4-cabin', 'C4-envelope', 'C4-grave', 'C4-roots', 'roots.dead', 'C4-kiln', 'C4-soot', 'C4-list', 'ines2.dead', 'C4-manor', 'C4-orangery', 'cardo.dead', 'mill.fallen', 'C4-run', 'C4-after', 'C4-end', 'C4-pin', 'ch4.done'];
+/** En Verdín, además, las escenas de paso ya ocurrieron. */
+const VERDIN = ['C5-03', 'ch5.done', 'C6-pin', 'ch6.done', 'C7-01', 'C7-02', 'C7-wash', 'C7-stump', 'C7-03', 'C7-04', 'C7-05', 'C7-06', 'C7-07', 'C7-radio-1', 'C7-radio-2', 'C7-aseptic', 'C7-doubt', 'C7-memory-1', 'C7-memory-2', 'C7-memory-3', 'C7-08', 'C7-09', 'C7-climb-1', 'C7-climb-2', 'C7-climb-3'];
 const LIMIT_MS = 16_000;
 
 /** [premio, sala, entrada, dónde empieza, ruta, poder sin el que no se llega] */
@@ -56,6 +59,30 @@ const CASES = [
   ['core.mouth', 'g_mouth', 'top', [33, 30], [[33, 30], [33, 30, 'sismo', 'mark.mouth'], [40, 30]], 'seismic'],
   ['core.shaft', 'shaft', 'left', [16, 45], [[16, 45], [10.5, 42], [10, 42, 'sismo', 'mark.shaft', -1], [4, 42]], 'seismic'],
   ['core.branch', 'u_junction', 'right', [28, 20], [[28, 20], [14.6, 21], [13.2, 21, 'martillo', 'hard.junction', -1], [4.5, 21]], 'hammer'],
+  ['gear.sump', 'u_junction', 'right', [44, 36], [[44, 36], [53, 36]], 'seal'],
+  ['gear.webs.deep', 'u_webs', 'left', [40, 25], [[40, 25], [53, 25]], 'seal'],
+  ['gear.silt', 'u_pipes', 'right', [20, 25], [[20, 25], [4.5, 25]], 'seal'],
+  ['core.relay', 'g_relay', 'right', [72, 19], [[72, 19], [74, 19, 'refleja', 'mirror.relay', 1], [73, 15, 'sube'], [78, 11, 'sube'], [83, 11]], 'mirror'],
+  ['core.control', 'g_control', 'left', [24, 19], [[24, 19], [26, 19, 'refleja', 'mirror.control', 1], [17.6, 14, 'sube'], [11, 9, 'sube'], [4, 9]], 'mirror'],
+  ['gear.lake', 'li_lake', 'left', [55.5, 21], [[55.5, 21], [63.5, 20, 'sube'], [60.5, 14, 'sube']]],
+  ['core.lake', 'li_lake', 'right', [76, 33], [[76, 33], [70, 28, 'sube']], 'seal'],
+  ['gear.fence', 'li_gate', 'left', [26, 22], [[26, 22], [27, 17, 'sube'], [30, 12, 'sube'], [35.5, 6, 'sube']]],
+  ['gear.hut', 'li_hut', 'door', [18, 19], [[18, 19], [22, 15, 'sube'], [28, 12, 'sube'], [37, 12]]],
+  ['sleeve.1', 'li_field', 'right', [73, 18], [[73, 18], [78, 14, 'sube'], [86, 11, 'sube'], [88, 11]]],
+  ['sleeve.2', 'pr_yard', 'left', [50, 22], [[50, 22], [54, 16, 'sube'], [60, 12, 'sube'], [65, 9, 'sube'], [73, 9]]],
+  ['core.house', 'in_door', 'right', [47, 19], [[47, 19], [51, 15, 'sube'], [56, 11, 'sube'], [64, 11]]],
+  ['sleeve.3', 'in_vines', 'top', [28, 27], [[28, 27], [35, 23, 'sube'], [46.5, 23]]],
+  ['gear.twins', 'in_twins', 'right', [80, 15], [[80, 15], [85, 12, 'sube'], [94, 7, 'sube'], [99, 7]]],
+  ['gear.canopy.glass', 'in_canopy', 'right', [76, 18], [[76, 18], [62, 8, 'gancho', [1]]], 'hook'],
+  ['sleeve.4', 'in_tray', 'right', [72, 22], [[72, 22], [68.5, 17, 'sube'], [72, 12, 'sube'], [86, 12]]],
+  ['gear.bubbles', 'me_bubbles', 'top', [5, 26], [[5, 26], [8, 22, 'sube'], [10.5, 18, 'sube'], [14, 15, 'sube'], [8, 12, 'sube'], [4, 12]]],
+  ['core.valves', 'me_valves', 'left', [54, 30], [[52, 30], [54, 30, 'llave'], [76, 30, 'espera', 'rust.valves'], [84, 30]]],
+  ['item.order', 'me_store', 'door', [32, 19], [[32, 19], [36, 15, 'sube'], [42, 12, 'sube'], [53, 12]]],
+  ['gear.rain', 'me_rain', 'right', [51, 18], [[51, 18], [54, 14, 'sube'], [60, 10, 'sube'], [65, 10]]],
+  ['sleeve.6', 'ca_desk', 'left', [46, 22], [[46, 22], [50, 17, 'sube'], [56, 12, 'sube'], [65, 12]]],
+  ['core.queue', 'ca_queue', 'right', [80, 16], [[80, 16], [88, 15, 'sube'], [94, 11, 'sube'], [95, 11]]],
+  ['core.second', 'de_second', 'top', [22, 28], [[22, 28], [15, 24, 'sube'], [8, 24]]],
+  ['relic.24', 'de_second', 'bottom', [28, 50], [[28, 50], [56, 50]]],
   ['gear.shrine', 'u_shrine', 'beacon', [30, 17], [[30, 17], [30, 17, 'canta', 'choir.shrine', [[1, 34, 1], [0, 26, -1]]], [18.6, 14, 'sube'], [13, 10, 'sube'], [4, 10]], 'chime'],
 ];
 
@@ -65,17 +92,19 @@ const only = process.argv[2]?.split(',');
 
 async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(() => window.bot?.stop());
-  await g.enter(room, spawn, { abilities, flags: FLAGS });
+  await g.enter(room, spawn, { abilities, flags: /^(li|pr|in|me|ca|de)_/.test(room) ? [...FLAGS, ...VERDIN] : FLAGS });
   await g.wait(500);
   await g.page.evaluate(([x, y]) => {
     const scene = window.ferralia.game.scene.getScene('game');
     [...scene.combat.enemies].forEach((enemy) => (scene.combat.retire(enemy), enemy.destroy()));
     scene.miri?.destroy();
+    delete scene.miri;
     scene.player.body.reset(x * 16, y * 16);
   }, start);
   await g.page.evaluate(installMill);
   await g.page.evaluate(installRefinery);
   await g.page.evaluate(installQuarry);
+  await g.page.evaluate(installVerdin);
   await g.page.evaluate(() => (window.botErrand = undefined));
   await g.page.evaluate(installBot, { immortal: true, routes: { [room]: route } });
   const found = g.page.waitForFunction((id) => window.ferralia.state.data.pickups.includes(id), id, { timeout: LIMIT_MS });
@@ -85,7 +114,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
 for (const item of CASES) {
   const [id, , , , , power] = item;
   if (only && !only.some((name) => id.startsWith(name))) continue;
-  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer'];
+  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror'];
   const ok = (await reaches(item, powers)) || (await reaches(item, powers));
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}`);
   if (!ok) {

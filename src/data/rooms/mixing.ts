@@ -26,7 +26,7 @@ export const LAB_ROOMS: RoomDef[] = [
       { pool: [14, 9, 44, 4], taps: [['blue', 9, 44], ['green', 25, 44]], lift: 22 },
       { pool: [40, 6, 26, 1], taps: [['blue', 34, 26]], lift: 14 },
     ],
-    platforms: [[4, 18, 5], [10, 15, 4]],
+    platforms: [[6, 22, 4], [7, 18, 5], [13, 15, 4]],
     props: [...row('tubes', 38, 38, 48), ...row('workbench', 44, 46), ...row('jars', 44, 34), ...row('jars', 26, 50)],
     enemies: [['reagent', 40, 44], ['vial', 30, 26], ['reagent', 50, 26], ['vial', 34, 14]],
     pickups: [{ kind: 'gear', id: 'gear.bubbles', x: 4, y: 12 }],

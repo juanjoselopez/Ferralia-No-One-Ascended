@@ -105,6 +105,14 @@ export function installVerdin() {
       press('jump', player.body.velocity.y < 0 || (!player.airJumpUsed && ahead > 40 && player.body.velocity.y > 60 && frame % 4 < 2));
     },
 
+    /** Devuelve un rayo con la Guardia: [columna, fila, 'refleja', suceso, lado]. */
+    refleja(it) {
+      const { goal, player, scene, press, next } = it;
+      if (state.has(goal[3])) return press('attack', false), next();
+      if (!stand(it, goal[0] * T, goal[4] ?? 1)) return press('attack', false);
+      press('attack', scene.combat.hazards.list.some(({ sprite }) => Math.abs(sprite.x - player.x) < 46 && Math.abs(sprite.y - player.y + 18) < 26));
+    },
+
     /** Vuela espuma vieja con una carga: [columna, fila, 'espuma', suceso, lado]. */
     espuma(it) {
       window.botModes.sismo(it);
