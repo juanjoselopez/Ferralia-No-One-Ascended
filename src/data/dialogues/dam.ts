@@ -155,6 +155,15 @@ export const DAM: Record<string, Step[]> = {
     ...say('corwen', 'C3-10-end.8'),
   ],
   'C3-wall': [...say('gully', 'C3-wall.1')],
+  'C3-wall-top': [
+    ...say('miri', 'C3-wall-top.1'),
+    ...say('rook', 'C3-wall-top.2'),
+    ...say('miri', 'C3-wall-top.3'),
+    ...say('rook', 'C3-wall-top.4'),
+    ...say('miri', 'C3-wall-top.5'),
+    ...say('rook', 'C3-wall-top.6'),
+    ...say('miri', 'C3-wall-top.7'),
+  ],
   'C3-11': [
     ...say('miri', 'C3-11.1'),
     ...say('rook', 'C3-11.2'),

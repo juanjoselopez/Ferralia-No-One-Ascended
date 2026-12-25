@@ -70,7 +70,8 @@ const GALLERIES: RoomDef[] = [
     solids: [...hall(122, 32, 24), [44, 14, 12, 2], [84, 4, 3, 10], [98, 19, 10, 4], [98, 14, 10, 4]], carve: [[20, 24, 18, 5], [60, 24, 30, 5]],
     water: [{ x: 20, w: 18, level: 25, flow: 70 }, { x: 60, w: 30, level: 25, flow: -76 }],
     spikes: [[35, 28, 3], [60, 28, 4]],
-    platforms: [[27, 20, 4], [68, 20, 4], [79, 18, 4], [92, 20, 4]],
+    // La última repisa queda a la altura del hueco: se entra rodando.
+    platforms: [[27, 20, 4], [68, 20, 4], [79, 18, 4], [92, 19, 6]],
     props: [...back('glasswall', 23, 11, 50, 114), ...back('glasswall', 18, 26, 72, 80), ...row('makerlamp', 24, 16, 56, 111), ...row('vent', 24, 95.4)],
     enemies: [['eel', 28, 26.6], ['jelly', 40, 20], ['jelly', 48, 19], ['eel', 70, 26.6], ['eel', 82, 26.6], ['jelly', 75, 15], ['turtle', 115, 24]],
     pickups: [{ kind: 'gear', id: 'gear.ducts', x: 106.5, y: 19 }, { kind: 'relic', id: 'relic.10', x: 50, y: 14 }],
@@ -107,7 +108,7 @@ const GALLERIES: RoomDef[] = [
   {
     // El chip, y dos caminos que lo piden: el pueblo, cruzando el agua, y las Compuertas, trepando la cascada.
     ...GALLERY, id: 'w_frost', name: 'room.w_frost', width: 64, height: 40, map: [21.5, 1, 2.5, 2],
-    solids: [[0, 34, 64, 6], [0, 0, 1, 30], [63, 0, 1, 30], [0, 0, 24, 4], [32, 0, 32, 4], [32, 4, 32, 10], [32, 18, 32, 3], [0, 4, 6, 26]],
+    solids: [[0, 34, 64, 6], [0, 0, 1, 30], [63, 0, 1, 14], [63, 18, 1, 12], [0, 0, 24, 4], [32, 0, 32, 4], [32, 4, 32, 10], [32, 18, 32, 3], [0, 4, 6, 26]],
     carve: [[40, 34, 16, 5]],
     water: [{ x: 40, w: 16, level: 35, flow: -120 }], spikes: [[40, 38, 16]],
     falls: [[28.5, 16, 34]],

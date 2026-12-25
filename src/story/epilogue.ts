@@ -118,7 +118,7 @@ export function riverArrives(game: GameScene): boolean {
   });
   void scene(game, 'C3-11', 1500).then(() => {
     stains.forEach((stain) => stain.destroy());
-    game.travel({ room: 'plaza', spawn: 'beacon', by: 'fade' });
+    void game.ui.interlude('room.plaza', 'time.night').then(() => game.travel({ room: 'plaza', spawn: 'beacon', by: 'fade' }));
   });
   return true;
 }
@@ -132,7 +132,7 @@ export function fountainWakes(game: GameScene): boolean {
   cameras.main.centerOn(44 * TILE, 12 * TILE);
   audio.music('festival');
   void game.wait(600).then(() => audio.sfx('splash'));
-  void scene(game, 'C3-12', 1500).then(() => game.travel({ room: 's_square', spawn: 'beacon', by: 'fade' }));
+  void scene(game, 'C3-12', 1500).then(() => game.ui.interlude('room.s_square', 'time.next')).then(() => game.travel({ room: 's_square', spawn: 'beacon', by: 'fade' }));
   return true;
 }
 

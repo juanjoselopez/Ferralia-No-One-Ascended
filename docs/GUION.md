@@ -3678,6 +3678,24 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **GULLY:** ¡Rook, por aquí! ¡Golpea cada rueda al pasar! ¡El agua viene detrás!
 
+### C3-wall-top · Lo alto del muro
+
+*El agua pasa de largo y el muro deja de temblar. La radio de Miri suena entre el ruido. Después, la pantalla en negro: «Al amanecer · Canal negro».*
+
+**MIRI:** ¡Rook! ¡Se oye desde el muelle! ¿Estás bien?
+
+**ROOK:** Con agua hasta en las botas.
+
+**MIRI:** ¿Y el río?
+
+**ROOK:** Ya pasó de largo. Va rápido.
+
+**MIRI:** Si sigue su cauce viejo, al amanecer llega al Canal negro.
+
+**ROOK:** Donde empezó todo esto.
+
+**MIRI:** Te espero ahí. No quiero verlo sola.
+
 ### C3-11 · El río
 
 *El Canal negro. Un hilo de agua clara entra por las esclusas, se ensancha y empuja el agua negra hacia afuera.*

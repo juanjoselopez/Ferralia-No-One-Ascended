@@ -39,6 +39,12 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'wind', group: 'eco', frame: 'item/wind/0' },
 ];
 
+/** Avisos que solo sirven con cierto poder. Sin él, se dice cuál falta: así nadie cree que lo está haciendo mal. */
+export const HINT_NEEDS: Partial<Record<TextKey, Ability>> = {
+  'hint.roll': 'roll', 'hint.rise': 'rise', 'hint.frost': 'frost', 'hint.fall': 'frost', 'hint.hook': 'hook', 'hint.hook2': 'hook', 'hint.smoke': 'wind', 'hint.fan': 'wind', 'hint.hanger': 'wind',
+  'hint.recall': 'recall', 'hint.grip': 'grip', 'hint.draft': 'mantle', 'hint.charge': 'charge', 'hint.dashjump': 'dash', 'hint.buoy': 'dive', 'hint.spark': 'spark',
+};
+
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
   dash: { name: 'ability.dash', text: 'ability.dash.text', heading: 'ui.ability' },
   spark: { name: 'ability.spark', text: 'ability.spark.text', heading: 'ui.element' },

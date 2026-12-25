@@ -3,13 +3,13 @@ import { COLOR } from '../../config/display';
 import { CHIPS, saveSettings, settings, state } from '../../core/state';
 import { ABILITY_TEXT, TOOLS, type ToolGroup } from '../../data/abilities';
 import { COLLECTION } from '../../data/collection';
-import { QUESTS, type QuestDef } from '../../data/quests';
+import { QUESTS, type QuestDef, type QuestStep } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
 import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
 import { t, type TextKey } from '../../i18n';
 import { input } from '../../systems/input';
 import { questStatus, questStep } from '../../systems/progress';
-import { followedQuest } from '../../systems/route';
+import { followedQuest, placesOf } from '../../systems/route';
 
 export interface Entry {
   frame: string;
@@ -93,13 +93,16 @@ function follow(quest: QuestDef): Required<Entry>['pick'] {
   };
 }
 
+/** Sala donde está lo que falta. Si hay que juntar varias cosas, la de la primera que queda. */
+const placeOf = (step: QuestStep): string => (step.done.startsWith('count.') ? placesOf(step.done)[0]?.room : undefined) ?? step.room;
+
 function questEntry(quest: QuestDef): Entry {
   const done = questStatus(quest) === 'done';
   const step = questStep(quest);
   const kill = step && /^kill\.(\w+)\.(\d+)$/.exec(step.done);
   const count = kill ? ` (${state.data.kills[kill[1] ?? ''] ?? 0}/${kill[2]})` : '';
   const past = quest.steps.filter((item) => item !== step && state.done(item.done)).map((item) => `· ${t(item.text)}`);
-  const now = step && !done ? [`▸ ${t(step.text)}${count}`, `${t('quest.where')}: ${t(getRoom(step.room).name)}`] : [];
+  const now = step && !done ? [`▸ ${t(step.text)}${count}`, `${t('quest.where')}: ${t(getRoom(placeOf(step)).name)}`] : [];
   return {
     frame: quest.kind === 'main' ? 'item/relic/0' : 'item/note/0',
     title: t(quest.name), heading: `${t(quest.kind === 'main' ? 'quest.main' : 'quest.side')}${done ? ` · ${t('quest.done')}` : ''}`,

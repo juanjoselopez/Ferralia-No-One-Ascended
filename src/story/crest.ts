@@ -77,7 +77,7 @@ const LOCKS = [
   { gap: [31, 40, 6], wheel: [17, 49.4] },
   { gap: [3, 16, 6], wheel: [23, 25.4] },
 ] as const;
-const TORRENT = { speed: 43, waitMs: 2600, startRow: 122, leashPx: 330, retreatPx: 150 } as const;
+const TORRENT = { speed: 54, waitMs: 2200, startRow: 122, leashPx: 220, retreatPx: 150 } as const;
 
 /** El agua sube detrás de Rook; Gully abre camino desde el otro lado del muro. */
 const wall: Story = (game) => {
@@ -117,16 +117,30 @@ const wall: Story = (game) => {
     await game.talk('C3-wall');
     state.set('C3-wall');
   });
-  void game.until(() => game.player.y < 13 * TILE && game.player.x > 32 * TILE && game.player.grounded && !game.player.frozen).then(() => {
-    game.player.frozen = true;
-    state.set(RIVER_FLAG);
-    state.healFully();
-    state.save({ room: 'u_canal', spawn: 'left' });
-    game.fx.whiteout(700);
-    audio.sfx('boom');
-    game.travel({ room: 'u_canal', spawn: 'left', by: 'fade' });
-  });
+  void game.until(() => game.player.y < 13 * TILE && game.player.x > 32 * TILE && game.player.grounded && !game.player.frozen).then(() => void crown(game));
 };
+
+/** Arriba: el río pasa de largo, Miri llama por la radio y recién entonces se cambia de lugar. */
+async function crown(game: GameScene): Promise<void> {
+  const { player, ui } = game;
+  player.frozen = true;
+  state.set(RIVER_FLAG);
+  state.healFully();
+  state.save({ room: 'u_canal', spawn: 'left' });
+  audio.sfx('boom');
+  game.fx.shake(7, 1400);
+  game.fx.whiteout(420);
+  audio.music('none');
+  await game.wait(1500);
+  ui.letterbox(true);
+  audio.music('river');
+  await game.wait(900);
+  await ui.talk('C3-wall-top');
+  await game.wait(500);
+  await ui.interlude('room.u_canal', 'time.dawn');
+  ui.letterbox(false);
+  game.travel({ room: 'u_canal', spawn: 'left', by: 'fade' });
+}
 
 function addHatch(game: GameScene, x: number, y: number, w: number, wx: number, wy: number): void {
   const plates = [0, 3].filter((dx) => dx < w).map((dx) => {

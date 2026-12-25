@@ -29,14 +29,13 @@ const marks: Story = (game) => {
       player.frozen = true;
       player.face(1);
       ui.letterbox(true);
-      audio.music('miri');
+      // La música sigue preocupada: no es un momento alegre.
       await game.wait(500);
       await ui.talk('C3-marks');
       state.set('C3-marks');
       state.keep();
       ui.letterbox(false);
       player.frozen = false;
-      audio.music('gallery');
       miri.setFlipX(false);
     })();
   });

@@ -7,6 +7,7 @@ import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import { WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
+import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
@@ -155,7 +156,8 @@ export class Hud {
   }
 
   private showHint(key: TextKey | undefined): void {
-    const text = key ? t(key) : '';
+    const needs = key && HINT_NEEDS[key];
+    const text = !key ? '' : needs && !state.can(needs) ? `${t('hint.need')}: ${t(ABILITY_TEXT[needs].name)}` : t(key);
     if (text === this.current) return;
     this.current = text;
     this.hintText?.destroy();

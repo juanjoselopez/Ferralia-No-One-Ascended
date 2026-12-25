@@ -37,6 +37,11 @@ export function installBot({ immortal, routes: ROUTES }) {
       const undone = route.findLastIndex(([, , kind, basin, level], i) => i < follow.step && kind === 'rueda' && Math.abs(basins[basin].goal - level * 16) > 2);
       if (undone >= 0) Object.assign(follow, { step: undone, waited: 0 }), (anchor.frame = frame);
     }
+    // Un golpe interrumpido por el agua no giró la rueda: vuelve a intentarlo.
+    if (frame - anchor.frame > 320) {
+      const struck = route.findLastIndex(([, , kind], i) => i < follow.step && kind === 'golpea');
+      if (struck >= 0) Object.assign(follow, { step: struck, waited: 0 }), (anchor.frame = frame);
+    }
     const goal = route[follow.step];
     if (!goal) return walk(Math.sign(route.at(-1)[0] * 16 - player.x));
     const [column, row, mode, flag] = goal;
@@ -141,8 +146,10 @@ export function installBot({ immortal, routes: ROUTES }) {
     }
     if (mode === 'golpea' && player.grounded && Math.abs(dx) < 8 && Math.abs(up) < 4) {
       walk(0);
+      const shut = game.scene.getScene('game').barriers.filter((item) => item.body?.enable).length;
+      if (!follow.waited) follow.shut = shut;
       follow.waited = (follow.waited ?? 0) + 1;
-      if (follow.waited > 26) return next();
+      if (follow.waited > 26 && (shut < follow.shut || follow.waited > 200)) return next();
       return pulse('attack', 12);
     }
     const { rafts, molten } = game.scene.getScene('game');

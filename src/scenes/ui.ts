@@ -224,6 +224,8 @@ export class UiScene extends Phaser.Scene {
   /** Barre la pantalla en el sentido de la marcha. */
   closeCurtain(by: Passage): Promise<void> {
     const from = CURTAIN_FROM[by];
+    // Ya está cerrada (viene de un texto en negro): volver a cerrarla dejaría ver la escena anterior.
+    if (this.curtain.alpha === 1 && !this.curtain.x && !this.curtain.y && !this.tweens.isTweening(this.curtain)) return Promise.resolve();
     this.tweens.killTweensOf(this.curtain);
     this.curtain.setPosition(from.x * VIEW_W, from.y * VIEW_H).setAlpha(from.alpha);
     return new Promise((resolve) => {
@@ -364,6 +366,18 @@ export class UiScene extends Phaser.Scene {
   }
 
   /** Título a pantalla completa: el del juego o el de un capítulo. */
+  /** Entre un lugar y otro: pantalla negra con adónde se va y cuánto tiempo pasó. */
+  async interlude(place: TextKey, when: TextKey): Promise<void> {
+    await this.closeCurtain('fade');
+    const lines = [centered(this, VIEW_W / 2, 150, t(when), COLOR.gold), centered(this, VIEW_W / 2, 176, t(place), COLOR.cream)];
+    lines.forEach((line) => line.setDepth(76).setAlpha(0));
+    this.tweens.add({ targets: lines, alpha: 1, duration: 600 });
+    await this.pause(2300);
+    this.tweens.add({ targets: lines, alpha: 0, duration: 450 });
+    await this.pause(480);
+    lines.forEach((line) => line.destroy());
+  }
+
   async titleCard(name: TextKey = 'title.name', caption: TextKey = 'title.sub', scale = 4): Promise<void> {
     const title = bigTitle(this, scale > 3 ? 120 : 138, t(name), scale).setDepth(45).setAlpha(0);
     const subtitle = centered(this, VIEW_W / 2, scale > 3 ? 212 : 196, t(caption), COLOR.gold).setDepth(45).setAlpha(0);
