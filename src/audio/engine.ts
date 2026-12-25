@@ -59,9 +59,19 @@ class AudioEngine {
     if (this.sfxBus) this.sfxBus.gain.value = settings.sfx * 0.7;
   }
 
-  sfx(id: SfxId): void {
-    const { ctx, sfxBus } = this;
-    if (!ctx || !sfxBus) return;
+  /** `at` lo coloca a un lado, de -1 a 1, y lo aleja bajándole el volumen. */
+  sfx(id: SfxId, at?: { pan: number; gain: number }): void {
+    const { ctx } = this;
+    if (!ctx || !this.sfxBus) return;
+    let sfxBus: AudioNode = this.sfxBus;
+    if (at) {
+      const pan = ctx.createStereoPanner();
+      const level = ctx.createGain();
+      pan.pan.value = at.pan;
+      level.gain.value = at.gain;
+      pan.connect(level).connect(this.sfxBus);
+      sfxBus = pan;
+    }
     for (const layer of SFX[id]) {
       const start = ctx.currentTime + (layer.delay ?? 0);
       const end = start + layer.time;

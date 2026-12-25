@@ -19,8 +19,9 @@ export const RUIN_ROOMS: RoomDef[] = [
     exits: [
       { rect: [0, 15, 1, 4], to: 'watch', spawn: 'right', requires: 'garm.dead' }, { rect: [39, 15, 1, 4], to: 'abyss', spawn: 'left', requires: 'garm.dead' },
       { rect: [19, 16, 2, 3], to: 'chamber', spawn: 'fall', door: true, by: 'down', requires: 'garm.dead' },
+      { rect: [28, 16, 2, 3], to: 'p_halt', spawn: 'train', door: true, requires: 'C5-02', until: 'C5-10' },
     ],
-    spawns: { left: [4, 19], right: [36.5, 19], hatch: [23, 19] },
+    spawns: { left: [4, 19], right: [36.5, 19], hatch: [23, 19], train: [29, 19] },
   },
   {
     id: 'chamber', name: 'room.chamber', theme: 'maker', backdrop: 'chamber', music: 'chamber',
@@ -29,8 +30,10 @@ export const RUIN_ROOMS: RoomDef[] = [
       [0, 0, 1, 23], [1, 19, 53, 4], [10, 0, 98, 6], [63, 19, 17, 4], [90, 19, 18, 4], [75, 6, 3, 9], [93, 6, 1, 9],
     ],
     // Conducto en el techo: se alcanza trepando la viga que cuelga.
-    carve: [[94, 1, 5, 5], [99, 1, 6, 3]],
-    pickups: [{ kind: 'gear', id: 'gear.chamber', x: 102, y: 4 }],
+    carve: [[94, 1, 5, 5], [99, 1, 6, 3], [36, 1, 4, 5], [40, 1, 7, 4]],
+    // Vidrio Hacedor: apenas se ve desde el prólogo, y solo sostiene bajo el Foco.
+    glints: [[28, 15, 3], [33, 11, 3], [36, 8, 3]],
+    pickups: [{ kind: 'gear', id: 'gear.chamber', x: 102, y: 4 }, { kind: 'core', id: 'core.truth', x: 45, y: 5 }],
     spikes: [[54, 22, 9], [80, 22, 10]],
     props: [
       { frame: 'prop/pillar', x: 13, y: 19, alpha: 0.6 }, { frame: 'prop/mural/truth', x: 23, y: 17 }, { frame: 'prop/pillar', x: 32, y: 19, alpha: 0.6 },

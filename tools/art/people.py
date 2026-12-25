@@ -460,11 +460,16 @@ LOOKS = {
     "pico": Look("#4A5A6A", "#E8E0D0", "#8A3A2E", ears="none", muzzle=6.6, eye="#2A1A20", hat="#C43A34", coat_len=8, satchel=True),
     "cardo": Look("#9A6E4A", "#E8D8BC", "#4A2A4A", pants="#2A2030", boots="#2A1A24", ears="antlers", muzzle=5, eye="#7A4AA8", coat_len=12, trim="#D8B860", bulk=1, cane=True),
     "gully": Look("#8A5A3A", "#EACBA2", "#2E7A80", ears="round", muzzle=3.4, eye="#2A3A2A", trim="#E8C84A", coat_len=5, tail="cat", pants="#3A4A5A", boots="#4A3A2C"),
+    "candida": Look("#C8B090", "#F6EEDC", "#3E5470", ears="pointy", muzzle=1.6, eye="#6A4A20", coat_len=12, scarf="#C8843A"),
+    "gaspar": Look("#6A6272", "#C8C0CC", "#C86A34", ears="round", muzzle=6.8, eye="#3A2A3A", hat="#D8B04A", coat_len=6, bulk=2.2),
+    "tita": Look("#E8B4B8", "#FBE6E4", "#4E8A9A", ears="none", muzzle=2.6, eye="#5A4A8A", coat_len=6, scarf="#E8C050"),
+    "mabel": Look("#B09478", "#E4D2B8", "#D8882E", ears="long", muzzle=6, eye="#3A4A3A", hat="#F0E8DC", coat_len=9, bulk=1.4, trim="#F4EEC8"),
+    "varga": Look("#3A3444", "#E8E4DC", "#5A2E48", pants="#2A2030", boots="#1E1822", ears="round", muzzle=4.6, eye="#8A7A20", trim="#D8B04A", coat_len=10, tail="fluffy", cane=True),
 }
 
 
 # Quienes son más grandes que el resto.
-SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3}
+SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14}
 
 
 def rolled(fur: str, scarf: str, light: str, i: int):
@@ -513,6 +518,10 @@ def people_frames() -> dict:
         "hackett": {"idle": idle({"tool": 2.8}), "run": run(), "wind": [SLASH[0]], "empty": [Pose(arm=1.5, elbow=.2, bob=b) for b in (0, .5)], "raise": [SLASH3[0]], "stuck": [SLASH3[3], replace(SLASH3[3], bob=3.6)], "swing": SWING, "jump": JUMP, "fall": FALL, "tired": [Pose(crouch=4, lean=.6, arm=.4, tool=.3, blink=b) for b in (False, True)]},
         "cardo": {"idle": idle({"tool": .15}), "run": run(), "wind": [Pose(bob=2, lean=-.7, legs=((.6, .5), (-.5, .3)), arm=.8, elbow=.4, tool=.6, flare=1)], "charge": [Pose(bob=2, lean=1.7, legs=((a, .6), (-a, .4)), arm=-1, elbow=.3, back_arm=-1.2, flare=4) for a in (1.0, -.8)], "plant": [Pose(lean=.6, legs=((.6, .4), (-.4, .2)), arm=1, elbow=0, tool=.3, bob=b) for b in (0, .6)],
                   "throw": THROW, "guard": [Pose(arm=1.9, elbow=.5, back_arm=1.7, tool=2.2, legs=((.4, .3), (-.4, .2)), bob=b) for b in (0, .5)], "jump": JUMP, "fall": FALL, "tired": [Pose(crouch=4, lean=.5, arm=.4, blink=b) for b in (False, True)], "stun": [Pose(crouch=3, lean=-.6, arm=1.2, back_arm=.9, blink=True, bob=b) for b in (0, .8)]},
+        "mabel": {"idle": idle(), "run": run(), "call": [Pose(arm=2.7, elbow=.3, back_arm=.6, bob=b) for b in (0, -.6)], "aim": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.5, elbow=.2)], "shoot": [Pose(lean=-.4, legs=((.5, .3), (-.5, .2)), arm=1.57, elbow=0, bob=b) for b in (0, .6)],
+                  "shut": [Pose(crouch=6, lean=.9, arm=.6, elbow=1.2, bob=b) for b in (0, .8)], "leap": JUMP, "open": [Pose(crouch=3, lean=-.5, arm=1.4, back_arm=1.1, blink=True, bob=b) for b in (0, .8)]},
+        "varga": {"idle": idle({"tool": .15}), "run": run(), "raise": [Pose(lean=-.5, legs=((.4, .3), (-.5, .2)), arm=2.8, elbow=.3, back_arm=-1, tool=3.2)], "swing": [Pose(bob=1, lean=1, legs=((.8, .5), (-.9, .2)), arm=1.5, elbow=0, back_arm=-1.2, tool=1.7, flare=3)],
+                  "flick": [Pose(arm=1.7, elbow=.9, back_arm=-.6, tool=.4, bob=b) for b in (0, .5)], "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, tool=1.6, bob=b) for b in (0, .6)], "tired": [Pose(crouch=4, lean=.5, arm=.4, tool=.3, blink=b) for b in (False, True)], "fallen": [Pose(crouch=8, lean=.7, arm=1.1, elbow=.6, back_arm=1.4, blink=b, bob=1) for b in (False, False, True)]},
     }
     for name in LOOKS:
         sets.setdefault(name, {"idle": idle()})
@@ -521,7 +530,7 @@ def people_frames() -> dict:
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
                 image = framed(look_of(name), pose, SIZES.get(name, 1))
-                if name in ("lia", "moss", "beto", "yema") and Canvas.style == "classic":   # Son niños: misma figura, más pequeña.
+                if name in ("lia", "moss", "beto", "yema", "tita") and Canvas.style == "classic":   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()
                     image.paste((0, 0, 0, 0), (0, 0, W, H))
@@ -531,6 +540,8 @@ def people_frames() -> dict:
         out[f"rook/roll/{i}"] = rolled(LOOKS["rook"].fur, LOOKS["rook"].scarf, LOOKS["rook"].belly, i)
         gully = look_of("gully")
         out[f"gully/roll/{i}"] = rolled(gully.fur, gully.coat, gully.belly, i)
+        mabel = look_of("mabel")
+        out[f"mabel/ball/{i}"] = rolled("#8A7A68", mabel.coat, mabel.fur, i)
     return out
 
 

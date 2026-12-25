@@ -51,6 +51,7 @@ const PINS = [
   { talk: 'C2-16', after: 'C2-15', until: 'C3-01', left: 7, back: 'lantern', hidden: true },
   { talk: 'C3-14', after: 'C3-13', left: 6, back: 's_square', end: { flag: 'ch3.done', title: 'chapter.3.end', caption: 'chapter.3b.sub' } },
   { talk: 'C4-pin', after: 'C4-end', left: 5, back: 'lantern', end: { flag: 'ch4.done', title: 'chapter.4.end', caption: 'chapter.4b.sub' } },
+  { talk: 'C5-pin', after: 'C5-12', left: 4, back: 'lantern', end: { flag: 'ch5.done', title: 'chapter.5.end', caption: 'chapter.5.end.sub' } },
 ] as const satisfies readonly { talk: string; after: string; until?: string; left: number; back: string; hidden?: boolean; end?: { flag: string; title: TextKey; caption: TextKey } }[];
 
 type PinScene = (typeof PINS)[number];

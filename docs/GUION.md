@@ -48,7 +48,8 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 - [Capítulo 2. Fundición Crisol](#capítulo-2-fundición-crisol)
 - [Capítulo 3. Bombas Anegadas](#capítulo-3-bombas-anegadas)
 - [Capítulo 4. Aserradero Caída Verde](#capítulo-4-aserradero-caída-verde)
-- [Capítulos 5 a 9. Cinco fuegos](#capítulos-5-a-9-cinco-fuegos)
+- [Capítulo 5. Refinería Pozo Negro](#capítulo-5-refinería-pozo-negro)
+- [Capítulos 6 a 9. Cuatro fuegos](#capítulos-6-a-9-cuatro-fuegos)
 - [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
 - [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
 - [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
@@ -92,6 +93,14 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 | Hackett | Castor | Supervisor de corte del Aserradero. Su abuelo plantaba dos por cada uno |
 | Barón Cardo | Ciervo | Gerente de Caída Verde. Colecciona lo último de cada especie |
 | La Raíz Madre | Máquina Hacedora | Siembra un árbol por persona desde hace siglos. Empezó de nuevo cuatro veces |
+| Cándida, Gaspar y Tita | Lechuza, tapir y ajolote | Viven en Candil, el pueblo sin noche: la farolera, un obrero que olvida que cenó y una niña que nunca vio la oscuridad |
+| Mabel Crudo | Armadillo | Supervisora de Pozo Negro. Tapó un accidente, y después otro para que no se notara el primero |
+| Varga | Zorrillo | Vicepresidente de Pozo Negro. Compra y vende todo, y prefiere no preguntar |
+| Los ausentes | Lo que el petróleo guardó de treinta y un turnos | No atacan por odio. Buscan la salida y no saben que ya no la necesitan |
+| Cándida, Gaspar y Tita | Lechuza, tapir y ajolote | Viven en Candil, el pueblo sin noche: la farolera, un obrero que olvida que cenó y una niña que nunca vio la oscuridad |
+| Mabel Crudo | Armadillo | Supervisora de Pozo Negro. Tapó un accidente, y después otro para que no se notara el primero |
+| Varga | Zorrillo | Vicepresidente de Pozo Negro. Compra y vende todo, y prefiere no preguntar |
+| Los ausentes | Lo que el petróleo guardó de treinta y un turnos | No atacan por odio. Buscan la salida y no saben que ya no la necesitan |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -4898,91 +4907,1172 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ---
 
-## Capítulos 5 a 9. Cinco fuegos
+## Capítulo 5. Refinería Pozo Negro
 
-*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Un pueblo sin noche, una puerta tapiada por fuera y treinta y una lámparas que alguien enciende sin saber por qué.*
 
-### Complejo 4 · Refinería Pozo Negro
+### Parte 1 · El turno, la Mancha y Candil
 
-*Borrador. El plan completo, más reciente que estas líneas, está en [CAPITULO_5.md](CAPITULO_5.md).*
+*Un tren sale lleno a medianoche y vuelve lleno. Casi siempre.*
 
-**C3-4 · La puerta tapiada**
+### C5-01 · Un olor a quemado
 
-*Una puerta cerrada con tablas de Caída Verde. Encima, un cartel: «30 años sin accidentes».*
+*La Linterna, días después de Caída Verde. La ventana está abierta.*
 
-**ROOK:** Si no hubo accidentes, ¿para qué la taparon?
+**MIRI:** En Nudo el aire huele a resina. Acá sigue oliendo a quemado.
 
-**ECO:** No tengo ese dato. Tampoco veo el fondo.
+**BARNABY:** Eso no es de acá. Viene con el viento, de Pozo Negro.
 
-*Unos pasos adentro. Algo respira. No es Rook.*
+**MIRI:** La refinería. Un tercio de la madera de Caída Verde iba para allá.
+
+**ROOK:** ¿Para qué quiere tablas una refinería?
+
+**MIRI:** Eso pregunté. En el registro solo dice «tapiar».
+
+**BARNABY:** El turno de noche sale del andén a las doce. Va lleno y vuelve lleno. Casi siempre.
+
+**ROOK:** ¿Casi?
+
+**BARNABY:** Yo no cuento pasajeros. Los que cuentan tampoco dicen nada.
+
+**MIRI:** Hay un pueblo al lado, Candil. Voy por la red de Faros con la radio y te espero ahí.
+
+**ROOK:** ¿Y yo?
+
+**MIRI:** Tú vas en el tren. Alguien tiene que ver quién se sube.
+
+### C5-02 · El asiento
+
+*Andén de carga de Cogsend, a las doce menos cinco. Treinta personas con lonchera. El Obrero del prólogo está entre ellas.*
+
+**OBRERO:** Rook. ¿Vienes a trabajar o a lo otro?
+
+**ROOK:** A lo otro.
+
+**OBRERO:** Cerraron Crisol. Después el Aserradero. No hacía falta ser adivino.
+
+**ROOK:** ¿No vas a avisarle a nadie?
+
+**OBRERO:** En este andén hay treinta personas, y todas tienen a alguien que les pide de comer.
+
+**OBRERO:** Si grito, te bajan del tren. Si no grito, mañana no cenan.
+
+**ROOK:** ¿Y qué vas a hacer?
+
+**OBRERO:** Te guardé un asiento.
+
+**ROOK:** ¿Por qué?
+
+**OBRERO:** Porque si vas a cerrarla, por lo menos mírala primero.
+
+### C5-02-wait · A las doce en punto
+
+*El Obrero, si se le vuelve a hablar antes de subir.*
+
+**OBRERO:** Sube cuando quieras. A las doce en punto sale, con o sin nosotros.
+
+### C5-03 · Hojas, ramas y raíces
+
+*El tren se va. El suelo es negro y blando, y al fondo hay una llama que ilumina el cielo entero.*
+
+**ECO:** El suelo contiene hojas, ramas y raíces. Muy comprimidas.
+
+**ROOK:** Es petróleo.
+
+**ECO:** Es bosque. Muy viejo.
+
+**ROOK:** ¿Cuánto tarda un bosque en volverse esto?
+
+**ECO:** Más de lo que los Hacedores tuvieron.
+
+### C5-tar · No quedarse de pie
+
+*Frente al primer charco de alquitrán.*
+
+**ECO:** Le sugiero no quedarse de pie ahí. El suelo no opina lo mismo que usted sobre estar de pie.
+
+**ROOK:** ¿Se puede cruzar?
+
+**ECO:** Si no se detiene, sí.
+
+### C5-pumps · Suben y bajan
+
+*Bombas viejas que asienten solas, hasta donde llega la vista.*
+
+**MIRI:** Rook, ¿qué es ese ruido? Se oye hasta en la radio.
+
+**ROOK:** Bombas. Suben y bajan solas.
+
+**MIRI:** ¿Y nadie las apaga?
+
+**ROOK:** No veo a nadie.
+
+**MIRI:** A lo mejor ya nadie sabe dónde se apagan.
+
+### C5-gas · Una chispa alcanza
+
+*Una nube verde sale del suelo.*
+
+**ROOK:** Huele raro.
+
+**ECO:** Gas. Una chispa alcanza. Sus disparos son, técnicamente, chispas.
+
+**ROOK:** ¿Técnicamente?
+
+**ECO:** Le sugiero alejarse antes de comprobarlo.
+
+### C5-wreck · Siete asientos libres
+
+*Un vagón del turno, hundido hasta las ventanas.*
+
+**ROOK:** Es un vagón del turno.
+
+**ECO:** Lleva unos doce años hundido.
+
+**ROOK:** Alguien habrá hecho un reporte.
+
+**ECO:** Consulté el registro del tren. Sale con siete vagones y vuelve con siete. Siempre fueron siete.
+
+### C5-lunch · Delia
+
+*Dentro del vagón, una lata de cena.*
+
+**ROOK:** Una lata de cena. Está cerrada.
+
+**ECO:** Tiene un nombre raspado: «Delia».
+
+**ROOK:** Ibas de ida, entonces.
+
+### C5-nod · El Cabeceador
+
+*La última bomba se da vuelta y mira.*
+
+**ECO:** Esa bomba no está atornillada al piso.
+
+**ROOK:** Se soltó.
+
+**ECO:** Y sigue bombeando, aunque ahí abajo ya no queda nada.
+
+**ROOK:** No sabe hacer otra cosa.
+
+### C5-nod-end · Quieta
+
+*La bomba baja la cabeza y no la vuelve a subir.*
+
+**ROOK:** Por fin se quedó quieta.
+
+**ECO:** Tenía esto enganchado en el pico: una llave de paso. Dice «Patio de tanques».
+
+**ROOK:** La estuvo picoteando años.
+
+### C5-04 · El pueblo sin noche
+
+*Candil. La llama de la Refinería alumbra las calles como un mediodía amarillo. Miri espera en el muelle con dos lámparas.*
+
+**MIRI:** ¡Rook! Acá. No te asustes con la luz: nunca se apaga.
+
+**ROOK:** ¿Nunca?
+
+**MIRI:** Le pregunté a una niña qué hacen de noche y no entendió la pregunta.
+
+**CÁNDIDA:** Cuidado con el escalón. De noche no se ve.
+
+**ROOK:** Pensé que aquí siempre era de día.
+
+**CÁNDIDA:** Eso dicen los que nacieron acá.
+
+**MIRI:** Ella es Cándida. Es la farolera.
+
+**ROOK:** ¿Farolera de un pueblo que no se apaga?
+
+**CÁNDIDA:** Son treinta y una lámparas, en la orilla. Para el turno.
+
+**MIRI:** Pero el turno vuelve en tren.
+
+**CÁNDIDA:** En el tren vienen los que vuelven.
+
+### C5-miri-1 · Cortinas
+
+*Miri, en el muelle.*
+
+**MIRI:** Desde acá te escucho bien. Más allá del patio no sé.
+
+**MIRI:** La gente cierra las cortinas para dormir. Tienen tres capas de cortinas.
+
+### C5-miri-2 · Una luz prestada
+
+*Miri, después de que Eco consigue el Foco.*
+
+**MIRI:** ¿Eco tiene una luz nueva?
+
+**ECO:** Es prestada.
+
+**MIRI:** Te queda bien.
+
+### C5-miri-3 · Té
+
+*Miri, después de la noche en la puerta.*
+
+**MIRI:** Todavía me tiemblan las manos. No le digas a nadie.
+
+**MIRI:** Bueno, a Cándida sí. Me hizo té.
+
+### C5-lamps31 · Treinta y una lámparas
+
+*La orilla de Candil. Una fila de lámparas encendidas a pleno resplandor.*
+
+**ROOK:** Están todas encendidas.
+
+**ECO:** Con la llama de atrás, su luz no aporta nada.
+
+**ROOK:** No creo que sean para ver.
+
+### Parte 2 · El Patio, el Faro y el Ala Cerrada
+
+*Hay una puerta tapiada por fuera.*
+
+### C5-05 · Treinta años sin accidentes
+
+*El patio de la Refinería. Un cartel recién pintado y una puerta con tablas.*
+
+**ROOK:** «Treinta años sin accidentes.»
+
+**ECO:** El letrero fue pintado hace cuatro días. Debajo hay otras capas.
+
+**ROOK:** ¿Qué dicen?
+
+**ECO:** Veintinueve. Veintiocho. Veintisiete.
+
+**ROOK:** ¿Y esa puerta?
+
+**ECO:** Tablas de Caída Verde. Los clavos entran desde este lado.
+
+### C5-billboard · Las letras
+
+*El cartel, de cerca.*
+
+**ROOK:** Los números cambian todos los años. Las letras, nunca.
+
+### C5-dark · Dos veces
+
+*Unos pasos adentro del ala. Algo respira.*
+
+**ECO:** No distingo nada a más de dos pasos.
+
+**ROOK:** Hay alguien respirando.
+
+**ECO:** Usted. Y otra persona.
 
 **ECO:** Le sugiero volver. Se lo sugiero dos veces.
 
-**C3-4 · El Faro que no contesta**
+### C5-dark-2 · Hace falta una luz
 
-*Un Faro roto, cubierto de hollín. La lente está entera.*
+*Si se vuelve a entrar sin el Foco.*
 
-**ECO:** Lo llamo desde Puerto Salvia. Pensé que no quería contestarme. Estaba apagado.
+**ECO:** Sigue sin verse nada. Hace falta una luz que podamos llevar.
 
-*Eco se acomoda la lente. La sala se ilumina.*
+### C5-soot · Las llevan puestas
+
+*El hollín lo tapa todo. Al fondo flotan luces de colores.*
+
+**ECO:** Esas luces no son lámparas. Se mueven.
+
+**ROOK:** Las llevan puestas.
+
+**ECO:** Las robaron de acá. Mire los postes.
+
+### C5-06 · El Faro que no contesta
+
+*Un Faro roto, cubierto de hollín.*
+
+**ECO:** Es el Faro que no contesta.
+
+**ROOK:** Tiene hollín de veinte años.
+
+**ECO:** Todavía queda un registro. ¿Lo reproduzco?
+
+**VOZ GRABADA:** Registro de guardia. El Faro se mantiene encendido hasta que vuelva el último.
+
+**VOZ GRABADA:** Cuenta de regreso: cero. Seguimos esperando.
+
+**ROOK:** Cero. No volvió nadie.
+
+**ECO:** …
+
+**ROOK:** Estarían todos arriba.
+
+**ECO:** Es posible.
+
+### C5-06-lens · Una luz propia
+
+*Eco se acerca a la lente.*
+
+**ECO:** La lente está entera.
+
+**ROOK:** ¿Te sirve?
+
+**ECO:** No lo sé. Nunca tuve una luz propia.
+
+**ROOK:** Pruébatela.
+
+### C5-06-after · Una sola luz
+
+*Eco se acomoda la lente nueva. La sala se ilumina hacia un lado, y solo hacia un lado.*
+
+**ECO:** Ahora veo hacia donde usted mira.
+
+**ROOK:** ¿Y atrás?
+
+**ECO:** Atrás, nada. Es una sola luz.
 
 > **Nuevo poder de Eco: Foco.**
 
-**C3-4 · El Ala Cerrada**
+### C5-07 · Entrecortado
 
-**MIRI:** *(radio)* Te escucho mal. Rook, ¿dónde te…
+*La puerta del Ala Cerrada. La radio se corta en el umbral.*
 
-*La radio se corta en la puerta.*
+**MIRI:** Rook, te oigo entrecortado. ¿Dónde te…
 
-*La luz encuentra un casco, una espalda, una mano. Después, nada: solo una mancha que gotea.*
+**ECO:** Perdimos la radio.
 
-**ECO:** El petróleo repite la forma de lo que tragó. Eso es todo lo que hay.
+**ROOK:** ¿Estás bien?
 
-**ROOK:** ¿Todo?
+**ECO:** Voy a volar un poco más cerca, si no le molesta.
 
-**ECO:** Es todo lo que puedo medir.
+### C5-07-gone · Había alguien
 
-*Un libro de turnos. Una columna entera dice lo mismo: «Ausente sin aviso».*
+*La luz encuentra un casco, una espalda, una mano. Después, una mancha que gotea.*
+
+**ROOK:** Había alguien ahí.
+
+**ECO:** Se deshizo con la luz.
+
+**ROOK:** ¿Era una persona?
+
+**ECO:** No tengo cómo contestar eso.
+
+### C5-lockers · Limpia, doblada
+
+*El vestuario. Treinta y un casilleros.*
+
+**ECO:** Treinta y un casilleros.
+
+**ROOK:** Tienen ropa adentro. Limpia, doblada.
+
+**ROOK:** ¿Por qué nadie vino a buscarla?
+
+**ECO:** Quizás nadie avisó que estaba acá.
+
+### C5-corridor · Una cadena
+
+*Un pasillo largo. Cada tantos pasos cuelga una lámpara.*
+
+**ECO:** Hay una cadena. Enciéndala, por favor.
+
+**ROOK:** ¿Tienes miedo?
+
+**ECO:** No dispongo de esa función.
+
+**ECO:** …Enciéndala.
+
+### C5-corridor-off · ¿Quién la apagó?
+
+*Una de las lámparas ya encendidas está apagada.*
+
+**ROOK:** Dejé esa lámpara encendida.
+
+**ECO:** Sí.
+
+**ROOK:** Eco. ¿Quién la apagó?
+
+**ECO:** Le sugiero no volver a preguntarlo.
+
+### C5-showers · La lente tapada
+
+*Las duchas. Una gota cae sobre el ojo de Eco y todo queda a oscuras. Se oye algo que se arrastra.*
+
+**ECO:** Me cayó algo en la lente. No veo.
+
+**ROOK:** Hay algo a mi lado.
+
+### C5-showers-end · La forma
+
+*Vuelve la luz. En el suelo queda una mancha con casco.*
+
+**ROOK:** Tenía casco.
+
+**ECO:** El petróleo guarda la forma de lo que traga.
+
+**ROOK:** Entonces eran gente.
+
+**ECO:** Tiene la forma de gente. Es lo único que puedo confirmarle.
+
+### C5-tag · Una placa
+
+*La primera placa que se lee. La sombra deja de avanzar y se queda de pie, como quien espera la salida.*
+
+**ECO:** Lleva una placa. Tiene un nombre.
+
+**ROOK:** Se dio vuelta cuando lo leí.
+
+**ECO:** Y no lo atacó.
+
+### C5-08 · Inés escribe
+
+*La única sala con velas. Inés está de espaldas, escribiendo en la pared con tiza.*
+
+**INÉS:** Apague eso. Me encandila.
+
+**ROOK:** ¿Inés?
+
+**INÉS:** No vengo a pelear. Hoy no traje ni la lista.
+
+**ROOK:** ¿Y qué hace aquí?
+
+**INÉS:** En el libro de los Tasadores, este lugar dice «sin novedad». Hace doce años que dice lo mismo.
+
+**INÉS:** Nadie lo contó.
+
+**ROOK:** ¿Y vino a contarlo?
+
+**INÉS:** Vine a ver si me salía de otra manera.
+
+**ROOK:** Esas no son rayas.
+
+**INÉS:** Con rayas, treinta y uno es un número. Con nombres no me entran en la pared.
+
+**ECO:** Le faltan ocho.
+
+**INÉS:** Esos no están en los casilleros. Los llevan puestos.
+
+**INÉS:** Si les lee la placa, vuelva y dígame cómo se llaman.
+
+### C5-ines-1 · La tiza
+
+*Inés, si se le vuelve a hablar.*
+
+**INÉS:** La tiza se me acaba. Escriba en su memoria, usted que puede.
+
+**ECO:** Ya lo hago.
+
+### C5-ines-2 · No se me juntan
+
+*Con seis placas leídas.*
+
+**INÉS:** Ya casi. Es raro: cuando los cuento así, no se me pierde ninguno.
+
+### C5-ines-3 · Hasta terminar
+
+*Después del Goteo, con la luz de vuelta.*
+
+**INÉS:** Volvió la luz. Se ve mejor lo mal que escribo.
+
+**INÉS:** Me quedo hasta terminar. Si preguntan, no me vio.
+
+### C5-wall · Veintitrés nombres
+
+*La pared, de cerca.*
+
+**ROOK:** «Hilario Cruz. Volvió a entrar dos veces.»
+
+**ECO:** Hay veintitrés nombres.
+
+**ROOK:** Y lugar para ocho más.
+
+### C5-mess · La fila
+
+*El comedor. Todas las sombras miran hacia la ventanilla de servir.*
+
+**ECO:** No les quite la luz de encima.
+
+**ROOK:** ¿Qué hacen?
+
+**ECO:** Fila. Es la hora de la cena.
+
+### C5-engine · Escuchamos los dos
+
+*La sala de máquinas. Unas manos negras le tapan el ojo a Eco.*
+
+**ECO:** Algo me tapó el ojo.
+
+**ROOK:** ¿Ves algo?
+
+**ECO:** No. Pero las prensas suenan siempre igual.
+
+**ROOK:** Entonces me avisas.
+
+**ECO:** Entonces escuchamos los dos.
+
+### C5-back · La otra puerta
+
+*El fondo del ala. La puerta tiene marcas de golpes del lado de adentro.*
+
+**ECO:** Las marcas están de este lado.
+
+**ROOK:** Golpearon.
+
+**ECO:** Durante horas, por la profundidad.
+
+**ROOK:** …
+
+**ECO:** Afuera hay una cerradura. No está rota.
+
+**ROOK:** Alguien los oyó.
+
+### C5-leak · Está junto
+
+*Una sala inundada. Del techo gotea algo que ya tiene forma.*
+
+**ECO:** Todo lo que gotea en este edificio termina acá.
+
+**ROOK:** Está quieto.
+
+**ECO:** Está junto.
+
+### C5-leak-half · Gotea
+
+*El Goteo le tapa la lente a Eco. No se ve nada: solo se oye dónde cae.*
+
+**ECO:** Me tapó la lente. No puedo
+
+**ROOK:** Quédate detrás de mí.
+
+**ECO:** Detrás de usted tampoco se ve nada.
+
+**ROOK:** No hace falta ver. Gotea.
+
+### C5-leak-end · Ausente sin aviso
+
+*El Goteo se deshace. En el fondo hay un libro.*
+
+**ROOK:** Se dejó caer.
+
+**ECO:** Volvió la luz.
+
+**ROOK:** Hay un libro. Es la lista del turno.
+
+**ROOK:** «Delia Ruano, ausente sin aviso. Nicanor Vega, ausente sin aviso…»
+
+**ECO:** Son treinta y uno.
+
+**ROOK:** Todos el mismo día.
+
+### C5-09 · Una lámpara en cada mano
+
+*Afuera, junto a la puerta tapiada. Miri está sentada en el suelo, con dos lámparas de Cándida.*
+
+**MIRI:** Dejaste de contestar.
+
+**ROOK:** Se cortó la señal. ¿Cuánto llevas aquí?
+
+**MIRI:** Seis horas. No sé. Las tablas crujen.
+
+**ROOK:** Tienes una lámpara en cada mano.
+
+**MIRI:** Por si se apagaba una.
+
+**ROOK:** No sabía que le tenías miedo a la oscuridad.
+
+**MIRI:** Nadie sabe. No lo pongas en ningún lado.
+
+**ROOK:** Y viniste igual.
+
+**MIRI:** Dejaste de contestar.
+
+- ▸ «Gracias por venir.» **[Vínculo +5]**
+  - **MIRI:** La próxima vez contéstame aunque sea con un ruido.
+- ▸ «No tenías que venir.» **[Vínculo +1]**
+  - **MIRI:** Ya sé que no tenía. Eso es lo que te estoy diciendo.
+
+**ROOK:** Mira esto.
+
+**MIRI:** «Ausente sin aviso.» «Ausente sin aviso.» «Ausente…»
 
 **ROOK:** Sí avisaron. Nadie les abrió.
 
-*Al leer una placa, la sombra deja de avanzar. Se queda de pie junto a la puerta, como quien espera la salida.*
+**MIRI:** Las lámparas de Cándida. Son treinta y una.
 
-**C3-4A · Mabel Crudo, tejona**
+**ECO:** El libro trae la tarjeta del supervisor. Abre el ascensor de las torres.
 
-**MABEL:** Treinta años sin un accidente. ¿Sabes cuántos escondí para decir eso?
+### Parte 3 · Las Torres y el Pozo
+
+*Cada vez que se acababa un nivel, bajaban y construían otro.*
+
+### C5-tower · Demasiada luz
+
+*El pie de las torres de quema.*
+
+**ROOK:** Hay demasiada luz.
+
+**ECO:** Queman lo que no pueden vender.
+
+**ROOK:** Con eso alumbran un pueblo entero.
+
+**ECO:** Y no lo hacen por el pueblo.
+
+### C5-window · La ventana
+
+*Desde la pasarela se ve el ala desde arriba, y una oficina con la persiana baja.*
+
+**ECO:** Esa ventana da al ala. Está cerrada con llave, por dentro.
+
+### C5-mabel · Artículo uno
+
+*La oficina de seguridad. Mabel Crudo, armadillo, con el casco puesto y el reglamento en la mano.*
+
+**MABEL:** Sin casco no se puede pasar. Artículo uno.
+
+**ROOK:** Vengo del ala cerrada.
+
+**MABEL:** No hay ninguna ala cerrada. Hay un área en mantenimiento.
+
+**ROOK:** Hace doce años.
+
+**MABEL:** Treinta años sin un accidente. ¿Sabe lo que cuesta sostener un número así?
+
+**ROOK:** Sí.
+
+**MABEL:** Entonces póngase el casco o salga de mi oficina.
+
+### C5-mabel-half · El primero fue un error
+
+*Mabel tira el reglamento.*
+
+**MABEL:** ¡El primero fue un error! Una válvula. Una sola. Lo tapé para que no cerraran.
+
+**ROOK:** ¿Y el segundo?
+
+**MABEL:** El segundo lo tapé para que no se notara el primero.
+
+### C5-mabel-end · Los leí
+
+*Mabel se sienta. Se saca el casco.*
+
+**MABEL:** ¿Sabe cuántos escondí para decir ese número?
+
+**ROOK:** Treinta y uno.
+
+**MABEL:** …Los contó.
+
+**ROOK:** Los leí.
+
+**MABEL:** Yo nunca abrí el libro. Lo firmaba cerrado.
+
+**MABEL:** El Pozo está abajo. Va a necesitar esto: allá los pisos no tienen escalera.
+
+**ROOK:** ¿Y usted?
+
+**MABEL:** Voy a abrir la ventana.
 
 > **Nueva habilidad: Taladro.**
 
-**C3-4B · Vicepresidente Varga, comadreja**
+### C5-mabel-after · El cartel tapado
 
-**VARGA:** Hablemos de negocios. ¿Cuánto por explotar el complejo de al lado?
+*Mabel, si se vuelve a su oficina.*
 
-**ROOK:** Ese también va.
+**MABEL:** Tapé el cartel. Todavía no sé qué poner.
 
-**VARGA:** ¡Excelente! Entonces no competimos.
+### C5-mouth · Todos los pisos
 
-*Al caer:*
+*La boca del Pozo. El suelo está agrietado.*
 
-**VARGA:** La mitad del combustible sube a la Cantera. No pregunté para qué. Me pagan por no preguntar.
+**ECO:** El suelo está agrietado. Con el Taladro debería ceder.
 
-> **Celda mayor.** Pista: *Cantera Veta Hueca.*
+**ROOK:** ¿Y cuántos pisos hay?
 
-**C3-4C · El precio**
+**ECO:** Hasta donde llego a contar, todos.
 
-*Plaza de Cogsend. Está más vacía. El obrero del prólogo se sienta en la fuente.*
+### C5-offices · Más oficinas
 
-**OBRERO:** Cerró la Refinería. Dicen que alguien la voló.
+*Escritorios, archivadores y otro piso de escritorios debajo.*
+
+**ROOK:** Son oficinas. Y debajo, más oficinas.
+
+**ECO:** Cada vez que se acababa un nivel, bajaban y construían otro encima.
+
+### C5-strata · El primer piso
+
+*Las paredes dejan de ser de metal.*
+
+**ECO:** Este es el primer piso que construyeron. Hace ciento cuarenta años.
+
+**ROOK:** ¿Y eso de la pared?
+
+**ECO:** Un helecho. Hace trescientos millones.
+
+### C5-rock · Alcanza
+
+*Un medidor de los Hacedores, clavado en la roca.*
+
+**ROOK:** Esto no lo hizo la refinería.
+
+**ECO:** Es un medidor de los Hacedores. No sacaban nada: medían cuánto quedaba.
+
+**ROOK:** ¿Y cuánto quedaba?
+
+**ECO:** La última lectura dice «alcanza».
+
+**ROOK:** Menos mal.
+
+**ECO:** Está tachada. Debajo hay otra.
+
+### C5-memory-1 · Corrección
+
+*El medidor todavía guarda dos notas de voz.*
+
+**VOZ GRABADA:** Pozo sur. Alcanza para doscientos años, si nadie se apura.
+
+**VOZ GRABADA:** Corrección. Alcanza para once.
+
+**ROOK:** ¿En qué se apuraron tanto?
+
+**ECO:** El registro no lo dice.
+
+### C5-varga · La oferta
+
+*Una sala de reuniones colgada de cuatro cables. Varga, zorrillo de traje, señala una silla.*
+
+**VARGA:** ¡Al fin! Pase, siéntese. ¿Café?
+
+**ROOK:** No.
+
+**VARGA:** Voy al punto. Usted cierra fábricas, y lo hace bien. La de al lado me quita clientes.
+
+**VARGA:** Ciérrela, y esta la dejamos como está. Le pago por adelantado.
+
+**ROOK:** Hay treinta y una personas detrás de una puerta.
+
+**VARGA:** ¿Sí? Eso lo ve Mabel.
+
+**ROOK:** ¿Sabía?
+
+**VARGA:** Prefiero no preguntar. Es más barato.
+
+### C5-varga-two · Se terminó la reunión
+
+*Varga suelta los cables. La sala cae un piso.*
+
+**VARGA:** ¡Está bien, está bien! ¡Se terminó la reunión!
+
+**ECO:** Soltó los cables. La sala está bajando, y el gas se junta arriba.
+
+**ROOK:** Entonces bajamos nosotros primero.
+
+### C5-varga-three · Para nadie
+
+*Varga corta la energía. Se apaga todo, también el Ala Cerrada.*
+
+**VARGA:** ¡Si no hay trato, no hay luz! ¡Para nadie!
+
+**ECO:** Cortó la energía de todo el edificio.
+
+**ROOK:** ¿También la del ala?
+
+**ECO:** También.
+
+### C5-varga-fall · ¿Cómo se llaman?
+
+*Varga está en el suelo. Las sombras del ala bajaron con la oscuridad y lo rodean. Se decide hacia dónde apunta el Foco.*
+
+**VARGA:** ¡Ahí! ¡Hay alguien ahí! ¡Apúntales! ¡La luz, la luz!
+
+**ROOK:** ¿Cómo se llaman?
+
+**VARGA:** ¡No sé! ¡No pregunté!
+
+**ECO:** Se están acercando. Usted decide hacia dónde alumbro.
+
+### C5-varga-end · Porque estaba a oscuras
+
+*La luz se queda sobre Varga. Las sombras se detienen y se deshacen.*
+
+**VARGA:** …Se fueron.
+
+**VARGA:** ¿Por qué me alumbró a mí?
+
+**ROOK:** Porque estaba a oscuras.
+
+**VARGA:** Tome. Es la celda de la sala. Ya no hay sala.
+
+**VARGA:** Treinta y uno, dijo. ¿Tiene la lista?
+
+> **Mejora de Eco: Celda mayor.**
+
+### C5-exit · Ellos sí
+
+*El fondo del Pozo, a oscuras. No hay ascensor.*
+
+**ECO:** Sin energía no hay ascensor. Hay que subir.
+
+**ROOK:** ¿Conoces el camino?
+
+**ECO:** No.
+
+**ECO:** Pero ellos sí.
+
+### C5-exit-2 · Nos están señalando
+
+*Las sombras no atacan: cada una levanta el brazo hacia la siguiente salida.*
+
+**ROOK:** Nos están señalando.
+
+**ECO:** Son los que no pudieron salir.
+
+**ROOK:** Se lo aprendieron igual.
+
+### Cierre · Las treinta y una
+
+*Sin el Pozo, la llama se apaga. Candil tiene noche por primera vez.*
+
+### C5-10 · Hay que traer sillas
+
+*El muelle de Candil. Todo el pueblo salió a mirar la llama.*
+
+**CÁNDIDA:** Sin el Pozo, a la llama solo le queda lo que hay en las tuberías.
+
+**MIRI:** ¿Cuánto?
+
+**CÁNDIDA:** Una noche.
+
+**TITA:** Se está haciendo chiquita.
+
+**GASPAR:** Hay que traer sillas.
+
+### C5-10-dark · ¿Quién las prende?
+
+*La llama se apaga. Nadie habla. Después, de a poco, aparecen puntos en el cielo.*
+
+**TITA:** …
+
+**TITA:** ¿Qué son esos puntitos?
+
+**MIRI:** Estrellas.
+
+**TITA:** ¿Y quién las prende?
+
+**CÁNDIDA:** Miren la orilla.
+
+**MIRI:** Las treinta y una. Ahora sí se ven.
+
+**CÁNDIDA:** Delia Ruano. Efraín Toro. Ivonne Luna. Rogelio Ruiz. Maruja Leal.
+
+**CÁNDIDA:** Nicanor Vega. Benita Soler. Hilario Cruz.
+
+**GASPAR:** ¿Faltan muchos?
+
+**CÁNDIDA:** Veintitrés.
+
+**GASPAR:** Siga.
+
+### C5-11 · Se respira muy bien
+
+*Plaza de Cogsend, dos días después. El Obrero está sentado en el borde de la fuente.*
+
+**OBRERO:** Cerró la Refinería.
+
+**ROOK:** Sí.
+
+**OBRERO:** La miraste primero. Me consta.
 
 **ROOK:** ¿Y el aire?
 
-**OBRERO:** Mejor. *(pausa)* Se respira muy bien sin trabajo.
+**OBRERO:** Mejor. Se respira muy bien sin trabajo.
 
-*Por radio:*
+**ROOK:** En Nudo cambiaron madera por pescado…
 
-**ROOK:** Brakk me pidió una respuesta. Sigo sin tenerla.
+**OBRERO:** Acá no hay nada que cambiar, Rook. Había petróleo. Y ahora, por suerte, no hay.
 
-**MIRI:** Entonces no basta con apagar cosas.
+**BRAKK:** En el Parador quedan cuarenta camas. No es una solución. Son cuarenta camas.
+
+**OBRERO:** ¿Y para cenar?
+
+**BRAKK:** …
+
+**OBRERO:** Está bien. Por lo menos no dijiste «mañana vemos».
+
+### C5-12 · El brote
+
+*La Linterna, esa noche. Eco dejó el Foco encendido y apunta a la maceta del brote.*
+
+**MIRI:** ¿Todavía despierto?
+
+**ECO:** Yo no duermo.
+
+**MIRI:** Es verdad. Siempre me olvido.
+
+**MIRI:** Tienes el Foco encendido. ¿No deberías ahorrar energía?
+
+**ECO:** Sí.
+
+**MIRI:** …
+
+**MIRI:** Al brote le gusta.
+
+**ECO:** No tengo cómo medir eso.
+
+**MIRI:** Yo tampoco.
+
+### C5-pin · El libro de verdad
+
+*El despacho del Senescal. Un alfiler más se cae del mapa.*
+
+**CONTADOR:** Pozo Negro, Senescal. No contesta.
+
+**VARRO:** Cuatro.
+
+**VARRO:** Tráeme el libro de Pozo Negro. El de verdad, no el que me mandan.
+
+**CONTADOR:** El de verdad llegó hoy. Lo mandó una tasadora.
+
+**VARRO:** ¿Cuál?
+
+**CONTADOR:** No firmó. Escribió los nombres.
+
+**VARRO:** Treinta y uno.
+
+**VARRO:** Mi libro dice cero. Mi libro lleva doce años diciendo cero.
+
+**VARRO:** ¿En cuántos lugares más me mintieron?
+
+### Voces de Candil y del camino
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C5-candida-1 · La veintidós
+
+*Cándida limpia una lámpara que ya estaba limpia. No sabe de quién es ninguna.*
+
+**CÁNDIDA:** Las limpio una por una. La veintidós pierde aceite.
+
+**ROOK:** ¿De quién es la veintidós?
+
+**CÁNDIDA:** No sé. Me las trajeron con un número, sin nombre. A la gente le dijeron que se habían ido a otro turno.
+
+**CÁNDIDA:** Si alguna vez encuentra de quién es cada número, dígame. Me gustaría saber a quién le estoy cambiando la mecha.
+
+### C5-candida-2 · Cuando cambia el viento
+
+**CÁNDIDA:** Cuando se da vuelta el viento, se apagan cuatro. Siempre las mismas.
+
+### C5-candida-3 · Maruja
+
+*Con las ocho placas y el libro.*
+
+**ROOK:** Encontré ocho placas. Traen el nombre y el número. Con el libro del turno salen los demás.
+
+**CÁNDIDA:** …
+
+**CÁNDIDA:** La veintidós es Maruja.
+
+**CÁNDIDA:** Con razón. Mi hermana siempre fue así: perdía todo.
+
+**ROOK:** No sabía que…
+
+**CÁNDIDA:** Yo tampoco. Por eso las encendía todas.
+
+**CÁNDIDA:** Llévese esto. Era para el que las apagara. No pensaba dárselo a nadie.
+
+### C5-candida-4 · Las sigo contando igual
+
+*Después de la primera noche.*
+
+**CÁNDIDA:** Ahora sirven para algo. La gente cruza el muelle con ellas.
+
+**CÁNDIDA:** Las sigo contando igual.
+
+### C5-tita-1 · Un frasco de noche
+
+*Tita nació en Candil. Nunca vio el cielo oscuro.*
+
+**TITA:** ¿Es verdad que en otros lados el cielo se pone negro?
+
+**ROOK:** Todas las noches.
+
+**TITA:** ¿Y duele?
+
+**ROOK:** No. Uno se acostumbra.
+
+**TITA:** Tráeme un poco. Tengo un frasco.
+
+**ROOK:** No sé si se puede guardar.
+
+**TITA:** Busca el lugar más oscuro que haya y lo cierras rápido.
+
+### C5-tita-2 · Oscuro de verdad
+
+**TITA:** Tiene que ser oscuro de verdad. Abajo de la cama ya probé.
+
+### C5-tita-3 · Pesa poquito
+
+*De vuelta, con el frasco cerrado.*
+
+**ROOK:** Aquí tienes. Es del lugar más oscuro que encontré.
+
+**TITA:** Pesa poquito.
+
+**TITA:** ¿Y tú qué viste ahí adentro?
+
+**ROOK:** Casi nada. Escuché, más que nada.
+
+**TITA:** Voy a escucharlo, entonces.
+
+**TITA:** Toma mi tornillo de la suerte. Ya no lo necesito, tengo un frasco.
+
+### C5-tita-4 · Las que titilan
+
+*Después de la primera noche.*
+
+**TITA:** Anoche abrí el frasco. No salió nada, porque afuera había más.
+
+**TITA:** Me gustan las que titilan.
+
+### C5-tita-5 · Voy por la mitad
+
+*Después de la primera noche, si no hubo frasco.*
+
+**TITA:** ¡Se puso negro! Y no duele nada.
+
+**TITA:** Conté los puntitos hasta que me dormí. Creo que voy por la mitad.
+
+### C5-gaspar-1 · ¿Le conté que me roban la cena?
+
+*Gaspar, tapir, trabaja dieciséis horas y no se acuerda de haber comido.*
+
+**GASPAR:** Me roban la cena. Todas las noches. La dejo en la mesa, me doy vuelta y no está.
+
+**GASPAR:** ¿Le conté que me roban la cena?
+
+**ROOK:** Hace un minuto.
+
+**GASPAR:** Todas las noches. La dejo en la mesa…
+
+**GASPAR:** Es alguien del pueblo, seguro. Fíjese si ve migas.
+
+### C5-gaspar-2 · Otra vez
+
+**GASPAR:** ¿Le conté que me roban la cena?
+
+### C5-table · Marcas de codos
+
+*La mesa de Gaspar.*
+
+**ROOK:** Un plato vacío y un tenedor.
+
+**ECO:** Hay marcas de codos. Alguien se durmió acá, varias veces.
+
+### C5-gaspar-3 · La misma mordida
+
+*Con los tres rastros.*
+
+**ROOK:** Encontré migas en el derrame, en su litera y en la mesa de arriba.
+
+**GASPAR:** ¡Me siguió hasta la cama!
+
+**ECO:** Las tres tienen la misma mordida. Es la suya.
+
+**GASPAR:** …
+
+**GASPAR:** Son turnos de dieciséis horas. Llego, como, me duermo, y cuando me despierto tengo hambre otra vez.
+
+**GASPAR:** Entonces nadie me robaba.
+
+**ROOK:** La cena, no.
+
+### C5-gaspar-4 · Ocho horas
+
+*Después de la primera noche.*
+
+**GASPAR:** Anoche dormí ocho horas. No sabía que se podía.
+
+**GASPAR:** Me acuerdo de la cena entera. Era fea.
+
+### C5-nela · La válvula nueve
+
+*Un banco de trabajo en el Patio, el único limpio.*
+
+**ROOK:** Un banco de trabajo. Está limpio. Es lo único limpio de todo el patio.
+
+**ECO:** Hay una nota: «Arreglé la válvula nueve. Vuelvan a revisarla en un año. Por favor, revísenla. N.»
+
+**ROOK:** Nela.
+
+**ECO:** Tiene trece años.
+
+**ROOK:** Y el ala se cerró hace doce.
+
+### C5-pip-1 · Por favor
+
+*Pip, en el Camino Bajo.*
+
+**ROOK:** Nela pasó por Pozo Negro. Arregló una válvula y pidió que la revisaran.
+
+**PIP:** ¿Y la revisaron?
+
+**ROOK:** No.
+
+**PIP:** …
+
+**PIP:** Ella siempre deja notas. Una vez le dejó una a la sopa.
+
+**PIP:** Si pidió por favor, es que le daba miedo. Ella no pide por favor.
+
+### C5-barnaby-1 · La bolsa que brilla
+
+*Barnaby, en la Linterna.*
+
+**BARNABY:** Se nos están metiendo Faroleros por los conductos. Ya me faltan tres lámparas.
+
+**ROOK:** ¿Cuántos son?
+
+**BARNABY:** Con media docena menos dormiría tranquilo.
+
+### C5-barnaby-2 · Se los ve
+
+**BARNABY:** Se los ve por la bolsa. Brilla.
+
+### C5-barnaby-3 · Con luz
+
+*Con seis Faroleros menos.*
+
+**BARNABY:** ¿Seis? Mira, uno llevaba mi lámpara de leer.
+
+**BARNABY:** Ahora puedo volver a no leer, pero con luz.
+
+### C5-nadia-1 · El tablero de Crisol
+
+*Nadia, en el Parador, con el libro del turno.*
+
+**NADIA:** ¿Qué es ese libro?
+
+**ROOK:** La lista del turno de Pozo Negro. Son treinta y uno. Decía «ausente sin aviso».
+
+**NADIA:** …
+
+**NADIA:** Me traje el tablero de Crisol. Todavía hay lugar. Léemelos despacio, que escribo mal.
+
+**NADIA:** No los conocí. Pero alguien sí, y un día va a pasar por acá.
+
+### C5-nadia-2 · Una mujer de Candil
+
+*Unos días después.*
+
+**NADIA:** Ayer vino una mujer de Candil. Buscó un nombre con el dedo y se quedó ahí parada.
+
+**NADIA:** No me dijo cuál. No le pregunté.
+
+### C5-relic · Reliquias
+
+**Boleto de ida y vuelta:** «Válido para volver.» No está perforado del lado de la vuelta.
+
+**Manual de seguridad:** «Paso 1: que todos salgan. Paso 2: volver a contar.» El resto está en blanco.
+
+**Hoja de helecho:** Está dentro de una piedra. Alguien la guardó con una etiqueta: «Esto quemábamos».
+
+---
+
+## Capítulos 6 a 9. Cuatro fuegos
+
+*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 5 · Cantera Veta Hueca
 

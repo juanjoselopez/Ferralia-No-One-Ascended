@@ -342,4 +342,77 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
         D5 . . G5 . A5 | F#5 . . D5 . . | D#5 . . G5 . A#5 | A5 . F5 . D5 . | D#5 . C5 . G4 . | A#4 . . D5 . G5 | F#5 . A5 . C6 . | A5 . F#5 . D5 .`) },
     ],
   },
+  // La Mancha: las bombas marcan el pulso; arriba, casi nada.
+  tar: {
+    stepS: 0.24,
+    tracks: [
+      { wave: 'triangle', gain: 0.3, length: 0.7, notes: seq(`
+        D2 . . . A2 . . . | D2 . . . A#2 . . . | C2 . . . G2 . . . | A#1 . . . A2 . . .`) },
+      { wave: 'sine', gain: 0.14, length: 1.6, attack: 0.05, notes: seq(`
+        . . A4 . . . F4 . | . . . . D4 . . . | . . G4 . . . E4 . | . . . . F4 . E4 . |
+        . . D5 . . . A4 . | . . . . A#4 . . . | . . G4 . . . . . | . . F4 . E4 . . .`) },
+      { wave: 'sawtooth', gain: 0.024, length: 1.9, attack: 0.6, notes: seq(`
+        D3+F3 . . . . . . . | D3+A#3 . . . . . . . | C3+G3 . . . . . . . | A#2+F3 . . . . . . .`) },
+      { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . . . . . h . | . . k . . . . .') },
+    ],
+  },
+  // Candil: una canción de cuna para gente que no sabe qué es la noche.
+  candle: {
+    stepS: 0.22,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 0.8, notes: seq(`
+        F2 C3 A3 | F2 C3 A3 | A#2 F3 D4 | A#2 F3 D4 | G2 D3 A#3 | C3 G3 E4 | F2 C3 A3 | C3 G3 A#3`) },
+      { wave: 'sine', gain: 0.2, length: 1.1, attack: 0.02, notes: seq(`
+        C5 . . | A4 . C5 | D5 . . | F5 . D5 | A#4 . D5 | C5 . G4 | A4 . . | . . . |
+        C5 . . | F5 . E5 | D5 . . | A#4 . D5 | G4 . A#4 | A4 . G4 | F4 . . | . . .`) },
+      { wave: 'square', gain: 0.018, length: 0.5, notes: seq(`
+        . A5 . | . A5 . | . A#5 . | . A#5 . | . G5 . | . G5 . | . A5 . | . G5 .`) },
+    ],
+  },
+  tank: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'triangle', gain: 0.28, length: 0.3, notes: seq(`
+        C2 . C2 . D#2 . C2 . | C2 . C2 . F2 . F#2 . | G#1 . G#1 . C2 . D#2 . | G1 . G1 . B1 . D2 .`) },
+      { wave: 'square', gain: 0.04, length: 0.24, notes: seq(`
+        . . G4 . . D#4 . . | . . G4 . . F#4 . . | . . D#4 . . C4 . . | . . D4 . . B3 . . |
+        . . C5 . . G4 . . | . . A4 . . F#4 . . | . . G#4 . . D#4 . . | . . G4 . F4 . D4 .`) },
+      { wave: 'drum', gain: 0.24, length: 0.1, notes: seq('k . h . . . h . | s . h . k . . .') },
+    ],
+  },
+  // Ala Cerrada: la música se retira. Queda un zumbido y, muy de vez en cuando, una nota que no resuelve.
+  ward: {
+    stepS: 0.5,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.022, length: 6.4, attack: 2.2, notes: seq('C2+G2 . . . . . . . . . . . | C2+F#2 . . . . . . . . . . .') },
+      { wave: 'sine', gain: 0.07, length: 2.6, attack: 0.01, notes: seq(`
+        . . . . . . . D#5 . . . . | . . . . . . . . . . . . | . . . . D5 . . . . . . . | . . . . . . . . . . A4 .`) },
+    ],
+  },
+  burn: {
+    stepS: 0.13,
+    tracks: [
+      { wave: 'triangle', gain: 0.28, length: 0.24, notes: seq(`
+        A1 . A2 . A1 . G2 . | A1 . A2 . C3 . B2 . | F1 . F2 . F1 . E2 . | G1 . G2 . B2 . D3 .`) },
+      { wave: 'square', gain: 0.05, length: 0.32, notes: seq(`
+        E5 . . C5 . . A4 . | E5 . . D5 . C5 . . | F5 . . C5 . . A4 . | G5 . . F5 . D5 . . |
+        E5 . . A5 . . G5 . | E5 . . D5 . B4 . . | C5 . . F5 . . E5 . | D5 . B4 . G4 . . .`) },
+      { wave: 'sawtooth', gain: 0.026, length: 1, attack: 0.2, notes: seq(`
+        A2+C3+E3 . . . . . . . | A2+C3+E3 . . . . . . . | F2+A2+C3 . . . . . . . | G2+B2+D3 . . . . . . .`) },
+      { wave: 'drum', gain: 0.3, length: 0.1, notes: seq('k . h . s . h h | k . k . s . h .') },
+    ],
+  },
+  // El Pozo: cada compás baja un poco más.
+  pit: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'triangle', gain: 0.3, length: 0.6, notes: seq(`
+        E2 . . B2 . . E3 . | D#2 . . B2 . . D#3 . | D2 . . A2 . . D3 . | C#2 . . A2 . . C#3 . |
+        C2 . . G2 . . C3 . | B1 . . F#2 . . B2 . | A#1 . . F#2 . . A#2 . | B1 . . F#2 . . . .`) },
+      { wave: 'sine', gain: 0.13, length: 1.2, attack: 0.03, notes: seq(`
+        . . B4 . . . G4 . | . . . . F#4 . . . | . . A4 . . . F#4 . | . . . . E4 . . . |
+        . . G4 . . . E4 . | . . . . D#4 . . . | . . F#4 . . . C#4 . | . . D#4 . . . . .`) },
+      { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . . . h . . . | k . . . . . s .') },
+    ],
+  },
 };

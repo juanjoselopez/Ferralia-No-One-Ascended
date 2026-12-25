@@ -371,6 +371,74 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 35, gauntlet: 35 }, bond: 6 },
   },
   {
+    id: 'night', kind: 'main', trunk: true, name: 'quest.night', start: 'ch4.done',
+    steps: [
+      { done: 'C5-01', text: 'quest.night.1', room: 'lantern' },
+      { done: 'C5-03', text: 'quest.night.2', room: 'dock' },
+      { done: 'nodder.dead', text: 'quest.night.3', room: 'p_nod' },
+      { done: 'C5-04', text: 'quest.night.4', room: 'e_pier' },
+      { done: 'C5-05', text: 'quest.night.5', room: 'o_gate' },
+      { done: 'C5-06', text: 'quest.night.6', room: 'o_beacon' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'absent', kind: 'main', trunk: true, name: 'quest.absent', start: 'C5-06',
+    steps: [
+      { done: 'C5-07', text: 'quest.absent.1', room: 'a_door' },
+      { done: 'C5-08', text: 'quest.absent.2', room: 'a_lit' },
+      { done: 'leak.dead', text: 'quest.absent.3', room: 'a_leak' },
+      { done: 'C5-09', text: 'quest.absent.4', room: 'o_gate' },
+      { done: 'mabel.dead', text: 'quest.absent.5', room: 'q_office' },
+      { done: 'varga.dead', text: 'quest.absent.6', room: 'z_lift' },
+      { done: 'C5-10', text: 'quest.absent.7', room: 'z_exit' },
+      { done: 'C5-12', text: 'quest.absent.8', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 }, bond: 8 },
+  },
+  {
+    id: 'lamps', kind: 'side', name: 'quest.lamps', start: 'C5-candida-1',
+    steps: [
+      { done: 'count.tag.8', text: 'quest.lamps.1', room: 'a_lockers' },
+      { done: 'C5-candida-3', text: 'quest.lamps.2', room: 'e_pier' },
+    ],
+    reward: { xp: { wrench: 35, gauntlet: 35 }, bond: 6 },
+  },
+  {
+    id: 'jar', kind: 'side', name: 'quest.jar', start: 'C5-tita-1',
+    steps: [
+      { done: 'item.night', text: 'quest.jar.1', room: 'a_back' },
+      { done: 'C5-tita-3', text: 'quest.jar.2', room: 'e_pier' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 25 }, bond: 3 },
+  },
+  {
+    id: 'dinner', kind: 'side', name: 'quest.dinner', start: 'C5-gaspar-1',
+    steps: [
+      { done: 'count.crumb.3', text: 'quest.dinner.1', room: 'e_homes' },
+      { done: 'C5-gaspar-3', text: 'quest.dinner.2', room: 'e_pier' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 20 } },
+  },
+  {
+    id: 'lampers', kind: 'side', name: 'quest.lampers', start: 'C5-barnaby-1',
+    steps: [
+      { done: 'kill.lamper.6', text: 'quest.lampers.1', room: 'o_soot' },
+      { done: 'C5-barnaby-3', text: 'quest.lampers.2', room: 'lantern' },
+    ],
+    reward: { xp: { gauntlet: 40 } },
+  },
+  {
+    id: 'nela5', kind: 'side', name: 'quest.nela5', start: 'C5-nela',
+    steps: [{ done: 'C5-pip-1', text: 'quest.nela5.1', room: 'lantern' }],
+    reward: { xp: { wrench: 25 }, bond: 3 },
+  },
+  {
+    id: 'nextboard', kind: 'side', name: 'quest.nextboard', start: 'C5-leak-end',
+    steps: [{ done: 'C5-nadia-1', text: 'quest.nextboard.1', room: 'g_inn' }],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },
+  },
+  {
     id: 'ribbons', kind: 'main', name: 'quest.ribbons', start: 'C4-ribbon',
     steps: [
       { done: 'count.card.5', text: 'quest.ribbons.1', room: 'b_spores' },

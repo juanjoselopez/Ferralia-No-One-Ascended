@@ -132,6 +132,27 @@ export const GALE = { reachPx: 130, push: 330, stunMs: 520, clearMs: 5200, burst
 /** Disco sierra: ida, rebotes, vuelta y daño por pasada. */
 export const DISC = { speed: 410, outMs: 560, backSpeed: 470, bounces: 3, damage: 3, restMs: 260 } as const;
 
+/**
+ * Foco de Eco: alcance y apertura del cono, inclinación con arriba o abajo, y Destello.
+ * `outMs` es lo que Eco tarda en recuperar la luz después de un Destello.
+ */
+export const LAMP = { reachPx: 236, spread: 0.36, tilt: 0.72, turnMs: 130, burstPx: 220, stunMs: 1300, outMs: 3000, warnMs: 900 } as const;
+
+/** Golpe a ciegas: margen tras un Destello para que el primer golpe pegue doble. */
+export const BLINDSIDE = { ms: 3200, factor: 2 } as const;
+
+/** Vidrio Hacedor: cuánto sostiene después de recibir luz. */
+export const GLINT = { holdMs: 2400, fadeMs: 700 } as const;
+
+/** Gas: cuánto tarda en juntarse, demora antes de estallar y daño a lo que esté dentro. */
+export const GAS = { fillMs: 5200, fuseMs: 110, foeDamage: 8 } as const;
+
+/** Llamaradas: aviso y duración. */
+export const FLARE = { warnMs: 760, burnMs: 1150, halfPx: 17 } as const;
+
+/** Celda mayor: cuánto más se sostiene para guardar el segundo disparo, y hasta dónde llega la Chispa. */
+export const CELL = { factor: 2.1, sparkPx: 260 } as const;
+
 /** Troncos que ruedan. */
 export const LOG = { speed: 122, radius: 15, warnMs: 900 } as const;
 

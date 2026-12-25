@@ -2,9 +2,12 @@
  * Textos en español. Los códigos «P-xx.n» corresponden a las escenas de docs/GUION.md.
  * Rook no tiene género: ningún texto puede revelarlo.
  */
+import { absent } from './absent';
+import { candle } from './candle';
 import { chapter1 } from './chapter1';
 import { dev } from './dev';
 import { glass } from './glass';
+import { nightshift } from './nightshift';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
@@ -15,6 +18,7 @@ import { grove } from './grove';
 import { sawmill } from './sawmill';
 import { dam } from './dam';
 import { links } from './links';
+import { refinery } from './refinery';
 import { river } from './river';
 import { tide } from './tide';
 import { waste } from './waste';
@@ -35,13 +39,17 @@ export const es = {
   ...sawmill.es,
   ...grove.es,
   ...greenfall.es,
+  ...refinery.es,
+  ...nightshift.es,
+  ...absent.es,
+  ...candle.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Ecos de los Hacedores',
   'title.continue': 'Continuar',
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo a capítulo 4 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 5 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',

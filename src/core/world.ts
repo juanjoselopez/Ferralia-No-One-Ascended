@@ -1,6 +1,6 @@
 /** Cambios del mundo que alteran cómo se ve, o cómo es, más de una zona. */
 import { state } from './state';
-import type { EnemyKind, RoomDef, TileRect, WaterDef } from './types';
+import type { EnemyKind, NpcDef, RoomDef, TileRect, WaterDef } from './types';
 
 /** Suceso tras el cual ya no hay metal líquido en Crisol. */
 export const COLD_FLAG = 'crisol.fallen';
@@ -20,7 +20,13 @@ const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: RIVER_FLAG, keys: new Map([['river-far', 'riverfree-far'], ['harbor-far', 'harborfree-far']]) },
   { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
   { flag: MILL_FLAG, keys: new Map([['stumps-far', 'stumpsfree-far'], ['stumps-near', 'stumpsfree-near']]) },
+  { flag: 'pit.closed', keys: new Map([['candle-sky', 'candlenight-sky'], ['candle-far', 'candlenight-far'], ['town-sky', 'townclear-sky'], ['burn-sky', 'burnout-sky'], ['burn-far', 'burnout-far'], ['tar-far', 'tarquiet-far'], ['tank-far', 'tankquiet-far']]) },
 ];
+/** La Refinería agotó lo que le quedaba en las tuberías. */
+export const PIT_FLAG = 'pit.closed';
+
+/** Con la luz de vuelta, en el Ala Cerrada no queda nadie. */
+const DARK_DWELLERS: readonly EnemyKind[] = ['absent', 'dropper', 'queue'];
 /** Enemigos que solo vivían en el barro. */
 const MUD_DWELLERS: readonly EnemyKind[] = ['lamprey'];
 
@@ -29,6 +35,8 @@ const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = 
   { flag: COLD_FLAG, frames: new Map([['prop/furnace', 'prop/furnace/cold']]) },
   { flag: RIVER_FLAG, frames: new Map([['prop/fountain', 'prop/fountain/on']]) },
   { flag: MILL_FLAG, frames: new Map([['prop/ribbon/0', 'prop/ribbon/1']]) },
+  { flag: 'pit.closed', frames: new Map([['prop/eternal', 'prop/eternal/off']]) },
+  { flag: 'mabel.dead', frames: new Map([['prop/billboard', 'prop/billboard/blank']]) },
   { flag: 'C4-after', frames: new Map([['prop/daysboard/0', 'prop/daysboard/1']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
@@ -50,7 +58,7 @@ export function layerLook(backdrop: string, layer: string): { key: string; tint?
 }
 
 /** Con el río de vuelta no queda barro donde esconderse. */
-export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));
+export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG)) && !(DARK_DWELLERS.includes(kind) && state.has('leak.dead'));
 
 export const propLook = (frame: string): string => LOOKS.find(({ flag, frames }) => frames.has(frame) && state.has(flag))?.frames.get(frame) ?? frame;
 
@@ -65,3 +73,7 @@ export const cleanWater = (def: RoomDef): readonly WaterDef[] => [
   ...(def.water ?? []),
   ...(rinsed(def) ? (def.liquids ?? []).map(([x, y, w]): WaterDef => ({ x, w, level: y + 0.3 })) : []),
 ];
+
+/** Si alguien está hoy en la sala: hay quien llega, quien se va y quien pasa un tiempo en otro lado. */
+export const isPresent = ({ requires, until, away }: Pick<NpcDef, 'requires' | 'until' | 'away'>): boolean =>
+  (!requires || state.has(requires)) && !(until && state.has(until)) && !(away && state.has(away[0]) && !state.has(away[1]));

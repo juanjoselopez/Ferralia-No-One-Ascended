@@ -5,6 +5,7 @@ import { COLOR, DEPTH, TILE } from '../config/display';
 import { ATLAS, FONT } from '../core/assets';
 import { state } from '../core/state';
 import type { NpcDef } from '../core/types';
+import { isPresent } from '../core/world';
 import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { PERSON_FEET, PERSON_HEIGHT } from '../entities/actor';
@@ -16,6 +17,8 @@ export interface Interaction {
   y: number;
   range: number;
   label: TextKey;
+  /** Si está y devuelve false, no se ofrece. */
+  ready?: () => boolean;
   run: () => void | Promise<void>;
 }
 
@@ -35,11 +38,11 @@ export class Interactions {
   constructor(private readonly game: GameScene) {
     this.prompt = game.add.bitmapText(0, 0, FONT, '', 20).setOrigin(0.5, 1).setDepth(DEPTH.light + 1).setTint(COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setVisible(false);
     const { def } = game.room;
-    for (const npc of def.npcs ?? []) if ((!npc.requires || state.has(npc.requires)) && !(npc.until && state.has(npc.until))) this.addNpc(npc);
+    for (const npc of def.npcs ?? []) if (isPresent(npc)) this.addNpc(npc);
     for (const spot of def.examine ?? []) this.add({ x: spot.x * TILE, y: spot.y * TILE, range: 34, label: 'ui.look', run: () => this.converse(spot) });
     for (const exit of def.exits) {
       // Las puertas las abre la escena; aquí solo se muestra el aviso.
-      if (exit.door && (!exit.requires || state.has(exit.requires))) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : exit.by === 'down' ? 'ui.descend' : 'ui.enter', run: () => undefined });
+      if (exit.door && (!exit.requires || state.has(exit.requires)) && !(exit.until && state.has(exit.until))) this.add({ x: (exit.rect[0] + 1) * TILE, y: (exit.rect[1] + 3) * TILE, range: 16, label: exit.by === 'up' ? 'ui.climb' : exit.by === 'down' ? 'ui.descend' : 'ui.enter', run: () => undefined });
     }
     if (def.beacon) this.addBeacon(def.beacon.x, def.beacon.y, def.beacon.spawn);
   }
@@ -112,7 +115,7 @@ export class Interactions {
   tick(): void {
     const { player } = this.game;
     const near = player.frozen || !player.grounded ? undefined
-      : this.list.find((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40);
+      : this.list.find((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40 && (item.ready?.() ?? true));
     this.prompt.setVisible(Boolean(near));
     if (!near) return;
     this.prompt.setText(t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));

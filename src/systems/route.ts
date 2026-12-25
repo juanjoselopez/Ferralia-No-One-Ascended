@@ -4,7 +4,7 @@ import type { EnemyKind, ExitDef, RoomDef } from '../core/types';
 import { GOALS, type Place, THREADS } from '../data/goals';
 import { type QuestDef, QUESTS } from '../data/quests';
 import { getRoom, ROOMS } from '../data/rooms';
-import { lingers } from '../core/world';
+import { isPresent, lingers } from '../core/world';
 import { NETWORK } from '../ui/travel';
 import { questStatus, questStep } from './progress';
 
@@ -54,16 +54,14 @@ export function currentGoal(): { fact: string; room?: string; quest?: QuestDef }
   return thread && { fact: thread.next };
 }
 
-const present = ({ requires, until }: { requires?: string; until?: string }): boolean => (!requires || state.has(requires)) && !(until && state.has(until));
-
-/** Lo que los datos de las salas ya dicen: objetos, enemigos, vecinos, cosas que se examinan y recuerdos. */
+/** Lo que los datos de las salas ya dicen: objetos, placas, enemigos, vecinos, cosas que se examinan y recuerdos. */
 function placesInRooms(fact: string): Place[] {
   const [form = '', name = ''] = fact.split('.');
   const says = ({ talk, again, after }: { talk: string; again?: string; after?: readonly { talk: string }[] }) => talk === fact || again === fact || Boolean(after?.some((item) => item.talk === fact));
-  return [...ROOMS.values()].flatMap(({ id: room, pickups = [], enemies = [], npcs = [], examine = [], recalls = [] }) => {
+  return [...ROOMS.values()].flatMap(({ id: room, pickups = [], plates = [], enemies = [], npcs = [], examine = [], recalls = [] }) => {
     const found: { x: number; y: number }[] = [
-      ...pickups.filter(({ id }) => (id === fact || (form === 'count' && id.startsWith(`${name}.`))) && !state.data.pickups.includes(id)),
-      ...npcs.filter((npc) => says(npc) && present(npc)),
+      ...[...pickups, ...plates.map(({ id, x, floor }) => ({ id, x, y: floor }))].filter(({ id }) => (id === fact || (form === 'count' && id.startsWith(`${name}.`))) && !state.data.pickups.includes(id)),
+      ...npcs.filter((npc) => says(npc) && isPresent(npc)),
       ...examine.filter(says),
       ...recalls.filter(({ talk }) => talk === fact),
     ];

@@ -23,6 +23,8 @@ import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildMachinery } from '../story/machinery';
 import { buildAirworks } from '../story/airworks';
+import { buildRefinery, type WallLamp } from '../story/refinery';
+import { buildPlates } from '../story/plates';
 import { buildTimber } from '../story/timber';
 import { buildWaterworks } from '../story/waterworks';
 import { Air } from '../systems/air';
@@ -31,7 +33,10 @@ import { Compass } from '../systems/compass';
 import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
 import { input } from '../systems/input';
+import { Gas } from '../systems/gas';
+import { Gloom, isDark } from '../systems/gloom';
 import { Interactions } from '../systems/interactions';
+import { Lamp } from '../systems/lamp';
 import { Mines } from '../systems/mines';
 import { Molten } from '../systems/molten';
 import { QuestTracker } from '../systems/progress';
@@ -87,6 +92,12 @@ export class GameScene extends Phaser.Scene {
   disc!: SawDisc;
   /** Solo donde hay humo. */
   air?: Air;
+  /** El Foco de Eco. */
+  lamp!: Lamp;
+  /** Solo en salas oscuras. */
+  gloom?: Gloom;
+  gas!: Gas;
+  readonly lamps: WallLamp[] = [];
   /** Argollas, ramas y cosas de las que se puede tirar. */
   readonly anchors: Anchor[] = [];
   recall!: RecallField;
@@ -118,6 +129,7 @@ export class GameScene extends Phaser.Scene {
     this.barriers.length = 0;
     this.rafts.length = 0;
     this.anchors.length = 0;
+    this.lamps.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -132,6 +144,7 @@ export class GameScene extends Phaser.Scene {
     delete this.water;
     delete this.flood;
     delete this.air;
+    delete this.gloom;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
@@ -145,6 +158,9 @@ export class GameScene extends Phaser.Scene {
     this.collide(this.player);
 
     if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
+    if (isDark(def)) this.gloom = new Gloom(this, def.dark === 'deep');
+    this.lamp = new Lamp(this);
+    this.gas = new Gas(this, def.gas ?? []);
     this.recall = new RecallField(this);
     if (def.light) this.optics = new Optics(this, def.light);
     if (def.sun) this.sun = new Sun(this);
@@ -180,6 +196,8 @@ export class GameScene extends Phaser.Scene {
     buildWaterworks(this);
     buildTimber(this);
     buildAirworks(this);
+    buildRefinery(this);
+    buildPlates(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -191,7 +209,9 @@ export class GameScene extends Phaser.Scene {
     this.player.tick(dt);
     this.miri?.tick(dt);
     this.eco?.tick(dt);
+    this.lamp.tick(dt);
     this.combat.tick(dt);
+    this.gas.tick(dt);
     this.things.tick();
     this.sun?.tick(dt);
     this.optics?.tick(dt);
@@ -385,8 +405,8 @@ export class GameScene extends Phaser.Scene {
 }
 
 /** Una salida puede depender de algo que aún no ocurre. */
-export function isOpen({ requires }: ExitDef): boolean {
-  return !requires || state.has(requires);
+export function isOpen({ requires, until }: ExitDef): boolean {
+  return (!requires || state.has(requires)) && !(until && state.has(until));
 }
 
 function tileRect({ rect: [x, y, w, h] }: ExitDef): Rect {

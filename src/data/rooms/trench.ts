@@ -132,11 +132,13 @@ const WELL: RoomDef[] = [
   {
     // El agua, la tubería que la máquina dejó en paz y la puerta de la fábrica.
     theme: 'glass', backdrop: 'glass', music: 'glass', id: 'g_gate', name: 'room.g_gate', width: 92, height: 23, map: [39, 4, 2.5, 1],
-    solids: [[0, 19, 92, 4], [72, 0, 20, 15]],
+    solids: [[0, 19, 92, 4], [72, 0, 20, 15], [68, 11, 4, 1]], platforms: [[62, 15, 4]],
+    // El nodo está al fondo de su propia bóveda: solo lo alcanza una Chispa con la Celda mayor.
+    carve: [[72, 7, 16, 4]], sparkDoors: [{ id: 'gate.vault', column: 72, floor: 11, node: [86, 7.8] }],
     panes: [{ id: 'crisol.gate', column: 73, floor: 19 }],
     props: [...row('pump', 19, 15), ...row('pipe', 18, 22, 28, 34), ...row('shards', 19, 6, 52, 64), ...row('ladder', 19, 47), ...row('hatch', 19, 47), ...row('cairn', 19, 56)],
     beacon: { x: 41, y: 19, spawn: 'beacon' },
-    pickups: [{ kind: 'relic', id: 'relic.7', x: 10, y: 19 }],
+    pickups: [{ kind: 'relic', id: 'relic.7', x: 10, y: 19 }, { kind: 'core', id: 'core.gate', x: 84, y: 11 }],
     exits: [
       { rect: [0, 0, 1, 19], to: 'g_well', spawn: 'right' }, { rect: [46, 16, 2, 3], to: 'g_door', spawn: 'hatch', door: true, by: 'up' },
       { rect: [91, 15, 1, 4], to: 'f_gate', spawn: 'left' },

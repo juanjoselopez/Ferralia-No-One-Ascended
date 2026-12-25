@@ -387,6 +387,8 @@ export function installBot({ immortal, routes: ROUTES }) {
     }
     const route = errand(scene.room.def.id);
     if (route) return follow(scene, route);
+    // Del capítulo 4 al 5 se va al Andén, y del Andén en tren.
+    if (scene.room.def.id === 'lantern' && state.has('C5-01') && !state.has('C5-03')) return scene.travel({ room: 'watch', spawn: 'beacon', by: 'fade' });
     // Los Faros ya se conocen entre ellos: el bot viaja como quien lo elige en el menú.
     if (scene.room.def.id === 'g_inn' && state.has('C3-beacons')) return scene.travel({ room: 'u_camp', spawn: 'beacon', by: 'fade' });
     const back = (scene.room.def.id === 'g_inn' && state.can('mantle') && !state.has('C2-15')) || (scene.room.def.id === 'u_camp' && state.has('C3-01')) || (state.has('order.dead') && ['g_wall', 'g_tracks', 'g_dunes'].includes(scene.room.def.id));
@@ -671,6 +673,8 @@ export function installBot({ immortal, routes: ROUTES }) {
       return pulse('interact', 8);
     }
     press('interact', false);
+    window.botTick && scene.flareClock === undefined && (scene.flareClock = 0);
+    if (window.botTick?.({ scene, player: scene.player, walk, press })) return;
     if (scene.player.frozen) return release();
     const boss = scene.combat.enemies.find((enemy) => enemy.scripted);
     const idle = frame - anchor.frame;

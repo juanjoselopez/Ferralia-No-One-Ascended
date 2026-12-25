@@ -30,7 +30,9 @@ export const TOWN_ROOMS: RoomDef[] = [
       [0, 19, 68, 4], [0, 0, 68, 5], [0, 5, 5, 6], [21, 9, 10, 2], [36, 17, 4, 2], [40, 15, 4, 4],
       [55, 5, 3, 10], [60, 5, 8, 6], [31, 9, 1, 6], [44, 17, 2, 2],
     ],
-    pickups: [{ kind: 'gear', id: 'gear.sink', x: 26, y: 9 }],
+    // Un hueco bajo el piso agrietado: se ve desde el prólogo y pide el Taladro.
+    carve: [[6, 19, 6, 3]], floors: [{ id: 'sink.floor', strip: [6, 19, 6] }],
+    pickups: [{ kind: 'gear', id: 'gear.sink', x: 26, y: 9 }, { kind: 'gear', id: 'gear.hollow', x: 9, y: 22 }],
     props: [
       { frame: 'prop/heap/0', x: 14, y: 19 }, { frame: 'prop/heap/2', x: 33, y: 19 }, { frame: 'prop/barrel', x: 42, y: 15 },
       { frame: 'prop/heap/1', x: 64, y: 19 }, { frame: 'prop/pole', x: 50, y: 9.5 },
@@ -45,6 +47,8 @@ export const TOWN_ROOMS: RoomDef[] = [
     id: 'plaza', name: 'room.plaza', theme: 'town', backdrop: 'town', music: 'festival',
     width: 100, height: 23, map: [8, 2, 5, 1],
     solids: [[0, 19, 100, 4], [90, 17, 10, 2]],
+    carve: [[76, 19, 6, 3]], floors: [{ id: 'plaza.floor', strip: [76, 19, 6] }],
+    pickups: [{ kind: 'core', id: 'core.plaza', x: 79, y: 22 }],
     props: [
       { frame: 'prop/house/0', x: 5, y: 19 }, { frame: 'prop/house/2', x: 24, y: 19 }, { frame: 'prop/door', x: 24, y: 19 },
       { frame: 'prop/house/1', x: 34, y: 19 }, { frame: 'prop/fountain', x: 45, y: 19 }, { frame: 'prop/stall', x: 55, y: 19 },

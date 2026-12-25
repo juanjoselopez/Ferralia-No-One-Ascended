@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { CHARGE } from '../config/physics';
+import { CELL, CHARGE } from '../config/physics';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
@@ -14,6 +14,8 @@ const SHOW_MS = 180;
 
 export class Charge {
   private held = 0;
+  /** Segundo disparo guardado en la Celda mayor: sale con solo tocar el gatillo. */
+  private stored = false;
   private readonly glow: Phaser.GameObjects.Arc;
 
   constructor(game: GameScene, rook: Player) {
@@ -21,7 +23,8 @@ export class Charge {
     listen(game, 'postupdate', () => {
       const k = Math.min(1, this.held / this.needed);
       const pulse = this.full ? 1 + Math.sin(game.time.now / 50) * 0.2 : k;
-      this.glow.setVisible(this.held > SHOW_MS).setPosition(rook.x + rook.facing * 13, rook.y - 20).setScale(pulse * 1.3).setFillStyle(this.full ? 0xfff0b0 : 0x4fe0c0);
+      const full = this.full || this.stored;
+      this.glow.setVisible(this.held > SHOW_MS || this.stored).setPosition(rook.x + rook.facing * 13, rook.y - 20).setScale((this.stored ? 1.3 : 1) * (this.held > SHOW_MS ? pulse : 0.6) * 1.3).setFillStyle(this.stored ? 0xffa0e0 : full ? 0xfff0b0 : 0x4fe0c0);
     });
   }
 
@@ -37,13 +40,22 @@ export class Charge {
     this.held = 0;
   }
 
-  /** Devuelve true al soltar un disparo completo. */
+  /** Devuelve true al soltar un disparo completo, o al tocar el gatillo con uno guardado. */
   tick(dt: number): boolean {
     if (!state.can('charge')) return false;
+    if (this.stored && input.pressed('shoot')) {
+      this.stored = false;
+      this.held = 0;
+      return true;
+    }
     if (input.down('shoot')) {
       const before = this.full;
       this.held += dt;
       if (this.full && !before) audio.sfx('pickup');
+      if (state.can('cell') && !this.stored && this.held > this.needed * CELL.factor) {
+        this.stored = true;
+        audio.sfx('lampOn');
+      }
       return false;
     }
     const { full } = this;

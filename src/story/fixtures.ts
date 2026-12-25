@@ -15,7 +15,7 @@ import { addGate, addNode, addPane } from './devices';
 const CORE_XP = 12;
 
 export function buildFixtures(game: GameScene): void {
-  const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light, dark } = game.room.def;
+  const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light } = game.room.def;
   pickups.filter(({ id, needs }) => !state.data.pickups.includes(id) && (!needs || state.has(needs))).forEach((pickup) => addPickup(game, pickup));
   sparkDoors.forEach((door) => addSparkDoor(game, door));
   buoys.forEach(([x, y]) => addBuoy(game, x, y));
@@ -24,7 +24,6 @@ export function buildFixtures(game: GameScene): void {
   panes.forEach(({ id, column, floor }) => addPane(game, id, column, floor));
   brittle.forEach((strip) => platformStrip(game, 'prop/brittle', strip).forEach((piece) => addBrittle(game, piece)));
   if (light?.asked) addConsole(game, light.asked);
-  if (dark) addDarkness(game);
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
 }
 
@@ -85,26 +84,6 @@ function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>): voi
       if (miri) miri.mode = 'follow';
     });
   } });
-}
-
-const DARK_KEY = 'dark-hole';
-
-/** Penumbra con un claro alrededor de Rook. */
-function addDarkness(game: GameScene): void {
-  if (!game.textures.exists(DARK_KEY)) {
-    const canvas = game.textures.createCanvas(DARK_KEY, 340, 200);
-    if (!canvas) return;
-    const { context } = canvas;
-    const fade = context.createRadialGradient(170, 100, 22, 170, 100, 78);
-    fade.addColorStop(0, 'rgba(8,10,20,0)');
-    fade.addColorStop(0.55, 'rgba(8,10,20,0.26)');
-    fade.addColorStop(1, 'rgba(8,10,20,0.66)');
-    context.fillStyle = fade;
-    context.fillRect(0, 0, 340, 200);
-    canvas.refresh();
-  }
-  const shade = game.add.image(0, 0, DARK_KEY).setScale(4).setDepth(DEPTH.front + 1);
-  listen(game, 'postupdate', () => shade.setPosition(Math.round(game.player.x), Math.round(game.player.y - 24)));
 }
 
 function addPickup(game: GameScene, def: PickupDef): void {
@@ -177,6 +156,8 @@ function addVent(game: GameScene, column: number, floor: number, top: number): v
 }
 
 const DRAFT_HALF_PX = 30;
+/** Cuánto más arriba de su tope alcanza a sostener. Sin este límite, el planeo seguiría subiendo por encima de otras repisas. */
+const DRAFT_CAP_PX = 40;
 
 /** Aire caliente del Yermo: no empuja a quien cae, pero hincha el Manto. */
 function addDraft(game: GameScene, column: number, floor: number, top: number): void {
@@ -185,7 +166,7 @@ function addDraft(game: GameScene, column: number, floor: number, top: number): 
   for (let y = low - 32; y > high - 20; y -= 70) game.add.sprite(x, y, ATLAS, 'fx/steam/0').setDepth(DEPTH.fx).setAlpha(0.2).setScale(1.3, 1).setTint(0xffe8b0).play('fx/steam');
   listen(game, 'update', () => {
     const { player } = game;
-    if (!player.gliding || player.frozen || player.dashing || Math.abs(player.x - x) > DRAFT_HALF_PX || player.y > low + 4) return;
+    if (!player.gliding || player.frozen || player.dashing || Math.abs(player.x - x) > DRAFT_HALF_PX || player.y > low + 4 || player.y < high - DRAFT_CAP_PX) return;
     // Al llegar arriba, el aire se enfría y solo sostiene.
     player.body.setVelocityY(player.y > high + 8 ? -ROOK.draftRise : -18);
     player.airDashUsed = player.airJumpUsed = false;

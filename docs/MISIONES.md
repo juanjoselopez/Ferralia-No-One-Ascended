@@ -237,6 +237,36 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 6. Llega al acopio antes que las sierras | La última corta | Cortar la soga con el Disco |
 | 7. Vuelve a la Linterna | La Linterna | Ver la escena |
 
+### El turno de noche
+
+*Capítulo 5, parte 1.* La madera de Caída Verde iba a Pozo Negro. En el registro solo dice «tapiar».
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 4 |
+| 1. Vuelve a la Linterna | La Linterna | Ver la escena |
+| 2. Toma el tren en el Andén de carga de Cogsend | Andén de carga | Hablar con el Obrero y subir |
+| 3. Cruza la Mancha | Base vacía | Vencer al Cabeceador |
+| 4. Busca a Miri en Candil | Candil | Ver la escena |
+| 5. Mira qué hay en el Patio de tanques | Entrada del Patio | Ver el cartel y la puerta tapiada |
+| 6. Encuentra el Faro que no contesta | El Faro que no contesta | Encender el Faro; ahí Eco consigue el **Foco** |
+
+### Los ausentes
+
+*Capítulo 5, parte 2.* Alguien cerró el Ala Cerrada por fuera. Dentro quedó el turno entero.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Faro que no contesta | Conseguir el Foco |
+| 1. Entra al Ala Cerrada | La puerta | Cruzarla con el Foco encendido |
+| 2. Averigua quién dejó una luz encendida | Cuarto encendido | Hablar con Inés |
+| 3. Llega al fondo del ala | El fondo | Vencer al Goteo |
+| 4. Vuelve a la puerta | Entrada del Patio | Ver la escena con Miri |
+| 5. Habla con la supervisora, en las Torres de quema | Oficina de seguridad | Vencer a Mabel Crudo; ella entrega el **Taladro** |
+| 6. Baja hasta el fondo del Pozo | Sala de juntas | Vencer a Varga y alumbrarlo; él entrega la **Celda mayor** |
+| 7. Encuentra la salida | La salida | Seguir a las sombras que señalan |
+| 8. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
+
 ### Cintas azules
 
 *Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
@@ -562,13 +592,71 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | **Inicio** | La sembradora | Vencer a la Raíz Madre |
 | 1. Encuentra el árbol con el número del guantelete | Las chapas | Mirar el árbol nueve de la fila tres |
 
+### Treinta y una lámparas
+
+*Capítulo 5.* Cándida enciende una lámpara por cada uno, pero le trajeron las lámparas, no los nombres.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Candil | Hablar con Cándida |
+| 1. Lee las ocho placas del Ala Cerrada | Casilleros, Pasillo de lámparas, Duchas, Comedor, Cuarto de máquinas, La puerta de atrás (dos), El fondo | Alumbrarlas de cerca con el Foco. Al leerlas, la sombra que está al lado deja de atacar |
+| 2. Dile los nombres a Cándida | Candil | Hablar con Cándida |
+
+### Cómo es la oscuridad
+
+*Capítulo 5.* Tita nació en un pueblo donde nunca es de noche.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Candil | Hablar con Tita |
+| 1. Guarda un poco de noche en el lugar más oscuro | La puerta de atrás | Recoger el frasco |
+| 2. Llévale el frasco a Tita | Candil | Hablar con Tita |
+
+### La cena de Gaspar
+
+*Capítulo 5.* A Gaspar le roban la cena todas las noches. ¿Ya lo contó?
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Candil | Hablar con Gaspar |
+| 1. Sigue las migas: hay tres | El derrame y Casas sin noche (dos) | Recogerlas |
+| 2. Cuéntale a Gaspar quién fue | Candil | Hablar con Gaspar |
+
+### Media docena de faroles
+
+*Capítulo 5.* Los Faroleros se roban cualquier luz que encuentren, también las de la Linterna.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Hablar con Barnaby |
+| 1. Vence a seis Faroleros | El Patio de tanques, sobre todo Hollín | Se cuentan solos |
+| 2. Vuelve con Barnaby | La Linterna | Hablar con Barnaby |
+
+### La que arregla y no cobra
+
+*Capítulo 5.* Otra pista de Nela: trece años de polvo y una válvula que no volvió a perder.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Tuberías | Mirar el banco de trabajo limpio |
+| 1. Cuéntale a Pip lo que encontraste en las Tuberías | La Linterna | Hablar con Pip |
+
+### El tablero de al lado
+
+*Capítulo 5.* El libro de turnos tiene treinta y un nombres. Nadia sabe qué hacer con una lista así.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El fondo | Vencer al Goteo |
+| 1. Llévale el libro de turnos a Nadia, en el Parador | El Parador | Hablar con Nadia |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 5 a 9. Cinco complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
+| 6 a 9. Cuatro complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |

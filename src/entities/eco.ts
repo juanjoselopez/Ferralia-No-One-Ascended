@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, DEPTH } from '../config/display';
-import { EMBER } from '../config/physics';
+import { CELL, EMBER } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { type Chip, state } from '../core/state';
 import { Emotes, type Mood } from './emotes';
@@ -39,6 +39,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
   private tension = 0;
   private hp = state.data.hp;
   private foes = 0;
+  private dimmed = false;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, ATLAS, 'eco/idle/0');
@@ -55,9 +56,21 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.x += (player.x - player.facing * 20 - this.x) * blend;
     this.y += (player.y - 50 + Math.sin(this.clock / 380) * 3 - this.y) * blend;
     this.setFlipX(player.facing < 0);
+    this.glare();
     this.tension -= dt;
     this.notice();
     this.emotes.tick(dt, this.mood(), this.x, this.y);
+  }
+
+  /** El ojo cuenta cómo está el Foco: encendido, apagado por un Destello o a punto de volver. */
+  private glare(): void {
+    const { lamp, gloom } = this.game;
+    if (lamp.blind) this.setTint(lamp.flickering && Math.floor(this.clock / 70) % 2 ? 0xe8fbff : 0x56607a);
+    else if (lamp.on) this.setTint(0xe8fbff);
+    else if (this.dimmed) this.clearTint();
+    this.dimmed = lamp.on;
+    // A oscuras se le pega a Rook y tiembla un poco.
+    if (gloom && !lamp.shining) this.x += Math.sin(this.clock / 24) * 0.6;
   }
 
   private mood(): Mood | null {
@@ -85,6 +98,11 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.emotes.react('cheer');
   }
 
+  /** Algo lo asustó. */
+  fret(): void {
+    this.emotes.react('worry');
+  }
+
   spark(): void {
     if (this.cooldown > 0) return;
     this.cooldown = SPARK_COOLDOWN_MS;
@@ -93,7 +111,9 @@ export class Eco extends Phaser.GameObjects.Sprite {
     audio.sfx('spark');
     const { player, combat } = this.game;
     const near = ({ x, y }: { x: number; y: number }) => Math.hypot(x - player.x, y - (player.y - 24));
-    const node = this.conductors.filter((item) => near(item) < SPARK_RANGE_PX && (item.ready?.() ?? true)).sort((a, b) => near(a) - near(b))[0];
+    // Con la Celda mayor alcanza nodos lejanos.
+    const reach = state.can('cell') ? CELL.sparkPx : SPARK_RANGE_PX;
+    const node = this.conductors.filter((item) => near(item) < reach && (item.ready?.() ?? true)).sort((a, b) => near(a) - near(b))[0];
     if (node) {
       this.bolt(node.x, node.y);
       node.energize();

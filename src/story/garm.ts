@@ -9,6 +9,7 @@ import { BOSS_XP } from '../data/skills';
 import { gainXp } from '../systems/progress';
 import { addGate, dropGate } from './devices';
 import type { Story } from './index';
+import { nightPlatform } from './nightshift';
 
 function addGarm(game: GameScene, x: number, phase: GarmPhase): Garm {
   const garm = new Garm(game, x, phase);
@@ -30,7 +31,10 @@ function quietDock(game: GameScene): void {
 }
 
 const dock: Story = (game) => {
-  if (state.has('garm.dead')) return quietDock(game);
+  if (state.has('garm.dead')) {
+    quietDock(game);
+    return nightPlatform(game);
+  }
   game.locked = true;
   addGate(game, 39, 19);
   const miri = game.miri ?? game.addMiri(1.8, 19, true);

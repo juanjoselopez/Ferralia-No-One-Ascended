@@ -1,6 +1,6 @@
 # Capítulo 5. Refinería Pozo Negro
 
-> **Estado: planeado, sin construir.** El Ala Cerrada, las sombras y el nombre Foco están aprobados por el autor. Lo que falta aprobar está en la [sección 12](#12-decisiones-por-confirmar).
+> **Estado: construido y jugable de principio a fin.** Las decisiones de historia están aprobadas por el autor ([sección 12](#12-decisiones-aprobadas)). Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí son los del plan.
 
 **Revela la trama del capítulo.**
 
@@ -164,7 +164,7 @@ Tres subjefes y un jefe. Entre uno y otro hay al menos cinco salas.
 
 | Poder | De dónde sale | Botones | Para explorar | Para pelear |
 | --- | --- | --- | --- | --- |
-| **Foco** *(Eco)* | La lente del Faro muerto | Arriba + V: encender o apagar. V con el Foco encendido: Destello | Alumbra hacia donde mira Rook. Hace visibles las marcas que los Hacedores pintaron para andar a oscuras | Deshace sombras y abre la guardia de las que ya tienen cuerpo |
+| **Foco** *(Eco)* | La lente del Faro muerto | Arriba + V: encender o apagar. V con el Foco encendido: Destello | Alumbra hacia donde mira Rook. Endurece el vidrio Hacedor, que solo así sostiene | Deshace sombras y abre la guardia de las que ya tienen cuerpo |
 | **Taladro** | Mabel | Abajo + X en el aire, sostener | La picada atraviesa suelos agrietados | Rompe corazas desde arriba |
 | **Celda mayor** | Varga | — | Los nodos lejanos reciben la carga | Guarda un segundo Disparo cargado |
 
@@ -185,7 +185,7 @@ graph LR
   N --> P[Área 3<br/>Patio de tanques] --> F[Faro muerto] -- Foco --> L[Área 4<br/>Ala Cerrada]
   L --> G{{El Goteo}} --> T[Área 5<br/>Torres de quema] --> M{{Mabel}} -- Taladro --> Z[Área 6<br/>El Pozo]
   Z --> V{{Varga}} --> S[La salida] --> N
-  P -- Taladro --> B[Sótanos de Cogsend]
+  Z -. Taladro .-> B[Tragadero, Plaza y Caravana varada]
 ```
 
 | Área | Salas | Se ve | Peligro propio | Acertijo |
@@ -220,7 +220,7 @@ El corazón del capítulo. Las reglas de la luz, de las sombras y del miedo est�
 | **1. Tres lámparas** | Las va apagando. A oscuras se reparte en sombras; alumbrado de cerca se encoge y muestra el núcleo | Elegir qué lámpara defender |
 | **2. Sin Eco** | Le tapa el ojo a Eco. Ataca siempre después de un goteo que viene de su lado | Pelear de oído. Los golpes sacan chispas y dejan verlo un instante |
 
-**Las placas.** Hay ocho, y tres quedan en el camino obligatorio. Leer una le devuelve el nombre a esa sombra, y ya no ataca. Las que tienen nombre son las que ayudan en la salida. Los otros nombres están en el libro.
+**Las placas.** Hay ocho, y tres quedan en el camino obligatorio. Leer una le devuelve el nombre a esa sombra, y ya no ataca. Los otros nombres están en el libro.
 
 ## 8. Enemigos
 
@@ -249,7 +249,7 @@ Cada especie es única en el reparto. Las de Mabel y Varga cambian respecto del 
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 12: ocho aquí y cuatro en salas antiguas |
+| Engranajes Corazón | 12: diez aquí y dos en salas antiguas |
 | Núcleos Hacedores | 4, en salas antiguas |
 | Reliquias | 3 |
 | Placas | 8 |
@@ -258,11 +258,11 @@ Cada especie es única en el reparto. Las de Mabel y Varga cambian respecto del 
 
 | Poder | Lugares |
 | --- | --- |
-| **Foco** | La Zanja, Dentro del remolcador, La escuela y Bajo las raíces, que ya son oscuros. Aparecen marcas pintadas que llevan a secretos |
-| **Taladro** | Suelos del Vertedero y de la Plaza, y los sótanos de Cogsend |
-| **Celda mayor** | Nodos que hoy no alcanzan a encenderse |
+| **Foco** | Vidrio Hacedor en la Cámara Hacedora (se ve desde el prólogo) y en la Sala de control |
+| **Taladro** | Huecos bajo el suelo del Tragadero, de la Plaza y de la Caravana varada |
+| **Celda mayor** | La bóveda de la Puerta de Crisol: su nodo está al fondo, por dentro |
 
-**El mundo cambia.** El cielo de Cogsend pierde el resplandor naranja, el tren del turno deja de pasar y en Candil las lámparas se encienden todas las noches.
+**El mundo cambia.** El tren del turno deja de pasar y en Candil las lámparas se encienden todas las noches.
 
 ## 11. Misiones y plan de construcción
 
@@ -286,11 +286,11 @@ Cada especie es única en el reparto. Las de Mabel y Varga cambian respecto del 
 | 5. El Pozo, Varga, la salida y el cierre | Las sombras que ayudan se reconocen de inmediato |
 | 6. Regreso, secundarias, «Terror suave», inglés, pruebas y documentos | Prólogo a capítulo 5 sin errores |
 
-## 12. Decisiones por confirmar
+## 12. Decisiones aprobadas
 
 Aprobado por el autor el 2026-12-25: el área de terror en este capítulo, las sombras como trabajadores escondidos y el nombre Foco.
 
-Son propuestas de Claude, y se pueden cambiar:
+Fueron propuestas de Claude. El autor las aprobó el 2026-12-25 al pedir que se construyera el capítulo:
 
 1. **El Obrero del prólogo trabaja en la Refinería.** Rook le quita el trabajo a alguien con nombre y cara.
 2. **Las sombras ayudan al final** y Rook alumbra a Varga en lugar de dejarlo.

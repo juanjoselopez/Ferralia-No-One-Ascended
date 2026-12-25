@@ -70,10 +70,11 @@ export const MIRROR_ROOMS: RoomDef[] = [
   },
   {
     ...BASE, theme: 'maker', id: 'g_control', name: 'room.g_control', music: 'chamber', width: 66, height: 23, map: [41, 1, 2, 1],
-    solids: [[0, 19, 66, 4], [0, 0, 66, 4]],
+    solids: [[0, 19, 66, 4], [0, 0, 66, 4], [54, 8, 8, 1]],
+    glints: [[44, 15, 3], [49, 11, 3]],
     props: [...row('pillar', 19, 14, 46, 60), ...row('map', 14, 28), ...row('table', 19, 28), ...row('console', 19, 35, 39), ...row('board', 15, 52)],
     beacon: { x: 9, y: 19, spawn: 'beacon' },
-    pickups: [{ kind: 'relic', id: 'relic.5', x: 53, y: 19 }],
+    pickups: [{ kind: 'relic', id: 'relic.5', x: 53, y: 19 }, { kind: 'gear', id: 'gear.glass', x: 59.5, y: 8 }],
     exits: [{ rect: [0, 0, 1, 19], to: 'g_tower', spawn: 'right' }, { rect: [65, 0, 1, 19], to: 'g_lens', spawn: 'left' }],
     spawns: { left: [3, 19], right: [63, 19], beacon: [9, 19] },
   },

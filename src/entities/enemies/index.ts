@@ -1,4 +1,7 @@
 /** Fábrica de enemigos: un tipo nuevo se suma con una línea. */
+import { Absent, Dropper, Queued } from './absent';
+import { Burner, Torch, Walker } from './fiery';
+import { Lamper, Tar } from './refinery';
 import type { EnemyKind } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
 import type { Enemy } from '../enemy';
@@ -52,6 +55,14 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   bramble: (game, x, y) => new Bramble(game, x, y),
   soot: (game, x, y) => new Soot(game, x, y),
   pruner: (game, x, y) => new Pruner(game, x, y),
+  tar: (game, x, y) => new Tar(game, x, y),
+  burner: (game, x, y) => new Burner(game, x, y),
+  lamper: (game, x, y) => new Lamper(game, x, y),
+  walker: (game, x, y) => new Walker(game, x, y),
+  torch: (game, x, y) => new Torch(game, x, y),
+  absent: (game, x, y) => new Absent(game, x, y),
+  dropper: (game, x, y) => new Dropper(game, x, y),
+  queue: (game, x, y) => new Queued(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

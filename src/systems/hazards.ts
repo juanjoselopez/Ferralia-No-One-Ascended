@@ -12,6 +12,8 @@ export interface Hazard {
   sprite: Phaser.GameObjects.Sprite;
   tick(dt: number): boolean;
   extra?: Phaser.GameObjects.GameObject;
+  /** Enciende el gas que toca. */
+  fire?: boolean;
   /** Tan liviano que el Viento lo aparta. */
   light?: boolean;
 }
@@ -137,6 +139,8 @@ export class Hazards {
   }
 
   explode(x: number, y: number, radius: number): void {
+    this.game.gas.ignite(around(x, y, radius), true);
+    this.game.gloom?.flash(x, y, radius * 3, 500);
     this.game.fx.boom(x, y, radius / 24);
     this.game.fx.shake(4, 140);
     audio.sfx('boom');

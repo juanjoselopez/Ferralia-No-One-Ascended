@@ -8,6 +8,7 @@ import faces_grove as grove
 import faces_harbor as harbor
 import faces_lead as lead
 import faces_machines as machines
+import faces_refinery as refinery
 import faces_sewer as sewer
 import faces_tide as tide
 import faces_waste as waste
@@ -23,6 +24,7 @@ CAST = {
     harbor: ("fermin", "amparo", "beto", "celia", "ramona", "tobias"),
     tide: ("mateo", "soldier", "ines", "gully", "corwen"),
     grove: ("tilo", "rufina", "yema", "pico", "hackett", "cardo"),
+    refinery: ("candida", "gaspar", "tita", "mabel", "varga"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 

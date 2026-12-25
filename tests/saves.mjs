@@ -73,6 +73,14 @@ const FALL = ['C4-01', 'C4-02', 'C4-03', 'carcoma.dead', 'C4-nudo', 'hackett.dea
 await resume({ ...chapter4, checkpoint: { room: 'n_square', spawn: 'beacon' }, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL] });
 check('quien cerró tras la última corta ve el final del capítulo 4', await until('ch4.done', 90));
 
+const chapter5 = { ...chapter4, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL, 'C4-after', 'C4-end', 'C4-pin', 'ch4.done'] };
+await resume({ ...chapter5, checkpoint: { room: 'lantern', spawn: 'beacon' } });
+check('en la Linterna empieza el capítulo 5', await until('C5-01'));
+
+const NIGHT = ['C5-01', 'C5-02', 'C5-03', 'nodder.dead', 'C5-04', 'C5-05', 'C5-06', 'leak.dead', 'C5-leak-end', 'C5-09', 'mabel.dead', 'varga.dead', 'C5-exit-2'];
+await resume({ ...chapter5, checkpoint: { room: 'e_pier', spawn: 'beacon' }, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT] });
+check('quien cerró tras el Pozo ve el final del capítulo 5', await until('ch5.done', 120));
+
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);
 process.exit(failures.length || g.errors.length ? 1 : 0);

@@ -105,6 +105,56 @@ const SOUNDS = {
     { wave: 'sine', from: 880, to: 1320, time: 0.12, gain: 0.2 },
     { wave: 'sine', from: 1320, to: 990, time: 0.18, gain: 0.2, delay: 0.12 },
   ],
+  /** Pozo Negro. */
+  lampOn: [
+    { wave: 'triangle', from: 900, to: 1500, time: 0.08, gain: 0.22 },
+    { wave: 'sine', from: 420, to: 640, time: 0.3, gain: 0.14, delay: 0.04 },
+  ],
+  lampOff: [
+    { wave: 'triangle', from: 1100, to: 500, time: 0.09, gain: 0.2 },
+    { wave: 'sine', from: 360, to: 160, time: 0.22, gain: 0.12, delay: 0.03 },
+  ],
+  burst: [
+    { wave: 'sine', from: 1900, to: 700, time: 0.5, gain: 0.3 },
+    { wave: 'noise', from: 6400, to: 1800, time: 0.4, gain: 0.4 },
+  ],
+  drip: [{ wave: 'sine', from: 980, to: 380, time: 0.09, gain: 0.42 }],
+  breath: [
+    { wave: 'noise', from: 340, to: 620, time: 0.75, gain: 0.34 },
+    { wave: 'noise', from: 560, to: 260, time: 0.9, gain: 0.26, delay: 0.85 },
+  ],
+  /** Metal que se acomoda, lejos. */
+  creak: [
+    { wave: 'sawtooth', from: 92, to: 128, time: 0.5, gain: 0.12 },
+    { wave: 'triangle', from: 610, to: 480, time: 0.42, gain: 0.08, delay: 0.1 },
+  ],
+  step: [
+    { wave: 'noise', from: 260, to: 110, time: 0.1, gain: 0.5 },
+    { wave: 'sine', from: 90, to: 55, time: 0.1, gain: 0.3 },
+  ],
+  form: [
+    { wave: 'sawtooth', from: 70, to: 190, time: 0.5, gain: 0.3 },
+    { wave: 'noise', from: 300, to: 1200, time: 0.45, gain: 0.4 },
+  ],
+  dissolve: [
+    { wave: 'noise', from: 2600, to: 400, time: 0.5, gain: 0.3 },
+    { wave: 'sine', from: 520, to: 180, time: 0.4, gain: 0.14 },
+  ],
+  flare: [{ wave: 'noise', from: 260, to: 900, time: 0.8, gain: 0.6 }],
+  glint: [
+    { wave: 'triangle', from: 1320, to: 1330, time: 0.3, gain: 0.14 },
+    { wave: 'triangle', from: 1980, to: 1990, time: 0.4, gain: 0.1, delay: 0.06 },
+  ],
+  alarm: [
+    { wave: 'square', from: 640, to: 640, time: 0.16, gain: 0.16 },
+    { wave: 'square', from: 480, to: 480, time: 0.16, gain: 0.16, delay: 0.18 },
+    { wave: 'square', from: 640, to: 640, time: 0.16, gain: 0.16, delay: 0.36 },
+  ],
+  train: [
+    { wave: 'triangle', from: 392, to: 370, time: 1.3, gain: 0.26 },
+    { wave: 'triangle', from: 494, to: 466, time: 1.3, gain: 0.2 },
+    { wave: 'noise', from: 700, to: 500, time: 1.2, gain: 0.16 },
+  ],
   jet: [{ wave: 'noise', from: 300, to: 1100, time: 0.28, gain: 0.22 }],
   lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
 } satisfies Record<string, Layer[]>;

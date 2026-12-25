@@ -9,11 +9,14 @@ import type { RoomDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
 
 const BROWN = { body: 0x7a5636, deep: 0x54381f, foam: 0xe8d0a0, crest: 0xb08a5a } as const;
+/** El petróleo es negro con un brillo que cambia de color. */
+const TAR = { body: 0x1a1622, deep: 0x0e0c14, foam: 0x7a6aa8, crest: 0x3a3450 } as const;
 
 /** Dibuja el barro por delante de los pies. */
 export function drawMud(game: GameScene): void {
-  const { mud = [] } = game.room.def;
+  const { mud = [], tar } = game.room.def;
   if (!mud.length) return;
+  const tone = tar ? TAR : BROWN;
   const g = game.add.graphics().setDepth(DEPTH.front - 2);
   listen(game, 'prerender', () => {
     const view = game.cameras.main.worldView;
@@ -21,11 +24,11 @@ export function drawMud(game: GameScene): void {
     for (const [x, y, w] of mud) {
       const [left, top, width] = [x * TILE, y * TILE, w * TILE];
       if (left > view.right || left + width < view.x) continue;
-      g.fillStyle(BROWN.deep).fillRect(left, top + 5, width, 2 * TILE - 5).fillStyle(BROWN.body).fillRect(left, top + 5, width, 8);
+      g.fillStyle(tone.deep).fillRect(left, top + 5, width, 2 * TILE - 5).fillStyle(tone.body).fillRect(left, top + 5, width, 8);
       for (let i = 0; i < width; i += 16) {
         const pulse = Math.sin(game.time.now / 700 + i * 1.7);
-        g.fillStyle(BROWN.crest).fillRect(left + i, top + 4 + Math.round(pulse), 16, 2);
-        if (pulse > 0.93) g.fillStyle(BROWN.foam, 0.8).fillRect(left + i + 5, top + 2, 5, 3);
+        g.fillStyle(tone.crest).fillRect(left + i, top + 4 + Math.round(pulse), 16, 2);
+        if (pulse > 0.93) g.fillStyle(tone.foam, 0.8).fillRect(left + i + 5, top + 2, 5, 3);
       }
     }
   });

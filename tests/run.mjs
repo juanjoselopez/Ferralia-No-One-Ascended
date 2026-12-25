@@ -2,6 +2,7 @@
 import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { installMill } from './bot-mill.mjs';
+import { installRefinery } from './bot-refinery.mjs';
 import { openGame } from './browser.mjs';
 import { ROUTES } from './routes.mjs';
 
@@ -15,18 +16,22 @@ const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'do
   'c_marks', 'c_wheels', 'c_locks', 'c_cold', 'c_basin', 'c_ducts', 'h_stair', 'h_walk', 'h_ledger', 'h_hall', 'h_wall',
   'l_landing', 'l_stumps', 'l_slope', 'l_rings', 'l_flume', 'l_camp', 'l_den', 'n_square', 'm_gate', 'm_belts', 'm_weights', 'm_rails', 'm_office', 'm_drop', 'm_deck',
   'b_edge', 'b_canopy', 'b_hollow', 'b_names', 'b_spores', 'b_cabin', 'b_inside', 'b_grave', 'b_roots', 'b_heart', 'k_gate', 'k_smoke', 'k_racks', 'k_fans', 'k_ash', 'k_roof',
-  'v_hall', 'v_gallery', 'v_stairs', 'v_orangery', 'v_dome', 'm_run'];
+  'v_hall', 'v_gallery', 'v_stairs', 'v_orangery', 'v_dome', 'm_run',
+  'watch', 'dock', 'p_halt', 'p_shore', 'p_pumps', 'p_spill', 'p_fire', 'p_wreck', 'p_nod', 'e_pier', 'o_gate', 'o_rows', 'o_pipes', 'o_valves', 'o_soot', 'o_beacon',
+  'a_door', 'a_lockers', 'a_lamps', 'a_showers', 'a_lit', 'a_mess', 'a_engine', 'a_back', 'a_leak', 'q_foot', 'q_stairs', 'q_burn', 'q_walk', 'q_vents', 'q_office',
+  'z_mouth', 'z_offices', 'z_strata', 'z_rock', 'z_lift', 'z_exit', 'plaza', 'lantern'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
-const STUCK_MS = 60_000;
+const STUCK_MS = Number(process.env.STUCK_MS ?? 60_000);
 const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay', 'f_pit', 'f_press', 'f_bridge', 't_hall', 't_office', 'f_hooks', 'f_reverse', 'f_lift', 't_facade',
-  'r_shoal', 'r_boats', 'r_nets', 'r_silt', 'r_dredge', 's_tower', 'w_drain', 'c_basin', 'h_hall', 'h_wall', 'l_camp', 'l_den', 'm_deck', 'b_heart', 'k_roof', 'v_dome', 'm_run'];
+  'r_shoal', 'r_boats', 'r_nets', 'r_silt', 'r_dredge', 's_tower', 'w_drain', 'c_basin', 'h_hall', 'h_wall', 'l_camp', 'l_den', 'm_deck', 'b_heart', 'k_roof', 'v_dome', 'm_run', 'p_nod', 'o_valves', 'a_showers', 'a_leak', 'q_office', 'z_lift', 'z_exit'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
 const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
 if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
-const FOURTH = /^[lnmbkv]_/.test(from ?? '');
+const FIFTH = /^[peoaqz]_/.test(from ?? '');
+const FOURTH = FIFTH || /^[lnmbkv]_/.test(from ?? '');
 const THIRD = FOURTH || /^[rswdch]_/.test(from ?? '');
 if (THIRD || /^[gft]_/.test(from ?? '')) {
   DONE.abilities.push('grip');
@@ -51,11 +56,19 @@ if (FOURTH) {
   DONE.flags.push('corwen.dead', 'C3-12', 'C3-13', 'C3-14', 'ch3.done', 'C4-01', 'C4-02', ...(past('l_landing') ? ['C4-03'] : []), ...(past('l_den') ? ['carcoma.dead'] : []), ...(past('n_square') ? ['C4-nudo'] : []), ...(past('m_office') ? ['C4-ledger'] : []),
     ...(past('m_deck') ? ['hackett.dead', 'C4-mill'] : []), ...(past('b_grave') ? ['C4-cabin', 'C4-grave'] : []), ...(past('b_heart') ? ['roots.dead'] : []), ...(past('k_roof') ? ['ines2.dead'] : []), ...(past('v_dome') ? ['cardo.dead'] : []));
 }
+/** El capítulo 5 empieza en el tren, con todo lo anterior. */
+if (FIFTH) {
+  const past = (room) => ORDER.lastIndexOf(from) > ORDER.lastIndexOf(room);
+  DONE.abilities.push(...(past('o_beacon') ? ['lamp'] : []), ...(past('q_office') ? ['drill'] : []));
+  DONE.flags.push('mill.fallen', 'C4-run', 'C4-after', 'C4-end', 'C4-pin', 'ch4.done', 'C5-01', 'C5-02', ...(past('p_halt') ? ['C5-03'] : []), ...(past('p_nod') ? ['nodder.dead'] : []), ...(past('e_pier') ? ['C5-04'] : []), ...(past('o_beacon') ? ['C5-06'] : []),
+    ...(past('a_showers') ? ['C5-showers-end'] : []), ...(past('a_leak') ? ['leak.dead', 'C5-leak-end', 'C5-09'] : []), ...(past('q_office') ? ['mabel.dead'] : []), ...(past('z_lift') ? ['varga.dead'] : []));
+}
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
 if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
 else await g.enter('dump', 'start');
 await g.page.evaluate(installMill);
+await g.page.evaluate(installRefinery);
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
 /** Pisar tantas veces la misma sala es dar vueltas; el Parador, la más transitada, se pisa seis. */
@@ -76,7 +89,7 @@ const astray = [];
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch4.done')) break;
+  if (info.flags.includes('ch5.done')) break;
   if (until && info.room === until) break;
   if (guided && seen.at(-1) !== info.room && advice?.next) {
     if (advice.next === info.room) advised++;

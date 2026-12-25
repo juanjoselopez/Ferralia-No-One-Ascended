@@ -3,12 +3,13 @@ Vestuario del acabado nuevo: colores, ropa y cola de cada personaje, iguales a l
 
 Solo dice en qué cambia cada uno respecto de `people.LOOKS`, que sigue siendo el acabado clásico.
 """
+import heads_refinery
 import heads_river
 import heads_road
 import heads_town
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS}
 
 NEW = {
     # Cogsend
@@ -57,6 +58,12 @@ NEW = {
     "hackett": dict(fur="#844C30", belly="#C08E66", coat="#4E7044", hat="#A03A30", eye="#D8943A", tail="flat", tail_color="#5A3A34", wear=(("plaid", "#33502E"),)),
     "feller": dict(fur="#7A7078", belly="#EDE6E0", coat="#A83A34", hat="#D8A03C", eye="#C8A040", wear=(("braces", "#4A3A34"),)),
     "cardo": dict(fur="#A87448", belly="#F2E2C4", coat="#4C2A58", eye="#9A6AD0", trim="#E0B850", neck=2, wear=(("cravat", "#F0E8E0"), ("brooch", "#9A6AD0"))),
+    # Pozo Negro
+    "candida": dict(fur="#B89A72", belly="#F6EEDC", coat="#3E5470", eye="#E8B040", scarf="", tail="feathers", wear=(("shawl", "#C8843A"), ("brooch", "#F0C850"))),
+    "gaspar": dict(fur="#70687C", belly="#C8C0CC", coat="#C86A34", hat="#D8B04A", eye="#8A6A4A", bulk=2.4, wear=(("stripes", "#F0E8C0"),)),
+    "tita": dict(fur="#E8B4B8", belly="#FBE6E4", coat="#4E8A9A", eye="#5A4A8A", scarf="", grow=.78, tail="long", bulk=0, wear=(("knit", "#E8C050"),)),
+    "mabel": dict(fur="#B09478", belly="#E4D2B8", coat="#D8882E", hat="#F0E8DC", eye="#5A8A7A", trim="", tail="long", tail_color="#8A7A68", bulk=1.6, wear=(("stripes", "#F4EEC8"), ("lapel", "#F0E8DC"))),
+    "varga": dict(fur="#2E2A38", belly="#8A7E90", coat="#5A2E48", eye="#C8B040", trim="", tail="fluffy", tail_color="#F2EEE6", wear=(("cravat", "#D8B04A"), ("lapel", "#E8E0EC"))),
 }
 
 

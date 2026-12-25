@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue';
 
 export interface PropDef {
   frame: string;
@@ -43,6 +43,8 @@ export interface NpcDef {
   requires?: string;
   /** Deja de estar presente tras este suceso. */
   until?: string;
+  /** Está en otro lado entre estos dos sucesos. */
+  away?: readonly [from: string, to: string];
   faceLeft?: boolean;
 }
 
@@ -119,6 +121,8 @@ export interface ExitDef {
   by?: 'up' | 'down';
   /** Solo se puede cruzar después de este suceso. */
   requires?: string;
+  /** Deja de poder cruzarse tras este suceso. */
+  until?: string;
   /** No está cerrada, pero la brújula no la propone antes de este hecho. */
   needs?: string;
 }
@@ -209,6 +213,48 @@ export interface WaterDef {
 
 /** Cascada de tres baldosas: centro, fila de arriba y fila donde cae. */
 export type FallDef = readonly [x: number, top: number, floor: number];
+
+/** Bomba de petróleo que cabecea: centro de la cabeza, fila más alta donde se pisa, recorrido en baldosas y ritmo. */
+export interface PumpDef {
+  x: number;
+  top: number;
+  travel: number;
+  /** Fila donde se apoya la torre. */
+  floor: number;
+  ms?: number;
+  /** De 0 a 1. */
+  offset?: number;
+  /** La torre queda a la izquierda de la cabeza. */
+  flip?: boolean;
+}
+
+/** Nube de gas: un disparo la enciende y estalla entera. Vuelve a juntarse sola. */
+export interface GasDef {
+  rect: TileRect;
+  ms?: number;
+}
+
+/** Llamarada por turnos: centro, suelo, fila más alta, ciclo y desfase de 0 a 1. */
+export type FlareDef = readonly [x: number, floor: number, top: number, ms: number, offset: number];
+
+/** Lámpara de pared. Se enciende al tocarla o de un golpe. */
+export interface LampDef {
+  x: number;
+  y: number;
+  on?: boolean;
+  /** Desde este suceso queda encendida para siempre. */
+  until?: string;
+}
+
+/** Placa con el nombre de un Ausente: solo se lee alumbrándola. */
+export interface PlateDef {
+  id: string;
+  x: number;
+  y: number;
+  /** Fila del suelo donde está de pie quien la lleva. */
+  floor: number;
+  flip?: boolean;
+}
 
 /** Algo que se abre una sola vez y queda registrado. */
 export interface LatchDef {
@@ -316,8 +362,23 @@ export interface RoomDef {
   hangers?: readonly HangerDef[];
   turbines?: readonly TriggerDef[];
   ropes?: readonly TriggerDef[];
-  /** Solo se ve cerca de Rook. */
-  dark?: boolean;
+  /** Solo se ve cerca de Rook. Con `deep` no se ve casi nada sin el Foco. */
+  dark?: boolean | 'deep';
+  /** Deja de ser oscura tras este suceso. */
+  bright?: string;
+  /** Lo que hay en `mud` es petróleo. */
+  tar?: boolean;
+  pumps?: readonly PumpDef[];
+  gas?: readonly GasDef[];
+  flares?: readonly FlareDef[];
+  /** Tablones que solo vuelan con una explosión. */
+  boards?: readonly LatchDef[];
+  /** Suelos agrietados que rompe el Taladro: ancho múltiplo de 3. */
+  floors?: readonly { id: string; strip: TileStrip }[];
+  /** Vidrio Hacedor pintado de luz: solo sostiene mientras lo alumbra el Foco. Ancho múltiplo de 3. */
+  glints?: readonly TileStrip[];
+  lamps?: readonly LampDef[];
+  plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;
   /** Boyas y otros objetos sobre los que rebota el golpe en picada. */

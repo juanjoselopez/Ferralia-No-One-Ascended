@@ -28,9 +28,15 @@ THEMES = {
     "woods": ("#3E4430", "#5A6040", "#7AB04A", "#7A5A40"),
     "kiln": ("#4A2E30", "#6E4440", "#9A8A84", "#6A7084"),
     "manor": ("#4A2230", "#6E3638", "#D8A860", "#8A4A34"),
+    "tar": ("#2A2634", "#423C52", "#8A7A9A", "#6A4A3C"),
+    "stilt": ("#54402F", "#7A5C42", "#E0A860", "#8A6244"),
+    "tank": ("#2E3A48", "#465868", "#D0B048", "#5E7284"),
+    "ward": ("#34484A", "#5A7674", "#A8C8BC", "#6A8480"),
+    "burn": ("#3E2A2C", "#64403A", "#E07A3A", "#8A5A48"),
+    "pit": ("#3C322E", "#5C4C42", "#B8987A", "#6A5E58"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 
@@ -104,6 +110,41 @@ def fill_tile(theme, rng):
             px[row:row + 7, seam] = dark
             px[row + 3, max(seam - 2, 0)] = dark
             px[row + 4, rng.integers(0, 6):rng.integers(9, 16)] = mix(base, detail, .45)
+    elif theme == "tar":   # Tierra empapada: vetas que brillan y gotas que suben.
+        for _ in range(2):
+            y = int(rng.integers(1, 14))
+            for x in range(T):
+                px[int(np.clip(y + round(1.3 * sin(x * .5 + y)), 0, 15)), x] = dark
+        for _ in range(3):
+            a, b = rng.integers(0, 14), rng.integers(0, 13)
+            px[a, b:b + 3] = mix(base, detail, .8)
+        if rng.random() < .35:
+            a, b = rng.integers(2, 13), rng.integers(2, 13)
+            px[a:a + 2, b:b + 2] = (16, 12, 24)
+            px[a, b] = (110, 98, 150)
+    elif theme == "ward":   # Azulejos de hospital: juntas finas, alguno partido, alguno que falta.
+        for k in (0, 8):
+            px[k + 7], px[:, k + 7] = dark, dark
+            px[k, :], px[:, k] = mix(base, detail, .5), mix(base, detail, .5)
+        px[7], px[15], px[:, 7], px[:, 15] = dark, dark, dark, dark
+        roll = rng.random()
+        if roll < .3:
+            a, b = int(rng.integers(0, 2)) * 8, int(rng.integers(0, 2)) * 8
+            px[a:a + 7, b:b + 7] = mix(base, (12, 10, 20), .5)
+        elif roll < .6:
+            a = int(rng.integers(1, 6))
+            for y in range(7):
+                px[y, min(15, a + y // 2)] = dark
+    elif theme == "pit":   # Capas de roca, cada una de otra época.
+        y, k = 0, 0
+        while y < T:
+            h = int(rng.integers(3, 6))
+            px[y:y + h] = mix(base, detail, (.1, .55, .3, .75)[(k + int(rng.integers(0, 2))) % 4])
+            px[min(y + h - 1, 15)] = dark
+            y, k = y + h, k + 1
+        if rng.random() < .3:
+            a, b = rng.integers(2, 12), rng.integers(2, 11)
+            px[a, b:b + 4] = mix(base, (216, 200, 160), .6)
     elif theme == "manor":   # Paneles de madera barnizada.
         for x in (0, 5, 10):
             px[:, x] = dark

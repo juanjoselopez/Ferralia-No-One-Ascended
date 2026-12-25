@@ -1,0 +1,153 @@
+/** Conversaciones: capítulo 5.1, el turno de noche. */
+import { say, type Step } from './types';
+
+export const NIGHTSHIFT: Record<string, Step[]> = {
+  'C5-01': [
+    ...say('miri', 'C5-01.1'),
+    ...say('barnaby', 'C5-01.2'),
+    ...say('miri', 'C5-01.3'),
+    ...say('rook', 'C5-01.4'),
+    ...say('miri', 'C5-01.5'),
+    ...say('barnaby', 'C5-01.6'),
+    ...say('rook', 'C5-01.7'),
+    ...say('barnaby', 'C5-01.8'),
+    ...say('miri', 'C5-01.9'),
+    ...say('rook', 'C5-01.10'),
+    ...say('miri', 'C5-01.11'),
+  ],
+  'C5-02': [
+    ...say('worker', 'C5-02.1'),
+    ...say('rook', 'C5-02.2'),
+    ...say('worker', 'C5-02.3'),
+    ...say('rook', 'C5-02.4'),
+    ...say('worker', 'C5-02.5', 'C5-02.6'),
+    ...say('rook', 'C5-02.7'),
+    ...say('worker', 'C5-02.8'),
+    ...say('rook', 'C5-02.9'),
+    ...say('worker', 'C5-02.10'),
+  ],
+  'C5-02-wait': [
+    ...say('worker', 'C5-02-wait.1'),
+  ],
+  'C5-03': [
+    ...say('eco', 'C5-03.1'),
+    ...say('rook', 'C5-03.2'),
+    ...say('eco', 'C5-03.3'),
+    ...say('rook', 'C5-03.4'),
+    ...say('eco', 'C5-03.5'),
+  ],
+  'C5-tar': [
+    ...say('eco', 'C5-tar.1'),
+    ...say('rook', 'C5-tar.2'),
+    ...say('eco', 'C5-tar.3'),
+  ],
+  'C5-pumps': [
+    ...say('miri', 'C5-pumps.1'),
+    ...say('rook', 'C5-pumps.2'),
+    ...say('miri', 'C5-pumps.3'),
+    ...say('rook', 'C5-pumps.4'),
+    ...say('miri', 'C5-pumps.5'),
+  ],
+  'C5-gas': [
+    ...say('rook', 'C5-gas.1'),
+    ...say('eco', 'C5-gas.2'),
+    ...say('rook', 'C5-gas.3'),
+    ...say('eco', 'C5-gas.4'),
+  ],
+  'C5-wreck': [
+    ...say('rook', 'C5-wreck.1'),
+    ...say('eco', 'C5-wreck.2'),
+    ...say('rook', 'C5-wreck.3'),
+    ...say('eco', 'C5-wreck.4'),
+  ],
+  'C5-lunch': [
+    ...say('rook', 'C5-lunch.1'),
+    ...say('eco', 'C5-lunch.2'),
+    ...say('rook', 'C5-lunch.3'),
+  ],
+  'C5-nod': [
+    ...say('eco', 'C5-nod.1'),
+    ...say('rook', 'C5-nod.2'),
+    ...say('eco', 'C5-nod.3'),
+    ...say('rook', 'C5-nod.4'),
+  ],
+  'C5-nod-end': [
+    ...say('rook', 'C5-nod-end.1'),
+    ...say('eco', 'C5-nod-end.2'),
+    ...say('rook', 'C5-nod-end.3'),
+  ],
+  'C5-04': [
+    ...say('miri', 'C5-04.1'),
+    ...say('rook', 'C5-04.2'),
+    ...say('miri', 'C5-04.3'),
+    ...say('candida', 'C5-04.4'),
+    ...say('rook', 'C5-04.5'),
+    ...say('candida', 'C5-04.6'),
+    ...say('miri', 'C5-04.7'),
+    ...say('rook', 'C5-04.8'),
+    ...say('candida', 'C5-04.9'),
+    ...say('miri', 'C5-04.10'),
+    ...say('candida', 'C5-04.11'),
+  ],
+  'C5-miri-1': [
+    ...say('miri', 'C5-miri-1.1', 'C5-miri-1.2'),
+  ],
+  'C5-miri-2': [
+    ...say('miri', 'C5-miri-2.1'),
+    ...say('eco', 'C5-miri-2.2'),
+    ...say('miri', 'C5-miri-2.3'),
+  ],
+  'C5-miri-3': [
+    ...say('miri', 'C5-miri-3.1', 'C5-miri-3.2'),
+  ],
+  'C5-lamps31': [
+    ...say('rook', 'C5-lamps31.1'),
+    ...say('eco', 'C5-lamps31.2'),
+    ...say('rook', 'C5-lamps31.3'),
+  ],
+  'C5-05': [
+    ...say('rook', 'C5-05.1'),
+    ...say('eco', 'C5-05.2'),
+    ...say('rook', 'C5-05.3'),
+    ...say('eco', 'C5-05.4'),
+    ...say('rook', 'C5-05.5'),
+    ...say('eco', 'C5-05.6'),
+  ],
+  'C5-billboard': [
+    ...say('rook', 'C5-billboard.1'),
+  ],
+  'C5-dark': [
+    ...say('eco', 'C5-dark.1'),
+    ...say('rook', 'C5-dark.2'),
+    ...say('eco', 'C5-dark.3', 'C5-dark.4'),
+  ],
+  'C5-dark-2': [
+    ...say('eco', 'C5-dark-2.1'),
+  ],
+  'C5-soot': [
+    ...say('eco', 'C5-soot.1'),
+    ...say('rook', 'C5-soot.2'),
+    ...say('eco', 'C5-soot.3'),
+  ],
+  'C5-06': [
+    ...say('eco', 'C5-06.1'),
+    ...say('rook', 'C5-06.2'),
+    ...say('eco', 'C5-06.3'),
+    ...say('record', 'C5-06.4', 'C5-06.5'),
+    ...say('rook', 'C5-06.6'),
+    ...say('eco', 'C5-06.7'),
+    ...say('rook', 'C5-06.8'),
+    ...say('eco', 'C5-06.9'),
+  ],
+  'C5-06-lens': [
+    ...say('eco', 'C5-06-lens.1'),
+    ...say('rook', 'C5-06-lens.2'),
+    ...say('eco', 'C5-06-lens.3'),
+    ...say('rook', 'C5-06-lens.4'),
+  ],
+  'C5-06-after': [
+    ...say('eco', 'C5-06-after.1'),
+    ...say('rook', 'C5-06-after.2'),
+    ...say('eco', 'C5-06-after.3'),
+  ],
+};

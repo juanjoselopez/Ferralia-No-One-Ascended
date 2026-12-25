@@ -12,7 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine' | 'cut';
+export type Blow = 'rise' | 'mine' | 'cut' | 'drill';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -119,7 +119,7 @@ export class Combat {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
       this.struck.add(enemy);
       const { x, y } = enemy.body.center;
-      this.feedback(enemy.takeHit(hit), (x + player.x) / 2 + player.facing * 8, y);
+      this.feedback(enemy.takeHit({ ...hit, damage: damage * this.game.lamp.spendEdge() }), (x + player.x) / 2 + player.facing * 8, y);
     }
     for (const target of [...this.hittables]) {
       if (this.struck.has(target) || !overlaps(rect, target.rect)) continue;
@@ -139,15 +139,31 @@ export class Combat {
     }
     const enemy = this.enemies.find((item) => item.active && overlaps(rect, item.hitbox()));
     if (!enemy) return false;
-    this.feedback(enemy.takeHit({ damage: ROOK.diveDamage, x: player.x, y: player.y - 30, kind: 'dive' }), player.x, player.y);
+    // Con el Taladro, la picada también abre corazas.
+    const drill = state.can('drill');
+    this.feedback(enemy.takeHit({ damage: ROOK.diveDamage * (drill ? 2 : 1), x: player.x, y: player.y - 30, kind: 'dive', heavy: drill }), player.x, player.y);
     return true;
+  }
+
+  /** El Taladro prueba el suelo antes de chocar. Devuelve true si lo atravesó. */
+  drill(rect: Rect): boolean {
+    const before = this.hittables.length;
+    [...this.hittables].filter((target) => overlaps(rect, target.rect)).forEach((target) => target.onHit(false, 'drill'));
+    return this.hittables.length < before;
   }
 
   private feedback(result: HitResult, x: number, y: number): void {
     if (result === 'ignored') return;
     this.game.fx.spark(x, y);
+    // Cada golpe saca chispas: a oscuras, es lo único que deja ver.
+    this.game.gloom?.flash(x, y, 96, 260);
     audio.sfx(result === 'hurt' ? 'hit' : 'clank');
     if (result === 'hurt') this.hitStop(HIT_STOP_MS);
+  }
+
+  /** Dónde están los disparos del guantelete: alumbran y encienden el gas. */
+  get tracers(): { x: number; y: number }[] {
+    return this.shots.filter((shot) => shot.kind === 'shot').map(({ sprite: { x, y } }) => ({ x, y }));
   }
 
   canShoot(): boolean {

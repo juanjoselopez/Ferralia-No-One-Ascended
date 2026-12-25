@@ -1,9 +1,10 @@
 /**
- * Secretos que piden el Garfio, el Viento o el Disco, en Caída Verde y en lo ya conocido.
+ * Secretos que piden el Garfio, el Viento, el Disco, el Foco, el Taladro o la Celda mayor, donde estén.
  * El jugador automático sigue una ruta corta hasta cada uno; sin el poder, la misma ruta no debe alcanzar.
  * Para repetir solo algunos: node tests/heights.mjs gear.nets,core.
  */
 import { installMill } from './bot-mill.mjs';
+import { installRefinery } from './bot-refinery.mjs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
 
@@ -43,6 +44,12 @@ const CASES = [
   ['gear.bellows', 'f_bellows', 'left', [28.5, 14], [[28.5, 14], [32.6, 9], [32.6, 9, 'sopla', 'bellows.fan'], [38.6, 9]], 'wind'],
   ['core.fair', 'market', 'right', [97, 13], [[97, 13], [98.6, 6], [98.6, 6, 'disco', 'market.rope'], [106, 6]], 'disc'],
   ['gear.nets', 'r_nets', 'right', [80, 14], [[80, 14], [84, 10], [84, 10, 'disco', 'nets.rope'], [91.5, 10]], 'disc'],
+  ['gear.hollow', 'sink', 'left', [13, 19], [[13, 19], [9, 22, 'taladro']], 'drill'],
+  ['core.plaza', 'plaza', 'beacon', [72, 19], [[72, 19], [79, 22, 'taladro']], 'drill'],
+  ['core.camp', 'g_camp', 'right', [95, 19], [[95, 19], [91.4, 22, 'taladro']], 'drill'],
+  ['core.truth', 'chamber', 'beacon', [24, 19], [[24, 19], [29.5, 15, 'vidrio'], [34.5, 11, 'vidrio'], [37.5, 8, 'vidrio'], [44, 5]], 'lamp'],
+  ['gear.glass', 'g_control', 'beacon', [38, 19], [[38, 19], [45.5, 15, 'vidrio'], [50.5, 11, 'vidrio'], [57, 8], [59.5, 8]], 'lamp'],
+  ['core.gate', 'g_gate', 'beacon', [58, 19], [[58, 19], [64, 15], [70, 11], [70.4, 11, 'chispa', 'gate.vault'], [84, 11]], 'cell'],
 ];
 
 const g = await openGame();
@@ -60,6 +67,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
     scene.player.body.reset(x * 16, y * 16);
   }, start);
   await g.page.evaluate(installMill);
+  await g.page.evaluate(installRefinery);
   await g.page.evaluate(() => (window.botErrand = undefined));
   await g.page.evaluate(installBot, { immortal: true, routes: { [room]: route } });
   const found = g.page.waitForFunction((id) => window.ferralia.state.data.pickups.includes(id), id, { timeout: LIMIT_MS });
@@ -69,7 +77,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
 for (const item of CASES) {
   const [id, , , , , power] = item;
   if (only && !only.some((name) => id.startsWith(name))) continue;
-  const powers = [...BASE, 'hook', 'wind', 'disc'];
+  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell'];
   const ok = (await reaches(item, powers)) || (await reaches(item, powers));
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}`);
   if (!ok) {

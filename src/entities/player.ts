@@ -16,6 +16,8 @@ import { Wade } from './wade';
 import { Wrench } from './wrench';
 
 const GHOST_EVERY_MS = 35;
+/** Cuánto se aparta de las púas el último lugar firme. */
+const SAFE_GAP_PX = 20;
 /** Parte de la velocidad que queda bajo una red. */
 const SNARED = 0.25;
 const STRUGGLE_MS = 260;
@@ -294,11 +296,18 @@ export class Player extends Actor {
     audio.sfx('dash');
   }
 
-  /** Tocar: Chispa. Sostener: Recuerdo. Con abajo: cambiar de chip. */
+  /** Tocar: Chispa, o Destello con el Foco encendido. Sostener: Recuerdo. Con abajo: cambiar de chip. Con arriba: Foco. */
   private handleEco(dt: number): void {
-    if (input.pressed('spark') && !(input.down('down') && this.game.eco?.swapChip())) this.game.eco?.spark();
+    const { eco, lamp } = this.game;
+    if (input.pressed('spark')) {
+      if (input.down('up') && state.can('lamp')) lamp.toggle();
+      else if (!(input.down('down') && eco?.swapChip())) {
+        if (lamp.on) lamp.burst();
+        else eco?.spark();
+      }
+    }
     const before = this.sparkHeld;
-    this.sparkHeld = input.down('spark') ? before + dt : 0;
+    this.sparkHeld = input.down('spark') && !lamp.on ? before + dt : 0;
     if (state.can('recall') && before < RECALL.holdMs && this.sparkHeld >= RECALL.holdMs) this.game.eco?.recall();
   }
 
@@ -326,7 +335,9 @@ export class Player extends Actor {
       audio.sfx('land');
     }
     this.wasGrounded = this.grounded;
-    if (this.grounded && this.hurtTime <= 0 && this.game.isFirmGround(this.x, this.y) && !this.game.molten?.covers(this.x)) {
+    // Al borde de las púas no: volver ahí con la dirección apretada sería caer otra vez.
+    const thorny = [-SAFE_GAP_PX, 0, SAFE_GAP_PX].some((dx) => this.game.room.isSpike(this.x + dx, this.y - 4));
+    if (this.grounded && this.hurtTime <= 0 && !thorny && this.game.isFirmGround(this.x, this.y) && !this.game.molten?.covers(this.x)) {
       this.safe.x = this.x;
       this.safe.y = this.y;
     }

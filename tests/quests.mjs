@@ -196,6 +196,37 @@ await visit('lantern', 'beacon');
 await keep();
 check('source');
 check('last');
+
+// Capítulo 5: los nombres de Cándida, la noche de Tita, la cena de Gaspar y los hilos de la Linterna.
+const CANDIL = (column) => ['e_pier', 'beacon', column];
+const [CANDIDA, TITA, GASPAR] = [24, 41, 66].map(CANDIL);
+progress.flags.push('C5-01', 'C5-02', 'C5-03', 'nodder.dead', 'C5-04', 'C5-05', 'C5-06');
+await speak(...CANDIDA);
+await speak(...TITA);
+await speak(...GASPAR);
+await speak('o_pipes', 'bottom', 27);
+await speak(...PIP);
+check('nela5');
+gain('crumb.1', 'crumb.2', 'crumb.3');
+await speak(...GASPAR);
+check('dinner');
+await speak('lantern', 'beacon', 38);
+progress.kills.lamper = 6;
+await speak('lantern', 'beacon', 38);
+check('lampers');
+gain('item.night', 'tag.1', 'tag.2', 'tag.3', 'tag.4', 'tag.5', 'tag.6', 'tag.7', 'tag.8');
+await speak(...TITA);
+check('jar');
+progress.flags.push('C5-07', 'C5-08', 'leak.dead', 'C5-leak-end', 'C5-09');
+await speak(...CANDIDA);
+check('lamps');
+await speak('g_inn', 'beacon', 36);
+check('nextboard');
+progress.flags.push('mabel.dead', 'varga.dead', 'pit.closed', 'C5-10', 'C5-11', 'C5-12', 'C5-pin', 'ch5.done');
+await visit('lantern', 'beacon');
+await keep();
+check('night');
+check('absent');
 console.log('experiencia final:', JSON.stringify(progress.xp));
 
 await g.browser.close();

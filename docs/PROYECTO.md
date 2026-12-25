@@ -10,7 +10,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
 - Plan del capítulo 3, construido: [CAPITULO_3.md](CAPITULO_3.md)
 - Plan del capítulo 4, construido: [CAPITULO_4.md](CAPITULO_4.md)
-- Plan del capítulo 5, sin construir: [CAPITULO_5.md](CAPITULO_5.md)
+- Plan del capítulo 5, construido: [CAPITULO_5.md](CAPITULO_5.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -19,8 +19,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-25 |
-| Etapa | Prólogo y capítulos 1 a 4 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Confirmar las decisiones de historia de los capítulos 4 y 5, y construir el 5 (Refinería Pozo Negro). Revisar las notas de prueba del autor (F2 y F4) |
+| Etapa | Prólogo y capítulos 1 a 5 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Que el autor juegue el capítulo 5 y deje notas (F2 y F4). Confirmar las decisiones del capítulo 4 y planear el 6 (Cantera Veta Hueca) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -91,6 +91,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | Al Barón Cardo no se lo vence a golpes: se deja entrar el viento | Propuesta de Claude, por confirmar |
 | 2026-12-25 | Habrá un área de terror: Eco alumbra, y las sombras que no se iluminan toman cuerpo y hieren a Rook | Pedido del autor |
 | 2026-12-25 | Esa área es el Ala Cerrada, en el capítulo 5 (Refinería Pozo Negro). Las sombras son los trabajadores que Mabel escondió. El poder se llama Foco, porque «la Linterna» ya es el refugio de Miri | Aprobado por el autor |
+| 2026-12-25 | El Obrero del prólogo trabaja en Pozo Negro; las sombras ayudan al final y Rook alumbra a Varga; Inés no pelea y empieza a ser aliada; Miri le teme a la oscuridad; esta fábrica no deja una solución para su gente; Mabel es un armadillo y Varga, un zorrillo | Aprobado por el autor |
 | 2026-12-25 | El Foco vuelve en el capítulo 6, combinado con el sonido, y en el 11. Cada idea se profundiza al llegar a ese capítulo | Pedido del autor |
 | 2026-12-25 | Subtítulo nuevo: *Echoes of the Makers* / «Ecos de los Hacedores». «Nadie ascendió» queda como nombre del capítulo 11 | Elegido por el autor. De paso, el título ya no adelanta el final |
 | 2026-12-25 | Los personajes no sonríen por defecto. Sonríe quien tiene un motivo: Elia, Rattigan, Varro, Gully y Cardo | Pedido del autor: parecía un libro infantil y no un mundo sin agua |
@@ -123,14 +124,14 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Falta la opinión del autor.*
 - [x] Meta 2c: capítulo 3 (Bombas Anegadas). *Falta la opinión del autor.*
 - [x] Meta 2d: capítulo 4 (Aserradero Caída Verde). *Falta la opinión del autor.*
-- [ ] Meta 3: los cinco complejos que quedan, uno por capítulo.
+- [x] Meta 2e: capítulo 5 (Refinería Pozo Negro). *Falta la opinión del autor.*
+- [ ] Meta 3: los cuatro complejos que quedan, uno por capítulo.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
-- [ ] ¿Se aprueban las propuestas del capítulo 5? Están en [CAPITULO_5.md](CAPITULO_5.md#12-decisiones-por-confirmar).
 - [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco.
 - [ ] Los capítulos 6 a 9 traen personajes de especies que ya usa otro (Grit, Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
 - [ ] Qué será Inés ahora que perdió la cuenta: aliada, rival o ninguna de las dos.
@@ -165,6 +166,25 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-25 · Capítulo 5 completo: Refinería Pozo Negro
+
+- **Treinta y seis salas** en seis zonas: la Mancha, Candil, el Patio de tanques, el Ala Cerrada, las Torres de quema y el Pozo. Tres subjefes y Varga, que se pelea en tres pisos.
+- **Poderes:** Foco (con Destello), Taladro y Celda mayor. **Técnicas:** Trazadora y Golpe a ciegas.
+- **Área de terror,** pedida por el autor: a oscuras, lo que Eco no alumbra toma cuerpo. Los sonidos vienen del lado donde están las cosas. **Opciones → Terror suave** la hace más clara y más lenta.
+- **Sistemas:** oscuridad y luces, gas que se enciende, llamaradas por turnos, bombas que suben y bajan, tablones, suelos agrietados, vidrio que solo sostiene alumbrado y placas que se leen con luz.
+- **Dos misiones principales y seis secundarias.** Seis secretos nuevos en salas antiguas.
+- **Corregido en todo el juego:** el aire caliente sostenía a quien planeaba mucho más arriba de su columna. Al caer en púas, Rook ya no reaparece pegado a ellas. Dos pistas compartían clave y una tapaba a la otra; ahora `npm run docs` lo detecta. Miri ya no está en dos lugares a la vez.
+- **Sin validar por una persona:** cuánto miedo da el ala, la dificultad de los jefes y si cada regla de Mabel se entiende a la primera. El jugador automático usa vida infinita.
+
+### 2026-12-25 · Cinco notas del autor sobre los capítulos 3 y 4
+
+- **Un muro tapaba la salida a Las cascadas** en el Túnel de escarcha, y la brújula señalaba hacia él. Abierto. La página de misiones ahora dice en qué sala está lo que falta.
+- **El engranaje de los Conductos era imposible:** la repisa estaba una baldosa más abajo que la ranura.
+- **Las pistas de habilidades** avisan cuál falta si Rook todavía no la tiene.
+- **La subida del muro:** el agua sube más rápido y no se queda atrás, y arriba hay un cierre antes de cambiar de lugar.
+- **La charla de las marcas** conserva la música preocupada.
+- **Nuevo:** `tests/reach.mjs` revisa que ninguna salida esté tapada y que todo objeto tenga camino.
 
 ### 2026-12-25 · Plan: un área de terror en el capítulo 5
 

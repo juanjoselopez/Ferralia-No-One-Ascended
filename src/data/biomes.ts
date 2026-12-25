@@ -18,6 +18,10 @@ import { CREST_ROOMS, SLUICE_ROOMS } from './rooms/sluice';
 import { MILL_ROOMS } from './rooms/sawmill';
 import { KNOT_ROOMS, STUMP_ROOMS } from './rooms/stumps';
 import { TOWER_ROOMS } from './rooms/tower';
+import { TANK_ROOMS } from './rooms/tanks';
+import { TAR_ROOMS } from './rooms/tar';
+import { FLARE_ROOMS, PIT_ROOMS } from './rooms/pit';
+import { WARD_ROOMS } from './rooms/ward';
 import { TOWN_ROOMS } from './rooms/town';
 import { TRENCH_ROOMS } from './rooms/trench';
 import { UNDERCITY_ROOMS } from './rooms/undercity';
@@ -57,6 +61,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'woods', name: 'biome.woods', color: 0x4a8a4a, rooms: WOODS_ROOMS, sheet: 'grove' },
   { id: 'kilns', name: 'biome.kilns', color: 0x9a4a3a, rooms: KILN_ROOMS, sheet: 'grove' },
   { id: 'manor', name: 'biome.manor', color: 0x7a3a4a, rooms: MANOR_ROOMS, sheet: 'grove' },
+  { id: 'spill', name: 'biome.spill', color: 0x4a4068, rooms: TAR_ROOMS.filter(({ id }) => id.startsWith('p_')), sheet: 'spill' },
+  { id: 'candle', name: 'biome.candle', color: 0xb87a3a, rooms: TAR_ROOMS.filter(({ id }) => id.startsWith('e_')), sheet: 'spill' },
+  { id: 'tanks', name: 'biome.tanks', color: 0x5a7080, rooms: TANK_ROOMS, sheet: 'spill' },
+  { id: 'ward', name: 'biome.ward', color: 0x3a5850, rooms: WARD_ROOMS, sheet: 'ward' },
+  { id: 'flares', name: 'biome.flares', color: 0xa84a30, rooms: FLARE_ROOMS, sheet: 'pit' },
+  { id: 'pit', name: 'biome.pit', color: 0x6a5048, rooms: PIT_ROOMS, sheet: 'pit' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

@@ -1,7 +1,10 @@
 /** English text. Adapted, not translated word by word. Never reveal Rook's gender. */
+import { absent } from './absent';
+import { candle } from './candle';
 import { chapter1 } from './chapter1';
 import { dev } from './dev';
 import { glass } from './glass';
+import { nightshift } from './nightshift';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
@@ -12,6 +15,7 @@ import { grove } from './grove';
 import { sawmill } from './sawmill';
 import { dam } from './dam';
 import { links } from './links';
+import { refinery } from './refinery';
 import { river } from './river';
 import { tide } from './tide';
 import { waste } from './waste';
@@ -34,13 +38,17 @@ export const en: Record<TextKey, string> = {
   ...sawmill.en,
   ...grove.en,
   ...greenfall.en,
+  ...refinery.en,
+  ...nightshift.en,
+  ...absent.en,
+  ...candle.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 4 · test version',
+  'title.version': 'Prologue to Chapter 5 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

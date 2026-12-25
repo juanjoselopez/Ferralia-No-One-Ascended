@@ -116,6 +116,11 @@ export class Aerial {
       this.grip = 0;
       audio.sfx('slash');
     }
+    // Con el Taladro, el suelo agrietado cede y la caída sigue.
+    if (state.can('drill') && game.combat.drill({ x: rook.x - 9, y: rook.y - 4, w: 18, h: 12 })) {
+      rook.body.setVelocityY(ROOK.diveSpeed);
+      return false;
+    }
     if (rook.grounded) {
       this.diving = false;
       game.fx.puff(rook.x, rook.y - 2);

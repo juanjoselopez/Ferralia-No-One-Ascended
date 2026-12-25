@@ -22,6 +22,9 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Garfio | Arriba + Shift, sostener | Arriba + RB, sostener | Botones |
 | Disco sierra | C durante el Impulso | B durante el Impulso | Botones |
+| Foco | Arriba + V | Arriba + LB | Botones |
+| Destello | V con el Foco encendido | LB con el Foco encendido | Botón |
+| Taladro | Abajo + X en el aire | Abajo + X | Botones |
 | Cambiar de chip | Abajo + V | Abajo + LB | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
@@ -103,7 +106,7 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Estaba entre las cenizas de la Colada |
 | Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
 | Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Era el dispersor de semillas de la Raíz Madre |
-| Foco *(dron, planeado)* | 5, Refinería Pozo Negro | Es la lente del único Faro que no contesta |
+| Foco *(dron)* | 5, Refinería Pozo Negro | Es la lente del único Faro que no contesta |
 | Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
 Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se elige con abajo + V o en la página de habilidades. Los objetos no dependen de esa elección: Eco usa el chip que haga falta.
@@ -127,6 +130,17 @@ Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se eli
 | Disco sierra | C durante el Impulso | Corta sogas | Hiere a la ida y a la vuelta. Hay uno solo: se lanza de nuevo cuando vuelve |
 
 Tras engancharse o rebotar en un hongo se recuperan el segundo salto y el Impulso. Quien sube más rápido que un salto normal no lo gasta por pulsar antes de tiempo.
+
+### Movimientos del capítulo 5
+
+| Movimiento | Botones | Para explorar | Para pelear |
+| --- | --- | --- | --- |
+| Foco | Arriba + V. Arriba o abajo lo inclinan | Alumbra hacia donde mira Rook y endurece el vidrio Hacedor, que solo así sostiene | Deshace a los Ausentes antes de que tomen cuerpo y le baja la guardia al que ya lo tiene |
+| Destello | V con el Foco encendido | — | Aparta todo lo que esté cerca. Después, un momento a oscuras |
+| Taladro | Abajo + X en el aire | La picada atraviesa suelos agrietados sin frenarse | Pega el doble y rompe corazas desde arriba |
+| Celda mayor | — | La Chispa alcanza nodos al doble de distancia | Sosteniendo más tiempo se guarda un segundo Disparo cargado |
+
+**Técnicas.** *Trazadora* (guantelete): los disparos alumbran por donde pasan. *Golpe a ciegas* (llave): tras un Destello, el primer golpe pega el doble.
 
 ### Cuaderno
 
@@ -172,7 +186,7 @@ Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos at
 | Escarcha | Bombas Anegadas | Congela un trozo de superficie para pisarlo, una cascada para treparla o a un enemigo para usarlo de escalón. Dura unos segundos |
 | Recuerdo con sonido | Pueblo hundido | El Recuerdo dura más, se oye, y un pulso señala hacia lo escondido en la sala |
 | Viento | Aserradero Caída Verde | Mueve plataformas colgantes, hace girar aspas, despeja humo y desvía proyectiles |
-| Foco *(planeado)* | Refinería Pozo Negro | Alumbra hacia donde mira Rook y deshace a los Ausentes antes de que tomen cuerpo. Ver [el Ala Cerrada](BIOMAS.md#54-refinería-pozo-negro) |
+| Foco | Refinería Pozo Negro | Alumbra hacia donde mira Rook y deshace a los Ausentes antes de que tomen cuerpo. Ver [el Ala Cerrada](BIOMAS.md#54-refinería-pozo-negro) |
 
 ### Vínculo con Miri
 
@@ -253,7 +267,8 @@ src/
     wade.ts, roll.ts Nadar, hundirse en el barro y rodar
     hook.ts          Garfio: columpio y tirón
   systems/           Combate, salas, efectos, controles e interacciones
-                     (agua: basin, falls y water; Cauce: river; humo: air; Disco: disc)
+                     (agua: basin, falls y water; Cauce: river; humo: air; Disco: disc;
+                     luz: lamp y gloom; gas: gas; de dónde viene un sonido: hearing)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -264,7 +279,7 @@ src/
   assets/            Arte generado; no se edita a mano
 tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
-tests/               Jugador automático (bot, bot-mill y routes), reglas, agua, misiones y secretos
+tests/               Jugador automático (bot, bot-mill, bot-refinery y routes), reglas, agua, misiones y secretos
 docs/                Esta documentación
 ```
 
@@ -277,6 +292,11 @@ docs/                Esta documentación
 - **Agua:** se declara en la sala con `water`. Un estanque puede tener otro nivel (`other`), ruedas (`wheels`), compuertas que lo aguantan (`shutters`), corriente (`flow`) o un tapón (`plug`). Las cascadas van en `falls`. Siempre debe haber una rueda del lado al que se puede llegar.
 - **Troncos, cintas, sierras, contrapesos, argollas y hongos:** `logs`, `belts`, `blades`, `weights`, `rings` y `caps`. Cada tronco necesita un refugio a la vista. Una repisa que se alcanza desde abajo va en `platforms`, no en `solids`: el Garfio lanza hacia arriba.
 - **Quién acompaña:** los tramos en que Miri camina con Rook fuera de Cogsend se declaran en `VISITS`, en `src/core/world.ts`.
+- **Bombas, gas, llamaradas, tablones, suelos agrietados, vidrio y placas:** `pumps`, `gas`, `flares`, `boards`, `floors`, `glints` y `plates`. Un suelo agrietado tapa un hueco de `carve` y su ancho es múltiplo de tres. El vidrio y las llamaradas se prueban siempre con `tests/heights.mjs` o con el jugador automático.
+- **Oscuridad:** `dark: true` es penumbra; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
+- **Quién está y quién no:** un vecino aparece con `requires`, se va con `until` y pasa un tiempo en otro lado con `away`. Lo decide `isPresent`, en `src/core/world.ts`.
+- **Saltos de lugar o de tiempo:** `ui.interlude(lugar, momento)` deja la pantalla en negro con dos líneas. Sin eso, un cambio de sala después de una escena se siente como un corte.
+- **Una pista:** si enseña una habilidad, se anota en `HINT_NEEDS` (`src/data/abilities.ts`). Quien todavía no la tiene lee que le falta, en vez de una combinación que no va a funcionar.
 - **Crecidas:** `flood` en la sala. `high` es la fila que alcanza: todo lo que esté más arriba es refugio.
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
@@ -284,7 +304,7 @@ docs/                Esta documentación
 - **Los dos acabados de los dibujos.** Cada dibujo se genera dos veces con las mismas formas: `fine` (nuevo, con volumen y detalle) y `classic` (el original, intacto). Los dos ocupan el mismo lugar en `atlas.webp` y `atlas-classic.webp`, y `applyArt` cambia de uno a otro en plena partida desde Opciones → Dibujos. Lo que solo existe en el acabado nuevo va detrás de `if c.fine`. Para volver atrás del todo: poner `classicArt: true` por defecto en `core/state.ts`, o borrar `fine` de `build.py`.
 - **Un personaje.** Tiene tres partes, y al final se ejecuta `npm run art`:
   1. **Cuerpo:** colores en `LOOKS` (`people.py`, acabado clásico) y en `NEW` (`wardrobe.py`, acabado nuevo: ropa, cola, cuello y tamaño).
-  2. **Cabeza del sprite:** una función en `heads_town.py`, `heads_road.py` o `heads_river.py`, con las piezas comunes de `heads.py`.
+  2. **Cabeza del sprite:** una función en `heads_town.py`, `heads_road.py`, `heads_river.py` o `heads_refinery.py`, con las piezas comunes de `heads.py`.
   3. **Retrato:** una función en el `faces_*.py` de su capítulo y su nombre en `CAST` (`faces.py`). `python3 tools/art/faces.py` actualiza la lámina `docs/img/reparto.png`, con cada retrato junto a su sprite.
 - **Cómo se pintan los retratos.** Miden 84 × 84. `brush.py` los pinta a ocho veces su tamaño y guarda, en cada punto, un material y su cantidad de luz. Al reducir, cada pixel elige un color de la paleta por mayoría: queda nítido, sin mezclas. Los pliegues (`fold`), mechones (`strands`) y pelajes (`fuzz`) solo suman o quitan luz. Ojos, hocicos y bigotes están en `anatomy.py`.
 
@@ -342,12 +362,12 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 - La información nunca depende solo del color.
 - Velocidad de texto ajustable y diálogos que se pueden releer. *(Pendiente.)*
 - Modo asistido: más vida o menos velocidad enemiga, sin castigos.
-- «Terror suave» para el Ala Cerrada: penumbra más clara, sombras más lentas y sin sonidos bruscos. *(Planeado para el capítulo 5.)*
+- **Terror suave** (Opciones): penumbra más clara, Ausentes más lentos y sin sonidos bruscos. Lo que se sabe por el oído también se ve: donde gotea hay un brillo.
 
 ## 9. Pruebas
 
-- **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 4; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento o Disco, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 5; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro o Celda mayor, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

@@ -4,7 +4,7 @@ Cómo se conecta el mundo, qué hace distinto a cada bioma y qué invita a volve
 
 Las misiones, con sus lugares, están en [MISIONES.md](MISIONES.md).
 
-El prólogo y los capítulos 1, 2 y 3 ya se pueden jugar. Lo demás es una propuesta y se ajusta al construirlo.
+El prólogo y los capítulos 1 a 5 ya se pueden jugar. Lo demás es una propuesta y se ajusta al construirlo.
 
 ## 1. Reglas del mundo
 
@@ -342,14 +342,55 @@ Casa Cardo    Azotea ─ Vestíbulo ─ Sala de maderas ─ Escalera de caoba �
 
 ### 5.4 Refinería Pozo Negro
 
-- **Se ve y se siente:** petróleo, llamaradas lejanas y oscuridad casi total.
-- **Peligro y acertijo:** gas que se enciende con disparos; una luz que alcanza para un solo lado.
-- **Enemigos:** Mechero (explota si se le dispara: conviene cerca de otros), Alquitrán (frena y pega), Farolero (le tapa el ojo a Eco y lo deja sin luz), Bomba andante (se devuelve a golpes), **Ausentes** (sombras; ver abajo).
-- **Jefes:** el Cabeceador *(bestia)* · el Goteo *(cierra el Ala Cerrada)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*. El plan completo está en [CAPITULO_5.md](CAPITULO_5.md).
-- **Foco** *(poder de Eco)*: ilumina hacia donde mira Rook. **Taladro:** la picada rompe suelos agrietados. **Celda mayor:** más energía.
-- **Abre atrás:** con el Taladro, suelos del Vertedero y de la Plaza y sótanos de Cogsend. Con el Foco, lugares que ya son oscuros: la Zanja, Dentro del remolcador, La escuela y Bajo las raíces.
+*Jugable. Capítulo 5.* La historia de cada jefe y las decisiones están en [CAPITULO_5.md](CAPITULO_5.md).
 
-#### El Ala Cerrada *(área de terror, planeada)*
+```text
+La Mancha        Andén de Cogsend ─ (el tren del turno) ─ Apeadero ─ La orilla negra ─ Las que cabecean ─ El derrame ─ Aire que arde ─ El octavo vagón ─ Base vacía
+Candil           Base vacía ─ Candil (└ Casas sin noche) ─ Entrada del Patio
+Patio            Entrada ─ Hileras de tanques ─ Tuberías ─ Válvula nueve ─ Hollín ─ El Faro que no contesta ─ (de vuelta a la Entrada)
+Ala Cerrada      Entrada ─ La puerta ─ Casilleros ─ Pasillo de lámparas ─ Duchas ─ Cuarto encendido ─ Comedor ─ Cuarto de máquinas ─ La puerta de atrás ─ El fondo ─ Entrada
+Torres de quema  Entrada ─ Pie de las torres ─ Escalera de servicio ─ Pasarelas ─ De torre en torre ─ Aire de quema ─ Oficina de seguridad
+El Pozo          Oficina ─ Boca del Pozo ─ Oficinas enterradas ─ Capas ─ La roca ─ Sala de juntas ─ La salida ─ Candil
+```
+
+**La Mancha. Alquitrán y bombas que cabecean.** Quedarse quieto en el alquitrán hunde. Las cabezas de las bombas suben y bajan: son plataformas con ritmo. Se declaran con `mud`, `tar` y `pumps`.
+
+**Candil** *(refugio).* Un pueblo sobre pilotes alrededor de una llama que nunca se apaga. Nadie ahí vio una noche.
+
+**Patio de tanques. Gas.** Un disparo, una chispa o una llama encienden la nube. Los tablones de Caída Verde solo ceden con una explosión, y la Bomba andante se puede llevar hasta ellos. Se declaran con `gas` y `boards` (`src/systems/gas.ts`).
+
+**Torres de quema. Llamaradas por turnos.** Avisan tres cuartos de segundo antes. Se declaran con `flares`: columna, suelo, tope, período y desfase.
+
+**El Pozo. Suelos que ceden.** Con el Taladro se elige por dónde bajar. Oficinas nuevas arriba, oficinas viejas abajo, y al final, roca. Se declaran con `floors`, sobre un hueco hecho con `carve`.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Alquitrán | Un charco que se levanta. Lo que escupe pega los pies | La Escarcha lo endurece y se quiebra de un golpe |
+| Mechero | Se infla y explota | Dispararle cuando está cerca de otros |
+| Farolero | Le tapa el ojo a Eco y huye con la luz | Perseguirlo: su bolsa brilla |
+| Bomba andante | Camina hacia Rook con la mecha prendida | Un golpe la manda a volar |
+| Quemador | Cuelga de las torres y sopla fuego en línea | El Viento le devuelve la llama |
+| Ausentes | Ver [el Ala Cerrada](#el-ala-cerrada-área-de-terror) | Alumbrar a tiempo |
+
+**Subjefe: el Cabeceador.** Una bomba suelta. Cada picotazo abre un escape de gas: se lo atrae hasta uno abierto y se dispara de lejos.
+
+**Subjefe: el Goteo.** Con tres lámparas encendidas va por la más lejana a Rook; alumbrado de cerca se encoge y muestra el núcleo. A media vida le tapa el ojo a Eco y se pelea de oído: siempre gotea del lado por el que va a salir.
+
+**Subjefa: Mabel Crudo.** Anuncia una regla (nadie corre, nadie salta, nadie dispara) y multa con vapor a quien la rompe. Solo se abre cuando es ella quien no la cumple. **Da el Taladro:** abajo + X en el aire.
+
+**Jefe: Varga, tres pisos.** 1: lanza latas de gas y después el encendedor; se le gana de mano disparando a la nube cuando él está dentro. De cerca se escurre. 2: suelta los cables, el gas baja y hay que romper el suelo. 3: corta la luz, dispara a lo que oye y las sombras van por los dos. Termina cuando Rook elige alumbrarlo a él. **Da la Celda mayor.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(10)* | La orilla negra, Las que cabecean, Aire que arde, Casas sin noche, Hileras de tanques, Tuberías, Pasarelas, Aire de quema, Oficinas enterradas, La roca |
+| Reliquias | El octavo vagón, Escalera de servicio, Capas |
+| Placas *(8)* | Casilleros, Pasillo de lámparas, Duchas, Comedor, Cuarto de máquinas, La puerta de atrás (dos), El fondo |
+
+**Abre atrás.** Con el Taladro, un hueco a la vista en el Tragadero, en la Plaza y en la Caravana varada. Con el Foco, los vidrios Hacedores de la Cámara Hacedora y de la Sala de control, que solo sostienen alumbrados. Con la Celda mayor, la bóveda de la Puerta de Crisol. Son dos engranajes y cuatro núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** La llama se apaga y Candil tiene noche. El tren del turno deja de pasar, las llamaradas del Patio y las Torres se apagan, vuelve la luz al ala y los Ausentes no vuelven a aparecer.
+
+#### El Ala Cerrada *(área de terror)*
 
 Idea del autor: un área oscura donde Eco alumbra y las sombras que no se iluminan se vuelven enemigos.
 
@@ -399,7 +440,7 @@ Idea del autor: un área oscura donde Eco alumbra y las sombras que no se ilumin
 
 **Después.** El ala queda encendida y vacía. El Foco vuelve combinado con el sonido en la Cantera (5.5) y otra vez en el Archivo Hundido (6).
 
-Los números son valores iniciales y se ajustan jugando. La penumbra que ya existe (`dark` en la sala, en `src/story/fixtures.ts`) es la base.
+Los números son valores iniciales y se ajustan jugando. La oscuridad se dibuja en `src/systems/gloom.ts` y el Foco está en `src/systems/lamp.ts`.
 
 ### 5.5 Cantera Veta Hueca
 

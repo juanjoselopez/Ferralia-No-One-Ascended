@@ -24,7 +24,9 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'roll', group: 'move', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
   { ability: 'hook', group: 'move', frame: 'item/hook/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
   { ability: 'dive', group: 'fight', frame: 'item/dive/0', keys: same('▾X') },
+  { ability: 'drill', group: 'fight', frame: 'item/drill/0', keys: same('▾X') },
   { ability: 'charge', group: 'fight', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
+  { ability: 'cell', group: 'fight', frame: 'item/cell/0', keys: { keyboard: 'C……', gamepad: 'B……', touch: 'C……' } },
   { ability: 'lance', group: 'fight', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
   { ability: 'mines', group: 'fight', frame: 'item/mines/0', keys: { keyboard: '▾C', gamepad: '▾B', touch: '▾C' } },
   { ability: 'rise', group: 'fight', frame: 'item/rise/0', keys: same('▴X…') },
@@ -33,6 +35,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'ricochet', group: 'fight', frame: 'item/ricochet/0' },
   { ability: 'spark', group: 'eco', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
   { ability: 'recall', group: 'eco', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
+  { ability: 'lamp', group: 'eco', frame: 'item/focus/0', keys: { keyboard: '▴V', gamepad: '▴LB', touch: '▴V' } },
   { ability: 'sound', group: 'eco', frame: 'item/sound/0' },
   { ability: 'ember', group: 'eco', frame: 'item/ember/0' },
   { ability: 'frost', group: 'eco', frame: 'item/frost/0' },
@@ -43,6 +46,7 @@ export const TOOLS: readonly ToolDef[] = [
 export const HINT_NEEDS: Partial<Record<TextKey, Ability>> = {
   'hint.roll': 'roll', 'hint.rise': 'rise', 'hint.frost': 'frost', 'hint.fall': 'frost', 'hint.hook': 'hook', 'hint.hook2': 'hook', 'hint.smoke': 'wind', 'hint.fan': 'wind', 'hint.hanger': 'wind',
   'hint.recall': 'recall', 'hint.grip': 'grip', 'hint.draft': 'mantle', 'hint.charge': 'charge', 'hint.dashjump': 'dash', 'hint.buoy': 'dive', 'hint.spark': 'spark',
+  'hint.focus': 'lamp', 'hint.glint': 'lamp', 'hint.burst': 'lamp', 'hint.drill': 'drill',
 };
 
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
@@ -65,5 +69,8 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   hook: { name: 'ability.hook', text: 'ability.hook.text', heading: 'ui.ability' },
   wind: { name: 'ability.wind', text: 'ability.wind.text', heading: 'ui.element' },
   disc: { name: 'ability.disc', text: 'ability.disc.text', heading: 'ui.ability' },
+  lamp: { name: 'ability.lamp', text: 'ability.lamp.text', heading: 'ui.eco' },
+  drill: { name: 'ability.drill', text: 'ability.drill.text', heading: 'ui.ability' },
+  cell: { name: 'ability.cell', text: 'ability.cell.text', heading: 'ui.ability' },
   mines: { name: 'ability.mines', text: 'ability.mines.text', heading: 'ui.ability' },
 };
