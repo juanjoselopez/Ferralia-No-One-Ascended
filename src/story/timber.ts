@@ -6,6 +6,7 @@ import { LOG } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
+import { halted } from '../core/world';
 import type { BladeDef, LatchDef, LogDef, Rect, SlotDef, WeightDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { around } from '../systems/hazards';
@@ -179,6 +180,7 @@ const BELT_FRAME_PX = 48;
 function addBelt(game: GameScene, [x, y, w, speed]: readonly [number, number, number, number]): void {
   const belt = game.add.tileSprite(x * TILE, y * TILE - 1, w * TILE, 14, ATLAS, 'prop/belt').setOrigin(0).setDepth(DEPTH.tiles + 2);
   for (const end of [x, x + w]) game.add.image(end * TILE, y * TILE + 6, ATLAS, 'prop/roller').setDepth(DEPTH.tiles + 3);
+  if (halted(game.room.def)) return;
   listen(game, 'update', () => {
     const { player } = game;
     if (player.frozen) return;

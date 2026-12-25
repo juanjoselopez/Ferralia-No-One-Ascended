@@ -1,6 +1,8 @@
 /** Fábrica de enemigos: un tipo nuevo se suma con una línea. */
 import { Absent, Dropper, Queued } from './absent';
 import { Burner, Torch, Walker } from './fiery';
+import { Dangler, EchoBat, Listener } from './geode';
+import { Golem, Mole, Prospector } from './quarry';
 import { Lamper, Tar } from './refinery';
 import type { EnemyKind } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
@@ -59,6 +61,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   burner: (game, x, y) => new Burner(game, x, y),
   lamper: (game, x, y) => new Lamper(game, x, y),
   walker: (game, x, y) => new Walker(game, x, y),
+  mole: (game, x, y) => new Mole(game, x, y),
+  golem: (game, x, y) => new Golem(game, x, y),
+  prospector: (game, x, y) => new Prospector(game, x, y),
+  echobat: (game, x, y) => new EchoBat(game, x, y),
+  dangler: (game, x, y) => new Dangler(game, x, y),
+  listener: (game, x, y) => new Listener(game, x, y),
   torch: (game, x, y) => new Torch(game, x, y),
   absent: (game, x, y) => new Absent(game, x, y),
   dropper: (game, x, y) => new Dropper(game, x, y),

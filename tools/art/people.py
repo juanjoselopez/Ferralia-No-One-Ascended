@@ -465,11 +465,16 @@ LOOKS = {
     "tita": Look("#E8B4B8", "#FBE6E4", "#4E8A9A", ears="none", muzzle=2.6, eye="#5A4A8A", coat_len=6, scarf="#E8C050"),
     "mabel": Look("#B09478", "#E4D2B8", "#D8882E", ears="long", muzzle=6, eye="#3A4A3A", hat="#F0E8DC", coat_len=9, bulk=1.4, trim="#F4EEC8"),
     "varga": Look("#3A3444", "#E8E4DC", "#5A2E48", pants="#2A2030", boots="#1E1822", ears="round", muzzle=4.6, eye="#8A7A20", trim="#D8B04A", coat_len=10, tail="fluffy", cane=True),
+    "grit": Look("#7E7880", "#F0ECE4", "#5C6248", ears="round", muzzle=6, eye="#8E9CAC", hat="#8A4A3E", coat_len=8, bulk=1.8, trim="#D8B04A", axe=True),
+    "basalto": Look("#8C8C98", "#B8B4BC", "#6E3242", pants="#3A3440", ears="round", muzzle=7, eye="#5A6A7A", hat="#E8B43A", coat_len=8, bulk=3, trim="#F0E0A8", hammer=True),
+    "vera": Look("#5E4640", "#A88468", "#54405A", ears="pointy", muzzle=4, eye="#C8783A", coat_len=12, scarf="#D0A448"),
+    "timo": Look("#9A949C", "#F4F0EC", "#4A7E7A", ears="round", muzzle=2.6, eye="#F0A030", coat_len=6, scarf="#D88A4A"),
+    "rocco": Look("#8A6E58", "#C8AC90", "#7A7E54", ears="round", muzzle=3.6, eye="#5A4030", hat="#6E6488", coat_len=6, bulk=2.4),
 }
 
 
 # Quienes son más grandes que el resto.
-SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14}
+SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42}
 
 
 def rolled(fur: str, scarf: str, light: str, i: int):
@@ -504,8 +509,11 @@ def people_frames() -> dict:
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
                  "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "swing": SWING, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE,
                  "swim": [Pose(bob=1 + b, lean=.25, legs=((.7 - k, .5), (-.5 + k, .7)), arm=1.3 + k, elbow=.3, back_arm=-1.2 - k, flare=2) for b, k in ((0, 0), (.6, .5), (0, .9), (.6, .5))],
+                 "hammer": [Pose(bob=-1, lean=-.7, legs=((.6, .5), (-.6, .2)), arm=3.5, elbow=.5, tool=3.9, back_arm=3, flare=-.4), Pose(bob=-3, lean=-.8, legs=((.7, .9), (-.4, .5)), arm=3.8, elbow=.5, tool=4.4, back_arm=3.4, flare=-.8, ears=-.4),
+                            Pose(bob=1, lean=.9, legs=((1.1, .8), (-.8, .3)), arm=1.7, elbow=0, tool=1.7, back_arm=1.5, flare=4), Pose(bob=4, lean=1.3, legs=((1.2, 1.1), (-1, .4)), arm=.8, elbow=0, tool=.75, back_arm=.8, flare=3)],
+                 "hold": [Pose(crouch=3, lean=.1, arm=3, elbow=.1, back_arm=-3, bob=b, ears=.6) for b in (0, .6)],
                  "rise": [Pose(bob=-1, lean=.2, legs=((.9, 1.2), (-.3, .5)), arm=2.9, elbow=.1, back_arm=-.8, tool=3.1, flare=3), Pose(bob=-2, lean=.1, legs=((.5, .9), (-.7, .3)), arm=3.1, elbow=0, back_arm=-1, tool=3.3, flare=5)]},
-        "miri": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
+        "miri": {"sign": [Pose(arm=1.6, elbow=1.2, back_arm=1.5), Pose(arm=2.4, elbow=.4, back_arm=1.2, bob=.3), Pose(arm=1.1, elbow=1.7, back_arm=2.1), Pose(arm=1.9, elbow=.1, back_arm=1.6, bob=.3)], "idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
         "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},
         "brakk": {"idle": idle({"tool": 2.7}), "run": run(), "wind": [SLASH3[0]], "slam": [SLASH3[2], SLASH3[3]], "jump": JUMP, "charge": [Pose(bob=2, lean=1.7, legs=((a, .6), (-a, .4)), arm=1.2, elbow=.4, tool=1.9, flare=3) for a in (1.0, -.8)], "tired": [Pose(crouch=4, lean=.6, arm=.4, tool=.3, blink=b) for b in (False, True)]},
@@ -520,6 +528,12 @@ def people_frames() -> dict:
                   "throw": THROW, "guard": [Pose(arm=1.9, elbow=.5, back_arm=1.7, tool=2.2, legs=((.4, .3), (-.4, .2)), bob=b) for b in (0, .5)], "jump": JUMP, "fall": FALL, "tired": [Pose(crouch=4, lean=.5, arm=.4, blink=b) for b in (False, True)], "stun": [Pose(crouch=3, lean=-.6, arm=1.2, back_arm=.9, blink=True, bob=b) for b in (0, .8)]},
         "mabel": {"idle": idle(), "run": run(), "call": [Pose(arm=2.7, elbow=.3, back_arm=.6, bob=b) for b in (0, -.6)], "aim": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.5, elbow=.2)], "shoot": [Pose(lean=-.4, legs=((.5, .3), (-.5, .2)), arm=1.57, elbow=0, bob=b) for b in (0, .6)],
                   "shut": [Pose(crouch=6, lean=.9, arm=.6, elbow=1.2, bob=b) for b in (0, .8)], "leap": JUMP, "open": [Pose(crouch=3, lean=-.5, arm=1.4, back_arm=1.1, blink=True, bob=b) for b in (0, .8)]},
+        "grit": {"idle": idle({"tool": 2.9}), "listen": [Pose(crouch=4, lean=.9, arm=.5, elbow=1.9, back_arm=-.3, bob=b) for b in (0, .5)], "run": run(), "raise": [SLASH3[0]], "swing": [SLASH3[2], SLASH3[3]], "plant": [Pose(crouch=5, lean=1, arm=.5, elbow=0, bob=b) for b in (0, .8)], "plant2": [Pose(crouch=2, lean=-.4, arm=1.9, elbow=.5, back_arm=1.2, bob=b) for b in (0, .5)],
+                 "ears": [Pose(crouch=5, lean=.5, arm=2.4, elbow=1.1, back_arm=2.3, blink=True, bob=b) for b in (0, .9)], "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)]},
+        "basalto": {"idle": idle({"tool": 2.8}), "run": run(), "brace": [Pose(crouch=4, lean=1.2, arm=-.8, elbow=.2, back_arm=-1, bob=b) for b in (0, .8)], "rush": [Pose(bob=3, lean=1.9, legs=((a, .6), (-a, .4)), arm=-1.1, elbow=.2, back_arm=-1.3, flare=4) for a in (1.0, 0, -.9, 0)], "raise": [SLASH3[0]], "slam": [SLASH3[2], SLASH3[3]],
+                    "feel": [Pose(crouch=6, lean=1.1, arm=.3, elbow=0, back_arm=-.6, bob=b) for b in (0, .7)], "lost": [Pose(lean=l, arm=1.2, elbow=.8, back_arm=.9) for l in (-.5, .5)], "dizzy": [Pose(crouch=4, lean=-.5, arm=1.1, back_arm=.9, blink=True, bob=b) for b in (0, .9)], "fallen": [Pose(crouch=8, lean=.8, arm=.2, elbow=.2, bob=b, blink=b > 0) for b in (0, .6)]},
+        "vera": {"idle": idle(), "run": run(), "sign": [Pose(arm=1.6, elbow=1.2, back_arm=1.5, bob=0), Pose(arm=2.4, elbow=.4, back_arm=1.2, bob=.3), Pose(arm=1.1, elbow=1.7, back_arm=2.1, bob=0), Pose(arm=1.9, elbow=.1, back_arm=1.6, bob=.3)]},
+        "timo": {"idle": idle(), "run": run(), "sign": [Pose(arm=1.6, elbow=1.2, back_arm=1.5, bob=0), Pose(arm=2.4, elbow=.4, back_arm=1.2, bob=.3), Pose(arm=1.1, elbow=1.7, back_arm=2.1, bob=0), Pose(arm=1.9, elbow=.1, back_arm=1.6, bob=.3)], "shout": [Pose(bob=-1, lean=-.5, arm=2.8, elbow=.2, back_arm=-2.7, legs=((.4, .2), (-.4, .2))), Pose(bob=0, lean=-.6, arm=3, elbow=.1, back_arm=-2.9, legs=((.4, .2), (-.4, .2)))]},
         "varga": {"idle": idle({"tool": .15}), "run": run(), "raise": [Pose(lean=-.5, legs=((.4, .3), (-.5, .2)), arm=2.8, elbow=.3, back_arm=-1, tool=3.2)], "swing": [Pose(bob=1, lean=1, legs=((.8, .5), (-.9, .2)), arm=1.5, elbow=0, back_arm=-1.2, tool=1.7, flare=3)],
                   "flick": [Pose(arm=1.7, elbow=.9, back_arm=-.6, tool=.4, bob=b) for b in (0, .5)], "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, tool=1.6, bob=b) for b in (0, .6)], "tired": [Pose(crouch=4, lean=.5, arm=.4, tool=.3, blink=b) for b in (False, True)], "fallen": [Pose(crouch=8, lean=.7, arm=1.1, elbow=.6, back_arm=1.4, blink=b, bob=1) for b in (False, False, True)]},
     }

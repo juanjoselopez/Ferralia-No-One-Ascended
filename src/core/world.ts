@@ -38,6 +38,7 @@ const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = 
   { flag: 'pit.closed', frames: new Map([['prop/eternal', 'prop/eternal/off']]) },
   { flag: 'mabel.dead', frames: new Map([['prop/billboard', 'prop/billboard/blank']]) },
   { flag: 'C4-after', frames: new Map([['prop/daysboard/0', 'prop/daysboard/1']]) },
+  { flag: 'C6-bell-end', frames: new Map([['prop/soup', 'prop/bundle']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
 
@@ -46,6 +47,8 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
   { from: 'C2-north-go', until: 'mirrors.done', rooms: /^g_/ },
   { from: 'C4-02', until: 'C4-mill', rooms: /^([ln]_|m_gate)/ },
   { from: 'hackett.dead', until: 'C4-grave', rooms: /^b_/ },
+  { from: 'C6-02', until: 'C6-04', rooms: /^(j_|y_square)/ },
+  { from: 'C6-beam', until: 'C6-bell', rooms: /^ba_run/ },
 ];
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
@@ -62,6 +65,9 @@ export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kin
 
 export const propLook = (frame: string): string => LOOKS.find(({ flag, frames }) => frames.has(frame) && state.has(flag))?.frames.get(frame) ?? frame;
 
+/** Con la Quebrantadora apagada, en la Veta ya no se mueve nada. */
+export const halted = ({ id }: RoomDef): boolean => id.startsWith('ba_') && state.has('basalto.dead');
+
 /** El río limpió esta sala: lo que hacía daño ahora se puede nadar. */
 const rinsed = (def: RoomDef): boolean => def.rinses === true && state.has(RIVER_FLAG);
 
@@ -76,4 +82,4 @@ export const cleanWater = (def: RoomDef): readonly WaterDef[] => [
 
 /** Si alguien está hoy en la sala: hay quien llega, quien se va y quien pasa un tiempo en otro lado. */
 export const isPresent = ({ requires, until, away }: Pick<NpcDef, 'requires' | 'until' | 'away'>): boolean =>
-  (!requires || state.has(requires)) && !(until && state.has(until)) && !(away && state.has(away[0]) && !state.has(away[1]));
+  (!requires || state.has(requires)) && !(until && state.has(until)) && !away?.some(([from, to]) => state.has(from) && !state.has(to));

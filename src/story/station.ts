@@ -5,6 +5,8 @@ import { state } from '../core/state';
 import type { EnemyKind } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { addLightPlatforms, addMemory, addNode, dropGate } from './devices';
+import { campHole } from './cut';
+import { headcount } from './headcount';
 import type { Story } from './index';
 import { riverGate } from './riverbed';
 import { drips, talkOnce } from './undercity';
@@ -19,6 +21,8 @@ const lock: Story = (game) => {
 const camp: Story = (game) => {
   game.fx.motes(0xffc070, true, 5);
   game.fx.glow(34 * TILE, 18 * TILE, 1.3);
+  if (headcount(game)) return campHole(game);
+  campHole(game);
   const met = state.has('C1-camp');
   if (!met) {
     const tula = game.things.addPerson('tula', 47.5, 19);

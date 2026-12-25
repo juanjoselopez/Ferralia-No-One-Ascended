@@ -52,13 +52,16 @@ export const RUIN_ROOMS: RoomDef[] = [
     solids: [
       [0, 60, 40, 4], [0, 0, 2, 64], [38, 0, 2, 64], [2, 0, 36, 3], [26, 51, 12, 2], [2, 42, 11, 2], [22, 42, 16, 2],
       [26, 30, 8, 9], [2, 30, 17, 2], [30, 12, 8, 2],
-      [32, 3, 3, 5],
+      [32, 3, 3, 5], [2, 36, 6, 2],
     ],
     carve: [[0, 56, 2, 4]],
     platforms: [
       [9, 57, 6], [17, 54, 6], [18, 48, 4], [14, 45, 5], [34, 39, 4], [34, 36, 4], [34, 33, 4],
       [12, 18, 6], [21, 15, 6],
     ],
+    // Se ve al huir de la ciudad. Se abre cuatro fábricas después.
+    marks: [{ id: 'mark.shaft', column: 7, floor: 42 }],
+    pickups: [{ kind: 'core', id: 'core.shaft', x: 4, y: 42 }],
     props: [
       { frame: 'prop/pillar', x: 7, y: 60, alpha: 0.5 }, { frame: 'prop/pillar', x: 33, y: 60, alpha: 0.5 },
       { frame: 'prop/mural/truth', x: 15, y: 39, alpha: 0.7 }, { frame: 'prop/ladder', x: 36.5, y: 9 }, { frame: 'prop/ladder', x: 36.5, y: 12 },

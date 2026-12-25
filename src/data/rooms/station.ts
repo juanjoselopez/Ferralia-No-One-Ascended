@@ -43,16 +43,20 @@ export const STATION_ROOMS: RoomDef[] = [
       {
         id: 'tula', x: 47.5, y: 19, talk: 'C1-tula-1', again: 'C1-tula-2', requires: 'C1-camp',
         after: [{ when: ['C1-tula-clock'], talk: 'C1-tula-3' }, { when: ['C1-tula-1', 'item.clock'], talk: 'C1-tula-clock', once: true }, { when: ['C1-plaza-lia', 'item.filter'], talk: 'C1-tula-water', once: true },
-          { when: ['C2-01'], talk: 'C2-tula-mirror-1', once: true }, { when: ['C2-tula-mirror-1', 'item.mirror'], talk: 'C2-tula-mirror-2', once: true }, { when: ['C2-tula-mirror-2'], talk: 'C2-tula-mirror-3' }, { when: ['C3-11'], talk: 'C3-tula' }],
+          { when: ['C2-01'], talk: 'C2-tula-mirror-1', once: true }, { when: ['C2-tula-mirror-1', 'item.mirror'], talk: 'C2-tula-mirror-2', once: true }, { when: ['C2-tula-mirror-2'], talk: 'C2-tula-mirror-3' }, { when: ['C3-11'], talk: 'C3-tula' }, { when: ['C6-count-3'], talk: 'C6-tula' }],
       },
       {
         id: 'moss', x: 27, y: 19, talk: 'C1-moss', again: 'C1-moss-2',
-        after: [{ when: ['C1-moss', 'kill.blob.8'], talk: 'C1-moss-done', once: true }, { when: ['C1-moss-done'], talk: 'C1-moss-3' }, { when: ['C3-11'], talk: 'C3-moss-1', once: true }, { when: ['C3-moss-2'], talk: 'C3-moss-3' }],
+        after: [{ when: ['C1-moss', 'kill.blob.8'], talk: 'C1-moss-done', once: true }, { when: ['C1-moss-done'], talk: 'C1-moss-3' }, { when: ['C3-11'], talk: 'C3-moss-1', once: true }, { when: ['C3-moss-2'], talk: 'C3-moss-3' }, { when: ['C6-count-3'], talk: 'C6-moss' }],
+      },
+      {
+        id: 'grit', x: 38, y: 19, talk: 'C6-grit-4', requires: 'C6-count-3', faceLeft: true,
+        after: [{ when: ['C6-count-3'], talk: 'C6-grit-1', once: true }, { when: ['count.telltale.5', 'C6-grit-1'], talk: 'C6-grit-3', once: true }, { when: ['C6-grit-1'], talk: 'C6-grit-2' }, { when: ['C6-grit-3'], talk: 'C6-grit-4' }],
       },
     ],
     beacon: { x: 11, y: 19, spawn: 'beacon' },
-    exits: [{ rect: [71, 15, 1, 4], to: 'u_lock', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_sump', spawn: 'right' }],
-    spawns: { right: [68.5, 19], left: [3, 19], beacon: [11, 19] },
+    exits: [{ rect: [71, 15, 1, 4], to: 'u_lock', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_sump', spawn: 'right' }, { rect: [43, 16, 2, 3], to: 'j_crack', spawn: 'door', door: true, requires: 'C6-02' }],
+    spawns: { right: [68.5, 19], left: [3, 19], beacon: [11, 19], hole: [44, 19] },
   },
   {
     // Estación de reparto: el nivel del agua baja marca a marca, igual que en los informes de Miri.
@@ -102,10 +106,12 @@ export const STATION_ROOMS: RoomDef[] = [
   {
     // Capilla: sin enemigos. La puerta por la que «ascendieron» lleva un solo piso más arriba.
     ...MAKER, id: 'u_shrine', name: 'room.u_shrine', width: 58, height: 23, map: [16, 4, 1.5, 1],
-    solids: [[0, 19, 58, 4], [0, 0, 58, 5], [0, 5, 1, 14], [57, 5, 1, 14], [22, 17, 16, 2], [45, 5, 1, 5], [52, 5, 1, 5], [49, 9, 3, 1]],
+    solids: [[0, 19, 58, 4], [0, 0, 58, 5], [0, 5, 1, 14], [57, 5, 1, 14], [22, 17, 16, 2], [45, 5, 1, 5], [52, 5, 1, 5], [49, 9, 3, 1], [1, 10, 14, 1], [10, 5, 1, 1]],
     lids: [{ id: 'lid.shrine', strip: [46, 9, 3] }],
-    platforms: [[45, 14, 5]],
-    pickups: [{ kind: 'core', id: 'core.shrine', x: 50.5, y: 9 }],
+    platforms: [[45, 14, 5], [17, 14, 4]],
+    chimes: [[20, 5], [40, 5]],
+    choirs: [{ id: 'choir.shrine', column: 10, floor: 10, notes: [0, 1] }],
+    pickups: [{ kind: 'core', id: 'core.shrine', x: 50.5, y: 9 }, { kind: 'gear', id: 'gear.shrine', x: 4, y: 10 }],
     carve: [[0, 15, 1, 4], [57, 15, 1, 4]],
     props: [...back('pillar', 19, 50, 44, 16), ...row('elevator', 17, 30), ...row('altar', 17, 25.6), ...row('bench', 19, 42, 19), ...row('mural/myth', 16.6, 46)],
     lanterns: [[18, 42, 8, 9]],

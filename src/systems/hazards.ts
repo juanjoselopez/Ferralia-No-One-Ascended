@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { GALE, GRAVITY } from '../config/physics';
+import { GALE, GRAVITY, NOISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { overlaps, type Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -62,6 +62,12 @@ export class Hazards {
   /** Gota pesada que cae en arco. */
   glob(x: number, y: number, tx: number, ty: number): void {
     this.list.push(this.arc('fx/drop/0', x, y, tx, ty, 0.85, () => undefined, false));
+  }
+
+  /** Piedra lanzada en arco. */
+  stone(x: number, y: number, tx: number, ty: number): void {
+    const stone = this.arc('fx/pebble/0', x, y, tx, ty, 0.82, () => audio.sfx('rubble'), false);
+    this.list.push(stone);
   }
 
   /** Medidor que lanza Rattigan: gira en arco y se rompe al caer. */
@@ -144,6 +150,7 @@ export class Hazards {
     this.game.fx.boom(x, y, radius / 24);
     this.game.fx.shake(4, 140);
     audio.sfx('boom');
+    this.game.noise.emit({ x, y, power: NOISE.blast });
     const box = around(x, y, radius * 0.75);
     if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, x);
     if (this.game.miri && overlaps(box, this.game.miri.hitbox())) this.game.miri.hurt();

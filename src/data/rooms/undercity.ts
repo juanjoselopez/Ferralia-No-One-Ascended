@@ -21,7 +21,7 @@ const ARENA = {
 export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' },
   { when: ['C2-inn'], talk: 'C2-pip-bread-1', once: true }, { when: ['C2-bread-3'], talk: 'C2-pip-bread-4', once: true },
   { when: ['C3-01'], talk: 'C3-pip-1', once: true }, { when: ['C3-ramona-nela'], talk: 'C3-pip-2', once: true }, { when: ['C4-end', 'C4-pico-1'], talk: 'C4-pip', once: true },
-  { when: ['C5-nela'], talk: 'C5-pip-1', once: true }];
+  { when: ['C5-nela'], talk: 'C5-pip-1', once: true }, { when: ['C6-vera-nela'], talk: 'C6-pip-1', once: true }];
 
 const pipes = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/v', x, y, alpha: 0.7 }));
 const mains = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/h', x, y, alpha: 0.8 }));
@@ -71,7 +71,8 @@ const TUNNELS: RoomDef[] = [
   {
     // Encrucijada: guarda, descansa y deja ver caminos que aún no se pueden tomar.
     ...BASE, id: 'u_junction', name: 'room.u_junction', width: 60, height: 36, map: [29.5, 5, 2.5, 1],
-    solids: [[0, 29, 60, 7], [0, 0, 60, 5], [0, 0, 2, 36], [58, 0, 2, 36], [2, 15, 11, 2], [47, 21, 11, 2], [47, 5, 1, 12]],
+    solids: [[0, 29, 60, 7], [0, 0, 60, 5], [0, 0, 2, 36], [58, 0, 2, 36], [2, 15, 11, 2], [2, 21, 14, 1], [47, 21, 11, 2], [47, 5, 1, 12]],
+    hardrocks: [{ id: 'hard.junction', column: 11, floor: 21 }],
     seals: [{ id: 'junction.root', column: 47, floor: 21 }],
     carve: [[0, 25, 2, 4], [58, 25, 2, 4], [40, 29, 8, 7]],
     liquids: [[40, 29, 8, 7]],
@@ -82,7 +83,7 @@ const TUNNELS: RoomDef[] = [
       { frame: 'prop/plank', x: 38, y: 29 }, { frame: 'prop/barrel', x: 56, y: 29 }, { frame: 'prop/crate', x: 12, y: 29 }, { frame: 'prop/heap/2', x: 6, y: 29 },
     ],
     enemies: [['blob', 24, 29], ['collector', 12, 29], ['crawler', 32, 7.6]],
-    pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }, { kind: 'core', id: 'core.junction', x: 54, y: 21 }],
+    pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }, { kind: 'core', id: 'core.junction', x: 54, y: 21 }, { kind: 'core', id: 'core.branch', x: 4.5, y: 21 }],
     examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood' }],
     beacon: { x: 53.5, y: 29, spawn: 'beacon' },
     hints: [{ x: 14, range: 6, text: 'hint.collector' }],
@@ -147,14 +148,15 @@ const TUNNELS: RoomDef[] = [
     // Conducto vertical: enseña el Agarre y une el Subsuelo con la plaza y la Linterna.
     ...BASE, id: 'u_climb', name: 'room.u_climb', width: 30, height: 60, map: [9, 4, 1.5, 2],
     solids: [[0, 0, 8, 60], [22, 0, 8, 60], [0, 56, 30, 4], [0, 0, 30, 5], [13, 40, 3, 12], [15, 9, 7, 2], [12, 18, 2, 12]],
-    carve: [[22, 52, 8, 4], [0, 36, 8, 4]],
-    platforms: [[8, 40, 5]],
+    carve: [[22, 52, 8, 4], [0, 36, 8, 4], [1, 20, 7, 4]],
+    platforms: [[8, 40, 5], [8, 24, 3]],
+    marks: [{ id: 'mark.climb', column: 7, floor: 24 }],
     props: [
       ...pipes([10, 34], [20, 48], [20, 28]), { frame: 'prop/ladder', x: 19, y: 9 }, { frame: 'prop/ladder', x: 19, y: 7 }, { frame: 'prop/valve', x: 18, y: 54 },
       { frame: 'prop/lantern/on', x: 5, y: 39 }, { frame: 'prop/barrel', x: 20.5, y: 56 },
     ],
     enemies: [['crawler', 18, 13.4]],
-    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }],
+    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }],
     hints: [{ x: 14, range: 7, text: 'hint.grip' }],
     exits: [
       { rect: [29, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },
@@ -174,10 +176,10 @@ const TUNNELS: RoomDef[] = [
     ],
     lanterns: [[1, 24, 10, 6], [40, 70, 9, 8]],
     npcs: [
-      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }, { when: ['C3-marks'], talk: 'C3-barnaby', once: true }, { when: ['C4-end'], talk: 'C4-barnaby', once: true }, { when: ['C5-06'], talk: 'C5-barnaby-1', once: true }, { when: ['kill.lamper.6', 'C5-barnaby-1'], talk: 'C5-barnaby-3', once: true }, { when: ['C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C5-barnaby-1'], talk: 'C5-barnaby-2' }, { when: ['C5-barnaby-3', 'C4-barnaby'], talk: 'C4-barnaby-1' }], faceLeft: true, requires: 'C1-06' },
+      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }, { when: ['C3-marks'], talk: 'C3-barnaby', once: true }, { when: ['C4-end'], talk: 'C4-barnaby', once: true }, { when: ['C5-06'], talk: 'C5-barnaby-1', once: true }, { when: ['kill.lamper.6', 'C5-barnaby-1'], talk: 'C5-barnaby-3', once: true }, { when: ['C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C5-barnaby-1'], talk: 'C5-barnaby-2' }, { when: ['C5-barnaby-3', 'C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C6-13'], talk: 'C6-barnaby', once: true }], faceLeft: true, requires: 'C1-06' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06', until: 'C2-north-go' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }, { when: ['C2-15', 'count.report.3'], talk: 'C2-numbers', once: true }, { when: ['C2-05'], talk: 'C2-hum', once: true }], requires: 'mirrors.done', until: 'C3-05' },
-      { id: 'miri', x: 47.5, y: 19, talk: 'C4-cards-1', after: MIRI_LETTERS, requires: 'C4-end', away: ['C5-01', 'C5-10'] },
+      { id: 'miri', x: 47.5, y: 19, talk: 'C4-cards-1', after: MIRI_LETTERS, requires: 'C4-end', away: [['C5-01', 'C5-10'], ['C6-01', 'C6-12']] },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06' },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },

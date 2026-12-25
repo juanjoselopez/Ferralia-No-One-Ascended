@@ -415,4 +415,77 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . . . h . . . | k . . . . . s .') },
     ],
   },
+  // El Tajo: una tonada de cuerda pulsada, con muchos silencios. Nadie quiere tocar fuerte.
+  quarry: {
+    stepS: 0.24,
+    tracks: [
+      { wave: 'triangle', gain: 0.24, length: 0.5, notes: seq(`
+        D3 . . A3 . . D4 . | C3 . . G3 . . C4 . | A#2 . . F3 . . A#3 . | A2 . . E3 . . C#4 . |
+        D3 . . A3 . . F4 . | C3 . . G3 . . E4 . | G2 . . D3 . . A#3 . | A2 . . E3 . . . .`) },
+      { wave: 'sine', gain: 0.12, length: 0.9, attack: 0.02, notes: seq(`
+        . . F5 . E5 . D5 . | . . . . . . . . | D5 . C5 . . . A4 . | . . . . . . . . |
+        . . A5 . G5 . F5 . | E5 . . . . . . . | D5 . A#4 . . . D5 . | C#5 . . . . . . .`) },
+      { wave: 'drum', gain: 0.1, length: 0.1, notes: seq('k . . . . . h . | . . . . h . . .') },
+    ],
+  },
+  // Susurro: una caja de música envuelta en tela.
+  felt: {
+    stepS: 0.26,
+    tracks: [
+      { wave: 'sine', gain: 0.17, length: 0.9, attack: 0.015, notes: seq(`
+        F4 . A4 . C5 . | A4 . . . G4 . | E4 . G4 . C5 . | G4 . . . . . |
+        D4 . F4 . A4 . | F4 . . . E4 . | C4 . E4 . G4 . | F4 . . . . . `) },
+      { wave: 'triangle', gain: 0.14, length: 1.4, attack: 0.05, notes: seq(`
+        F2 . . . . . | D3 . . . . . | C3 . . . . . | E3 . . . . . |
+        D3 . . . . . | A#2 . . . . . | C3 . . . . . | F2 . . . . . `) },
+    ],
+  },
+  // Galerías mudas: madera que cruje y un pulso muy bajo.
+  shaft: {
+    stepS: 0.32,
+    tracks: [
+      { wave: 'triangle', gain: 0.26, length: 1, notes: seq(`
+        G2 . . . . . D2 . | G2 . . . . . . . | D#2 . . . . . A#1 . | D2 . . . . . . .`) },
+      { wave: 'sine', gain: 0.09, length: 1.8, attack: 0.05, notes: seq(`
+        . . . D5 . . . . | . . A#4 . . . . . | . . . G4 . . . . | . . . . F#4 . . . |
+        . . . . . . . . | . . . D5 . D#5 . . | . . . . . A#4 . . | . . . . . . . .`) },
+      { wave: 'drum', gain: 0.12, length: 0.08, notes: seq('. . . . . . . h | . . . h . . . .') },
+    ],
+  },
+  // La Geoda: las cinco notas de los cristales, que casi nunca se repiten en el mismo orden.
+  geode: {
+    stepS: 0.36,
+    tracks: [
+      { wave: 'sine', gain: 0.13, length: 2.2, attack: 0.01, notes: seq(`
+        C5 . . G5 . . . | . F5 . . . D5 . | . . A5 . . . . | G5 . . . C5 . . |
+        . D5 . . . . F5 | . . . . G5 . . | A5 . . . . . . | . . C5 . . . .`) },
+      { wave: 'triangle', gain: 0.08, length: 4.6, attack: 1.4, notes: seq(`
+        F3+C4 . . . . . . | . . . . . . . | D3+A3 . . . . . . | . . . . . . . |
+        A#2+F3 . . . . . . | . . . . . . . | C3+G3 . . . . . . | . . . . . . .`) },
+    ],
+  },
+  // Oído Nueve: tres golpes, pausa, tres golpes. Alguien contesta más bajo.
+  listen: {
+    stepS: 0.3,
+    tracks: [
+      { wave: 'sine', gain: 0.24, length: 0.16, notes: seq(`
+        G2 G2 G2 . . . . . | G2 G2 G2 . . . . . | . . . . . . . . | . . . . . . . . `) },
+      { wave: 'sine', gain: 0.1, length: 0.16, notes: seq(`
+        . . . . . . . . | . . . . . . . . | D2 D2 D2 . . . . . | D2 D2 D2 . . . . .`) },
+      { wave: 'triangle', gain: 0.05, length: 7, attack: 2.4, notes: seq(`
+        A#3+D4 . . . . . . . | . . . . . . . . . . . . . . . . | A3+D4 . . . . . . . | . . . . . . . . . . . . . . . .`) },
+    ],
+  },
+  // La Veta: la máquina marca el compás.
+  vein: {
+    stepS: 0.16,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.055, length: 0.26, notes: seq(`
+        D2 . D2 . D3 . D2 . | D2 . D2 . C3 . A2 . | A#1 . A#1 . A#2 . A#1 . | C2 . C2 . E2 . G2 .`) },
+      { wave: 'triangle', gain: 0.2, length: 0.4, notes: seq(`
+        . . A4 . . G4 . F4 | . . . . E4 . . . | . . F4 . . D4 . F4 | . . E4 . . . C4 . |
+        . . A4 . . A#4 . A4 | . . G4 . . . . . | . . F4 . . E4 . D4 | . . . . C#4 . . .`) },
+      { wave: 'drum', gain: 0.3, length: 0.11, notes: seq('k . . h s . . . | k . k . s . . h') },
+    ],
+  },
 };

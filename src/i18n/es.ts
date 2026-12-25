@@ -21,7 +21,11 @@ import { links } from './links';
 import { refinery } from './refinery';
 import { river } from './river';
 import { tide } from './tide';
+import { hush } from './hush';
+import { quarry } from './quarry';
+import { vein } from './vein';
 import { waste } from './waste';
+import { whisper } from './whisper';
 export const es = {
   ...chapter1.es,
   ...dev.es,
@@ -43,13 +47,17 @@ export const es = {
   ...nightshift.es,
   ...absent.es,
   ...candle.es,
+  ...quarry.es,
+  ...hush.es,
+  ...vein.es,
+  ...whisper.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Ecos de los Hacedores',
   'title.continue': 'Continuar',
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo a capítulo 5 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 6 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',

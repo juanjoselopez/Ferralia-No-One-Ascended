@@ -11,9 +11,12 @@ import { PROLOGUE } from './prologue';
 import { RIVER } from './river';
 import { SAWMILL } from './sawmill';
 import { UNDERCITY } from './undercity';
+import { HUSH_TALK } from './hush';
+import { VEIN } from './vein';
 import { WASTE } from './waste';
+import { WHISPER } from './whisper';
 import type { Step } from './types';
 
 export type { Choice, Line, Speaker } from './types';
 
-export const DIALOGUES: Record<string, Step[]> = { ...PROLOGUE, ...CHAPTER_1, ...UNDERCITY, ...GLASS, ...WASTE, ...CRISOL, ...LINKS, ...RIVER, ...DAM, ...SAWMILL, ...GROVE, ...NIGHTSHIFT, ...ABSENT, ...CANDLE };
+export const DIALOGUES: Record<string, Step[]> = { ...PROLOGUE, ...CHAPTER_1, ...UNDERCITY, ...GLASS, ...WASTE, ...CRISOL, ...LINKS, ...RIVER, ...DAM, ...SAWMILL, ...GROVE, ...NIGHTSHIFT, ...ABSENT, ...CANDLE, ...HUSH_TALK, ...VEIN, ...WHISPER };

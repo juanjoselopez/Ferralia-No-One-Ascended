@@ -13,8 +13,10 @@ import { Stagnant } from '../entities/bosses/stagnant';
 import { Weaver } from '../entities/bosses/weaver';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { breach } from './cut';
 import type { Gate } from './devices';
 import { returnToPins, riverArrives } from './epilogue';
+import { nameSign } from './headcount';
 import type { Story } from './index';
 import { lightLeftOn, nightPlan } from './nightshift';
 import { jarSprout } from './manor';
@@ -165,7 +167,7 @@ const climb: Story = (game) => {
 /** Llegada al refugio: Miri se queda y Rook gana libertad para explorar solo con Eco. */
 const lantern: Story = (game) => {
   game.fx.motes(0xffe0a0, true, 5);
-  if (readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || state.has('C1-06')) return;
+  if (readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || breach(game) || nameSign(game) || state.has('C1-06')) return;
   game.locked = true;
   const barnaby = game.things.addPerson('barnaby', 57, 19);
   game.when(62, () => void arrive());

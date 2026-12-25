@@ -15,6 +15,14 @@ function rightLabel(scene: Phaser.Scene, x: number, y: number, text: string): Ph
   return key.setX(x - Math.round(key.width));
 }
 
+/** Los íconos de los capítulos nuevos son más grandes: en la lista, todos ocupan lo mismo. */
+const ICON_PX = 18;
+
+const fitted = (image: Phaser.GameObjects.Image, scale: number): Phaser.GameObjects.Image => {
+  const size = Math.max(image.width, image.height);
+  return image.setScale(size > ICON_PX ? Math.min(scale, (ICON_PX * scale) / size) : scale);
+};
+
 export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: number): Phaser.GameObjects.GameObject[] {
   const chosen = entries[index];
   if (!chosen) return [centered(scene, VIEW_W / 2, 160, t('notebook.empty'), COLOR.grey)];
@@ -26,7 +34,7 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     const active = first + i === index;
     if (active) g.fillStyle(0x4a3560).fillRect(LIST.x - 4, y, LIST.w + 8, LIST.row - 1);
     return [
-      scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame).setAlpha(entry.dim ? 0.55 : 1),
+      fitted(scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame), 1).setAlpha(entry.dim ? 0.55 : 1),
       ...(entry.marked ? [scene.add.image(LIST.x + LIST.w - 8, y + 10, ATLAS, entry.marked)] : []),
       ...(entry.keys ? [rightLabel(scene, LIST.x + LIST.w, y, entry.keys)] : []),
       label(scene, LIST.x + 24, y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
@@ -39,7 +47,7 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
   }
   return [
     g, ...rows,
-    scene.add.image(DETAIL.x + 16, DETAIL.y + 18, ATLAS, chosen.frame).setScale(2),
+    fitted(scene.add.image(DETAIL.x + 16, DETAIL.y + 18, ATLAS, chosen.frame), 2),
     label(scene, DETAIL.x + 42, DETAIL.y - 2, chosen.title.trim(), COLOR.gold),
     label(scene, DETAIL.x + 42, DETAIL.y + 18, chosen.heading, COLOR.teal),
     label(scene, DETAIL.x, DETAIL.y + 52, wrap(scene, chosen.body, DETAIL.w)),

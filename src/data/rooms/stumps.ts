@@ -16,7 +16,7 @@ const PEOPLE: NpcDef[] = [
   { id: 'tilo', x: 41, y: 22, talk: 'C4-tilo-1', again: 'C4-tilo-2', after: [{ when: ['count.helmet.3', 'C4-tilo-1'], talk: 'C4-tilo-3', once: true }, { when: ['mill.fallen'], talk: 'C4-tilo-4' }], requires: 'C4-nudo' },
   { id: 'rufina', x: 58, y: 22, talk: 'C4-rufina-1', again: 'C4-rufina-2', after: [{ when: ['kill.saw.8', 'C4-rufina-1'], talk: 'C4-rufina-3', once: true }, { when: ['mill.fallen'], talk: 'C4-rufina-4' }], requires: 'C4-nudo', faceLeft: true },
   { id: 'yema', x: 70, y: 22, talk: 'C4-yema-1', again: 'C4-yema-2', after: [{ when: ['count.seed.4', 'C4-yema-1'], talk: 'C4-yema-3', once: true }, { when: ['C4-yema-3', 'C4-after'], talk: 'C4-yema-4' }] },
-  { id: 'pico', x: 85, y: 22, talk: 'C4-pico-1', again: 'C4-pico-2', after: [{ when: ['item.tone', 'C4-pico-1'], talk: 'C4-pico-3', once: true }, { when: ['C4-pico-3'], talk: 'C4-pico-4' }], faceLeft: true },
+  { id: 'pico', x: 85, y: 22, talk: 'C4-pico-1', again: 'C4-pico-2', after: [{ when: ['item.tone', 'C4-pico-1'], talk: 'C4-pico-3', once: true }, { when: ['C4-pico-3'], talk: 'C4-pico-4' }, { when: ['C4-pico-3', 'C6-04'], talk: 'C6-pico-1', once: true }, { when: ['C6-pico-1'], talk: 'C6-pico-2' }, { when: ['C6-pico-1', 'item.shard'], talk: 'C6-pico-3', once: true }, { when: ['C6-pico-3'], talk: 'C4-pico-4' }], faceLeft: true },
   { id: 'hackett', x: 96, y: 22, talk: 'C4-hackett-1', after: [{ when: ['C4-hackett-1'], talk: 'C4-hackett-2' }], requires: 'mill.fallen', faceLeft: true },
 ];
 

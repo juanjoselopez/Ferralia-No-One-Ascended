@@ -1,7 +1,7 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { BOOTS, HOOK, RECALL, ROOK, WRENCH } from '../config/physics';
+import { BOOTS, HOOK, NOISE, RECALL, ROOK, WRENCH } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
@@ -27,6 +27,8 @@ export class Player extends Actor {
   frozen = false;
   /** Último lugar firme, para volver tras caer a un pozo. */
   readonly safe = { x: 0, y: 0 };
+  /** Desde qué altura viene cayendo. */
+  private peak = 0;
   /** Lo usa quien lleva algo que se puede derramar. */
   onHurt?: () => void;
 
@@ -289,6 +291,7 @@ export class Player extends Actor {
     this.aerial.reset();
     this.snare = 0;
     this.dashTime = ROOK.dashMs;
+    this.game.noise.make(this.x, this.y - 16, NOISE.dash);
     this.dashCooldown = ROOK.dashCooldownMs;
     this.airDashUsed = !this.grounded;
     this.wrench.cancel();
@@ -333,7 +336,10 @@ export class Player extends Actor {
     if (this.grounded && !this.wasGrounded) {
       this.game.fx.puff(this.x, this.y - 2, 0.5);
       audio.sfx('land');
+      if (this.y - this.peak > NOISE.fallPx && !this.frozen) this.game.noise.make(this.x, this.y, NOISE.land);
     }
+    // Planear o ir despacio no cuenta como caída.
+    this.peak = this.grounded || this.gliding || this.body.velocity.y < 60 ? this.y : Math.min(this.peak, this.y);
     this.wasGrounded = this.grounded;
     // Al borde de las púas no: volver ahí con la dirección apretada sería caer otra vez.
     const thorny = [-SAFE_GAP_PX, 0, SAFE_GAP_PX].some((dx) => this.game.room.isSpike(this.x + dx, this.y - 4));

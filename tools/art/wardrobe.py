@@ -3,13 +3,14 @@ Vestuario del acabado nuevo: colores, ropa y cola de cada personaje, iguales a l
 
 Solo dice en qué cambia cada uno respecto de `people.LOOKS`, que sigue siendo el acabado clásico.
 """
+import heads_quarry
 import heads_refinery
 import heads_river
 import heads_road
 import heads_town
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS}
 
 NEW = {
     # Cogsend
@@ -64,6 +65,12 @@ NEW = {
     "tita": dict(fur="#E8B4B8", belly="#FBE6E4", coat="#4E8A9A", eye="#5A4A8A", scarf="", grow=.78, tail="long", bulk=0, wear=(("knit", "#E8C050"),)),
     "mabel": dict(fur="#B09478", belly="#E4D2B8", coat="#D8882E", hat="#F0E8DC", eye="#5A8A7A", trim="", tail="long", tail_color="#8A7A68", bulk=1.6, wear=(("stripes", "#F4EEC8"), ("lapel", "#F0E8DC"))),
     "varga": dict(fur="#2E2A38", belly="#8A7E90", coat="#5A2E48", eye="#C8B040", trim="", tail="fluffy", tail_color="#F2EEE6", wear=(("cravat", "#D8B04A"), ("lapel", "#E8E0EC"))),
+    # Veta Hueca
+    "grit": dict(fur="#7E7880", belly="#F0ECE4", coat="#5C6248", hat="#8A4A3E", eye="#8E9CAC", trim="", tail="puff", bulk=2, wear=(("scarf", "#A89468"), ("brooch", "#D8B04A"))),
+    "basalto": dict(fur="#8C8C98", belly="#B8B4BC", coat="#6E3242", hat="#E8B43A", eye="#5A6A7A", trim="", bulk=3.4, wear=(("stripes", "#F0E0A8"), ("buttons", "#D8B04A"))),
+    "vera": dict(fur="#5E4640", belly="#A88468", coat="#54405A", eye="#C8783A", scarf="", tail="none", neck=1, wear=(("poncho", "#54405A"), ("shawl", "#D0A448"))),
+    "timo": dict(fur="#9A949C", belly="#F4F0EC", coat="#4A7E7A", eye="#F0A030", scarf="", grow=.78, tail="ringed", tail_color="#E8E4E4", bulk=0, wear=(("knit", "#D88A4A"),)),
+    "rocco": dict(fur="#8A6E58", belly="#C8AC90", coat="#7A7E54", hat="#6E6488", eye="#5A4030", grow=.96, bulk=3, tail="none", wear=(("braces", "#5A4636"), ("scarf", "#8E5A58"))),
 }
 
 

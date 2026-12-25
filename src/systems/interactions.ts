@@ -70,7 +70,7 @@ export class Interactions {
 
   /** Elige qué se dice según lo ya ocurrido y lo registra: las misiones dependen de ello. */
   private async converse({ talk, after = [], again }: Pick<NpcDef, 'talk' | 'after' | 'again'>): Promise<void> {
-    const ready = after.filter(({ when }) => when.every((fact) => state.done(fact)));
+    const ready = after.filter(({ when, unless }) => !(unless && state.has(unless)) && when.every((fact) => state.done(fact)));
     const later = ready.find((entry) => entry.once && !state.has(entry.talk)) ?? ready.filter((entry) => !entry.once).pop();
     const id = later?.talk ?? (again && state.has(talk) ? again : talk);
     await this.game.talk(id);

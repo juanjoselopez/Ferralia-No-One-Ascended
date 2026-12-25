@@ -119,7 +119,7 @@ export const TAR_ROOMS: RoomDef[] = [
     platforms: [[18, 34, 5], [16, 26, 5], [30, 29, 6], [18, 18, 5], [22, 12, 6]],
     props: [...row('door', 38, 6), ...row('curtain', 34, 14, 30), ...row('curtain', 19, 34), ...row('curtain', 11, 8), ...row('bunk', 30, 5), ...row('table', 38, 36), ...row('bunk', 22, 38), ...row('shorelamp', 14, 13), ...row('crate', 8, 41)],
     lanterns: [[1, 22, 23, 4], [22, 42, 14, 5]],
-    pickups: [{ kind: 'gear', id: 'gear.homes', x: 37, y: 8 }, { kind: 'item', id: 'crumb.2', x: 9, y: 30 }, { kind: 'item', id: 'crumb.3', x: 40, y: 22 }],
+    pickups: [{ kind: 'gear', id: 'gear.candil', x: 37, y: 8 }, { kind: 'item', id: 'crumb.2', x: 9, y: 30 }, { kind: 'item', id: 'crumb.3', x: 40, y: 22 }],
     examine: [{ x: 36, y: 38, talk: 'C5-table' }],
     exits: [{ rect: [5, 35, 2, 3], to: 'e_pier', spawn: 'homes', door: true }],
     spawns: { bottom: [6, 38] },

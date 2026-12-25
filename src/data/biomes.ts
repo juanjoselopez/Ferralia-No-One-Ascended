@@ -8,12 +8,16 @@ import type { TextKey } from '../i18n';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
+import { GEODE_ROOMS } from './rooms/geode';
 import { GLASS_ROOMS } from './rooms/glass';
 import { KILN_ROOMS, MANOR_ROOMS } from './rooms/kilns';
 import { MIRROR_ROOMS } from './rooms/mirrors';
+import { NINE_ROOMS } from './rooms/nine';
+import { HUSH_ROOMS, PIT_EDGE_ROOMS } from './rooms/quarry';
 import { RIVER_ROOMS } from './rooms/riverbed';
 import { RUIN_ROOMS } from './rooms/ruins';
 import { SALVIA_ROOMS } from './rooms/salvia';
+import { SHAFT_ROOMS } from './rooms/shafts';
 import { CREST_ROOMS, SLUICE_ROOMS } from './rooms/sluice';
 import { MILL_ROOMS } from './rooms/sawmill';
 import { KNOT_ROOMS, STUMP_ROOMS } from './rooms/stumps';
@@ -21,6 +25,7 @@ import { TOWER_ROOMS } from './rooms/tower';
 import { TANK_ROOMS } from './rooms/tanks';
 import { TAR_ROOMS } from './rooms/tar';
 import { FLARE_ROOMS, PIT_ROOMS } from './rooms/pit';
+import { VEIN_ROOMS } from './rooms/vein';
 import { WARD_ROOMS } from './rooms/ward';
 import { TOWN_ROOMS } from './rooms/town';
 import { TRENCH_ROOMS } from './rooms/trench';
@@ -67,6 +72,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'ward', name: 'biome.ward', color: 0x3a5850, rooms: WARD_ROOMS, sheet: 'ward' },
   { id: 'flares', name: 'biome.flares', color: 0xa84a30, rooms: FLARE_ROOMS, sheet: 'pit' },
   { id: 'pit', name: 'biome.pit', color: 0x6a5048, rooms: PIT_ROOMS, sheet: 'pit' },
+  { id: 'quarry', name: 'biome.quarry', color: 0xa88a5a, rooms: PIT_EDGE_ROOMS, sheet: 'quarry' },
+  { id: 'hush', name: 'biome.hush', color: 0x5e8a80, rooms: HUSH_ROOMS, sheet: 'quarry' },
+  { id: 'shafts', name: 'biome.shafts', color: 0x6a5444, rooms: SHAFT_ROOMS, sheet: 'quarry' },
+  { id: 'geode', name: 'biome.geode', color: 0x5a4aa0, rooms: GEODE_ROOMS, sheet: 'geode' },
+  { id: 'nine', name: 'biome.nine', color: 0x5a7264, rooms: NINE_ROOMS, sheet: 'geode' },
+  { id: 'vein', name: 'biome.vein', color: 0x8a3a48, rooms: VEIN_ROOMS, sheet: 'vein' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

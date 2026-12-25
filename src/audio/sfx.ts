@@ -157,6 +157,59 @@ const SOUNDS = {
   ],
   jet: [{ wave: 'noise', from: 300, to: 1100, time: 0.28, gain: 0.22 }],
   lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
+  /** Veta Hueca: casi todo son avisos, porque aquí sonar tiene consecuencias. */
+  rubble: [
+    { wave: 'noise', from: 700, to: 120, time: 0.32, gain: 0.7 },
+    { wave: 'noise', from: 1900, to: 500, time: 0.12, gain: 0.3, delay: 0.09 },
+  ],
+  crack: [
+    { wave: 'noise', from: 2800, to: 500, time: 0.08, gain: 0.6 },
+    { wave: 'triangle', from: 340, to: 120, time: 0.18, gain: 0.3 },
+  ],
+  quake: [
+    { wave: 'sine', from: 82, to: 34, time: 0.7, gain: 0.8 },
+    { wave: 'noise', from: 340, to: 70, time: 0.6, gain: 0.8 },
+  ],
+  wheel: [{ wave: 'triangle', from: 740, to: 690, time: 0.1, gain: 0.07 }],
+  squeak: [{ wave: 'square', from: 900, to: 1500, time: 0.09, gain: 0.1 }],
+  ping: [
+    { wave: 'sine', from: 1560, to: 1540, time: 0.34, gain: 0.2 },
+    { wave: 'sine', from: 780, to: 770, time: 0.2, gain: 0.12 },
+  ],
+  /** Cinco cristales, cinco notas. */
+  chime0: [{ wave: 'sine', from: 523, to: 522, time: 1.3, gain: 0.26 }, { wave: 'sine', from: 1569, to: 1566, time: 0.6, gain: 0.08 }],
+  chime1: [{ wave: 'sine', from: 587, to: 586, time: 1.3, gain: 0.26 }, { wave: 'sine', from: 1761, to: 1758, time: 0.6, gain: 0.08 }],
+  chime2: [{ wave: 'sine', from: 698, to: 697, time: 1.3, gain: 0.26 }, { wave: 'sine', from: 2094, to: 2091, time: 0.6, gain: 0.08 }],
+  chime3: [{ wave: 'sine', from: 784, to: 783, time: 1.3, gain: 0.26 }, { wave: 'sine', from: 2352, to: 2349, time: 0.6, gain: 0.08 }],
+  chime4: [{ wave: 'sine', from: 880, to: 879, time: 1.3, gain: 0.26 }, { wave: 'sine', from: 2640, to: 2637, time: 0.6, gain: 0.08 }],
+  horn: [
+    { wave: 'sawtooth', from: 174, to: 170, time: 0.5, gain: 0.14 },
+    { wave: 'triangle', from: 261, to: 257, time: 0.6, gain: 0.24 },
+  ],
+  tick: [{ wave: 'square', from: 1200, to: 1100, time: 0.03, gain: 0.12 }],
+  /** Golpe seco en una pared o una tubería. */
+  knock: [
+    { wave: 'sine', from: 190, to: 110, time: 0.13, gain: 0.6 },
+    { wave: 'noise', from: 800, to: 300, time: 0.05, gain: 0.25 },
+  ],
+  /** La zapadora avanzando dentro de la roca, y al salir de ella. */
+  dig: [
+    { wave: 'noise', from: 260, to: 140, time: 0.42, gain: 0.7 },
+    { wave: 'sawtooth', from: 58, to: 48, time: 0.42, gain: 0.3 },
+  ],
+  drillroar: [
+    { wave: 'sawtooth', from: 74, to: 190, time: 0.6, gain: 0.34 },
+    { wave: 'noise', from: 900, to: 300, time: 0.8, gain: 0.7 },
+  ],
+  /** La campana de Susurro. Suena una sola vez en todo el juego. */
+  bell: [
+    { wave: 'sine', from: 131, to: 130, time: 5.5, gain: 0.8 },
+    { wave: 'sine', from: 262, to: 261, time: 4.6, gain: 0.42 },
+    { wave: 'sine', from: 311, to: 310, time: 3.8, gain: 0.3 },
+    { wave: 'sine', from: 393, to: 392, time: 3, gain: 0.22 },
+    { wave: 'triangle', from: 786, to: 784, time: 1.8, gain: 0.12 },
+    { wave: 'noise', from: 2400, to: 400, time: 0.16, gain: 0.5 },
+  ],
 } satisfies Record<string, Layer[]>;
 
 export type SfxId = keyof typeof SOUNDS;

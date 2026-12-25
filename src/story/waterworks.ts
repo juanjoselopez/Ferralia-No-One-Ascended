@@ -20,7 +20,7 @@ export function buildWaterworks(game: GameScene): void {
 }
 
 /** Pieza maciza que solo se rompe con cierto golpe, una vez y para siempre. */
-function addBreakable(game: GameScene, id: string, blow: Blow, frame: string, spots: readonly (readonly [x: number, y: number])[], [w, h]: readonly [number, number]): void {
+export function addBreakable(game: GameScene, id: string, blow: Blow, frame: string, spots: readonly (readonly [x: number, y: number])[], [w, h]: readonly [number, number]): void {
   if (state.has(id)) return;
   const pieces = spots.map(([x, y]) => {
     const piece = game.physics.add.staticImage(x, y, ATLAS, frame).setOrigin(0).setDepth(DEPTH.tiles + 1).refreshBody();

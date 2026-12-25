@@ -34,9 +34,15 @@ THEMES = {
     "ward": ("#34484A", "#5A7674", "#A8C8BC", "#6A8480"),
     "burn": ("#3E2A2C", "#64403A", "#E07A3A", "#8A5A48"),
     "pit": ("#3C322E", "#5C4C42", "#B8987A", "#6A5E58"),
+    "quarry": ("#6E5C48", "#947E60", "#E2C68C", "#8A6A48"),
+    "felt": ("#4C5A56", "#72827A", "#D0A85A", "#7E5C4A"),
+    "shaft": ("#372E2C", "#544642", "#8E7456", "#7A5638"),
+    "geode": ("#382C5A", "#604E92", "#86E4DC", "#6A5C9C"),
+    "listen": ("#49524C", "#66726A", "#C0CCB0", "#6E7A70"),
+    "vein": ("#43202E", "#74324A", "#E8B24C", "#7C5058"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 
@@ -145,6 +151,52 @@ def fill_tile(theme, rng):
         if rng.random() < .3:
             a, b = rng.integers(2, 12), rng.integers(2, 11)
             px[a, b:b + 4] = mix(base, (216, 200, 160), .6)
+    elif theme == "quarry":   # Piedra cortada: bloques grandes con la marca de los barrenos.
+        px[15], px[:, 15] = dark, dark
+        px[0, :15] = mix(base, detail, .7)
+        for x in range(3, 15, 4):
+            if rng.random() < .6:
+                px[1:rng.integers(5, 12), x] = mix(base, dark, .55)
+        a, b = rng.integers(3, 13), rng.integers(1, 11)
+        px[a, b:b + 3] = mix(base, detail, .8)
+    elif theme == "felt":   # Fieltro acolchado, cosido en rombos.
+        for y in range(T):
+            for x in range(T):
+                if (x + y) % 16 == 0 or (x - y) % 16 == 0:
+                    px[y, x] = dark if (x + y * 2) % 3 else mix(base, detail, .9)
+        for _ in range(6):
+            px[rng.integers(0, 16), rng.integers(0, 16)] = mix(base, detail, .5)
+        if rng.random() < .3:
+            px[7:9, 7:9] = (208, 168, 90)
+    elif theme == "shaft":   # Tierra compacta con piedras y polvo.
+        for _ in range(4):
+            a, b, w = rng.integers(0, 13), rng.integers(0, 11), rng.integers(2, 6)
+            px[a:a + 2, b:b + w] = mix(base, detail, .75)
+            px[a + 2, b:b + w] = dark
+        for _ in range(5):
+            px[rng.integers(0, 16), rng.integers(0, 16)] = dark
+    elif theme == "geode":   # Facetas: cada plano toma la luz de otra manera.
+        x, y = int(rng.integers(4, 12)), int(rng.integers(4, 12))
+        for j in range(T):
+            for i in range(T):
+                side = (i > x) * 2 + (j > y)
+                px[j, i] = mix(base, detail, (.05, .4, .22, .6)[side] if abs(i - x) > abs(j - y) else (.3, .1, .5, .16)[side])
+        for k in range(T):
+            px[k, int(np.clip(x + (k - y) * .6, 0, 15))] = dark
+        if rng.random() < .35:
+            a, b = rng.integers(2, 13), rng.integers(2, 13)
+            px[a, b:b + 2] = (150, 236, 228)
+    elif theme == "vein":   # Roca roja atravesada por un filón.
+        for _ in range(3):
+            a, b, w = rng.integers(0, 13), rng.integers(0, 11), rng.integers(2, 6)
+            px[a:a + 2, b:b + w] = mix(base, detail, .6)
+            px[a + 2, b:b + w] = dark
+        if rng.random() < .16:
+            y = int(rng.integers(2, 13))
+            for x in range(T):
+                y = int(np.clip(y + rng.integers(-1, 2), 1, 14))
+                px[y, x] = mix(base, (232, 178, 76), .7)
+                px[y + 1, x] = dark
     elif theme == "manor":   # Paneles de madera barnizada.
         for x in (0, 5, 10):
             px[:, x] = dark

@@ -18,7 +18,11 @@ import { links } from './links';
 import { refinery } from './refinery';
 import { river } from './river';
 import { tide } from './tide';
+import { hush } from './hush';
+import { quarry } from './quarry';
+import { vein } from './vein';
 import { waste } from './waste';
+import { whisper } from './whisper';
 import type { TextKey } from './index';
 
 export const en: Record<TextKey, string> = {
@@ -42,13 +46,17 @@ export const en: Record<TextKey, string> = {
   ...nightshift.en,
   ...absent.en,
   ...candle.en,
+  ...quarry.en,
+  ...hush.en,
+  ...vein.en,
+  ...whisper.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 5 · test version',
+  'title.version': 'Prologue to Chapter 6 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

@@ -20,6 +20,8 @@ export interface Hit {
   charged?: boolean;
   /** Una explosión: abre corazas que nada más abre. */
   blast?: boolean;
+  /** Una piedra del techo o una losa. */
+  rubble?: boolean;
   /** Lanza al aire, como la Alzada. */
   launch?: boolean;
 }

@@ -29,6 +29,8 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'cell', group: 'fight', frame: 'item/cell/0', keys: { keyboard: 'C……', gamepad: 'B……', touch: 'C……' } },
   { ability: 'lance', group: 'fight', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
   { ability: 'mines', group: 'fight', frame: 'item/mines/0', keys: { keyboard: '▾C', gamepad: '▾B', touch: '▾C' } },
+  { ability: 'seismic', group: 'fight', frame: 'item/seismic/0', keys: { keyboard: '▾C…', gamepad: '▾B…', touch: '▾C…' } },
+  { ability: 'hammer', group: 'fight', frame: 'item/hammer/0', keys: same('▾X') },
   { ability: 'rise', group: 'fight', frame: 'item/rise/0', keys: same('▴X…') },
   { ability: 'disc', group: 'fight', frame: 'item/disc/0', keys: { keyboard: 'Shift C', gamepad: 'RB B', touch: '» C' } },
   { ability: 'counter', group: 'fight', frame: 'item/counter/0' },
@@ -36,6 +38,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'spark', group: 'eco', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
   { ability: 'recall', group: 'eco', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
   { ability: 'lamp', group: 'eco', frame: 'item/focus/0', keys: { keyboard: '▴V', gamepad: '▴LB', touch: '▴V' } },
+  { ability: 'chime', group: 'eco', frame: 'item/chime/0' },
   { ability: 'sound', group: 'eco', frame: 'item/sound/0' },
   { ability: 'ember', group: 'eco', frame: 'item/ember/0' },
   { ability: 'frost', group: 'eco', frame: 'item/frost/0' },
@@ -47,6 +50,7 @@ export const HINT_NEEDS: Partial<Record<TextKey, Ability>> = {
   'hint.roll': 'roll', 'hint.rise': 'rise', 'hint.frost': 'frost', 'hint.fall': 'frost', 'hint.hook': 'hook', 'hint.hook2': 'hook', 'hint.smoke': 'wind', 'hint.fan': 'wind', 'hint.hanger': 'wind',
   'hint.recall': 'recall', 'hint.grip': 'grip', 'hint.draft': 'mantle', 'hint.charge': 'charge', 'hint.dashjump': 'dash', 'hint.buoy': 'dive', 'hint.spark': 'spark',
   'hint.focus': 'lamp', 'hint.glint': 'lamp', 'hint.burst': 'lamp', 'hint.drill': 'drill',
+  'hint.chime': 'chime', 'hint.seismic': 'seismic', 'hint.hammer': 'hammer',
 };
 
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {
@@ -73,4 +77,7 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   drill: { name: 'ability.drill', text: 'ability.drill.text', heading: 'ui.ability' },
   cell: { name: 'ability.cell', text: 'ability.cell.text', heading: 'ui.ability' },
   mines: { name: 'ability.mines', text: 'ability.mines.text', heading: 'ui.ability' },
+  chime: { name: 'ability.chime', text: 'ability.chime.text', heading: 'ui.eco' },
+  seismic: { name: 'ability.seismic', text: 'ability.seismic.text', heading: 'ui.ability' },
+  hammer: { name: 'ability.hammer', text: 'ability.hammer.text', heading: 'ui.ability' },
 };

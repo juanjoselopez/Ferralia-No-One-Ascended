@@ -5,6 +5,7 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
+import { halted } from '../core/world';
 import type { ChainDef, PressDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
 
@@ -75,6 +76,7 @@ function addPress(game: GameScene, [column, floor, top, ms, offset]: PressDef): 
   const rod = game.add.rectangle(x, 0, 10, 10, 0x4a5068).setOrigin(0.5, 1).setDepth(DEPTH.prop + 3);
   const head = game.add.image(x, high, ATLAS, 'prop/press').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4);
   let clock = offset;
+  if (halted(game.room.def)) return;
   listen(game, 'update', () => {
     if (game.player.frozen) return;
     const before = clock;

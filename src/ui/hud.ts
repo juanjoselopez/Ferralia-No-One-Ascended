@@ -16,6 +16,8 @@ import { centered, panel } from './widgets';
 /** La barra del jefe queda a la derecha de la vida. */
 const BOSS_W = 350;
 const BOSS_X = VIEW_W - BOSS_W - 14;
+/** Desde cuántos puntos de vida las tuercas se achican, para no llegar a la barra del jefe. */
+const NUTS = { bigMax: 14, perRow: 18, step: 13 } as const;
 /** Fila bajo la vida: el chip de Eco y, por un momento, el arma que gana experiencia. */
 const ROW = { x: 20, y: 39, gap: 34, xpMs: 2600 } as const;
 
@@ -119,9 +121,10 @@ export class Hud {
     this.bars.fillStyle(COLOR.ink).fillRect(x - 9, 49, 26, 4).fillStyle(COLOR.gold).fillRect(x - 8, 50, to ? Math.round((24 * (xp - from)) / (to - from)) : 24, 2);
   }
 
-  /** Cada punto de vida es una tuerca encendida. */
+  /** Cada punto de vida es una tuerca encendida. Cuando son muchas se achican y ocupan dos filas. */
   private drawHealth(): void {
     const { hp, maxHp } = state.data;
+    if (maxHp > NUTS.bigMax) return this.drawSmallNuts(hp, maxHp);
     for (let i = 0; i < maxHp; i++) {
       const x = 12 + i * 17;
       const lit = i < hp;
@@ -129,6 +132,18 @@ export class Hud {
       this.bars.fillStyle(lit ? COLOR.gold : 0x4a3a54).fillRect(x + 3, 11, 8, 12).fillRect(x + 1, 13, 12, 8);
       this.bars.fillStyle(lit ? COLOR.red : COLOR.ink).fillRect(x + 4, 14, 6, 6);
       if (lit) this.bars.fillStyle(0xffd8c8).fillRect(x + 5, 15, 2, 2);
+    }
+  }
+
+  private drawSmallNuts(hp: number, maxHp: number): void {
+    for (let i = 0; i < maxHp; i++) {
+      const x = 12 + (i % NUTS.perRow) * NUTS.step;
+      const y = 7 + Math.floor(i / NUTS.perRow) * NUTS.step;
+      const lit = i < hp;
+      this.bars.fillStyle(COLOR.ink).fillRect(x + 1, y, 9, 11).fillRect(x, y + 1, 11, 9);
+      this.bars.fillStyle(lit ? COLOR.gold : 0x4a3a54).fillRect(x + 2, y + 1, 7, 9).fillRect(x + 1, y + 2, 9, 7);
+      this.bars.fillStyle(lit ? COLOR.red : COLOR.ink).fillRect(x + 3, y + 3, 5, 5);
+      if (lit) this.bars.fillStyle(0xffd8c8).fillRect(x + 4, y + 4, 1, 1);
     }
   }
 

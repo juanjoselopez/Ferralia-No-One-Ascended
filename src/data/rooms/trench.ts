@@ -12,9 +12,11 @@ const TUNNELS: RoomDef[] = [
   {
     // Un pozo de ventilación: sin Manto no hay caída posible.
     ...BASE, id: 'g_mouth', name: 'room.g_mouth', width: 44, height: 52, map: [30, 5, 1.5, 2],
-    solids: [[0, 48, 44, 4], [0, 0, 44, 3], [0, 0, 1, 44], [43, 0, 1, 52], [32, 9, 12, 2]],
+    solids: [[0, 48, 44, 4], [0, 0, 44, 3], [0, 0, 1, 44], [43, 0, 1, 52], [32, 9, 12, 2], [31, 30, 12, 2], [35, 24, 8, 2]],
     carve: [[15, 48, 20, 4]],
     spikes: [[15, 51, 20]],
+    marks: [{ id: 'mark.mouth', column: 35, floor: 30 }],
+    pickups: [{ kind: 'core', id: 'core.mouth', x: 40, y: 30 }],
     brittle: [[25, 32, 3], [16, 26, 3]],
     props: [...row('ladder', 9, 40), ...row('ladder', 7, 40), ...row('ladder', 48, 11), ...row('ladder', 46, 11), ...row('ladder', 44, 11), ...row('ladder', 42, 11), ...row('drain', 41, 11), ...row('sacks', 48, 4)],
     enemies: [['bat', 22, 20], ['bat', 14, 36]],

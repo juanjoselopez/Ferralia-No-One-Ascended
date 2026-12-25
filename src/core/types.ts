@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock';
-export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein';
+export type MusicId = 'dump' | 'festival' | 'chase' | 'boss' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener';
 
 export interface PropDef {
   frame: string;
@@ -29,6 +29,8 @@ export interface LaterTalk {
   talk: string;
   /** Se dice una sola vez y tiene prioridad; si no, vale la última condición cumplida. */
   once?: boolean;
+  /** Ya no tiene sentido después de este suceso. */
+  unless?: string;
 }
 
 export interface NpcDef {
@@ -43,8 +45,8 @@ export interface NpcDef {
   requires?: string;
   /** Deja de estar presente tras este suceso. */
   until?: string;
-  /** Está en otro lado entre estos dos sucesos. */
-  away?: readonly [from: string, to: string];
+  /** Está en otro lado entre estos sucesos. */
+  away?: readonly (readonly [from: string, to: string])[];
   faceLeft?: boolean;
 }
 
@@ -263,6 +265,43 @@ export interface LatchDef {
   floor: number;
 }
 
+/** Puntal de madera que sostiene una losa. Al romperlo, la losa cae y queda de suelo. */
+export interface StrutDef {
+  /** Con nombre, la losa queda caída para siempre; sin él, vuelve al regresar. */
+  id?: string;
+  /** Columna del puntal y fila donde se apoya. */
+  x: number;
+  floor: number;
+  /** Losa colgada: ancho múltiplo de 3. */
+  slab: TileStrip;
+  /** Fila donde queda la losa al caer. */
+  drop: number;
+}
+
+/** Vagoneta que arranca cuando Rook se sube y vuelve sola. */
+export interface CartDef {
+  from: number;
+  to: number;
+  /** Fila del riel. */
+  y: number;
+  /** Px por segundo. */
+  speed?: number;
+}
+
+/** Compuerta que se abre cuando varios cristales cantan a la vez, o uno tras otro. */
+export interface ChoirDef extends LatchDef {
+  /** Índices en `chimes`. */
+  notes: readonly number[];
+  /** Hay que respetar el orden. */
+  ordered?: boolean;
+}
+
+/** Puerta Hacedora que solo se abre si nadie hace ruido cerca. */
+export interface HushDef extends LatchDef {
+  /** Columna donde hay que quedarse quieto. */
+  x: number;
+}
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -378,6 +417,22 @@ export interface RoomDef {
   /** Vidrio Hacedor pintado de luz: solo sostiene mientras lo alumbra el Foco. Ancho múltiplo de 3. */
   glints?: readonly TileStrip[];
   lamps?: readonly LampDef[];
+  /** El ruido importa: se dibuja hasta dónde llega. */
+  quiet?: boolean;
+  /** Techo suelto que cae si le llega un ruido: ancho par. */
+  loose?: readonly TileStrip[];
+  struts?: readonly StrutDef[];
+  carts?: readonly CartDef[];
+  /** Cristales: el ruido los enciende y los hace cantar. */
+  chimes?: readonly (readonly [x: number, y: number])[];
+  choirs?: readonly ChoirDef[];
+  /** Bocinas unidas por un tubo: lo que suena en una sale por la otra. */
+  horns?: readonly (readonly [from: readonly [x: number, y: number], to: readonly [x: number, y: number]])[];
+  hushes?: readonly HushDef[];
+  /** Roca marcada que abren las Cargas sísmicas. */
+  marks?: readonly LatchDef[];
+  /** Roca dura que solo parte el Martillo. */
+  hardrocks?: readonly LatchDef[];
   plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;

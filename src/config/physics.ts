@@ -61,6 +61,7 @@ export const WRENCH = {
   spin: { ms: 300, from: 40, to: 260, damage: 2, heavy: false },
   thrust: { ms: 260, from: 20, to: 240, damage: 3, heavy: true },
   rise: { ms: 420, from: 10, to: 340, damage: 4, heavy: true },
+  hammer: { ms: 640, from: 330, to: 420, damage: 9, heavy: true },
 } as const;
 
 /** Calor del Yermo: tiempo en llenarse al sol y en vaciarse a la sombra, aviso y lo que queda tras quemar. */
@@ -152,6 +153,30 @@ export const FLARE = { warnMs: 760, burnMs: 1150, halfPx: 17 } as const;
 
 /** Celda mayor: cuánto más se sostiene para guardar el segundo disparo, y hasta dónde llega la Chispa. */
 export const CELL = { factor: 2.1, sparkPx: 260 } as const;
+
+/**
+ * Ruido: hasta dónde llega cada sonido, en px. Hacia arriba y hacia abajo llega más lejos (`rise`).
+ * `fallPx` es la caída que ya se oye; `calmMs`, el silencio que pide el Golpe sordo.
+ */
+export const NOISE = { dash: 70, land: 96, fallPx: 100, hit: 150, shot: 165, charged: 260, blast: 340, rise: 0.6, ringMs: 420, calmMs: 1500, muffle: 2 } as const;
+
+/** Techo suelto: aviso, daño a los enemigos, ruido al caer y cuánto tarda en juntarse otra vez. */
+export const LOOSE = { warnMs: 680, damage: 8, power: 120, backMs: 5600 } as const;
+
+/** Vagonetas: rapidez, y cuánto esperan antes de volver solas. */
+export const CART = { speed: 118, restMs: 1500 } as const;
+
+/** Cristales: luz que hace falta para que canten, cuánto suenan encendidos y hasta dónde se los oye. */
+export const CHIME = { focusMs: 520, steadyPx: 40, passing: 0.2, litMs: 6500, power: 150, delayMs: 150, r: 92 } as const;
+
+/** Puertas de silencio: cuánto hay que quedarse quieto y a qué distancia. */
+export const HUSH = { ms: 3200, nearPx: 90 } as const;
+
+/** Cargas sísmicas: cuánto se sostiene el botón, mecha, rapidez y alcance de la onda, y daño. */
+export const SEISMIC = { holdMs: 380, fuseMs: 620, speed: 430, rangePx: 256, damage: 7 } as const;
+
+/** Doble eco: lo que tarda y lo que hiere la repetición del Disparo cargado. */
+export const REPLY = { ms: 430, damage: 3 } as const;
 
 /** Troncos que ruedan. */
 export const LOG = { speed: 122, radius: 15, warnMs: 900 } as const;

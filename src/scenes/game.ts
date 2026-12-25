@@ -26,6 +26,8 @@ import { buildAirworks } from '../story/airworks';
 import { buildRefinery, type WallLamp } from '../story/refinery';
 import { buildPlates } from '../story/plates';
 import { buildTimber } from '../story/timber';
+import { buildCrystals, type Chime } from '../story/crystals';
+import { buildQuarry, type LooseRock } from '../story/quarry';
 import { buildWaterworks } from '../story/waterworks';
 import { Air } from '../systems/air';
 import { Combat } from '../systems/combat';
@@ -40,10 +42,12 @@ import { Lamp } from '../systems/lamp';
 import { Mines } from '../systems/mines';
 import { Molten } from '../systems/molten';
 import { QuestTracker } from '../systems/progress';
+import { Noise } from '../systems/noise';
 import { Optics } from '../systems/optics';
 import { RecallField } from '../systems/recall';
 import { addFlood, drawMud, type Flood } from '../systems/river';
 import { Room } from '../systems/room';
+import { Seismic } from '../systems/seismic';
 import { Sun } from '../systems/sun';
 import { Water } from '../systems/water';
 import type { UiScene } from './ui';
@@ -97,6 +101,12 @@ export class GameScene extends Phaser.Scene {
   /** Solo en salas oscuras. */
   gloom?: Gloom;
   gas!: Gas;
+  noise!: Noise;
+  seismic!: Seismic;
+  readonly chimes: Chime[] = [];
+  /** Techo suelto, y a quién le interesa dónde cae. */
+  readonly rocks: LooseRock[] = [];
+  readonly rubble: ((x: number, y: number) => void)[] = [];
   readonly lamps: WallLamp[] = [];
   /** Argollas, ramas y cosas de las que se puede tirar. */
   readonly anchors: Anchor[] = [];
@@ -130,6 +140,9 @@ export class GameScene extends Phaser.Scene {
     this.rafts.length = 0;
     this.anchors.length = 0;
     this.lamps.length = 0;
+    this.chimes.length = 0;
+    this.rocks.length = 0;
+    this.rubble.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -151,6 +164,8 @@ export class GameScene extends Phaser.Scene {
     this.mines = new Mines(this);
     this.disc = new SawDisc(this);
     this.room = new Room(this, def, this.fx);
+    this.noise = new Noise(this);
+    this.seismic = new Seismic(this);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
@@ -198,6 +213,8 @@ export class GameScene extends Phaser.Scene {
     buildAirworks(this);
     buildRefinery(this);
     buildPlates(this);
+    buildCrystals(this);
+    buildQuarry(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -212,6 +229,8 @@ export class GameScene extends Phaser.Scene {
     this.lamp.tick(dt);
     this.combat.tick(dt);
     this.gas.tick(dt);
+    this.noise.tick(dt);
+    this.seismic.tick(dt);
     this.things.tick();
     this.sun?.tick(dt);
     this.optics?.tick(dt);

@@ -5,6 +5,7 @@ import { COLOR, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { type Choice, DIALOGUES, type Line } from '../data/dialogues';
+import { LINE_SOUNDS } from '../data/dialogues/sounds';
 import { t } from '../i18n';
 import { input } from '../systems/input';
 import { label, LINE_HEIGHT, panel, wrap } from './widgets';
@@ -18,6 +19,8 @@ const CHARS_PER_SECOND = 48;
 const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice' };
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
+/** Lo que se dice en voz baja se ve más apagado. */
+const WHISPER = 0xb8b0cc;
 
 export class DialogueBox {
   private readonly layer: Phaser.GameObjects.Container;
@@ -28,6 +31,8 @@ export class DialogueBox {
   private options?: Phaser.GameObjects.Container;
   private full = '';
   private shown = 0;
+  /** En voz baja, o con las manos: no se oye al escribirse. */
+  private mute = false;
   private advance?: () => void;
   private choose?: { list: Choice[]; index: number; done: (choice: Choice) => void };
 
@@ -68,10 +73,14 @@ export class DialogueBox {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
     this.portrait.setFrame(`portrait/${PORTRAIT[line.who] ?? line.who}`);
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : 0xffffff);
-    this.text.setTint(line.who === 'record' ? COLOR.teal : COLOR.cream);
+    const words = t(line.text);
+    this.mute = words.startsWith('(') || line.who === 'vera';
+    this.text.setTint(line.who === 'record' ? COLOR.teal : words.startsWith('(') ? WHISPER : COLOR.cream);
     this.name.setText(t(`who.${line.who}`));
-    this.full = wrap(this.scene, t(line.text), TEXT_W);
+    this.full = wrap(this.scene, words, TEXT_W);
     this.shown = 0;
+    const sound = LINE_SOUNDS[line.text];
+    if (sound) for (let i = 0; i < sound.times; i++) this.scene.time.delayedCall(i * sound.everyMs, () => audio.sfx(sound.sfx));
     this.text.setText('');
     this.arrow.setVisible(false);
     return new Promise((resolve) => {
@@ -106,7 +115,7 @@ export class DialogueBox {
       const before = Math.floor(this.shown);
       this.shown = confirm ? this.full.length : Math.min(this.full.length, this.shown + (dt / 1000) * CHARS_PER_SECOND);
       this.text.setText(this.full.slice(0, Math.floor(this.shown)));
-      if (Math.floor(this.shown / 3) > Math.floor(before / 3)) audio.sfx('talk');
+      if (Math.floor(this.shown / 3) > Math.floor(before / 3) && !this.mute) audio.sfx('talk');
       return;
     }
     this.arrow.setVisible(Math.floor(this.scene.time.now / 350) % 2 === 0);

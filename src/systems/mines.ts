@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { GRAVITY, MINES } from '../config/physics';
+import { GRAVITY, MINES, NOISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { overlaps } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -29,6 +29,11 @@ export class Mines {
     this.list.push({ image: this.game.add.image(x, y, ATLAS, 'fx/mine/0').setDepth(DEPTH.item), vy: 0, left: MINES.fuseMs });
   }
 
+  /** Quita la última: el botón seguía apretado y lo que se clava es una Carga sísmica. */
+  undo(): void {
+    this.list.pop()?.image.destroy();
+  }
+
   tick(dt: number): void {
     const { room, combat, water } = this.game;
     this.list = this.list.filter((mine) => {
@@ -52,6 +57,7 @@ export class Mines {
   private explode(x: number, y: number): void {
     const { fx, combat } = this.game;
     audio.sfx('boom');
+    this.game.noise.make(x, y, NOISE.blast);
     fx.boom(x, y, 1.8);
     fx.shake(5, 180);
     const area = around(x, y, MINES.radius);

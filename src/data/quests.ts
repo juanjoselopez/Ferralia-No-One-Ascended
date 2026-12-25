@@ -397,6 +397,78 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 40, gauntlet: 40 }, bond: 8 },
   },
   {
+    id: 'hush', kind: 'main', trunk: true, name: 'quest.hush', start: 'ch5.done',
+    steps: [
+      { done: 'C6-01', text: 'quest.hush.1', room: 'lantern' },
+      { done: 'C6-02', text: 'quest.hush.2', room: 'u_camp' },
+      { done: 'C6-04', text: 'quest.hush.3', room: 'y_square' },
+      { done: 'heap.dead', text: 'quest.hush.4', room: 'x_heap' },
+      { done: 'grit.dead', text: 'quest.hush.5', room: 'i_post' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 5 },
+  },
+  {
+    id: 'listen', kind: 'main', trunk: true, name: 'quest.listen', start: 'grit.dead',
+    steps: [
+      { done: 'C6-08', text: 'quest.listen.1', room: 'tu_door' },
+      { done: 'awoken.dead', text: 'quest.listen.2', room: 'tu_core' },
+      { done: 'basalto.dead', text: 'quest.listen.3', room: 'ba_office' },
+      { done: 'vein.out', text: 'quest.listen.4', room: 'ba_beam' },
+      { done: 'C6-bell-end', text: 'quest.listen.5', room: 'y_bell' },
+      { done: 'C6-count-3', text: 'quest.listen.6', room: 'u_camp' },
+      { done: 'C6-13', text: 'quest.listen.7', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 }, bond: 8 },
+  },
+  {
+    id: 'signs', kind: 'side', name: 'quest.signs', start: 'C6-timo-1',
+    steps: [
+      { done: 'count.sign.4', text: 'quest.signs.1', room: 'x_props' },
+      { done: 'C6-timo-3', text: 'quest.signs.2', room: 'y_square' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 5 },
+  },
+  {
+    id: 'telltales', kind: 'side', name: 'quest.telltales', start: 'C6-grit-1',
+    steps: [
+      { done: 'count.telltale.5', text: 'quest.telltales.1', room: 'x_props' },
+      { done: 'C6-grit-3', text: 'quest.telltales.2', room: 'i_post' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 5 },
+  },
+  {
+    id: 'stone', kind: 'side', name: 'quest.stone', start: 'C6-pico-1',
+    steps: [
+      { done: 'item.shard', text: 'quest.stone.1', room: 'i_echo' },
+      { done: 'C6-pico-3', text: 'quest.stone.2', room: 'n_square' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 30 }, bond: 4 },
+  },
+  {
+    id: 'bats', kind: 'side', name: 'quest.bats', start: 'C6-rocco-1',
+    steps: [
+      { done: 'kill.echobat.8', text: 'quest.bats.1', room: 'i_echo' },
+      { done: 'C6-rocco-3', text: 'quest.bats.2', room: 'j_gate' },
+    ],
+    reward: { xp: { wrench: 45 } },
+  },
+  {
+    id: 'felt', kind: 'side', name: 'quest.felt', start: 'C6-wheels',
+    steps: [
+      { done: 'C6-vera-nela', text: 'quest.felt.1', room: 'y_square' },
+      { done: 'C6-pip-1', text: 'quest.felt.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },
+  },
+  {
+    id: 'doors', kind: 'side', name: 'quest.doors', start: 'C6-celia-1', lost: 'C6-12',
+    steps: [
+      { done: 'count.hinge.3', text: 'quest.doors.1', room: 'j_terrace' },
+      { done: 'C6-celia-3', text: 'quest.doors.2', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 4 },
+  },
+  {
     id: 'lamps', kind: 'side', name: 'quest.lamps', start: 'C5-candida-1',
     steps: [
       { done: 'count.tag.8', text: 'quest.lamps.1', room: 'a_lockers' },

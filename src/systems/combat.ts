@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
-import { CHARGE, COUNTER, HIT_STOP_MS, LANCE, ROOK } from '../config/physics';
+import { CHARGE, COUNTER, HIT_STOP_MS, LANCE, NOISE, REPLY, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { overlaps, type Rect } from '../core/types';
@@ -12,7 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine' | 'cut' | 'drill';
+export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -108,24 +108,29 @@ export class Combat {
     }
   }
 
-  melee(rect: Rect, { damage, heavy, launch }: Pick<Hit, 'damage' | 'heavy' | 'launch'>, swing: number): void {
-    const { player } = this.game;
+  melee(rect: Rect, { damage, heavy, launch, blow = launch ? 'rise' : undefined }: Pick<Hit, 'damage' | 'heavy' | 'launch'> & { blow?: Blow | undefined }, swing: number): void {
+    const { player, noise } = this.game;
     if (swing !== this.lastSwing) {
       this.lastSwing = swing;
       this.struck.clear();
     }
+    const before = this.struck.size;
+    const { hushed } = noise;
     const hit: Hit = { damage, heavy: heavy === true, launch: launch === true, x: player.x, y: player.y - 20, kind: 'melee' };
     for (const enemy of [...this.enemies]) {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
       this.struck.add(enemy);
       const { x, y } = enemy.body.center;
-      this.feedback(enemy.takeHit({ ...hit, damage: damage * this.game.lamp.spendEdge() }), (x + player.x) / 2 + player.facing * 8, y);
+      this.feedback(enemy.takeHit({ ...hit, damage: damage * this.game.lamp.spendEdge() * (hushed ? NOISE.muffle : 1) }), (x + player.x) / 2 + player.facing * 8, y);
     }
     for (const target of [...this.hittables]) {
       if (this.struck.has(target) || !overlaps(rect, target.rect)) continue;
       this.struck.add(target);
-      target.onHit(false, launch ? 'rise' : undefined);
+      target.onHit(false, blow);
     }
+    // Un golpe al aire no suena; uno que acierta, sí.
+    if (this.struck.size > before && !hushed) noise.make(player.x + player.facing * 20, player.y - 20, NOISE.hit);
+    else if (this.struck.size > before) noise.calm = 0;
   }
 
   /** Golpe en picada. Devuelve true si chocó con algo que hace rebotar. */
@@ -141,6 +146,7 @@ export class Combat {
     if (!enemy) return false;
     // Con el Taladro, la picada también abre corazas.
     const drill = state.can('drill');
+    this.game.noise.make(player.x, player.y, NOISE.hit);
     this.feedback(enemy.takeHit({ damage: ROOK.diveDamage * (drill ? 2 : 1), x: player.x, y: player.y - 30, kind: 'dive', heavy: drill }), player.x, player.y);
     return true;
   }
@@ -171,6 +177,7 @@ export class Combat {
   }
 
   shoot(x: number, y: number, dx: number, dy: number, heavy = false): void {
+    this.game.noise.make(x, y, NOISE.shot);
     const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/shot/0').setDepth(DEPTH.fx).play('fx/shot');
     sprite.setRotation(Math.atan2(dy, dx)).setScale(heavy ? 1.7 : 1);
     this.shots.push({
@@ -181,6 +188,7 @@ export class Combat {
 
   shootCharged(x: number, y: number, dx: number, dy: number): void {
     const core = state.has('charge.core');
+    this.game.noise.make(x, y, NOISE.charged);
     const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/bigshot/0').setDepth(DEPTH.fx).play('fx/bigshot').setRotation(Math.atan2(dy, dx)).setScale(core ? 1.35 : 1);
     if (core) sprite.setTint(0xffd890);
     this.game.fx.shake(3, 90);
@@ -222,6 +230,9 @@ export class Combat {
       if (shot.left > 0 && !landed && view.contains(sprite.x, sprite.y)) return true;
       if (landed && shot.charged && shot.kind === 'shot' && state.skill('burst')) this.burst(shot);
       if (landed && shot.charged && shot.kind === 'shot' && state.skill('scatter')) this.scatter(shot);
+      if (landed && shot.charged && shot.kind === 'shot' && state.skill('reply')) this.reply(sprite.x, sprite.y);
+      // Lo que choca también suena, allá donde chocó.
+      if (landed && shot.kind === 'shot') this.game.noise.emit({ x: sprite.x, y: sprite.y, power: shot.charged ? NOISE.charged : NOISE.hit });
       sprite.destroy();
       return false;
     });
@@ -235,6 +246,16 @@ export class Combat {
       if (!enemy.active || struck.has(enemy) || !overlaps(around(x, y, CHARGE.burstRadius), enemy.hitbox())) continue;
       enemy.takeHit({ damage: CHARGE.burstDamage, x, y, kind: 'shot' });
     }
+  }
+
+  /** Doble eco: el Disparo cargado se repite, más débil, donde cayó. */
+  private reply(x: number, y: number): void {
+    this.game.time.delayedCall(REPLY.ms, () => {
+      audio.sfx('boom');
+      this.game.fx.boom(x, y, 0.8);
+      this.game.noise.emit({ x, y, power: NOISE.charged });
+      for (const enemy of [...this.enemies]) if (enemy.active && overlaps(around(x, y, CHARGE.burstRadius), enemy.hitbox())) enemy.takeHit({ damage: REPLY.damage, x, y, kind: 'shot' });
+    });
   }
 
   /** Disparo astilla: tres esquirlas que salen de vuelta en abanico. */

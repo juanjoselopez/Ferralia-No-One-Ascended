@@ -10,7 +10,8 @@ const row = (frame: string, y: number, ...columns: number[]): PropDef[] => colum
 const far = (frame: string, y: number, ...columns: number[]): PropDef[] => row(frame, y, ...columns).map((prop) => ({ ...prop, alpha: 0.38 }));
 
 const SQUARE: NpcDef[] = [
-  { id: 'celia', x: 44, y: 22, talk: 'C3-celia-1', again: 'C3-celia-2', after: [{ when: ['buckets.all'], talk: 'C3-celia-3', once: true }, { when: ['C3-celia-3'], talk: 'C3-celia-5' }, { when: ['C3-13'], talk: 'C3-celia-4' }, { when: ['C4-01'], talk: 'C4-celia-1', once: true }, { when: ['C4-celia-1'], talk: 'C4-celia-2' }, { when: ['C4-celia-1', 'count.plank.3'], talk: 'C4-celia-3', once: true }, { when: ['C4-celia-3'], talk: 'C4-celia-4' }] },
+  { id: 'celia', x: 44, y: 22, talk: 'C3-celia-1', again: 'C3-celia-2', after: [{ when: ['buckets.all'], talk: 'C3-celia-3', once: true }, { when: ['C3-celia-3'], talk: 'C3-celia-5' }, { when: ['C3-13'], talk: 'C3-celia-4' }, { when: ['C4-01'], talk: 'C4-celia-1', once: true }, { when: ['C4-celia-1'], talk: 'C4-celia-2' }, { when: ['C4-celia-1', 'count.plank.3'], talk: 'C4-celia-3', once: true }, { when: ['C4-celia-3'], talk: 'C4-celia-4' },
+    { when: ['C6-04'], talk: 'C6-celia-1', once: true, unless: 'C6-12' }, { when: ['C6-celia-1'], talk: 'C6-celia-2', unless: 'C6-12' }, { when: ['C6-celia-1', 'count.hinge.3'], talk: 'C6-celia-3', once: true, unless: 'C6-12' }, { when: ['C6-12'], talk: 'C6-celia-5' }, { when: ['C6-12', 'C6-celia-3'], talk: 'C6-celia-4' }] },
   { id: 'ramona', x: 62, y: 22, talk: 'C3-ramona-1', again: 'C3-ramona-2', after: [
     { when: ['C3-ramona-1', 'C3-pip-1'], talk: 'C3-ramona-nela', once: true }, { when: ['C3-ramona-1', 'kill.eel.8'], talk: 'C3-ramona-3', once: true }, { when: ['C3-ramona-3'], talk: 'C3-ramona-4' },
   ], faceLeft: true },
@@ -20,6 +21,11 @@ const SQUARE: NpcDef[] = [
   { id: 'beto', x: 19.5, y: 22, talk: 'C3-beto-1', after: [{ when: ['C3-mateo-3'], talk: 'C3-beto-2' }, { when: ['C3-13'], talk: 'C3-beto-3' }] },
   { id: 'neighbor', x: 72, y: 22, talk: 'C3-candle-1', after: [{ when: ['C3-mateo-3'], talk: 'C3-candle-2' }], faceLeft: true },
   { id: 'gully', x: 80, y: 22, talk: 'C3-gully-4', requires: 'C3-13', faceLeft: true },
+  // La gente de Susurro, desde el final del capítulo 6.
+  { id: 'rocco', x: 26.6, y: 22, talk: 'C6-rocco-4', after: [{ when: ['kill.echobat.8', 'C6-rocco-1'], talk: 'C6-rocco-3', once: true }], requires: 'C6-12' },
+  { id: 'timo', x: 53, y: 22, talk: 'C6-timo-4', after: [{ when: ['count.sign.4', 'C6-timo-1'], talk: 'C6-timo-3', once: true }], requires: 'C6-12' },
+  { id: 'vera', x: 56.4, y: 22, talk: 'C6-vera-5', after: [{ when: ['C6-wheels'], talk: 'C6-vera-nela', once: true }, { when: ['C6-timo-3'], talk: 'C6-vera-4' }], requires: 'C6-12', faceLeft: true },
+  { id: 'basalto', x: 87.4, y: 22, talk: 'C6-basalto-1', requires: 'C6-12', faceLeft: true },
 ];
 
 export const SALVIA_ROOMS: RoomDef[] = [

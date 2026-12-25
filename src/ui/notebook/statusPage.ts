@@ -15,6 +15,8 @@ import { bigTitle, label } from '../widgets';
 const LEFT = 34;
 const RIGHT = 140;
 const BAR_W = 200;
+/** Tuercas de vida: grandes mientras quepan en una fila antes de «Lugar». */
+const PIPS = { big: { size: 10, step: 14, perRow: 10 }, small: { size: 6, step: 8, perRow: 17 } } as const;
 
 export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObjects.GameObject[] {
   const { hp, maxHp, kills } = state.data;
@@ -23,7 +25,10 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
   name.x = RIGHT;
   // La vida y los engranajes se leen como en la partida: tuercas llenas o vacías.
   const pips = (x: number, y: number, full: number, total: number, color: number) => {
-    for (let i = 0; i < total; i++) g.fillStyle(i < full ? color : 0x4a3a54).fillRect(x + i * 14, y, 10, 10);
+    const { size, step, perRow } = total > PIPS.big.perRow ? PIPS.small : PIPS.big;
+    // Dos filas chicas ocupan el alto de una grande.
+    const top = total > perRow ? y - 2 : y;
+    for (let i = 0; i < total; i++) g.fillStyle(i < full ? color : 0x4a3a54).fillRect(x + (i % perRow) * step, top + Math.floor(i / perRow) * step, size, size);
   };
   pips(RIGHT + 110, 111, hp, maxHp, COLOR.red);
   pips(RIGHT + 110, 133, state.gears % GEARS_PER_LIFE, GEARS_PER_LIFE, COLOR.gold);

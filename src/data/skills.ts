@@ -6,7 +6,7 @@ import type { EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
 
 export type WeaponId = 'wrench' | 'gauntlet';
-export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer';
+export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer' | 'muffle' | 'reply';
 
 export interface SkillDef {
   id: SkillId;
@@ -36,6 +36,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'temper', xp: 320, name: 'skill.temper', text: 'skill.temper.text' },
       { id: 'grain', xp: 470, name: 'skill.grain', text: 'skill.grain.text' },
       { id: 'blindside', xp: 640, name: 'skill.blindside', text: 'skill.blindside.text' },
+      { id: 'muffle', xp: 840, name: 'skill.muffle', text: 'skill.muffle.text' },
     ],
   },
   gauntlet: {
@@ -48,6 +49,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'burst', xp: 400, name: 'skill.burst', text: 'skill.burst.text' },
       { id: 'scatter', xp: 570, name: 'skill.scatter', text: 'skill.scatter.text' },
       { id: 'tracer', xp: 740, name: 'skill.tracer', text: 'skill.tracer.text' },
+      { id: 'reply', xp: 940, name: 'skill.reply', text: 'skill.reply.text' },
     ],
   },
 };
@@ -58,6 +60,7 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   lamprey: 3, net: 3, soldier: 5, eel: 4, jelly: 3, turtle: 5, suit: 5,
   saw: 4, feller: 5, logworm: 4, spore: 2, bramble: 4, soot: 4, pruner: 4,
   tar: 4, burner: 3, lamper: 4, walker: 3, torch: 5, absent: 6, dropper: 6, queue: 6,
+  mole: 4, golem: 6, prospector: 5, echobat: 4, dangler: 4, listener: 6,
 };
 
 /** Lo que enseña un jefe. La reciben las dos armas. */
