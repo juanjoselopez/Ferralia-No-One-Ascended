@@ -56,7 +56,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | 1. Fundición Crisol | Botas propulsoras (doble salto) | Lanza de fuego |
 | 2. Bombas Anegadas | Rodada (pasos estrechos) | Minas de marea |
 | 3. Aserradero Caída Verde | Garfio | Disco sierra |
-| 4. Refinería Pozo Negro | Taladro (la picada rompe suelos) | Celda de energía mayor |
+| 4. Refinería Pozo Negro | Foco de Eco (Faro muerto), Taladro (la picada rompe suelos) | Celda de energía mayor |
 | 5. Cantera Veta Hueca | Cargas sísmicas | Martillo sísmico |
 | 6. Química Verdín | Sello ácido | Guardia reflectora |
 | 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
@@ -103,6 +103,7 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Estaba entre las cenizas de la Colada |
 | Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
 | Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Era el dispersor de semillas de la Raíz Madre |
+| Foco *(dron, planeado)* | 5, Refinería Pozo Negro | Es la lente del único Faro que no contesta |
 | Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
 Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se elige con abajo + V o en la página de habilidades. Los objetos no dependen de esa elección: Eco usa el chip que haga falta.
@@ -171,6 +172,7 @@ Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos at
 | Escarcha | Bombas Anegadas | Congela un trozo de superficie para pisarlo, una cascada para treparla o a un enemigo para usarlo de escalón. Dura unos segundos |
 | Recuerdo con sonido | Pueblo hundido | El Recuerdo dura más, se oye, y un pulso señala hacia lo escondido en la sala |
 | Viento | Aserradero Caída Verde | Mueve plataformas colgantes, hace girar aspas, despeja humo y desvía proyectiles |
+| Foco *(planeado)* | Refinería Pozo Negro | Alumbra hacia donde mira Rook y deshace a los Ausentes antes de que tomen cuerpo. Ver [el Ala Cerrada](BIOMAS.md#54-refinería-pozo-negro) |
 
 ### Vínculo con Miri
 
@@ -340,6 +342,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 - La información nunca depende solo del color.
 - Velocidad de texto ajustable y diálogos que se pueden releer. *(Pendiente.)*
 - Modo asistido: más vida o menos velocidad enemiga, sin castigos.
+- «Terror suave» para el Ala Cerrada: penumbra más clara, sombras más lentas y sin sonidos bruscos. *(Planeado para el capítulo 5.)*
 
 ## 9. Pruebas
 

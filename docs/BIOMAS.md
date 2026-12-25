@@ -343,11 +343,63 @@ Casa Cardo    Azotea ─ Vestíbulo ─ Sala de maderas ─ Escalera de caoba �
 ### 5.4 Refinería Pozo Negro
 
 - **Se ve y se siente:** petróleo, llamaradas lejanas y oscuridad casi total.
-- **Peligro y acertijo:** gas que se enciende con disparos; se lleva luz de lámpara en lámpara.
-- **Enemigos:** Mechero (explota si se le dispara: conviene cerca de otros), Alquitrán (frena y pega), Farolero (apaga la luz de Rook), Bomba andante (se devuelve a golpes).
-- **Jefes:** el Goteo, sombra de petróleo que huye de la luz *(bestia)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*.
-- **Taladro:** la picada rompe suelos agrietados. **Celda mayor:** más energía.
-- **Abre atrás:** suelos del Vertedero y de la Plaza, sótanos de Cogsend.
+- **Peligro y acertijo:** gas que se enciende con disparos; una luz que alcanza para un solo lado.
+- **Enemigos:** Mechero (explota si se le dispara: conviene cerca de otros), Alquitrán (frena y pega), Farolero (le tapa el ojo a Eco y lo deja sin luz), Bomba andante (se devuelve a golpes), **Ausentes** (sombras; ver abajo).
+- **Jefes:** el Goteo *(bestia, cierra el Ala Cerrada)* · Mabel Crudo *(supervisora)* · Varga *(gerente)*. Falta definir un tercer subjefe, para cumplir la regla de tres por capítulo.
+- **Foco** *(poder de Eco)*: ilumina hacia donde mira Rook. **Taladro:** la picada rompe suelos agrietados. **Celda mayor:** más energía.
+- **Abre atrás:** con el Taladro, suelos del Vertedero y de la Plaza y sótanos de Cogsend. Con el Foco, lugares que ya son oscuros: la Zanja, Dentro del remolcador, La escuela y Bajo las raíces.
+
+#### El Ala Cerrada *(área de terror, planeada)*
+
+Idea del autor: un área oscura donde Eco alumbra y las sombras que no se iluminan se vuelven enemigos.
+
+**Por qué aquí.** Mabel presume de treinta años sin un accidente. Los hubo, y los escondió: tapió el ala entera y anotó a la gente como «ausente sin aviso». El petróleo que se filtró ahí tomó la forma de quienes tragó.
+
+`Patio de tanques (se ve la puerta) ─ Faro muerto (Foco) ─ Ala Cerrada, unas 8 salas ─ El Goteo ─ Oficina de Mabel`
+
+**Antes de poder.** La puerta del ala se ve al llegar. Si Rook entra sin luz, a los pocos pasos no distingue nada, algo respira cerca y Eco pide volver. No hay daño: solo se entiende que falta algo.
+
+**Cómo se consigue el Foco.** Es el único Faro de la red que no contesta. Está roto, pero su lente sirve, y Eco se la pone. Se aprende en esa misma sala, sin enemigos.
+
+| Foco | Cómo funciona |
+| --- | --- |
+| Encender y apagar | Arriba + V |
+| Hacia dónde alumbra | Un cono delante de Rook. Con arriba o abajo se inclina. La espalda queda a oscuras |
+| Destello | V con el Foco encendido: aleja a todas las sombras, pero Eco queda sin luz unos 3 s |
+| Lo que cuesta | Con el Foco encendido Eco no usa Chispa ni chips: es luz o poder |
+| Cómo avisa | Le parpadea el ojo a Eco. No se suma ninguna barra a la pantalla |
+| Con el gas | Es luz fría: no lo enciende. Los disparos sí |
+
+| Estado de un Ausente | Qué hace | Qué puede hacer Rook |
+| --- | --- | --- |
+| **Sombra** *(sin luz)* | Se acerca. No hiere ni se la puede golpear | Alumbrarla: se detiene y se deshace |
+| **Se está formando** *(unos 2,5 s cerca y a oscuras)* | Goteo cada vez más rápido, ojos abiertos | Última oportunidad de alumbrarla |
+| **Cuerpo** | Persigue y hiere | Pelear. La luz ya no la borra, pero la frena y abre su guardia |
+
+| Ausente | Cómo aparece | Qué obliga a hacer |
+| --- | --- | --- |
+| De casco | Camina por el suelo | Aprender la regla |
+| Del techo | Gatea arriba y cae cuando ya tiene cuerpo | Inclinar el Foco |
+| La fila | Varios juntos. Solo avanzan cuando no se los mira | Retroceder alumbrando |
+| El que espera | Quieto en un rincón, de espaldas. No ataca | Decidir si acercarse. Tiene una placa |
+
+**Reglas del miedo**
+
+1. Primero se oye, después se ve. El sonido llega del lado en que está la sombra.
+2. La música se retira: quedan gotas, metal y respiración. La radio de Miri se corta en la puerta.
+3. La primera sombra solo mira y desaparece. La amenaza crece sala por sala.
+4. Sin sustos tramposos: nada hiere sin haberse anunciado.
+5. Un refugio con luz fija cada dos o tres salas.
+6. Eco también tiene miedo. Se le nota en las caritas y en que se pega a Rook.
+7. Opción «Terror suave»: penumbra más clara, sombras más lentas y sin sonidos bruscos.
+
+**Las placas.** Leer con el Foco la placa de un Ausente le devuelve el nombre, y ese ya no ataca: se queda junto a la puerta. Con todas las placas, el ala se vacía. Los nombres van al tablero que Nadia empezó en Crisol.
+
+**Subjefe: el Goteo.** Una sola masa hecha de todos. Hay tres lámparas y las va apagando. Alumbrado de cerca se encoge y deja ver el núcleo; a oscuras se reparte en Ausentes. En la segunda mitad le tapa el ojo a Eco, y hay que pelear guiándose por el sonido y las chispas de los golpes.
+
+**Después.** El ala queda encendida y vacía. El Foco vuelve a servir en el Archivo Hundido.
+
+Los números son valores iniciales y se ajustan jugando. La penumbra que ya existe (`dark` en la sala, en `src/story/fixtures.ts`) es la base.
 
 ### 5.5 Cantera Veta Hueca
 

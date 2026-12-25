@@ -4886,6 +4886,50 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### Complejo 4 · Refinería Pozo Negro
 
+*Borrador. El área y sus reglas están en [BIOMAS.md](BIOMAS.md#54-refinería-pozo-negro).*
+
+**C3-4 · La puerta tapiada**
+
+*Una puerta cerrada con tablas de Caída Verde. Encima, un cartel: «30 años sin accidentes».*
+
+**ROOK:** Si no hubo accidentes, ¿para qué la taparon?
+
+**ECO:** No tengo ese dato. Tampoco veo el fondo.
+
+*Unos pasos adentro. Algo respira. No es Rook.*
+
+**ECO:** Le sugiero volver. Se lo sugiero dos veces.
+
+**C3-4 · El Faro que no contesta**
+
+*Un Faro roto, cubierto de hollín. La lente está entera.*
+
+**ECO:** Lo llamo desde Puerto Salvia. Pensé que no quería contestarme. Estaba apagado.
+
+*Eco se acomoda la lente. La sala se ilumina.*
+
+> **Nuevo poder de Eco: Foco.**
+
+**C3-4 · El Ala Cerrada**
+
+**MIRI:** *(radio)* Te escucho mal. Rook, ¿dónde te…
+
+*La radio se corta en la puerta.*
+
+*La luz encuentra un casco, una espalda, una mano. Después, nada: solo una mancha que gotea.*
+
+**ECO:** El petróleo repite la forma de lo que tragó. Eso es todo lo que hay.
+
+**ROOK:** ¿Todo?
+
+**ECO:** Es todo lo que puedo medir.
+
+*Un libro de turnos. Una columna entera dice lo mismo: «Ausente sin aviso».*
+
+**ROOK:** Sí avisaron. Nadie les abrió.
+
+*Al leer una placa, la sombra deja de avanzar. Se queda de pie junto a la puerta, como quien espera la salida.*
+
 **C3-4A · Mabel Crudo, tejona**
 
 **MABEL:** Treinta años sin un accidente. ¿Sabes cuántos escondí para decir eso?
