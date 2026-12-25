@@ -18,7 +18,7 @@ const BAR_W = 200;
 
 export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObjects.GameObject[] {
   const { hp, maxHp, kills } = state.data;
-  const g = scene.add.graphics().fillStyle(0x35264e).fillRect(LEFT, 52, 88, 88).fillStyle(COLOR.gold).fillRect(LEFT, 140, 88, 2);
+  const g = scene.add.graphics();
   const name = bigTitle(scene, 46, t('who.rook'), 2);
   name.x = RIGHT;
   // La vida y los engranajes se leen como en la partida: tuercas llenas o vacías.
@@ -37,7 +37,7 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
     [t('status.time'), playlog.clock()],
   ];
   return [
-    g, scene.add.image(LEFT + 44, 140, ATLAS, 'portrait/rook').setOrigin(0.5, 1), name,
+    g, scene.add.image(LEFT, 52, ATLAS, 'ui/portrait').setOrigin(0), scene.add.image(LEFT + 4, 56, ATLAS, 'portrait/rook').setOrigin(0), name,
     label(scene, RIGHT, 84, t('status.sub'), COLOR.grey),
     label(scene, RIGHT, 106, t('status.health'), COLOR.teal), label(scene, RIGHT, 128, t('ui.gears'), COLOR.teal),
     label(scene, RIGHT + 260, 106, t('status.place'), COLOR.teal), label(scene, RIGHT + 260, 128, t(getRoom(room).name)),

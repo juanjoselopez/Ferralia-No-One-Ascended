@@ -2,7 +2,11 @@
 from dataclasses import dataclass, field, replace
 from math import cos, pi, sin
 
+from PIL import Image
+
+from heads import Head
 from pixel import Canvas, cap, ell, mix, poly, ramp, rgb
+from wardrobe import HEADS, NEW, draw_tail as draw_new_tail, dress
 
 W, H = 72, 64
 CX, FLOOR = 34, 61
@@ -35,7 +39,14 @@ class Look:
     axe: bool = False
     cane: bool = False
     bulk: float = 0
-    scale: float = 1.0
+    # Solo en el acabado nuevo: cabeza de su especie, prendas y proporciones propias.
+    species: str = ""
+    wear: tuple = ()
+    sleeve: str = ""
+    lid: str = ""
+    tail_color: str = ""
+    neck: float = 0                            # pixeles de cuello a la vista
+    grow: float = 1.0                          # tamaño del cuerpo dentro del mismo cuadro
 
 
 @dataclass
@@ -89,7 +100,9 @@ def draw_tail(c, look, x, y, swing):
     elif look.tail == "cat":
         mid = (x - 8, y + 3 + swing * 2)
         tip = (x - 14, y - 6 + swing * 5)
-        c.part([cap(x, y, *mid, 1.6, 1.7), cap(*mid, *tip, 1.7, 1.5)], look.fur, light=0)
+        c.part([cap(x, y, *mid, 1.6, 1.7), cap(*mid, *tip, 1.7, 1.5)], look.tail_color or look.fur, light=0)
+    else:
+        draw_new_tail(c, look, x, y, swing)
 
 
 def draw_ear(c, look, x, y, side, droop):
@@ -241,7 +254,8 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
             c.part([ell(hx, hy, 2.6)], "#A85AC8", shade=1)
         else:
             c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
-    c.part([cap(sx, sy, ex, ey, 2.9, 2.6)], look.coat, light=1 if front else 0)
+    sleeve = look.sleeve or look.coat
+    c.part([cap(sx, sy, ex, ey, 2.9, 2.6)], sleeve, light=1 if front else 0)
     if front and look.gauntlet:
         c.part([cap(ex, ey, hx, hy, 3.2, 3.4)], "#6A4636")
         c.part([ell(hx, hy, 3.1)], "#B8863B", shade=1)
@@ -252,10 +266,10 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
         c.part([cap(hx + sin(low) * 2.4, hy + cos(low) * 2.4, hx + sin(low) * 3.6, hy + cos(low) * 3.6, 1.9)],
                "#BFFFF0" if pose.glow else "#4FC7B4", shade=0 if pose.glow else 1)
     else:
-        c.part([cap(ex, ey, hx, hy, 2.6, 2.3)], look.coat, light=0)
-        if c.fine and front:
+        c.part([cap(ex, ey, hx, hy, 2.6, 2.3)], sleeve, light=0)
+        if c.fine and front and sleeve != look.fur:
             wx, wy = ex + (hx - ex) * .62, ey + (hy - ey) * .62
-            c.crease([cap(wx - cos(low) * 2, wy + sin(low) * 2, wx + cos(low) * 2, wy - sin(low) * 2, .65)], look.trim or look.coat, light=True)
+            c.crease([cap(wx - cos(low) * 2, wy + sin(low) * 2, wx + cos(low) * 2, wy - sin(low) * 2, .65)], look.trim or sleeve, light=True)
         c.part([ell(hx, hy, 2.1)], look.fur, shade=1, light=0)
 
 
@@ -274,7 +288,7 @@ def draw_person(look: Look, pose: Pose, k: float = 1) -> Canvas:
     drop = pose.bob + pose.crouch
     hip = (CX, FLOOR - 13 + drop)
     neck = (CX + 1.5 + pose.lean * 5, hip[1] - 11 + abs(pose.lean))
-    head = (neck[0] + 2 + pose.lean * 3, neck[1] - 8)
+    head = (neck[0] + 2 + pose.lean * (3 + look.neck * .3), neck[1] - 8 - look.neck)
     legs = pose.legs
     if pose.crouch:
         bend = pose.crouch / 9
@@ -318,7 +332,11 @@ def draw_person(look: Look, pose: Pose, k: float = 1) -> Canvas:
             c.part([poly((hip[0] - 9, hip[1] - 2), (hip[0] - 2, hip[1] - 2), (hip[0] - 2, hip[1] + 1), (hip[0] - 9, hip[1] + .4))], "#A06A3C", shade=1, line=.5)
             c.dot(hip[0] - 6, hip[1] + 1, "#E8C878")
         c.dot(hip[0] + 3, hip[1], "#3FE0A0", 2, 2)
-    draw_head(c, look, *head, pose)
+    if look.species:
+        HEADS[look.species](Head(c, look, *head, pose))
+        dress(c, look, neck, hip, pose)
+    else:
+        draw_head(c, look, *head, pose)
     if look.trim and not look.scarf:
         c.part([cap(neck[0] - 3, neck[1] + 1.6, neck[0] + 4.5, neck[1] + 1.6, 1.5)], look.coat, shade=1)
         c.dot(neck[0] + 3, neck[1] + 1, look.trim, 3, 2)
@@ -459,6 +477,22 @@ def rolled(fur: str, scarf: str, light: str, i: int):
     return c.outline().image()
 
 
+def look_of(name: str) -> Look:
+    """El aspecto de alguien en el acabado que se está dibujando."""
+    if Canvas.style == "fine" and name in NEW:
+        return replace(LOOKS[name], species=name, **NEW[name])
+    return LOOKS[name]
+
+
+def framed(look: Look, pose: Pose, k: float):
+    """Dibuja a alguien más grande o más chico sin cambiar el cuadro: los pies quedan en el mismo lugar."""
+    if look.grow == 1:
+        return draw_person(look, pose, k).image()
+    out = Image.new("RGBA", (round(W * k), round(H * k)))
+    out.paste(draw_person(look, pose, k * look.grow).image(), (round(CX * k * (1 - look.grow)), round(FLOOR * k * (1 - look.grow))))
+    return out
+
+
 def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
@@ -486,8 +520,8 @@ def people_frames() -> dict:
     for name, animations in sets.items():
         for anim, poses in animations.items():
             for i, pose in enumerate(poses):
-                image = draw_person(LOOKS[name], pose, SIZES.get(name, 1)).image()
-                if name in ("lia", "moss", "beto", "yema"):   # Son niños: misma figura, más pequeña.
+                image = framed(look_of(name), pose, SIZES.get(name, 1))
+                if name in ("lia", "moss", "beto", "yema") and Canvas.style == "classic":   # Son niños: misma figura, más pequeña.
                     small = image.resize((W * 3 // 4, H * 3 // 4), 0)
                     image = image.copy()
                     image.paste((0, 0, 0, 0), (0, 0, W, H))
@@ -495,12 +529,12 @@ def people_frames() -> dict:
                 out[f"{name}/{anim}/{i}"] = image
     for i in range(4):
         out[f"rook/roll/{i}"] = rolled(LOOKS["rook"].fur, LOOKS["rook"].scarf, LOOKS["rook"].belly, i)
-        out[f"gully/roll/{i}"] = rolled(LOOKS["gully"].fur, LOOKS["gully"].coat, LOOKS["gully"].belly, i)
+        gully = look_of("gully")
+        out[f"gully/roll/{i}"] = rolled(gully.fur, gully.coat, gully.belly, i)
     return out
 
 
 if __name__ == "__main__":
-    from PIL import Image
     frames = people_frames()
     pick = [k for k in frames if k.startswith("rook/")] + [k for k in frames if k.startswith("miri/")] + \
            [k for k in frames if k.endswith("idle/0")] + [k for k in frames if k.startswith("tallyman/throw")]

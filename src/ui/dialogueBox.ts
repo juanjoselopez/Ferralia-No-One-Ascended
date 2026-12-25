@@ -9,9 +9,11 @@ import { t } from '../i18n';
 import { input } from '../systems/input';
 import { label, LINE_HEIGHT, panel, wrap } from './widgets';
 
-const BOX = { x: 34, y: 12, w: VIEW_W - 68, h: 88 } as const;
-const TEXT_X = BOX.x + 92;
-const TEXT_W = BOX.w - 108;
+const BOX = { x: 24, y: 10, w: VIEW_W - 48, h: 100 } as const;
+/** El marco mide 92 y el retrato 84: van uno dentro del otro. */
+const FRAME = { x: BOX.x + 4, y: BOX.y + 4, inset: 4 } as const;
+const TEXT_X = BOX.x + 106;
+const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
 const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice' };
 /** Color que deja un retrato en silueta. */
@@ -32,12 +34,12 @@ export class DialogueBox {
   constructor(private readonly scene: Phaser.Scene) {
     const g = scene.add.graphics();
     panel(g, BOX.x, BOX.y, BOX.w, BOX.h);
-    g.fillStyle(0x35264e).fillRect(BOX.x + 7, BOX.y + 7, 76, 74);
-    this.portrait = scene.add.image(BOX.x + 45, BOX.y + 81, ATLAS, 'portrait/rook').setOrigin(0.5, 1);
-    this.name = label(scene, TEXT_X, BOX.y + 5, '', COLOR.gold);
-    this.text = label(scene, TEXT_X, BOX.y + 25, '');
+    const frame = scene.add.image(FRAME.x, FRAME.y, ATLAS, 'ui/portrait').setOrigin(0);
+    this.portrait = scene.add.image(FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, ATLAS, 'portrait/rook').setOrigin(0);
+    this.name = label(scene, TEXT_X, BOX.y + 7, '', COLOR.gold);
+    this.text = label(scene, TEXT_X, BOX.y + 29, '');
     this.arrow = label(scene, BOX.x + BOX.w - 18, BOX.y + BOX.h - 24, '▸', COLOR.gold);
-    this.layer = scene.add.container(0, 0, [g, this.portrait, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
+    this.layer = scene.add.container(0, 0, [g, frame, this.portrait, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
   }
 
   get open(): boolean {

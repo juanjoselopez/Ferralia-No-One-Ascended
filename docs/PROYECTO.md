@@ -1,6 +1,6 @@
-# Ferralia: Nadie ascendió — Memoria del proyecto
+# Ferralia: Ecos de los Hacedores — Memoria del proyecto
 
-*(Ferralia: No One Ascended)*
+*(Ferralia: Echoes of the Makers)*
 
 Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo que sigue.
 **Se lee antes de trabajar y se actualiza al terminar cada sesión.**
@@ -56,7 +56,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-23 | Se entrega como un solo archivo HTML | Se abre con doble clic, sin instalar nada |
 | 2026-12-23 | Primera meta: el prólogo completo | Un tramo corto y pulido antes de crecer |
 | 2026-12-23 | Ferralia es el nombre del planeta | Decisión del autor |
-| 2026-12-23 | Subtítulo: «Nadie ascendió» / *No One Ascended* | Elegido por el autor |
+| 2026-12-23 | Subtítulo: «Nadie ascendió» / *No One Ascended* (reemplazado el 2026-12-25) | Elegido por el autor |
 | 2026-12-23 | El repositorio es público, con el guion incluido | Decisión del autor |
 | 2026-12-23 | La fiesta del prólogo es la Noche de los Faroles | Ferralia pasó a ser el planeta |
 | 2026-12-23 | Rook se redibujó por código a partir del diseño que le gustó al autor | Animación completa y sin depender de condiciones ajenas |
@@ -88,6 +88,9 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | Elia murió en Caída Verde y le escribía a Miri cada año; Varro interceptó las cartas | Propuesta de Claude, por confirmar |
 | 2026-12-24 | El Bosque con Nombres es un cementerio que nadie reconoce como tal | Propuesta de Claude, por confirmar |
 | 2026-12-24 | Al Barón Cardo no se lo vence a golpes: se deja entrar el viento | Propuesta de Claude, por confirmar |
+| 2026-12-25 | Subtítulo nuevo: *Echoes of the Makers* / «Ecos de los Hacedores». «Nadie ascendió» queda como nombre del capítulo 11 | Elegido por el autor. De paso, el título ya no adelanta el final |
+| 2026-12-25 | Los personajes no sonríen por defecto. Sonríe quien tiene un motivo: Elia, Rattigan, Varro, Gully y Cardo | Pedido del autor: parecía un libro infantil y no un mundo sin agua |
+| 2026-12-25 | Retratos rehechos al nivel del intento de Google Playground. Cada personaje tiene especie y silueta propias, y su sprite se ve igual que su retrato | Pedido del autor: los personajes parecían primos |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -155,6 +158,17 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-25 · Retratos nuevos y sprites con especie propia
+
+- **Cuarenta y cinco retratos rehechos**, más grandes (84 × 84) y pintados uno por uno: ojos con párpado y brillo, pelaje, pliegues de tela y luz de costado.
+- **El motivo de que parecieran primos:** el generador hacía una sola cabeza y le cambiaba orejas, color y sombrero. Ahora cada personaje tiene su propia cabeza.
+- **Treinta y ocho sprites actualizados** para que coincidan con su retrato: especie, sombrero, ropa, cola y tamaño. Los jefes también.
+- **Expresiones acordes al mundo:** bocas rectas o caídas, cejas de preocupación, ojeras, hollín, cicatrices y ropa remendada. Sin mejillas rosadas.
+- **Título:** «Ecos de los Hacedores» en español y *Echoes of the Makers* en inglés. El nombre del repositorio no cambió.
+- **Cuadro de diálogo** un poco más alto, con marco de latón. Entra el mismo texto por línea.
+- **Archivos:** `brush.py`, `anatomy.py`, `faces*.py`, `heads*.py` y `wardrobe.py` en `tools/art`; `src/ui/dialogueBox.ts`.
+- El acabado clásico conserva los retratos y sprites anteriores.
 
 ### 2026-12-25 · Capítulo 4 completo: Aserradero Caída Verde
 

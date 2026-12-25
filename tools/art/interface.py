@@ -1,5 +1,7 @@
-"""Piezas de la brújula: la aguja en todas sus direcciones, la marca del destino y su icono."""
+"""Piezas de interfaz: la brújula de misiones y el marco de los retratos."""
 from math import cos, pi, sin
+
+import numpy as np
 
 from pixel import Canvas, cap, ell, poly, rgb
 
@@ -42,5 +44,33 @@ def icon():
     return c.outline().image()
 
 
+FRAME = 92
+DUSK = ("#231A38", "#2C2146", "#382A54", "#463462", "#573F6C")
+
+
+def portrait_frame():
+    """Marco de los retratos: latón de esquinas redondas y un fondo de atardecer con la luz a la derecha."""
+    c = Canvas(FRAME, FRAME)
+    last = FRAME - 1
+    ys, xs = np.mgrid[0:FRAME, 0:FRAME]
+    glow = 1 - np.hypot(xs - FRAME * .72, ys - FRAME * .3) / (FRAME * .95)
+    # Bandas con trama en el borde: un degradado hecho a mano, no un difuminado.
+    steps = np.clip(glow * 5 + ((xs + ys) % 2) * .22, 0, 4).astype(int)
+    c.px[...] = np.array([(*rgb(color), 255) for color in DUSK], np.uint8)[steps]
+    for inset, color in enumerate(("#1A1228", "#E0953C", "#A85E2C", "#1A1228")):
+        a, b = inset, last - inset
+        for edge in (np.s_[a, a:b + 1], np.s_[b, a:b + 1], np.s_[a:b + 1, a], np.s_[a:b + 1, b]):
+            c.px[edge] = (*rgb(color), 255)
+    c.px[1, 2:last - 1] = (*rgb("#FFD08A"), 255)
+    c.px[2:last - 1, last - 1] = (*rgb("#FFC070"), 255)
+    for x in (0, last):
+        for y in (0, last):
+            sx, sy = (1 if x == 0 else -1), (1 if y == 0 else -1)
+            c.px[y, x] = c.px[y + sy, x] = c.px[y, x + sx] = 0
+            c.px[y + sy, x + sx] = (*rgb("#1A1228"), 255)
+            c.px[y + 4 * sy, x + 4 * sx] = (*rgb("#1A1228"), 255)
+    return c.image()
+
+
 def interface_frames() -> dict:
-    return {**{f"ui/needle/{turn}": needle(turn) for turn in range(TURNS)}, "ui/pin/0": pin(), "item/compass/0": icon()}
+    return {"ui/portrait": portrait_frame(), **{f"ui/needle/{turn}": needle(turn) for turn in range(TURNS)}, "ui/pin/0": pin(), "item/compass/0": icon()}

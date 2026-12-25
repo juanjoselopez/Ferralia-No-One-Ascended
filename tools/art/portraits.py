@@ -295,7 +295,7 @@ def rootmother() -> Canvas:
     return c
 
 
-def portrait_frames() -> dict:
+def classic_portraits() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
     crown = out["rattigan"]
     crown.part([poly((17, 20), (13, 1), (24, 9), (33, 0), (41, 9), (53, 2), (50, 19))], "#D8B048", shade=3)
@@ -308,4 +308,4 @@ def portrait_frames() -> dict:
     hackett.part([poly((49, 47), (55, 47), (55, 54), (49, 54))], "#F4ECD8", shade=1)
     hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
     out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother())
-    return {f"portrait/{name}": canvas.outline().image() for name, canvas in out.items()}
+    return {name: canvas.outline().image() for name, canvas in out.items()}

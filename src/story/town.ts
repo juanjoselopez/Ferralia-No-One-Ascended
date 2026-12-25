@@ -71,7 +71,7 @@ const plaza: Story = (game) => {
     game.player.frozen = true;
     game.cameras.main.pan(73 * TILE, 200, 600, 'Sine.easeInOut');
     const screen = game.add.image(73 * TILE, 19 * TILE + 1, ATLAS, 'prop/screen/on').setOrigin(0.5, 1).setDepth(DEPTH.prop + 1);
-    const face = game.add.image(73 * TILE, 19 * TILE - 61, ATLAS, 'portrait/aldric').setDepth(DEPTH.prop + 2).setCrop(0, 0, 72, 58).setScale(0.86);
+    const face = game.add.image(73 * TILE, 19 * TILE - 61, ATLAS, 'portrait/aldric').setDepth(DEPTH.prop + 2).setCrop(0, 0, 84, 68).setScale(0.74);
     const glow = game.fx.glow(73 * TILE, 19 * TILE - 60, 1.6, true);
     audio.sfx('select');
     await game.wait(700);

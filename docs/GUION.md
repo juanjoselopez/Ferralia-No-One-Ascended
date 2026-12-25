@@ -1,4 +1,4 @@
-# Ferralia: Nadie ascendió — Guion
+# Ferralia: Ecos de los Hacedores — Guion
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
@@ -8,7 +8,7 @@ Primera versión completa: el prólogo y los capítulos 1 a 4 ya están en el ju
 
 ### La escalera de la duda
 
-El título dice «Nadie ascendió», pero nadie en la historia puede saberlo hasta el capítulo 11. Cada pista se puede explicar de otra manera, y los personajes la explican.
+Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, que lleva esa frase por nombre. El título del juego ya no lo adelanta. Cada pista se puede explicar de otra manera, y los personajes la explican.
 
 | Momento | Lo que se ve | Lo que prefieren creer |
 | --- | --- | --- |
@@ -56,27 +56,39 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 ### Personajes
 
+Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El retrato y el sprite muestran lo mismo.
+
+![Cada personaje con su retrato y su sprite](img/reparto.png)
+
 | Personaje | Especie | Quién es |
 | --- | --- | --- |
 | Rook | Canino | Vive de la chatarra. Habla poco y con humor seco. De lo único que habla de más es de máquinas viejas: se sabe los modelos de memoria |
 | Miri Vantorre | Felina | Hija de Aldric. Lista, terca y burlona |
 | Aldric Vantorre | Felino | Dueño del consorcio. Cree en sus cifras |
 | Senescal Varro | Chacal | Consejero de Aldric y líder secreto de los Tasadores |
-| Los Tasadores | Varias | Llevan la cuenta de lo que queda y provocan la escasez |
+| Los Tasadores | Nadie lo sabe: usan máscara de hueso | Llevan la cuenta de lo que queda y provocan la escasez |
 | Barnaby | Tortuga | Mecánico. Guarda un pasado que le avergüenza |
 | Pip | Fenec | Mensajera. Busca a su hermana Nela |
 | Rattigan | Rata | Rey de lo embargado. Desvía el agua de Cogsend para los Tasadores |
 | Predicador Olmo | Cabra | Enseña que los Hacedores ascendieron |
 | Lía | Zorra | Niña de Cogsend. Tose y pregunta demasiado |
 | Eco | Dron de los Hacedores | Guarda sus voces y recuerda de a poco. Acompaña a Rook |
-| Fermín y Amparo | Varias | Matrimonio de Puerto Salvia. Él trabajaba en Crisol; ella sigue tras la puerta torcida |
-| Celia, Ramona y Mateo | Varias | Sostienen Puerto Salvia a oscuras: los baldes, la olla y la bomba del gremio |
+| Vecina, Obrero y Viajera | Chinchilla, jabalí y loba gris | La fila del agua de Cogsend y quien trae noticias de afuera |
+| Tula y Moss | Zarigüeya y topo | Viven en el campamento bajo Cogsend. Ella espera que le devuelvan un reloj; él colecciona tuercas y lleva un casco prestado |
+| Sera y la Peregrina | Gacela y burra | Van cada año al muro donde creen que ascendieron los Hacedores. Sera es la guía |
+| Dunia y Bruno | Dromedaria y toro | Ella busca la caravana de su hermano Teo; él va a Crisol porque pagan por turno y dan sopa |
+| Nadia | Mapache | Obrera de Crisol |
+| Brakk | Oso | Capataz de Crisol |
+| Ossia Flint | Lince caracal | Gerente de la Fundición Crisol |
+| Fermín y Amparo | Capibara y coneja | Matrimonio de Puerto Salvia. Él trabajaba en Crisol; ella sigue tras la puerta torcida |
+| Celia, Ramona y Mateo | Panda roja, loba marina y hurón | Sostienen Puerto Salvia a oscuras: los baldes, la olla y la bomba del gremio |
 | Tobías | Carnero viejo | Cuida las cruces del Cauce y les pone nombre |
+| Beto y el Soldado | Erizo y bulldog | Un niño del puerto con un diente menos; un guardia de la Represa con sueño atrasado |
 | Inés, la Tasadora | Liebre | Cuenta casas con tiza roja. No recuerda qué le pasó a su pueblo |
 | Gully | Nutria | Supervisora de la represa. Abre fugas de noche para que llegue agua abajo |
 | Dama Corwen Marea | Garza | Gerente de Bombas Anegadas y madre adoptiva de Gully. Raciona para que alcance |
 | Elia Vantorre | Lince | Madre de Miri. Midió el río seis años con Barnaby; después vivió cinco en una cabaña de Caída Verde, plantando |
-| Tilo, Rufina, Yema y Pico | Varias | Viven en Nudo, el pueblo de los taladores: el tablero de días, la olla, las semillas y la madera con voz |
+| Tilo, Rufina, Yema y Pico | Perro ovejero, gallina, ardilla y pájaro carpintero | Viven en Nudo, el pueblo de los taladores: el tablero de días, la olla, las semillas y la madera con voz |
 | Hackett | Castor | Supervisor de corte del Aserradero. Su abuelo plantaba dos por cada uno |
 | Barón Cardo | Ciervo | Gerente de Caída Verde. Colecciona lo último de cada especie |
 | La Raíz Madre | Máquina Hacedora | Siembra un árbol por persona desde hace siglos. Empezó de nuevo cuatro veces |
@@ -499,7 +511,7 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 
 *Rook mira el horizonte y no responde.*
 
-> **FERRALIA** · *Nadie ascendió*
+> **FERRALIA** · *Ecos de los Hacedores*
 
 ### P-13 · Lo que les preocupa
 

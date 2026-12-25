@@ -6,6 +6,7 @@ from PIL import Image
 
 from creatures import creature_frames
 from emotes import emote_frames
+from faces import portrait_frames
 from font import build_font
 from forge import forge_frames
 from glass import glass_frames
@@ -15,7 +16,6 @@ from interface import interface_frames
 from mirrors import mirror_frames
 from people import people_frames
 from pixel import Canvas
-from portraits import portrait_frames
 from stations import station_frames
 from tide import tide_frames
 from timber import timber_frames

@@ -212,6 +212,9 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 
 - Pixel art con estética anime; personajes de 32 a 48 px y unas tres cabezas de alto.
 - **Una paleta por personaje**, compartida por retrato y sprite.
+- **Nadie es primo de nadie.** Cada personaje tiene especie, silueta, ropa y mirada propias. Si dos se confunden en sombra, uno se rediseña.
+- **Expresión:** a Ferralia le falta agua, comida y sueño, y se nota. La boca va recta o caída (`mouth` en `anatomy.py`). Una sonrisa se dibuja a mano y necesita un motivo de personaje.
+- **El retrato manda.** Lo que se ve en el retrato (sombrero, manchas, cuernos, bufanda) se tiene que ver en el sprite.
 - Tres capas de fondo como mínimo.
 - El color cuenta la historia: naranja y crema al inicio, violeta en la huida, fuego en el jefe.
 
@@ -277,7 +280,11 @@ docs/                Esta documentación
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
 - **Una técnica:** se suma en `src/data/skills.ts` y se usa con `state.skill`.
 - **Los dos acabados de los dibujos.** Cada dibujo se genera dos veces con las mismas formas: `fine` (nuevo, con volumen y detalle) y `classic` (el original, intacto). Los dos ocupan el mismo lugar en `atlas.webp` y `atlas-classic.webp`, y `applyArt` cambia de uno a otro en plena partida desde Opciones → Dibujos. Lo que solo existe en el acabado nuevo va detrás de `if c.fine`. Para volver atrás del todo: poner `classicArt: true` por defecto en `core/state.ts`, o borrar `fine` de `build.py`.
-- **Un personaje:** se describe en `LOOKS`, en `tools/art/people.py`, y se ejecuta `npm run art`.
+- **Un personaje.** Tiene tres partes, y al final se ejecuta `npm run art`:
+  1. **Cuerpo:** colores en `LOOKS` (`people.py`, acabado clásico) y en `NEW` (`wardrobe.py`, acabado nuevo: ropa, cola, cuello y tamaño).
+  2. **Cabeza del sprite:** una función en `heads_town.py`, `heads_road.py` o `heads_river.py`, con las piezas comunes de `heads.py`.
+  3. **Retrato:** una función en el `faces_*.py` de su capítulo y su nombre en `CAST` (`faces.py`). `python3 tools/art/faces.py` actualiza la lámina `docs/img/reparto.png`, con cada retrato junto a su sprite.
+- **Cómo se pintan los retratos.** Miden 84 × 84. `brush.py` los pinta a ocho veces su tamaño y guarda, en cada punto, un material y su cantidad de luz. Al reducir, cada pixel elige un color de la paleta por mayoría: queda nítido, sin mezclas. Los pliegues (`fold`), mechones (`strands`) y pelajes (`fuzz`) solo suman o quitan luz. Ojos, hocicos y bigotes están en `anatomy.py`.
 
 ### Reglas
 

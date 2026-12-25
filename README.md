@@ -1,6 +1,6 @@
-# Ferralia: Nadie ascendió
+# Ferralia: Ecos de los Hacedores
 
-*Ferralia: No One Ascended*
+*Ferralia: Echoes of the Makers*
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
