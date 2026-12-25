@@ -72,7 +72,7 @@ export const es = {
   'opt.yes': 'Sí',
   'opt.no': 'No',
   'controls.keyboard': 'Mover: flechas o WASD\nSaltar: Z o Espacio\nLlave: X (con arriba, golpe alto)\nGuantelete: C (con arriba, tiro alto)\nImpulso: Shift     Chispa: V\nEn el aire: abajo + X, picada. Muro + saltar, trepar\nHablar o usar: Enter o E\nHabilidades: H     Cuaderno: I     Mapa: M     Pausa: Esc',
-  'controls.gamepad': 'Con control: A salta, X golpea, B dispara,\nRB impulsa, LB chispa, Y habla, LT habilidades, Select mapa, Start pausa',
+  'controls.gamepad': 'Con control: A salta, X golpea, B dispara,\nRB impulsa, LB chispa, Y habla,\nLT habilidades, Select mapa, Start pausa',
   'map.title': 'Mapa',
   'map.close': 'Pulsa mapa para cerrar',
 

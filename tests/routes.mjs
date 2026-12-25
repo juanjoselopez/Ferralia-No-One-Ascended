@@ -72,6 +72,8 @@ export const ROUTES = {
   h_wall: [[8, 112], [9, 108], [21, 104], [31, 100], [19, 96, 'golpea'], [33.5, 92], [28.5, 88], [23, 84], [11, 80], [23, 76, 'golpea'], [13, 72], [6.5, 68], [11, 64], [17, 60], [29, 56], [17, 52, 'golpea'], [28.5, 48], [33.5, 44], [28.5, 40], [23, 36], [11, 32], [23, 28, 'golpea'], [13, 24], [6.5, 20], [11, 16], [19, 12], [35, 12]],
   // Capítulo 4. Los modos nuevos están en bot-mill.mjs: «gancho» recorre argollas por su índice; «hongo» rebota; «pesa» pisa un platillo;
   // «tronco» cruza un canal; «sopla», «bandeja» y «disco» usan el Viento y el Disco; «dispara» y «espera» aguardan un suceso.
+  square_quay: [[3, 22], [0, 22]],
+  quay_pier: [[88, 22], [46, 22], [37, 22], [34, 22, 'puerta']],
   l_stumps: [[3, 22], [78, 22], [84, 18], [93, 14], [111, 14]],
   l_slope: [[3, 56], [7, 51], [18, 47], [36, 47], [41, 42], [31, 38], [16, 38], [7, 33], [17, 29], [36, 29], [41, 24], [31, 20], [16, 20], [8, 16], [18, 12], [47, 12]],
   l_rings: [[3, 19], [50, 19], [60, 19], [62, 19, 'dispara', 'rings.release'], [64, 19, 'espera', 'rings.wall'], [91, 19]],

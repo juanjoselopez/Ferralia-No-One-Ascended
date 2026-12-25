@@ -71,7 +71,7 @@ export const en: Record<TextKey, string> = {
   'opt.yes': 'Yes',
   'opt.no': 'No',
   'controls.keyboard': 'Move: arrows or WASD\nJump: Z or Space\nWrench: X (hold up to swing high)\nGauntlet: C (hold up to shoot high)\nDash: Shift     Spark: V\nIn the air: down + X, dive. Wall + jump, climb\nTalk or use: Enter or E\nAbilities: H     Notebook: I     Map: M     Pause: Esc',
-  'controls.gamepad': 'Gamepad: A jump, X wrench, B shoot,\nRB dash, LB spark, Y talk, LT abilities, Select map, Start pause',
+  'controls.gamepad': 'Gamepad: A jump, X wrench, B shoot,\nRB dash, LB spark, Y talk,\nLT abilities, Select map, Start pause',
   'map.title': 'Map',
   'map.close': 'Press map to close',
 

@@ -10,7 +10,7 @@ export async function openGame() {
   const browser = await chromium.launch({ ...(executablePath && { executablePath }), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
   const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push((error.stack ?? error.message).split('\n').slice(0, 5).join(' ← ').slice(0, 900)));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto(`file://${fileURLToPath(GAME)}?test`);
   await page.waitForFunction(() => window.ferralia?.game.scene.isActive('title'), null, { timeout: 20_000 });

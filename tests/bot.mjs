@@ -31,6 +31,12 @@ export function installBot({ immortal, routes: ROUTES }) {
     const route = ROUTES[id];
     ['spark', 'attack', 'down', 'up', 'dash', 'shoot'].forEach((action) => press(action, false));
     if (follow.id !== id) Object.assign(follow, { id, step: 1 });
+    // Un golpe de más vuelve a girar la rueda y el agua regresa: si lleva rato sin avanzar, repite ese paso.
+    if (frame - anchor.frame > 700) {
+      const { basins } = game.scene.getScene('game').water ?? {};
+      const undone = route.findLastIndex(([, , kind, basin, level], i) => i < follow.step && kind === 'rueda' && Math.abs(basins[basin].goal - level * 16) > 2);
+      if (undone >= 0) Object.assign(follow, { step: undone, waited: 0 }), (anchor.frame = frame);
+    }
     const goal = route[follow.step];
     if (!goal) return walk(Math.sign(route.at(-1)[0] * 16 - player.x));
     const [column, row, mode, flag] = goal;
@@ -367,6 +373,11 @@ export function installBot({ immortal, routes: ROUTES }) {
 
   function travel(scene) {
     if (scene.room.def.id === 'shaft') return climb(scene);
+    // Del capítulo 3 al 4 se cruza el mundo por la red de Faros.
+    if (state.has('ch3.done') && !state.has('C4-03')) {
+      if (scene.room.def.id === 's_square' && !state.has('C4-01')) return scene.travel({ room: 'lantern', spawn: 'beacon', by: 'fade' });
+      if (scene.room.def.id === 'lantern' && state.has('C4-01')) return scene.travel({ room: 's_square', spawn: 'left', by: 'fade' });
+    }
     const route = errand(scene.room.def.id);
     if (route) return follow(scene, route);
     // Los Faros ya se conocen entre ellos: el bot viaja como quien lo elige en el menú.

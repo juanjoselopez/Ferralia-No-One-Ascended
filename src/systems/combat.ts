@@ -100,10 +100,11 @@ export class Combat {
 
   private touchDamage(): void {
     const { player, miri } = this.game;
-    for (const enemy of this.enemies) {
+    for (const enemy of [...this.enemies]) {
       if (!enemy.active || !enemy.touchDamage || enemy.frozen) continue;
       if (overlaps(enemy.hitbox(), player.hitbox())) player.hurt(enemy.touchDamage, enemy.x);
-      if (miri?.mode === 'follow' && overlaps(enemy.hitbox(), miri.hitbox())) miri.hurt();
+      // Un Contragolpe pudo acabar con él en este mismo instante.
+      if (enemy.active && miri?.mode === 'follow' && overlaps(enemy.hitbox(), miri.hitbox())) miri.hurt();
     }
   }
 

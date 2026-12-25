@@ -34,7 +34,8 @@ export function installMill() {
       const done = () => ((follow.ring = undefined), (follow.hung = 0), next());
       if (landed(it) && (follow.ring > 0 || Math.abs(dx) < 10)) return done();
       const ring = list[follow.ring];
-      const target = ring && { x: ring[0] * T, y: ring[1] * T };
+      // Puede engancharse a una que no estaba en la lista.
+      const target = ring ? { x: ring[0] * T, y: ring[1] * T } : player.hook.swinging ? player.hook.anchor : undefined;
       const after = list[follow.ring + 1];
       const [toX, toY] = after ? [after[0] * T, after[1] * T + 70] : [goal[0] * T, goal[1] * T];
       const way = Math.sign(toX - (target?.x ?? player.x)) || 1;
@@ -268,6 +269,8 @@ export function installMill() {
   /** La cabaña tiene tres salidas: qué toca según lo ya vivido. */
   window.botErrand = (id) => {
     if (id === 'b_cabin') return state.has('C4-grave') ? 'cabin_down' : state.has('C4-cabin') ? 'cabin_east' : 'cabin_in';
+    if (state.has('C4-01') && !state.has('C4-03') && id === 's_square') return 'square_quay';
+    if (state.has('C4-01') && !state.has('C4-03') && id === 's_quay') return 'quay_pier';
     return id === 'b_inside' ? 'cabin_out' : null;
   };
 
