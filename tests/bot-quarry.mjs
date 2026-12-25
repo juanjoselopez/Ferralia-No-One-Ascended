@@ -89,6 +89,8 @@ export function installQuarry() {
         return window.botModes.sube({ ...it, goal: [column, row], dx: column * T - player.x, up: player.y - row * T, next: () => undefined });
       }
       if (!stand(it, column * T, side)) return press('up', false), press('down', false);
+      // Antes de la Resonancia, los cristales solo contestan al ruido: un disparo alcanza.
+      if (!state.can('chime')) return pulse('shoot', 24);
       focus(scene);
       if (!follow.held) follow.base = chime.singing ? chime.rung - 1 : chime.rung;
       follow.held++;
