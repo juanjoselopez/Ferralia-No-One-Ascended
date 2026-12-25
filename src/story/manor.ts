@@ -128,9 +128,9 @@ const dome: Story = (game) => {
 
 // ------------------------------------------------------------ la última corta
 
-const RIDE = { speed: 158, drift: 62, start: 17, end: 233, row: 19, scale: 1.5 } as const;
-/** Va casi a la par del tronco: se asoma por el borde izquierdo y alcanza a quien se detiene. */
-const AVALANCHE = { startPx: -260, speed: 150, waitMs: 1500, retreatPx: 210, leashPx: 300, endPx: 229 * TILE } as const;
+const RIDE = { speed: 158, drift: 84, start: 17, end: 233, row: 19, scale: 1.5 } as const;
+/** Va casi a la par del tronco: se asoma por el borde izquierdo y alcanza a quien se detiene. Da un respiro a quien cuelga del Garfio. */
+const AVALANCHE = { startPx: -260, speed: 150, swingSpeed: 70, waitMs: 1500, retreatPx: 210, leashPx: 300, endPx: 229 * TILE } as const;
 /** Saltando sobre el tronco se conserva su marcha. */
 const CARRY_PX = 110;
 const ROPE_COLUMN = 242;
@@ -160,7 +160,7 @@ const run: Story = (game) => {
     if (hopping && !arrived) player.wind += RIDE.speed;
     const dt = game.game.loop.delta;
     if (riding) wait -= dt;
-    if (wait < 0) front = Math.min(AVALANCHE.endPx, Math.max(front + (AVALANCHE.speed * dt) / 1000, player.x - AVALANCHE.leashPx));
+    if (wait < 0) front = Math.min(AVALANCHE.endPx, Math.max(front + ((player.hook.active || player.hook.flung ? AVALANCHE.swingSpeed : AVALANCHE.speed) * dt) / 1000, player.x - AVALANCHE.leashPx));
     pile.forEach((image, i) => {
       image.setPosition(front - 14 - (i % 3) * 30, 20 * TILE - 20 - Math.floor(i / 2) * 40 + Math.sin(game.time.now / 90 + i) * 5);
       image.angle += dt * 0.35;

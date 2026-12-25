@@ -131,7 +131,7 @@ await g.shot('compass-here');
 await turnOn(false);
 await g.page.evaluate(() => delete window.ferralia.state.data.tracked);
 await g.tap('KeyI');
-for (let i = 0; i < 3; i++) await g.tap('ArrowRight');
+for (let i = 0; i < 4; i++) await g.tap('ArrowRight');
 await g.tap('ArrowDown');
 await g.shot('compass-notebook-0');
 await g.tap('Enter');

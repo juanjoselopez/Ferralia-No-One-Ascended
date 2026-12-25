@@ -164,11 +164,11 @@ check(`calma: ${faces.happy.length} caritas en 20 minutos, ${new Set(faces.happy
 check(`pelea: ${faces.angry.length} caritas en 5 minutos, ${new Set(faces.angry).size} distintas`, faces.angry.length < 30 && new Set(faces.angry).size >= 12);
 check('cada situación usa solo su grupo', faces.happy.every((name) => name.includes('happy')) && faces.angry.every((name) => name.includes('angry')));
 
-// Todo camino lleva a una sala y a un punto que existen, y ninguna sala es un callejón sin salida. El muro es una huida: la termina la historia.
+// Todo camino lleva a una sala y a un punto que existen, y ninguna sala es un callejón sin salida. El muro y la última corta son huidas: las termina la historia.
 const world = await g.page.evaluate(() => {
   const rooms = [...window.ferralia.rooms.values()];
   const broken = rooms.flatMap((room) => room.exits.filter(({ to, spawn }) => !window.ferralia.rooms.get(to)?.spawns[spawn]).map(({ to }) => `${room.id} → ${to}`));
-  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && room.id !== 'h_wall').map((room) => room.id);
+  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && !['h_wall', 'm_run'].includes(room.id)).map((room) => room.id);
   const oneWay = rooms.flatMap((room) => room.exits.filter(({ to }) => !window.ferralia.rooms.get(to).exits.some((back) => back.to === room.id)).map(({ to }) => `${room.id} → ${to}`));
   return { broken, shut, oneWay };
 });

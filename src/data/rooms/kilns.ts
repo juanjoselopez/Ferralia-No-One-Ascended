@@ -143,6 +143,7 @@ export const MANOR_ROOMS: RoomDef[] = [
     solids: [[0, 19, 14, 7], [236, 19, 14, 7], [0, 25, 250, 1], [0, 0, 1, 19], [249, 0, 1, 19], [104, 9, 3, 10], [150, 12, 3, 7], [196, 8, 3, 11]],
     water: [{ x: 14, w: 222, level: 20, flow: 70 }],
     rings: [[100, 5], [192, 4]],
+    hints: [{ x: 96, range: 8, text: 'hint.hook2' }, { x: 188, range: 8, text: 'hint.hook2' }],
     // Bajas, se saltan; altas, se pasa por debajo; las que van y vienen piden esperar.
     blades: [
       { path: [[46, 18.4], [46, 17.6]], speed: 40 }, { path: [[66, 18.4], [66, 17.6]], speed: 40 }, { path: [[84, 9], [84, 18]], speed: 110 }, { path: [[126, 18.4], [126, 17.6]], speed: 40 },

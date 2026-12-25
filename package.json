@@ -11,7 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "art": "python3 tools/art/build.py",
     "replay": "node tests/replay.mjs",
-    "test": "node tests/rules.mjs && node tests/dev.mjs && node tests/secrets.mjs && node tests/quests.mjs && node tests/compass.mjs && node tests/water.mjs && node tests/saves.mjs && node tests/run.mjs",
+    "test": "node tests/rules.mjs && node tests/dev.mjs && node tests/secrets.mjs && node tests/heights.mjs && node tests/quests.mjs && node tests/compass.mjs && node tests/water.mjs && node tests/saves.mjs && node tests/run.mjs",
     "docs": "python3 tools/check_docs.py"
   },
   "dependencies": {

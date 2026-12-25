@@ -65,6 +65,14 @@ const ENDING = ['C3-lock', 'C3-siren', 'C3-quay', 'C3-ines-1', 'ines.dead', 'C3-
 await resume({ ...chapter3, checkpoint: { room: 's_square', spawn: 'beacon' }, flags: [...chapter3.flags, ...ENDING] });
 check('quien cerró antes del final del capítulo 3 lo ve al volver', await until('ch3.done'));
 
+const chapter4 = { ...chapter3, abilities: [...CHAPTER_2.abilities, 'rise', 'frost', 'sound', 'roll', 'mines'], flags: [...chapter3.flags, ...ENDING, 'C3-14', 'ch3.done'] };
+await resume({ ...chapter4, checkpoint: { room: 'lantern', spawn: 'beacon' } });
+check('en la Linterna empieza el capítulo 4', await until('C4-01'));
+
+const FALL = ['C4-01', 'C4-02', 'C4-03', 'carcoma.dead', 'C4-nudo', 'hackett.dead', 'C4-mill', 'C4-edge', 'C4-cabin', 'C4-envelope', 'C4-grave', 'roots.dead', 'ines2.dead', 'cardo.dead', 'mill.fallen', 'C4-run-end'];
+await resume({ ...chapter4, checkpoint: { room: 'n_square', spawn: 'beacon' }, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL] });
+check('quien cerró tras la última corta ve el final del capítulo 4', await until('ch4.done', 90));
+
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);
 process.exit(failures.length || g.errors.length ? 1 : 0);
