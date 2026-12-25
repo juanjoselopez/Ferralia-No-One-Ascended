@@ -127,6 +127,9 @@ const control: Story = (game) => {
   if (!state.has('lucanne.dead') || state.has('C7-10')) return;
   stage(game, 25, 1);
   const { player, ui, things } = game;
+  // Miri venía detrás: en la escena ya está en su lugar.
+  game.miri?.destroy();
+  delete game.miri;
   things.addPerson('gowned', 22.4, 19);
   things.addPerson('fango', 34.5, 19, true);
   things.addPerson('remedios', 37.4, 19, true);

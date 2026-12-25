@@ -14,7 +14,7 @@ export const LIQUID_TINT: Record<Liquid, { body: number; top: number; mark: numb
 export const SPILL = { ms: 7000, halfPx: 28, mixPx: 52, bubbleMs: 700, stepMs: 6500 } as const;
 
 /** Burbuja: sube sola, aguanta a Rook un rato y revienta. */
-export const BUBBLE = { speed: 62, holdMs: 3000, lastMs: 7000, halfPx: 20, everyMs: 2300 } as const;
+export const BUBBLE = { speed: 62, holdMs: 4400, lastMs: 8600, halfPx: 20, everyMs: 2300 } as const;
 
 /** Balsa de espuma: sube, espera, baja y espera. */
 export const RAFT = { speed: 58, waitMs: 1300, halfPx: 40, lastMs: 9000 } as const;

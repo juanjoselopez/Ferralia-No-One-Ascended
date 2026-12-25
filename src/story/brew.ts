@@ -15,6 +15,7 @@ const FUME_EVERY_MS = 2600;
 /** Lo que tarda el ácido en comerse una reja. */
 const MELT_MS = 1100;
 const TAP_REST_MS = 700;
+const BRAWL_PX = 72;
 
 export function addBrew(game: GameScene, { pool: [column, w, rim, depth], taps, lift, melts }: BrewDef): void {
   const [left, top, width, bottom] = [column * TILE, rim * TILE, w * TILE, (rim + depth) * TILE];
@@ -59,7 +60,11 @@ export function addBrew(game: GameScene, { pool: [column, w, rim, depth], taps, 
     audio.sfx('splash', panned(game, center, top));
   };
 
-  for (const [liquid, x, y] of taps) addTap(game, liquid, x, y, wheels, () => pour(liquid));
+  for (const [liquid, x, y] of taps) addTap(game, liquid, x, y, wheels, () => {
+    // Pelear al lado de una llave abierta no la cierra: ese golpe era para otro.
+    const brawl = held.includes(liquid) && game.combat.enemies.some((enemy) => enemy.active && Math.abs(enemy.x - x * TILE) < BRAWL_PX && Math.abs(enemy.y - y * TILE) < BRAWL_PX);
+    if (!brawl) pour(liquid);
+  });
 
   listen(game, 'update', () => {
     const dt = game.game.loop.delta;

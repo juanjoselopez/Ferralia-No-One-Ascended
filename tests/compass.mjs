@@ -165,7 +165,7 @@ await g.shot('compass-beacon');
 await g.tap('Escape');
 for (let i = 0; i < 3; i++) await g.tap('ArrowDown');
 await g.tap('Enter');
-for (let i = 0; i < 4; i++) await g.tap('ArrowDown');
+for (let i = 0; i < 5; i++) await g.tap('ArrowDown');
 await g.shot('compass-options');
 const before = await g.page.evaluate(() => window.ferralia.settings.compass);
 await g.tap('Enter');

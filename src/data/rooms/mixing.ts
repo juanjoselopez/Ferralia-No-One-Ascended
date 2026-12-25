@@ -21,14 +21,14 @@ export const LAB_ROOMS: RoomDef[] = [
   {
     // El azul sube. Primero una burbuja, después una fila de ellas.
     ...LAB, id: 'me_bubbles', name: 'room.me_bubbles', width: 56, height: 50, map: [22.5, 0, 2, 2],
-    solids: [[0, 44, 56, 6], [0, 0, 56, 3], [0, 3, 1, 37], [55, 14, 1, 36], [55, 3, 1, 7], [26, 26, 29, 2], [1, 26, 9, 2], [26, 28, 2, 9], [30, 14, 26, 2], [1, 12, 9, 2]], carve: [[14, 44, 9, 4], [40, 26, 6, 1]],
+    solids: [[0, 44, 56, 6], [0, 0, 56, 3], [0, 3, 1, 37], [55, 14, 1, 36], [55, 3, 1, 7], [26, 26, 29, 2], [1, 26, 9, 2], [26, 28, 2, 9], [30, 14, 26, 2], [1, 12, 9, 2]], carve: [[14, 44, 9, 4], [40, 26, 6, 1], [39, 14, 8, 2]],
     brews: [
       { pool: [14, 9, 44, 4], taps: [['blue', 9, 44], ['green', 25, 44]], lift: 22 },
-      { pool: [40, 6, 26, 1], taps: [['blue', 34, 26]], lift: 10 },
+      { pool: [40, 6, 26, 1], taps: [['blue', 34, 26]], lift: 14 },
     ],
     platforms: [[4, 18, 5], [10, 15, 4]],
     props: [...row('tubes', 38, 38, 48), ...row('workbench', 44, 46), ...row('jars', 44, 34), ...row('jars', 26, 50)],
-    enemies: [['reagent', 40, 44], ['vial', 30, 26], ['reagent', 50, 26], ['vial', 38, 14]],
+    enemies: [['reagent', 40, 44], ['vial', 30, 26], ['reagent', 50, 26], ['vial', 34, 14]],
     pickups: [{ kind: 'gear', id: 'gear.bubbles', x: 4, y: 12 }],
     hints: [{ x: 9, range: 4, text: 'hint.blue' }],
     exits: [{ rect: [0, 40, 1, 4], to: 'me_pipes', spawn: 'right' }, { rect: [55, 10, 1, 4], to: 'me_valves', spawn: 'left' }],

@@ -121,6 +121,8 @@ const rows: Story = (game) => {
     player.body.setAllowGravity(false);
     player.body.reset(base + SEAT.mine, y);
     player.setDepth(DEPTH.npc + 1);
+    // Hacia ella; así Eco queda sobre la silla vacía y no le tapa la cara.
+    player.face(-1);
     player.pose('rook/sit');
     cameras.main.zoomTo(1.5, 1600, 'Sine.easeInOut');
     await game.wait(1700);

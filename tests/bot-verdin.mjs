@@ -58,13 +58,20 @@ export function installVerdin() {
 
     /** Sube en una burbuja o una balsa: [columna, fila, 'flota', columna de la pileta, orilla]. */
     flota(it) {
-      const { player, scene, goal, walk, press, frame, dx, up, next } = it;
+      const { player, scene, goal, walk, press, frame, dx, up, next, route, follow } = it;
+      const shore = route[follow.step - 1][1] * T;
+      // Dentro de la pileta: primero sale a la orilla.
+      if (player.y > shore + 6) {
+        const side = Math.sign(goal[4] * T - player.x);
+        walk(side);
+        return press('jump', player.grounded ? frame % 8 < 6 : player.aerial.grip ? frame % 6 < 3 : !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0);
+      }
       if (player.grounded && Math.abs(dx) < 26 && Math.abs(up) < 5) return next();
       const decks = [...images(scene, 'fx/lift'), ...images(scene, 'fx/foamraft')].filter((deck) => deck.body && Math.abs(deck.x - goal[3] * T) < 90);
       const mine = decks.find((deck) => player.grounded && Math.abs(deck.x - player.x) < 40 && Math.abs(player.y - deck.y) < 22);
       if (mine) {
         // Cerca de la cornisa, salta hacia ella.
-        const near = up < 26;
+        const near = up < 44 || mine.alpha < 0.6;
         walk(near ? Math.sign(dx) : Math.abs(mine.x - player.x) > 5 ? Math.sign(mine.x - player.x) : 0);
         return press('jump', near && frame % 8 < 6);
       }
@@ -77,11 +84,25 @@ export function installVerdin() {
       if (brawl(it)) return;
       const bank = goal[4] * T;
       if (!stand(it, bank)) return;
+      // Si no sale nada, alguien cerró la llave: vuelve a abrirla.
+      follow.waited = decks.length ? 0 : (follow.waited ?? 0) + 1;
+      if (follow.waited > 420 && route[follow.step - 1][2] === 'llave') return void Object.assign(follow, { step: follow.step - 1, waited: 0 });
       const ready = decks.some((deck) => player.y - deck.y > -14 && player.y - deck.y < 44 && Math.abs(deck.x - player.x) < 130);
       if (ready) {
         walk(Math.sign(goal[3] * T - player.x));
         press('jump', frame % 8 < 6);
       }
+    },
+
+    /** Cruza saltando de hoja en hoja: [columna, fila, 'cruza', columnas]. Si cae, retoma desde donde quede. */
+    cruza(it) {
+      const { player, goal, walk, press, frame, dx, up, next, follow } = it;
+      if (player.grounded && Math.abs(dx) < 20 && Math.abs(up) < 5) return next();
+      if (player.grounded) follow.leaf = goal[3].find((column) => column * T > player.x + 28) ?? goal[0];
+      const ahead = (follow.leaf ?? goal[0]) * T - player.x;
+      walk(Math.abs(ahead) > 5 ? Math.sign(ahead) : 0);
+      if (player.grounded) return press('jump', ahead < 126 && frame % 8 < 6);
+      press('jump', player.body.velocity.y < 0 || (!player.airJumpUsed && ahead > 40 && player.body.velocity.y > 60 && frame % 4 < 2));
     },
 
     /** Vuela espuma vieja con una carga: [columna, fila, 'espuma', suceso, lado]. */
@@ -173,6 +194,8 @@ export function installVerdin() {
   const errand = window.botErrand;
   window.botErrand = (id) => {
     if (!state.has('ch6.done')) return errand(id);
+    // Con Promedio despierto se vuelve a la Linterna por la red de Faros.
+    if (id === 'pr_square' && state.has('C7-11')) return window.ferralia.game.scene.getScene('game').travel({ room: 'lantern', spawn: 'beacon', by: 'fade' }), 'pr_square';
     if (id === 's_quay' && state.has('C7-01')) return 'quay_cart';
     if (id === 'pr_square') return state.has('C7-04') ? 'pr_square' : 'square_ward';
     if (id === 'pr_ward') return state.has('C7-04') ? 'ward_out' : 'ward_in';

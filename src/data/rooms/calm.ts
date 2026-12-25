@@ -93,10 +93,10 @@ export const STILL_ROOMS: RoomDef[] = [
   {
     // Las tres llaves otra vez, ahora sin que nadie las explique.
     ...STILL, id: 'de_second', name: 'room.de_second', width: 60, height: 58, map: [22, 1, 2, 2],
-    solids: [[0, 50, 60, 8], [0, 0, 1, 46], [59, 14, 1, 44], [59, 0, 1, 10], [30, 32, 29, 2], [1, 24, 16, 2], [28, 14, 32, 2], [30, 34, 2, 12]], carve: [[14, 50, 9, 4], [44, 32, 6, 1]],
+    solids: [[0, 50, 60, 8], [0, 0, 1, 46], [59, 14, 1, 44], [59, 0, 1, 10], [30, 32, 29, 2], [1, 24, 16, 2], [28, 14, 32, 2], [30, 34, 2, 12]], carve: [[14, 50, 9, 4], [44, 32, 6, 1], [43, 14, 8, 2]],
     brews: [
       { pool: [14, 9, 50, 4], taps: [['white', 6, 50], ['blue', 10, 50], ['green', 26, 50]], lift: 31 },
-      { pool: [44, 6, 32, 1], taps: [['green', 36, 32], ['blue', 40, 32]], lift: 17 },
+      { pool: [44, 6, 32, 1], taps: [['green', 36, 32], ['blue', 40, 32]], lift: 20 },
     ],
     platforms: [[20, 28, 5], [18, 20, 5]],
     calms: [[31, 22, 10, 10]],
@@ -110,7 +110,7 @@ export const STILL_ROOMS: RoomDef[] = [
     // El vidrio se rajó abajo. Desde aquí hay que subir más rápido que el líquido.
     ...STILL, id: 'de_third', name: 'room.de_third', width: 48, height: 74, map: [24, 0, 2, 3],
     solids: [[0, 68, 48, 6], [0, 0, 1, 64], [47, 16, 1, 58], [47, 0, 1, 12], [20, 61, 12, 2], [36, 54, 11, 2], [16, 47, 12, 2], [1, 40, 10, 2], [18, 33, 14, 2], [36, 26, 11, 2], [30, 16, 18, 2]],
-    platforms: [[13, 64, 5], [32, 57, 4], [29, 50, 5], [11, 44, 5], [12, 36, 5], [32, 29, 4], [28, 21, 5]],
+    platforms: [[13, 64, 5], [32, 57, 4], [29, 50, 5], [11, 44, 5], [12, 36, 5], [32, 29, 4], [24, 21, 5]],
     rings: [[24, 23], [10, 28]],
     props: [...glass(24, 0, 61)],
     enemies: [['aseptic', 38, 48], ['aseptic', 10, 32], ['aseptic', 38, 20]],

@@ -133,8 +133,37 @@ function wakes(game: GameScene): boolean {
   return true;
 }
 
+/** Dónde están las ventanas de la enfermería, en baldosas. */
+const PANES = [[9, 10], [20, 10], [31, 10]] as const;
+const PANE = { w: 5, h: 4 } as const;
+const PAINT = { wall: 0x8e9a86, low: 0x6f7c6c, trim: 0xb8c0a4, frame: 0xc8ceb4, shade: 0x5e6a5e } as const;
+
+/** Pared pintada hasta la mitad, como en cualquier enfermería. El pueblo se ve solo por las ventanas. */
+function plaster(game: GameScene): void {
+  const g = game.add.graphics().setDepth(DEPTH.prop - 10);
+  const [top, floor, sill, head] = [7 * TILE, 19 * TILE, (PANES[0][1] + PANE.h) * TILE, PANES[0][1] * TILE];
+  const [left, right] = [TILE, 39 * TILE];
+  g.fillStyle(PAINT.wall).fillRect(left, top, right - left, head - top).fillRect(left, sill, right - left, floor - sill);
+  let from = left;
+  for (const [x] of PANES) {
+    g.fillStyle(PAINT.wall).fillRect(from, head, x * TILE - from, sill - head);
+    from = (x + PANE.w) * TILE;
+  }
+  g.fillStyle(PAINT.wall).fillRect(from, head, right - from, sill - head);
+  g.fillStyle(PAINT.low).fillRect(left, floor - 34, right - left, 34);
+  g.fillStyle(PAINT.trim).fillRect(left, floor - 36, right - left, 2);
+  for (const [x, y] of PANES) {
+    const [px, py, w, h] = [x * TILE, y * TILE, PANE.w * TILE, PANE.h * TILE];
+    g.lineStyle(3, PAINT.frame).strokeRect(px, py, w, h);
+    g.lineStyle(2, PAINT.frame).lineBetween(px + w / 2, py, px + w / 2, py + h).lineBetween(px, py + h / 2, px + w, py + h / 2);
+    g.fillStyle(PAINT.trim).fillRect(px - 4, py + h + 1, w + 8, 4);
+    g.fillStyle(PAINT.shade, 0.6).fillRect(px - 4, py + h + 5, w + 8, 2);
+  }
+}
+
 /** Miri se toma la muestra antes de que nadie pueda opinar. */
 const ward: Story = (game) => {
+  plaster(game);
   if (state.has('C7-04')) return;
   const { player, ui } = game;
   const nurse = game.things.addPerson('remedios', 15, 19, true);

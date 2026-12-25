@@ -85,7 +85,7 @@ if (SEVENTH) {
   const past = (room) => ORDER.lastIndexOf(from) > ORDER.lastIndexOf(room);
   DONE.abilities.push(...(past('me_lab') ? ['seal'] : []));
   DONE.flags.push('C6-pin', 'ch6.done', 'C7-01', ...(past('li_gate') ? ['C7-02', 'C7-03'] : []), ...(past('pr_ward') ? ['C7-04'] : []), ...(past('in_vat') ? ['C7-05', 'culture.dead', 'C7-radio-1'] : []), ...(past('me_lab') ? ['C7-06', 'fango.dead', 'C7-radio-2'] : []),
-    ...(past('ca_mirror') ? ['nine.dead'] : []), ...(past('ca_rows') ? ['C7-08'] : []), ...(past('de_base') ? ['C7-09'] : []));
+    ...(past('ca_mirror') ? ['nine.dead'] : []), ...(past('ca_rows') ? ['C7-08'] : []), ...(past('de_base') ? ['C7-09'] : []), ...(past('de_top') ? ['lucanne.dead'] : []));
 }
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
