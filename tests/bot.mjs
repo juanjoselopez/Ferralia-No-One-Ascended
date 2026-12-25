@@ -52,6 +52,9 @@ export function installBot({ immortal, routes: ROUTES }) {
       if (player.grounded && up > 20) return void follow.step--;
       if (Math.abs(dx) > 8 || !player.grounded) return walk(Math.sign(dx));
       walk(0);
+      // Con el Foco encendido, V es Destello.
+      const { lamp } = game.scene.getScene('game');
+      if (lamp?.on) lamp.set(false);
       pulse('spark', 20);
       follow.waited = (follow.waited ?? 0) + 1;
       if (flag ? state.has(flag) : follow.waited > 30) Object.assign(follow, { step: follow.step + 1, waited: 0 });
