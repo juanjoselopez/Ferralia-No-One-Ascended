@@ -133,8 +133,14 @@ while (!failure) {
   if (seen.filter((room) => room === info.room).length > MAX_VISITS) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
   if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
 }
-if (failure) await g.shot(`atasco-${from ?? 'todo'}`);
-else await g.shot('credits');
+if (failure) {
+  await g.shot(`atasco-${from ?? 'todo'}`);
+  console.log('Paso:', JSON.stringify(await g.page.evaluate(() => {
+    const { player, molten, combat } = window.ferralia.game.scene.getScene('game');
+    return { step: window.__s?.(), facing: player.facing, speed: [Math.round(player.body.velocity.x), Math.round(player.body.velocity.y)], grounded: player.grounded, pools: molten?.pools.map(({ surface }) => Math.round(surface / 16)), foes: combat.enemies.map(({ kind, x, y }) => [kind, Math.round(x / 16), Math.round(y / 16)]) };
+  })));
+}
+if (!failure) await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();

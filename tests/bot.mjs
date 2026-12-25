@@ -167,7 +167,10 @@ export function installBot({ immortal, routes: ROUTES }) {
       if (mode === 'metal') {
         const row = goal[4];
         // Positivo: espera a que baje de esa fila; negativo, a que suba.
-        if (row > 0 ? pool.surface > row * 16 && pool.clock % pool.def.ms < pool.def.ms * 0.1 : pool.surface < -row * 16) follow.step++;
+        // Si algo que salta del metal lo tira siempre en el mismo momento, prueba un poco más tarde.
+        const late = ((follow.retry ?? 0) % 3) * 0.07;
+        const part = (pool.clock % pool.def.ms) / pool.def.ms;
+        if (row > 0 ? pool.surface > row * 16 && part >= late && part < late + 0.1 : pool.surface < -row * 16) (follow.retry = (follow.retry ?? 0) + 1), follow.step++;
       } else if (mode === 'valvula') {
         if (pool.cold && pool.solid > 5400) return void follow.step++;
         pulse('attack', 40);
