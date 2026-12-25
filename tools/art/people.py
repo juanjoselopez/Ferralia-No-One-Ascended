@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field, replace
 from math import cos, pi, sin
 
+import numpy as np
 from PIL import Image
 
 from heads import Head
@@ -486,11 +487,18 @@ LOOKS = {
     "vera": Look("#5E4640", "#A88468", "#54405A", ears="pointy", muzzle=4, eye="#C8783A", coat_len=12, scarf="#D0A448"),
     "timo": Look("#9A949C", "#F4F0EC", "#4A7E7A", ears="round", muzzle=2.6, eye="#F0A030", coat_len=6, scarf="#D88A4A"),
     "rocco": Look("#8A6E58", "#C8AC90", "#7A7E54", ears="round", muzzle=3.6, eye="#5A4030", hat="#6E6488", coat_len=6, bulk=2.4),
+    "remedios": Look("#C89C78", "#F2E4CC", "#5E8A8E", ears="long", muzzle=4, eye="#6E5A3E", hat="#F6F4EC", coat_len=12, trim="#C4505A"),
+    "nico": Look("#8A5E42", "#DCB68A", "#B8C4AC", ears="none", muzzle=6, eye="#7A4A2A", coat_len=9),
+    "sloth": Look("#9C8466", "#E6D4B0", "#B8C4AC", ears="none", muzzle=2.6, eye="#7A5A3A", coat_len=11, bulk=1),
+    "volunteer": Look("#8E7680", "#DCD8CC", "#B8C4AC", ears="round", muzzle=4, eye="#B8A870", coat_len=11, hair="#DCD8CC"),
+    "fango": Look("#7C9450", "#DCD8A0", "#5A6E7E", ears="none", muzzle=5, eye="#E8B83A", coat_len=8, bulk=2.4, trim="#F0F0E4"),
 }
+# Miri con la bata de Promedio: la misma, sin nada de lo suyo.
+LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11)
 
 
 # Quienes son más grandes que el resto.
-SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42}
+SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42, "fango": 1.12}
 
 
 def rolled(fur: str, scarf: str, light: str, i: int):
@@ -517,6 +525,22 @@ def framed(look: Look, pose: Pose, k: float):
     out = Image.new("RGBA", (round(W * k), round(H * k)))
     out.paste(draw_person(look, pose, k * look.grow).image(), (round(CX * k * (1 - look.grow)), round(FLOOR * k * (1 - look.grow))))
     return out
+
+
+def patient_sets() -> dict:
+    """Capítulo 7: gente sentada, gente que espera y un supervisor que tira frascos."""
+    seat = dict(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), back_arm=.7)
+    sit = [Pose(**seat, arm=.8, elbow=.5, bob=b) for b in (0, .4)]
+    # La seña de Rook, hecha sin mirar: dos partes, y las manos vuelven a las rodillas.
+    sign = [Pose(**{**seat, "back_arm": b}, arm=a, elbow=e) for a, e, b in ((2.2, .5, 1.6), (1.2, 1.6, 1.9), (2.6, .9, 2.4), (.8, .5, .7))]
+    weary = [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)]
+    return {
+        "gowned": {"idle": idle(), "run": run(), "sit": sit, "sitsign": sign},
+        "volunteer": {"idle": idle(), "sit": sit}, "nico": {"idle": idle(), "run": run()}, "sloth": {"idle": idle(), "sit": sit},
+        "remedios": {"idle": idle(), "write": [Pose(arm=1.2, elbow=1.5, back_arm=.8, bob=b) for b in (0, .6)]},
+        "fango": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [Pose(lean=-.6, legs=((.5, .3), (-.5, .2)), arm=2.9, elbow=.4, back_arm=-1, flare=1)], "throw": THROW, "sip": [Pose(arm=1.7, elbow=1.5, bob=b, blink=b > 0) for b in (0, .6)],
+                  "lever": LEVER, "tired": weary, "fallen": [Pose(**seat, arm=1.6, elbow=1.3, bob=b, blink=b > 0) for b in (0, .8)], "write": [Pose(arm=1.2, elbow=1.5, back_arm=.8, bob=b) for b in (0, .6)]},
+    }
 
 
 def armed_frames() -> dict:
@@ -569,6 +593,11 @@ def people_frames() -> dict:
         "varga": {"idle": idle({"tool": .15}), "run": run(), "raise": [Pose(lean=-.5, legs=((.4, .3), (-.5, .2)), arm=2.8, elbow=.3, back_arm=-1, tool=3.2)], "swing": [Pose(bob=1, lean=1, legs=((.8, .5), (-.9, .2)), arm=1.5, elbow=0, back_arm=-1.2, tool=1.7, flare=3)],
                   "flick": [Pose(arm=1.7, elbow=.9, back_arm=-.6, tool=.4, bob=b) for b in (0, .5)], "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, tool=1.6, bob=b) for b in (0, .6)], "tired": [Pose(crouch=4, lean=.5, arm=.4, tool=.3, blink=b) for b in (False, True)], "fallen": [Pose(crouch=8, lean=.7, arm=1.1, elbow=.6, back_arm=1.4, blink=b, bob=1) for b in (False, False, True)]},
     }
+    patients = patient_sets()
+    sets |= patients
+    # Con bata hace todo lo que hace siempre.
+    sets["gowned"] = {**sets["miri"], **patients["gowned"]}
+    sets["rook"]["sit"] = patients["gowned"]["sit"]
     for name in LOOKS:
         sets.setdefault(name, {"idle": idle()})
     out = armed_frames()
@@ -589,6 +618,39 @@ def people_frames() -> dict:
         out[f"gully/roll/{i}"] = rolled(gully.fur, gully.coat, gully.belly, i)
         mabel = look_of("mabel")
         out[f"mabel/ball/{i}"] = rolled("#8A7A68", mabel.coat, mabel.fur, i)
+    return out | gel_frames(out)
+
+
+#: Los cuerpos de Rook que copia Muestra Nueve, y con qué nombre.
+COPIES = {"rook/idle": "idle", "rook/run": "run", "rook/jump": "jump", "rook/fall": "fall", "rook/dash": "dash", "rook/slash": "slash", "rook/slash2": "slash2", "rook/slash3": "slash3",
+          "rook/shoot": "shoot", "spear/stab": "pierce", "maul/swing": "pound"}
+
+
+def gel(image: Image.Image) -> Image.Image:
+    """El mismo dibujo, hecho de gel: conserva la luz y pierde los colores."""
+    px = np.array(image).astype(float)
+    light = (px[..., :3] @ (.3, .59, .11) / 255)[..., None]
+    px[..., :3] = np.clip((22, 74, 84) + (np.array((206, 252, 240)) - (22, 74, 84)) * np.clip(light * 1.25, 0, 1), 0, 255)
+    return Image.fromarray(px.astype(np.uint8), "RGBA")
+
+
+def puddle(i: int) -> Image.Image:
+    """Sin forma: un charco que se acuerda de dos orejas."""
+    c = Canvas(W, H)
+    s = (0, 2, 4, 2)[i % 4]
+    c.part([ell(W / 2, 54, 20 - s, 8 + s * .8), ell(W / 2 + 2, 48 - s, 11, 8 + s)], "#7AD8CC", shade=4)
+    for x in (-5, 6):
+        c.part([poly((W / 2 + x - 4, 42 - s), (W / 2 + x, 30 - s * 2), (W / 2 + x + 4, 42 - s))], "#7AD8CC", shade=1)
+    c.flat([ell(W / 2 - 7, 48, 3, 2), ell(W / 2 + 10, 54, 2, 1.4)], "#E8FFFA")
+    return c.outline().image()
+
+
+def gel_frames(frames: dict) -> dict:
+    out = {f"nine/melt/{i}": puddle(i) for i in range(4)}
+    for name, image in frames.items():
+        source, _, i = name.rpartition("/")
+        if source in COPIES:
+            out[f"nine/{COPIES[source]}/{i}"] = gel(image)
     return out
 
 

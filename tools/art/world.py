@@ -40,9 +40,15 @@ THEMES = {
     "geode": ("#382C5A", "#604E92", "#86E4DC", "#6A5C9C"),
     "listen": ("#49524C", "#66726A", "#C0CCB0", "#6E7A70"),
     "vein": ("#43202E", "#74324A", "#E8B24C", "#7C5058"),
+    "marsh": ("#4A3A58", "#6A5478", "#5AC8D8", "#8A5A78"),
+    "mean": ("#4E5850", "#66726A", "#A8B49C", "#6E6A58"),
+    "hothouse": ("#3A4A38", "#566A4C", "#E89AB0", "#8A7A5A"),
+    "lab": ("#3E5058", "#58707A", "#B8E0C8", "#7A8A94"),
+    "calm": ("#B4C2BE", "#CCD8D4", "#FBFFFC", "#9CB0AC"),
+    "still": ("#3A4458", "#54627C", "#C8A060", "#8A6A4A"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 
@@ -245,7 +251,7 @@ def tileset() -> Image.Image:
                     px[1, :, :3] = mix(top, (255, 240, 210), .45)
                     px[2:4, :, :3] = top
                     for x in range(T):   # Borde irregular bajo la superficie.
-                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer", "trench") else 5 + int(rng.integers(0, 4)) if theme == "woods" else 4 + int(rng.integers(0, 2)) if theme == "stumps" else 4
+                        depth = 4 + int(rng.integers(0, 3)) if theme in ("scrap", "town", "sewer", "trench") else 5 + int(rng.integers(0, 4)) if theme in ("woods", "marsh") else 4 + int(rng.integers(0, 2)) if theme in ("stumps", "hothouse") else 4
                         px[4:depth, x, :3] = mix(top, (40, 16, 62), .35)
                         px[depth, x, :3] = line
             elif col < SPIKE:

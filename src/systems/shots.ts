@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { MAUL, TRAIL } from '../config/arms';
+import { REFLECT } from '../config/liquids';
 import { CHARGE, LANCE, NOISE, REPLY, ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
@@ -10,7 +11,7 @@ import { overlaps } from '../core/types';
 import type { WeaponId } from '../data/skills';
 import type { Enemy, Hit } from '../entities/enemy';
 import type { GameScene } from '../scenes/game';
-import type { Combat } from './combat';
+import type { Blow, Combat } from './combat';
 import { around } from './hazards';
 
 interface Shot {
@@ -24,6 +25,8 @@ interface Shot {
   /** Prende lo que toca; con «Reguero» también deja llamas por donde pasa. */
   fire?: boolean;
   dropped?: number;
+  /** Con qué golpea a los objetos. */
+  blow?: Blow;
   /** Rebotes que le quedan. */
   bounces: number;
   /** Enemigos que aún puede atravesar. */
@@ -36,11 +39,17 @@ interface Shot {
 const SPLINTER = { speed: 340, damage: 2, ms: 260 } as const;
 const QUAKE_SPEED = 260;
 const QUAKE_MS = 480;
+/** Hasta dónde busca a quién devolverle lo que tiró. */
+const RETURN_PX = 420;
+/** «Etiqueta»: cuánto dura la marca y cuánto dobla cada bala hacia ella. */
+const TAG = { ms: 3600, turn: 5.2 } as const;
 
 export class Shots {
   private list: Shot[] = [];
   /** Astillas nacidas en este cuadro: se suman al terminar de recorrer los disparos. */
   private splinters: Shot[] = [];
+  /** A quién siguen las balas. */
+  private tag?: { target: Enemy; until: number; label: Phaser.GameObjects.Image } | undefined;
 
   constructor(private readonly game: GameScene, private readonly combat: Combat) {}
 
@@ -75,6 +84,18 @@ export class Shots {
     });
   }
 
+  /** Guardia reflectora: lo que venía hacia Rook sale hacia quien lo tiró, o por donde vino. */
+  reflect(x: number, y: number, vx: number, vy: number): void {
+    const { game } = this;
+    const speed = Math.max(300, Math.hypot(vx, vy));
+    const foe = this.combat.nearestEnemy(x + Math.sign(vx) * RETURN_PX * 0.5, y, RETURN_PX * 0.6);
+    const aim = foe ? Math.atan2(foe.middle.y - y, foe.middle.x - x) : Math.atan2(vy, vx);
+    const sprite = game.add.sprite(x, y, ATLAS, 'fx/bigshot/0').setDepth(DEPTH.fx).setTint(0xbff4ff).setRotation(aim).play('fx/bigshot');
+    audio.sfx('glint');
+    game.fx.shake(3, 90);
+    this.list.push({ sprite, vx: Math.cos(aim) * speed, vy: Math.sin(aim) * speed, damage: REFLECT.damage, kind: 'shot', weapon: state.melee, charged: true, blow: 'mirror', pierce: 0, struck: new Set(), left: 2400, bounces: 0 });
+  }
+
   /** Lanza de fuego arrojada: recta, corta y sin freno. */
   lance(x: number, y: number, direction: 1 | -1): void {
     const sprite = this.game.add.sprite(x, y, ATLAS, 'fx/lance/0').setDepth(DEPTH.fx).play('fx/lance').setFlipX(direction < 0);
@@ -105,11 +126,43 @@ export class Shots {
     });
   }
 
+  /** «Etiqueta»: el primer disparo marca a alguien y los siguientes doblan hacia él. */
+  private mark(target: Enemy): void {
+    if (!target.active || !state.skill('tag')) return;
+    const until = this.game.time.now + TAG.ms;
+    if (this.tag?.target === target) return void (this.tag.until = until);
+    this.tag?.label.destroy();
+    this.tag = { target, until, label: this.game.add.image(target.x, target.y, ATLAS, 'fx/tag/0').setDepth(DEPTH.fx) };
+  }
+
+  private seek(shot: Shot, dt: number): void {
+    const { tag } = this;
+    if (!tag || shot.struck.has(tag.target)) return;
+    const { x, y } = tag.target.middle;
+    const [now, want] = [Math.atan2(shot.vy, shot.vx), Math.atan2(y - shot.sprite.y, x - shot.sprite.x)];
+    const gap = Math.atan2(Math.sin(want - now), Math.cos(want - now));
+    const angle = now + Math.sign(gap) * Math.min(Math.abs(gap), (TAG.turn * dt) / 1000);
+    const speed = Math.hypot(shot.vx, shot.vy);
+    [shot.vx, shot.vy] = [Math.cos(angle) * speed, Math.sin(angle) * speed];
+    shot.sprite.setRotation(angle);
+  }
+
+  private tickTag(): void {
+    const { tag } = this;
+    if (!tag) return;
+    const { target, label, until } = tag;
+    if (target.active && until > this.game.time.now) return void label.setPosition(target.x, target.middle.y - target.body.height / 2 - 14);
+    label.destroy();
+    this.tag = undefined;
+  }
+
   tick(dt: number): void {
+    this.tickTag();
     const view = this.game.cameras.main.worldView;
     this.list = this.list.filter((shot) => {
       const { sprite } = shot;
       shot.left -= dt;
+      if (this.tag && shot.weapon === 'gauntlet' && shot.kind === 'shot') this.seek(shot, dt);
       sprite.x += (shot.vx * dt) / 1000;
       sprite.y += (shot.vy * dt) / 1000;
       if (shot.fire && state.skill('trail') && Math.abs(sprite.x - (shot.dropped ?? sprite.x)) > TRAIL.gapPx) {
@@ -169,10 +222,11 @@ export class Shots {
       const result = this.combat.inflict(target, { damage, x: sprite.x - Math.sign(vx) * 14, y: sprite.y, kind, weapon, fire, heavy: charged, charged });
       this.game.fx.spark(sprite.x, sprite.y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
+      if (result === 'hurt' && weapon === 'gauntlet' && kind === 'shot') this.mark(target);
       return result !== 'hurt' || shot.pierce-- <= 0;
     }
     const object = this.combat.hittables.find(({ rect }) => overlaps(box, rect));
-    object?.onHit(charged, fire ? 'fire' : undefined);
+    object?.onHit(charged, shot.blow ?? (fire ? 'fire' : undefined));
     if (!object && shot.bounces > 0 && this.game.room.isSolid(sprite.x, sprite.y)) {
       shot.bounces--;
       shot.vx *= -1;

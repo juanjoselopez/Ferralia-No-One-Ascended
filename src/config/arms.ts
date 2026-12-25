@@ -85,6 +85,10 @@ export const ARMS: Record<MeleeId, ArmDef> = {
 export const TRAIL = { ms: 2200, everyMs: 420, damage: 1, gapPx: 24, halfPx: 9, high: 18 } as const;
 /** Avivar: cuántos golpes de fuego hacen falta, en cuánto tiempo, y el estallido. */
 export const STOKE = { hits: 3, memoryMs: 4200, damage: 8, radius: 52 } as const;
+/** Horno: lo que estalla cuando se juntan fuego y veneno. */
+export const OVEN = { damage: 13, radius: 64 } as const;
+/** Réplica del Martillo: segundo temblor, más ancho y más débil, un momento después. */
+export const AFTERSHOCK = { ms: 420, damage: 4, radius: 74 } as const;
 /** Contagio: hasta dónde salta el fuego de quien cae ardiendo. */
 export const CONTAGION_PX = 96;
 /** Martillo: aturdimiento del Campanazo, onda de cada golpe y piedras del Epicentro. */

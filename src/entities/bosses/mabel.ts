@@ -40,7 +40,7 @@ export class Mabel extends Boss {
   private readonly floor: number;
 
   constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'mabel/idle/0', { w: 28, h: 44, feet: 64 }, HP);
+    super(game, x, y, 'mabel/idle/0', { w: 28, h: 44, feet: 70 }, HP);
     this.floor = y;
     this.body.setAllowGravity(false);
     this.loop('mabel/idle');

@@ -34,7 +34,7 @@ export class Varga extends Boss {
   private readonly glow = { x: 0, y: 0, r: 54, on: false };
 
   constructor(game: GameScene, x: number, y: number, stage: Floor) {
-    super(game, x, y, 'varga/idle/0', { w: 24, h: 46, feet: 64 }, HP);
+    super(game, x, y, 'varga/idle/0', { w: 24, h: 46, feet: 71 }, HP);
     this.stage = stage;
     // Camina sobre el suelo agrietado sin caerse: solo baja cuando la historia lo baja.
     this.body.setAllowGravity(false);

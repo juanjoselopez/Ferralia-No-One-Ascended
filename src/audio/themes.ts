@@ -511,4 +511,80 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.3, length: 0.11, notes: seq('k . . h s . . . | k . k . s . . h') },
     ],
   },
+  // La Linde: un vals precioso, con una nota que no es de ahí.
+  marsh: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'sine', gain: 0.16, length: 0.7, attack: 0.02, notes: seq(`
+        A4 . B4 . C5 . | D5 . . B4 . . | G4 . . B4 . D5 | C5 . . . . . |
+        A4 . B4 . C5 . | E5 . . D5 . . | C5 . A4 . E4 . | G#4 . . . . . `) },
+      { wave: 'triangle', gain: 0.14, length: 1, attack: 0.03, notes: seq(`
+        F2 . . C3 . . | F2 . . B2 . . | E2 . . B2 . . | A2 . . E3 . . |
+        F2 . . C3 . . | F2 . . B2 . . | A2 . . E3 . . | E2 . . B2 . . `) },
+    ],
+  },
+  // Promedio: cinco notas iguales. Todos los días.
+  mean: {
+    stepS: 0.2,
+    tracks: [
+      { wave: 'triangle', gain: 0.16, length: 0.3, notes: seq(`
+        G4 . G4 . G4 . G4 . G4 . | G4 . G4 . G4 . G4 . G4 . | G4 . G4 . A4 . G4 . G4 . | G4 . G4 . G4 . G4 . G4 . |
+        A4 . A4 . A4 . A4 . A4 . | A4 . A4 . G4 . A4 . A4 . | G4 . G4 . G4 . G4 . G4 . | G4 . G4 . G4 . G4 . G4 . `) },
+      { wave: 'sine', gain: 0.18, length: 1.6, attack: 0.05, notes: seq(`
+        C3 . . . . . G2 . . . | C3 . . . . . G2 . . . | A2 . . . . . E2 . . . | C3 . . . . . G2 . . . |
+        F2 . . . . . C3 . . . | F2 . . . . . C3 . . . | C3 . . . . . G2 . . . | C3 . . . . . G2 . . . `) },
+    ],
+  },
+  // Los Invernaderos: todo crece demasiado rápido.
+  hothouse: {
+    stepS: 0.15,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 0.36, notes: seq(`
+        E4 . . F4 . . G4 . | A4 . G4 . F4 . . . | E4 . . B4 . . A4 . | G4 . . . F4 . . . |
+        E5 . . D5 . . C5 . | B4 . . . G4 . . . | A4 . . C5 . . A4 . | B4 . . . D#5 . . . `) },
+      { wave: 'sawtooth', gain: 0.05, length: 0.24, notes: seq(`
+        E2 . E3 . B2 . E2 . | F2 . F3 . C3 . F2 . | E2 . E3 . B2 . E2 . | F2 . F3 . C3 . F2 . |
+        E2 . E3 . B2 . E2 . | G2 . G3 . D3 . G2 . | F2 . F3 . C3 . F2 . | B1 . B2 . F#2 . B1 . `) },
+      { wave: 'drum', gain: 0.2, length: 0.09, notes: seq('k . h k . h k . | k . h . s . h h') },
+    ],
+  },
+  // Sala de mezclas: tres goteos que no terminan de ponerse de acuerdo.
+  lab: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'sine', gain: 0.17, length: 0.5, attack: 0.005, notes: seq(`
+        C5 . . G4 . . D#4 . | G4 . . . . . . . | C5 . . D#5 . . D5 . | C5 . . . G4 . . . |
+        G#4 . . C5 . . D#5 . | D5 . . . . . . . | F4 . . G#4 . . C5 . | B4 . . . . . . . `) },
+      { wave: 'triangle', gain: 0.2, length: 0.4, notes: seq(`
+        C2 . . C3 . . G2 . | C2 . . C3 . . G2 . | C2 . . C3 . . G2 . | D#2 . . D#3 . . A#2 . |
+        G#1 . . G#2 . . D#2 . | G1 . . G2 . . D2 . | F2 . . F3 . . C3 . | G1 . . G2 . . D2 . `) },
+      { wave: 'drum', gain: 0.12, length: 0.06, notes: seq('h . . h . . h .') },
+    ],
+  },
+  // Programa Calma: la espera es parte del viaje.
+  calm: {
+    stepS: 0.21,
+    tracks: [
+      { wave: 'sine', gain: 0.15, length: 1, attack: 0.01, notes: seq(`
+        E5 . . G5 . . B4 . | C5 . . . . . A4 . | F5 . . E5 . . D5 . | B4 . . . . . . . |
+        G5 . . F#5 . . E5 . | C#5 . . . . . E5 . | F5 . . A4 . . C5 . | B4 . . . D5 . . . `) },
+      { wave: 'triangle', gain: 0.16, length: 0.6, notes: seq(`
+        C3 . . G2 . . C3 . | A2 . . E2 . . A2 . | D3 . . A2 . . D3 . | G2 . . D2 . . G2 . |
+        E2 . . B2 . . E2 . | A2 . . E2 . . A2 . | D3 . . A2 . . D3 . | G2 . . D2 . . G2 . `) },
+      { wave: 'drum', gain: 0.07, length: 0.05, notes: seq('h . h . h . h h') },
+    ],
+  },
+  // La Torre: sube. No hay otra dirección.
+  still: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 0.55, notes: seq(`
+        D4 . F4 . A4 . . . | G4 . . . E4 . . . | F4 . A#4 . D5 . . . | C5 . . . . . . . |
+        D5 . . . C5 . A4 . | C5 . . . F4 . . . | A#4 . . A4 . . G4 . | A4 . . . C#5 . . . `) },
+      { wave: 'sawtooth', gain: 0.05, length: 0.3, notes: seq(`
+        D2 . D3 . A2 . D3 . | C2 . C3 . G2 . C3 . | A#1 . A#2 . F2 . A#2 . | C2 . C3 . G2 . C3 . |
+        D2 . D3 . A2 . D3 . | F2 . F3 . C3 . F3 . | G2 . G3 . D3 . G3 . | A1 . A2 . E2 . A2 . `) },
+      { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . h . s . h .') },
+    ],
+  },
 };

@@ -42,7 +42,11 @@ export const MIRROR_ROOMS: RoomDef[] = [
   {
     // La consola queda lejos de la puerta: alguien sostiene y alguien corre.
     ...BASE, theme: 'maker', id: 'g_relay', name: 'room.g_relay', width: 88, height: 23, map: [37, 2, 2.5, 1],
-    solids: [[0, 19, 88, 4], [0, 0, 88, 4], [68, 0, 1, 15], [25, 17, 3, 2], [37, 16, 3, 3], [45, 17, 3, 2]],
+    solids: [[0, 19, 88, 4], [0, 0, 88, 4], [68, 0, 1, 15], [25, 17, 3, 2], [37, 16, 3, 3], [45, 17, 3, 2], [0, 4, 2, 9], [2, 11, 10, 2], [11, 4, 1, 3]],
+    relays: [{ id: 'mirror.relay', column: 11, floor: 11, from: [36.4, 17.8], direction: -1 }],
+    platforms: [[14, 15, 4]],
+    pickups: [{ kind: 'core', id: 'core.relay', x: 4, y: 11 }],
+    hints: [{ x: 32, range: 3, text: 'hint.relay' }],
     carve: [[57, 19, 4, 4]],
     spikes: [[57, 22, 4]],
     light: {
@@ -70,11 +74,14 @@ export const MIRROR_ROOMS: RoomDef[] = [
   },
   {
     ...BASE, theme: 'maker', id: 'g_control', name: 'room.g_control', music: 'chamber', width: 66, height: 23, map: [41, 1, 2, 1],
-    solids: [[0, 19, 66, 4], [0, 0, 66, 4], [54, 8, 8, 1]],
+    solids: [[0, 19, 66, 4], [0, 0, 66, 4], [54, 8, 8, 1], [0, 4, 2, 7], [2, 9, 12, 2], [13, 4, 1, 1]],
+    relays: [{ id: 'mirror.control', column: 13, floor: 9, from: [33.4, 17.6], direction: -1 }],
+    platforms: [[16, 14, 4]],
+    hints: [{ x: 26, range: 3, text: 'hint.relay' }],
     glints: [[44, 15, 3], [49, 11, 3]],
     props: [...row('pillar', 19, 14, 46, 60), ...row('map', 14, 28), ...row('table', 19, 28), ...row('console', 19, 35, 39), ...row('board', 15, 52)],
     beacon: { x: 9, y: 19, spawn: 'beacon' },
-    pickups: [{ kind: 'relic', id: 'relic.5', x: 53, y: 19 }, { kind: 'gear', id: 'gear.glass', x: 59.5, y: 8 }],
+    pickups: [{ kind: 'relic', id: 'relic.5', x: 53, y: 19 }, { kind: 'core', id: 'core.control', x: 4, y: 9 }, { kind: 'gear', id: 'gear.glass', x: 59.5, y: 8 }],
     exits: [{ rect: [0, 0, 1, 19], to: 'g_tower', spawn: 'right' }, { rect: [65, 0, 1, 19], to: 'g_lens', spawn: 'left' }],
     spawns: { left: [3, 19], right: [63, 19], beacon: [9, 19] },
   },

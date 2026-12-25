@@ -30,7 +30,7 @@ export class Grit extends Boss implements Ear {
   private cool = 0;
 
   constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'grit/idle/0', { w: 26, h: 44, feet: 62 }, HP);
+    super(game, x, y, 'grit/idle/0', { w: 26, h: 44, feet: 68 }, HP);
     this.heard.x = x;
     this.once('destroy', game.noise.add(this));
     game.chimes.forEach((chime) => chime.onRing.push(() => this.wince(chime.x)));

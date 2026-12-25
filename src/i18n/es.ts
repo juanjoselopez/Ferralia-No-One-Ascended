@@ -27,6 +27,10 @@ import { quarry } from './quarry';
 import { vein } from './vein';
 import { waste } from './waste';
 import { whisper } from './whisper';
+import { average } from './average';
+import { calm } from './calm';
+import { unlabeled } from './unlabeled';
+import { verdin } from './verdin';
 export const es = {
   ...chapter1.es,
   ...dev.es,
@@ -53,6 +57,10 @@ export const es = {
   ...hush.es,
   ...vein.es,
   ...whisper.es,
+  ...average.es,
+  ...calm.es,
+  ...unlabeled.es,
+  ...verdin.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Ecos de los Hacedores',
   'title.continue': 'Continuar',

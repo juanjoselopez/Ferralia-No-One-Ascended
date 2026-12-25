@@ -51,7 +51,7 @@ export const LOUD = 0.8;
 /** Lo que deja el contacto con cada enemigo. Los jefes lo dicen en su propia clase. */
 export const ELEMENT_OF: Partial<Record<EnemyKind, Element>> = {
   torch: 'fire', burner: 'fire', slag: 'fire', welder: 'fire', bellows: 'fire', helio: 'fire', mirrorer: 'fire', walker: 'fire',
-  blob: 'poison', crawler: 'poison', scorpion: 'poison', lamprey: 'poison', bramble: 'poison',
+  blob: 'poison', crawler: 'poison', vial: 'poison', twin: 'poison', reagent: 'poison', scorpion: 'poison', lamprey: 'poison', bramble: 'poison',
   eel: 'water', jelly: 'water', suit: 'water', turtle: 'water', net: 'water',
   absent: 'fear', dropper: 'fear', queue: 'fear', dangler: 'fear',
   echobat: 'noise', listener: 'noise',

@@ -10,6 +10,7 @@ export type Speaker =
   | 'tilo' | 'rufina' | 'yema' | 'pico' | 'hackett' | 'elia' | 'rootmother' | 'cardo'
   | 'candida' | 'gaspar' | 'tita' | 'mabel' | 'varga'
   | 'grit' | 'basalto' | 'vera' | 'timo' | 'rocco'
+  | 'remedios' | 'nico' | 'sloth' | 'volunteer' | 'fango' | 'lucanne' | 'nine'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
   | 'record';
 

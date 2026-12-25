@@ -89,17 +89,17 @@ export const STATION_ROOMS: RoomDef[] = [
   },
   {
     // Túnel de hilos: anuncia a la Hilandera mucho antes de verla.
-    ...SEWER, id: 'u_webs', name: 'room.u_webs', width: 92, height: 25, map: [22, 4, 2.5, 1],
-    solids: [[0, 21, 92, 4], [0, 0, 92, 5], [0, 5, 1, 16], [91, 5, 1, 16], [14, 10, 8, 2], [22, 10, 1, 7]],
-    carve: [[0, 17, 1, 4], [91, 17, 1, 4], [62, 21, 9, 4], [34, 21, 13, 4]],
-    liquids: [[62, 21, 9, 4], [34, 21, 13, 4]],
+    ...SEWER, id: 'u_webs', name: 'room.u_webs', width: 92, height: 28, map: [22, 4, 2.5, 1],
+    solids: [[0, 21, 92, 7], [0, 0, 92, 5], [0, 5, 1, 16], [91, 5, 1, 16], [14, 10, 8, 2], [22, 10, 1, 7]],
+    carve: [[0, 17, 1, 4], [91, 17, 1, 4], [62, 21, 9, 4], [34, 21, 13, 4], [47, 22, 8, 3]],
+    liquids: [[62, 21, 9, 4], [34, 21, 13, 4], [47, 22, 8, 3]],
     platforms: [[39, 18, 4]],
     props: [
       ...[4, 30, 50, 74].map((x): PropDef => ({ frame: 'prop/web', x: x + 2.6, y: 9.9, alpha: 0.8 })), ...[22, 45, 66, 88].map((x): PropDef => ({ frame: 'prop/web', x: x - 0.6, y: 9.9, alpha: 0.8, flip: true })),
       ...[80, 57, 31].map((x): PropDef => ({ frame: 'prop/cocoon', x, y: 12, alpha: 0.75 })), ...row('crate', 21, 86), ...row('heap/2', 21, 54), ...row('letter', 21, 27),
     ],
     enemies: [['crawler', 82, 7.6], ['crawler', 74, 7.6], ['rat', 58, 21], ['crawler', 53, 7.6], ['crawler', 41, 7.6], ['collector', 29, 21], ['crawler', 10, 7.6]],
-    pickups: [{ kind: 'gear', id: 'gear.webs', x: 16, y: 10 }, { kind: 'item', id: 'letter.2', x: 5.5, y: 21 }],
+    pickups: [{ kind: 'gear', id: 'gear.webs', x: 16, y: 10 }, { kind: 'gear', id: 'gear.webs.deep', x: 53, y: 25 }, { kind: 'item', id: 'letter.2', x: 5.5, y: 21 }],
     exits: [{ rect: [91, 17, 1, 4], to: 'u_archive', spawn: 'left' }, { rect: [0, 17, 1, 4], to: 'u_nest', spawn: 'right' }],
     spawns: { right: [88.5, 21], left: [3, 21] },
   },

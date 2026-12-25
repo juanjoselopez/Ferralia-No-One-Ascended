@@ -23,7 +23,7 @@ const SQUARE: NpcDef[] = [
   { id: 'gully', x: 80, y: 22, talk: 'C3-gully-4', requires: 'C3-13', faceLeft: true },
   // La gente de Susurro, desde el final del capítulo 6.
   { id: 'rocco', x: 26.6, y: 22, talk: 'C6-rocco-4', after: [{ when: ['kill.echobat.8', 'C6-rocco-1'], talk: 'C6-rocco-3', once: true }], requires: 'C6-12' },
-  { id: 'timo', x: 53, y: 22, talk: 'C6-timo-4', after: [{ when: ['count.sign.4', 'C6-timo-1'], talk: 'C6-timo-3', once: true }], requires: 'C6-12' },
+  { id: 'timo', x: 53, y: 22, talk: 'C6-timo-4', after: [{ when: ['count.sign.4', 'C6-timo-1'], talk: 'C6-timo-3', once: true }, { when: ['C7-08'], talk: 'C7-timo', once: true }], requires: 'C6-12' },
   { id: 'vera', x: 56.4, y: 22, talk: 'C6-vera-5', after: [{ when: ['C6-wheels'], talk: 'C6-vera-nela', once: true }, { when: ['C6-timo-3'], talk: 'C6-vera-4' }], requires: 'C6-12', faceLeft: true },
   { id: 'basalto', x: 87.4, y: 22, talk: 'C6-basalto-1', requires: 'C6-12', faceLeft: true },
 ];
@@ -42,8 +42,8 @@ export const SALVIA_ROOMS: RoomDef[] = [
     enemies: [['soldier', 78, 22]],
     pickups: [{ kind: 'gear', id: 'gear.quay', x: 71, y: 11 }, { kind: 'item', id: 'mark.2', x: 63.5, y: 13 }],
     hints: [{ x: 70, range: 5, text: 'hint.lamp' }],
-    exits: [{ rect: [0, 18, 1, 4], to: 'r_dredge', spawn: 'right' }, { rect: [91, 18, 1, 4], to: 's_square', spawn: 'left' }, { rect: [33, 19, 2, 3], to: 'l_landing', spawn: 'pier', door: true, requires: 'C4-01' }],
-    spawns: { left: [3, 22], right: [88.5, 22], pier: [34, 22] },
+    exits: [{ rect: [0, 18, 1, 4], to: 'r_dredge', spawn: 'right' }, { rect: [91, 18, 1, 4], to: 's_square', spawn: 'left' }, { rect: [33, 19, 2, 3], to: 'l_landing', spawn: 'pier', door: true, requires: 'C4-01' }, { rect: [12, 19, 2, 3], to: 'li_road', spawn: 'cart', door: true, requires: 'C7-01' }],
+    spawns: { left: [3, 22], right: [88.5, 22], pier: [34, 22], cart: [13, 22] },
   },
   {
     // El centro del capítulo: el Faro, la cocina de Ramona, la bomba, las escaleras y el camino a la represa.

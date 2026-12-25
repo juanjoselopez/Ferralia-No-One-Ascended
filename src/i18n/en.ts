@@ -24,6 +24,10 @@ import { quarry } from './quarry';
 import { vein } from './vein';
 import { waste } from './waste';
 import { whisper } from './whisper';
+import { average } from './average';
+import { calm } from './calm';
+import { unlabeled } from './unlabeled';
+import { verdin } from './verdin';
 import type { TextKey } from './index';
 
 export const en: Record<TextKey, string> = {
@@ -52,6 +56,10 @@ export const en: Record<TextKey, string> = {
   ...hush.en,
   ...vein.en,
   ...whisper.en,
+  ...average.en,
+  ...calm.en,
+  ...unlabeled.en,
+  ...verdin.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',

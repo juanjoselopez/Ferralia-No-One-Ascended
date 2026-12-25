@@ -17,6 +17,7 @@ import { Helio, Mirrorer, Moth } from './mirrors';
 import { KeySoldier, Lamprey, NetDrone } from './tide';
 import { BrokenEcho, Sapper, Sentry } from './trench';
 import { Blob, Collector, Crawler, Meter } from './undercity';
+import { Aseptic, Reagent, Sprayer, Twin, Vial, Vine } from './verdin';
 import { Bramble, Pruner, Soot, Spore } from './woods';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;
@@ -68,6 +69,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   echobat: (game, x, y) => new EchoBat(game, x, y),
   dangler: (game, x, y) => new Dangler(game, x, y),
   listener: (game, x, y) => new Listener(game, x, y),
+  vial: (game, x, y) => new Vial(game, x, y),
+  twin: (game, x, y) => new Twin(game, x, y),
+  sprayer: (game, x, y) => new Sprayer(game, x, y),
+  vine: (game, x, y) => new Vine(game, x, y),
+  aseptic: (game, x, y) => new Aseptic(game, x, y),
+  reagent: (game, x, y) => new Reagent(game, x, y),
   torch: (game, x, y) => new Torch(game, x, y),
   absent: (game, x, y) => new Absent(game, x, y),
   dropper: (game, x, y) => new Dropper(game, x, y),

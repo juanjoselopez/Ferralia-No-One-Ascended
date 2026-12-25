@@ -10,7 +10,7 @@ const FLOOR = 19;
 /** Telas de Susurro: distinguen a la gente que pasa corriendo. */
 const CLOTH = [0xf0d0a0, 0xb8d8d0, 0xe0b8b4, 0xd0c4e8] as const;
 
-function stage(game: GameScene, column: number, facing: 1 | -1, row = FLOOR): void {
+export function stage(game: GameScene, column: number, facing: 1 | -1, row = FLOOR): void {
   const { player, ui } = game;
   player.frozen = true;
   game.locked = true;

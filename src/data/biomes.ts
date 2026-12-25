@@ -5,12 +5,16 @@
  */
 import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
+import { CALM_ROOMS, STILL_ROOMS } from './rooms/calm';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
 import { GEODE_ROOMS } from './rooms/geode';
 import { GLASS_ROOMS } from './rooms/glass';
+import { HOTHOUSE_ROOMS } from './rooms/hothouse';
 import { KILN_ROOMS, MANOR_ROOMS } from './rooms/kilns';
+import { AVERAGE_ROOMS, VERGE_ROOMS } from './rooms/marsh';
+import { LAB_ROOMS } from './rooms/mixing';
 import { MIRROR_ROOMS } from './rooms/mirrors';
 import { NINE_ROOMS } from './rooms/nine';
 import { HUSH_ROOMS, PIT_EDGE_ROOMS } from './rooms/quarry';
@@ -78,6 +82,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'geode', name: 'biome.geode', color: 0x5a4aa0, rooms: GEODE_ROOMS, sheet: 'geode' },
   { id: 'nine', name: 'biome.nine', color: 0x5a7264, rooms: NINE_ROOMS, sheet: 'geode' },
   { id: 'vein', name: 'biome.vein', color: 0x8a3a48, rooms: VEIN_ROOMS, sheet: 'vein' },
+  { id: 'marsh', name: 'biome.marsh', color: 0x5a9aa8, rooms: VERGE_ROOMS, sheet: 'marsh' },
+  { id: 'mean', name: 'biome.mean', color: 0x7a8a78, rooms: AVERAGE_ROOMS, sheet: 'marsh' },
+  { id: 'hothouse', name: 'biome.hothouse', color: 0xb86a84, rooms: HOTHOUSE_ROOMS, sheet: 'verdin' },
+  { id: 'lab', name: 'biome.lab', color: 0x4a8a84, rooms: LAB_ROOMS, sheet: 'verdin' },
+  { id: 'calm', name: 'biome.calm', color: 0x9ab8b4, rooms: CALM_ROOMS, sheet: 'calm' },
+  { id: 'still', name: 'biome.still', color: 0x8a6a94, rooms: STILL_ROOMS, sheet: 'calm' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

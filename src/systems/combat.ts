@@ -1,6 +1,6 @@
 /** Golpes, contacto y premios de la pelea. Los disparos están en shots.ts y los ataques enemigos, en hazards.ts. */
 import type * as Phaser from 'phaser';
-import { CONTAGION_PX, STOKE } from '../config/arms';
+import { CONTAGION_PX, OVEN, STOKE } from '../config/arms';
 import { audio } from '../audio/engine';
 import { COUNTER, HIT_STOP_MS, NOISE, ROOK } from '../config/physics';
 import { state } from '../core/state';
@@ -13,7 +13,7 @@ import { around, Hazards } from './hazards';
 import { Shots } from './shots';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire';
+export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -118,15 +118,32 @@ export class Combat {
 
   /** Un golpe de Rook, con lo que suma su arma: aturdir o avivar el fuego hasta que estalle. */
   inflict(enemy: Enemy, hit: Hit, stun = 0): HitResult {
-    const result = enemy.takeHit(hit);
+    const result = enemy.takeHit({ ...hit, venom: (hit.venom ?? 0) + this.dose(hit) });
     if (result !== 'hurt') return result;
     if (stun && enemy.active && !enemy.scripted) enemy.shock(stun);
+    if (hit.fire && enemy.venom.on && state.skill('oven')) return this.cook(enemy), result;
     if (!hit.fire || !state.skill('stoke') || !this.game.embers.stoke(enemy)) return result;
     const { x, y } = enemy.middle;
     this.game.fx.boom(x, y, 1.6);
     audio.sfx('boom');
     this.blast(x, y, STOKE.radius, { damage: STOKE.damage, heavy: true, weapon: 'lance' });
     return result;
+  }
+
+  /** Cuánto veneno lleva un golpe: el del ácido que Rook acaba de pisar y el de «Mala dosis». */
+  private dose({ weapon, heavy, kind }: Hit): number {
+    const dirty = this.game.spills.coated ? 1 : 0;
+    return dirty + (weapon === 'wrench' && heavy === true && kind === 'melee' && state.skill('dose') ? 1 : 0);
+  }
+
+  /** «Horno»: fuego y veneno juntos estallan. */
+  private cook(enemy: Enemy): void {
+    const { x, y } = enemy.middle;
+    enemy.venom.stop();
+    this.game.fx.boom(x, y, 2);
+    this.game.fx.shake(5, 160);
+    audio.sfx('boom');
+    this.blast(x, y, OVEN.radius, { damage: OVEN.damage, heavy: true, launch: true, weapon: 'lance' });
   }
 
   /** Hiere a todos los enemigos dentro de un círculo. */

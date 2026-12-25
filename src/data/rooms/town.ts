@@ -65,7 +65,7 @@ export const TOWN_ROOMS: RoomDef[] = [
       ], faceLeft: true },
       { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [
         { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' }, { when: ['C2-15'], talk: 'C2-plaza-lia' }, { when: ['C3-12'], talk: 'C3-plaza-lia' }, { when: ['C4-end'], talk: 'C4-lia' },
-      ] },
+      ], away: [['C7-01', 'C8-01']] },
     ],
     beacon: { x: 14, y: 19, spawn: 'beacon' },
     hints: [{ x: 14, range: 5, text: 'hint.beacon' }],

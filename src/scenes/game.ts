@@ -29,6 +29,7 @@ import { buildTimber } from '../story/timber';
 import { buildCrystals, type Chime } from '../story/crystals';
 import { buildQuarry, type LooseRock } from '../story/quarry';
 import { buildThickets } from '../story/thickets';
+import { buildLaboratory } from '../story/laboratory';
 import { buildWaterworks } from '../story/waterworks';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
@@ -51,6 +52,7 @@ import { RecallField } from '../systems/recall';
 import { addFlood, drawMud, type Flood } from '../systems/river';
 import { Room } from '../systems/room';
 import { Seismic } from '../systems/seismic';
+import { Spills } from '../systems/spills';
 import { Sun } from '../systems/sun';
 import { Tarfire } from '../systems/tarfire';
 import { Water } from '../systems/water';
@@ -101,6 +103,8 @@ export class GameScene extends Phaser.Scene {
   /** Solo donde hay charcos de petróleo. */
   tarfire?: Tarfire;
   mines!: Mines;
+  /** Ácido, burbujas y espuma en el suelo. */
+  spills!: Spills;
   disc!: SawDisc;
   /** Quemadura, veneno, ropa mojada, miedo y aturdimiento. */
   ailments!: Ailments;
@@ -173,6 +177,7 @@ export class GameScene extends Phaser.Scene {
     this.fx = new Effects(this);
     this.combat = new Combat(this);
     this.mines = new Mines(this);
+    this.spills = new Spills(this);
     this.embers = new Embers(this);
     this.disc = new SawDisc(this);
     this.room = new Room(this, def, this.fx);
@@ -231,6 +236,7 @@ export class GameScene extends Phaser.Scene {
     buildCrystals(this);
     buildQuarry(this);
     buildThickets(this);
+    buildLaboratory(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -256,6 +262,7 @@ export class GameScene extends Phaser.Scene {
     this.flood?.tick(dt);
     this.air?.tick(dt);
     this.mines.tick(dt);
+    this.spills.tick(dt);
     this.embers.tick(dt);
     this.tarfire?.tick(dt);
     this.disc.tick(dt);
@@ -351,7 +358,10 @@ export class GameScene extends Phaser.Scene {
     // En cinemáticas y al cambiar de sala, la caída es parte de la escena.
     if (this.leaving || player.frozen) return;
     const spiked = this.room.isSpike(player.x, player.y - 4);
-    const soaked = this.room.isLiquid(player.x, player.y - 8);
+    const deep = this.room.isLiquid(player.x, player.y - 8);
+    // Con el Sello ácido se camina por el fondo, y las armas salen envenenadas.
+    if (deep && state.can('seal')) this.spills.touch();
+    const soaked = deep && !state.can('seal');
     if (soaked) audio.sfx('splash');
     const burnt = this.molten?.burns(player.x, player.y) ?? false;
     if (burnt) this.fx.boom(player.x, player.y - 8, 0.9);

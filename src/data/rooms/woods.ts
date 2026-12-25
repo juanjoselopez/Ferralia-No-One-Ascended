@@ -4,6 +4,7 @@ import type { LaterTalk, PropDef, RoomDef, TileRect } from '../../core/types';
 /** Lo que Miri lee cuando Rook le lleva papeles: las cartas de Elia, y lo que haya quedado pendiente de la represa. */
 export const MIRI_LETTERS: readonly LaterTalk[] = [
   { when: ['item.ledger', 'C3-05'], talk: 'C3-account-1', once: true }, { when: ['C3-marks', 'count.mark.6'], talk: 'C3-letter', once: true }, { when: ['count.card.5'], talk: 'C4-cards', once: true },
+  { when: ['C7-13'], talk: 'C7-miri-1', once: true },
 ];
 
 const WOODS = { theme: 'woods', backdrop: 'woods', music: 'woods' } as const;

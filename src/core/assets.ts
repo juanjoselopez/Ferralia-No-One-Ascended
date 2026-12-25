@@ -56,6 +56,8 @@ const ANIMATION: Record<string, { fps: number; loop?: boolean }> = {
   lance: { fps: 16 },
   boost: { fps: 14, loop: false },
   flame: { fps: 11 },
+  pierce: { fps: 14, loop: false },
+  pound: { fps: 8, loop: false },
 };
 
 function loadImage(url: string): Promise<HTMLImageElement> {

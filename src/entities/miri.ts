@@ -6,6 +6,7 @@
  */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import { miriLook } from '../core/world';
 import type { GameScene } from '../scenes/game';
 import { airway, type Point } from '../systems/airway';
 import { Actor, PERSON_FEET } from './actor';
@@ -70,14 +71,19 @@ export class Miri extends Actor {
     this.setDepth(DEPTH.miri);
   }
 
+  /** Animación con la ropa que lleva hoy. */
+  private look(action: string): string {
+    return `${miriLook()}/${action}`;
+  }
+
   tick(dt: number): void {
     if (this.leaping) return;
     this.recover -= dt;
-    if (this.recover > 0) return this.loop('miri/scared');
+    if (this.recover > 0) return this.loop(this.look('scared'));
     if (this.mode === 'follow') return this.follow(dt);
     if (this.flying) this.land(this.game.room.supportBelow(this.x, this.y - 4));
     this.body.setVelocityX(0);
-    this.loop({ stay: 'miri/idle', hack: 'miri/hack', lever: 'miri/lever' }[this.mode]);
+    this.loop({ stay: this.look('idle'), hack: this.look('hack'), lever: this.look('lever') }[this.mode]);
   }
 
   private follow(dt: number): void {
@@ -108,7 +114,7 @@ export class Miri extends Actor {
     const hurry = 1 + Math.min(0.5, Math.max(0, Math.abs(dx) - 60) / 200);
     this.body.setVelocityX(moving ? step * RUN_SPEED * hurry : 0);
     this.face(moving ? dx : rook.x - this.x);
-    this.loop(moving ? 'miri/run' : 'miri/idle');
+    this.loop(moving ? this.look('run') : this.look('idle'));
   }
 
   /** En pleno salto: conserva el impulso y solo enciende la mochila si abajo no hay nada. */
@@ -117,7 +123,7 @@ export class Miri extends Actor {
     if (this.trying) this.stuck += dt;
     const dx = this.followX() - this.x;
     if (!this.dodging) this.body.setVelocityX(Math.abs(dx) > 14 ? Math.sign(dx) * RUN_SPEED : 0);
-    this.loop(this.body.velocity.y < 0 ? 'miri/jump' : 'miri/fall');
+    this.loop(this.body.velocity.y < 0 ? this.look('jump') : this.look('fall'));
     if (this.body.velocity.y > 40 && this.overVoid(this.x)) this.takeOff();
   }
 
@@ -132,7 +138,7 @@ export class Miri extends Actor {
     this.body.setVelocity(stay ? 0 : side * RUN_SPEED, -JUMP_SPEED);
     this.dodging = true;
     this.face(side);
-    this.loop('miri/jump');
+    this.loop(this.look('jump'));
   }
 
   private overVoid(x: number): boolean {
@@ -201,7 +207,7 @@ export class Miri extends Actor {
     const { velocity } = this.body;
     this.body.setVelocity(velocity.x + ((dx / distance) * speed - velocity.x) * blend, velocity.y + ((dy / distance) * speed - velocity.y) * blend);
     this.face(Math.abs(dx) > 10 ? dx : rook.x - this.x);
-    this.loop('miri/flyidle');
+    this.loop(this.look('flyidle'));
 
     // Apenas hay suelo útil debajo, apaga la mochila y cae.
     const support = room.supportBelow(this.x, this.y - 2);
@@ -248,7 +254,7 @@ export class Miri extends Actor {
         onUpdate: (tween) => {
           const k = tween.getValue() ?? 1;
           this.setPosition(from.x + (x - from.x) * k, from.y + (y - from.y) * k - Math.sin(k * Math.PI) * height);
-          this.loop(jet ? 'miri/flyidle' : k < 0.5 ? 'miri/jump' : 'miri/fall');
+          this.loop(jet ? this.look('flyidle') : k < 0.5 ? this.look('jump') : this.look('fall'));
         },
         onComplete: () => {
           this.body.setEnable(true);
@@ -268,7 +274,7 @@ export class Miri extends Actor {
     const from = x > widthPx / 2 ? widthPx + 24 : -24;
     this.setX(from);
     this.face(x - from);
-    this.loop('miri/run');
+    this.loop(this.look('run'));
     this.scene.tweens.add({
       targets: this, x, delay: 260, duration: (Math.abs(x - from) / RUN_SPEED) * 1000,
       onComplete: () => {
@@ -287,7 +293,7 @@ export class Miri extends Actor {
     const ms = (Math.abs(x - this.x) / RUN_SPEED) * 1000;
     this.recover = 0;
     await new Promise<void>((resolve) => {
-      this.scene.tweens.add({ targets: this, x, duration: ms, onUpdate: () => this.loop('miri/run'), onComplete: () => resolve() });
+      this.scene.tweens.add({ targets: this, x, duration: ms, onUpdate: () => this.loop(this.look('run')), onComplete: () => resolve() });
     });
     this.body.reset(x, this.y);
   }

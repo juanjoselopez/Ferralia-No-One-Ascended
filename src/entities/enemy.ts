@@ -11,6 +11,7 @@ import type { GameScene } from '../scenes/game';
 import { Actor, type BodyBox } from './actor';
 import { Burning } from './burning';
 import { tempo } from './tempo';
+import { Venom } from './venom';
 
 export interface Hit {
   damage: number;
@@ -30,6 +31,8 @@ export interface Hit {
   launch?: boolean;
   /** Prende fuego. */
   fire?: boolean;
+  /** Golpes de veneno que suma. */
+  venom?: number;
   /** Arma que gana la experiencia; sin ella, la decide `kind`. */
   weapon?: WeaponId;
 }
@@ -56,11 +59,14 @@ export abstract class Enemy extends Actor {
   readonly flammable: boolean = false;
   /** Tan inflamable que basta una chispa. */
   readonly volatile: boolean = false;
+  /** El ácido no le hace nada: vive en él o está hecho de otra cosa. */
+  readonly acidproof: boolean = false;
   /** Sabe nadar: el agua no le hace nada. */
   readonly aquatic: boolean = false;
   /** Su reloj es parte de un acertijo: no se apura con el ritmo de las peleas. */
   protected readonly timed: boolean = false;
   readonly burning: Burning;
+  readonly venom: Venom;
   protected stunned = 0;
   private drowning = 0;
   private spot = { x: 0, y: 0 };
@@ -71,6 +77,7 @@ export abstract class Enemy extends Actor {
     super(game, x, y, frame, box);
     this.setDepth(DEPTH.enemy);
     this.burning = new Burning(game, this);
+    this.venom = new Venom(game, this);
     this.once('destroy', () => this.burning.stop());
   }
 
@@ -88,12 +95,12 @@ export abstract class Enemy extends Actor {
 
   tick(dt: number): void {
     this.stunned -= dt;
-    const burnt = this.burning.tick(dt);
+    const burnt = this.burning.tick(dt) + this.venom.tick(dt);
     if (burnt) this.smolder(burnt);
     if (!this.active) return;
     if (this.ice) return this.tickIce();
     // El agua contaminada disuelve lo que cae en ella.
-    if (!this.scripted && this.game.room.isLiquid(this.x, this.y - 4)) return this.die();
+    if (!this.scripted && !this.acidproof && this.game.room.isLiquid(this.x, this.y - 4)) return this.die();
     if (this.perishes(dt) || this.stunned > 0 || this.game.player.frozen) return;
     if (Math.abs(this.game.player.x - this.x) > WAKE_RADIUS) {
       this.body.setVelocityX(0);
@@ -102,7 +109,7 @@ export abstract class Enemy extends Actor {
     this.act(this.timed ? dt : dt * tempo(this.anims.currentAnim?.key));
   }
 
-  /** Lo que el fuego quita entre golpe y golpe. */
+  /** Lo que el fuego y el veneno quitan entre golpe y golpe. */
   private smolder(damage: number): void {
     this.hp -= damage;
     this.flash();
@@ -171,6 +178,7 @@ export abstract class Enemy extends Actor {
     this.lastHit = hit.kind;
     this.lastWeapon = hit.weapon;
     if (hit.fire) this.burning.start();
+    if (hit.venom && !this.acidproof) this.venom.add(hit.venom);
     this.flash();
     if (!this.frozen) this.stunned = hit.launch ? RISE.stunMs : 160;
     if (hit.launch && this.body.allowGravity) this.body.setVelocityY(RISE.launch);

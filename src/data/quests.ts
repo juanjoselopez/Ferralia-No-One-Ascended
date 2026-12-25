@@ -421,6 +421,77 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 50, gauntlet: 50 }, bond: 8 },
   },
   {
+    id: 'unlabeled', kind: 'main', trunk: true, name: 'quest.unlabeled', start: 'ch6.done',
+    steps: [
+      { done: 'C7-01', text: 'quest.unlabeled.1', room: 'lantern' },
+      { done: 'C7-02', text: 'quest.unlabeled.2', room: 's_quay' },
+      { done: 'C7-03', text: 'quest.unlabeled.3', room: 'pr_square' },
+      { done: 'C7-04', text: 'quest.unlabeled.4', room: 'pr_ward' },
+      { done: 'culture.dead', text: 'quest.unlabeled.5', room: 'in_vat' },
+      { done: 'fango.dead', text: 'quest.unlabeled.6', room: 'me_lab' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 4 },
+  },
+  {
+    id: 'tenten', kind: 'main', trunk: true, name: 'quest.tenten', start: 'fango.dead',
+    steps: [
+      { done: 'C7-07', text: 'quest.tenten.1', room: 'ca_hall' },
+      { done: 'nine.dead', text: 'quest.tenten.2', room: 'ca_mirror' },
+      { done: 'C7-08', text: 'quest.tenten.3', room: 'ca_rows' },
+      { done: 'C7-09', text: 'quest.tenten.4', room: 'de_base' },
+      { done: 'lucanne.dead', text: 'quest.tenten.5', room: 'de_top' },
+      { done: 'C7-10', text: 'quest.tenten.6', room: 'de_control' },
+      { done: 'C7-11', text: 'quest.tenten.7', room: 'pr_square' },
+      { done: 'C7-13', text: 'quest.tenten.8', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 55, gauntlet: 55 }, bond: 9 },
+  },
+  {
+    id: 'sleeve', kind: 'side', name: 'quest.sleeve', start: 'C7-remedios-1',
+    steps: [
+      { done: 'count.sleeve.6', text: 'quest.sleeve.1', room: 'li_field' },
+      { done: 'C7-remedios-3', text: 'quest.sleeve.2', room: 'pr_ward' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 6 },
+  },
+  {
+    id: 'platypus', kind: 'side', name: 'quest.platypus', start: 'C7-nico-1',
+    steps: [
+      { done: 'C7-table', text: 'quest.platypus.1', room: 'me_store' },
+      { done: 'C7-nico-3', text: 'quest.platypus.2', room: 'pr_square' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 5 },
+  },
+  {
+    id: 'reports', kind: 'side', name: 'quest.reports', start: 'C7-lucanne-1',
+    steps: [
+      { done: 'count.receipt.4', text: 'quest.reports.1', room: 'ca_hall' },
+      { done: 'C7-lucanne-3', text: 'quest.reports.2', room: 'de_control' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 }, bond: 4 },
+  },
+  {
+    id: 'vials', kind: 'side', name: 'quest.vials', start: 'C7-sloth-1',
+    steps: [
+      { done: 'kill.vial.10', text: 'quest.vials.1', room: 'li_road' },
+      { done: 'C7-sloth-3', text: 'quest.vials.2', room: 'pr_square' },
+    ],
+    reward: { xp: { wrench: 30, gauntlet: 30 } },
+  },
+  {
+    id: 'naming', kind: 'side', name: 'quest.naming', start: 'C7-11',
+    steps: [{ done: 'C7-nine-1', text: 'quest.naming.1', room: 'pr_square' }],
+    reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 3 },
+  },
+  {
+    id: 'line2', kind: 'side', name: 'quest.line2', start: 'C7-pip-1',
+    steps: [
+      { done: 'item.order', text: 'quest.line2.1', room: 'me_store' },
+      { done: 'C7-pip-2', text: 'quest.line2.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 35, gauntlet: 35 }, bond: 4 },
+  },
+  {
     id: 'signs', kind: 'side', name: 'quest.signs', start: 'C6-timo-1',
     steps: [
       { done: 'count.sign.4', text: 'quest.signs.1', room: 'x_props' },

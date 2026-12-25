@@ -37,6 +37,7 @@ const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = 
   { flag: 'mabel.dead', frames: new Map([['prop/billboard', 'prop/billboard/blank']]) },
   { flag: 'C4-after', frames: new Map([['prop/daysboard/0', 'prop/daysboard/1']]) },
   { flag: 'C6-bell-end', frames: new Map([['prop/soup', 'prop/bundle']]) },
+  { flag: 'C7-10', frames: new Map([['prop/stillcolumn/1', 'prop/stillcolumn/0']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
 
@@ -47,9 +48,14 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
   { from: 'hackett.dead', until: 'C4-grave', rooms: /^b_/ },
   { from: 'C6-02', until: 'C6-04', rooms: /^(j_|y_square)/ },
   { from: 'C6-beam', until: 'C6-bell', rooms: /^ba_run/ },
+  { from: 'C7-01', until: 'C7-04', rooms: /^(li_(?!hut)|pr_|s_quay)/ },
+  { from: 'C7-09', until: 'C7-10', rooms: /^de_/ },
 ];
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
+
+/** Entre la quinta fila y la Linterna, Miri lleva puesta la bata 206. */
+export const miriLook = (): 'miri' | 'gowned' => (state.has('C7-08') && !state.has('C7-12') ? 'gowned' : 'miri');
 
 /** Con qué se dibuja una capa del fondo. */
 export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {

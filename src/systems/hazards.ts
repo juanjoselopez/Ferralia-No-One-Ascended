@@ -3,9 +3,11 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import type { Element } from '../config/ailments';
 import { DEPTH, TILE } from '../config/display';
+import { REFLECT } from '../config/liquids';
 import { GALE, GRAVITY, NOISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
-import { overlaps, type Rect } from '../core/types';
+import { state } from '../core/state';
+import { type Liquid, overlaps, type Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
 
 /** `tick` devuelve false cuando el peligro termina. */
@@ -54,6 +56,15 @@ export class Hazards {
     const { element, might } = typeof by === 'string' ? { element: by, might: 1 } : by;
     if (miri?.mode === 'follow' && overlaps(rect, miri.hitbox())) miri.hurt();
     return overlaps(rect, player.hitbox()) && player.hurt(might, fromX, true, element);
+  }
+
+  /** Guardia reflectora: lo que llegó justo cuando Rook golpeaba vuelve por donde vino. Devuelve true si se dio vuelta. */
+  private returned(x: number, y: number, vx: number, vy: number): boolean {
+    const { player, combat, time } = this.game;
+    if (player.parried !== time.now || !state.can('mirror')) return false;
+    player.parried = -1;
+    combat.shots.reflect(x, y, -vx * REFLECT.boost, -vy * REFLECT.boost);
+    return true;
   }
 
   /** El Viento aparta lo liviano que venga de frente. */
@@ -110,6 +121,7 @@ export class Hazards {
         sprite.x += (vx * dt) / 1000;
         sprite.y += (vy * dt) / 1000;
         const hit = this.strike(around(sprite.x, sprite.y, 5), sprite.x - vx, source);
+        if (this.returned(sprite.x, sprite.y, vx, vy)) return false;
         if (!hit && left > 0 && !this.game.room.isSolid(sprite.x, sprite.y)) return true;
         this.game.fx.puff(sprite.x, sprite.y, 0.5);
         return false;
@@ -173,7 +185,7 @@ export class Hazards {
   }
 
   /** Lanza un proyectil en arco que cae sobre un punto. */
-  private arc(frame: string, x: number, y: number, tx: number, ty: number, seconds: number, onLand: () => void, blast = true): Hazard {
+  private arc(frame: string, x: number, y: number, tx: number, ty: number, seconds: number, onLand: (x: number, y: number) => void, blast = true): Hazard {
     const sprite = this.game.add.sprite(x, y, ATLAS, frame).setDepth(DEPTH.fx);
     const vx = (tx - x) / seconds;
     let vy = (ty - y) / seconds - (GRAVITY * seconds) / 2;
@@ -190,9 +202,10 @@ export class Hazards {
         sprite.setRotation(Math.atan2(vy, vx));
         const direct = overlaps(around(sprite.x, sprite.y, 5), this.game.player.hitbox()) && this.game.player.vulnerable;
         if (left > 0 && !direct) return true;
-        onLand();
         if (blast) this.explode(sprite.x, sprite.y - 4, 24, source);
         else this.splash(sprite.x, sprite.y, source);
+        if (direct && this.returned(sprite.x, sprite.y, vx, Math.abs(vy) * 0.4)) return false;
+        onLand(sprite.x, sprite.y);
         return false;
       },
     };
@@ -202,13 +215,22 @@ export class Hazards {
     this.list.push(this.arc('fx/chalk/0', x, y, tx, ty, 0.75, () => undefined));
   }
 
+  /** Frasco en arco: donde se rompe, derrama. */
+  flask(liquid: Liquid, x: number, y: number, tx: number, ty: number, seconds = 0.8): void {
+    const flask = this.arc(`fx/flask/${liquid}`, x, y, tx, ty, seconds, (lx, ly) => {
+      audio.sfx('glint');
+      this.game.spills.pour(liquid, lx, ly);
+    }, false);
+    this.list.push(flask);
+  }
+
   /** Misil con aviso en el suelo del lugar donde caerá. */
   missile(x: number, y: number, tx: number): void {
     const floor = this.game.room.floorBelow(tx, y);
     const mark = this.game.add.image(tx, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
     this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
     audio.sfx('missile');
-    this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => mark.destroy()), extra: mark });
+    this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => { mark.destroy(); }), extra: mark });
   }
 
   /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */

@@ -2,6 +2,7 @@
 import { audio } from '../audio/engine';
 import { type Element, PANIC } from '../config/ailments';
 import { DEPTH, TILE } from '../config/display';
+import { CALM } from '../config/liquids';
 import { BOOTS, HOOK, NOISE, RECALL, ROOK } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
@@ -50,6 +51,10 @@ export class Player extends Actor {
   airJumpUsed = false;
   /** Lo que le queda de estar bajo una red o en un abrazo. Golpear lo acorta y el Impulso lo rompe. */
   snare = 0;
+  /** Lo que le queda de estar bajo el calmante: camina despacio. */
+  drowsy = 0;
+  /** En qué momento desvió el último golpe; con la Guardia, lo que venía volando vuelve. */
+  parried = -1;
   /** Mareo por esporas: se invierten izquierda y derecha. */
   dizzy = 0;
   /** Ráfaga que lo empuja; quien sopla la renueva en cada cuadro. */
@@ -236,6 +241,7 @@ export class Player extends Actor {
     this.gauntlet.countDown(dt);
     this.snare -= dt;
     this.dizzy -= dt;
+    this.drowsy -= dt;
     this.hook.countDown(dt);
     this.hurtTime -= dt;
     this.dropTime -= dt;
@@ -271,7 +277,7 @@ export class Player extends Actor {
       return;
     }
     const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir * (this.aerial.diving ? 0.5 : 1);
-    this.body.setVelocityX(approach(this.body.velocity.x, wish * ROOK.runSpeed * this.wade.factor * (this.snare > 0 ? SNARED : 1) + this.wind, accel * (dt / 1000)));
+    this.body.setVelocityX(approach(this.body.velocity.x, wish * ROOK.runSpeed * this.wade.factor * (this.snare > 0 ? SNARED : 1) * (this.drowsy > 0 ? CALM.slow : 1) + this.wind, accel * (dt / 1000)));
     this.wind = 0;
   }
 
@@ -438,6 +444,7 @@ export class Player extends Actor {
     if (!this.vulnerable || state.data.hp <= 0) return false;
     if (parry && state.can('counter') && this.wrench.fresh) {
       this.invulnerable = ROOK.invulnerableMs / 2;
+      this.parried = this.game.time.now;
       this.game.fx.levelUp(this);
       this.game.combat.hitStop(110);
       this.game.combat.riposte();

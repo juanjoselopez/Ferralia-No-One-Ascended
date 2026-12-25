@@ -6,6 +6,7 @@ from PIL import Image
 import faces_cogsend as cogsend
 import faces_grove as grove
 import faces_harbor as harbor
+import faces_lab as lab
 import faces_lead as lead
 import faces_machines as machines
 import faces_quarry as quarry
@@ -27,6 +28,7 @@ CAST = {
     grove: ("tilo", "rufina", "yema", "pico", "hackett", "cardo"),
     refinery: ("candida", "gaspar", "tita", "mabel", "varga"),
     quarry: ("grit", "basalto", "vera", "timo", "rocco"),
+    lab: ("remedios", "nico", "sloth", "volunteer", "fango", "lucanne", "nine"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 

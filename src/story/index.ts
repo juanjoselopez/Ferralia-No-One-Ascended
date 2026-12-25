@@ -1,4 +1,5 @@
 import type { GameScene } from '../scenes/game';
+import { calmStories } from './calm';
 import { chaseStories } from './chase';
 import { crestStories } from './crest';
 import { cutStories } from './cut';
@@ -9,8 +10,10 @@ import { galleryStories } from './gallery';
 import { garmStories } from './garm';
 import { glassStories } from './glass';
 import { groveStories } from './grove';
+import { hothouseStories } from './hothouse';
 import { kilnStories } from './kilns';
 import { manorStories } from './manor';
+import { marshStories } from './marsh';
 import { nineStories } from './nine';
 import { pitStories } from './pit';
 import { riverStories } from './riverbed';
@@ -20,6 +23,7 @@ import { shaftStories } from './shafts';
 import { sluiceStories } from './sluice';
 import { spillStories } from './spill';
 import { stationStories } from './station';
+import { stillStories } from './still';
 import { stumpStories } from './stumps';
 import { towerStories } from './tower';
 import { townStories } from './town';
@@ -33,4 +37,4 @@ import { yardStories } from './yard';
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories };

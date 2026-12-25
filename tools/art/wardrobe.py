@@ -3,6 +3,7 @@ Vestuario del acabado nuevo: colores, ropa y cola de cada personaje, iguales a l
 
 Solo dice en qué cambia cada uno respecto de `people.LOOKS`, que sigue siendo el acabado clásico.
 """
+import heads_lab
 import heads_quarry
 import heads_refinery
 import heads_river
@@ -10,7 +11,7 @@ import heads_road
 import heads_town
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS}
 
 NEW = {
     # Cogsend
@@ -71,6 +72,12 @@ NEW = {
     "vera": dict(fur="#5E4640", belly="#A88468", coat="#54405A", eye="#C8783A", scarf="", tail="none", neck=1, wear=(("poncho", "#54405A"), ("shawl", "#D0A448"))),
     "timo": dict(fur="#9A949C", belly="#F4F0EC", coat="#4A7E7A", eye="#F0A030", scarf="", grow=.78, tail="ringed", tail_color="#E8E4E4", bulk=0, wear=(("knit", "#D88A4A"),)),
     "rocco": dict(fur="#8A6E58", belly="#C8AC90", coat="#7A7E54", hat="#6E6488", eye="#5A4030", grow=.96, bulk=3, tail="none", wear=(("braces", "#5A4636"), ("scarf", "#8E5A58"))),
+    # Verdín
+    "remedios": dict(fur="#C89C78", belly="#F2E4CC", coat="#5E8A8E", hat="#F6F4EC", eye="#6E5A3E", trim="", neck=4, tail="puff", wear=(("apron", "#F0F0E4"),)),
+    "nico": dict(fur="#8A5E42", belly="#DCB68A", coat="#B8C4AC", eye="#7A4A2A", grow=.8, tail="flat", tail_color="#6E4A36", bulk=.6, wear=(("number", "#F0ECDC"),)),
+    "sloth": dict(fur="#9C8466", belly="#E6D4B0", coat="#B8C4AC", eye="#7A5A3A", bulk=1.4, tail="none", wear=(("number", "#F0ECDC"),)),
+    "volunteer": dict(fur="#8E7680", belly="#DCD8CC", coat="#B8C4AC", eye="#B8A870", hair="", tail="puff", bulk=1, wear=(("number", "#F0ECDC"),)),
+    "fango": dict(fur="#7C9450", belly="#DCD8A0", coat="#5A6E7E", eye="#E8B83A", trim="", bulk=3, tail="none", wear=(("apron", "#F0F0E4"),)),
 }
 
 
@@ -164,6 +171,10 @@ def dress(c, look, neck, hip, pose):
         elif kind == "rocket":
             c.part([poly((nx + 3, ny + 3), (nx + 5, ny + 6), (nx + 5, ny + 9), (nx + 1, ny + 9), (nx + 1, ny + 6))], color, shade=0)
             c.dot(nx + 2.6, ny + 6, "#D85A48")
+        elif kind == "number":
+            c.part([poly((nx + .4, ny + 5), (nx + 5 + b * .6, ny + 5), (nx + 5 + b * .6, ny + 9), (nx + .4, ny + 9))], color, shade=0, line=.5)
+            c.dot(nx + 2, ny + 6.4, "#5A6A5A", 1, 2)
+            c.dot(nx + 4, ny + 6.4, "#5A6A5A", 1, 2)
         elif kind == "brooch":
             c.dot(nx + 2, ny + 3, "#E0B850", 3, 3)
             c.dot(nx + 3, ny + 4, color)

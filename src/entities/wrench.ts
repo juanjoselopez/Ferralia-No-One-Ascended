@@ -3,7 +3,7 @@
  * gira en el aire y ataca durante el Impulso, según el nivel de cada una. Los números están en config/arms.ts.
  */
 import { audio } from '../audio/engine';
-import { type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL } from '../config/arms';
+import { AFTERSHOCK, type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL } from '../config/arms';
 import { COUNTER, GRAIN, NOISE, RISE, ROOK, TEMPER_DAMAGE } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
@@ -171,6 +171,7 @@ export class Wrench {
       audio.sfx('slashHeavy');
     }
     if (move === 'hammer') return this.pound();
+    if (arm === 'maul' && late && rook.grounded && state.skill('aftershock')) this.echo(rook.x + rook.facing * 36, rook.y);
     if (arm === 'maul' && late && rook.grounded && move !== 'up') {
       game.fx.shake(3, 110);
       game.fx.puff(rook.x + rook.facing * 40, rook.y - 4, 0.9);
@@ -181,6 +182,17 @@ export class Wrench {
     if (move !== 'third') return;
     game.fx.shake(4, 120);
     if (state.skill('quake') && rook.grounded) game.combat.shots.quake(rook.x + rook.facing * 30, rook.y, rook.facing);
+  }
+
+  /** «Réplica»: el suelo contesta un momento después. */
+  private echo(x: number, y: number): void {
+    const { game } = this;
+    game.time.delayedCall(AFTERSHOCK.ms, () => {
+      audio.sfx('rubble');
+      game.fx.shake(3, 120);
+      for (const side of [-1, 0, 1]) game.fx.puff(x + side * 30, y - 6, 1.1);
+      game.combat.blast(x, y - 16, AFTERSHOCK.radius, { damage: AFTERSHOCK.damage, launch: true, weapon: 'maul' });
+    });
   }
 
   /** El Martillo cae de lleno: suena siempre, le pegue a algo o no. */

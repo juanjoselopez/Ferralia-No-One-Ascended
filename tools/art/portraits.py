@@ -295,6 +295,30 @@ def rootmother() -> Canvas:
     return c
 
 
+def lucanne() -> Canvas:
+    """Lucanne: cuello de serpiente, anteojos dorados y bata."""
+    c = Canvas(S, S)
+    c.part([poly((6, 73), (12, 62), (28, 56), (48, 56), (62, 63), (68, 73))], "#EEF0EA", shade=4)
+    c.part([cap(34, 62, 30, 44, 9, 8)], "#4E8E7C", shade=3)
+    c.part([ell(24, 36, 12, 18)], "#2E5E5E", shade=2)
+    c.part([ell(36, 30, 17, 14), cap(48, 34, 62, 38, 9, 5)], "#4E8E7C", shade=4)
+    c.part([cap(38, 43, 63, 41, 2.6)], "#EADFAE", shade=0)
+    for x, r in ((52, 5.4), (37, 7)):
+        c.part([ell(x, 28, r)], "#D8AE46", shade=0)
+        c.flat([ell(x, 28, r * .74)], "#F0E8B0")
+        c.dot(x, 28 - r * .5, "#1C1018", 2, r)
+    c.flat([cap(64, 40, 70, 41, .7)], "#C83A5A")
+    return c
+
+
+def nine() -> Canvas:
+    """Muestra Nueve: Rook, en gel."""
+    c = rook()
+    light = c.px[..., :3].mean(axis=2, keepdims=True) / 255
+    c.px[..., :3] = (light * (150, 110, 105) + (62, 130, 130)).clip(0, 255).astype("uint8")
+    return c
+
+
 def classic_portraits() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
     crown = out["rattigan"]
@@ -307,5 +331,5 @@ def classic_portraits() -> dict:
     hackett = out["hackett"]   # Dientes de castor
     hackett.part([poly((49, 47), (55, 47), (55, 54), (49, 54))], "#F4ECD8", shade=1)
     hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother())
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine())
     return {name: canvas.outline().image() for name, canvas in out.items()}

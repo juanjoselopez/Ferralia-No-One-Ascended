@@ -7,7 +7,7 @@ import type { RoomDef, Theme, TileRect } from '../core/types';
 import { foulWater, layerLook, propLook } from '../core/world';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30, marsh: 31, mean: 32, hothouse: 33, lab: 34, calm: 35, still: 36 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;
@@ -16,6 +16,11 @@ const PLATFORM_START = 20;
 const SPIKE_TILE = 23;
 /** La superficie queda un poco bajo el borde del suelo. */
 const LIQUID_DROP_PX = 5;
+/** El agua mala de la ciudad se ve mala. La de La Linde se ve preciosa. */
+const FOUL_LOOK = {
+  sewer: { body: 0x4a7a34, alpha: 0.78, foam: 0xa8d05a, under: 0x6ea040 },
+  marsh: { body: 0xd87aa8, alpha: 0.62, foam: 0xffe0f0, under: 0xf0a8c8 },
+} as const;
 
 export interface Lantern {
   image: Phaser.GameObjects.Image;
@@ -151,6 +156,7 @@ export class Room {
 
   /** Agua contaminada: un cuerpo translúcido con una superficie que ondula. */
   private drawLiquids(): void {
+    const look = this.def.theme === 'marsh' ? FOUL_LOOK.marsh : FOUL_LOOK.sewer;
     for (const [x, y, w, h] of foulWater(this.def)) {
       for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
       const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);
@@ -159,11 +165,11 @@ export class Room {
         const { worldView } = this.scene.cameras.main;
         g.clear();
         if (left > worldView.right || left + width < worldView.x) return;
-        g.fillStyle(0x4a7a34, 0.78).fillRect(left, top, width, height);
+        g.fillStyle(look.body, look.alpha).fillRect(left, top, width, height);
         for (let px = 0; px < width; px += 4) {
           const lift = Math.round(Math.sin((left + px) / 13 + this.scene.time.now / 420) * 1.6);
-          g.fillStyle(0xa8d05a, 1).fillRect(left + px, top + lift - 1, 4, 2);
-          g.fillStyle(0x6ea040, 0.9).fillRect(left + px, top + lift + 1, 4, 3);
+          g.fillStyle(look.foam, 1).fillRect(left + px, top + lift - 1, 4, 2);
+          g.fillStyle(look.under, 0.9).fillRect(left + px, top + lift + 1, 4, 3);
         }
       });
     }

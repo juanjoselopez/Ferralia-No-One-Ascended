@@ -94,6 +94,29 @@ export class Ailments {
     this.game.fx.puff(this.game.player.x, this.game.player.y - 24, 0.8);
   }
 
+  /** Rook lleva ácido encima: los Asépticos lo ven sucio. */
+  get tainted(): boolean {
+    return this.active('poison') || this.of('poison').count > 0;
+  }
+
+  /** Agua limpia: se va todo, y queda la ropa mojada. */
+  wash(): void {
+    for (const kind of AILMENTS) this.clear(kind);
+    this.game.player.dizzy = 0;
+    Object.assign(this.of('wet'), { left: AILMENT_RULES.wet.lastMs, immune: 0 });
+  }
+
+  /** El calmante borra un estado por vez. Devuelve true si había alguno. */
+  soothe(): boolean {
+    const kind = AILMENTS.find((item) => this.active(item) || this.of(item).count > 0);
+    if (kind) this.clear(kind);
+    return kind !== undefined;
+  }
+
+  private clear(kind: Ailment): void {
+    Object.assign(this.of(kind), { count: 0, left: 0, bites: 0, immune: Math.max(this.of(kind).immune, 1200) });
+  }
+
   /** Una tuerca de vida limpia el veneno. */
   heal(): void {
     if (this.active('poison')) this.end('poison');
@@ -120,6 +143,7 @@ export class Ailments {
     const { player, gloom, lamp } = this.game;
     if (player.wade.medium === 'water') {
       this.quench();
+      this.heal();
       this.add('wet');
     }
     const fear = this.of('fear');

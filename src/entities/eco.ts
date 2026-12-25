@@ -186,6 +186,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
     audio.sfx('gust');
     fx.gust(player.x, player.y - 24, player.facing);
     combat.hazards.blow(player.x, player.y - 20, player.facing);
+    this.game.spills.blow(player.x, player.facing);
   }
 
   /** Muestra lo que hubo en este lugar. */

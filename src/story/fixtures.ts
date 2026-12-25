@@ -22,7 +22,9 @@ export function buildFixtures(game: GameScene): void {
   vents.forEach(([x, floor, top]) => addVent(game, x, floor, top));
   drafts.forEach(([x, floor, top]) => addDraft(game, x, floor, top));
   panes.forEach(({ id, column, floor }) => addPane(game, id, column, floor));
-  brittle.forEach((strip) => platformStrip(game, 'prop/brittle', strip).forEach((piece) => addBrittle(game, piece)));
+  // En La Linde lo que se hunde bajo los pies son nenúfares.
+  const thin = game.room.def.theme === 'marsh' ? 'prop/lilypad' : 'prop/brittle';
+  brittle.forEach((strip) => platformStrip(game, thin, strip).forEach((piece) => addBrittle(game, piece)));
   if (light?.asked) addConsole(game, light.asked);
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
 }

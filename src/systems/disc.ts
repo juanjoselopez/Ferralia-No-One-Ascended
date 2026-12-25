@@ -27,6 +27,8 @@ interface Disc {
   left: number;
   bounces: number;
   angle: number;
+  /** «Salpicadura»: pasó por un líquido y lo lleva encima. */
+  wet?: boolean;
   /** A quién ya cortó, y cuándo puede volver a cortarlo. */
   struck: Map<Enemy | Hittable, number>;
 }
@@ -161,6 +163,11 @@ export class SawDisc {
   private cut(disc: Disc, { x, y }: Phaser.GameObjects.Sprite): void {
     const { combat, fx, time } = this.game;
     const box = around(x, y, EDGE_PX);
+    if (!disc.wet && state.skill('splash') && this.game.spills.at(around(x, y, EDGE_PX + 8))) {
+      disc.wet = true;
+      disc.sprite.setTint(0xb8f07a);
+      audio.sfx('splash');
+    }
     const teeth = state.skill('teeth');
     /** Parado o con «Dientes», vuelve a morder cada tanto. De paso, una sola vez. */
     const again = disc.course === 'hold' || disc.course === 'orbit' || teeth ? SAW.biteMs : Infinity;
@@ -168,7 +175,7 @@ export class SawDisc {
     for (const enemy of [...combat.enemies]) {
       if (!enemy.active || !overlaps(box, enemy.hitbox()) || !ready(enemy)) continue;
       disc.struck.set(enemy, time.now + again);
-      const result = combat.inflict(enemy, { damage: DISC.damage + (teeth ? SAW.teethDamage : 0), x: x - Math.sign(disc.vx) * 14, y, kind: 'shot', heavy: true, weapon: 'saw' });
+      const result = combat.inflict(enemy, { damage: DISC.damage + (teeth ? SAW.teethDamage : 0), x: x - Math.sign(disc.vx) * 14, y, kind: 'shot', heavy: true, weapon: 'saw', ...(disc.wet && { venom: 2 }) });
       fx.spark(x, y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
     }
