@@ -1,9 +1,10 @@
 /** Abre el juego compilado en un navegador real y da herramientas para jugarlo. */
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const GAME = new URL('../dist/index.html', import.meta.url);
+/** Con FERRALIA_GAME se prueba otra compilación, sin tocar `dist`. */
+const GAME = process.env.FERRALIA_GAME ? pathToFileURL(process.env.FERRALIA_GAME) : new URL('../dist/index.html', import.meta.url);
 
 export async function openGame() {
   const executablePath = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);

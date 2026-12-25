@@ -143,7 +143,10 @@ export function installMill() {
           walk(1);
           return press('jump', player.x > tray.x + 14);
         }
-        walk(near(player.x, tray.x, 6) ? 0 : Math.sign(tray.x - player.x));
+        if (!near(player.x, tray.x, 9)) return walk(Math.sign(tray.x - player.x));
+        // El viento sale hacia donde mira Rook.
+        if (player.facing !== Math.sign(def.push)) return walk(Math.sign(def.push));
+        walk(0);
         if (near(tray.x, def.x * T, 6)) pulse('spark', 60);
         return;
       }

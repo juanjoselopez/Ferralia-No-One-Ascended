@@ -21,7 +21,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-25 |
 | Etapa | Prólogo y capítulos 1 a 6 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor juegue los capítulos 5 y 6 y deje notas (F2 y F4). Confirmar las decisiones de los capítulos 4 y 6, y planear el 7 (Química Verdín) |
+| Próximo paso | Construir el capítulo 7 (Química Verdín), con el plan ya aprobado. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -99,6 +99,13 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | Los personajes no sonríen por defecto. Sonríe quien tiene un motivo: Elia, Rattigan, Varro, Gully y Cardo | Pedido del autor: parecía un libro infantil y no un mundo sin agua |
 | 2026-12-25 | Retratos rehechos al nivel del intento de Google Playground. Cada personaje tiene especie y silueta propias, y su sprite se ve igual que su retrato | Pedido del autor: los personajes parecían primos |
 | 2026-12-25 | Música con instrumentos grabados y arreglos más complejos, con las mismas melodías. La original queda como opción | Pedido del autor: le gustan los temas, pero sonaban a consola de 8 bits |
+| 2026-12-25 | La Lanza, el Martillo y la Sierra son armas con niveles propios. Se cambian con Q y R | Pedido del autor |
+| 2026-12-25 | Rook puede sufrir quemadura, veneno, ropa mojada, miedo y aturdimiento, siempre por acumulación | Pedido del autor, a partir del mareo de las esporas |
+| 2026-12-25 | Los jefes crecen con la vida y las armas de Rook. El modo asistido lo apaga | Pedido del autor: el Metal que Despertó fue demasiado fácil |
+| 2026-12-25 | El Ala Cerrada se queda a oscuras para siempre, y sus sombras siguen ahí | Pedido del autor |
+| 2026-12-25 | Los subjefes y los jefes tienen música distinta | Pedido del autor |
+| 2026-12-25 | Capítulo 7: Verdín no se destruye, cambia. Miri decide tomarse la muestra y deja instrucciones | Aprobado por el autor |
+| 2026-12-25 | La seña de Rook se insinúa en el capítulo 7, con información parcial y medias verdades, y se revela completa en el 11 | Decisión del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -172,6 +179,20 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-25 · Treinta y ocho notas del autor sobre los capítulos 4, 5 y 6
+
+- **Armas nuevas con niveles:** Lanza de fuego, Martillo sísmico y Disco sierra, con cinco técnicas cada una. Las minas ruedan hacia el enemigo y se detonan de un disparo.
+- **Cinco estados** que se juntan: quemadura, veneno, ropa mojada, miedo y aturdimiento.
+- **Dificultad que crece** con la vida y las armas de Rook. Enemigos con más ritmo. Púas y agua también los matan a ellos.
+- **El Metal que Despertó, rehecho:** las columnas quedan mudas después de un choque, un sonar obliga a quedarse quieto y demasiados golpes seguidos la sueltan antes.
+- **Petróleo:** los charcos se encienden con una chispa y el Alquitrán arde.
+- **Escenas sin cortes:** Hackett duda y pregunta antes de contar lo que sabe, donde fue vencido. Miri entra por la ventana del Aserradero a la vista. Rook camina en vez de aparecer. La tumba de Elia queda en silencio y Miri se queda ahí un rato más.
+- **La viga y el derrumbe, rehechos:** Rook queda encerrado y a oscuras, Miri ayuda desde afuera y la huida tiene conversación, piedras que caen y una salida que se ve.
+- **Oscuridad:** el Ala Cerrada no recupera la luz y sus sombras vuelven por la espalda; la Geoda y Oído Nueve son más oscuros. Eco muestra miedo. Un aro indica cuándo la luz hace efecto.
+- **Música** para subjefes, para jefes y para lo que caza a oscuras.
+- **Correcciones:** error de la Chispa (documentado en [DISENO_TECNICO.md](DISENO_TECNICO.md#errores-que-ya-pasaron)), contrapesos, camino de Miri, Garfio de argolla en argolla, bandejas que ahora siguen el soplido, brújula hacia un lugar sin salida, luz de Eco apagada después de Inés, puerta que no cerraba nada, carga sísmica que cargaba también el disparo y losa que seguía crujiendo en el suelo.
+- **Sin validar por una persona:** la dificultad de los jefes y si los estados se sienten justos.
 
 ### 2026-12-25 · Música con instrumentos grabados
 

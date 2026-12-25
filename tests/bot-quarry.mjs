@@ -134,6 +134,14 @@ export function installQuarry() {
       press('shoot', !scene.seismic.busy && frame % 60 > 8);
     },
 
+    /** Junta fuego con el golpe apretado y lo suelta contra una enredadera. */
+    zarza(it) {
+      const { goal, press, next, frame } = it;
+      if (state.has(goal[3])) return press('attack', false), next();
+      if (!stand(it, goal[0] * T, goal[4] ?? 1)) return press('attack', false);
+      press('attack', frame % 70 < 52);
+    },
+
     /** Golpe de Martillo hasta partir la roca. */
     martillo(it) {
       const { goal, press, next, frame } = it;
@@ -195,7 +203,10 @@ export function installQuarry() {
     'boss.awoken': (it, boss) => {
       const { player, scene, walk, press, pulse, frame } = it;
       if (boss.stuck) return strikes(it, boss.x, 46);
-      const pillars = [11, 20, 29].map((column) => column * T);
+      // Con el sonar sonando, nadie se mueve.
+      if (boss.listening) return walk(0);
+      const pillars = boss.pillars();
+      if (!pillars.length) return walk(0);
       const goal = [...pillars].sort((a, b) => Math.abs(b - player.x) - Math.abs(a - player.x))[0];
       const spot = goal > 20 * T ? 5 * T : 35 * T;
       if (boss.visible && Math.abs(boss.x - player.x) < 110) return press('jump', player.grounded ? frame % 6 < 4 : true), walk(Math.sign(player.x - boss.x));

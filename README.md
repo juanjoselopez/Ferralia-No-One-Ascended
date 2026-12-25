@@ -35,7 +35,8 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | Alzada | Arriba + X, sostener |
 | Rodada / minas de marea | Abajo + Shift / abajo + C |
 | Garfio | Arriba + Shift, sostener |
-| Disco sierra | C durante el Impulso |
+| Disco sierra | C con la Sierra en la mano, o durante el Impulso |
+| Cambiar de arma / de disparo | Q / R |
 | Foco / Destello | Arriba + V / V con el Foco encendido |
 | Taladro | Abajo + X en el aire |
 | Resonancia | Foco sobre un cristal |
@@ -57,7 +58,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
-| [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md), [capítulo 5](docs/CAPITULO_5.md) y [capítulo 6](docs/CAPITULO_6.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
+| [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md), [capítulo 5](docs/CAPITULO_5.md), [capítulo 6](docs/CAPITULO_6.md) y [capítulo 7](docs/CAPITULO_7.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia

@@ -17,18 +17,20 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Disparo cargado | Mantener C y soltar | Mantener B y soltar | Botón |
 | Recuerdo de Eco | Mantener V | Mantener LB | Botón |
 | Segundo salto | Z otra vez en el aire | A otra vez | Botón |
-| Lanza de fuego | Mantener X y soltar | Mantener X y soltar | Botón |
+| Cambiar de arma: Llave, Lanza, Martillo | Q | LT | Botón ⚒ |
+| Cambiar de disparo: Guantelete, Sierra | R | RT | Botón ➶ |
+| Arrojar la Lanza de fuego, con cualquier arma | Mantener X y soltar | Mantener X y soltar | Botón |
 | Contragolpe | X justo al recibir el golpe | X | Botón |
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
 | Garfio | Arriba + Shift, sostener | Arriba + RB, sostener | Botones |
-| Disco sierra | C durante el Impulso | B durante el Impulso | Botones |
+| Disco sierra | C con la Sierra en la mano, o C durante el Impulso | B | Botones |
 | Foco | Arriba + V | Arriba + LB | Botones |
 | Destello | V con el Foco encendido | LB con el Foco encendido | Botón |
 | Taladro | Abajo + X en el aire | Abajo + X | Botones |
 | Cambiar de chip | Abajo + V | Abajo + LB | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
-| Habilidades | H | LT | Botón H |
+| Habilidades | H | L3 | Botón H |
 | Cuaderno | I o Tab | Select, y luego izquierda o derecha | Ícono del mapa |
 | Pausa | Esc | Start | Ícono |
 
@@ -68,11 +70,11 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
-Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Núcleos Hacedores** (experiencia para las dos armas) y **Reliquias Hacedoras** (notas de historia).
+Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Núcleos Hacedores** (experiencia para todas las armas) y **Reliquias Hacedoras** (notas de historia).
 
 ### Niveles de arma
 
-Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia, y cada nivel desbloquea una técnica. Jefes y misiones suman a ambas.
+Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia, y cada nivel desbloquea una técnica. Jefes y misiones suman a todas las que Rook tenga.
 
 | Nivel | Llave de chatarra | Exp. | Guantelete | Exp. |
 | --- | --- | --- | --- | --- |
@@ -83,7 +85,22 @@ Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia
 | 5 | Estocada de Impulso: X durante el Impulso | 110 | Carga rápida: la mitad del tiempo | 270 |
 | 6 | Onda de choque del Remate | 190 | Estallido: el Disparo cargado hiere alrededor | 400 |
 | 7 | Brazo firme: un punto más de daño por golpe | 320 | Disparo astilla: tres astillas al chocar | 570 |
-| 8 | A la veta: el tercer golpe llega más lejos y pega más | 470 | | |
+| 8 | A la veta: el tercer golpe llega más lejos y pega más | 470 | Trazadora: los disparos alumbran | 740 |
+| 9 | Golpe a ciegas: tras un Destello, el primer golpe pega doble | 640 | Doble eco: el Disparo cargado se repite | 940 |
+| 10 | Golpe sordo: tras un rato en silencio, pega doble y no suena | 840 | | |
+
+**Tres armas más.** La Lanza (capítulo 2), la Sierra (4) y el Martillo (6) son armas completas desde que la trama las entrega. Se cambian con Q y R, y cada una tiene su nivel. Empiezan con un 35 % de la experiencia de su par (`HEIRLOOM`): Rook ya sabe pelear. Las guardadas antes de este cambio reciben lo mismo.
+
+| Nivel | Lanza de fuego | Exp. | Martillo sísmico | Exp. | Disco sierra | Exp. |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Estocada larga que prende fuego | 0 | Golpe lento que rompe guardias | 0 | Va, rebota y vuelve; C otra vez lo llama | 0 |
+| 2 | Barrido: segundo golpe y giro en el aire | 20 | Doble onda: cada golpe manda una onda a cada lado | 25 | Sostenido: mantener C lo deja girando ahí | 20 |
+| 3 | Avivar: el tercer golpe de fuego seguido estalla | 60 | Plantado: un golpe duele, pero no lo interrumpe | 75 | Dientes: corta más hondo y más de una vez | 60 |
+| 4 | Ensartar: X en el Impulso deja un camino de llamas | 130 | Campanazo: aturde | 150 | Gemelo: dos discos | 130 |
+| 5 | Reguero: la lanza arrojada deja fuego | 230 | Meteoro: la picada hunde el suelo | 250 | Rebote buscador | 230 |
+| 6 | Contagio: quien cae ardiendo prende a los de cerca | 360 | Epicentro: abajo + X hace saltar piedras | 390 | Órbita: al volver gira alrededor de Rook | 360 |
+
+Para qué sirve cada una: la **Lanza** contra plantas, madera y petróleo, que arden casi el doble, y para quemar enredaderas (`thickets`); el **Martillo** contra corazas y jefes con pausas largas; la **Sierra** para no hacer ruido y golpear desde lejos sin quedarse quieto. Los golpes están en `src/config/arms.ts`.
 
 | Enemigo | Exp. | Enemigo | Exp. |
 | --- | --- | --- | --- |
@@ -94,6 +111,26 @@ Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia
 | Subjefe | 10 a cada arma | Jefe | 18 a cada arma |
 
 Cada capítulo suma técnicas nuevas al final de la lista, en `src/data/skills.ts`.
+
+### Estados
+
+Lo que dejan ciertos golpes y lugares. Todos funcionan igual: se juntan de a uno con una pausa entre uno y otro, al completarse hacen efecto, y después hay un descanso en que no se puede volver a juntar. Las reglas están en `src/config/ailments.ts` y el sistema en `src/systems/ailments.ts`.
+
+| Estado | Se junta con | Cuántos | Efecto | Cómo se quita |
+| --- | --- | --- | --- | --- |
+| Quemadura | Fuego, sol del Yermo, rayos de luz, petróleo encendido | 3 | Quita uno hasta tres veces, cada 1,7 s. Nunca la última tuerca | Agua o hielo |
+| Veneno | Agua contaminada, escorpiones, lodo, zarzas | 3 | Quita uno dos veces, cada 5,4 s. Puede acabar con Rook | Recoger vida |
+| Ropa mojada | Nadar, chorros, golpes de agua | 3 | El próximo golpe quita uno más. Mojado, el fuego no prende | Fuego, o esperar |
+| Miedo | Oscuridad sin luz, golpes de sombras | 5 | El próximo golpe manda a volar | Encender el Foco |
+| Aturdimiento | Sonares, bocinas y derrumbes cercanos | 4 | Izquierda y derecha se cruzan | Esperar |
+
+Descansar en un Faro los borra. El modo asistido alarga las pausas y reduce a la mitad lo que quitan. Las esporas siguen mareando al instante, como siempre.
+
+**Petróleo y fuego.** Una chispa o cualquier fuego enciende un charco entero, y arde tres segundos y medio (`src/systems/tarfire.ts`). Al Alquitrán lo vuelve rápido y peligroso, pero se consume solo.
+
+### Dificultad que crece
+
+`src/entities/menace.ts` mide cuánto creció Rook en vida y en armas. Con más tuercas y más técnicas, los jefes tienen hasta un 60 % más de vida, descansan menos y cada golpe quita dos (desde 13 tuercas) o tres (desde 20). Los enemigos comunes quitan dos desde 17. El modo asistido lo apaga. Los números están en `MENACE`.
 
 ### Lo que llega con la historia
 
@@ -117,7 +154,7 @@ Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se eli
 | --- | --- | --- | --- |
 | Alzada | Arriba + X, sostener | Rompe techos agrietados y suma un poco de altura | Lanza al enemigo al aire |
 | Rodada | Abajo + Impulso, en el suelo | Pasa por huecos de una baldosa | Esquiva por debajo; el golpe siguiente pega más |
-| Minas de marea | Abajo + C | Se hunden en el agua y abren muros agrietados | Hasta tres; con tres puestas, abajo + C las detona |
+| Minas de marea | Abajo + C | Se hunden en el agua y abren muros agrietados y enredaderas | Hasta tres. Ruedan hacia el enemigo cercano y rompen corazas; un disparo las hace estallar antes |
 
 **Agua limpia.** Rook flota: puede saltar desde la superficie y no se sumerge. El equipo de buceo es del Archivo Hundido. **Agua sucia y barro** se comportan distinto: una hiere, el otro frena y hunde.
 
@@ -158,13 +195,13 @@ Todo lo que suena pasa por `src/systems/noise.ts`: quién lo hizo, dónde y hast
 
 ### Cuaderno
 
-Seis páginas: **Estado** (vida, engranajes, niveles y totales), **Habilidades**, **Armas** (niveles y técnicas), **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
+Seis páginas: **Estado** (vida, engranajes, niveles y totales), **Habilidades** (y los estados que Rook ya sufrió), **Armas** (niveles y técnicas; Enter la pone en la mano), **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
 
 **Habilidades** se abre directo con H. Agrupa por uso (moverse, pelear, Eco), muestra el botón de cada una y permite elegir con qué chip pelea Eco. Una habilidad nueva aparece sola al sumarla a `TOOLS`, en `src/data/abilities.ts`.
 
 ### Qué se ve mientras se juega
 
-Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno y, por un momento, el arma que gana experiencia. La lista de habilidades no va en pantalla: crecía con cada capítulo.
+Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en la mano cuando hay con qué cambiarlas, los estados con sus puntos y, por un momento, la experiencia que gana un arma. Cuando la luz del Foco hace efecto sobre algo, un aro se completa a su alrededor: sin aro, alumbrar ahí no sirve de nada. La lista de habilidades no va en pantalla: crecía con cada capítulo.
 
 ### Brújula de misiones
 
@@ -186,6 +223,7 @@ Son un gesto ocasional, no un indicador. Cada grupo se agota antes de repetirse 
 | Diálogo | 12 | Como mucho una por conversación, no siempre |
 | Golpe con poca vida | 4 | Al ocurrir |
 | Victoria o secreto | 4 | Al ocurrir |
+| Oscuridad | 12 | Cada 9 a 19 s, y al asustarse |
 
 En cinemáticas no aparecen.
 
@@ -237,6 +275,10 @@ Los del Subsuelo y los biomas siguientes están en [BIOMAS.md](BIOMAS.md).
 | Quiebre | Rompe el suelo | Conseguir el Impulso y volver |
 | 3. Furia | Barrido de fuego; doble embestida | Atravesar el fuego con el Impulso |
 
+**Peligros del lugar.** Las púas, el vacío y el agua honda también matan a los enemigos que caminan. Quien nada (`aquatic`) o vuela no se ahoga.
+
+**Ritmo.** Las esperas y los avisos corren un poco más rápido que el reloj del juego (`src/entities/tempo.ts`); los golpes en curso, no.
+
 Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento desde la última fase alcanzada y siempre una forma de ganar sin recibir daño.
 
 ## 4. Arte
@@ -277,7 +319,7 @@ Phaser 4, TypeScript y Vite. Las pruebas usan Playwright. La compilación genera
 ```text
 src/
   main.ts            Arranque y ajuste a la ventana
-  config/            Física, resolución y colores
+  config/            Física, golpes de cada arma (arms), estados (ailments), resolución y colores
   core/              Tipos, estado, guardado y carga de arte
   scenes/            Título, juego, interfaz y cierre
   entities/          Rook, Miri, Eco y bases de enemigo y jefe
@@ -285,10 +327,15 @@ src/
     bosses/          Jefes y subjefes
     wade.ts, roll.ts Nadar, hundirse en el barro y rodar
     hook.ts          Garfio: columpio y tirón
+    wrench.ts        El arma que Rook lleva en la mano; lance.ts, la que arroja
+    tempo.ts, menace.ts  Ritmo de los enemigos y dificultad que crece
+    burning.ts       Fuego prendido en un enemigo
   systems/           Combate, salas, efectos, controles e interacciones
                      (agua: basin, falls y water; Cauce: river; humo: air; Disco: disc;
                      luz: lamp y gloom; gas: gas; de dónde viene un sonido: hearing;
-                     ruido: noise; onda de las Cargas: seismic)
+                     ruido: noise; onda de las Cargas: seismic; disparos: shots;
+                     estados: ailments; llamas de la Lanza: embers; petróleo: tarfire;
+                     camino de Miri: airway; plataformas que bajan: riding)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -319,7 +366,11 @@ docs/                Esta documentación
 - **Bombas, gas, llamaradas, tablones, suelos agrietados, vidrio y placas:** `pumps`, `gas`, `flares`, `boards`, `floors`, `glints` y `plates`. Un suelo agrietado tapa un hueco de `carve` y su ancho es múltiplo de tres. El vidrio y las llamaradas se prueban siempre con `tests/heights.mjs` o con el jugador automático.
 - **Techo suelto, puntales, vagonetas, roca marcada y roca dura:** `loose`, `struts`, `carts`, `marks` y `hardrocks` (`src/story/quarry.ts`). **Cristales, compuertas que escuchan, bocinas y puertas de silencio:** `chimes`, `choirs`, `horns` y `hushes` (`src/story/crystals.ts`). Un puntal nunca debe poder cerrar el paso: si la losa cae mal, tiene que haber otro camino.
 - **Hablar en voz baja o con las manos:** una línea que empieza con `(` se escribe más tenue y sin voz. Quien habla con señas no tiene voz: se decide en `src/ui/dialogueBox.ts`. `src/data/dialogues/sounds.ts` hace sonar algo mientras se lee una línea.
-- **Oscuridad:** `dark: true` es penumbra; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
+- **Enredaderas:** `thickets`. Solo ceden con fuego, filo o una mina. Van después del capítulo 2, cuando Rook ya tiene la Lanza.
+- **Frases al pasar:** `ui.bark(escena)` dice una conversación del guion sin detener la partida. Para persecuciones y esfuerzos.
+- **Mover a Rook en una escena:** `player.walkTo(x)`. `body.reset` lo hace aparecer de golpe y solo sirve con el telón cerrado. `player.pose(cuadro)` dura hasta que Rook vuelve a responder.
+- **Con qué se hace daño:** `strike` y `hurt` aceptan un elemento (`fire`, `poison`, `water`, `fear`, `noise`), que decide qué estado se junta. Los enemigos lo declaran en `ELEMENT_OF`; los jefes, en su clase.
+- **Oscuridad:** `dark: true` es penumbra; `dark: 'dim'`, una cueva donde casi no se ve; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
 - **Quién está y quién no:** un vecino aparece con `requires`, se va con `until` y pasa un tiempo en otro lado con `away`. Lo decide `isPresent`, en `src/core/world.ts`.
 - **Saltos de lugar o de tiempo:** `ui.interlude(lugar, momento)` deja la pantalla en negro con dos líneas. Sin eso, un cambio de sala después de una escena se siente como un corte.
 - **Una pista:** si enseña una habilidad, se anota en `HINT_NEEDS` (`src/data/abilities.ts`). Quien todavía no la tiene lee que le falta, en vez de una combinación que no va a funcionar.
@@ -398,10 +449,22 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 6; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas o Martillo, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 6; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas o Martillo, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
+
+### Errores que ya pasaron
+
+Cada uno tiene una prueba que falla si vuelve.
+
+| Qué pasó | Por qué | Regla |
+| --- | --- | --- |
+| `Cannot read properties of undefined (reading 'center')` al usar la Chispa con el chip de Brasa | La descarga acababa con el enemigo y, en la línea siguiente, el código pedía su `body`. Phaser lo borra al destruirlo | Después de golpear a alguien, preguntar `enemy.active`. Desde afuera se usa `enemy.middle`, nunca `body.center`. Lo vigila `tests/foes.mjs`: todos los enemigos contra todos los ataques |
+| Rook parpadeaba al bajar en un contrapeso | La plataforma bajaba más rápido que la gravedad de un cuadro, y Rook quedaba en el aire cada dos cuadros | Lo que baja con alguien encima usa `src/systems/riding.ts` |
+| Miri saltaba sin parar bajo una repisa | Iba en línea recta hacia Rook | Busca camino por el aire (`src/systems/airway.ts`) |
+| El Garfio salía como Impulso | Se exigía arriba y Shift en el mismo cuadro | La orden se guarda 190 ms, en cualquier orden |
+| Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
 
 ### Modo desarrollador: notas de prueba
 

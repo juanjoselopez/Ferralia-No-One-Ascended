@@ -73,6 +73,7 @@ const WALKER = { nearPx: 170, speed: 66, fuseMs: 3500, throw: 350, up: -240, fly
 
 /** Camina hacia Rook con la mecha prendida. De un golpe sale volando y estalla donde caiga. */
 export class Walker extends Enemy {
+  protected override readonly timed = true;
   private fuse = 0;
   private flying = 0;
 

@@ -58,6 +58,8 @@ export abstract class Enemy extends Actor {
   readonly volatile: boolean = false;
   /** Sabe nadar: el agua no le hace nada. */
   readonly aquatic: boolean = false;
+  /** Su reloj es parte de un acertijo: no se apura con el ritmo de las peleas. */
+  protected readonly timed: boolean = false;
   readonly burning: Burning;
   protected stunned = 0;
   private drowning = 0;
@@ -97,7 +99,7 @@ export abstract class Enemy extends Actor {
       this.body.setVelocityX(0);
       return;
     }
-    this.act(dt * tempo(this.anims.currentAnim?.key));
+    this.act(this.timed ? dt : dt * tempo(this.anims.currentAnim?.key));
   }
 
   /** Lo que el fuego quita entre golpe y golpe. */
