@@ -58,6 +58,7 @@ class Link extends Enemy {
 }
 
 export class Carcoma extends Boss {
+  override readonly flammable: boolean = true;
   readonly title = 'boss.carcoma';
   private readonly links: Link[] = [];
   private readonly trail: Point[] = [];

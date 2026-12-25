@@ -13,6 +13,7 @@ const TAR = { nearPx: 150, riseMs: 620, speed: 34, spitMs: 2300, warnMs: 560, sn
 
 /** Un charco que se levanta. Lo que escupe no hiere, pero pega los pies. Helado, se quiebra de un golpe. */
 export class Tar extends Enemy {
+  override readonly flammable: boolean = true;
   override readonly conductive = true;
   private up = false;
   private clock = 900;

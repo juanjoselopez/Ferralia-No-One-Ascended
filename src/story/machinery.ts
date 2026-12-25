@@ -8,6 +8,7 @@ import { state } from '../core/state';
 import { halted } from '../core/world';
 import type { ChainDef, PressDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
+import { Riding } from '../systems/riding';
 
 export function buildMachinery(game: GameScene): void {
   const { chains = [], levers = [], presses = [], seals = [] } = game.room.def;
@@ -40,6 +41,7 @@ function addChain(game: GameScene, { from, to, gap, speed }: ChainDef, sense: ()
     pan.body.checkCollision.down = pan.body.checkCollision.left = pan.body.checkCollision.right = false;
     game.rafts.push(pan);
     game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= pan.body.velocity.y - 1);
+    const riding = new Riding(game, pan, 30, PAN_PX);
     listen(game, 'update', () => {
       const pace = speed * sense();
       s = (pan.x - x1) * ux + (pan.y + PAN_PX - y1) * uy;
@@ -48,6 +50,7 @@ function addChain(game: GameScene, { from, to, gap, speed }: ChainDef, sense: ()
         pan.body.reset(...place());
       }
       pan.setVelocity(ux * pace, uy * pace).setAlpha(Math.min(1, Math.min(s, length - s) / FADE_PX + 0.15));
+      riding.tick();
     });
   });
 }

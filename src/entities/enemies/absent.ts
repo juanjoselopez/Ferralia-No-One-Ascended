@@ -23,6 +23,7 @@ export const lit = (game: GameScene, x: number, y: number): boolean => game.lamp
 
 /** De casco: camina por el suelo. */
 export class Absent extends Enemy {
+  override readonly flammable: boolean = true;
   override readonly conductive: boolean = false;
   protected mode: State = 'shade';
   /** Qué tan formado está, en ms. */

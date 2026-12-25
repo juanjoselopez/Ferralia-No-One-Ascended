@@ -4,6 +4,8 @@ import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import type { BodyBox } from './actor';
 import { Enemy, type Hit, type HitResult } from './enemy';
+import { BLAZE } from '../config/physics';
+import { tempo } from './tempo';
 
 /** Lo que la barra de vida necesita saber de un jefe. */
 export interface BossView {
@@ -52,8 +54,9 @@ export abstract class Boss extends Enemy implements BossView {
       this.body.setVelocityX(0);
       return;
     }
-    this.time -= dt;
-    this.act(dt);
+    const quick = dt * tempo(this.anims.currentAnim?.key);
+    this.time -= quick;
+    this.act(quick);
   }
 
   protected act(dt: number): void {
@@ -62,7 +65,7 @@ export abstract class Boss extends Enemy implements BossView {
 
   override takeHit(hit: Hit): HitResult {
     if (this.ended) return 'ignored';
-    this.hp = Math.max(0, this.hp - hit.damage);
+    this.hp = Math.max(0, this.hp - hit.damage * (hit.fire && this.flammable ? BLAZE.fuel : 1));
     this.flash();
     if (this.hp === 0) {
       this.ended = true;

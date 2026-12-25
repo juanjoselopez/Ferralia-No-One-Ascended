@@ -36,6 +36,10 @@ export class Hook {
   private goal = 0;
   private left = 0;
   private rest = 0;
+  /** Hace cuánto se apretó el Impulso, y si esa vez ya salió el Garfio. */
+  private since = Infinity;
+  private spent = false;
+  private released?: { x: number; y: number; left: number } | undefined;
   private readonly rope: Phaser.GameObjects.Graphics;
 
   constructor(private readonly game: GameScene, private readonly rook: Player) {
@@ -53,6 +57,8 @@ export class Hook {
 
   countDown(dt: number): void {
     this.rest -= dt;
+    this.since += dt;
+    if (this.released && (this.released.left -= dt) <= 0) this.released = undefined;
     if (this.mode === 'miss' && (this.left -= dt) <= 0) this.mode = 'idle';
     if (this.rook.grounded && this.mode !== 'swing') this.flung = false;
   }
@@ -65,39 +71,58 @@ export class Hook {
     this.rook.body.setAllowGravity(true);
   }
 
-  /** Lanza el Garfio. Devuelve true si la orden era suya, aunque no alcance nada. */
-  begin(): boolean {
-    const { rook, game } = this;
-    if (!state.can('hook') || !input.down('up') || this.rest > 0 || this.active) return false;
+  /**
+   * Arriba + Impulso, en cualquier orden y aunque llegue un poco antes de tiempo. Devuelve true si la orden era suya:
+   * entonces no sale el Impulso, y si ya había empezado, se corta.
+   */
+  asked(dashing: boolean): boolean {
+    if (input.pressed('dash')) [this.since, this.spent] = [0, false];
+    if (!state.can('hook') || this.active || this.spent || this.since > HOOK.orderMs || !input.down('up') || !input.down('dash')) return false;
+    // Un Impulso en marcha solo se corta si de verdad hay de dónde colgarse.
+    if (dashing && !this.nearestAnchor()) return false;
+    if (this.rest > 0) return true;
+    this.spent = true;
+    this.launch();
+    return true;
+  }
+
+  /** Lanza el Garfio, alcance algo o no. */
+  private launch(): void {
+    const { rook } = this;
     this.rest = HOOK.restMs;
     const ring = this.nearestAnchor();
     if (ring?.pull) {
       this.reach(ring);
-      ring.pull();
-      return true;
+      return ring.pull();
     }
-    if (ring) {
-      this.anchor = { x: ring.x, y: ring.y };
-      this.length = this.distance();
-      // Desde el suelo se recoge un poco más de soga, para despegar.
-      this.goal = Math.min(HOOK.maxPx, Math.max(HOOK.minPx, this.length * (rook.grounded ? 0.72 : 0.9)));
-      this.mode = 'swing';
-      rook.airDashUsed = rook.airJumpUsed = false;
-      rook.body.setAllowGravity(true).setGravityY(0);
-      if (rook.grounded) rook.body.setVelocityY(-150);
-      audio.sfx('grip');
-      game.fx.spark(ring.x, ring.y);
-      return true;
-    }
+    if (ring) return this.hang(ring);
     const foe = this.nearestFoe();
     if (foe) this.catch(foe);
     else this.reach({ x: rook.x + rook.facing * 70, y: rook.y - HAND_PX - 90 });
-    return true;
+  }
+
+  private hang({ x, y }: Anchor): void {
+    const { rook, game } = this;
+    this.anchor = { x, y };
+    this.length = this.distance();
+    // Desde el suelo se recoge un poco más de soga, para despegar.
+    this.goal = Math.min(HOOK.maxPx, Math.max(HOOK.minPx, this.length * (rook.grounded ? 0.72 : 0.9)));
+    this.mode = 'swing';
+    rook.airDashUsed = rook.airJumpUsed = false;
+    rook.body.setAllowGravity(true).setGravityY(0);
+    if (rook.grounded) rook.body.setVelocityY(-150);
+    audio.sfx('grip');
+    game.fx.spark(x, y);
   }
 
   /** Columpio o tirón en curso. Devuelve true mientras manda sobre el movimiento. */
   tick(dt: number): boolean {
     if (this.mode === 'zip') return this.zip(dt);
+    if (this.mode === 'miss' && input.down('dash') && input.down('up') && !this.rook.grounded) {
+      // La soga ya va en camino: si una argolla entra en alcance, la toma.
+      const ring = this.nearestAnchor();
+      if (ring && !ring.pull) this.hang(ring);
+    }
     if (this.mode !== 'swing') return false;
     const { rook } = this;
     const { velocity } = rook.body;
@@ -134,7 +159,8 @@ export class Hook {
     const { rook } = this;
     const { velocity } = rook.body;
     this.mode = 'idle';
-    this.rest = HOOK.restMs;
+    this.rest = HOOK.againMs;
+    this.released = { ...this.anchor, left: HOOK.avoidMs };
     this.flung = true;
     const up = jumped ? Math.min(velocity.y * HOOK.flingFactor, -ROOK.jumpSpeed * 0.86) : Math.min(velocity.y * HOOK.flingFactor, velocity.y < 60 ? HOOK.flingUp : velocity.y);
     rook.leap(-up);
@@ -157,9 +183,15 @@ export class Hook {
   private nearestAnchor(): Anchor | undefined {
     const { rook } = this;
     const wish = Number(input.down('right')) - Number(input.down('left')) || rook.facing * 0.4;
-    const score = ({ x, y }: Anchor) => Math.hypot(x - rook.x, y - rook.y + HAND_PX) - Math.sign(x - rook.x) * wish * AIM_BONUS_PX;
+    const air = !rook.grounded;
+    const { released } = this;
+    // Al saltar de una argolla a otra, la que se acaba de soltar es la última opción.
+    const stale = ({ x, y }: Anchor) => (released && released.x === x && released.y === y ? HOOK.rangePx * 2 : 0);
+    const score = (anchor: Anchor) => Math.hypot(anchor.x - rook.x, anchor.y - rook.y + HAND_PX) - Math.sign(anchor.x - rook.x) * wish * AIM_BONUS_PX + stale(anchor);
+    const lowest = rook.y - HAND_PX + (air ? HOOK.airBelowPx : -6);
+    const range = HOOK.rangePx + (air ? HOOK.airReachPx : 0);
     return this.game.anchors
-      .filter(({ x, y }) => y < rook.y - HAND_PX - 6 && Math.hypot(x - rook.x, y - rook.y + HAND_PX) < HOOK.rangePx && this.clear(x, y))
+      .filter(({ x, y }) => y < lowest && Math.hypot(x - rook.x, y - rook.y + HAND_PX) < range && this.clear(x, y))
       .sort((a, b) => score(a) - score(b))[0];
   }
 
@@ -167,20 +199,20 @@ export class Hook {
     const { rook } = this;
     return this.game.combat.enemies.find((enemy) => {
       const ahead = (enemy.x - rook.x) * rook.facing;
-      return enemy.active && !enemy.scripted && ahead > 0 && ahead < HOOK.foePx && Math.abs(enemy.y - rook.y) < 90 && this.clear(enemy.x, enemy.body.center.y);
+      return enemy.active && !enemy.scripted && ahead > 0 && ahead < HOOK.foePx && Math.abs(enemy.y - rook.y) < 90 && this.clear(enemy.x, enemy.middle.y);
     });
   }
 
   private catch(foe: Enemy): void {
     const { rook } = this;
     audio.sfx('grip');
-    this.game.fx.spark(foe.x, foe.body.center.y);
+    this.game.fx.spark(foe.x, foe.middle.y);
     if (foe.body.width * foe.body.height <= HOOK.lightArea) {
-      this.reach({ x: foe.x, y: foe.body.center.y });
+      this.reach({ x: foe.x, y: foe.middle.y });
       foe.drag(rook.x + rook.facing * 26, HOOK.pullSpeed);
       return;
     }
-    this.anchor = { x: foe.x, y: foe.body.center.y };
+    this.anchor = { x: foe.x, y: foe.middle.y };
     this.mode = 'zip';
     this.left = HOOK.pullMs;
     foe.drag(foe.x, 0);

@@ -13,6 +13,7 @@ const SPORE = { nearPx: 150, speed: 34, cloudMs: 1900, radius: 34 } as const;
 
 /** Espora: flota hacia Rook. Al romperse deja una nube que marea. De lejos o con Viento, no molesta a nadie. */
 export class Spore extends Enemy {
+  override readonly flammable: boolean = true;
   private clock = Math.random() * 3000;
   private readonly home: { x: number; y: number };
 
@@ -82,6 +83,7 @@ const THORNS = { nearPx: 54, farPx: 230, warnMs: 520, restMs: 2100, shots: 3, sp
 
 /** Zarza: parece un arbusto. De lejos dispara espinas; de cerca se cierra. El fuego le puede. */
 export class Bramble extends Enemy {
+  override readonly flammable: boolean = true;
   private mode: 'hide' | 'warn' | 'shoot' | 'shut' = 'hide';
   private time = 600;
 

@@ -26,6 +26,7 @@ interface Pod {
 }
 
 export class RootMother extends Boss {
+  override readonly flammable: boolean = true;
   readonly title = 'boss.mother';
   readonly marks = [0.5];
   onHalf?: () => void;

@@ -12,6 +12,7 @@ const LURK = { sensePx: 46, warnMs: 420, upMs: 1500, restMs: 1300 } as const;
 
 /** Lamprea de barro: solo se ve el lomo. Muerde a quien se queda cerca; después queda expuesta. */
 export class Lamprey extends Enemy {
+  override readonly aquatic: boolean = true;
   private mode: 'hide' | 'warn' | 'up' | 'rest' = 'hide';
   private time = 0;
 

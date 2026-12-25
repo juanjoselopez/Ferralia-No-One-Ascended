@@ -131,7 +131,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
       return;
     }
     if (enemy?.conductive) {
-      this.bolt(enemy.x, enemy.body.center.y);
+      this.bolt(enemy.x, enemy.middle.y);
       enemy.shock(STUN_MS);
       this.scorch(enemy);
       return;
@@ -141,13 +141,14 @@ export class Eco extends Phaser.GameObjects.Sprite {
 
   /** Con el Chip de Brasa, la Chispa también quema; con el de Escarcha, congela. Al Eco Roto no: con él se conversa. */
   private scorch(enemy: Enemy): void {
-    if (enemy.scripted || enemy.kind === 'broken') return;
+    // La descarga pudo acabar con él: a una Zarza la consume entera.
+    if (!enemy.active || enemy.scripted || enemy.kind === 'broken') return;
     if (state.chip === 'frost') {
       audio.sfx('freeze');
       return enemy.freeze();
     }
     if (state.chip !== 'ember') return;
-    this.game.fx.boom(enemy.x, enemy.body.center.y, 0.6);
+    this.game.fx.boom(enemy.x, enemy.middle.y, 0.6);
     enemy.takeHit({ damage: EMBER.damage, x: this.x, y: this.y, kind: 'shot' });
   }
 

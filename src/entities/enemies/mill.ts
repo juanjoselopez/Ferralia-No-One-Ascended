@@ -187,6 +187,7 @@ class Link extends Enemy {
 
 /** Ciempiés tronco: cada golpe fuerte le arranca un segmento del final. La cabeza sola huye. */
 export class LogWorm extends Enemy {
+  override readonly flammable: boolean = true;
   private readonly links: Link[] = [];
   private readonly trail: { x: number; y: number }[] = [];
   private linkHp: number = WORM.linkHp;

@@ -275,8 +275,18 @@ export class Player extends Actor {
     audio.sfx('dash');
   }
 
+  private endDash(): void {
+    this.dashTime = 0;
+    this.airDashUsed = false;
+    this.body.setAllowGravity(true);
+    this.body.setVelocityX(this.facing * ROOK.runSpeed);
+  }
+
   private handleDash(): void {
-    if (input.pressed('dash') && !this.dashing && this.hook.begin()) return;
+    if (this.hook.asked(this.dashing)) {
+      if (this.dashing) this.endDash();
+      return;
+    }
     if (!input.pressed('dash') || this.hook.active || !state.can('dash') || this.dashCooldown > 0 || this.airDashUsed) return;
     const wish = Number(input.down('right')) - Number(input.down('left'));
     if (this.roll.begin()) {

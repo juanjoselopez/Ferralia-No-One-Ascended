@@ -120,7 +120,7 @@ export class Combat {
     for (const enemy of [...this.enemies]) {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
       this.struck.add(enemy);
-      const { x, y } = enemy.body.center;
+      const { x, y } = enemy.middle;
       this.feedback(enemy.takeHit({ ...hit, damage: damage * this.game.lamp.spendEdge() * (hushed ? NOISE.muffle : 1) }), (x + player.x) / 2 + player.facing * 8, y);
     }
     for (const target of [...this.hittables]) {
@@ -317,7 +317,7 @@ export class Combat {
     this.kills++;
     this.reward(enemy);
     // Una cura segura cada tres enemigos: premia pelear sin depender del azar.
-    if (this.kills % 3 === 0) this.game.dropHeal(enemy.x, enemy.body.center.y);
+    if (this.kills % 3 === 0) this.game.dropHeal(enemy.x, enemy.middle.y);
   }
 
   /** La experiencia va al arma que dio el último golpe. */
@@ -330,11 +330,11 @@ export class Combat {
   /** Hay pelea si algún enemigo despierto está a la vista. */
   get fighting(): boolean {
     const view = this.game.cameras.main.worldView;
-    return this.enemies.some((enemy) => enemy.active && Math.abs(enemy.x - this.game.player.x) < ALERT_X && Math.abs(enemy.y - this.game.player.y) < ALERT_Y && view.contains(enemy.x, enemy.body.center.y))
+    return this.enemies.some((enemy) => enemy.active && Math.abs(enemy.x - this.game.player.x) < ALERT_X && Math.abs(enemy.y - this.game.player.y) < ALERT_Y && view.contains(enemy.x, enemy.middle.y))
       || this.enemies.some((enemy) => enemy.scripted);
   }
 
   nearestEnemy(x: number, y: number, radius: number): Enemy | undefined {
-    return this.enemies.find((enemy) => enemy.active && Math.hypot(enemy.x - x, enemy.body.center.y - y) < radius);
+    return this.enemies.find((enemy) => enemy.active && Math.hypot(enemy.x - x, enemy.middle.y - y) < radius);
   }
 }

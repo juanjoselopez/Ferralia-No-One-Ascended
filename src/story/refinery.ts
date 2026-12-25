@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import type { Hittable } from '../systems/combat';
 import type { Light } from '../systems/gloom';
 import { panned } from '../systems/hearing';
+import { Riding } from '../systems/riding';
 import { platformStrip } from './fixtures';
 
 export function buildRefinery(game: GameScene): void {
@@ -42,6 +43,7 @@ function addPump(game: GameScene, { x, top, travel, floor, ms = PUMP.ms, offset 
   head.body.checkCollision.down = head.body.checkCollision.left = head.body.checkCollision.right = false;
   game.rafts.push(head);
   game.physics.add.collider(game.player, head, undefined, () => !game.player.dropping && game.player.body.velocity.y >= head.body.velocity.y - 1);
+  const riding = new Riding(game, head, head.width / 2 + 5);
   const rod = game.add.graphics().setDepth(DEPTH.prop + 1);
   let clock = offset * ms;
   let down = false;
@@ -50,6 +52,7 @@ function addPump(game: GameScene, { x, top, travel, floor, ms = PUMP.ms, offset 
     const goal = mid - Math.cos((clock / ms) * Math.PI * 2) * (mid - high);
     // Va un poco adelantada: así llega a tiempo sin separarse de los pies.
     head.setVelocityY(game.player.frozen ? 0 : Phaser.Math.Clamp((goal - head.y) * 12, -90, 90));
+    riding.tick();
     beam.rotation = Math.atan2(head.y + 12 - pivot.y, side * PUMP.reachPx) * side;
     rod.clear().lineStyle(4, 0x1a1420).lineBetween(cx, head.y + 18, cx, floor * TILE + 40).lineStyle(2, 0x6a6270).lineBetween(cx, head.y + 18, cx, floor * TILE + 40);
     const falling = head.body.velocity.y > 0;

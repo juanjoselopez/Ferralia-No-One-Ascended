@@ -2,10 +2,12 @@
  * Miri acompaña a Rook corriendo y saltando. Esquiva a los enemigos de un salto.
  * La mochila propulsora es su último recurso: solo la enciende para no caer al vacío
  * o para llegar a un lugar que no alcanza saltando, y la apaga apenas tiene suelo.
+ * En vuelo no va en línea recta: sigue un camino que rodea muros y repisas (systems/airway.ts).
  */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import type { GameScene } from '../scenes/game';
+import { airway, type Point } from '../systems/airway';
 import { Actor, PERSON_FEET } from './actor';
 import type { Enemy } from './enemy';
 
@@ -21,8 +23,16 @@ const FLY_ABOVE_PX = 22;
 const MIN_FLIGHT_MS = 220;
 /** Altura máxima desde la que apaga la mochila y se deja caer. */
 const DROP_PX = 72;
+/** Cuánto más arriba que Rook puede bajarse: más alto sería volver a quedar en otro piso. */
+const LEVEL_PX = 56;
 /** Cuánto intenta llegar por su cuenta antes de usar la mochila. */
 const STUCK_MS = 650;
+/** Cada cuánto vuelve a pensar el camino mientras vuela, y a qué distancia da por pasado un punto. */
+const THINK_MS = 320;
+const WAYPOINT_PX = 14;
+/** Sin camino posible, por ejemplo tras una compuerta, atraviesa las paredes después de este tiempo. */
+const LOST_MS = 700;
+const NEAR_PX = 120;
 /** Un enemigo más cerca que esto la hace saltar. */
 const DANGER_X = 58;
 const DANGER_Y = 26;
@@ -42,6 +52,9 @@ export class Miri extends Actor {
   private flying = false;
   private flight = 0;
   private stuck = 0;
+  /** Lo que le falta recorrer por el aire, y cuándo lo vuelve a pensar. */
+  private path: Point[] = [];
+  private think = 0;
   /** Está en pleno salto de esquive. */
   private dodging = false;
   /** Hasta cuándo sigue a salvo tras aterrizar de un esquive. */
@@ -50,6 +63,7 @@ export class Miri extends Actor {
   private readonly noticed = new Map<Enemy, number>();
   private leaping = false;
   private recover = 0;
+  private trying = false;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'miri/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
@@ -68,7 +82,7 @@ export class Miri extends Actor {
 
   private follow(dt: number): void {
     if (this.flying) return this.fly(dt);
-    if (!this.grounded) return this.airborne();
+    if (!this.grounded) return this.airborne(dt);
     if (this.dodging && this.body.velocity.y >= 0) {
       this.dodging = false;
       this.safeUntil = this.scene.time.now + 200;
@@ -83,8 +97,10 @@ export class Miri extends Actor {
     if (moving && this.overVoid(this.x + step * 16)) return this.takeOff();
 
     const wall = moving && (step > 0 ? this.body.blocked.right : this.body.blocked.left);
-    const above = rook.grounded && this.y - rook.y > 20;
-    this.stuck = wall || above ? this.stuck + dt : 0;
+    // Rook está de pie en otro nivel, o hay una pared en medio.
+    const apart = rook.grounded && (this.y - rook.y > 20 || (rook.y - this.y > 40 && !moving));
+    this.trying = wall || apart;
+    this.stuck = this.trying ? this.stuck + dt : 0;
     if (this.stuck > STUCK_MS || Math.abs(rook.x - this.x) > LEASH_PX) return this.takeOff();
     if (wall) this.body.setVelocityY(-JUMP_SPEED);
 
@@ -96,7 +112,9 @@ export class Miri extends Actor {
   }
 
   /** En pleno salto: conserva el impulso y solo enciende la mochila si abajo no hay nada. */
-  private airborne(): void {
+  private airborne(dt: number): void {
+    // Los saltos contra una pared también cuentan como intento: si no, saltaría para siempre.
+    if (this.trying) this.stuck += dt;
     const dx = this.followX() - this.x;
     if (!this.dodging) this.body.setVelocityX(Math.abs(dx) > 14 ? Math.sign(dx) * RUN_SPEED : 0);
     this.loop(this.body.velocity.y < 0 ? 'miri/jump' : 'miri/fall');
@@ -154,6 +172,8 @@ export class Miri extends Actor {
     this.dodging = false;
     this.flight = 0;
     this.stuck = 0;
+    this.trying = false;
+    this.think = 0;
     this.body.setAllowGravity(false).setVelocityY(-150);
     this.game.fx.puff(this.x, this.y - 4, 0.8);
     audio.sfx('jet');
@@ -162,12 +182,21 @@ export class Miri extends Actor {
   private fly(dt: number): void {
     this.flight += dt;
     const { room, player: rook } = this.game;
-    const dx = this.followX() - this.x;
-    const dy = Math.min(rook.y, rook.safe.y) - FLY_ABOVE_PX - this.y;
+    const goal = { x: this.followX(), y: Math.min(rook.y, rook.safe.y) - FLY_ABOVE_PX };
+    this.think -= dt;
+    if (this.think <= 0) {
+      this.think = THINK_MS;
+      this.path = airway(this.game, this, goal);
+    }
+    while (this.path[0] && Math.hypot(this.path[0].x - this.x, this.path[0].y - this.y) < WAYPOINT_PX) this.path.shift();
+    // Por un camino pensado no choca con nada: las esquinas no la traban.
+    this.body.checkCollision.none = this.path.length > 0 || this.flight > LOST_MS;
+    const next = this.path.length > 1 ? this.path[0] ?? goal : goal;
+    const [dx, dy] = [next.x - this.x, next.y - this.y];
     const distance = Math.hypot(dx, dy) || 1;
-    this.body.checkCollision.none = distance > LEASH_PX || this.flight > 1800;
+    const left = this.path.reduce((sum, point, i, all) => sum + (i ? Math.hypot(point.x - (all[i - 1]?.x ?? 0), point.y - (all[i - 1]?.y ?? 0)) : 0), distance);
 
-    const speed = Math.min(FLY_SPEED + Math.max(0, distance - 120), distance * 5);
+    const speed = Math.min(FLY_SPEED + Math.max(0, left - 120), left * 5);
     const blend = Math.min(1, (dt / 1000) * FLY_STEER);
     const { velocity } = this.body;
     this.body.setVelocity(velocity.x + ((dx / distance) * speed - velocity.x) * blend, velocity.y + ((dy / distance) * speed - velocity.y) * blend);
@@ -176,8 +205,10 @@ export class Miri extends Actor {
 
     // Apenas hay suelo útil debajo, apaga la mochila y cae.
     const support = room.supportBelow(this.x, this.y - 2);
-    const useful = support < room.heightPx && support - this.y < DROP_PX && support - rook.safe.y < 24;
-    if (this.flight > MIN_FLIGHT_MS && useful && !room.isSolid(this.x, this.y - 8)) this.stopFlight();
+    const level = support - rook.safe.y;
+    const useful = support < room.heightPx && support - this.y < DROP_PX && level < 24 && level > -LEVEL_PX;
+    // Bajarse lejos de Rook, aunque sea a la misma altura, puede ser quedar del otro lado de un muro.
+    if (this.flight > MIN_FLIGHT_MS && useful && left < NEAR_PX && !room.isSolid(this.x, this.y - 8)) this.stopFlight();
   }
 
   private land(y: number): void {

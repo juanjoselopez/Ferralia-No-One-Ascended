@@ -122,7 +122,13 @@ export const MINES = { max: 3, fuseMs: 2300, radius: 46, damage: 6, sinkSpeed: 9
 export const HOOK = {
   rangePx: 172, minPx: 42, maxPx: 104, reelSpeed: 300, stiffness: 14, pump: 560, maxSpeed: 330,
   /** Al soltarse se gana un poco de velocidad y se conserva hasta tocar suelo. */
-  flingFactor: 1.12, flingUp: -200, drag: 90, restMs: 260, missMs: 160, foePx: 132, pullSpeed: 380, pullMs: 260,
+  flingFactor: 1.12, flingUp: -200, drag: 90, restMs: 260, missMs: 160,
+  /** La orden vale este tiempo: aunque llegue antes de poder cumplirse, o con arriba un poco después del Impulso. */
+  orderMs: 190,
+  /** Descanso al pasar de una argolla a otra, y cuánto se evita volver a la que se soltó. */
+  againMs: 60, avoidMs: 520,
+  /** En el aire alcanza un poco más, y también una argolla apenas por debajo de la mano. */
+  airReachPx: 18, airBelowPx: 30, foePx: 132, pullSpeed: 380, pullMs: 260,
   /** Hasta este tamaño, en px cuadrados, el enemigo viene a Rook; si es mayor, Rook va hacia él. */
   lightArea: 900,
 } as const;
@@ -186,6 +192,15 @@ export const SMOKE = { fillMs: 4200, clearMs: 1500, warnAt: 0.6, afterChoke: 0.5
 
 /** Esporas: cuánto dura el mareo que invierte los controles. */
 export const DIZZY_MS = 1900;
+
+/** Ritmo de los enemigos: cuánto más rápido corren sus esperas y sus avisos. */
+export const TEMPO = { wait: 1.45, warn: 1.14 } as const;
+
+/** Lo que tarda en ahogarse quien no sabe nadar, y a qué profundidad deja de pelear (parte de su altura). */
+export const DROWN = { ms: 1500, depth: 0.6, bubbleMs: 240 } as const;
+
+/** Fuego sobre un enemigo: cuánto dura, cada cuánto quita vida y cuánto más duele a lo que arde fácil. */
+export const BLAZE = { ms: 2600, everyMs: 620, damage: 1, fuel: 1.75 } as const;
 
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */

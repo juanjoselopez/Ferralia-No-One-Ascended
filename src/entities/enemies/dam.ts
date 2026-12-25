@@ -8,6 +8,7 @@ const ZAP = { nearPx: 96, warnMs: 560, ms: 620, restMs: 1700, speed: 70, reachPx
 
 /** Anguila de cobre: nada de lado a lado y electrifica el agua a su alrededor. Fuera del agua no alcanza. */
 export class Eel extends Enemy {
+  override readonly aquatic: boolean = true;
   private mode: 'swim' | 'warn' | 'zap' = 'swim';
   private time: number = ZAP.restMs;
   private readonly home: number;
@@ -59,6 +60,7 @@ const SWELL = { nearPx: 58, warnMs: 700, radiusPx: 44, lift: -430 } as const;
 
 /** Medusa de presión: se hincha y estalla en burbujas que lanzan a Rook hacia arriba. */
 export class Jelly extends Enemy {
+  override readonly aquatic: boolean = true;
   private clock = Math.random() * 2000;
   private swell = 0;
   private readonly home: { x: number; y: number };
@@ -114,6 +116,7 @@ const SPIN = { nearPx: 190, warnMs: 480, ms: 1500, speed: 215, restMs: 900, flip
 
 /** Tortuga válvula: gira dentro del caparazón. Boca arriba, no se levanta por un rato. */
 export class ValveTurtle extends Enemy {
+  override readonly aquatic: boolean = true;
   private mode: 'walk' | 'warn' | 'spin' | 'rest' | 'flipped' = 'walk';
   private time = 900;
 
@@ -185,6 +188,7 @@ const HUG = { reachPx: 34, warnMs: 480, ms: 1500, restMs: 1200, speed: 40 } as c
 
 /** Buzo sin aire: camina despacio y abraza. Bajo el Recuerdo se detiene: por un momento cree que volvió a casa. */
 export class EmptySuit extends Enemy {
+  override readonly aquatic: boolean = true;
   private mode: 'walk' | 'warn' | 'hug' | 'rest' = 'walk';
   private time = 0;
 

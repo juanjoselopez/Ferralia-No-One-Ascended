@@ -10,6 +10,7 @@ import { halted } from '../core/world';
 import type { BladeDef, LatchDef, LogDef, Rect, SlotDef, WeightDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
 import { around } from '../systems/hazards';
+import { Riding } from '../systems/riding';
 import { addSwitch } from './devices';
 
 export function buildTimber(game: GameScene): void {
@@ -236,12 +237,13 @@ function addBlade(game: GameScene, { path, speed }: BladeDef): void {
   });
 }
 
-const WEIGHT = { speed: 74, topPx: 34 } as const;
+const WEIGHT = { speed: 74, topPx: 34, restMs: 700, backSpeed: 52 } as const;
 
-/** Contrapesos: la que carga a Rook baja y la otra sube lo mismo. */
+/** Contrapesos: la que carga a Rook baja y la otra sube lo mismo. Vacías, vuelven a quedar parejas. */
 function addWeights(game: GameScene, { a, b, travel }: WeightDef): void {
   const limit = travel * TILE;
   let shift = 0;
+  let empty = 0;
   const rope = game.add.graphics().setDepth(DEPTH.prop + 1);
   const pans = ([[a, 1], [b, -1]] as const).map(([[x, y], sign]) => {
     const pan = game.physics.add.image(x * TILE, y * TILE, ATLAS, 'prop/pan').setOrigin(0.5, 0).setDepth(DEPTH.prop + 4);
@@ -249,15 +251,18 @@ function addWeights(game: GameScene, { a, b, travel }: WeightDef): void {
     pan.body.checkCollision.down = pan.body.checkCollision.left = pan.body.checkCollision.right = false;
     game.rafts.push(pan);
     game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= pan.body.velocity.y - 1);
-    return { pan, sign, rest: y * TILE };
+    return { pan, sign, rest: y * TILE, riding: new Riding(game, pan, pan.width / 2 + 5) };
   });
   const top = Math.min(a[1], b[1]) * TILE - limit - WEIGHT.topPx;
   listen(game, 'update', () => {
     const { player } = game;
-    const loaded = pans.find(({ pan }) => player.body.touching.down && Math.abs(player.x - pan.x) < pan.width / 2 + 5 && Math.abs(player.y - pan.y) < 7);
-    const pace = player.frozen || !loaded ? 0 : loaded.sign * WEIGHT.speed;
+    const loaded = pans.filter(({ riding }) => riding.tick())[0];
+    empty = loaded ? 0 : empty + game.game.loop.delta;
     const left = pans[0];
     if (left) shift = left.pan.y - left.rest;
+    // Nadie encima: el sistema busca su equilibrio, y siempre se puede volver a intentar.
+    const level = Math.abs(shift) < 1.5 || empty < WEIGHT.restMs ? 0 : -Math.sign(shift) * Math.min(WEIGHT.backSpeed, Math.abs(shift) * 20);
+    const pace = player.frozen ? 0 : loaded ? loaded.sign * WEIGHT.speed : level;
     const free = pace > 0 ? shift < limit : shift > -limit;
     pans.forEach(({ pan, sign }) => pan.setVelocityY(free ? pace * sign : 0));
     rope.clear().lineStyle(3, 0x1a1228);
