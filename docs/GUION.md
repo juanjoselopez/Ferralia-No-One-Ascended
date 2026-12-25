@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1, 2 y 3 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1 a 4 ya están en el juego; lo que sigue se afinará al construir cada zona.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 4 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 5 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -25,8 +25,10 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Informe 3 (C2-numbers) | Metal que nadie compra, y una raya de tiza | Un robo de ahora |
 | La rueda del pueblo (C3-recall-wheel) | Alguien abrió la represa con el pueblo abajo | Quizás quería cerrarla |
 | La cuenta de Elia (C3-marks) | La madre de Miri ya había medido el final | Nadie le hizo caso, y nada más |
+| Las chapas del bosque (C4-names) | Un árbol por persona; miles de árboles, y subieron 212 | Un homenaje de despedida |
+| Programa Retoño (C4-memory-1) | «Uno por cada persona que no contestó» | Falta el principio del registro: no se sabe qué se preguntó |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
-| SIBYL (C5-05) | Nadie ascendió | — |
+| SIBYL (C11-05) | Nadie ascendió | — |
 
 **Regla:** ningún personaje saca la conclusión completa antes del capítulo 11. Quien duda, duda por partes.
 
@@ -45,7 +47,8 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 - [Capítulo 1. Lo que corre abajo](#capítulo-1-lo-que-corre-abajo)
 - [Capítulo 2. Fundición Crisol](#capítulo-2-fundición-crisol)
 - [Capítulo 3. Bombas Anegadas](#capítulo-3-bombas-anegadas)
-- [Capítulos 4 a 9. Seis fuegos](#capítulos-4-a-9-seis-fuegos)
+- [Capítulo 4. Aserradero Caída Verde](#capítulo-4-aserradero-caída-verde)
+- [Capítulos 5 a 9. Cinco fuegos](#capítulos-5-a-9-cinco-fuegos)
 - [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
 - [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
 - [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
@@ -72,7 +75,11 @@ El título dice «Nadie ascendió», pero nadie en la historia puede saberlo has
 | Inés, la Tasadora | Liebre | Cuenta casas con tiza roja. No recuerda qué le pasó a su pueblo |
 | Gully | Nutria | Supervisora de la represa. Abre fugas de noche para que llegue agua abajo |
 | Dama Corwen Marea | Garza | Gerente de Bombas Anegadas y madre adoptiva de Gully. Raciona para que alcance |
-| Elia Vantorre | Lince | Madre de Miri. Midió el río seis años seguidos con Barnaby |
+| Elia Vantorre | Lince | Madre de Miri. Midió el río seis años con Barnaby; después vivió cinco en una cabaña de Caída Verde, plantando |
+| Tilo, Rufina, Yema y Pico | Varias | Viven en Nudo, el pueblo de los taladores: el tablero de días, la olla, las semillas y la madera con voz |
+| Hackett | Castor | Supervisor de corte del Aserradero. Su abuelo plantaba dos por cada uno |
+| Barón Cardo | Ciervo | Gerente de Caída Verde. Colecciona lo último de cada especie |
+| La Raíz Madre | Máquina Hacedora | Siembra un árbol por persona desde hace siglos. Empezó de nuevo cuatro veces |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -3875,39 +3882,995 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ---
 
-## Capítulos 4 a 9. Seis fuegos
+## Capítulo 4. Aserradero Caída Verde
 
-*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Donde nace el río había un bosque. Quedan once días de árboles, y una llave que Elia mandó hace más de diez años.*
 
-### Complejo 3 · Aserradero Caída Verde
+### Parte 1 · Los Tocones, Nudo y el Aserradero
 
-**C3-3A · Hackett, castor**
+*Once días es lo que le queda de trabajo al pueblo de Nudo. Nadie sabe qué viene el día doce.*
 
-**HACKETT:** Mi abuelo plantaba dos por cada uno. Yo firmo por cada mil.
+### C4-01 · La mochila hecha
 
-> **Nueva habilidad: Garfio.**
+*La Linterna, unos días después del río. Miri tiene la mochila puesta. Barnaby no la mira.*
 
-**C3-3B · Barón Cardo, ciervo**
+**MIRI:** No me pidas que me quede escuchando la radio. Esta vez voy.
 
-*Un salón con un único árbol vivo, bajo vidrio.*
+**ROOK:** No te lo iba a pedir.
 
-**CARDO:** Lo conservo para recordar lo que perdimos.
+**MIRI:** …Tenía preparado todo un discurso.
+
+**ROOK:** Puedes decírmelo en el camino.
+
+**BARNABY:** El río nace en Caída Verde. Elia subió hasta allá cuando yo me bajé del barco.
+
+**BARNABY:** Dos años después me mandó esto. Una llave y una carta.
+
+**MIRI:** Está cerrada.
+
+**BARNABY:** Sí.
+
+**MIRI:** Llevas más de diez años con una carta de mi madre sin abrir.
+
+**BARNABY:** Pensé que decía lo que yo me merecía. No tuve valor. Llévatela tú.
+
+**MIRI:** La abro cuando lleguemos. No antes.
+
+**ROOK:** La Draga flota desde que volvió el agua. En el Muelle de Salvia nos pueden subir.
+
+### C4-02 · Un olor
+
+*De noche, en la cubierta de la Draga. El lago está quieto. A lo lejos no se ve ninguna luz.*
+
+**MIRI:** Va contenta. ¿No la oyes?
+
+**ROOK:** Es un motor.
+
+**MIRI:** Es un motor contento.
+
+**MIRI:** Me acuerdo de muy poco. De mi madre, digo. Cantaba. Me medía contra la puerta.
+
+**MIRI:** Y tenía un olor. No era perfume. Lo busqué por toda la casa y nunca lo encontré.
+
+**ROOK:** ¿A qué olía?
+
+**MIRI:** A algo que no conozco. ¿Se puede extrañar algo que no sabes qué es?
+
+- ▸ «Sí.»
+  - **MIRI:** …Gracias por no pensarlo tanto.
+- ▸ «Mañana lo buscamos.»
+  - **MIRI:** Mañana, entonces.
+
+*Miri apoya la cabeza en el hombro de Rook. La Draga sigue sola, río arriba.*
+
+### C4-03 · Es del año pasado
+
+*Un muelle viejo. Hasta el horizonte solo hay tocones.*
+
+**MIRI:** El mapa dice bosque.
+
+**ROOK:** El mapa es viejo.
+
+**MIRI:** Es del año pasado.
+
+**ECO:** Detecto once mil tocones. Sigo contando.
+
+**MIRI:** No hace falta, Eco.
+
+### C4-logs · Nadie los detiene
+
+*Un tronco cortado baja rodando y se hace pedazos contra una roca.*
+
+**MIRI:** ¡Cuidado! ¿Quién los suelta?
+
+**ROOK:** Nadie. Los cortaron, los apilaron y se fueron.
+
+**MIRI:** ¿Y para qué los cortaron?
+
+**ECO:** Avisan antes de caer. Escóndase detrás de un tocón.
+
+### C4-ribbon · Una cinta azul
+
+*Junto a un tocón hay un palito con una cinta azul. Al lado, un brote seco.*
+
+**MIRI:** Alguien plantó esto.
+
+**ROOK:** No prendió.
+
+**MIRI:** Pero le puso una cinta, para encontrarlo después.
+
+**ECO:** El nudo es el mismo de las mediciones del río.
+
+**MIRI:** …
+
+**MIRI:** Hay otra más arriba. Vamos.
+
+### C4-rings · Los años malos
+
+*Un tocón más ancho que una casa. Miri sigue los anillos con el dedo.*
+
+**MIRI:** Barnaby dice que cada anillo es un año. Los anchos son de lluvia y los finos, de sequía.
+
+**ROOK:** Estos de afuera casi no se ven.
+
+**MIRI:** Son los últimos. Y mira aquí, bien adentro: hay otra época igual. Veinte años finitos, y después una franja negra.
+
+**ROOK:** ¿Un incendio?
+
+**MIRI:** Un incendio, sí. Tuvo que ser un incendio.
+
+**ECO:** La franja coincide con los últimos registros de los Hacedores.
+
+**MIRI:** Entonces les tocó ver el incendio antes de subir. Pobres.
+
+### C4-flume · Sin nadie
+
+**ROOK:** El canal sigue andando.
+
+**MIRI:** Y no hay nadie en ningún lado. Ni un guardia.
+
+**ROOK:** Cuando no queda nada que robar, no hacen falta guardias.
+
+### C4-camp · Correo
+
+*Un campamento de taladores, abandonado de golpe. La oficina de correos está mordida por la mitad.*
+
+**MIRI:** «Correo de Caída Verde». Le falta media pared.
+
+**ROOK:** Estas marcas son de dientes.
+
+**MIRI:** Dime que son de castor.
+
+**ROOK:** De un castor del tamaño de un vagón.
+
+### C4-carcoma · Tenía hambre
+
+*El suelo retumba. Un ciempiés enorme sale de un tronco hueco.*
+
+**ECO:** Es una carcoma. Se alimenta de madera muerta. Mantenía limpio el bosque.
+
+**ROOK:** ¿Y ahora qué come?
+
+**ECO:** Lo que encuentra.
+
+### C4-carcoma-end · Devolver
+
+*Dentro del tronco hay una saca de correo, a medio comer. Miri la vacía en el suelo.*
+
+**MIRI:** Son cartas de hace años. Todas tienen una raya de tiza y la misma palabra: «Devolver».
+
+**ROOK:** Esa raya la conocemos.
+
+**MIRI:** Alguien paraba el correo aquí. Nada de esto llegó nunca…
+
+*Miri se queda quieta con un sobre en la mano. Tiene una cinta azul.*
+
+**MIRI:** «Para Miri. Cumpleaños ocho».
+
+**MIRI:** Ella ya había muerto cuando cumplí ocho. Hubo un velorio. Yo estuve.
+
+**ROOK:** ¿La abres?
+
+**MIRI:** …Sí. No. Guárdala tú. Si hay más, júntalas. Las quiero leer todas seguidas.
+
+### C4-nudo · Once días
+
+*Un pueblo dentro de un tocón gigante. En la plaza, un tablero de tiza: «Quedan 11 días de corte».*
+
+**TILO:** Si vienen a cerrar esto, esperen once días. Se cierra solo.
+
+**ROOK:** ¿Y el día doce?
+
+**TILO:** Nadie pregunta por el día doce.
+
+**MIRI:** ¿Cuántos viven aquí?
+
+**TILO:** Doscientos sesenta. Todos cortan, o cocinan para los que cortan.
+
+**MIRI:** ¿Y cuando no quede bosque?
+
+**TILO:** Yo tenía siete cuando pregunté lo mismo. Mi padre me dio un hacha.
+
+**RUFINA:** Tilo, no espantes a la visita. Siéntense, que hay sopa. Es de hongos. Todo es de hongos.
+
+**RUFINA:** …Oye. Tú tienes los ojos de la señora de las cintas.
+
+**MIRI:** ¿Quién?
+
+**RUFINA:** Bajaba a comprar pan. Los otros cortaban y ella plantaba detrás. Todos creíamos que estaba loca.
+
+**RUFINA:** Yo le guardaba el pan más grande.
+
+**MIRI:** ¿Dónde está?
+
+**RUFINA:** Hace años que no baja. Pregunten en el Aserradero, a Hackett. Él la veía todos los días.
+
+### C4-tilo-1 · La cuenta es buena
+
+**TILO:** La cuenta la hago yo. Hectáreas que quedan, entre hectáreas por día. Da once.
+
+**ROOK:** ¿Y no pueden cortar más despacio?
+
+**TILO:** Pagan por tronco. Quien corta despacio, come despacio.
+
+**TILO:** Si van al Aserradero, hagan algo por mí. Hubo un derrumbe y tres no bajaron. Quedaron sus cascos.
+
+**TILO:** Quisiera colgarlos en la plaza antes de que se acabe todo.
+
+### C4-tilo-2 · Tres cascos
+
+**TILO:** Anselmo, Rita y el chico de los Paz. Son tres cascos. Con eso me alcanza.
+
+### C4-tilo-3 · En la pared
+
+*Tilo cuelga los tres cascos junto al tablero. La plaza se queda en silencio un momento.*
+
+**TILO:** Rita cantaba horrible. Nadie se lo decía.
+
+**TILO:** La empresa los anotó como «renuncias».
+
+**ROOK:** Ahora hay una pared que dice otra cosa.
+
+**TILO:** Toma. Era de Anselmo. A él le gustaría que alguien lo usara.
+
+### C4-tilo-4 · Otro número
+
+**TILO:** Hoy borré el once. No sabía qué poner en su lugar.
+
+**TILO:** Yema dibujó cinco arbolitos. Se quedan.
+
+### C4-rufina-1 · Sopa de hongos
+
+**RUFINA:** Come. Nadie resuelve nada con hambre.
+
+**ROOK:** ¿Qué hacen las sierras sueltas?
+
+**RUFINA:** Se salieron de los rieles y nadie paga por atraparlas. Ayer una me cortó el tendedero.
+
+**RUFINA:** Si me sacas ocho del camino, te enseño a golpear como se parte leña.
+
+### C4-rufina-2 · Todavía hay sierras
+
+**RUFINA:** Todavía oigo zumbar. Ocho, dije.
+
+### C4-rufina-3 · Partir leña
+
+**RUFINA:** ¡Mira eso! Tendí las sábanas y siguen enteras.
+
+**RUFINA:** Ahora, la lección. No se golpea la madera: se le busca la veta. Con todo es igual.
+
+### C4-rufina-4 · Pan grande
+
+**RUFINA:** Llegó pescado de Puerto Salvia. ¡Pescado! Tuve que preguntar cómo se cocina.
+
+**RUFINA:** Y horneé pan. El más grande es para quien baje de la cabaña.
+
+### C4-yema-1 · Semillas duras
+
+**YEMA:** ¿Tú sabes si esto está vivo?
+
+**ROOK:** Es una semilla.
+
+**YEMA:** Ya sé. Pero todos dicen que son piedras. Que si sirvieran, ya habrían salido.
+
+**ROOK:** Quizás nadie las regó.
+
+**YEMA:** ¡Eso digo yo! Si encuentras más, tráemelas. Con cuatro ya puedo hacer una prueba en serio.
+
+### C4-yema-2 · Prueba en serio
+
+**YEMA:** Cuatro semillas. No tres. Con tres puede ser suerte.
+
+### C4-yema-3 · No eran piedras
+
+**YEMA:** ¡Cuatro! Las voy a poner en la lata de Rufina, con tierra y agua del canal.
+
+**ROOK:** ¿Y si no salen?
+
+**YEMA:** Entonces pruebo de nuevo. Así se hacen las pruebas.
+
+**ECO:** Su método es correcto.
+
+**YEMA:** ¿Tu lámpara habla?
+
+### C4-yema-4 · Salió una
+
+**YEMA:** ¡Salió una! ¡Mira! Es chiquita, pero está viva.
+
+**YEMA:** Mi papá la miró un rato largo. Después fue a guardar el hacha.
+
+### C4-pico-1 · Madera con voz
+
+**PICO:** Shh. Escucha.
+
+*Pico golpea con los nudillos una tabla, y después otra.*
+
+**PICO:** Esta está muda. Esta también. Llevo seis años buscando una que suene.
+
+**ROOK:** ¿Para qué?
+
+**PICO:** Para terminar un instrumento. Aquí todos saben cortar madera, y nadie se acuerda de para qué servía.
+
+**PICO:** Si encuentras una tabla que responda cuando la tocas, es mía. Creo que el Barón guarda una.
+
+### C4-pico-2 · Que responda
+
+**PICO:** La vas a reconocer. Es la única que contesta.
+
+### C4-pico-3 · La canción
+
+*Pico encaja la tabla, tensa las cuerdas y toca cuatro notas. En la plaza todos se quedan quietos.*
+
+**PICO:** …Suena.
+
+**PICO:** Solo sé una canción. Me la enseñó la señora de las cintas, para trabajar.
+
+**ROOK:** Conozco esa canción.
+
+**PICO:** Entonces ya somos tres.
+
+### C4-pico-4 · Dos canciones
+
+**PICO:** Ayer inventé otra canción. No es buena, pero es otra.
+
+### C4-mill · La puerta de atrás
+
+*El portón del Aserradero. Se oyen las sierras desde afuera.*
+
+**MIRI:** Las oficinas están de aquel lado. Yo voy por los papeles y tú, por las máquinas.
+
+**ROOK:** ¿Vas a estar bien?
+
+**MIRI:** Es una oficina, Chatarra. Me crie en una.
+
+**ECO:** Le recomiendo no poner los dedos en nada.
+
+### C4-belts · Al ritmo de la cinta
+
+**ECO:** La cinta arrastra hacia las sierras. Mi Chispa puede frenar una hoja por un momento.
+
+### C4-weights · Uno baja, el otro sube
+
+**ECO:** Son contrapesos. Cuando usted baja, la otra plataforma sube.
+
+### C4-ledger · Adónde va la madera
+
+*Una oficina. Miri tiene cuatro libros abiertos y un lápiz en la oreja.*
+
+**MIRI:** Mira esto. Un tercio de la madera sale para la Refinería Pozo Negro. La usan para apuntalar los túneles.
+
+**ROOK:** ¿Y el resto?
+
+**MIRI:** Otro tercio son muebles y barcos. Y el último no va a ninguna parte.
+
+**ROOK:** ¿Cómo que a ninguna parte?
+
+**MIRI:** Se corta, se marca con tiza y se deja pudrir. Alguien paga para que el bosque se acabe antes.
+
+**ROOK:** Eran los troncos de la ladera.
+
+**MIRI:** Y hay otra cosa. Aquí figura una ladera entera como «cortada» hace años. La firma Hackett.
+
+**MIRI:** Pero no hay ni una entrega de esa madera. Nunca llegó un solo tronco.
+
+**ROOK:** Mintió en el libro.
+
+**MIRI:** O dejó algo sin cortar. Ve a preguntarle. Yo copio esto y te alcanzo.
+
+### C4-hackett · Firma por cada mil
+
+*Una plataforma colgada de cables, sobre el vacío. Hackett afila el hacha y no levanta la vista.*
+
+**HACKETT:** El corte de hoy ya empezó. Si vienen a pedir trabajo, no hay. Si vienen a quejarse, tampoco.
+
+**ROOK:** Vengo por la ladera que anotaste como cortada.
+
+**HACKETT:** …
+
+**HACKETT:** ¿Te mandó el Barón?
+
+**ROOK:** No.
+
+**HACKETT:** Eso diría alguien mandado por el Barón.
+
+*Hackett corta el cable del ascensor. No hay por dónde volver.*
+
+**HACKETT:** Nadie sube a esa ladera. Nadie.
+
+### C4-hackett-end · Dos por cada uno
+
+*Hackett se sienta en el borde, sin hacha. Miri llega corriendo.*
+
+**HACKETT:** Mi abuelo plantaba dos por cada uno que cortaba. Yo firmo por cada mil.
+
+**HACKETT:** Hace años apareció una señora. Yo cortaba y ella plantaba detrás de mí. Cinco inviernos así.
+
+**HACKETT:** Nunca me gritó. Me preguntaba cómo se llamaba cada árbol, y después lo escribía.
+
+**MIRI:** ¿Dónde está?
+
+**HACKETT:** …Tienes sus ojos.
+
+**HACKETT:** Arriba. Donde se terminan las cintas. Le hice una cerca. No sé hacer cercas, solo sé cortar.
+
+*Nadie dice nada por un momento.*
+
+**HACKETT:** Dejé esa ladera en pie y escribí que ya no existía. Pero Cardo revisó las cuentas, igual que ustedes.
+
+**HACKETT:** La corta es mañana. Con todo lo que tiene.
+
+**HACKETT:** Llévate mi garfio. Allá arriba no se camina: se cuelga uno.
+
+### C4-hackett-1 · Una cerca torcida
+
+**HACKETT:** ¿La viste? La cerca, digo. ¿Sigue parada?
+
+**ROOK:** Está torcida.
+
+**HACKETT:** Pero sigue parada.
+
+### C4-hackett-2 · Lo que hacía el abuelo
+
+**HACKETT:** Se hace el pozo del doble de ancho. La raíz se abre con los dedos, sin apuro. Y después se espera veinte años.
+
+**HACKETT:** Mi abuelo me lo enseñó cuando yo tenía cinco. No sabía que me acordaba.
+
+### Parte 2 · El Bosque con Nombres, los Secaderos y Casa Cardo
+
+*El último bosque está plantado en filas. Cada árbol tiene una chapa.*
+
+### C4-edge · Era esto
+
+*Verde. De golpe, después de tanto gris. Miri se queda quieta en la orilla.*
+
+**MIRI:** Rook.
+
+**ROOK:** ¿Qué pasa?
+
+**MIRI:** Es esto. El olor.
+
+**MIRI:** Era esto.
+
+*Miri respira hondo, muy despacio, varias veces.*
+
+**ECO:** Resina, tierra húmeda y hojas. Mi registro no tenía este dato.
+
+**ROOK:** Guárdalo.
+
+### C4-hook · Se cuelga uno
+
+**ECO:** Las ramas altas tienen argollas. Alguien las usaba para subir.
+
+### C4-names · Un árbol por persona
+
+*Los árboles están en fila, perfectamente rectos. Cada uno lleva una chapa con un número y un nombre.*
+
+**MIRI:** «19.206, Inmaculada Reyes». «19.207, Kofi Mensah». Son nombres. Todos tienen nombre.
+
+**ROOK:** Alguien plantó todo esto a mano.
+
+**MIRI:** Un árbol por cada persona que subió, para despedirse. Qué lindo, ¿no?
+
+**ROOK:** Subieron doscientos doce.
+
+**MIRI:** …Tendrían muchos amigos.
+
+**ECO:** …
+
+### C4-memory-1 · Un árbol por persona
+
+*El Recuerdo muestra una máquina que avanza despacio entre surcos. Detrás, nadie.*
+
+**VOZ GRABADA:** Programa Retoño. Lista número ocho. Plantar un ejemplar por cada persona que no contestó. Continuar hasta completar.
+
+**ROOK:** ¿Que no contestó qué?
+
+**ECO:** El registro empieza ahí. No tengo la parte anterior.
+
+### C4-spores · No respire hondo
+
+**ECO:** Las esporas alteran el sentido de la orientación. Le recomiendo dispararles desde lejos.
+
+### C4-cabin · La llave
+
+*Una cabaña chica, con un techo de musgo. En la puerta hay una cinta azul, descolorida.*
+
+**MIRI:** La llave entra.
+
+**ROOK:** ¿Quieres entrar sin mí?
+
+**MIRI:** No.
+
+*Adentro hay una cama tendida y semillas en frascos. En el marco de la puerta hay marcas de altura, una por año.*
+
+**MIRI:** «Ocho años, hasta aquí». «Nueve». «Diez»… Pero yo nunca estuve en esta casa.
+
+**ECO:** Son estimaciones. Calculaba cuánto medía usted cada año.
+
+*Miri se saca las botas y se pone contra el marco, muy derecha. La última marca le queda apenas por encima.*
+
+**MIRI:** …Se equivocó por un dedo.
+
+### C4-envelope · Alguien que reme
+
+*Miri abre el sobre de Barnaby. Lo lee en voz baja, y después en voz alta.*
+
+**ELIA:** «B.: necesito clavos, papel, hilo azul y alguien que reme. No me debes nada. Sube igual. E.»
+
+**MIRI:** Eso es todo. Una lista de compras.
+
+**ROOK:** Y una invitación.
+
+**MIRI:** Más de diez años sin abrirla porque creía que lo odiaba.
+
+**MIRI:** Cuando volvamos, se la voy a leer yo. Dos veces.
+
+### C4-grave · Donde terminan las cintas
+
+*Un claro al borde del bosque. Una cerca torcida. Adentro, un árbol joven con una cinta azul.*
+
+*Miri abre la cerca y se sienta en el suelo. Rook se sienta al lado.*
+
+*…*
+
+*…*
+
+**MIRI:** Hola, mamá.
+
+*El viento mueve las hojas. Nadie dice nada por un buen rato.*
+
+**MIRI:** Me dijeron que había muerto en casa. Él me lo dijo. Me llevó a un velorio con el ataúd cerrado.
+
+**ROOK:** ¿Por qué haría eso?
+
+**MIRI:** Porque lo dejó. Y era más fácil decir que se murió que decir que se fue.
+
+**MIRI:** Cinco años, Rook. Estuvo cinco años aquí, y yo ponía flores en una caja vacía.
+
+- ▸ «Ella sabía cuánto medías.»
+  - **MIRI:** …Sí. Por un dedo.
+- ▸ «(Quedarse en silencio.)»
+  - **MIRI:** …Gracias.
+
+**MIRI:** Quiero quedarme un poco. ¿Está bien? Hay cosas suyas que quiero ver.
+
+**ROOK:** Quédate lo que quieras.
+
+*El suelo tiembla. Un pájaro sale volando, después cien.*
+
+**MIRI:** Eso no fue una sierra.
+
+**ROOK:** Voy a ver.
+
+### C4-miri-grave-1 · Escribía mejor que yo
+
+**MIRI:** Anotaba todo. Cuánto llovía, qué árbol prendía, qué soñaba. Escribía mejor que yo.
+
+**MIRI:** Ve. Yo estoy bien. De verdad.
+
+### C4-roots · La que planta
+
+*Raíces gruesas como túneles. Todas vienen del mismo lugar.*
+
+**ECO:** Rook, detecto una máquina Hacedora encendida. Lleva encendida mucho tiempo.
+
+**ROOK:** ¿Cuánto es mucho?
+
+**ECO:** No tengo números tan grandes en este registro.
+
+### C4-mother · Olor a sierra
+
+*Una máquina enorme, cubierta de raíces y hojas. Un ojo se abre.*
+
+**RAÍZ MADRE:** Persona 19.212: plantada. Persona 19.213: en curso.
+
+**RAÍZ MADRE:** Alerta. Olor a sierra.
+
+**ROOK:** No vengo a cortar nada.
+
+**RAÍZ MADRE:** Eso dijeron todos.
+
+### C4-mother-half · No para
+
+**ECO:** Por favor, deténgase. No somos taladores.
+
+**RAÍZ MADRE:** Orden vigente: proteger a las personas. Orden vigente: proteger a las personas.
+
+**ROOK:** ¿Qué personas? Aquí solo hay árboles.
+
+### C4-mother-end · Su árbol
+
+*El ojo de la máquina baja hasta el guantelete de Rook, y se queda ahí.*
+
+**RAÍZ MADRE:** Credencial reconocida. Técnico de emergencias.
+
+**RAÍZ MADRE:** Usted ya está plantado. Fila tres, árbol nueve. Disculpe la confusión.
+
+**ROOK:** ¿Ya estoy qué?
+
+**ECO:** Se refiere al dueño del guantelete, no a usted.
+
+**RAÍZ MADRE:** Continúo. Faltan 21.175.
+
+**ROOK:** Mañana van a cortar todo esto.
+
+**RAÍZ MADRE:** Entonces volveré a empezar. Ya lo hice cuatro veces.
+
+*La máquina abre un compartimento. Adentro hay un chip que zumba.*
+
+**RAÍZ MADRE:** Dispersor de semillas. El viento llega donde yo no llego. Úselo bien, por favor.
+
+### C4-tomas · Fila tres
+
+*El árbol nueve de la fila tres. En la chapa dice «Tomás R.», y un número.*
+
+**ECO:** Es el mismo número que tiene grabado el guantelete.
+
+**ROOK:** Lo habrá plantado antes de irse.
+
+**ECO:** Es posible.
+
+*Eco se queda mirando la fila. Es larguísima. No dice nada más.*
+
+### C4-tomas-0 · Una chapa
+
+**ROOK:** «Tomás R.» El número me suena de algún lado.
+
+### C4-mother-1 · Persona 19.214
+
+**RAÍZ MADRE:** Persona 19.214: plantada. Buenas tardes, técnico.
+
+### C4-kiln · Madera al horno
+
+*Hornos de ladrillo, uno tras otro. El humo tapa el techo.*
+
+**ECO:** Secan la madera con fuego y ventiladores. No respire el humo mucho tiempo.
+
+**ECO:** Con el Chip de Viento puedo abrirlo por unos segundos.
+
+### C4-soot · Está hecho de humo
+
+**ROOK:** Le pego y no pasa nada.
+
+**ECO:** El humo lo protege. Si lo dispersa, verá lo que hay adentro.
+
+### C4-list · Nudo Viejo
+
+*Una carpeta clavada con tiza en la pared. La letra es muy prolija.*
+
+**ROOK:** «Nudo. Doscientos sesenta. Disponible: día doce».
+
+**ECO:** Hay una hoja más vieja debajo.
+
+**ROOK:** «Nudo Viejo. Contado. Una cría apta: liebre, unos cinco años, no recuerda su nombre. Se la llamará Inés».
+
+**ROOK:** …
+
+**ECO:** ¿Se la va a llevar?
+
+**ROOK:** Sí.
+
+### C4-ines · Otra vez tú
+
+*La azotea de los hornos. Inés cuenta los techos de Nudo, allá abajo.*
+
+**INÉS:** Cincuenta y uno, cincuenta y dos… Otra vez tú.
+
+**ROOK:** Ese pueblo tiene gente.
+
+**INÉS:** Doscientos sesenta. Ya los conté. El día doce no van a tener trabajo ni bosque, y alguien va a comprar todo por nada.
+
+**INÉS:** No lo hago yo. Yo solo cuento.
+
+**ROOK:** Tengo algo que es tuyo.
+
+**INÉS:** Después. Cuando cuento, no me gusta que me hablen.
+
+### C4-ines-end · Me hiciste perder la cuenta
+
+*Inés queda sobre una rodilla. Rook le alcanza la hoja. Ella la lee una vez, y después otra.*
+
+**INÉS:** «Una cría apta: liebre».
+
+**INÉS:** Es un error de copia. Yo soy de…
+
+**INÉS:** Yo soy de…
+
+*Mira los techos de Nudo. Levanta la tiza.*
+
+**INÉS:** Uno. Dos. Tr…
+
+**INÉS:** …
+
+**INÉS:** Me hiciste perder la cuenta.
+
+**ROOK:** Puedes empezar de nuevo.
+
+**INÉS:** No. Creo que no.
+
+*Deja la tiza en el suelo y se va caminando. Esta vez no corre.*
+
+### C4-manor · Todo extinto
+
+*Un vestíbulo que brilla de barniz. Cada mueble tiene una placa de bronce.*
+
+**ECO:** «Perchero de nogal. Extinto». «Mesa de cedro. Extinto». «Puerta de caoba. Extinta».
+
+**ROOK:** Le puso una placa a cada cosa que mató.
+
+### C4-gallery · No tocar
+
+*Vitrinas con una tabla de cada árbol. En una hay un cartel: «Abeto de resonancia. No tocar».*
+
+**ROOK:** (Golpea la tabla con los nudillos. La tabla contesta.)
+
+**ECO:** Decía «no tocar».
+
+**ROOK:** No la toqué. La saludé.
+
+### C4-orangery · Con cuentagotas
+
+*Un invernadero vacío. Hileras de macetas con tierra seca y etiquetas con fechas.*
+
+**ECO:** Intentó reproducir el último árbol 340 veces. Ninguna semilla.
+
+**ROOK:** ¿Le habrá hablado?
+
+**ECO:** Aquí dice que sí. Todas las noches.
+
+### C4-cardo · Lo habría cortado yo
+
+*Una cúpula de vidrio, y adentro, un solo árbol. Un ciervo lo riega con cuentagotas.*
+
+**CARDO:** No hagas ruido. Se le caen las hojas cuando se asusta.
+
+**ROOK:** Tienes un bosque entero ahí afuera, y lo van a cortar mañana.
+
+**CARDO:** Hoy. Adelanté la orden.
+
+**CARDO:** Este lo conservo para recordar lo que perdimos.
 
 **ROOK:** Lo tienes encerrado.
 
 **CARDO:** Afuera ya lo habrían cortado. Lo sé porque lo habría cortado yo.
 
-> **Disco sierra.** Pista: *la madera apuntala la Refinería Pozo Negro.*
+**CARDO:** Heredé el bosque más grande del mundo a los veinte años. Lo vendí en una tarde. Tenía una buena razón, y ya no me acuerdo cuál.
 
-**C3-3C · En la Linterna**
+**CARDO:** Aléjate del vidrio.
 
-*Rook deja un brote en un tarro sobre la mesa de Miri.*
+### C4-cardo-two · Los discos
+
+**CARDO:** ¡Cuidado con la cúpula! ¡Pelea como la gente!
+
+**ROOK:** Eres tú el que lanza sierras.
+
+### C4-cardo-three · Se va a enfriar
+
+*Un disco pega en el vidrio. La cúpula se parte, y entra el aire de la montaña.*
+
+**CARDO:** ¡No! ¡No, no! ¡Se va a enfriar! ¡Tápenlo!
+
+**ECO:** Rook, el árbol se está moviendo.
+
+**ROOK:** Es el viento.
+
+**ECO:** Nunca había sentido viento. Hágalo soplar más fuerte.
+
+### C4-cardo-end · Le faltaba viento
+
+*La cúpula cae hacia afuera. El árbol se sacude entero, y suelta miles de semillas. Suben, giran y se van por encima de las montañas.*
+
+**CARDO:** …Semillas.
+
+**CARDO:** Treinta años. Cambié la tierra, el agua, la luz. Le hablé todas las noches.
+
+**CARDO:** Le faltaba viento.
+
+**ROOK:** La orden. ¿Cómo se detiene?
+
+**CARDO:** No se detiene. Las sierras no preguntan. Ya van subiendo.
+
+**CARDO:** El acopio. Todo lo que corté este año está apilado encima del Aserradero. Si alguien suelta la traba…
+
+**CARDO:** Usa esto. Yo ya no quiero cortar nada.
+
+### C4-run · La última corta
+
+**ECO:** El canal baja directo hasta el acopio. El Aserradero está vacío: Hackett sacó a todos.
+
+**ROOK:** ¿Y cómo bajo?
+
+**ECO:** Hay un tronco.
+
+**ROOK:** …Hay un tronco.
+
+### C4-run-end · Su propia cosecha
+
+*Rook corta la soga de la traba. Diez mil troncos se quedan quietos un segundo, y después empiezan a bajar.*
+
+*El Aserradero cruje, se inclina y desaparece debajo de todo lo que cortó.*
+
+*Después, silencio. Es la primera vez que se oye el bosque desde Nudo.*
+
+### C4-after · El día doce
+
+*La plaza de Nudo, a la mañana siguiente. Nadie fue a trabajar. Nadie sabe bien dónde poner las manos.*
+
+**TILO:** Bueno. Ya es el día doce.
+
+**BRAKK:** Bajé de las esclusas. En Puerto Salvia hay cuarenta casas que levantar, pescado de sobra y ni una tabla.
+
+**HACKETT:** Hay madera tirada para tres años, sin tocar un solo árbol. Y sé plantar. Dos por cada uno.
+
+**RUFINA:** ¿Y quién paga?
+
+**BRAKK:** Nadie. Ustedes mandan madera y ellos, pescado.
+
+**TILO:** ¿Eso se puede hacer?
+
+**MIRI:** Nadie lo prohibió. Creo que a nadie se le ocurrió.
+
+**ROOK:** Brakk. ¿Esa es la respuesta?
+
+**BRAKK:** Es media. Ya llevamos dos medias.
+
+**MIRI:** Eso da una.
+
+**BRAKK:** No cuando las respuestas son de pueblos distintos. Pero se le parece.
+
+### C4-end · Estaba tirada
+
+*La Linterna, de noche. Barnaby lee una lista de compras por cuarta vez. No dice nada. Se suena la nariz.*
+
+*Rook deja un tarro sobre la mesa de Miri. Adentro hay un brote.*
 
 **MIRI:** ¿Me trajiste una planta?
 
 **ROOK:** Estaba tirada.
 
-**MIRI:** *(sonríe)* Claro que sí.
+**MIRI:** Claro que sí.
+
+*Miri la pone junto a la ventana y le ata una cinta azul.*
+
+**MIRI:** Le mandé una de las cartas a mi papá. Sin remitente. La de los once.
+
+**ROOK:** ¿Crees que la lea?
+
+**MIRI:** No sé. Pero esta vez va a llegar.
+
+**MIRI:** Tres de ocho.
+
+**ROOK:** Tres de ocho.
+
+### C4-pin · Las cartas
+
+*La habitación del mapa. Varro saca el tercer alfiler y lo deja junto a los otros dos.*
+
+**TASADOR:** Cayó el Aserradero, Senescal.
+
+**VARRO:** Bien. ¿Algo más?
+
+**TASADOR:** Encontraron la cabaña. Y la saca del correo.
+
+*Varro se pincha con el alfiler. Mira la gota de sangre como si fuera de otra persona.*
+
+**VARRO:** Esas cartas tenían que haberse quemado.
+
+**TASADOR:** Se las comió una carcoma, señor. O eso informaron.
+
+**VARRO:** Entonces hoy llegó correo a esta casa, y nadie me avisó.
+
+### C4-cards · Todas seguidas
+
+*Miri abre los cinco sobres y los pone en fila. Lee sin parar. Tarda mucho.*
+
+**MIRI:** «Cuando vengas, lo vas a reconocer». Hablaba del olor.
+
+**MIRI:** Me escribió todos los años. Y yo, todos los años, enojada porque se había muerto.
+
+**ROOK:** No lo sabías.
+
+**MIRI:** No. Pero ella tampoco sabía si yo las leía, y siguió escribiendo.
+
+**MIRI:** Creo que eso es plantar.
+
+### C4-cards-1 · Hilo azul
+
+**MIRI:** Las cartas tienen una cinta azul. Hay cinco en total: ella las numeraba. Si ves una, guárdala.
+
+### C4-eco-1 · Fila tres
+
+**ECO:** Rook, el número del guantelete también está en ese bosque. Me gustaría ver ese árbol.
+
+**ROOK:** ¿Te gustaría?
+
+**ECO:** …Me corrijo. Sería informativo.
+
+### C4-celia-1 · Cuarenta casas
+
+**CELIA:** Cuarenta familias durmiendo en el muelle, y ni una tabla en toda la ciudad.
+
+**CELIA:** Mi hermana dice que si subes río arriba traigas madera. Yo le dije que no íbamos a pedir que corten el último bosque.
+
+**ROOK:** ¿Y si ya está caída?
+
+**CELIA:** Entonces es otra cosa. Tres cargas buenas alcanzan para empezar.
+
+### C4-celia-2 · Tres cargas
+
+**CELIA:** Tres cargas, de lo que ya esté en el suelo. Si hay que cortar algo, no la quiero.
+
+### C4-celia-3 · La primera pared
+
+**CELIA:** Es buena madera. ¿De verdad estaba tirada?
+
+**ROOK:** Con tiza encima.
+
+**CELIA:** Mi hermana ya clavó la primera pared. Le quedó torcida. No le digas nada.
+
+### C4-celia-4 · Huele a madera
+
+**CELIA:** El muelle huele a madera nueva. Los chicos preguntan de dónde viene, y ahora hay algo que contarles.
+
+### C4-barnaby · Dos veces
+
+*La Linterna. Barnaby dobla la carta y la vuelve a abrir.*
+
+**BARNABY:** «No me debes nada. Sube igual».
+
+**BARNABY:** Más de diez años, y era una lista de compras.
+
+**ROOK:** Todavía faltan los clavos.
+
+**BARNABY:** …Tengo clavos.
+
+### C4-barnaby-1 · Clavos
+
+**BARNABY:** Subí el jueves. Le arreglé la cerca. Quedó derecha y no me gustó. La volví a torcer un poco.
+
+### C4-pip · Alguien que corta cables
+
+**PIP:** ¿En el Aserradero viste a una fenec? ¿Alta, con herramientas?
+
+**ROOK:** No. Pero Pico dice que hace un año una le reparó la sierra y no le quiso cobrar.
+
+**PIP:** ¡Es ella! ¡Nunca cobra! Por eso siempre anda sin un peso.
+
+**ROOK:** Le preguntó por el camino a la Central.
+
+### C4-lia · Un árbol en la fuente
+
+**LÍA:** Miri me dio una semilla. La planté al lado de la fuente, y le puse nombre.
+
+**ROOK:** ¿Cómo se llama?
+
+**LÍA:** Olmo. Se enojó un poquito, y después lloró.
+
+### C4-olmo · Tocayo
+
+**OLMO:** Hay una niña que riega un árbol con mi nombre. En treinta años de sermones, nadie había hecho nada parecido.
+
+### C4-bruno · Sombra de verdad
+
+**BRUNO:** ¿Es cierto que hay un lugar donde la sombra sale del suelo?
+
+**ROOK:** Se llaman árboles.
+
+**BRUNO:** Hay que ver las cosas que inventan.
+
+### C4-relic · Reliquias
+
+**VOZ GRABADA:** «Vivero municipal. Se regalan árboles. Uno por familia. Quedan muchos.»
+
+**VOZ GRABADA:** «Reunión de vecinos: se aprueba talar la plaza para ampliar el refugio. Un voto en contra.»
+
+**VOZ GRABADA:** «Para quien encuentre esto: el roble grande es bueno para trepar. Me llamo Ada y tengo ocho.»
+
+---
+
+## Capítulos 5 a 9. Cinco fuegos
+
+*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 4 · Refinería Pozo Negro
 
@@ -4117,7 +5080,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ## Capítulo 10. La cuenta
 
-### C4-01 · Emboscada
+### C10-01 · Emboscada
 
 *Camino al pueblo. Marcas de tiza en cada poste. Los faroles se apagan de a uno.*
 
@@ -4127,7 +5090,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Pelea imposible de ganar. Rook cae de rodillas.*
 
-### C4-02 · Varro
+### C10-02 · Varro
 
 *Un barco en alta mar. Rook lleva cadenas. Una figura enmascarada juega con una tiza.*
 
@@ -4149,7 +5112,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Arrojan a Rook al mar, con el guantelete todavía encendido.*
 
-### C4-03 · Caída
+### C10-03 · Caída
 
 *Bajo el agua. La luz se aleja. El guantelete habla por primera vez desde el prólogo.*
 
@@ -4163,7 +5126,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *El Archivo Hundido: una ciudad humana entera bajo el mar.*
 
-### C5-01 · Despertar
+### C11-01 · Despertar
 
 *Rook tose agua en una sala con aire. Hileras de sillas vacías, muy pequeñas para adultos.*
 
@@ -4171,7 +5134,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 > **Equipo de buceo.**
 
-### C5-02 · Voces
+### C11-02 · Voces
 
 *Grabaciones que se activan al pasar.*
 
@@ -4185,7 +5148,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Los tres subjefes guardan los accesos: **Centinela de Ración**, **Coro de Alarmas** y **Buzo Sin Nombre**. No hablan: repiten órdenes de evacuación.*
 
-### C5-03 · Primer jefe del Archivo
+### C11-03 · Primer jefe del Archivo
 
 > **CANCERBERO-1** · *Modelo original de GARM*
 
@@ -4201,7 +5164,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 > **Nueva habilidad: Salto espiral.**
 
-### C5-04 · Segundo jefe del Archivo
+### C11-04 · Segundo jefe del Archivo
 
 > **EL ÚLTIMO ARGUMENTO** · *Arma estratégica*
 
@@ -4211,7 +5174,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 > **Cañón Hacedor.**
 
-### C5-05 · SIBYL
+### C11-05 · SIBYL
 
 *Una sala circular. Miles de luces apagadas y una encendida.*
 
@@ -4261,7 +5224,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **SIBYL:** Pero aún no estalla la guerra. A mí nunca me dieron un «aún».
 
-### C5-06 · La llamada
+### C11-06 · La llamada
 
 *SIBYL repara la radio. Estática.*
 
@@ -4314,7 +5277,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Miri.
 
-### C5-07 · Ascenso
+### C11-07 · Ascenso
 
 **SIBYL:** La salida más rápida se inunda en cuatro minutos.
 
@@ -4324,7 +5287,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Rook guarda un cristal en el abrigo y corre.*
 
-### C5-08 · La Linterna en ruinas
+### C11-08 · La Linterna en ruinas
 
 *Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. En la pared, la marca de tiza.*
 
@@ -4353,7 +5316,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *La mansión Vantorre: jardines verdes bajo cúpulas de vidrio, sobre un mundo gris.*
 
-### C6-01 · Los jardines
+### C12-01 · Los jardines
 
 *Fuentes encendidas. Pip habla por radio.*
 
@@ -4365,7 +5328,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Estoy en eso.
 
-### C6-02 · Varro sin máscara
+### C12-02 · Varro sin máscara
 
 *Un salón con cuatro mapas, uno por ciudad. En todos, el mismo plan de ataque.*
 
@@ -4389,7 +5352,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Nunca le preguntaste a todos.
 
-### C6-03 · MERIDIAN
+### C12-03 · MERIDIAN
 
 *El núcleo de la mansión. Una esfera de luz perfecta, sin una sola marca de uso.*
 
@@ -4427,7 +5390,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **SIBYL:** Ven. Tengo de sobra.
 
-### C6-04 · Miri
+### C12-04 · Miri
 
 *Una habitación de niña, cerrada con llave. Rook abre la puerta de un golpe. Miri sostiene una palanca con ambas manos.*
 
@@ -4443,7 +5406,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **MIRI:** Mi padre está arriba. Tiene que oírlo de nuestra boca.
 
-### C6-05 · Aldric
+### C12-05 · Aldric
 
 *El despacho. Los ventanales dan a ocho columnas de humo apagadas. Aldric no se levanta.*
 

@@ -20,8 +20,12 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Lanza de fuego | Mantener X y soltar | Mantener X y soltar | Botón |
 | Contragolpe | X justo al recibir el golpe | X | Botón |
 | Agarre de muro | Empujar el muro y Z | Empujar y A | Botones |
+| Garfio | Arriba + Shift, sostener | Arriba + RB, sostener | Botones |
+| Disco sierra | C durante el Impulso | B durante el Impulso | Botones |
+| Cambiar de chip | Abajo + V | Abajo + LB | Botones |
 | Hablar o usar | Enter | Y | Tocar |
 | Mapa | M | Select | Ícono |
+| Habilidades | H | LT | Botón H |
 | Cuaderno | I o Tab | Select, y luego izquierda o derecha | Ícono del mapa |
 | Pausa | Esc | Start | Ícono |
 
@@ -75,13 +79,15 @@ Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia
 | 4 | Remate: X, X, X. Doble daño, rompe guardias | 60 | Carga doble: uno de cada cuatro | 160 |
 | 5 | Estocada de Impulso: X durante el Impulso | 110 | Carga rápida: la mitad del tiempo | 270 |
 | 6 | Onda de choque del Remate | 190 | Estallido: el Disparo cargado hiere alrededor | 400 |
-| 7 | Brazo firme: un punto más de daño por golpe | 320 | | |
+| 7 | Brazo firme: un punto más de daño por golpe | 320 | Disparo astilla: tres astillas al chocar | 570 |
+| 8 | A la veta: el tercer golpe llega más lejos y pega más | 470 | | |
 
 | Enemigo | Exp. | Enemigo | Exp. |
 | --- | --- | --- | --- |
 | Rata, murciélago | 1 | Dron escudo, Medidor, Escorpión, Rodador | 3 |
 | Dron explorador, Lodo, Araña, Buitre | 2 | Tasador, Cobrador | 4 |
-| Lamprea, Red, Medusa | 3 | Soldado, Tortuga, Buzo | 5 |
+| Lamprea, Red, Medusa | 3 | Soldado, Tortuga, Buzo, Talador | 5 |
+| Espora | 2 | Sierra errante, Ciempiés, Zarza, Hollín, Podadora | 4 |
 | Subjefe | 10 a cada arma | Jefe | 18 a cada arma |
 
 Cada capítulo suma técnicas nuevas al final de la lista, en `src/data/skills.ts`.
@@ -96,10 +102,10 @@ El Disparo cargado y los chips elementales no se suben de nivel: se encuentran d
 | Disparo cargado *(guantelete)* | 2, Yermo de Vidrio | La arena fundida muestra qué hacía esa energía sin freno |
 | Chip de Brasa *(dron y disparo)* | 2, Fundición Crisol | Estaba entre las cenizas de la Colada |
 | Chip de Escarcha *(dron y disparo)* | 3, Bombas Anegadas | Refrigerante de las bombas |
-| Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Turbinas de secado |
+| Chip de Viento *(dron)* | 4, Aserradero Caída Verde | Era el dispersor de semillas de la Raíz Madre |
 | Chip de Tormenta *(disparo)* | 8, Central Jaula de Tormentas | Corriente sin domar |
 
-Con un chip puesto, el Disparo cargado toma ese elemento. Con dos, se elige con abajo + V. Los objetos no dependen de esa elección: Eco usa el chip que haga falta.
+Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se elige con abajo + V o en la página de habilidades. Los objetos no dependen de esa elección: Eco usa el chip que haga falta.
 
 ### Movimientos del capítulo 3
 
@@ -111,9 +117,25 @@ Con un chip puesto, el Disparo cargado toma ese elemento. Con dos, se elige con 
 
 **Agua limpia.** Rook flota: puede saltar desde la superficie y no se sumerge. El equipo de buceo es del Archivo Hundido. **Agua sucia y barro** se comportan distinto: una hiere, el otro frena y hunde.
 
+### Movimientos del capítulo 4
+
+| Movimiento | Botones | Para explorar | Para pelear |
+| --- | --- | --- | --- |
+| Garfio | Arriba + Impulso, sostener | Cuelga de argollas, ramas y lámparas. Izquierda y derecha dan vuelo; soltar o saltar lanza con envión | Acerca a los livianos; acerca a Rook a los pesados |
+| Viento | V, con el chip o frente a algo que se mueva con aire | Abre el humo, empuja bandejas y hace girar aspas | Aparta enemigos y desvía proyectiles livianos |
+| Disco sierra | C durante el Impulso | Corta sogas | Hiere a la ida y a la vuelta. Hay uno solo: se lanza de nuevo cuando vuelve |
+
+Tras engancharse o rebotar en un hongo se recuperan el segundo salto y el Impulso. Quien sube más rápido que un salto normal no lo gasta por pulsar antes de tiempo.
+
 ### Cuaderno
 
-Cinco páginas: **Estado** (vida, engranajes, niveles y totales), **Técnicas**, **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
+Seis páginas: **Estado** (vida, engranajes, niveles y totales), **Habilidades**, **Armas** (niveles y técnicas), **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
+
+**Habilidades** se abre directo con H. Agrupa por uso (moverse, pelear, Eco), muestra el botón de cada una y permite elegir con qué chip pelea Eco. Una habilidad nueva aparece sola al sumarla a `TOOLS`, en `src/data/abilities.ts`.
+
+### Qué se ve mientras se juega
+
+Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno y, por un momento, el arma que gana experiencia. La lista de habilidades no va en pantalla: crecía con cada capítulo.
 
 ### Brújula de misiones
 
@@ -140,7 +162,7 @@ En cinemáticas no aparecen.
 
 ### Poderes elementales de Eco
 
-Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos; solo la Brasa hace daño. Viento es una propuesta.
+Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos aturden o alteran a los enemigos; solo la Brasa hace daño.
 
 | Poder | Dónde | Para qué sirve |
 | --- | --- | --- |
@@ -148,7 +170,7 @@ Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos at
 | Brasa | Fundición Crisol | Quema raíces y funde sellos. Suma 3 de daño a la Chispa. Al Eco Roto no lo quema |
 | Escarcha | Bombas Anegadas | Congela un trozo de superficie para pisarlo, una cascada para treparla o a un enemigo para usarlo de escalón. Dura unos segundos |
 | Recuerdo con sonido | Pueblo hundido | El Recuerdo dura más, se oye, y un pulso señala hacia lo escondido en la sala |
-| Viento | Aserradero Caída Verde | Mueve plataformas colgantes y despeja humo |
+| Viento | Aserradero Caída Verde | Mueve plataformas colgantes, hace girar aspas, despeja humo y desvía proyectiles |
 
 ### Vínculo con Miri
 
@@ -224,8 +246,9 @@ src/
     enemies/         Enemigos, un archivo por bioma
     bosses/          Jefes y subjefes
     wade.ts, roll.ts Nadar, hundirse en el barro y rodar
+    hook.ts          Garfio: columpio y tirón
   systems/           Combate, salas, efectos, controles e interacciones
-                     (agua: basin, falls y water; Cauce: river; minas y géiseres)
+                     (agua: basin, falls y water; Cauce: river; humo: air; Disco: disc)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -236,7 +259,7 @@ src/
   assets/            Arte generado; no se edita a mano
 tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
-tests/               Jugador automático (bot y routes), reglas, agua, misiones y secretos
+tests/               Jugador automático (bot, bot-mill y routes), reglas, agua, misiones y secretos
 docs/                Esta documentación
 ```
 
@@ -247,6 +270,8 @@ docs/                Esta documentación
 - **Una sala:** se suma a `src/data/rooms/` y se enlaza con `exits`. Secretos, agua, boyas y compuertas de Chispa también son datos. Si ocurre algo en ella, se escribe en `src/story/`.
 - **Un diálogo:** los textos van en `src/i18n/`, en un archivo por capítulo con ambos idiomas; el orden y las respuestas, en `src/data/dialogues/`.
 - **Agua:** se declara en la sala con `water`. Un estanque puede tener otro nivel (`other`), ruedas (`wheels`), compuertas que lo aguantan (`shutters`), corriente (`flow`) o un tapón (`plug`). Las cascadas van en `falls`. Siempre debe haber una rueda del lado al que se puede llegar.
+- **Troncos, cintas, sierras, contrapesos, argollas y hongos:** `logs`, `belts`, `blades`, `weights`, `rings` y `caps`. Cada tronco necesita un refugio a la vista. Una repisa que se alcanza desde abajo va en `platforms`, no en `solids`: el Garfio lanza hacia arriba.
+- **Quién acompaña:** los tramos en que Miri camina con Rook fuera de Cogsend se declaran en `VISITS`, en `src/core/world.ts`.
 - **Crecidas:** `flood` en la sala. `high` es la fila que alcanza: todo lo que esté más arriba es refugio.
 - **Un bioma, un enemigo o un jefe:** ver los pasos en [BIOMAS.md](BIOMAS.md#7-cómo-sumar-un-bioma-al-código).
 - **Una misión:** ver [MISIONES.md](MISIONES.md#6-cómo-sumar-una-misión).
@@ -312,7 +337,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 3; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 4; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento o Disco, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

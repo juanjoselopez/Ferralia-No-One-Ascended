@@ -29,6 +29,9 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [El río que falta](#el-río-que-falta) | Principal | La Linterna | Plaza del muelle | Ambas armas +25, vínculo +4 |
 | [Abrir despacio](#abrir-despacio) | Principal | Plaza del muelle | Canal negro | Ambas armas +30, vínculo +6 |
 | [La letra de la pared](#la-letra-de-la-pared) | Principal | Plaza del muelle | Plaza del muelle | Ambas armas +20, vínculo +6 |
+| [Donde nace el río](#donde-nace-el-río) | Principal | La Linterna | Plataforma de corte | Ambas armas +30, vínculo +5 |
+| [Lo último que queda](#lo-último-que-queda) | Principal | La orilla verde | La Linterna | Ambas armas +35, vínculo +6 |
+| [Cintas azules](#cintas-azules) | Principal | Los Tocones | La cabaña o La Linterna | Ambas armas +20, vínculo +8 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -53,6 +56,12 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [La respuesta de Pip](#la-respuesta-de-pip) | Secundaria | La Linterna | La Linterna | Ambas armas +15. Primera pista de Nela |
 | [El primer baño](#el-primer-baño) | Secundaria | Campamento de la fila | Canal negro | Ambas armas +15 |
 | [Cuenta pendiente](#cuenta-pendiente) | Secundaria | Azotea del registro | Plaza del muelle | Ambas armas +15, vínculo +3 |
+| [Semillas duras](#semillas-duras) | Secundaria | Nudo | Nudo | Ambas armas +20 |
+| [Los que no bajaron](#los-que-no-bajaron) | Secundaria | Nudo | Nudo | Llave +30, guantelete +15 |
+| [Cuarenta casas](#cuarenta-casas) | Secundaria | Plaza del muelle | Plaza del muelle | Ambas armas +25, vínculo +3 |
+| [Madera con voz](#madera-con-voz) | Secundaria | Nudo | Nudo | Llave +20, guantelete +25, vínculo +4 |
+| [Ocho sierras](#ocho-sierras) | Secundaria | Nudo | Nudo | Llave +40 |
+| [Fila tres](#fila-tres) | Secundaria | La sembradora | Las chapas | Llave +15, guantelete +25 |
 
 ## 3. Misiones principales
 
@@ -198,6 +207,45 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 1. Averigua por qué la madre de Miri vino al río | Las marcas | Mirar la pared con Miri |
 | 2. Reúne las seis mediciones de Elia | Las cruces, Muelle seco, Galería de vidrio, Las cascadas, Esclusas internas, El registro | Recogerlas; se leen en el cuaderno |
 | 3. Llévaselas a Miri | Plaza del muelle | Hablar con Miri |
+
+### Donde nace el río
+
+*Capítulo 4, parte 1.* El río nace en Caída Verde. Elia subió hasta ahí hace más de diez años y mandó una llave.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Terminar el capítulo 3 |
+| 1. Vuelve a la Linterna y habla con Miri | La Linterna | Llegar |
+| 2. Remonta el río en la Draga, desde el Muelle de Salvia | Muelle seco | Usar la Draga |
+| 3. Cruza los Tocones | Del Campo de tocones al Tronco hueco | Vencer a la Carcoma |
+| 4. Busca gente a quien preguntarle | Nudo | Llegar a la plaza |
+| 5. Averigua adónde va la madera del Aserradero | Libro de entregas | Mirar el escritorio |
+| 6. Encuentra a Hackett, el supervisor | Plataforma de corte | Vencer a Hackett |
+
+### Lo último que queda
+
+*Capítulo 4, parte 2.* Detrás del Aserradero hay un bosque plantado en filas. Mañana lo cortan.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plataforma de corte | Vencer a Hackett |
+| 1. Sigue las cintas azules hasta la cabaña | La cabaña | Entrar con Miri |
+| 2. Acompaña a Miri donde terminan las cintas | Donde terminan las cintas | Ver la escena |
+| 3. Descubre qué hace temblar el bosque | La sembradora | Vencer a la Raíz Madre |
+| 4. Cruza los Secaderos | Azotea de los hornos | Vencer a Inés |
+| 5. Detén la orden de corte | La cúpula | Vencer al Barón Cardo |
+| 6. Llega al acopio antes que las sierras | La última corta | Cortar la soga con el Disco |
+| 7. Vuelve a la Linterna | La Linterna | Ver la escena |
+
+### Cintas azules
+
+*Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Campo de tocones | Mirar la cinta con Miri |
+| 1. Reúne las cinco cartas de Elia | Tronco hueco, Canal de troncos, Claro de esporas, Vestíbulo, Donde terminan las cintas | Recogerlas; se leen en el cuaderno |
+| 2. Llévaselas a Miri | La cabaña; después, La Linterna | Hablar con Miri |
 
 ## 4. Misiones secundarias
 
@@ -453,13 +501,74 @@ Al terminar, los faroles de Puerto Salvia se encienden y sus vecinos hablan dist
 | **Inicio** | Azotea del registro | Vencer a la Tasadora |
 | 1. Muéstrale a Miri los papeles de la Tasadora | Plaza del muelle | Hablar con Miri |
 
+### Semillas duras
+
+*Capítulo 4.* Yema junta semillas que nadie cree que sirvan.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Nudo | Hablar con Yema |
+| 1. Junta cuatro semillas en Caída Verde | Campo de tocones, Campamento vacío, Casas altas, Tronco viejo | Recogerlas |
+| 2. Llévaselas a Yema | Nudo | Hablar con Yema |
+
+### Los que no bajaron
+
+*Capítulo 4.* En Nudo, el casco de quien no vuelve se cuelga en la pared. Faltan tres.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Nudo | Hablar con Tilo |
+| 1. Encuentra los tres cascos en el Aserradero | Las cintas, Los contrapesos, Caída de troncos | Recogerlos |
+| 2. Llévaselos a Tilo | Nudo | Hablar con Tilo |
+
+### Cuarenta casas
+
+*Capítulo 4.* Puerto Salvia tiene cuarenta puertas torcidas. Celia no quiere que se corte ningún árbol para arreglarlas.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Plaza del muelle | Hablar con Celia |
+| 1. Consigue tres cargas de madera ya caída | La ladera, Sala de sierras, Los hornos | Recogerlas |
+| 2. Llévaselas a Celia, en Puerto Salvia | Plaza del muelle | Hablar con Celia |
+
+### Madera con voz
+
+*Capítulo 4.* Pico arma un instrumento. Le falta una tabla que conteste.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Nudo | Hablar con Pico |
+| 1. Encuentra una tabla que conteste | Sala de maderas | Llegar a la repisa con el Garfio |
+| 2. Llévasela a Pico | Nudo | Hablar con Pico |
+
+Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba cables: otra pista de Nela.
+
+### Ocho sierras
+
+*Capítulo 4.* Las sierras sueltas andan solas por los Tocones.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Nudo | Hablar con Rufina |
+| 1. Detén ocho sierras errantes | Los Tocones y el Aserradero | Frenarlas con la Chispa y golpearlas; se cuentan solas |
+| 2. Vuelve con Rufina | Nudo | Hablar con Rufina |
+
+### Fila tres
+
+*Capítulo 4.* La Raíz Madre saluda al guantelete por su número.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La sembradora | Vencer a la Raíz Madre |
+| 1. Encuentra el árbol con el número del guantelete | Las chapas | Mirar el árbol nueve de la fila tres |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 4 a 9. Seis complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; saber dónde está Elia |
+| 5 a 9. Cinco complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |

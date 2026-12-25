@@ -284,12 +284,61 @@ Represa alta   Conductos de Gully ─ Escalera ─ Paseo ─ Registro ─ Salón
 
 ### 5.3 Aserradero Caída Verde
 
-- **Se ve y se siente:** el último bosque, a medio cortar. Hojas, polvo y sierras.
-- **Peligro y acertijo:** troncos que caen y cambian el camino; plataformas colgantes con contrapeso.
-- **Enemigos:** Sierra errante (corre por suelo, muro y techo), Tala (corta la plataforma bajo Rook), Espora (confunde los controles un momento), Ciempiés tronco (cada segmento se rompe aparte).
-- **Jefes:** la Raíz Madre, que se defiende con razón *(bestia)* · Hackett *(supervisor)* · Barón Cardo *(gerente)*.
-- **Garfio:** se balancea y atrae objetos. **Disco sierra:** rebota y vuelve. **Eco: Viento**, mueve lo que cuelga y despeja humo.
-- **Abre atrás:** grúas del Andén, cables de los Tejados.
+*Jugable. Capítulo 4.* Dos hojas en el mapa: **Los Tocones** y **El bosque**. La historia de cada jefe y las decisiones están en [CAPITULO_4.md](CAPITULO_4.md).
+
+```text
+Los Tocones   Muelle de Salvia ─ (la Draga) ─ Embarcadero ─ Campo de tocones ─ La ladera ─ Los anillos ─ Canal ─ Campamento ─ Tronco hueco
+Nudo          Tronco hueco ─ Plaza (└ Casas altas ─ Garfio ─ La orilla verde) ─ Portón
+Aserradero    Portón ─ Las cintas ─ Los contrapesos ─ Sala de sierras ─ Libro de entregas ─ Caída de troncos ─ Plataforma de corte
+Bosque        Plataforma ─ La orilla verde ─ Entre las copas ─ Tronco viejo ─ Las chapas ─ Claro de esporas ─ La cabaña ─ Donde terminan las cintas
+Bajo tierra   La cabaña, abajo ─ Bajo las raíces ─ La sembradora
+Secaderos     La sembradora ─ Boca ─ Los hornos ─ Las bandejas ─ Las aspas ─ Cenicero ─ Azotea
+Casa Cardo    Azotea ─ Vestíbulo ─ Sala de maderas ─ Escalera de caoba ─ El invernadero ─ La cúpula ─ (la última corta) ─ Nudo
+```
+
+**Los Tocones. Troncos que ruedan.** Tiemblan casi un segundo antes de caer y se astillan contra los tocones grandes: detrás de uno se está a salvo. Un tronco que cae en un hueco de su medida hace de puente, y otro rompe la empalizada. Se declaran con `logs`, `slots` y `barricades` (`src/story/timber.ts`).
+
+**Nudo** *(refugio).* Un pueblo de taladores con un tablero que cuenta los días que quedan.
+
+**Aserradero. Cintas, sierras y contrapesos.** Las cintas arrastran, las sierras recorren su riel sin mirar y la Chispa las frena un momento. En los contrapesos, la plataforma que carga a Rook baja y la otra sube. Se declaran con `belts`, `blades` y `weights`.
+
+**Bosque con Nombres. De rama en rama.** Argollas para el Garfio, hongos que lanzan hacia arriba y esporas que cambian izquierda por derecha. Se declaran con `rings` y `caps`.
+
+**Secaderos. Humo.** Tapa la vista y ahoga de a poco; el Viento lo abre unos segundos. El soplido también lleva las bandejas colgadas a la otra orilla y hace girar las aspas, que abren compuertas. Se declaran con `smoke`, `hangers` y `turbines` (`src/systems/air.ts` y `src/story/airworks.ts`).
+
+**Casa Cardo. Lámparas.** Se sube colgándose de ellas, y las Podadoras cortan la soga.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Sierra errante | Recorre suelo, muro y techo sin parar | La Chispa la detiene; quieta, se golpea |
+| Talador | Lanza el hacha, que vuelve. De cerca, un hachazo que se clava | Golpear mientras el hacha está clavada |
+| Ciempiés tronco | Avanza en fila | Cada golpe le quita un segmento; la cabeza sola huye |
+| Espora | Flota. Al romperse deja una nube que invierte los controles | Dispararle de lejos, o soplarla |
+| Zarza | Escondida en el follaje, lanza espinas en arco | La Brasa la quema; de cerca se cierra |
+| Hollín | Se deshace en humo cuando la golpean | El Viento o el Impulso dejan el núcleo a la vista |
+| Podadora | Baja del techo cuando Rook se columpia y corta la soga | Dispararle antes de engancharse |
+
+**Subjefa: la Carcoma.** Recorre suelo, paredes y techo, y salta por el piso. Se rompe por eslabones: cada uno cae rodando, y mientras más corta queda, más rápida. La cabeza solo se puede herir al final.
+
+**Subjefe: Hackett.** Pelea sobre tres plataformas colgadas y corta la que pisa Rook. De frente se cubre; cuando el hacha se le clava, queda indefenso. **Da el Garfio:** arriba + Impulso, sostener.
+
+**Subjefa: la Raíz Madre.** No se mueve. Dos capullos que cuelgan arriba la mantienen cerrada: se llega con el Garfio, y rotos los dos queda abierta unos segundos. **Da el Chip de Viento.**
+
+**Subjefa: Inés, otra vez.** Cuenta hacia atrás y las marcas estallan al revés. El Viento borra la tiza.
+
+**Jefe: Barón Cardo, tres fases.** 1: embiste, pero frena en seco antes de tocar el vidrio. 2: lanza discos que rebotan; un golpe a tiempo se los devuelve. 3: con la cúpula rota ya no se lo vence a golpes: hay que hacer soplar a Eco junto al árbol tres veces. **Da el Disco sierra:** C durante el Impulso.
+
+**La última corta.** Río abajo sobre un tronco, con una avalancha detrás. Se saltan las sierras, se pasa sobre los muros con el Garfio y al final el Disco corta la soga del acopio.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(9)* | Campo de tocones, Casas altas, Entre las copas y Escalera de caoba (Garfio), Los contrapesos, Bajo las raíces, Las bandejas, Las aspas, Sala de maderas (Disco) |
+| Reliquias | Entre las copas (Garfio), Bajo las raíces, El invernadero |
+| Cartas de Elia | Tronco hueco, Canal de troncos, Claro de esporas, Vestíbulo, Donde terminan las cintas |
+
+**Abre atrás.** Con el Garfio, los Tejados de Cogsend, los de Puerto Salvia y el Paseo de la represa. Con el Viento, la Llanura de vidrio y los Fuelles. Con el Disco, el Mercado y Las redes. Son tres engranajes y cuatro núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** El Aserradero queda bajo su propia cosecha, el horizonte de los Tocones reverdece y Nudo borra el número del tablero.
 
 ### 5.4 Refinería Pozo Negro
 

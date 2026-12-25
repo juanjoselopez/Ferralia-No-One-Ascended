@@ -9,6 +9,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Misiones principales y secundarias, con sus lugares: [MISIONES.md](MISIONES.md)
 - Plan del capítulo 2, construido: [CAPITULO_2.md](CAPITULO_2.md)
 - Plan del capítulo 3, construido: [CAPITULO_3.md](CAPITULO_3.md)
+- Plan del capítulo 4, construido: [CAPITULO_4.md](CAPITULO_4.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -17,8 +18,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-24 |
-| Etapa | Prólogo y capítulos 1, 2 y 3 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Capítulo 4 (Aserradero Caída Verde): plan y construcción. Revisar las notas de prueba del autor (F2 y F4) |
+| Etapa | Prólogo y capítulos 1 a 4 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Confirmar las decisiones de historia del capítulo 4 y planear el 5 (Refinería Pozo Negro). Revisar las notas de prueba del autor (F2 y F4) |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -82,6 +83,11 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | Los dibujos tienen dos acabados y se cambian en Opciones | Pedido del autor: más bonitos, pero reversible |
 | 2026-12-24 | Se queda el acabado nuevo. El original sigue disponible en Opciones | Decisión del autor |
 | 2026-12-24 | Brújula de misiones opcional: se elige la misión y una flecha señala el camino | Pedido del autor. Viene apagada: explorar sin ayuda es la experiencia de base |
+| 2026-12-24 | Las habilidades salen de la pantalla de juego y tienen página y botón propios (H) | Pedido del autor: la barra crecía con cada capítulo |
+| 2026-12-24 | Rook reconoce la mochila de Miri por su modelo; las máquinas viejas son su tema favorito | Pedido del autor: Miri la mencionaba de la nada |
+| 2026-12-24 | Elia murió en Caída Verde y le escribía a Miri cada año; Varro interceptó las cartas | Propuesta de Claude, por confirmar |
+| 2026-12-24 | El Bosque con Nombres es un cementerio que nadie reconoce como tal | Propuesta de Claude, por confirmar |
+| 2026-12-24 | Al Barón Cardo no se lo vence a golpes: se deja entrar el viento | Propuesta de Claude, por confirmar |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -109,13 +115,15 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2a: capítulo 1 (Subsuelo y la Linterna). *Falta la opinión del autor.*
 - [x] Meta 2b: capítulo 2 (Yermo de Vidrio y Fundición Crisol). *Falta la opinión del autor.*
 - [x] Meta 2c: capítulo 3 (Bombas Anegadas). *Falta la opinión del autor.*
-- [ ] Meta 3: los seis complejos que quedan, uno por capítulo.
+- [x] Meta 2d: capítulo 4 (Aserradero Caída Verde). *Falta la opinión del autor.*
+- [ ] Meta 3: los cinco complejos que quedan, uno por capítulo.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas
 
-- [ ] Dónde está Elia Vantorre. El capítulo 3 deja la pista en Caída Verde; falta decidir qué se encuentra.
+- [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
+- [ ] Qué será Inés ahora que perdió la cuenta: aliada, rival o ninguna de las dos.
 - [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
@@ -147,6 +155,18 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-24 · Capítulo 4 completo: Aserradero Caída Verde
+
+- **Treinta y nueve salas** en seis zonas: los Tocones, Nudo, el Aserradero, el Bosque con Nombres, los Secaderos y Casa Cardo. Cuatro subjefes, el Barón Cardo con tres fases y una persecución final.
+- **Poderes:** Garfio, Chip de Viento y Disco sierra. **Técnicas:** A la veta y Disparo astilla.
+- **Sistemas:** troncos que ruedan, cintas, sierras sobre riel, contrapesos, hongos, humo, bandejas, aspas y sogas.
+- **Historia:** qué le pasó a Elia, un bosque con un árbol por nombre, las cartas que Varro mandó quemar, e Inés pierde la cuenta.
+- **Tres misiones principales y seis secundarias.** Siete secretos nuevos en salas antiguas.
+- **Página de habilidades** con botón propio (H). La barra de botones sale de la pantalla.
+- **Prólogo:** Rook reconoce la mochila de Miri antes de que ella la explique.
+- **Corregido:** un engranaje de los Tejados de Puerto Salvia compartía nombre con uno de Cogsend, y al tomar uno desaparecía el otro. El segundo salto ya no frena a quien viene subiendo más rápido.
+- **Sin validar por una persona:** dificultad de los jefes, la persecución y cuánto cuesta aprender el Garfio. El bot juega con vida infinita.
 
 ### 2026-12-24 · Brújula de misiones
 

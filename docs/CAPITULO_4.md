@@ -1,6 +1,6 @@
 # Capítulo 4. Aserradero Caída Verde
 
-> **Estado: en construcción.** Las decisiones de historia que tomó Claude y que el autor puede cambiar están en la [sección 11](#11-decisiones-por-confirmar).
+> **Estado: construido y jugable de principio a fin.** Las decisiones de historia que tomó Claude y que el autor puede cambiar están en la [sección 11](#11-decisiones-por-confirmar).
 
 **Revela la trama del capítulo.**
 
@@ -127,8 +127,9 @@ Nunca dio una semilla. Al caer la cúpula entra el viento, y el árbol suelta mi
 
 **Cierre del capítulo.** En Nudo cambian el tablero. Puerto Salvia manda pescado y agua; Nudo manda madera caída, y planta dos por cada uno. Hackett enseña cómo, porque su abuelo le enseñó a él.
 
-> **BRAKK:** ¿Y quién les paga?
-> **TILO:** Nadie. Cambiamos. Parece que se puede.
+> **RUFINA:** ¿Y quién paga?
+> **BRAKK:** Nadie. Ustedes mandan madera y ellos, pescado.
+> **TILO:** ¿Eso se puede hacer?
 
 En la Linterna, Rook deja un brote en un tarro sobre la mesa.
 
@@ -160,8 +161,8 @@ Cuatro subjefes y un jefe.
 | --- | --- | --- | --- |
 | **La Carcoma** *(Tocones)* | Ciempiés que limpiaba el bosque. Sin bosque, se come lo que sea | Tiene segmentos. Cada uno se rompe aparte; roto, cae y rueda. Recorre suelo, paredes y techo. Mientras más corta, más rápida | La saca de cartas |
 | **Hackett** *(Aserradero)* | Castor. Su familia plantaba. Salvó una ladera entera con una mentira en el libro | Pelea sobre plataformas colgadas y corta el cable de donde está Rook. Se engancha y cruza la sala. Su hacha clavada lo deja sin defensa | **Garfio** |
-| **La Raíz Madre** *(Bosque)* | Sembradora de los Hacedores. Cumple una lista | No se mueve: raíces desde el suelo, espinas y semillas que florecen en plataformas. Los capullos que la cierran cuelgan arriba, y se llega con el Garfio | **Chip de Viento** |
-| **Inés, la Tasadora** *(Secaderos)* | La recogieron en Nudo Viejo, después de contarlo | Entre humo. Cuenta hacia atrás, y las marcas estallan al revés. El Viento borra la tiza | Pierde la cuenta |
+| **La Raíz Madre** *(Bosque)* | Sembradora de los Hacedores. Cumple una lista | No se mueve: raíces desde el suelo, semillas en abanico y un soplido que empuja. Los capullos que la cierran cuelgan arriba, y se llega con el Garfio | **Chip de Viento** |
+| **Inés, la Tasadora** *(Secaderos)* | La recogieron en Nudo Viejo, después de contarlo | En la azotea de los hornos. Cuenta hacia atrás, y las marcas estallan al revés. El Viento borra la tiza | Pierde la cuenta |
 | **Barón Cardo** *(jefe, 3 fases)* | Ciervo. Heredó el bosque más grande del mundo y lo vendió a los veinte años | Abajo | **Disco sierra** |
 
 ### Barón Cardo
@@ -195,10 +196,10 @@ graph LR
 
 | Área | Salas | Se ve | Peligro propio | Acertijo |
 | --- | --- | --- | --- | --- |
-| **1. Los Tocones** `l_` | 7 | Tocones hasta el horizonte, cielo bajo, aserrín | Troncos que ruedan | Un tronco que cae en su hueco hace de puente |
-| **2. Nudo** `n_` *(refugio)* | 3 | Un pueblo dentro de un tocón, ropa tendida, lámparas de aceite | — | — |
-| **3. Aserradero** `m_` | 7 | Tablones, cintas, sierras encendidas | Sierras sobre rieles y cintas que arrastran | Contrapesos: un lado baja y el otro sube |
-| **4. Bosque con Nombres** `b_` | 8 | Verde, luz entre hojas, hongos enormes | Esporas que confunden los controles | Columpiarse; hongos que rebotan |
+| **1. Los Tocones** `l_` | 8, con la cubierta de la Draga | Tocones hasta el horizonte, cielo bajo, aserrín | Troncos que ruedan | Un tronco que cae en su hueco hace de puente |
+| **2. Nudo** `n_` *(refugio)* | 2 | Un pueblo dentro de un tocón, ropa tendida, lámparas de aceite | — | — |
+| **3. Aserradero** `m_` | 8, con la última corta | Tablones, cintas, sierras encendidas | Sierras sobre rieles y cintas que arrastran | Contrapesos: un lado baja y el otro sube |
+| **4. Bosque con Nombres** `b_` | 10 | Verde, luz entre hojas, hongos enormes | Esporas que confunden los controles | Columpiarse; hongos que rebotan |
 | **5. Secaderos** `k_` | 6 | Ladrillo, brasas, aspas gigantes | Humo que ahoga | Viento: despejar, empujar bandejas y girar aspas |
 | **6. Casa Cardo** `v_` | 5 | Maderas barnizadas, placas, vidrio | Podadoras que cortan la soga del Garfio | Todo lo aprendido |
 
@@ -227,9 +228,9 @@ graph LR
 
 | Poder | Lugares |
 | --- | --- |
-| **Garfio** | Grúa del Andén, cables de los Tejados, Paseo de la represa |
-| **Viento** | Toldos del Yermo, Fuelles de Crisol |
-| **Disco sierra** | Sogas del Mercado, redes del Cauce |
+| **Garfio** | Cables de los Tejados de Cogsend, Tejados de Puerto Salvia, Paseo de la represa |
+| **Viento** | Llanura de vidrio, Fuelles de Crisol |
+| **Disco sierra** | Mercado, Las redes del Cauce y la Sala de maderas |
 
 **El mundo cambia.** El Muelle de Salvia recibe madera, el tablero de Nudo cambia de número y los Tocones se llenan de brotes.
 
@@ -248,9 +249,9 @@ graph LR
 | Misión | La da | De qué trata |
 | --- | --- | --- |
 | **Semillas duras** | Yema | Una niña junta semillas que nadie cree que sirvan. Traerle cuatro |
-| **Once días** | Tilo | Buscar los cascos de tres taladores que no bajaron. En Nudo se cuelgan en la pared |
+| **Los que no bajaron** | Tilo | Buscar los cascos de tres taladores que no bajaron. En Nudo se cuelgan en la pared |
 | **Cuarenta casas** | Celia | Conseguir madera sin cortar ningún árbol: tres cargas ya caídas |
-| **El que hace música** | Pico | Un carpintero junta madera para un instrumento. Con la tabla justa, Nudo vuelve a tener música |
+| **Madera con voz** | Pico | Un carpintero junta madera para un instrumento. Con la tabla justa, Nudo vuelve a tener música |
 | **Ocho sierras** | Rufina | Cacería |
 | **Fila tres** | Eco | Encontrar el árbol con el número del guantelete |
 
