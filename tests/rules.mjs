@@ -223,7 +223,7 @@ const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
   state.data.xp.gauntlet = xp;
   const [front, back] = [22, 24].map((x) => Object.assign(scene.spawn('shield', x, 19), { hp: 40 }));
   [front, back].forEach((enemy) => { enemy.tick = () => {}; enemy.takeHit = (hit) => ((enemy.hp -= hit.damage), 'blocked'); });
-  scene.combat.shootCharged(front.x - 50, front.body.center.y, 1, 0);
+  scene.combat.shots.shootCharged(front.x - 50, front.body.center.y, 1, 0);
   setTimeout(() => resolve([front.hp, back.hp]), 700);
 }), xp);
 const [plain, burst] = [await blast(0), await blast(400)];

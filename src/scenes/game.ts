@@ -28,12 +28,15 @@ import { buildPlates } from '../story/plates';
 import { buildTimber } from '../story/timber';
 import { buildCrystals, type Chime } from '../story/crystals';
 import { buildQuarry, type LooseRock } from '../story/quarry';
+import { buildThickets } from '../story/thickets';
 import { buildWaterworks } from '../story/waterworks';
+import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
 import { Combat } from '../systems/combat';
 import { Compass } from '../systems/compass';
 import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
+import { Embers } from '../systems/embers';
 import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
 import { Gloom, shadeOf } from '../systems/gloom';
@@ -49,6 +52,7 @@ import { addFlood, drawMud, type Flood } from '../systems/river';
 import { Room } from '../systems/room';
 import { Seismic } from '../systems/seismic';
 import { Sun } from '../systems/sun';
+import { Tarfire } from '../systems/tarfire';
 import { Water } from '../systems/water';
 import type { UiScene } from './ui';
 
@@ -92,8 +96,14 @@ export class GameScene extends Phaser.Scene {
   water?: Water;
   /** Solo en el Cauce. */
   flood?: Flood;
+  /** Llamas que deja la Lanza. */
+  embers!: Embers;
+  /** Solo donde hay charcos de petróleo. */
+  tarfire?: Tarfire;
   mines!: Mines;
   disc!: SawDisc;
+  /** Quemadura, veneno, ropa mojada, miedo y aturdimiento. */
+  ailments!: Ailments;
   /** Solo donde hay humo. */
   air?: Air;
   /** El Foco de Eco. */
@@ -158,10 +168,12 @@ export class GameScene extends Phaser.Scene {
     delete this.flood;
     delete this.air;
     delete this.gloom;
+    delete this.tarfire;
 
     this.fx = new Effects(this);
     this.combat = new Combat(this);
     this.mines = new Mines(this);
+    this.embers = new Embers(this);
     this.disc = new SawDisc(this);
     this.room = new Room(this, def, this.fx);
     this.noise = new Noise(this);
@@ -176,6 +188,7 @@ export class GameScene extends Phaser.Scene {
     const shade = shadeOf(def);
     if (shade) this.gloom = new Gloom(this, shade);
     this.lamp = new Lamp(this);
+    this.ailments = new Ailments(this);
     this.gas = new Gas(this, def.gas ?? []);
     this.recall = new RecallField(this);
     if (def.light) this.optics = new Optics(this, def.light);
@@ -207,6 +220,7 @@ export class GameScene extends Phaser.Scene {
     const flood = addFlood(this);
     if (flood) this.flood = flood;
     drawMud(this);
+    if (def.tar && def.mud) this.tarfire = new Tarfire(this, def.mud);
     buildFixtures(this);
     buildMachinery(this);
     buildWaterworks(this);
@@ -216,6 +230,7 @@ export class GameScene extends Phaser.Scene {
     buildPlates(this);
     buildCrystals(this);
     buildQuarry(this);
+    buildThickets(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -228,6 +243,7 @@ export class GameScene extends Phaser.Scene {
     this.miri?.tick(dt);
     this.eco?.tick(dt);
     this.lamp.tick(dt);
+    this.ailments.tick(dt);
     this.combat.tick(dt);
     this.gas.tick(dt);
     this.noise.tick(dt);
@@ -240,6 +256,8 @@ export class GameScene extends Phaser.Scene {
     this.flood?.tick(dt);
     this.air?.tick(dt);
     this.mines.tick(dt);
+    this.embers.tick(dt);
+    this.tarfire?.tick(dt);
     this.disc.tick(dt);
     this.recall.tick(dt);
     this.checkFalls();
@@ -320,6 +338,7 @@ export class GameScene extends Phaser.Scene {
       const box: Rect = { x: heal.x - 10, y: heal.y - 10, w: 20, h: 20 };
       if (!overlaps(box, this.player.hitbox()) || state.data.hp >= state.data.maxHp) return true;
       state.data.hp++;
+      this.ailments.heal();
       audio.sfx('pickup');
       heal.destroy();
       return false;
@@ -337,7 +356,7 @@ export class GameScene extends Phaser.Scene {
     const burnt = this.molten?.burns(player.x, player.y) ?? false;
     if (burnt) this.fx.boom(player.x, player.y - 8, 0.9);
     if (!spiked && !soaked && !burnt && player.y < this.room.heightPx + 50) return;
-    player.hurt(1, player.x + 1, false);
+    player.hurt(1, player.x + 1, false, burnt ? 'fire' : soaked ? 'poison' : undefined);
     if (state.data.hp <= 0) return;
     this.cameras.main.fadeIn(260, 13, 10, 24);
     player.returnToSafety();

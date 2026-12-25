@@ -5,6 +5,7 @@ import type { GameScene } from '../scenes/game';
 import type { BodyBox } from './actor';
 import { Enemy, type Hit, type HitResult } from './enemy';
 import { BLAZE } from '../config/physics';
+import { haste, toughness } from './menace';
 import { tempo } from './tempo';
 
 /** Lo que la barra de vida necesita saber de un jefe. */
@@ -25,12 +26,13 @@ export abstract class Boss extends Enemy implements BossView {
   /** Se llama una sola vez, cuando la vida llega a cero. */
   onEnd?: () => void;
   protected time = 0;
+  private readonly hurry = haste();
   private move?: Move;
   private ended = false;
 
   constructor(game: GameScene, x: number, y: number, frame: string, box: BodyBox, hp: number) {
-    super(game, x, y, frame, box, hp);
-    this.maxHp = hp;
+    super(game, x, y, frame, box, toughness(hp));
+    this.maxHp = this.hp;
     this.face(-1);
   }
 
@@ -54,7 +56,9 @@ export abstract class Boss extends Enemy implements BossView {
       this.body.setVelocityX(0);
       return;
     }
-    const quick = dt * tempo(this.anims.currentAnim?.key);
+    const pace = tempo(this.anims.currentAnim?.key);
+    // Solo se apuran las esperas y los avisos; un golpe en curso dura siempre lo mismo.
+    const quick = dt * (pace > 1 ? pace * this.hurry : 1);
     this.time -= quick;
     this.act(quick);
   }

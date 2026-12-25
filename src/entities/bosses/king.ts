@@ -2,6 +2,7 @@
  * Rattigan sin su máquina: fase final. Pequeño y veloz, trepa a los muros, se lanza en diagonal
  * y arroja medidores. Cada ataque lo deja sin aliento: esa es la ventana.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { TILE, VIEW_W } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
@@ -15,6 +16,7 @@ const FLOOR_Y = 19 * TILE;
 
 export class King extends Boss {
   readonly title = 'boss.rattigan2';
+  override element: Element | undefined = 'poison';
   private turn = 0;
   private thrown = 0;
 

@@ -2,6 +2,7 @@
  * Ossia Flint, directora de Crisol. En la oficina ataca por la espalda; sobre el horno salta de repisa en repisa
  * y lanza fuego en línea; sin agua ya no defiende la fábrica: solo no quiere perder.
  */
+import type { Element } from '../../config/ailments';
 import * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
@@ -18,6 +19,7 @@ const STAB = { warnMs: 520, ms: 240, speed: 430 } as const;
 
 export class Ossia extends Boss {
   readonly title = 'boss.ossia';
+  override element: Element | undefined = 'fire';
   readonly marks = [2 / 3, 1 / 3];
   onStage?: (stage: number) => void;
   /** Franja donde puede moverse; la tercera etapa la achica. */

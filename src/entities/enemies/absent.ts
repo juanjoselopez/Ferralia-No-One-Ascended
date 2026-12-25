@@ -87,6 +87,7 @@ export class Absent extends Enemy {
       this.body.setVelocityX(0);
       this.form = Math.max(0, this.form - dt * 2);
       this.melt += dt;
+      this.game.lamp.warm(this.x, this.y - 26, this.melt / SHADE.meltMs);
       this.setAlpha(SHADE.alpha * (1 - this.melt / SHADE.meltMs) + 0.1);
       if (this.melt > SHADE.meltMs) this.dissolve();
       return;

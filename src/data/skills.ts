@@ -2,11 +2,17 @@
  * Niveles de las armas. Cada arma sube con lo que vence y cada nivel desbloquea una técnica.
  * El Disparo cargado y los poderes de Eco no están aquí: se consiguen en la historia.
  */
-import type { EnemyKind } from '../core/types';
+import type { Ability, EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
 
-export type WeaponId = 'wrench' | 'gauntlet';
-export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer' | 'muffle' | 'reply';
+export type MeleeId = 'wrench' | 'lance' | 'maul';
+export type RangedId = 'gauntlet' | 'saw';
+export type WeaponId = MeleeId | RangedId;
+/** Las dos manos de Rook, en el orden en que se recorren. */
+export const MELEE: readonly MeleeId[] = ['wrench', 'lance', 'maul'];
+export const RANGED: readonly RangedId[] = ['gauntlet', 'saw'];
+export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer' | 'muffle' | 'reply'
+  | 'sweep' | 'stoke' | 'skewer' | 'trail' | 'contagion' | 'waves' | 'firm' | 'bell' | 'meteor' | 'epicenter' | 'hover' | 'teeth' | 'twin' | 'seeker' | 'orbit';
 
 export interface SkillDef {
   id: SkillId;
@@ -20,6 +26,9 @@ export interface WeaponDef {
   name: TextKey;
   text: TextKey;
   frame: string;
+  /** Poder que la entrega, y arma de la que hereda parte de la experiencia. */
+  needs?: Ability;
+  pair?: WeaponId;
   /** El primer nivel es el arma tal cual; cada técnica suma uno. */
   skills: readonly SkillDef[];
 }
@@ -39,6 +48,26 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'muffle', xp: 840, name: 'skill.muffle', text: 'skill.muffle.text' },
     ],
   },
+  lance: {
+    name: 'weapon.lance', text: 'weapon.lance.text', frame: 'item/lance/0', needs: 'lance', pair: 'wrench',
+    skills: [
+      { id: 'sweep', xp: 20, name: 'skill.sweep', text: 'skill.sweep.text' },
+      { id: 'stoke', xp: 60, name: 'skill.stoke', text: 'skill.stoke.text' },
+      { id: 'skewer', xp: 130, name: 'skill.skewer', text: 'skill.skewer.text' },
+      { id: 'trail', xp: 230, name: 'skill.trail', text: 'skill.trail.text' },
+      { id: 'contagion', xp: 360, name: 'skill.contagion', text: 'skill.contagion.text' },
+    ],
+  },
+  maul: {
+    name: 'weapon.maul', text: 'weapon.maul.text', frame: 'item/maul/0', needs: 'hammer', pair: 'wrench',
+    skills: [
+      { id: 'waves', xp: 25, name: 'skill.waves', text: 'skill.waves.text' },
+      { id: 'firm', xp: 75, name: 'skill.firm', text: 'skill.firm.text' },
+      { id: 'bell', xp: 150, name: 'skill.bell', text: 'skill.bell.text' },
+      { id: 'meteor', xp: 250, name: 'skill.meteor', text: 'skill.meteor.text' },
+      { id: 'epicenter', xp: 390, name: 'skill.epicenter', text: 'skill.epicenter.text' },
+    ],
+  },
   gauntlet: {
     name: 'weapon.gauntlet', text: 'weapon.gauntlet.text', frame: 'item/gauntlet/0',
     skills: [
@@ -52,6 +81,16 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'reply', xp: 940, name: 'skill.reply', text: 'skill.reply.text' },
     ],
   },
+  saw: {
+    name: 'weapon.saw', text: 'weapon.saw.text', frame: 'item/saw/0', needs: 'disc', pair: 'gauntlet',
+    skills: [
+      { id: 'hover', xp: 20, name: 'skill.hover', text: 'skill.hover.text' },
+      { id: 'teeth', xp: 60, name: 'skill.teeth', text: 'skill.teeth.text' },
+      { id: 'twin', xp: 130, name: 'skill.twin', text: 'skill.twin.text' },
+      { id: 'seeker', xp: 230, name: 'skill.seeker', text: 'skill.seeker.text' },
+      { id: 'orbit', xp: 360, name: 'skill.orbit', text: 'skill.orbit.text' },
+    ],
+  },
 };
 
 /** Experiencia que deja cada enemigo al arma que lo vence. */
@@ -63,7 +102,7 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   mole: 4, golem: 6, prospector: 5, echobat: 4, dangler: 4, listener: 6,
 };
 
-/** Lo que enseña un jefe. La reciben las dos armas. */
+/** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */
 export const BOSS_XP = { minor: 10, major: 18 } as const;
 
 export function levelOf(weapon: WeaponId, xp: number): number {

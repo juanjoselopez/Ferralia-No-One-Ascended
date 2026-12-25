@@ -16,6 +16,8 @@ const SPARK_RANGE_PX = 130;
 const SPARK_COOLDOWN_MS = 700;
 const STUN_MS = 1500;
 const LOW_HP = 2;
+/** A la altura de la cabeza. */
+export const HOVER_PX = 50;
 const CHEER_KILLS = 3;
 /** La pelea sigue «viva» este tiempo después de perder de vista al último enemigo. */
 const CALM_DOWN_MS = 2600;
@@ -33,6 +35,8 @@ export interface Conductor {
 
 export class Eco extends Phaser.GameObjects.Sprite {
   readonly conductors: Conductor[] = [];
+  /** Altura a la que flota sobre los pies de Rook. */
+  lift = HOVER_PX;
   private readonly emotes: Emotes;
   private cooldown = 0;
   private clock = 0;
@@ -54,7 +58,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
     const { player } = this.game;
     const blend = Math.min(1, dt / 160);
     this.x += (player.x - player.facing * 20 - this.x) * blend;
-    this.y += (player.y - 50 + Math.sin(this.clock / 380) * 3 - this.y) * blend;
+    this.y += (player.y - this.lift + Math.sin(this.clock / 380) * 3 - this.y) * blend;
     this.setFlipX(player.facing < 0);
     this.glare();
     this.tension -= dt;
@@ -132,6 +136,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
     // Sin nadie encima, el agua va primero.
     if (state.can('frost') && !close?.conductive && this.game.water?.freeze()) return;
     const enemy = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX);
+    // Sin nadie a quien descargarse, la Chispa cae al petróleo.
+    if (!enemy && this.game.tarfire?.spark(player.x + player.facing * 40, player.y, 60)) return this.game.fx.spark(player.x + player.facing * 40, player.y);
     if (state.chip === 'wind') {
       this.gust();
       if (enemy?.conductive && !enemy.scripted) enemy.blow(enemy.x > player.x ? 1 : -1);
@@ -140,6 +146,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
     if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.middle.y);
       enemy.shock(STUN_MS);
+      if (enemy.volatile) enemy.burning.start();
+      this.game.tarfire?.light(enemy.hitbox());
       this.scorch(enemy);
       return;
     }

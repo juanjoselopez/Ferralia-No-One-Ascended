@@ -3,6 +3,7 @@
  * Primero apaga las lámparas; alumbrado de cerca se encoge y deja ver el núcleo.
  * Después le tapa el ojo a Eco, y hay que pelear de oído: siempre gotea del lado por el que va a atacar.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
 import { settings } from '../../core/state';
@@ -25,6 +26,7 @@ const SHADOWS = 2;
 
 export class Leak extends Boss {
   readonly title = 'boss.leak';
+  override element: Element | undefined = 'fear';
   readonly marks = [0.5];
   onHalf?: () => void;
   /** Deja asomar el núcleo. */

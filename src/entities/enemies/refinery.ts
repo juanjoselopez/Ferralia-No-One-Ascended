@@ -1,25 +1,32 @@
-/** Enemigos de la Refinería Pozo Negro que no arden: el Alquitrán y el Farolero. Los demás están en fiery.ts. */
+/** Enemigos de la Refinería Pozo Negro que no nacen encendidos: el Alquitrán y el Farolero. Los demás están en fiery.ts. */
 import { audio } from '../../audio/engine';
 import { DEPTH } from '../../config/display';
 import { ATLAS } from '../../core/assets';
 import { overlaps } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
+import { flame } from '../../systems/furnace';
 import { around } from '../../systems/hazards';
 import { Enemy, type Hit, type HitResult } from '../enemy';
 
 // ---------------------------------------------------------- Alquitrán
 
 const TAR = { nearPx: 150, riseMs: 620, speed: 34, spitMs: 2300, warnMs: 560, snareMs: 950 } as const;
+/** Encendido: corre, se lanza y lo que escupe deja llamas. */
+const ABLAZE = { speed: 118, spitMs: 1100, flameMs: 1500, lastFlames: 3 } as const;
 
-/** Un charco que se levanta. Lo que escupe no hiere, pero pega los pies. Helado, se quiebra de un golpe. */
+/**
+ * Un charco que se levanta. Lo que escupe no hiere, pero pega los pies. Helado, se quiebra de un golpe.
+ * Una chispa lo enciende: se consume solo, pero mientras tanto es mucho más peligroso.
+ */
 export class Tar extends Enemy {
   override readonly flammable: boolean = true;
   override readonly conductive = true;
+  override readonly volatile = true;
   private up = false;
   private clock = 900;
 
   constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'tar/hide/0', { w: 26, h: 28, feet: 44 }, 8);
+    super(game, x, y, 'tar/hide/0', { w: 26, h: 28, feet: 44 }, 11);
     this.touchDamage = 0;
     this.loop('tar/hide');
   }
@@ -28,8 +35,11 @@ export class Tar extends Enemy {
     const { player } = this.game;
     this.clock -= dt;
     const dx = player.x - this.x;
+    const ablaze = this.burning.on;
+    this.element = ablaze ? 'fire' : undefined;
+    if (ablaze) this.burning.start();
     if (!this.up) {
-      if (Math.abs(dx) > TAR.nearPx || Math.abs(player.y - this.y) > 80) return;
+      if (!ablaze && Math.abs(dx) > TAR.nearPx || Math.abs(player.y - this.y) > 80) return;
       this.up = true;
       this.clock = TAR.riseMs;
       this.loop('tar/rise');
@@ -45,11 +55,11 @@ export class Tar extends Enemy {
       this.body.setVelocityX(0);
       if (this.clock > 0) return;
       this.spit();
-      this.clock = TAR.spitMs;
+      this.clock = ablaze ? ABLAZE.spitMs : TAR.spitMs;
     }
     this.face(dx);
     this.loop('tar/run');
-    this.body.setVelocityX(this.canStep() ? this.facing * TAR.speed : 0);
+    this.body.setVelocityX(this.canStep() ? this.facing * (ablaze ? ABLAZE.speed : TAR.speed) : 0);
     if (this.clock > 0) return;
     this.clock = TAR.warnMs;
     this.loop('tar/spit');
@@ -57,7 +67,8 @@ export class Tar extends Enemy {
 
   private spit(): void {
     const { game, facing } = this;
-    const sprite = game.add.sprite(this.x + facing * 14, this.y - 26, ATLAS, 'fx/tarblob/0').setDepth(DEPTH.fx);
+    const hot = this.burning.on;
+    const sprite = game.add.sprite(this.x + facing * 14, this.y - 26, ATLAS, hot ? 'fx/flame/0' : 'fx/tarblob/0').setDepth(DEPTH.fx);
     let [vy, left] = [-150, 1500];
     const vx = facing * Math.min(170, Math.max(70, Math.abs(game.player.x - this.x)));
     audio.sfx('bubble');
@@ -68,14 +79,22 @@ export class Tar extends Enemy {
       sprite.y += (vy * dt) / 1000;
       const { player } = game;
       if (player.vulnerable && overlaps(around(sprite.x, sprite.y, 7), player.hitbox())) {
-        player.snare = Math.max(player.snare, TAR.snareMs);
+        if (hot) player.hurt(1, sprite.x - vx, true, 'fire');
+        else player.snare = Math.max(player.snare, TAR.snareMs);
         game.fx.puff(sprite.x, sprite.y, 1);
         return false;
       }
       if (!game.room.isSolid(sprite.x, sprite.y)) return left > 0;
       game.fx.puff(sprite.x, sprite.y, 0.8);
+      if (hot) flame(game, sprite.x, game.room.floorBelow(sprite.x, sprite.y - 12), ABLAZE.flameMs);
       return false;
     } });
+  }
+
+  /** Si cae ardiendo, el charco sigue ardiendo un momento. */
+  protected override die(): void {
+    if (this.active && this.burning.on) for (let i = 0; i < ABLAZE.lastFlames; i++) flame(this.game, this.x + (i - 1) * 16, this.y, ABLAZE.flameMs);
+    super.die();
   }
 
   override takeHit(hit: Hit): HitResult {

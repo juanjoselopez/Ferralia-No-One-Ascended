@@ -108,7 +108,7 @@ export class Gloom {
     this.hole(game.player.x, game.player.y - 22, near, far, HALO[this.shade]);
     this.beam();
     for (const { x, y, r, on, strength = 0.95 } of this.lights) if (on) this.hole(x, y, r * 0.2, r + Math.sin(game.time.now / 90 + x) * 2, strength);
-    if (state.skill('tracer')) for (const shot of game.combat.tracers) this.hole(shot.x, shot.y, 6, 62, 0.8);
+    if (state.skill('tracer')) for (const shot of game.combat.shots.tracers) this.hole(shot.x, shot.y, 6, 62, 0.8);
     this.flashes = this.flashes.filter((flash) => {
       this.hole(flash.x, flash.y, flash.r * 0.3, flash.r, Math.max(0, flash.left / flash.ms));
       return (flash.left -= dt) > 0;

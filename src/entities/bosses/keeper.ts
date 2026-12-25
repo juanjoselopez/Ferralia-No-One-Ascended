@@ -2,6 +2,7 @@
  * Corwen en la última parte: ya no pelea con Rook. Vuela hasta la rueda que acaba de abrirse y trata de cerrarla.
  * Un golpe a tiempo se lo impide. Termina cuando las tres quedan abiertas a la vez.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -29,6 +30,7 @@ interface Wheel {
 
 export class Keeper extends Boss {
   readonly title = 'boss.corwen.wall';
+  override element: Element | undefined = 'water';
   private readonly wheels: Wheel[];
   private target?: Wheel | undefined;
   private closing = false;

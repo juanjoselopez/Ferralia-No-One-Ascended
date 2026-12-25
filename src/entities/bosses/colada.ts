@@ -2,6 +2,7 @@
  * La Colada: años de metal sobrante que aprendieron a moverse. Al rojo no hay quien la toque.
  * Sale debajo de Rook; si se la lleva bajo un enfriador, el agua la vuelve hierro quebradizo.
  */
+import type { Element } from '../../config/ailments';
 import * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -29,6 +30,7 @@ interface Cooler {
 
 export class Colada extends Boss {
   readonly title = 'boss.colada';
+  override element: Element | undefined = 'fire';
   readonly marks = [0.5];
   private readonly coils: Phaser.GameObjects.Image[];
   private readonly coolers: Cooler[];

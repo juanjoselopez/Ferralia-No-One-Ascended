@@ -32,7 +32,9 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
   };
   pips(RIGHT + 110, 111, hp, maxHp, COLOR.red);
   pips(RIGHT + 110, 133, state.gears % GEARS_PER_LIFE, GEARS_PER_LIFE, COLOR.gold);
-  const weapons = (Object.keys(WEAPONS) as WeaponId[]).flatMap((id, i) => drawWeapon(scene, g, id, 168 + i * 50));
+  const owned = state.weapons;
+  // Con dos hay lugar de sobra; con más, una línea para cada una.
+  const weapons = owned.length > 2 ? owned.flatMap((id, i) => drawWeaponLine(scene, g, id, 164 + i * 21)) : owned.flatMap((id, i) => drawWeapon(scene, g, id, 168 + i * 50));
   const secrets = BIOMES.map((biome) => secretsOf(biome, state.data.pickups)).reduce((sum, item) => ({ found: sum.found + item.found, total: sum.total + item.total }), { found: 0, total: 0 });
   const known = QUESTS.filter((quest) => questStatus(quest) !== 'hidden');
   const rows: [string, string][] = [
@@ -58,10 +60,8 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
 function drawWeapon(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: WeaponId, y: number): Phaser.GameObjects.GameObject[] {
   const weapon = WEAPONS[id];
   const xp = state.data.xp[id];
-  const level = levelOf(id, xp);
+  const { level, ratio } = progressOf(id);
   const next = weapon.skills[level - 1];
-  const from = weapon.skills[level - 2]?.xp ?? 0;
-  const ratio = next ? (xp - from) / (next.xp - from) : 1;
   const x = LEFT + 250;
   g.fillStyle(COLOR.ink).fillRect(x - 2, y + 5, BAR_W + 4, 12).fillStyle(0x4a3a54).fillRect(x, y + 7, BAR_W, 8).fillStyle(COLOR.gold).fillRect(x, y + 7, Math.round(BAR_W * ratio), 8);
   return [
@@ -70,5 +70,27 @@ function drawWeapon(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: Wea
     label(scene, LEFT + 32, y + 20, `${t('status.level')} ${level}/${weapon.skills.length + 1}`, COLOR.gold),
     label(scene, x + BAR_W + 12, y, next ? `${xp}/${next.xp}` : String(xp)),
     label(scene, x, y + 20, next ? `${t('status.next')}: ${t(next.name)}` : t('status.max'), COLOR.grey),
+  ];
+}
+
+/** Cuánto lleva de experiencia hacia el nivel siguiente. */
+function progressOf(id: WeaponId): { level: number; most: number; ratio: number; next?: string } {
+  const { skills } = WEAPONS[id];
+  const xp = state.data.xp[id];
+  const level = levelOf(id, xp);
+  const next = skills[level - 1];
+  const from = skills[level - 2]?.xp ?? 0;
+  return { level, most: skills.length + 1, ratio: next ? (xp - from) / (next.xp - from) : 1, ...(next && { next: `${xp}/${next.xp}` }) };
+}
+
+function drawWeaponLine(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: WeaponId, y: number): Phaser.GameObjects.GameObject[] {
+  const { level, most, ratio, next } = progressOf(id);
+  const x = LEFT + 250;
+  g.fillStyle(COLOR.ink).fillRect(x - 2, y + 6, BAR_W + 4, 9).fillStyle(0x4a3a54).fillRect(x, y + 8, BAR_W, 5).fillStyle(COLOR.gold).fillRect(x, y + 8, Math.round(BAR_W * ratio), 5);
+  return [
+    scene.add.image(LEFT + 12, y + 10, ATLAS, WEAPONS[id].frame),
+    label(scene, LEFT + 28, y, t(WEAPONS[id].name)),
+    label(scene, LEFT + 196, y, `${level}/${most}`, COLOR.gold),
+    label(scene, x + BAR_W + 12, y, next ?? t('status.max'), next ? COLOR.cream : COLOR.grey),
   ];
 }

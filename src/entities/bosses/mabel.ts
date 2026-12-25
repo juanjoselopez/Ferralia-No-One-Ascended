@@ -2,6 +2,7 @@
  * Mabel Crudo, supervisora. Pelea con el reglamento en la mano: anuncia una regla y castiga a quien la rompe.
  * Su coraza solo queda abierta cuando es ella quien no la cumple.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
@@ -24,6 +25,7 @@ const OPEN = { ms: 2700, bonus: 1.25, angry: 0.9 } as const;
 
 export class Mabel extends Boss {
   readonly title = 'boss.mabel';
+  override element: Element | undefined = 'fire';
   readonly marks = [0.5];
   onHalf?: () => void;
   /** Cambió la regla del tablero. */
@@ -77,7 +79,7 @@ export class Mabel extends Boss {
     this.fine -= dt;
     if (this.grace > 0 || this.fine > 0 || this.open) return;
     const { player, combat } = this.game;
-    const broke = this.rules.some((rule) => (rule === 'run' ? player.dashing || player.roll.active : rule === 'jump' ? !player.grounded && player.body.velocity.y < -120 : combat.tracers.length > 0));
+    const broke = this.rules.some((rule) => (rule === 'run' ? player.dashing || player.roll.active : rule === 'jump' ? !player.grounded && player.body.velocity.y < -120 : combat.shots.tracers.length > 0));
     if (!broke) return;
     this.fine = FINE.restMs;
     audio.sfx('alarm');

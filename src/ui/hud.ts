@@ -5,10 +5,11 @@ import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
-import { WEAPONS, type WeaponId } from '../data/skills';
+import { MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
+import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
 import { centered, panel } from './widgets';
@@ -34,12 +35,14 @@ export class Hud {
 
   readonly notices: Notices;
   private readonly guide: GuideLabel;
+  private readonly ailments: AilmentRow;
   private readonly chip: Phaser.GameObjects.Image;
   private readonly weapons: { id: WeaponId; icon: Phaser.GameObjects.Image; xp: number; left: number }[];
 
   constructor(private readonly scene: Phaser.Scene) {
     this.notices = new Notices(scene);
     this.guide = new GuideLabel(scene);
+    this.ailments = new AilmentRow(scene);
     this.chip = scene.add.image(ROW.x, ROW.y, ATLAS, 'item/spark/0').setDepth(10);
     this.weapons = (Object.keys(WEAPONS) as WeaponId[]).map((id) => ({ id, icon: scene.add.image(0, ROW.y, ATLAS, WEAPONS[id].frame).setDepth(10), xp: state.data.xp[id], left: 0 }));
     this.bars = scene.add.graphics().setDepth(10);
@@ -79,6 +82,8 @@ export class Hud {
     this.guide.tick(hidden || Boolean(this.boss));
     this.bossName?.setVisible(!hidden);
     this.drawRow(dt, hidden);
+    // Bajo la barra de calor, si la hay.
+    this.ailments.draw(hidden, heat === undefined ? ROW.y + 24 : ROW.y + 40);
     if (!hidden) {
       this.drawHealth();
       if (heat !== undefined) this.drawHeat(heat);
@@ -99,14 +104,16 @@ export class Hud {
     this.chip.setVisible(choice);
     if (choice) this.chip.setFrame(`item/${chip}/0`);
     let x: number = ROW.x + (choice ? ROW.gap : 0);
+    // Lo que lleva en la mano se muestra cuando hay con qué cambiarlo.
+    const picks = [MELEE, RANGED].filter((hand) => hand.filter((id) => state.owns(id)).length > 1).map((hand) => hand.find((id) => id === state.melee || id === state.ranged));
     for (const weapon of this.weapons) {
       const xp = state.data.xp[weapon.id];
       if (xp !== weapon.xp) Object.assign(weapon, { xp, left: xp > weapon.xp ? ROW.xpMs : 0 });
       if (!hidden) weapon.left -= dt;
-      const visible = !hidden && weapon.left > 0;
+      const visible = !hidden && (weapon.left > 0 || picks.includes(weapon.id));
       weapon.icon.setVisible(visible).setX(x);
       if (!visible) continue;
-      this.drawXp(weapon.id, x);
+      if (weapon.left > 0) this.drawXp(weapon.id, x);
       x += ROW.gap;
     }
   }

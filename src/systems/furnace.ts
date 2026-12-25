@@ -12,7 +12,7 @@ export function flame(game: GameScene, x: number, y: number, ms: number): void {
   hazards.list.push({ sprite, tick: (dt) => {
     left -= dt;
     sprite.setScale(Math.min(1, left / 260), Math.min(1, left / 260));
-    if (left > 200) hazards.strike({ x: x - 6, y: y - 15, w: 12, h: 15 }, x);
+    if (left > 200) hazards.strike({ x: x - 6, y: y - 15, w: 12, h: 15 }, x, 'fire');
     return left > 0;
   } });
 }
@@ -61,7 +61,7 @@ export function flare(game: GameScene, y: number, direction: 1 | -1, delay: numb
       audio.sfx('missile');
     }
     sprite.x += (direction * FLARE_SPEED * dt) / 1000;
-    hazards.strike({ x: sprite.x - 34, y: y - 6, w: 68, h: 12 }, sprite.x - direction * 40);
+    hazards.strike({ x: sprite.x - 34, y: y - 6, w: 68, h: 12 }, sprite.x - direction * 40, 'fire');
     return sprite.x > 0 && sprite.x < widthPx;
   } });
 }

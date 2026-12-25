@@ -67,6 +67,7 @@ function watcher(game: GameScene): void {
   let held = 0;
   void game.until(() => {
     held = game.lamp.aims(x, y - 24) ? held + game.game.loop.delta : 0;
+    game.lamp.warm(x, y - 24, held / 420);
     return held > 420 || game.player.x > x - 40;
   }).then(async () => {
     audio.sfx('dissolve', panned(game, x, y));

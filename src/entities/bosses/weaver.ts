@@ -2,6 +2,7 @@
  * La Hilandera, segundo subjefe. Colgada es casi intocable: hay que disparar hacia arriba
  * hasta cortar su cable, o esquivar la caída y golpearla mientras se recupera.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { COLOR, DEPTH, TILE } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
@@ -17,6 +18,7 @@ const RIGHT = 35 * TILE;
 
 export class Weaver extends Boss {
   readonly title = 'boss.weaver';
+  override element: Element | undefined = 'poison';
   private readonly wire;
   private wireHp = WIRE_HP;
   private hanging = true;

@@ -111,7 +111,7 @@ export class Flood {
     }
     if (player.grounded && player.y <= this.high + 2 && room.supportBelow(player.x, player.y - 2) < room.heightPx) Object.assign(this.refuge, { x: player.x, y: player.y });
     if (!this.running || player.y - 6 < this.surface) return;
-    player.hurt(1, player.x + 1, false);
+    player.hurt(1, player.x + 1, false, 'water');
     player.safe.x = this.refuge.x;
     player.safe.y = this.refuge.y;
     player.returnToSafety();

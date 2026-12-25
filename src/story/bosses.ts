@@ -82,7 +82,7 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
   game.dropHeal(Math.min(37 * TILE, Math.max(3 * TILE, boss.x)), boss.y - 40);
   boss.destroy();
   state.set(flag);
-  for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, xp);
+  for (const weapon of state.weapons) gainXp(game, weapon, xp);
   if (more) return gates;
   state.healFully();
   state.keep();

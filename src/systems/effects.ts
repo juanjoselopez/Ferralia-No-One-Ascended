@@ -27,6 +27,12 @@ export class Effects {
     this.once('fx/boom', x, y, scale);
   }
 
+  /** Una gota que cae de alguien: sudor, agua o veneno. */
+  drip(x: number, y: number, tint: number): void {
+    const drop = this.scene.add.image(x, y, ATLAS, 'fx/dot/0').setTint(tint).setDepth(DEPTH.fx);
+    this.scene.tweens.add({ targets: drop, y: y + 20, alpha: 0, duration: 460, ease: 'Quad.in', onComplete: () => drop.destroy() });
+  }
+
   /** Soplido de Eco: tres bocanadas que corren hacia adelante. */
   gust(x: number, y: number, direction: number): void {
     for (const i of [0, 1, 2]) {

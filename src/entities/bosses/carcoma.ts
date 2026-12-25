@@ -2,6 +2,7 @@
  * La Carcoma: un ciempiés que recorre suelo, paredes y techo, y atraviesa la madera.
  * Cada eslabón se rompe por separado y cae rodando. Mientras más corta, más rápida; sin eslabones, queda la cabeza.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
@@ -60,6 +61,7 @@ class Link extends Enemy {
 export class Carcoma extends Boss {
   override readonly flammable: boolean = true;
   readonly title = 'boss.carcoma';
+  override element: Element | undefined = 'poison';
   private readonly links: Link[] = [];
   private readonly trail: Point[] = [];
   private route: Point[] = [];

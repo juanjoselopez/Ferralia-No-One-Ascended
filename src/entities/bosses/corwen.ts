@@ -2,6 +2,7 @@
  * Dama Corwen Marea. Primero mide: avisa cada estocada y castiga a quien ataca de más.
  * Después abre el salón al agua y camina sobre ella. La tercera parte, con el muro cediendo, está en `story/crest.ts`.
  */
+import type { Element } from '../../config/ailments';
 import * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
@@ -20,6 +21,7 @@ export const LAKE_ROW = 16;
 
 export class Corwen extends Boss {
   readonly title = 'boss.corwen';
+  override element: Element | undefined = 'water';
   readonly marks = [0.5];
   onHalf?: () => void;
   private halved = false;

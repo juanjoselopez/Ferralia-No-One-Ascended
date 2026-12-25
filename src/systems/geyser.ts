@@ -20,7 +20,7 @@ export function geyser(game: GameScene, x: number, y: number, delay: number, hei
       sprite.setVisible(true);
       audio.sfx('splash');
     }
-    game.combat.hazards.strike({ x: x - 10, y: y - height, w: 20, h: height }, x);
+    game.combat.hazards.strike({ x: x - 10, y: y - height, w: 20, h: height }, x, 'water');
     return time < 460;
   } });
 }

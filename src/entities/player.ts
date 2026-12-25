@@ -1,9 +1,11 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
 import { audio } from '../audio/engine';
+import { type Element, PANIC } from '../config/ailments';
 import { DEPTH, TILE } from '../config/display';
-import { BOOTS, HOOK, NOISE, RECALL, ROOK, WRENCH } from '../config/physics';
+import { BOOTS, HOOK, NOISE, RECALL, ROOK } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
+import { MELEE, RANGED, type WeaponId, WEAPONS } from '../data/skills';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET } from './actor';
@@ -36,6 +38,8 @@ export class Player extends Actor {
 
   /** Una cinemática lo lleva caminando. */
   private led = false;
+  /** Pose que pidió una cinemática. Vale hasta que Rook vuelve a responder. */
+  private posed = '';
   /** Dirección en que camina solo al entrar o salir de una sala. */
   private stroll: { direction: 1 | -1; until: number } | null = null;
   private coyote = 0;
@@ -72,6 +76,7 @@ export class Player extends Actor {
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
     this.wrench = new Wrench(game, this);
+    this.aerial.onDiveEnd = () => this.wrench.meteor();
     this.gauntlet = new Gauntlet(game, this);
     this.lance = new Lance(game, this);
     this.roll = new Roll(game, this);
@@ -110,6 +115,7 @@ export class Player extends Actor {
     const far = Math.abs(x - this.x);
     if (far < 3) return Promise.resolve();
     this.led = true;
+    this.posed = '';
     this.body.setVelocityX(0).setAccelerationX(0);
     this.face(x - this.x);
     return new Promise((resolve) => {
@@ -166,6 +172,7 @@ export class Player extends Actor {
     } else if (this.hurtTime <= 0 && this.roll.tick()) {
       this.gauntlet.reset();
     } else if (this.hurtTime <= 0) {
+      this.swapArms();
       this.handleDash();
       if (this.roll.active) {
         // Empieza en este mismo cuadro.
@@ -177,7 +184,7 @@ export class Player extends Actor {
       } else if (this.dashing) {
         if (input.pressed('shoot') && state.can('disc') && this.game.disc.throw(this.x + this.facing * 14, this.y - 20, this.facing)) this.gauntlet.raise();
         // La estocada alarga el Impulso lo que dura el golpe.
-        if (this.wrench.tickDash()) this.dashTime = WRENCH.thrust.ms;
+        this.dashTime = this.wrench.tickDash() || this.dashTime;
       } else {
         this.wade.tick(dt);
         this.handleRun(dt);
@@ -197,6 +204,21 @@ export class Player extends Actor {
     this.applyFall();
     this.trackGround();
     this.animate();
+  }
+
+  /** Cambia lo que lleva en la mano de golpear o en la de disparar. */
+  private swapArms(): void {
+    const next = <T extends WeaponId>(all: readonly T[], now: T): T => {
+      const owned = all.filter((weapon) => state.owns(weapon));
+      return owned[(owned.indexOf(now) + 1) % owned.length] ?? now;
+    };
+    const [melee, ranged] = [input.pressed('arm') ? next(MELEE, state.melee) : state.melee, input.pressed('gun') ? next(RANGED, state.ranged) : state.ranged];
+    const changed = melee !== state.melee ? melee : ranged !== state.ranged ? ranged : undefined;
+    if (!changed) return;
+    Object.assign(state.data, { melee, ranged });
+    this.gauntlet.reset();
+    audio.sfx('select');
+    this.game.ui.toast(WEAPONS[changed].name);
   }
 
   /** Un golpe junto a una puerta no cambia de sala: el retroceso se detiene antes de la salida. */
@@ -389,14 +411,16 @@ export class Player extends Actor {
 
   private animate(): void {
     if (this.led) return;
+    if (!this.frozen) this.posed = '';
+    if (this.posed) return this.loop(this.posed);
     if (this.hurtTime > 0) return this.loop('rook/hurt');
-    if (this.wrench.thrusting) return this.loop(this.wrench.pose);
+    if (this.wrench.thrusting) return this.still(this.wrench.frame);
     if (this.roll.active) return this.loop('rook/roll');
     if (this.hook.active) return this.loop('rook/swing');
     if (this.dashing) return this.loop('rook/dash');
-    if (this.aerial.diving) return this.loop('rook/dive');
+    if (this.aerial.diving) return this.loop(this.wrench.divePose);
     if (this.aerial.grip) return this.loop('rook/wall');
-    if (this.wrench.busy) return this.loop(this.wrench.pose);
+    if (this.wrench.busy) return this.still(this.wrench.frame);
     const { aiming, up } = this.gauntlet;
     if (this.gliding && !aiming) return this.loop('rook/glide');
     if (aiming && up) return this.loop('rook/shootup');
@@ -409,8 +433,8 @@ export class Player extends Actor {
     this.loop(aiming ? 'rook/shoot' : 'rook/idle');
   }
 
-  /** Devuelve true si el golpe entró. `fromX` indica de dónde vino. */
-  hurt(damage: number, fromX: number, parry = true): boolean {
+  /** Devuelve true si el golpe entró. `fromX` indica de dónde vino; `element`, qué estado puede dejar. */
+  hurt(damage: number, fromX: number, parry = true, element?: Element): boolean {
     if (!this.vulnerable || state.data.hp <= 0) return false;
     if (parry && state.can('counter') && this.wrench.fresh) {
       this.invulnerable = ROOK.invulnerableMs / 2;
@@ -422,18 +446,27 @@ export class Player extends Actor {
     }
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
-    if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage);
+    const { extra, fling } = this.game.ailments.impact(element);
+    if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage - (damage ? extra : 0));
     playlog.hit(this.game.room.def.id);
     this.hook.cut();
     this.invulnerable = ROOK.invulnerableMs;
-    this.hurtTime = ROOK.hurtLockMs;
+    if (this.wrench.planted && !fling && state.data.hp > 0) {
+      this.game.fx.shake(4, 140);
+      audio.sfx('hurt');
+      return true;
+    }
+    this.hurtTime = fling ? PANIC.lockMs : ROOK.hurtLockMs;
     this.wrench.cancel();
     this.gauntlet.reset();
     this.lance.reset();
     this.aerial.reset();
     this.onHurt?.();
     this.body.setAllowGravity(true);
-    this.body.setVelocity(this.x < fromX ? -150 : 150, -190);
+    const away = this.x < fromX ? -1 : 1;
+    // Con miedo, un golpe cualquiera manda a volar.
+    if (fling) this.body.setVelocity(away * PANIC.x, PANIC.y);
+    else this.body.setVelocity(away * 150, -190);
     this.stayInside();
     this.game.fx.shake(6, 180);
     this.game.combat.hitStop(80);
@@ -454,8 +487,14 @@ export class Player extends Actor {
     this.hurtTime = 120;
   }
 
+  private still(frame: string): void {
+    this.anims.stop();
+    this.setFrame(frame);
+  }
+
   /** Pose fija para cinemáticas. */
   pose(key: string): void {
+    this.posed = key;
     this.anims.play(key, true);
   }
 }

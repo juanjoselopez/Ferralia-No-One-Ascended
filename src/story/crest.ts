@@ -102,7 +102,7 @@ const wall: Story = (game) => {
       fx.puff(player.x + (Math.random() - 0.5) * 320, player.y - 150, 1.4);
     }
     if (player.y - 8 < top) return;
-    if (player.hurt(1, player.x, false)) top = player.y + TORRENT.retreatPx;
+    if (player.hurt(1, player.x, false, 'water')) top = player.y + TORRENT.retreatPx;
     if (state.data.hp > 0) player.leap(470);
   });
   listen(game, 'prerender', () => {

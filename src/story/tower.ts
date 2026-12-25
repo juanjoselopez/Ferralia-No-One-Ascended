@@ -185,7 +185,7 @@ const escape: Story = (game) => {
         fx.shake(4, 300);
         fx.puff(player.x + (Math.random() - 0.3) * 300, room.heightPx * 0.3, 1.4);
       }
-      if (player.x < front + 14 && player.hurt(1, front - 40, false)) front = player.x - FRONT.retreatPx;
+      if (player.x < front + 14 && player.hurt(1, front - 40, false, 'fire')) front = player.x - FRONT.retreatPx;
     }
     wall.setPosition(front, 0).setDisplaySize(Math.max(1, front + 200), room.heightPx);
     flames.forEach((flame, i) => (flame.x = front - 4 - i * 14));

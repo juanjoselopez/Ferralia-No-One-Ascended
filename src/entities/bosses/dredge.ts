@@ -2,6 +2,7 @@
  * La Draga: sigue cavando un río que no llega. Su casco aguanta todo; las palas, no.
  * Si embiste el muro se le traban y queda abierta. Cuando viene la crecida, su cubierta es el único lugar seco.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -21,6 +22,7 @@ const EDGE = 7 * TILE;
 
 export class Dredge extends Boss {
   readonly title = 'boss.dredge';
+  override element: Element | undefined = 'water';
   readonly marks = [0.5];
   onFlood?: () => void;
   /** Medidas del dibujo; también las usa la Draga que queda flotando. */

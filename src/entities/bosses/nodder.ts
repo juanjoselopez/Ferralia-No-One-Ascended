@@ -2,6 +2,7 @@
  * El Cabeceador: una bomba de petróleo que se soltó de su base y sigue picoteando el suelo.
  * Cada picotazo destapa gas. Su chapa casi no se abolla, pero la explosión que él mismo prepara sí la abre.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
 import { ATLAS } from '../../core/assets';
@@ -20,6 +21,7 @@ const EDGE = 4 * TILE;
 
 export class Nodder extends Boss {
   readonly title = 'boss.nodder';
+  override element: Element | undefined = 'fire';
   readonly marks = [0.5];
   private open = 0;
   private pecks = 0;

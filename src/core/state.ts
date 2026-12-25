@@ -2,9 +2,12 @@
  * Estado de la partida y guardado.
  * Es la única fuente de verdad: las salas se reconstruyen a partir de aquí.
  */
+import { AILMENTS, type Ailment } from '../config/ailments';
 import { ROOK } from '../config/physics';
 import type { PlayLog } from './playlog';
-import { type SkillId, WEAPONS, type WeaponId } from '../data/skills';
+import { HEIRLOOM } from '../config/arms';
+import { MELEE, type MeleeId, RANGED, type RangedId, type SkillId, WEAPONS, type WeaponId } from '../data/skills';
+import type { Affliction } from '../systems/ailments';
 import type { Ability } from './types';
 
 const SAVE_KEY = 'ferralia.save';
@@ -37,6 +40,9 @@ interface SaveData {
   xp: Record<WeaponId, number>;
   /** Enemigos vencidos, por tipo. */
   kills: Record<string, number>;
+  /** Lo que lleva en cada mano; sin elegir, la Llave y el Guantelete. */
+  melee?: MeleeId;
+  ranged?: RangedId;
   /** Chip con que Eco pelea, si tiene más de uno. */
   chip?: Chip;
   /** Misión elegida para la brújula; sin ella, sigue la principal. */
@@ -56,7 +62,7 @@ function freshSave(): SaveData {
     flags: [],
     visited: [],
     pickups: [],
-    xp: { wrench: 0, gauntlet: 0 },
+    xp: { wrench: 0, lance: 0, maul: 0, gauntlet: 0, saw: 0 },
     kills: {},
     bond: 20,
     log: { rooms: {}, shots: 0, swings: 0 },
@@ -100,8 +106,12 @@ function write(key: string, value: unknown): boolean {
   }
 }
 
+const healthy = (): Record<Ailment, Affliction> => Object.fromEntries(AILMENTS.map((kind) => [kind, { count: 0, gap: 0, fade: 0, left: 0, immune: 0, bites: 0 }])) as Record<Ailment, Affliction>;
+
 class GameState {
   data: SaveData = freshSave();
+  /** Quemadura, veneno y demás. Pasan de una sala a otra, pero no se guardan: descansar los quita. */
+  ailments = healthy();
   /** Repetición de una nota de prueba: se juega, pero no se guarda. */
   sandbox = false;
 
@@ -111,11 +121,15 @@ class GameState {
 
   newGame(): void {
     this.data = freshSave();
+    this.ailments = healthy();
   }
 
   load(): void {
+    this.ailments = healthy();
     const saved = read<SaveData>(SAVE_KEY);
-    this.data = saved?.version === SAVE_VERSION ? { ...freshSave(), ...saved } : freshSave();
+    this.data = saved?.version === SAVE_VERSION ? { ...freshSave(), ...saved, xp: { ...freshSave().xp, ...saved.xp } } : freshSave();
+    // La Lanza, el Martillo y la Sierra no siempre fueron armas: quien ya las tenía recibe su parte.
+    for (const weapon of this.weapons) if (!(weapon in (saved?.xp ?? {}))) this.inherit(weapon);
     // Antes las reliquias se guardaban aparte.
     for (const id of (saved as { relics?: string[] } | null)?.relics ?? []) this.collect(id, 'relic');
     // Quien terminó el prólogo antes de que existiera el capítulo 1 continúa ahí.
@@ -179,7 +193,36 @@ class GameState {
   }
 
   learn(ability: Ability): void {
-    if (!this.can(ability)) this.data.abilities.push(ability);
+    if (this.can(ability)) return;
+    this.data.abilities.push(ability);
+    for (const weapon of this.weapons) if (WEAPONS[weapon].needs === ability) this.inherit(weapon);
+  }
+
+  /** Un arma nueva no empieza de cero: Rook ya sabe pelear. */
+  private inherit(weapon: WeaponId): void {
+    const { pair } = WEAPONS[weapon];
+    if (pair) this.data.xp[weapon] = Math.max(this.data.xp[weapon], Math.floor(this.data.xp[pair] * HEIRLOOM));
+  }
+
+  owns(weapon: WeaponId): boolean {
+    const { needs } = WEAPONS[weapon];
+    return !needs || this.can(needs);
+  }
+
+  /** Armas que Rook ya tiene. */
+  get weapons(): WeaponId[] {
+    return [...MELEE, ...RANGED].filter((weapon) => this.owns(weapon));
+  }
+
+  /** Lo que lleva en la mano de golpear y en la de disparar. */
+  get melee(): MeleeId {
+    const { melee } = this.data;
+    return melee && this.owns(melee) ? melee : 'wrench';
+  }
+
+  get ranged(): RangedId {
+    const { ranged } = this.data;
+    return ranged && this.owns(ranged) ? ranged : 'gauntlet';
   }
 
   visit(room: string): void {
@@ -206,6 +249,7 @@ class GameState {
 
   healFully(): void {
     this.data.hp = this.data.maxHp;
+    this.ailments = healthy();
   }
 }
 

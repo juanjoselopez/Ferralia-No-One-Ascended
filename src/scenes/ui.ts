@@ -12,6 +12,7 @@ import type { RoomDef } from '../core/types';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
+import { Barks } from '../ui/barks';
 import { DialogueBox } from '../ui/dialogueBox';
 import type { Bearing } from '../ui/guideLabel';
 import { Hud } from '../ui/hud';
@@ -47,6 +48,7 @@ export class UiScene extends Phaser.Scene {
   private cinematic = false;
   /** Telón negro que tapa el cambio de sala. */
   private curtain!: Phaser.GameObjects.Rectangle;
+  private barks!: Barks;
 
   constructor() {
     super('ui');
@@ -60,6 +62,7 @@ export class UiScene extends Phaser.Scene {
     this.cinematic = false;
     this.dialogue = new DialogueBox(this);
     this.hud = new Hud(this);
+    this.barks = new Barks(this);
     this.bars = [-BAR_H, VIEW_H].map((y) => this.add.rectangle(0, y, VIEW_W, BAR_H, 0x000000).setOrigin(0).setDepth(40));
     this.curtain = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0d0a18).setOrigin(0).setDepth(75);
     // Al cambiar de pestaña el juego se pausa solo.
@@ -81,6 +84,7 @@ export class UiScene extends Phaser.Scene {
     this.dialogue.tick(delta);
     const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || Boolean(this.death) || !playing;
     this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined);
+    this.barks.tick(delta, this.dialogue.open || Boolean(this.card) || Boolean(this.death) || !playing);
     if (this.death) {
       this.death.ready -= delta;
       if (this.death.ready <= 0) this.death.menu.tick();
@@ -246,6 +250,11 @@ export class UiScene extends Phaser.Scene {
 
   talk(id: string): Promise<void> {
     return this.dialogue.play(id);
+  }
+
+  /** Una conversación dicha al pasar: la partida sigue. */
+  bark(id: string): Promise<void> {
+    return this.barks.play(id);
   }
 
   /** `extra` agrega un dato que no necesita traducción, como «2/4». */

@@ -6,6 +6,7 @@ import { NOISE } from '../../config/physics';
 import { ATLAS } from '../../core/assets';
 import { listen } from '../../core/listen';
 import type { GameScene } from '../../scenes/game';
+import { around } from '../../systems/hazards';
 import type { Hittable } from '../../systems/combat';
 import { panned } from '../../systems/hearing';
 import type { Ear, Sound } from '../../systems/noise';
@@ -173,10 +174,15 @@ export class Golem extends Enemy {
 const PROSPECTOR = { speed: 62, wantPx: 120, plantMs: 3600, bendMs: 520, nearPx: 46, warnMs: 480, reachPx: 48, restMs: 760 } as const;
 const PING = { everyMs: 1500, lifeMs: 9000, most: 2 } as const;
 
+/** Pico a distancia: desde dónde lo lanza, cada cuánto y cuánto tarda en ir y volver. */
+const PICK = { nearPx: 84, farPx: 250, highPx: 120, everyMs: 3600, warnMs: 640, restMs: 700, flightMs: 1050, arcPx: 26 } as const;
+
 /** Deja sonares que hacen ruido por él. De cerca, usa la pica. */
 export class Prospector extends Enemy {
-  private mode: 'walk' | 'plant' | 'swing' | 'rest' = 'walk';
+  private mode: 'walk' | 'plant' | 'swing' | 'throw' | 'rest' = 'walk';
   private clock = 1200;
+  /** Lo que falta para poder lanzar el pico otra vez. */
+  private reload = 1500;
   private pings = 0;
 
   constructor(game: GameScene, x: number, y: number) {
@@ -186,6 +192,7 @@ export class Prospector extends Enemy {
 
   protected act(dt: number): void {
     this.clock -= dt;
+    this.reload -= dt;
     const { player } = this.game;
     const dx = player.x - this.x;
     if (this.mode === 'walk') return this.walk(dx, Math.abs(player.y - this.y) < 60);
@@ -196,6 +203,10 @@ export class Prospector extends Enemy {
       audio.sfx('slashHeavy');
       this.turn('rest', PROSPECTOR.restMs, 'swing2');
       return;
+    }
+    if (this.mode === 'throw') {
+      this.hurl();
+      return this.turn('rest', PICK.restMs, 'swing2');
     }
     if (this.mode === 'plant') this.leave();
     this.turn('walk', PROSPECTOR.plantMs, 'run');
@@ -213,11 +224,34 @@ export class Prospector extends Enemy {
       audio.sfx('warn');
       return this.turn('swing', PROSPECTOR.warnMs, 'swing');
     }
+    // De lejos, o con una vagoneta o una cinta en medio, lanza el pico.
+    if (this.reload <= 0 && Math.abs(dx) > PICK.nearPx && Math.abs(dx) < PICK.farPx && Math.abs(this.game.player.y - this.y) < PICK.highPx) {
+      this.reload = PICK.everyMs;
+      audio.sfx('warn');
+      return this.turn('throw', PICK.warnMs, 'swing');
+    }
     if (this.clock <= 0 && this.pings < PING.most) return this.turn('plant', PROSPECTOR.bendMs, 'plant');
     const away = Math.abs(dx) < PROSPECTOR.wantPx ? -this.facing : Math.abs(dx) > PROSPECTOR.wantPx + 70 ? this.facing : 0;
     const firm = away && this.game.isFirmGround(this.x + away * 18, this.y);
     this.body.setVelocityX(firm ? away * PROSPECTOR.speed : 0);
     this.loop(firm ? 'prospector/run' : 'prospector/idle');
+  }
+
+  /** El pico va girando en arco y vuelve a su mano con una soga. */
+  private hurl(): void {
+    const { game, facing } = this;
+    const sprite = game.add.sprite(this.x + facing * 16, this.y - 34, ATLAS, 'fx/pick/0').setDepth(DEPTH.fx);
+    const reach = Math.min(PICK.farPx, Math.abs(game.player.x - this.x) + 24);
+    const { source } = game.combat.hazards;
+    let k = 0;
+    audio.sfx('slashHeavy');
+    game.combat.hazards.list.push({ sprite, tick: (dt) => {
+      k += dt / PICK.flightMs;
+      const out = Math.sin(Math.min(1, k) * Math.PI);
+      sprite.setPosition(this.x + facing * (16 + out * reach), this.y - 34 - out * PICK.arcPx + (k > 0.5 ? 10 : 0)).setAngle(k * 1080 * facing);
+      game.combat.hazards.strike(around(sprite.x, sprite.y, 9), sprite.x - facing * 20, source);
+      return k < 1 && this.active;
+    } });
   }
 
   /** Sonar clavado en el suelo: suena hasta que alguien lo rompe. */
@@ -245,7 +279,7 @@ export class Prospector extends Enemy {
       if (next > 0) return;
       next = PING.everyMs;
       audio.sfx('ping', panned(game, sprite.x, sprite.y));
-      game.noise.emit({ x: sprite.x, y: sprite.y - 8, power: NOISE.hit });
+      game.noise.emit({ x: sprite.x, y: sprite.y - 8, power: NOISE.hit, harsh: true });
     }));
   }
 }

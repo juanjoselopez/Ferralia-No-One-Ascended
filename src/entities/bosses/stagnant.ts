@@ -2,6 +2,7 @@
  * La Estancada, primer subjefe del Subsuelo. Cae pesada y levanta olas que se saltan.
  * La Chispa recorre su cuerpo de agua y la deja quieta un momento.
  */
+import type { Element } from '../../config/ailments';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
@@ -18,6 +19,7 @@ const SPLITS = [0.66, 0.33];
 
 export class Stagnant extends Boss {
   readonly title = 'boss.stagnant';
+  override element: Element | undefined = 'poison';
   private turn = 0;
   private spat = 0;
   private immune = 0;

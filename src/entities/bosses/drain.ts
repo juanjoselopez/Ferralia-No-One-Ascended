@@ -2,6 +2,7 @@
  * El Desagüe: un remolino con cuarenta años de basura en el centro. Tira de Rook toda la pelea.
  * Un barril que llega al medio lo atasca: sube a escupirlo y muestra los dientes.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -29,6 +30,7 @@ interface Barrel {
 
 export class Drain extends Boss {
   readonly title = 'boss.drain';
+  override element: Element | undefined = 'water';
   readonly marks = [0.5];
   private readonly barrels: Barrel[] = [];
   private readonly whirl: Phaser.GameObjects.Graphics;

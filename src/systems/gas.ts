@@ -79,7 +79,7 @@ export class Gas {
     const count = Math.min(9, Math.max(3, Math.round((rect.w * rect.h) / 2600)));
     for (let i = 0; i < count; i++) game.fx.boom(rect.x + ((i * 0.618) % 1) * rect.w, rect.y + ((i + 0.5) / count) * rect.h, 1.5);
     game.gloom?.flash(rect.x + rect.w / 2, rect.y + rect.h / 2, Math.max(rect.w, rect.h) + 90, 900);
-    game.combat.hazards.strike(rect, rect.x + rect.w / 2);
+    game.combat.hazards.strike(rect, rect.x + rect.w / 2, 'fire');
     for (const enemy of [...game.combat.enemies]) {
       if (enemy.active && overlaps(rect, enemy.hitbox())) enemy.takeHit({ damage: GAS.foeDamage, x: rect.x + rect.w / 2, y: enemy.y, kind: 'shot', heavy: true, charged: true, blast: true });
     }
@@ -108,7 +108,7 @@ export class Gas {
       this.clouds.splice(this.clouds.indexOf(dead), 1);
     }
     // Todo disparo del guantelete lleva fuego; la llave no.
-    for (const { x, y } of combat.tracers) this.ignite(around(x, y, 5));
+    for (const { x, y } of combat.shots.tracers) this.ignite(around(x, y, 5));
     for (const { sprite, fire } of combat.hazards.list) if (fire) this.ignite(around(sprite.x, sprite.y, 6));
   }
 }

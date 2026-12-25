@@ -129,25 +129,45 @@ const hunt: Story = (game) => {
 // ----------------------------------------------- El Metal que Despertó
 
 const PILLARS = [11, 20, 29] as const;
+/** Lo que una columna tarda en volver a sonar después de un choque. */
+const MUTE_MS = 9000;
 
 const core: Story = (game) => {
   still(game);
-  const pillars = PILLARS.map((column) => ({ x: column * TILE, image: game.add.image(column * TILE, 19 * TILE + 1, ATLAS, 'prop/earpillar').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3) }));
+  const pillars = PILLARS.map((column) => ({ x: column * TILE, mute: 0, image: game.add.image(column * TILE, 19 * TILE + 1, ATLAS, 'prop/earpillar').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3) }));
   if (state.has('awoken.dead')) return audio.music('listen');
   // Cada columna es una bocina enorme: un golpe la hace sonar de punta a punta.
   let rest = 0;
-  listen(game, 'update', () => (rest -= game.game.loop.delta));
-  for (const { x, image } of pillars) game.combat.hittables.push({ rect: { x: x - 14, y: 8 * TILE, w: 28, h: 11 * TILE }, onHit: () => {
+  listen(game, 'update', () => {
+    if (game.player.frozen) return;
+    rest -= game.game.loop.delta;
+    for (const pillar of pillars) {
+      if (pillar.mute <= 0) continue;
+      pillar.mute -= game.game.loop.delta;
+      if (pillar.mute > 0) continue;
+      pillar.image.clearTint();
+      audio.sfx('chime2', panned(game, pillar.x, 14 * TILE));
+      game.fx.spark(pillar.x, 14 * TILE);
+    }
+  });
+  for (const pillar of pillars) game.combat.hittables.push({ rect: { x: pillar.x - 14, y: 8 * TILE, w: 28, h: 11 * TILE }, onHit: () => {
+    const { x, image } = pillar;
     if (rest > 0) return;
     rest = 260;
+    // Recién golpeada no suena: hay que usar otra.
+    if (pillar.mute > 0) return audio.sfx('knock');
     audio.sfx('horn', panned(game, x, 15 * TILE));
     game.tweens.add({ targets: image, scaleX: { from: 1.18, to: 1 }, duration: 240 });
     // Un instante después, para que tape el ruido del propio disparo.
     void game.wait(60).then(() => game.noise.emit({ x, y: 17 * TILE, power: NOISE.blast }));
   } });
   void (async () => {
-    const boss = addBoss(game, new Awoken(game, 34 * TILE, 19 * TILE, pillars.map(({ x }) => x), (at) => {
+    const boss = addBoss(game, new Awoken(game, 34 * TILE, 19 * TILE, () => pillars.filter(({ mute }) => mute <= 0).map(({ x }) => x), (at) => {
       const pillar = pillars.find(({ x }) => x === at);
+      if (pillar) {
+        pillar.mute = MUTE_MS;
+        pillar.image.setTint(0x5a5a68);
+      }
       if (pillar) game.tweens.add({ targets: pillar.image, angle: { from: 4, to: 0 }, duration: 420, ease: 'Bounce.out' });
       for (let i = 0; i < 4; i++) game.fx.puff(at + (i - 1.5) * 14, (12 + i * 2) * TILE, 1.2);
     }));

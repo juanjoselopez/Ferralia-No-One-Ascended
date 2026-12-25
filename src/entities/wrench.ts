@@ -1,34 +1,23 @@
 /**
- * La llave de chatarra y sus golpes. Encadena hasta tres en el suelo, gira en el aire
- * y estoca durante el Impulso, según el nivel alcanzado.
+ * El arma que Rook lleva en la mano de golpear: Llave, Lanza de fuego o Martillo. Encadena golpes en el suelo,
+ * gira en el aire y ataca durante el Impulso, según el nivel de cada una. Los números están en config/arms.ts.
  */
 import { audio } from '../audio/engine';
-import { COUNTER, RISE, ROOK, GRAIN, NOISE, TEMPER_DAMAGE, WRENCH } from '../config/physics';
+import { type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL } from '../config/arms';
+import { COUNTER, GRAIN, NOISE, RISE, ROOK, TEMPER_DAMAGE } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
-import type { Rect } from '../core/types';
-import type { SkillId } from '../data/skills';
+import type { MeleeId } from '../data/skills';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import type { Player } from './player';
 
-type MoveId = keyof typeof WRENCH;
-
-/** Fotograma del cuerpo, estela y zona de golpe, relativa a los pies y mirando a la derecha. */
-const LOOK: Record<MoveId, { pose: string; arc: string; dx: number; dy: number; box: Rect }> = {
-  first: { pose: 'rook/slash', arc: 'fx/arc', dx: 10, dy: -24, box: { x: -4, y: -46, w: 44, h: 46 } },
-  second: { pose: 'rook/slash2', arc: 'fx/arcback', dx: 12, dy: -26, box: { x: -4, y: -52, w: 48, h: 50 } },
-  third: { pose: 'rook/slash3', arc: 'fx/archeavy', dx: 14, dy: -26, box: { x: -8, y: -64, w: 60, h: 64 } },
-  up: { pose: 'rook/upslash', arc: 'fx/arcup', dx: 0, dy: -34, box: { x: -24, y: -76, w: 48, h: 46 } },
-  spin: { pose: 'rook/spin', arc: 'fx/arcspin', dx: 0, dy: -22, box: { x: -36, y: -56, w: 72, h: 66 } },
-  rise: { pose: 'rook/rise', arc: 'fx/arcup', dx: 4, dy: -40, box: { x: -16, y: -88, w: 46, h: 78 } },
-  hammer: { pose: 'rook/hammer', arc: 'fx/archeavy', dx: 20, dy: -22, box: { x: 0, y: -52, w: 62, h: 60 } },
-  thrust: { pose: 'rook/thrust', arc: 'fx/arcthrust', dx: 30, dy: -20, box: { x: 0, y: -34, w: 58, h: 28 } },
-};
-
-const CHAIN: readonly { move: MoveId; needs?: SkillId }[] = [{ move: 'first' }, { move: 'second', needs: 'combo2' }, { move: 'third', needs: 'finisher' }];
+/** Golpes que suenan pesados. */
+const HEAVY_SOUND: ReadonlySet<MoveId> = new Set(['third', 'thrust', 'rise']);
 
 export class Wrench {
+  /** El arma del golpe en curso: cambiarla a mitad no lo altera. */
+  private arm: MeleeId = 'wrench';
   private move: MoveId = 'first';
   private left = 0;
   /** Tiempo para seguir la cadena después de un golpe. */
@@ -36,9 +25,19 @@ export class Wrench {
   private link = 0;
   private buffered = false;
   private swing = 0;
-  private quaked = false;
+  /** El golpe ya hizo lo suyo: onda, temblor o estela tardía. */
+  private landed = false;
+  private trailX = 0;
 
   constructor(private readonly game: GameScene, private readonly rook: Player) {}
+
+  private get def(): ArmDef {
+    return ARMS[this.arm];
+  }
+
+  private get blow(): MoveDef {
+    return this.def.moves[this.move];
+  }
 
   get busy(): boolean {
     return this.left > 0;
@@ -46,11 +45,23 @@ export class Wrench {
 
   /** El golpe acaba de empezar: momento del Contragolpe. */
   get fresh(): boolean {
-    return this.busy && WRENCH[this.move].ms - this.left < COUNTER.windowMs;
+    return this.busy && this.blow.ms - this.left < COUNTER.windowMs;
   }
 
-  get pose(): string {
-    return LOOK[this.move].pose;
+  /** Plantado: con el Martillo en marcha, un golpe duele pero no lo detiene. */
+  get planted(): boolean {
+    return this.busy && this.arm === 'maul' && state.skill('firm');
+  }
+
+  /** Cuadro que toca ahora: la pose se reparte en lo que dura el golpe, así el arma llega justo cuando hiere. */
+  get frame(): string {
+    const { pose, ms } = this.blow;
+    const count = this.game.anims.get(pose)?.frames.length ?? 1;
+    return `${pose}/${Math.min(count - 1, Math.floor(((ms - this.left) / ms) * count))}`;
+  }
+
+  get divePose(): string {
+    return ARMS[state.melee].dive;
   }
 
   get thrusting(): boolean {
@@ -68,14 +79,19 @@ export class Wrench {
     this.window -= dt;
   }
 
-  /** Durante el Impulso solo existe la estocada. */
-  tickDash(): boolean {
-    if (!this.thrusting && input.pressed('attack') && state.skill('thrust')) {
+  /** Durante el Impulso solo existe la estocada. Devuelve cuánto lo alarga. */
+  tickDash(): number {
+    if (!this.thrusting && input.pressed('attack') && state.skill(ARMS[state.melee].dash)) {
       this.begin('thrust');
-      return true;
+      this.trailX = this.rook.x;
+      return this.blow.ms;
+    }
+    if (this.thrusting && this.arm === 'lance' && Math.abs(this.rook.x - this.trailX) > TRAIL.gapPx) {
+      this.trailX = this.rook.x;
+      this.game.embers.drop(this.rook.x, this.rook.y);
     }
     this.strike();
-    return false;
+    return 0;
   }
 
   tick(): void {
@@ -92,10 +108,11 @@ export class Wrench {
   }
 
   private choose(): MoveId {
+    const { chain, spin } = ARMS[state.melee];
     if (input.down('up')) return 'up';
     if (input.down('down') && this.rook.grounded && state.can('hammer')) return 'hammer';
-    if (!this.rook.grounded && state.skill('spin')) return 'spin';
-    const link = this.window > 0 ? CHAIN[this.link] : undefined;
+    if (!this.rook.grounded && (!spin || state.skill(spin))) return 'spin';
+    const link = this.window > 0 && this.arm === state.melee ? chain[this.link] : undefined;
     if (link && (!link.needs || state.skill(link.needs))) return link.move;
     this.link = 0;
     return 'first';
@@ -103,53 +120,88 @@ export class Wrench {
 
   private begin(move: MoveId): void {
     const { rook } = this;
-    const { ms } = WRENCH[move];
+    this.arm = state.melee;
     this.move = move;
+    const { chain } = this.def;
+    const { ms, arc, dx, dy, late } = this.blow;
     this.left = ms;
     this.window = ms + ROOK.comboWindowMs;
-    const at = CHAIN.findIndex((link) => link.move === move);
-    this.link = at < 0 ? 0 : (at + 1) % CHAIN.length;
+    const at = chain.findIndex((link) => link.move === move);
+    this.link = at < 0 ? 0 : (at + 1) % chain.length;
     this.swing++;
-    this.quaked = false;
+    this.landed = false;
     this.buffered = false;
     playlog.swing();
     // Entre golpes de la cadena se puede girar.
     rook.face(Number(input.down('right')) - Number(input.down('left')));
     rook.anims.stop();
     if (move === 'rise') rook.leap(ROOK.jumpSpeed * RISE.factor);
-    const { arc, dx, dy } = LOOK[move];
-    // El Martillo tarda en bajar: la estela sale con el golpe.
-    if (move === 'hammer') return audio.sfx('grip');
+    if (late) return audio.sfx('grip');
     this.game.fx.slash(rook, arc, dx, dy);
-    audio.sfx(move === 'third' || move === 'thrust' || move === 'rise' ? 'slashHeavy' : 'slash');
-  }
-
-  /** El Martillo cae: suena siempre, le pegue a algo o no. */
-  private pound(): void {
-    const { game, rook } = this;
-    const { arc, dx, dy } = LOOK.hammer;
-    this.quaked = true;
-    game.fx.slash(rook, arc, dx, dy);
-    game.fx.shake(6, 200);
-    game.fx.puff(rook.x + rook.facing * 34, rook.y - 4, 1.4);
-    audio.sfx('quake');
-    game.noise.make(rook.x + rook.facing * 34, rook.y - 8, NOISE.blast);
+    audio.sfx(HEAVY_SOUND.has(move) ? 'slashHeavy' : 'slash');
   }
 
   private strike(): void {
-    const { ms, from, to, damage, heavy } = WRENCH[this.move];
+    const { ms, from, to, damage, heavy = false, box } = this.blow;
     const elapsed = ms - this.left;
     if (!this.busy || elapsed < from || elapsed > to) return;
-    const { rook, game } = this;
-    const { box } = LOOK[this.move];
-    const grain = this.move === 'third' && state.skill('grain');
+    const { rook, game, arm, move } = this;
+    // «A la veta» y «Brazo firme» son cosa de la Llave.
+    const grain = arm === 'wrench' && move === 'third' && state.skill('grain');
+    const temper = arm === 'wrench' && state.skill('temper') ? TEMPER_DAMAGE : 0;
     const w = box.w + (grain ? GRAIN.reachPx : 0);
     const x = rook.facing > 0 ? rook.x + box.x : rook.x - box.x - w;
-    game.combat.melee({ x, y: rook.y + box.y, w, h: box.h }, { damage: damage + rook.roll.bonus + (state.skill('temper') ? TEMPER_DAMAGE : 0) + (grain ? GRAIN.damage : 0), heavy, launch: this.move === 'rise', ...(this.move === 'hammer' && { blow: 'hammer' as const }) }, this.swing);
-    if (this.move === 'hammer' && !this.quaked) return this.pound();
-    if (this.move !== 'third' || this.quaked) return;
-    this.quaked = true;
+    // El golpe hacia abajo es del Martillo, lleve lo que lleve en la mano.
+    const weapon = move === 'hammer' ? 'maul' : arm;
+    game.combat.melee({ x, y: rook.y + box.y, w, h: box.h }, {
+      damage: damage + rook.roll.bonus + temper + (grain ? GRAIN.damage : 0), heavy, launch: move === 'rise', weapon,
+      fire: Boolean(this.def.fire) && move !== 'hammer', stun: arm === 'maul' && state.skill('bell') ? MAUL.bellMs : 0, ...(move === 'hammer' && { blow: 'hammer' as const }),
+    }, this.swing);
+    if (this.landed) return;
+    this.landed = true;
+    this.land();
+  }
+
+  /** Lo que pasa una sola vez, cuando el golpe llega. */
+  private land(): void {
+    const { game, rook, arm, move } = this;
+    const { arc, dx, dy, late } = this.blow;
+    if (late) {
+      game.fx.slash(rook, arc, dx, dy);
+      audio.sfx('slashHeavy');
+    }
+    if (move === 'hammer') return this.pound();
+    if (arm === 'maul' && late && rook.grounded && move !== 'up') {
+      game.fx.shake(3, 110);
+      game.fx.puff(rook.x + rook.facing * 40, rook.y - 4, 0.9);
+      game.noise.make(rook.x + rook.facing * 34, rook.y - 8, NOISE.shot);
+      if (state.skill('waves')) for (const side of [-1, 1] as const) game.combat.shots.quake(rook.x + side * 30, rook.y, side, 'maul');
+      return;
+    }
+    if (move !== 'third') return;
     game.fx.shake(4, 120);
-    if (state.skill('quake') && rook.grounded) game.combat.quake(rook.x + rook.facing * 30, rook.y, rook.facing);
+    if (state.skill('quake') && rook.grounded) game.combat.shots.quake(rook.x + rook.facing * 30, rook.y, rook.facing);
+  }
+
+  /** El Martillo cae de lleno: suena siempre, le pegue a algo o no. */
+  private pound(): void {
+    const { game, rook, arm } = this;
+    const x = rook.x + rook.facing * 34;
+    game.fx.shake(6, 200);
+    game.fx.puff(x, rook.y - 4, 1.4);
+    audio.sfx('quake');
+    game.noise.make(x, rook.y - 8, NOISE.blast);
+    if (arm === 'maul' && state.skill('epicenter')) game.combat.shots.epicenter(x, rook.y);
+    else if (arm === 'maul' && state.skill('waves')) for (const side of [-1, 1] as const) game.combat.shots.quake(rook.x + side * 34, rook.y, side, 'maul');
+  }
+
+  /** Meteoro: la picada con el Martillo hunde el suelo donde cae. */
+  meteor(): void {
+    if (state.melee !== 'maul' || !state.skill('meteor')) return;
+    this.game.combat.blast(this.rook.x, this.rook.y - 10, MAUL.meteorPx, { damage: MAUL.meteorDamage, heavy: true, launch: true, weapon: 'maul' });
+    this.game.fx.shake(7, 220);
+    this.game.fx.puff(this.rook.x, this.rook.y - 6, 2);
+    audio.sfx('quake');
+    this.game.noise.make(this.rook.x, this.rook.y - 8, NOISE.blast);
   }
 }

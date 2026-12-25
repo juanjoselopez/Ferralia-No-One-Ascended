@@ -127,6 +127,6 @@ export class Sun {
     if (this.heat < 1) return;
     this.heat = SUN.afterBurn;
     audio.sfx('warn');
-    player.hurt(1, player.x + player.facing, false);
+    player.hurt(1, player.x + player.facing, false, 'fire');
   }
 }

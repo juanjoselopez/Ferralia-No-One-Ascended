@@ -192,7 +192,7 @@ export class Optics {
   private burn(): void {
     const { player, combat } = this.game;
     for (const beam of this.beams) {
-      if (overlaps(beam, player.hitbox())) player.hurt(1, beam.w > beam.h ? player.x + player.facing : beam.x + beam.w / 2);
+      if (overlaps(beam, player.hitbox())) player.hurt(1, beam.w > beam.h ? player.x + player.facing : beam.x + beam.w / 2, true, 'fire');
       for (const enemy of [...combat.enemies]) {
         if (enemy.scripted || !enemy.active || !overlaps(beam, enemy.hitbox())) continue;
         enemy.takeHit({ damage: 9, x: beam.x, y: beam.y, kind: 'shot' });

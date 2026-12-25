@@ -2,6 +2,7 @@
  * Gully, supervisora de las Compuertas. Nada bajo la cuenca y sale girando por donde no se la espera.
  * El hielo sobre la salida la deja aturdida. A media vida sube el agua y embiste a ras de la superficie.
  */
+import type { Element } from '../../config/ailments';
 import * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
@@ -23,6 +24,7 @@ const HIGH_ROW = 16;
 
 export class Gully extends Boss {
   readonly title = 'boss.gully';
+  override element: Element | undefined = 'water';
   readonly marks = [0.5];
   onHalf?: () => void;
   private halved = false;

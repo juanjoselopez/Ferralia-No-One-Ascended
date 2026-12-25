@@ -431,6 +431,8 @@ export interface RoomDef {
   marks?: readonly LatchDef[];
   /** Roca dura que solo parte el Martillo. */
   hardrocks?: readonly LatchDef[];
+  /** Enredaderas que solo ceden con fuego, filo o una mina. */
+  thickets?: readonly LatchDef[];
   plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;

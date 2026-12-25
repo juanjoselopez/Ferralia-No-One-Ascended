@@ -2,7 +2,7 @@
  * Une teclado, control y botones táctiles en acciones.
  * Escucha al navegador directamente para no perder pulsaciones más cortas que un cuadro.
  */
-export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'attack' | 'shoot' | 'dash' | 'spark' | 'interact' | 'map' | 'notes' | 'tools' | 'pause';
+export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'attack' | 'shoot' | 'dash' | 'spark' | 'interact' | 'map' | 'notes' | 'tools' | 'pause' | 'arm' | 'gun';
 
 const KEYS: Record<string, Action[]> = {
   ArrowLeft: ['left'], KeyA: ['left'],
@@ -15,12 +15,13 @@ const KEYS: Record<string, Action[]> = {
   ShiftLeft: ['dash'], ShiftRight: ['dash'], KeyL: ['dash'],
   KeyV: ['spark'], KeyF: ['spark'],
   Enter: ['interact'], KeyE: ['interact'],
+  KeyQ: ['arm'], KeyR: ['gun'],
   KeyH: ['tools'], KeyM: ['map'], KeyI: ['notes'], Tab: ['notes'], Escape: ['pause'], KeyP: ['pause'],
 };
 
 /** Índices del mapeo estándar de controles. */
 const PAD: Record<number, Action> = {
-  0: 'jump', 1: 'shoot', 2: 'attack', 3: 'interact', 4: 'spark', 5: 'dash', 6: 'tools', 7: 'dash', 8: 'map', 9: 'pause',
+  0: 'jump', 1: 'shoot', 2: 'attack', 3: 'interact', 4: 'spark', 5: 'dash', 6: 'arm', 7: 'gun', 10: 'tools', 8: 'map', 9: 'pause',
   12: 'up', 13: 'down', 14: 'left', 15: 'right',
 };
 const STICK_DEADZONE = 0.4;

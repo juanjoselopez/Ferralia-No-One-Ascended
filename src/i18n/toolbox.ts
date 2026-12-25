@@ -12,7 +12,7 @@ export const toolbox = {
     'tools.use': 'Enter: pelear con este chip',
     'tools.using': 'Eco pelea con este chip',
     'tools.keyboard': 'H: ver todas tus habilidades',
-    'tools.gamepad': 'LT: ver todas tus habilidades',
+    'tools.gamepad': 'L3: ver todas tus habilidades',
     'tools.touch': 'H: ver todas tus habilidades',
   },
   en: {
@@ -27,7 +27,7 @@ export const toolbox = {
     'tools.use': 'Enter: fight with this chip',
     'tools.using': 'Eco is fighting with this chip',
     'tools.keyboard': 'H: see all your abilities',
-    'tools.gamepad': 'LT: see all your abilities',
+    'tools.gamepad': 'L3: see all your abilities',
     'tools.touch': 'H: see all your abilities',
   },
 } as const;

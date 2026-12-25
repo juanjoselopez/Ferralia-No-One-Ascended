@@ -1,4 +1,4 @@
-/** La Veta: una máquina que tapa todos los ruidos, una jefa que no lo dice y una viga que alguien tiene que sostener. */
+/** La Veta: una máquina que tapa todos los ruidos y una jefa que no lo dice. La viga y el derrumbe están en cavein.ts. */
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
@@ -7,9 +7,7 @@ import { state } from '../core/state';
 import { BOSS_XP } from '../data/skills';
 import { Basalto } from '../entities/bosses/basalto';
 import type { GameScene } from '../scenes/game';
-import { input } from '../systems/input';
 import { addBoss, bossFight } from './bosses';
-import { dropGate } from './devices';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
 
@@ -78,8 +76,10 @@ async function warn(game: GameScene): Promise<void> {
   player.pose('rook/idle');
   game.ui.openCurtain('fade');
   let creak = 0;
+  // Cuelga y cruje hasta que cae. En el suelo es solo una losa.
+  let hanging = true;
   listen(game, 'update', () => {
-    if (!slab.active) return;
+    if (!hanging) return;
     slab.setAngle(Math.sin(game.time.now / 90) * 1.6);
     creak -= game.game.loop.delta;
     if (creak > 0) return;
@@ -93,7 +93,9 @@ async function warn(game: GameScene): Promise<void> {
   game.ui.hint('hint.basalto4', 15_000);
   let held = 0;
   await game.until(() => {
-    held = lamp.aims(x, y - 40) ? held + game.game.loop.delta : Math.max(0, held - game.game.loop.delta);
+    const lit = lamp.aims(x, y - 40) || lamp.aims(slab.x, slab.y + 40);
+    held = lit ? held + game.game.loop.delta : Math.max(0, held - game.game.loop.delta);
+    lamp.warm(x, y - 40, held / WARN.ms);
     return held > WARN.ms;
   });
   player.frozen = true;
@@ -104,6 +106,8 @@ async function warn(game: GameScene): Promise<void> {
   if (player.x > safe - 3 * TILE) void player.walkTo(11 * TILE);
   game.tweens.add({ targets: boss, x: safe, duration: 620 });
   await game.wait(520);
+  hanging = false;
+  slab.setAngle(0);
   await new Promise<void>((resolve) => {
     game.tweens.add({ targets: slab, y: y - 34, duration: 420, ease: 'Quad.in', onComplete: () => resolve() });
   });
@@ -128,134 +132,4 @@ async function warn(game: GameScene): Promise<void> {
   audio.music('chamber');
 }
 
-// -------------------------------------------------------------- la viga
-
-const BEAM = { column: 28, needMs: 5200, row: 19 } as const;
-/** Dónde busca Miri antes de dar con la palanca. */
-const SPOTS = [36, 31.5, 41, 34] as const;
-
-const beam: Story = (game) => {
-  embers(game);
-  if (state.has('C6-beam-end')) return game.travel({ room: 'ba_run', spawn: 'left', by: 'fade' });
-  game.when(BEAM.column - 1, () => void hold(game));
-};
-
-/** Rook sostiene; Miri piensa. Si se afloja, la viga baja un poco: nunca del todo. */
-async function hold(game: GameScene): Promise<void> {
-  const { player, ui } = game;
-  const [x, floor] = [BEAM.column * TILE, BEAM.row * TILE];
-  player.frozen = true;
-  game.locked = true;
-  audio.sfx('quake');
-  game.fx.shake(9, 900);
-  dropGate(game, 14, BEAM.row);
-  const girder = game.add.image(x, 5 * TILE, ATLAS, 'prop/girder').setOrigin(0.5, 1).setDepth(DEPTH.front);
-  const jack = game.add.image(34 * TILE, floor + 1, ATLAS, 'prop/jack').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
-  await game.wait(900);
-  const miri = game.things.addPerson('miri', 47, BEAM.row, true).play('miri/run');
-  game.tweens.add({ targets: miri, x: 33 * TILE, duration: 1500, onComplete: () => miri.play('miri/idle') });
-  await game.wait(1600);
-  player.face(1);
-  if (game.once('C6-beam')) await game.talk('C6-beam');
-  state.keep();
-  player.frozen = true;
-  audio.sfx('rubble');
-  game.tweens.add({ targets: girder, y: floor - 50, duration: 260, ease: 'Quad.in' });
-  await game.wait(270);
-  audio.sfx('boom');
-  game.fx.shake(8, 400);
-  player.body.reset(x, floor);
-  player.play('rook/hold');
-  await game.wait(900);
-  await game.talk('C6-beam-hold');
-  player.frozen = true;
-  player.play('rook/hold');
-  ui.hint('hint.girder', 20_000);
-  let [done, sag, spot]: [number, number, number] = [0, 0, 0];
-  const bar = game.add.graphics().setDepth(DEPTH.light);
-  await game.until(() => {
-    const dt = game.game.loop.delta;
-    const firm = input.down('up') || input.down('jump');
-    sag = Math.max(0, Math.min(1, sag + (firm ? -dt : dt) / 700));
-    if (firm) done += dt;
-    girder.setY(floor - 50 + sag * 13 + Math.sin(game.time.now / 40) * (0.4 + sag));
-    if (Math.random() < dt / 260) game.fx.puff(x + (Math.random() - 0.5) * 180, floor - 58, 0.6);
-    const want = SPOTS[Math.min(SPOTS.length - 1, Math.floor((done / BEAM.needMs) * SPOTS.length))] ?? 34;
-    if (want !== spot) {
-      spot = want;
-      miri.play('miri/run').setFlipX(want * TILE < miri.x);
-      game.tweens.killTweensOf(miri);
-      game.tweens.add({ targets: miri, x: want * TILE, duration: Math.abs(want * TILE - miri.x) * 6, onComplete: () => miri.play('miri/hack') });
-    }
-    bar.clear().fillStyle(0x15101e, 0.8).fillRect(x - 26, floor - 84, 52, 6).fillStyle(firm ? 0xffd070 : 0xc8584a).fillRect(x - 25, floor - 83, 50 * Math.min(1, done / BEAM.needMs), 4);
-    return done > BEAM.needMs;
-  });
-  bar.destroy();
-  audio.sfx('clank');
-  game.tweens.add({ targets: jack, scaleY: 2.3, duration: 420, ease: 'Back.out' });
-  game.tweens.add({ targets: girder, y: floor - 96, duration: 420, ease: 'Back.out' });
-  await game.wait(600);
-  await ui.closeCurtain('fade');
-  player.body.reset(48 * TILE, floor);
-  player.pose('rook/idle');
-  player.face(1);
-  game.tweens.killTweensOf(miri);
-  miri.setPosition(50.2 * TILE, floor).setFlipX(true).play('miri/idle');
-  audio.sfx('boom');
-  await game.wait(500);
-  ui.openCurtain('fade');
-  audio.music('miri');
-  await game.wait(900);
-  await game.talk('C6-beam-end');
-  state.set('C6-beam-end');
-  state.healFully();
-  state.save({ room: 'ba_run', spawn: 'left' });
-  game.travel({ room: 'ba_run', spawn: 'left', by: 'fade' });
-}
-
-// -------------------------------------------------------- cuesta arriba
-
-const SLIDE = { startPx: -120, speed: 104, waitMs: 2200, retreatPx: 220, leashPx: 340, goal: 232 } as const;
-
-/** La montaña cae por detrás. Sube con ellos: solo hace daño si alguien se detiene. */
-const run: Story = (game) => {
-  if (state.has('vein.out')) return game.travel({ room: 'y_bell', spawn: 'stage', by: 'fade' });
-  game.locked = true;
-  game.fx.motes(0xc8a880, false, 14);
-  let front: number = SLIDE.startPx;
-  let wait: number = SLIDE.waitMs;
-  let rumble = 0;
-  const pile = Array.from({ length: 14 }, (_, i) => game.add.image(0, 0, ATLAS, i % 2 ? 'prop/oreheap' : `prop/looserock/${i % 3}`).setDepth(DEPTH.front + 1).setScale(i % 2 ? 1.6 : 2.2).setTint(0xb8a898));
-  const shade = game.add.rectangle(0, 0, 10, game.room.heightPx, 0x120c10, 0.9).setOrigin(1, 0).setDepth(DEPTH.front);
-  listen(game, 'update', () => {
-    const { player } = game;
-    const { delta } = game.game.loop;
-    if (!player.frozen) {
-      wait -= delta;
-      rumble -= delta;
-      if (wait < 0) front = Math.max(front + (SLIDE.speed * delta) / 1000, player.x - SLIDE.leashPx);
-      if (rumble < 0) {
-        rumble = 700 + Math.random() * 500;
-        audio.sfx('rubble');
-        game.fx.shake(3, 260);
-      }
-      if (player.x < front + 16 && player.hurt(1, front - 40, false)) front = player.x - SLIDE.retreatPx;
-      if (wait < 0 && Math.random() < delta / 90) game.fx.puff(front + 12, player.y - Math.random() * 120, 1.5);
-    }
-    shade.setPosition(front - 20, 0).setDisplaySize(Math.max(1, front + 300), game.room.heightPx);
-    pile.forEach((image, i) => {
-      image.setPosition(front - 8 - (i % 3) * 16, player.y + 40 - i * 24 + Math.sin(game.time.now / 80 + i) * 5);
-      image.angle += delta * (i % 2 ? 0.1 : 0.24);
-    });
-  });
-  game.ui.hint('hint.uphill', 5000);
-  void game.until(() => game.player.x > SLIDE.goal * TILE && !game.player.frozen).then(() => {
-    game.player.frozen = true;
-    state.set('vein.out');
-    state.healFully();
-    state.save({ room: 'y_bell', spawn: 'stage' });
-    game.travel({ room: 'y_bell', spawn: 'stage', by: 'fade' });
-  });
-};
-
-export const veinStories: Record<string, Story> = { ba_lift: lift, ba_belt: plain, ba_veins: plain, ba_hang: plain, ba_office: office, ba_beam: beam, ba_run: run };
+export const veinStories: Record<string, Story> = { ba_lift: lift, ba_belt: plain, ba_veins: plain, ba_hang: plain, ba_office: office };

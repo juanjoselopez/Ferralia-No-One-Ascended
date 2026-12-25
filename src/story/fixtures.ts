@@ -102,7 +102,7 @@ function addPickup(game: GameScene, def: PickupDef): void {
     game.eco?.celebrate();
     if (def.kind === 'core') {
       game.ui.notice('ui.found', 'item.core');
-      for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, CORE_XP);
+      for (const weapon of state.weapons) gainXp(game, weapon, CORE_XP);
     } else if (def.kind === 'relic' && entry) {
       game.player.frozen = true;
       await game.ui.showRelic(entry.text);

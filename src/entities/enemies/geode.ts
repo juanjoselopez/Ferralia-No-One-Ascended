@@ -185,7 +185,7 @@ export class Listener extends Enemy implements Ear {
     this.heard = undefined;
     this.clock = LISTENER.restMs;
     this.loop('listener/idle');
-    game.noise.emit({ x: this.x, y: this.y - 30, power: LISTENER.power, source: this });
+    game.noise.emit({ x: this.x, y: this.y - 30, power: LISTENER.power, source: this, harsh: true });
     const way = Math.atan2(y - 10 - (this.y - 34), x - this.x);
     for (const turn of [-0.22, 0, 0.22]) game.combat.hazards.spit(this.x + this.facing * 14, this.y - 34, Math.cos(way + turn) * LISTENER.shot, Math.sin(way + turn) * LISTENER.shot, true);
     audio.sfx('horn', panned(game, this.x, this.y));

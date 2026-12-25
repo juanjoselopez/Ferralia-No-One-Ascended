@@ -3,6 +3,7 @@
  * 2: lanza discos que rebotan; un golpe a tiempo se los devuelve.
  * 3: sin cúpula, defiende el árbol con el cuerpo. No se lo vence a golpes: hay que dejar entrar el viento.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -31,6 +32,7 @@ export type Stage = 1 | 2 | 3;
 
 export class Cardo extends Boss {
   readonly title = 'boss.cardo';
+  override element: Element | undefined = 'poison';
   readonly marks = [1 / 3, 2 / 3];
   /** Avisa que empieza otra etapa. La pelea sigue cuando la escena llama a `resume`. */
   onStage?: (stage: Stage) => void;

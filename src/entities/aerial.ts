@@ -23,6 +23,8 @@ export class Aerial {
   private wall = { side: 0, left: 0 };
   /** Planea con el Manto abierto. */
   gliding = false;
+  /** La picada llegó al suelo. */
+  onDiveEnd?: () => void;
   private readonly canopy: Phaser.GameObjects.Image;
   private lock = 0;
   private grace = 0;
@@ -123,6 +125,7 @@ export class Aerial {
     }
     if (rook.grounded) {
       this.diving = false;
+      this.onDiveEnd?.();
       game.fx.puff(rook.x, rook.y - 2);
       game.fx.shake(3, 90);
       return false;

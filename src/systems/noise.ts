@@ -14,6 +14,8 @@ export interface Sound {
   power: number;
   /** Quién lo hizo: nadie se asusta de su propio ruido. */
   source?: unknown;
+  /** Hecho para molestar: a Rook lo aturde. */
+  harsh?: boolean;
 }
 
 /** Algo que oye: un enemigo, un cristal, una piedra floja. */

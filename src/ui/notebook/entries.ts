@@ -1,11 +1,12 @@
 /** Contenido de las páginas con lista. Todo sale de los registros de `data/` y del estado de la partida. */
+import { AILMENTS } from '../../config/ailments';
 import { COLOR } from '../../config/display';
 import { CHIPS, saveSettings, settings, state } from '../../core/state';
 import { ABILITY_TEXT, TOOLS, type ToolGroup } from '../../data/abilities';
 import { COLLECTION } from '../../data/collection';
 import { QUESTS, type QuestDef, type QuestStep } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
-import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
+import { levelOf, MELEE, RANGED, WEAPONS, type WeaponId } from '../../data/skills';
 import { t, type TextKey } from '../../i18n';
 import { input } from '../../systems/input';
 import { questStatus, questStep } from '../../systems/progress';
@@ -28,14 +29,14 @@ export interface Entry {
   pick?: { text: TextKey; run: () => void };
 }
 
-/** Niveles de las dos armas. */
+/** Niveles de las armas que Rook tiene. Elegir una la pone en su mano. */
 export function skillEntries(): Entry[] {
-  return (Object.keys(WEAPONS) as WeaponId[]).flatMap((id): Entry[] => {
+  return state.weapons.flatMap((id): Entry[] => {
     const weapon = WEAPONS[id];
     const xp = state.data.xp[id];
     const level = levelOf(id, xp);
     return [
-      { frame: weapon.frame, title: t(weapon.name), heading: `${t('status.level')} ${level}/${weapon.skills.length + 1}`, body: `${t(weapon.text)}\n\n${t('skills.xp')}: ${xp}`, tint: COLOR.gold },
+      { frame: weapon.frame, title: t(weapon.name), heading: `${t('status.level')} ${level}/${weapon.skills.length + 1}`, body: `${t(weapon.text)}\n\n${t('skills.xp')}: ${xp}`, tint: COLOR.gold, ...(inHand(id) && { marked: 'item/spark/0' }), ...(!inHand(id) && { pick: { text: 'tools.use' as const, run: () => hold(id) } }) },
       ...weapon.skills.map((skill, i): Entry => {
         const known = xp >= skill.xp;
         return {
@@ -47,11 +48,26 @@ export function skillEntries(): Entry[] {
   });
 }
 
+const inHand = (id: WeaponId): boolean => state.melee === id || state.ranged === id;
+
+function hold(id: WeaponId): void {
+  const melee = MELEE.find((item) => item === id);
+  const ranged = RANGED.find((item) => item === id);
+  if (melee) state.data.melee = melee;
+  if (ranged) state.data.ranged = ranged;
+  state.keep();
+}
+
+/** Estados que Rook ya sufrió alguna vez. */
+function ailmentEntries(): Entry[] {
+  return AILMENTS.filter((kind) => state.has(`ail.${kind}`)).map((kind) => ({ frame: `ail/${kind}/0`, title: t(`ail.${kind}`), heading: t('ail.heading'), body: t(`ail.${kind}.text`), tint: COLOR.red }));
+}
+
 const GROUP_TINT: Record<ToolGroup, number> = { move: COLOR.teal, fight: COLOR.gold, eco: 0xc8a0f0 };
 
-/** Todo lo aprendido, por uso: moverse, pelear y lo que hace Eco. */
+/** Todo lo aprendido, por uso: moverse, pelear y lo que hace Eco. Al final, los estados conocidos. */
 export function toolEntries(): Entry[] {
-  return TOOLS.filter(({ ability }) => state.can(ability)).map(({ ability, group, frame, keys }): Entry => {
+  const tools = TOOLS.filter(({ ability }) => state.can(ability)).map(({ ability, group, frame, keys }): Entry => {
     const { name, text } = ABILITY_TEXT[ability];
     const chip = CHIPS.find((item) => item === ability);
     const key = keys?.[input.device];
@@ -66,6 +82,7 @@ export function toolEntries(): Entry[] {
       } } }),
     };
   });
+  return [...tools, ...ailmentEntries()];
 }
 
 export function collectionEntries(): Entry[] {

@@ -2,6 +2,7 @@
  * El Espejista Mayor. Se reparte en reflejos idénticos: solo el verdadero proyecta sombra.
  * Romper un reflejo suelta esquirlas; la Chispa los borra a todos por un momento.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -27,6 +28,7 @@ interface Fake {
 
 export class Mirrormaster extends Boss {
   readonly title = 'boss.master';
+  override element: Element | undefined = 'fire';
   readonly marks = [0.5];
   private fakes: Fake[] = [];
   private readonly shadow: Phaser.GameObjects.Ellipse;

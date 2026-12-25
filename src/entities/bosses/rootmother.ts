@@ -2,6 +2,7 @@
  * La Raíz Madre, una sembradora de los Hacedores. No se mueve de su lugar.
  * Dos capullos la mantienen cerrada; rotos los dos, queda abierta unos segundos.
  */
+import type { Element } from '../../config/ailments';
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { DEPTH, TILE } from '../../config/display';
@@ -28,6 +29,7 @@ interface Pod {
 export class RootMother extends Boss {
   override readonly flammable: boolean = true;
   readonly title = 'boss.mother';
+  override element: Element | undefined = 'poison';
   readonly marks = [0.5];
   onHalf?: () => void;
   private pods: Pod[] = [];

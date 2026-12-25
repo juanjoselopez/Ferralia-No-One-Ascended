@@ -246,6 +246,7 @@ async function mercy(game: GameScene): Promise<void> {
   await game.until(() => {
     const dt = game.game.loop.delta;
     held = lamp.aims(x, y - 14) ? held + dt : Math.max(0, held - dt);
+    lamp.warm(x, y - 14, held / MERCY.ms);
     ring.forEach((shade, i) => {
       const goal = x + (MERCY.ring[i] ?? 60) * (held > 0 ? 2.2 : 0.42);
       shade.x += Phaser.Math.Clamp(goal - shade.x, -1, 1) * (MERCY.creep * dt) / 1000 * (held > 0 ? 3 : 1);

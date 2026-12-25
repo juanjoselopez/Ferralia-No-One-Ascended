@@ -89,7 +89,7 @@ function addFlare(game: GameScene, [column, floor, top, ms, offset]: FlareDef): 
     }
     if (!on) return;
     const rect = { x: x - FLARE.halfPx + 4, y: high + 8, w: FLARE.halfPx * 2 - 8, h: low - high - 8 };
-    game.combat.hazards.strike(rect, x);
+    game.combat.hazards.strike(rect, x, 'fire');
     game.gas.ignite(rect);
   });
 }

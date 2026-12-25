@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import type { Element } from '../config/ailments';
 import { BLAZE, DROWN, FROST, GALE, RISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import type { EnemyKind } from '../core/types';
@@ -45,12 +46,16 @@ export abstract class Enemy extends Actor {
   lastHit?: Hit['kind'];
   lastWeapon?: WeaponId | undefined;
   touchDamage = 1;
+  /** Qué estado puede dejar en Rook lo que hace. */
+  element?: Element | undefined;
   /** Los jefes participan en cinemáticas y no se congelan con ellas. */
   readonly scripted: boolean = false;
   /** La Chispa de Eco le hace efecto. */
   readonly conductive: boolean = true;
   /** Arde fácil: plantas, madera y petróleo. */
   readonly flammable: boolean = false;
+  /** Tan inflamable que basta una chispa. */
+  readonly volatile: boolean = false;
   /** Sabe nadar: el agua no le hace nada. */
   readonly aquatic: boolean = false;
   readonly burning: Burning;

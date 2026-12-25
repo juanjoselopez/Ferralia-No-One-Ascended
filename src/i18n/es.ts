@@ -3,6 +3,7 @@
  * Rook no tiene género: ningún texto puede revelarlo.
  */
 import { absent } from './absent';
+import { arsenal } from './arsenal';
 import { candle } from './candle';
 import { chapter1 } from './chapter1';
 import { dev } from './dev';
@@ -46,6 +47,7 @@ export const es = {
   ...refinery.es,
   ...nightshift.es,
   ...absent.es,
+  ...arsenal.es,
   ...candle.es,
   ...quarry.es,
   ...hush.es,

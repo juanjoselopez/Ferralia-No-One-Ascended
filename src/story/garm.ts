@@ -155,7 +155,7 @@ const dockfire: Story = (game) => {
     miri.face(-1);
     await game.talk('P-11-end');
     state.set('garm.dead');
-    for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(game, weapon, BOSS_XP.major);
+    for (const weapon of state.weapons) gainXp(game, weapon, BOSS_XP.major);
     state.healFully();
     game.locked = false;
     exitGate.open();

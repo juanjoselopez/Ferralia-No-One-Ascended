@@ -101,7 +101,7 @@ export class LooseRock {
     audio.sfx('rubble', panned(game, this.x, image.y));
     game.fx.puff(this.x - 8, image.y + 16, 1);
     game.fx.puff(this.x + 8, image.y + 14, 0.8);
-    game.noise.emit({ x: this.x, y: image.y, power: LOOSE.power, source: this });
+    game.noise.emit({ x: this.x, y: image.y, power: LOOSE.power, source: this, harsh: true });
     game.rubble.forEach((react) => react(this.x, image.y + 20));
   }
 }

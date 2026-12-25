@@ -115,8 +115,20 @@ def pieces():
     c.part([cap(20, 8, 20, 40, 1)], "#7A4A34", shade=0)
     c.part([poly((0, 42), (40, 42), (40, 46), (0, 46))], "#8A5A3C", shade=1)
     out["prop/openwindow"] = c.outline().image()
+    c = Canvas(28, 72)   # Enredadera seca con espinas: arde con la Lanza.
+    rng = np.random.default_rng(12)
+    for tone, count in (("#3A4A2C", 9), ("#5A6A34", 8), ("#7A7A3C", 6)):
+        for _ in range(count):
+            x, y = rng.uniform(5, 23), rng.uniform(4, 60)
+            nx, ny = min(24, max(4, x + rng.uniform(-14, 14))), min(70, y + rng.uniform(8, 22))
+            c.part([cap(x, y, nx, ny, 1.9)], tone, shade=1)
+            c.flat([poly((nx - 2, ny - 3), (nx + 4, ny - 6), (nx + 1, ny + 1))], tone)
+    for x, y in ((8, 16), (19, 28), (11, 42), (20, 54), (6, 62)):
+        c.part([ell(x, y, 3)], "#B8483C", shade=1)
+    out["prop/thicket"] = c.outline().image()
     return out
 
 
 def arsenal_frames() -> dict:
-    return {**trails(), **icons(), **collapse(), **pieces()}
+    pick = simple(26, 26, ([cap(5, 23, 17, 9, 1.4)], WOOD, 1), ([poly((6, 5), (14, 3), (22, 8), (24, 18), (19, 11), (12, 8))], STEEL, 2))
+    return {**trails(), **icons(), **collapse(), **pieces(), "fx/pick/0": pick}

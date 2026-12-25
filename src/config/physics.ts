@@ -52,18 +52,6 @@ export const ROOK = {
   startHp: 5,
 } as const;
 
-/** Golpes de la llave: duración, tramo en que hieren (ms) y daño. `heavy` rompe guardias. */
-export const WRENCH = {
-  first: { ms: 240, from: 45, to: 150, damage: 2, heavy: false },
-  second: { ms: 230, from: 40, to: 150, damage: 2, heavy: false },
-  third: { ms: 400, from: 130, to: 260, damage: 4, heavy: true },
-  up: { ms: 250, from: 45, to: 150, damage: 2, heavy: false },
-  spin: { ms: 300, from: 40, to: 260, damage: 2, heavy: false },
-  thrust: { ms: 260, from: 20, to: 240, damage: 3, heavy: true },
-  rise: { ms: 420, from: 10, to: 340, damage: 4, heavy: true },
-  hammer: { ms: 640, from: 330, to: 420, damage: 9, heavy: true },
-} as const;
-
 /** Calor del Yermo: tiempo en llenarse al sol y en vaciarse a la sombra, aviso y lo que queda tras quemar. */
 export const SUN = { fillMs: 7000, coolMs: 1700, warnAt: 0.7, afterBurn: 0.55, sailSpeed: 44 } as const;
 
@@ -115,8 +103,8 @@ export const ROLL = { speed: 285, crawl: 120, ms: 430, height: 14, edgeMs: 520, 
 /** Alzada: parte del salto normal con que sube. */
 export const RISE = { factor: 0.98, launch: -330, stunMs: 700 } as const;
 
-/** Minas de marea. */
-export const MINES = { max: 3, fuseMs: 2300, radius: 46, damage: 6, sinkSpeed: 95 } as const;
+/** Minas de marea. `pullPx` y `rollSpeed`: en el suelo ruedan hacia el enemigo que tengan cerca. */
+export const MINES = { max: 3, fuseMs: 1500, radius: 60, damage: 9, sinkSpeed: 95, pullPx: 118, rollSpeed: 92, wetFuse: 0.6 } as const;
 
 /** Garfio: alcance, largo de la soga al columpiarse, envión y velocidad al tirar. */
 export const HOOK = {
@@ -196,11 +184,20 @@ export const DIZZY_MS = 1900;
 /** Ritmo de los enemigos: cuánto más rápido corren sus esperas y sus avisos. */
 export const TEMPO = { wait: 1.45, warn: 1.14 } as const;
 
+/**
+ * Cuánto crecen los enemigos con Rook: entre qué tuercas y qué niveles se mide, y lo que suma al máximo en vida y prisa.
+ * `boss` y `foe` son las tuercas a partir de las cuales cada golpe quita una más.
+ */
+export const MENACE = { hearts: [8, 22], levels: [5, 18], hp: 0.6, haste: 0.24, boss: [13, 20], foe: [17] } as const;
+
 /** Lo que tarda en ahogarse quien no sabe nadar, y a qué profundidad deja de pelear (parte de su altura). */
 export const DROWN = { ms: 1500, depth: 0.6, bubbleMs: 240 } as const;
 
 /** Fuego sobre un enemigo: cuánto dura, cada cuánto quita vida y cuánto más duele a lo que arde fácil. */
 export const BLAZE = { ms: 2600, everyMs: 620, damage: 1, fuel: 1.75 } as const;
+
+/** Charco de petróleo encendido: aviso, duración, descanso, rapidez con que corre el fuego y altura de las llamas. */
+export const TARFIRE = { warnMs: 520, ms: 3400, restMs: 3200, speed: 260, gapPx: 15, high: 18, damage: 2, everyMs: 520 } as const;
 
 export const HIT_STOP_MS = 50;
 /** Todo ataque de jefe avisa al menos este tiempo antes. */

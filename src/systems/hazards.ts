@@ -1,6 +1,7 @@
 /** Ataques con vida propia: proyectiles en arco, olas, chorros y fuego. */
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
+import type { Element } from '../config/ailments';
 import { DEPTH, TILE } from '../config/display';
 import { GALE, GRAVITY, NOISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
@@ -18,6 +19,15 @@ export interface Hazard {
   light?: boolean;
 }
 
+/** Qué deja un ataque y cuántas tuercas quita. */
+export interface Source {
+  element?: Element | undefined;
+  might: number;
+}
+
+/** El lugar mismo: fuego, agua o piedras sin dueño. */
+const NOBODY: Source = { might: 1 };
+
 const WAVE_SPEED = 185;
 const JET_MS = 520;
 
@@ -25,6 +35,8 @@ export const around = (x: number, y: number, r: number): Rect => ({ x: x - r, y:
 
 export class Hazards {
   list: Hazard[] = [];
+  /** Quién ataca ahora. Lo pone Combat mientras actúa cada enemigo, y cada proyectil lo recuerda al nacer. */
+  source: Source = NOBODY;
 
   constructor(private readonly game: GameScene) {}
 
@@ -37,10 +49,11 @@ export class Hazards {
   }
 
   /** Golpe directo de un jefe. Devuelve true si alcanzó a Rook. */
-  strike(rect: Rect, fromX: number): boolean {
+  strike(rect: Rect, fromX: number, by: Source | Element = this.source): boolean {
     const { player, miri } = this.game;
+    const { element, might } = typeof by === 'string' ? { element: by, might: 1 } : by;
     if (miri?.mode === 'follow' && overlaps(rect, miri.hitbox())) miri.hurt();
-    return overlaps(rect, player.hitbox()) && player.hurt(1, fromX);
+    return overlaps(rect, player.hitbox()) && player.hurt(might, fromX, true, element);
   }
 
   /** El Viento aparta lo liviano que venga de frente. */
@@ -54,9 +67,9 @@ export class Hazards {
     });
   }
 
-  private splash(x: number, y: number): void {
+  private splash(x: number, y: number, source: Source): void {
     this.game.fx.puff(x, y, 0.7);
-    this.strike(around(x, y, 10), x);
+    this.strike(around(x, y, 10), x, source);
   }
 
   /** Gota pesada que cae en arco. */
@@ -87,6 +100,7 @@ export class Hazards {
   spit(x: number, y: number, vx: number, vy: number, bright = false): void {
     const sprite = this.game.add.sprite(x, y, ATLAS, bright ? 'fx/shot/0' : 'fx/drop/0').setDepth(DEPTH.fx);
     if (bright) sprite.setTint(0xffd070).setScale(1.3).setRotation(Math.atan2(vy, vx));
+    const { source } = this;
     let left = 2600;
     this.list.push({
       sprite,
@@ -95,7 +109,7 @@ export class Hazards {
         left -= dt;
         sprite.x += (vx * dt) / 1000;
         sprite.y += (vy * dt) / 1000;
-        const hit = this.strike(around(sprite.x, sprite.y, 5), sprite.x - vx);
+        const hit = this.strike(around(sprite.x, sprite.y, 5), sprite.x - vx, source);
         if (!hit && left > 0 && !this.game.room.isSolid(sprite.x, sprite.y)) return true;
         this.game.fx.puff(sprite.x, sprite.y, 0.5);
         return false;
@@ -106,11 +120,12 @@ export class Hazards {
   /** Ola que corre por el suelo: se salta. */
   wave(x: number, y: number, direction: 1 | -1): void {
     const sprite = this.game.add.sprite(x, y + 1, ATLAS, 'fx/wave/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setFlipX(direction < 0).play('fx/wave');
+    const { source } = this;
     this.list.push({
       sprite,
       tick: (dt) => {
         sprite.x += (direction * WAVE_SPEED * dt) / 1000;
-        this.strike({ x: sprite.x - 8, y: y - 15, w: 16, h: 15 }, sprite.x - direction * 20);
+        this.strike({ x: sprite.x - 8, y: y - 15, w: 16, h: 15 }, sprite.x - direction * 20, source);
         const { room } = this.game;
         return !room.isSolid(sprite.x + direction * 10, y - 6) && room.isSolid(sprite.x, y + 4);
       },
@@ -126,6 +141,7 @@ export class Hazards {
     this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
     const sprite = this.game.add.sprite(x, floor + 2, ATLAS, 'fx/jet/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setVisible(false).play('fx/jet');
     if (bright) sprite.setTint(0xfff0a0);
+    const { source } = this;
     let time = -delay;
     this.list.push({
       sprite,
@@ -138,13 +154,13 @@ export class Hazards {
           sprite.setVisible(true);
           audio.sfx('splash');
         }
-        this.strike({ x: x - 9, y: floor - 280, w: 18, h: 280 }, x);
+        this.strike({ x: x - 9, y: floor - 280, w: 18, h: 280 }, x, source);
         return time < JET_MS;
       },
     });
   }
 
-  explode(x: number, y: number, radius: number): void {
+  explode(x: number, y: number, radius: number, { might } = this.source): void {
     this.game.gas.ignite(around(x, y, radius), true);
     this.game.gloom?.flash(x, y, radius * 3, 500);
     this.game.fx.boom(x, y, radius / 24);
@@ -152,7 +168,7 @@ export class Hazards {
     audio.sfx('boom');
     this.game.noise.emit({ x, y, power: NOISE.blast });
     const box = around(x, y, radius * 0.75);
-    if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, x);
+    if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(might, x, true, 'fire');
     if (this.game.miri && overlaps(box, this.game.miri.hitbox())) this.game.miri.hurt();
   }
 
@@ -162,6 +178,7 @@ export class Hazards {
     const vx = (tx - x) / seconds;
     let vy = (ty - y) / seconds - (GRAVITY * seconds) / 2;
     let left = seconds;
+    const { source } = this;
     return {
       sprite,
       tick: (dt) => {
@@ -174,8 +191,8 @@ export class Hazards {
         const direct = overlaps(around(sprite.x, sprite.y, 5), this.game.player.hitbox()) && this.game.player.vulnerable;
         if (left > 0 && !direct) return true;
         onLand();
-        if (blast) this.explode(sprite.x, sprite.y - 4, 24);
-        else this.splash(sprite.x, sprite.y);
+        if (blast) this.explode(sprite.x, sprite.y - 4, 24, source);
+        else this.splash(sprite.x, sprite.y, source);
         return false;
       },
     };
@@ -196,6 +213,7 @@ export class Hazards {
 
   /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */
   fireWall(x: number, direction: number, endX: number): void {
+    const { might } = this.source;
     const sprite = this.game.add.sprite(x, this.game.room.floorBelow(x, 200) + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).play('fx/fire');
     const glow = this.game.fx.glow(x, sprite.y - 60, 1.6);
     audio.sfx('boom');
@@ -206,7 +224,7 @@ export class Hazards {
         sprite.x += (direction * 205 * dt) / 1000;
         glow.x = sprite.x;
         const box = { x: sprite.x - 9, y: sprite.y - 136, w: 18, h: 136 };
-        if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(1, sprite.x - direction * 20);
+        if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(might, sprite.x - direction * 20, true, 'fire');
         return direction > 0 ? sprite.x < endX : sprite.x > endX;
       },
     });

@@ -6586,7 +6586,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C6-awoken · ¿En cuál?
 
-*El oído: una sala redonda con cuatro columnas. No hay nadie.*
+*El oído: una sala redonda con tres columnas. No hay nadie.*
 
 **ECO:** (No está en la sala. Está en la pared.)
 
@@ -6734,11 +6734,31 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 > **Nueva habilidad: Martillo sísmico.**
 
-### C6-beam · ¿Qué haces aquí?
+### C6-beam · Adelante tampoco
 
-*El túnel de salida. Cae una viga y Rook la sostiene. Miri entra con dos lámparas.*
+*El túnel de salida. Se cae el techo detrás de Rook, y después el de adelante. Una viga le cae encima y Rook la ataja con los brazos. No queda luz.*
 
-**MIRI:** ¡Rook!
+**ECO:** Detrás ya no hay salida.
+
+**ROOK:** Ya vi. ¿Y adelante?
+
+**ECO:** Adelante tampoco.
+
+**ROOK:** ¿Cuánto aguanta esta viga?
+
+**ECO:** La viga, nada. La está sosteniendo usted.
+
+**ROOK:** Por ese hueco cabes. Vete.
+
+**ECO:** Lo anoto en la lista de cosas que no voy a hacer.
+
+### C6-beam-knock · Tres golpes
+
+*La viga baja otro poco. Del otro lado de las piedras se oyen tres golpes.*
+
+**ECO:** Tres golpes. Eso no es la montaña.
+
+**MIRI:** ¡Rook! ¡¿Estás ahí?!
 
 **ROOK:** ¿Qué haces aquí?
 
@@ -6746,21 +6766,45 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C6-beam-hold · No
 
-*Rook sostiene la viga. Miri podría salir.*
+*Por una rendija entra la luz de una lámpara. Miri está afuera y podría irse.*
 
-**ROOK:** Sal.
+**ROOK:** Vete. Se está cayendo todo.
 
-**MIRI:** No.
+**MIRI:** Ya vi. Por eso vine.
 
 **ROOK:** Miri.
 
-**MIRI:** Estoy pensando. Pensar me sale mejor contigo que sin ti.
+**MIRI:** No. Estoy pensando. Pensar me sale mejor contigo que sin ti.
 
-**MIRI:** Esa viga tiene un gato debajo. Si encuentro la palanca…
+**MIRI:** Veo un gato hidráulico de tu lado. Le falta la palanca. Si encuentro algo que sirva, te lo paso por la rendija.
+
+**ROOK:** ¿Y si no encuentras?
+
+**MIRI:** Entonces me quedo a hacerte compañía.
+
+### C6-beam-wait · Háblame
+
+*Frases sueltas mientras Rook aguanta. La partida no se detiene.*
+
+**MIRI:** ¡Aguanta! ¡Aquí hay una vagoneta rota!
+
+**ECO:** La viga bajó dos dedos.
+
+**MIRI:** ¡Háblame! ¡Di algo!
+
+**ROOK:** Tengo las manos ocupadas.
+
+**MIRI:** ¡Eso cuenta! ¡Sigue!
+
+**ROOK:** …Nunca había venido nadie.
+
+**MIRI:** ¿Qué dijiste?
+
+**ROOK:** Que te apures.
 
 ### C6-beam-end · Los dos
 
-*Miri encuentra la palanca del gato hidráulico.*
+*Miri pasa el eje de una vagoneta por la rendija. El gato sube y las piedras ceden. Rook sale caminando.*
 
 **MIRI:** ¡Ahora! ¡Los dos!
 
@@ -6780,6 +6824,50 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 **MIRI:** En ese pueblo nadie hace ruido hace ocho años.
 
 **ROOK:** Hoy sí.
+
+### C6-run-1 · Por partes
+
+*La montaña cae detrás de ellos. Se habla corriendo.*
+
+**ECO:** La montaña viene detrás.
+
+**MIRI:** ¿Toda?
+
+**ECO:** Por partes.
+
+### C6-run-2 · Por un momento
+
+**MIRI:** ¡Está cerrado!
+
+**ROOK:** Por un momento.
+
+### C6-run-3 · Ni un derrumbe
+
+**MIRI:** ¿Siempre es así contigo?
+
+**ROOK:** Antes de ti no me perseguía nadie.
+
+**MIRI:** ¿Ni un derrumbe?
+
+**ROOK:** Ni un derrumbe.
+
+### C6-run-4 · Más corto
+
+**ECO:** Hay roca dura adelante, roca suelta arriba y el resto de la cantera detrás.
+
+**MIRI:** ¡Dilo más corto!
+
+**ECO:** Roca.
+
+### C6-run-5 · Ya miré
+
+**MIRI:** ¡Luz! ¡Rook, hay luz!
+
+**ROOK:** No mires atrás.
+
+**MIRI:** ¿Por qué?
+
+**ROOK:** Porque yo ya miré.
 
 ### Cierre · La cuenta
 

@@ -1,4 +1,5 @@
 /** Fábrica de enemigos: un tipo nuevo se suma con una línea. */
+import { ELEMENT_OF } from '../../config/ailments';
 import { Absent, Dropper, Queued } from './absent';
 import { Burner, Torch, Walker } from './fiery';
 import { Dangler, EchoBat, Listener } from './geode';
@@ -76,5 +77,6 @@ const FACTORIES: Record<EnemyKind, Factory> = {
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {
   const enemy = FACTORIES[kind](game, x, y);
   enemy.kind = kind;
+  enemy.element = ELEMENT_OF[kind];
   return enemy;
 }

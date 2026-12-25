@@ -1,4 +1,4 @@
-/** Lanza de fuego: se mantiene el golpe hasta que la llave arde, y se suelta. Atraviesa todo en línea. */
+/** Lanza arrojada: con cualquier arma, se mantiene el golpe hasta que arde, y se suelta. Atraviesa todo en línea. */
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
@@ -42,7 +42,7 @@ export class Lance {
     if (!full) return false;
     audio.sfx('missile');
     this.game.fx.shake(4, 110);
-    this.game.combat.lance(rook.x + rook.facing * 34, rook.y - 20, rook.facing);
+    this.game.combat.shots.lance(rook.x + rook.facing * 34, rook.y - 20, rook.facing);
     return true;
   }
 }

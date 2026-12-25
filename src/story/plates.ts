@@ -37,6 +37,7 @@ function addPlate(game: GameScene, { id, x, y, floor, flip = false }: PlateDef):
     }
     const lit = game.lamp.aims(px, py) && Math.hypot(player.x - px, player.y - 20 - py) < READ.nearPx;
     held = Math.max(0, held + (lit ? dt : -dt));
+    if (lit) game.lamp.warm(px, py, held / READ.ms);
     plate.setAlpha(0.35 + Math.min(1, held / READ.ms) * 0.65 + Math.sin(game.time.now / 300) * 0.08);
     if (held < READ.ms || player.frozen) return;
     done = true;

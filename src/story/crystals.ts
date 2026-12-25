@@ -111,6 +111,7 @@ export class Chime {
     this.heat = aimed ? this.heat + dt * (steady ? 1 : CHIME.passing) : Math.max(0, this.heat - dt);
     this.image.setTint(this.heat > 0 && Math.floor(this.heat / 60) % 2 ? 0xd8f8ff : 0xffffff);
     this.image.setFrame(this.shown > 0 ? 'prop/chime/1' : 'prop/chime/0');
+    this.game.lamp.warm(this.x, this.y, this.heat / CHIME.focusMs);
     if (this.heat > CHIME.focusMs) this.ring();
   }
 }
@@ -183,7 +184,7 @@ function addHorns(game: GameScene, a: readonly [number, number], b: readonly [nu
         if (!image?.active) return;
         audio.sfx('horn', panned(game, other.x, other.y));
         game.tweens.add({ targets: image, scale: { from: 1.25, to: 1 }, duration: 260, ease: 'Back.out' });
-        game.noise.emit({ ...other, power: HORN.power, source: ends });
+        game.noise.emit({ ...other, power: HORN.power, source: ends, harsh: true });
       });
     } });
     images[i]?.once('destroy', forget);

@@ -68,7 +68,7 @@ export class QuestTracker {
       audio.sfx('ability');
       this.game.ui.notice('quest.complete', quest.name);
     }
-    for (const weapon of ['wrench', 'gauntlet'] as const) gainXp(this.game, weapon, xp[weapon] ?? 0);
+    for (const weapon of state.weapons) gainXp(this.game, weapon, xp[weapon] ?? xp[WEAPONS[weapon].pair ?? weapon] ?? 0);
     if (ability) {
       state.learn(ability);
       const { name, text, heading } = ABILITY_TEXT[ability];

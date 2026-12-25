@@ -15,6 +15,8 @@ import { input } from './input';
 const carried = { on: false };
 /** Cada cuánto se mira si hay un muro en el camino de la luz, en px. */
 const STEP_PX = 14;
+/** Radio del aro que muestra que la luz está haciendo efecto. */
+const RING_PX = 19;
 
 export class Lamp {
   /** Alguien le tapa el ojo a Eco. */
@@ -27,6 +29,8 @@ export class Lamp {
   private readonly rays: Phaser.GameObjects.Graphics;
   /** Lo que debe reaccionar a un Destello. */
   readonly onBurst: ((x: number, y: number) => void)[] = [];
+  /** Dónde está haciendo efecto la luz en este cuadro, y cuánto lleva. */
+  private readonly warmed: { x: number; y: number; k: number; tint: number }[] = [];
 
   constructor(private readonly game: GameScene) {
     this.rays = game.add.graphics().setDepth(DEPTH.front + 2);
@@ -121,9 +125,25 @@ export class Lamp {
     return true;
   }
 
+  /** Lo llama quien reacciona a la luz: se dibuja un aro que se completa. Sin aro, alumbrar ahí no hace nada. */
+  warm(x: number, y: number, k: number, tint = 0xe8fbff): void {
+    if (k > 0.04) this.warmed.push({ x, y, k: Math.min(1, k), tint });
+  }
+
+  private drawWarmed(): void {
+    const { rays } = this;
+    for (const { x, y, k, tint } of this.warmed) {
+      rays.lineStyle(3, 0x0d0a18, 0.55).strokeCircle(x, y, RING_PX).lineStyle(2, tint, 0.95).beginPath();
+      rays.arc(x, y, RING_PX, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k).strokePath();
+      rays.lineStyle(1, tint, 0.5 * k).strokeCircle(x, y, RING_PX + 5 - 5 * k);
+    }
+    this.warmed.length = 0;
+  }
+
   /** Haz tenue por encima de todo, para que también se note en salas claras. */
   private draw(): void {
     this.rays.clear();
+    this.drawWarmed();
     if (!this.on || this.covered || !this.game.eco) return;
     if (!this.shining && !(this.flickering && Math.floor(this.out / 80) % 3 === 0)) return;
     const { x, y } = this.source;
