@@ -17,7 +17,8 @@ import { Helio, Mirrorer, Moth } from './mirrors';
 import { KeySoldier, Lamprey, NetDrone } from './tide';
 import { BrokenEcho, Sapper, Sentry } from './trench';
 import { Blob, Collector, Crawler, Meter } from './undercity';
-import { Aseptic, Reagent, Sprayer, Twin, Vial, Vine } from './verdin';
+import { Aseptic, Reagent, Vine } from './lab';
+import { Sprayer, Twin, Vial } from './verdin';
 import { Bramble, Pruner, Soot, Spore } from './woods';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;

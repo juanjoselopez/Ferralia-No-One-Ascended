@@ -543,7 +543,7 @@ La Torre         Quinta fila ─ La base ─ Primer descanso ─ Segundo descans
 | Fumigador | Una nube que avanza delante de él | Viento, o pasar por arriba |
 | Maleza | Agarra desde el suelo y aprieta | Fuego |
 | Aséptico | Rayo limpiador, solo a quien está contaminado | Lavarse, o devolvérselo |
-| Reactivo | Se divide si lo golpean con lo que no es | Mirar su color: cada uno pide golpe, disparo o Eco |
+| Reactivo | Se divide si lo golpean con lo que no es | Late entre dos estados: rayado cede a golpes; con círculos, a disparos |
 
 **Subjefe: el Cultivo.** Se acostumbra a lo que se repite: el arma que más lo golpea deja de hacerle daño, y su dibujo flota sobre él. El fuego lo seca por un momento.
 
