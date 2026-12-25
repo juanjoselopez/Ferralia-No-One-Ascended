@@ -14,10 +14,11 @@ function version(): string {
   }
 }
 
-export default defineConfig({
-  define: { __BUILD__: JSON.stringify(version()) },
+// `vite build --mode itch` arma la versión pública, sin las herramientas de notas.
+export default defineConfig(({ mode }) => ({
+  define: { __BUILD__: JSON.stringify(version()), __NOTES__: JSON.stringify(mode !== 'itch') },
   base: './',
   assetsInclude: ['**/*.bin'],
   plugins: [viteSingleFile()],
   build: { assetsInlineLimit: 100_000_000, chunkSizeWarningLimit: 4000 },
-});
+}));

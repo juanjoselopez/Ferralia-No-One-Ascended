@@ -86,6 +86,8 @@ export function pins(game: GameScene): boolean {
       state.set(item.end.flag);
       state.keep();
       await game.ui.titleCard(item.end.title, item.end.caption, 3);
+      // Mientras no exista el capítulo siguiente, la última escena avisa que la historia sigue.
+      if (item === PINS.at(-1)) await game.ui.unfinished();
     }
     game.ui.letterbox(false);
     game.travel({ room: item.back, spawn: 'beacon', by: 'fade' });

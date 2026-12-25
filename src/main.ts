@@ -65,7 +65,7 @@ input.start();
 game.events.on(Phaser.Core.Events.PRE_STEP, () => input.poll());
 for (const gesture of ['keydown', 'pointerdown'] as const) addEventListener(gesture, () => audio.unlock());
 mountTouchControls();
-mountDevMode(game);
+if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
 if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

@@ -133,7 +133,7 @@ export class UiScene extends Phaser.Scene {
       { text: () => t('menu.controls'), select: () => menu.openControls() },
       { text: () => t('menu.options'), select: () => menu.openOptions() },
       { text: () => t('menu.log'), select: () => menu.openLog() },
-      { text: () => t('menu.dev'), select: () => dispatchEvent(new Event(DEV_EVENT)) },
+      ...(__NOTES__ ? [{ text: () => t('menu.dev'), select: () => dispatchEvent(new Event(DEV_EVENT)) }] : []),
       { text: () => t('menu.retry'), select: () => this.retry() },
       { text: () => t('menu.quit'), select: () => this.quit() },
     ]);
@@ -323,6 +323,16 @@ export class UiScene extends Phaser.Scene {
       centered(this, VIEW_W / 2, 154, t('ui.relic'), COLOR.teal),
       centered(this, VIEW_W / 2, 182, wrap(this, t(text), VIEW_W - 260)),
     ]);
+  }
+
+  /** El juego todavía no está completo: se dice al terminar la última misión que hay. */
+  unfinished(): Promise<void> {
+    audio.sfx('glint');
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.7).fillRect(0, 0, VIEW_W, VIEW_H);
+    const body = centered(this, VIEW_W / 2, 160, wrap(this, t('end.concept'), VIEW_W - 200)).setDepth(1);
+    const high = Math.round(body.height);
+    panel(g, 70, 124, VIEW_W - 140, high + 78);
+    return this.showCard([g, centered(this, VIEW_W / 2, 136, t('end.concept.title'), COLOR.gold), body, centered(this, VIEW_W / 2, 160 + high + 14, t(`end.concept.${input.device}`), COLOR.grey)], 1200);
   }
 
   abilityCard(name: TextKey, text: TextKey, heading: TextKey = 'ui.ability'): Promise<void> {

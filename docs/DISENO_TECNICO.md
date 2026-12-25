@@ -467,6 +467,14 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
 
+**Cuándo correr qué.** Durante un capítulo: `node tests/run.mjs --desde=<su primera sala>` y las pruebas de lo que se tocó. La partida completa (`npm test`) se deja para el final del juego, por decisión del autor: tarda más de una hora.
+
+### Dos versiones para entregar
+
+- `npm run build` lleva el modo de notas (F2 y F4). Es la del autor.
+- `npm run build:itch` lo quita (`__NOTES__` en `vite.config.ts`). Es un solo `.html`, que itch.io acepta tal cual. Se probó dentro de un marco como el de itch.io: el teclado responde tras el primer clic y las flechas no mueven la página.
+- Al terminar la última escena construida aparece el aviso de prueba de concepto (`unfinished`, en `src/scenes/ui.ts`). Sigue solo al último renglón de `PINS`: al sumar un capítulo se corre sin tocar nada.
+
 ### Errores que ya pasaron
 
 Cada uno tiene una prueba que falla si vuelve.

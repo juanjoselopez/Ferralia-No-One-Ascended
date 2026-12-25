@@ -9,6 +9,7 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
+    "build:itch": "tsc --noEmit && vite build --mode itch --outDir dist-itch",
     "art": "python3 tools/art/build.py",
     "listen": "vite build -c vite.listen.config.ts",
     "replay": "node tests/replay.mjs",
