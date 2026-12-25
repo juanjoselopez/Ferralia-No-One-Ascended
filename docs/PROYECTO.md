@@ -17,7 +17,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 | | |
 | --- | --- |
-| Última actualización | 2026-12-24 |
+| Última actualización | 2026-12-25 |
 | Etapa | Prólogo y capítulos 1 a 4 jugables de principio a fin, con mundo reexplorable |
 | Próximo paso | Confirmar las decisiones de historia del capítulo 4 y planear el 5 (Refinería Pozo Negro). Revisar las notas de prueba del autor (F2 y F4) |
 | Bloqueos | Ninguno |
@@ -156,7 +156,7 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
-### 2026-12-24 · Capítulo 4 completo: Aserradero Caída Verde
+### 2026-12-25 · Capítulo 4 completo: Aserradero Caída Verde
 
 - **Treinta y nueve salas** en seis zonas: los Tocones, Nudo, el Aserradero, el Bosque con Nombres, los Secaderos y Casa Cardo. Cuatro subjefes, el Barón Cardo con tres fases y una persecución final.
 - **Poderes:** Garfio, Chip de Viento y Disco sierra. **Técnicas:** A la veta y Disparo astilla.
@@ -165,7 +165,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Tres misiones principales y seis secundarias.** Siete secretos nuevos en salas antiguas.
 - **Página de habilidades** con botón propio (H). La barra de botones sale de la pantalla.
 - **Prólogo:** Rook reconoce la mochila de Miri antes de que ella la explique.
-- **Corregido:** un engranaje de los Tejados de Puerto Salvia compartía nombre con uno de Cogsend, y al tomar uno desaparecía el otro. El segundo salto ya no frena a quien viene subiendo más rápido.
+- **Corregido:** un engranaje de los Tejados de Puerto Salvia compartía nombre con uno de Cogsend, y al tomar uno desaparecía el otro. El segundo salto ya no frena a quien viene subiendo más rápido. Vencer con Contragolpe a un enemigo que también tocaba a Miri detenía el juego.
 - **Sin validar por una persona:** dificultad de los jefes, la persecución y cuánto cuesta aprender el Garfio. El bot juega con vida infinita.
 
 ### 2026-12-24 · Brújula de misiones

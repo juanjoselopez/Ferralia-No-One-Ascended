@@ -52,10 +52,10 @@ export const KILN_ROOMS: RoomDef[] = [
   {
     // Las aspas detenidas cierran el paso. El aire caliente sube a quien planea.
     ...KILN, id: 'k_fans', name: 'room.k_fans', width: 46, height: 66, map: [33.5, 2, 1.5, 4],
-    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [26, 45, 10, 2], [41, 45, 4, 2], [26, 47, 1, 9], [1, 31, 7, 2], [12, 31, 8, 2], [20, 22, 1, 5], [24, 20, 21, 2], [30, 12, 16, 2]],
+    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [26, 45, 10, 2], [41, 45, 4, 2], [26, 47, 1, 9], [1, 31, 7, 2], [12, 31, 8, 2], [20, 22, 1, 5], [26, 20, 19, 2], [30, 12, 16, 2]],
     platforms: [[1, 17, 5]],
     turbines: [{ id: 'fans.low', x: 14, y: 54, gate: [26, 60] }, { id: 'fans.high', x: 13, y: 26, gate: [20, 31] }],
-    drafts: [[38, 60, 42], [10, 49, 29], [24, 31, 17]],
+    drafts: [[38, 60, 42], [10, 49, 29], [23, 31, 17]],
     props: [...row('kiln', 60, 38), ...row('rack', 45, 30), ...row('rack', 31, 5), ...row('oillamp', 48.9, 34), ...row('oillamp', 34.9, 8), ...row('oillamp', 23.9, 38)],
     enemies: [['soot', 34, 38], ['pruner', 12, 20], ['soot', 38, 15]],
     pickups: [{ kind: 'gear', id: 'gear.fans', x: 3, y: 17 }],
