@@ -94,7 +94,9 @@ export const TOWN_ROOMS: RoomDef[] = [
     solids: [
       [0, 22, 14, 8], [11, 8, 3, 10], [17, 20, 10, 10], [30, 18, 8, 12], [42, 21, 9, 9], [55, 18, 10, 12], [69, 16, 9, 14], [82, 19, 14, 11],
     ],
-    platforms: [[38, 16, 4]],
+    // Los cables de los Tejados: se vuelve con el Garfio.
+    rings: [[73, 8], [66, 6]],
+    platforms: [[38, 16, 4], [57, 4, 5]],
     props: [
       { frame: 'prop/crate', x: 24, y: 20 }, { frame: 'prop/barrel', x: 36, y: 18 },
       { frame: 'prop/crate', x: 49, y: 21 }, { frame: 'prop/pole', x: 57, y: 18 }, { frame: 'prop/pole', x: 76, y: 16 },
@@ -104,7 +106,7 @@ export const TOWN_ROOMS: RoomDef[] = [
     enemies: [['bat', 24, 14], ['bat', 36, 12], ['bat', 47, 14], ['bat', 61, 11], ['bat', 74, 10]],
     hints: [{ x: 22, range: 8, text: 'hint.shoot' }],
     exits: [{ rect: [0, 0, 1, 22], to: 'plaza', spawn: 'right' }, { rect: [95, 0, 1, 19], to: 'alley', spawn: 'left' }],
-    pickups: [{ kind: 'gear', id: 'gear.roofs', x: 12.5, y: 8 }],
+    pickups: [{ kind: 'gear', id: 'gear.roofs', x: 12.5, y: 8 }, { kind: 'core', id: 'core.cables', x: 58.5, y: 4 }],
     spawns: { left: [2.5, 22], right: [93, 19] },
   },
 ];

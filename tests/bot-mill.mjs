@@ -47,8 +47,9 @@ export function installMill() {
         press('jump', false);
         // Se empuja a favor del vaivén: así gana altura.
         walk(Math.abs(vx) > 12 ? Math.sign(vx) : way);
-        const high = player.y - toY < 118;
-        const ripe = off > 26 && vx * way > 70 && vy < -40 && (high || follow.hung > 240);
+        // Soltarse y saltar otra vez da siete baldosas más, con un poco de margen.
+        const high = player.y - toY < 104;
+        const ripe = off > 26 && (vx * way > 70 || off > 44) && vy < -40 && (high || follow.hung > 300);
         if (ripe || follow.hung > 420) {
           press('jump', true);
           follow.ring++;
@@ -150,6 +151,20 @@ export function installMill() {
       }
       const past = player.x > tray.x + 20 && away;
       glide(it, past ? goal[0] * T : tray.x, past ? goal[1] * T : tray.y);
+    },
+
+    /** Dos saltos y el Manto abierto hasta pisar [columna, fila]. */
+    vuela(it) {
+      const { player, follow, walk, press, next, dx, up, frame } = it;
+      if (landed(it, 60) && follow.aloft) return ((follow.aloft = false), next());
+      walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);
+      if (player.grounded) {
+        // Toma carrera hasta el borde.
+        follow.aloft = true;
+        return press('jump', !ahead(it, Math.sign(dx), 12) && frame % 6 !== 0);
+      }
+      if (!player.airJumpUsed) return press('jump', player.body.velocity.y < -30 || frame % 4 < 2);
+      press('jump', Math.abs(dx) > 20 || up < 0);
     },
 
     /** Pisa un platillo; basta con tocarlo para seguir. */

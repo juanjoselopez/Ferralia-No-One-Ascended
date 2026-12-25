@@ -111,6 +111,38 @@ def tall_windows(color):
     return c.px
 
 
+def logs_wall(windows=((96, 130), (300, 130), (504, 130))):
+    """Pared de troncos con ventanas al bosque."""
+    c = Canvas(BW, BH)
+    c.flat([poly((0, 0), (BW, 0), (BW, BH), (0, BH))], "#7A5238")
+    for k, y in enumerate(range(0, BH, 20)):
+        c.flat([poly((0, y), (BW, y), (BW, y + 3), (0, y + 3))], "#4E3226")
+        c.flat([poly((0, y + 4), (BW, y + 4), (BW, y + 7), (0, y + 7))], "#946848")
+        c.flat([ell(60 + (k * 173) % BW, y + 13, 6, 3), ell(400 + (k * 97) % 200, y + 13, 5, 2)], "#5E3E2C")
+    for x, y in windows:
+        c.flat([poly((x - 8, y - 8), (x + 72, y - 8), (x + 72, y + 80), (x - 8, y + 80))], "#3A241E")
+        c.flat([poly((x - 5, y - 5), (x + 69, y - 5), (x + 69, y + 77), (x - 5, y + 77))], "#B08658")
+    for x, y in windows:
+        c.px[int(y):int(y + 72), int(x):int(x + 64)] = 0
+    bars = Canvas(BW, BH)
+    for x, y in windows:
+        bars.flat([poly((x + 30, y), (x + 34, y), (x + 34, y + 72), (x + 30, y + 72)), poly((x, y + 34), (x + 64, y + 34), (x + 64, y + 38), (x, y + 38))], "#B08658")
+    hit = bars.px[..., 3] > 0
+    c.px[hit] = bars.px[hit]
+    return c.px
+
+
+def herbs(color, leaf):
+    """Vigas del techo con ramos colgados a secar."""
+    c = Canvas(BW, BH)
+    c.flat([poly((0, 96), (BW, 96), (BW, 108), (0, 108))], color)
+    for k in range(9):
+        x = 40 + k * 71
+        c.flat([cap(x, 108, x, 122, 1.4)], color)
+        c.flat([cap(x, 122, x + dx, 140 + abs(dx) * -0.4, 2.6) for dx in (-9, -4, 0, 4, 9)], leaf[k % len(leaf)])
+    return c.px
+
+
 def wood_backdrops() -> dict:
     dusk = sky(["#6A7488", "#8E8E94", "#B4A898", "#D0BE9C", "#E4D2A6", "#EEE0B8"])
     disc(dusk, 470, 120, 20, "#FFF8E0", "#F4E4BC")
@@ -130,6 +162,7 @@ def wood_backdrops() -> dict:
         "stumpsfree/far": haze(stumps(121, "#8A8478", 262, 26, 7), "#C8B898", 250), "stumpsfree/near": stumps(123, "#5E6A40", 306, 12),
         "mill/sky": inside, "mill/far": haze(skyline(125, "#4A342C", 236, "pipes"), "#6A4C3A", 200), "mill/near": girders("#2E2020"),
         "woods/sky": green, "woods/far": haze(forest(127, "#3E7A58", 13, 13, "#4A8A5A"), "#8CC86C", 210), "woods/near": forest(129, "#24503E", 7, 22, "#2C5E44", 330),
+        "cabin/sky": green, "cabin/far": logs_wall(), "cabin/near": herbs("#3A241E", ("#5A7A42", "#8A7AA8", "#9A8A4A")),
         "kiln/sky": ember, "kiln/far": ovens("#3A2228", "#C8602E"), "kiln/near": blades("#22161E"),
         "manor/sky": salon, "manor/far": panels("#5E2E30", "#7A4038", "#C89A50"), "manor/near": tall_windows("#3A1A24"),
     }

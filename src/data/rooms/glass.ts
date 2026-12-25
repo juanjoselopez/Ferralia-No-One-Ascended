@@ -32,9 +32,11 @@ export const GLASS_ROOMS: RoomDef[] = [
   },
   {
     ...SUNNY, id: 'g_flats', name: 'room.g_flats', width: 112, height: 23, map: [35.5, 3, 4.5, 1],
-    solids: [[0, 19, 112, 4], [88, 16, 9, 3], [54, 9, 10, 2], [56, 11, 6, 3]],
+    solids: [[0, 19, 112, 4], [88, 16, 9, 3], [54, 9, 10, 2], [56, 11, 6, 3], [57, 4, 7, 1], [63, 5, 1, 4]],
+    drafts: [[51, 19, 6]],
+    turbines: [{ id: 'flats.fan', x: 54.6, y: 5.4, gate: [57, 9] }],
     carve: [[72, 19, 5, 4], [36, 19, 6, 4], [88, 18, 7, 1]],
-    pickups: [{ kind: 'gear', id: 'gear.flats', x: 93.6, y: 19 }],
+    pickups: [{ kind: 'gear', id: 'gear.flats', x: 93.6, y: 19 }, { kind: 'core', id: 'core.flats', x: 60.6, y: 9 }],
     hints: [{ x: 86.5, range: 2, text: 'hint.roll', until: 'gully.dead' }],
     spikes: [[72, 22, 5], [36, 22, 6]],
     awnings: [[100, 14, 6], [79, 14, 5], [25, 14, 6], [6, 14, 5]],

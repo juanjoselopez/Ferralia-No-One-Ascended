@@ -59,8 +59,12 @@ const inside: Story = (game) => {
   void (async () => {
     const miri = game.miri ?? game.addMiri(11, 19);
     miri.mode = 'stay';
-    await game.wait(700);
+    // Rook se aparta: el marco de la puerta es de ella.
+    player.body.reset(12.4 * TILE, 19 * TILE);
+    player.face(-1);
     ui.letterbox(true);
+    await miri.runTo(9.8 * TILE);
+    await game.wait(500);
     miri.face(-1);
     await ui.talk('C4-cabin');
     state.set('C4-cabin');
@@ -93,8 +97,6 @@ const grave: Story = (game) => {
     miri?.face(1);
     miri?.anims.play('miri/scared', true);
     await game.wait(1200);
-    player.frozen = false;
-    player.frozen = true;
     player.body.reset(28.6 * TILE, 19 * TILE);
     player.face(1);
     player.pose('rook/kneel');

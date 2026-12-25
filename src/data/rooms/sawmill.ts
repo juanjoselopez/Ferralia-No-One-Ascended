@@ -34,9 +34,9 @@ export const MILL_ROOMS: RoomDef[] = [
   {
     // Subir a una plataforma hace subir a la otra.
     ...MILL, id: 'm_weights', name: 'room.m_weights', width: 46, height: 64, map: [32.5, 2, 1.5, 3],
-    solids: [[0, 58, 46, 6], [0, 0, 1, 54], [45, 12, 1, 52], [45, 0, 1, 8], [0, 0, 46, 2], [27, 45, 18, 2], [1, 33, 17, 2], [27, 22, 18, 2], [1, 18, 6, 1], [31, 12, 15, 2]],
+    solids: [[0, 58, 46, 6], [0, 0, 1, 54], [45, 12, 1, 52], [45, 0, 1, 8], [0, 0, 46, 2], [27, 45, 18, 2], [1, 33, 17, 2], [27, 22, 18, 2], [31, 12, 15, 2]],
     weights: [{ a: [9, 51], b: [20, 51], travel: 6 }, { a: [36, 39], b: [23, 39], travel: 6 }, { a: [10, 27], b: [21, 27], travel: 6 }],
-    platforms: [[22, 16, 5]],
+    platforms: [[22, 16, 5], [1, 18, 6]],
     blades: [{ path: [[4, 43], [24, 43]], speed: 110 }, { path: [[20, 31], [42, 31]], speed: 120 }],
     props: [...row('logpile', 58, 34), ...row('sawbench', 45, 40), ...row('rack', 33, 6), ...row('crate', 22, 42), ...row('oillamp', 48.9, 30), ...row('oillamp', 25.9, 30), ...row('oillamp', 36.9, 14)],
     enemies: [['feller', 36, 45], ['logworm', 8, 33], ['feller', 36, 22]],

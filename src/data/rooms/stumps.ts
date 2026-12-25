@@ -44,13 +44,13 @@ export const STUMP_ROOMS: RoomDef[] = [
   {
     // El primer tronco cae a la vista, del otro lado de un tocón que lo detiene.
     ...FIELD, id: 'l_stumps', name: 'room.l_stumps', width: 112, height: 26, map: [4, 6, 4, 1],
-    solids: [[0, 22, 112, 4], [0, 0, 1, 18], [111, 0, 1, 10], stump(28, 22), stump(56, 22), [38, 13, 8, 2], [90, 14, 22, 12], [20, 8, 4, 1]],
-    platforms: [[82, 18, 4]],
+    solids: [[0, 22, 112, 4], [0, 0, 1, 18], [111, 0, 1, 10], stump(28, 22), stump(56, 22), [38, 13, 8, 2], [90, 14, 22, 12]],
+    platforms: [[82, 18, 4], [20, 9, 4]],
     logs: [{ x: 106, y: 8, direction: -1, ms: 4600 }],
     rings: [[31, 6]],
     props: [...bark(22, 28, 56), ...row('ribbon/0', 22, 15), ...row('stump/0', 22, 22, 50, 74), ...row('stump/1', 22, 8, 68), ...row('stump/1', 14, 100), ...row('logpile', 14, 107), ...back('stump/2', 22, 40, 84), ...row('ribbon/0', 22, 79)],
     enemies: [['saw', 41, 13], ['logworm', 66, 22], ['feller', 97, 14]],
-    pickups: [{ kind: 'gear', id: 'gear.stumps', x: 22, y: 8 }, { kind: 'item', id: 'seed.1', x: 59, y: 19 }],
+    pickups: [{ kind: 'gear', id: 'gear.stumps', x: 22, y: 9 }, { kind: 'item', id: 'seed.1', x: 59, y: 19 }],
     hints: [{ x: 62, range: 6, text: 'hint.logs' }, { x: 44, range: 5, text: 'hint.saw' }],
     exits: [{ rect: [0, 18, 1, 4], to: 'l_landing', spawn: 'right' }, { rect: [111, 10, 1, 4], to: 'l_slope', spawn: 'bottom' }],
     spawns: { left: [3, 22], right: [108.5, 14] },
@@ -98,7 +98,8 @@ export const STUMP_ROOMS: RoomDef[] = [
   },
   {
     ...FIELD, id: 'l_camp', name: 'room.l_camp', width: 92, height: 23, map: [17.5, 4, 3, 1],
-    solids: [[0, 19, 92, 4], [0, 0, 1, 15], [91, 0, 1, 15], [42, 11, 7, 1]],
+    solids: [[0, 19, 92, 4], [0, 0, 1, 15], [91, 0, 1, 15]],
+    platforms: [[42, 11, 7]],
     props: [...row('hut/1', 19, 12), ...row('hut/0', 19, 32), ...row('mailbag', 19, 27.5, 37.6), ...row('clothesline', 14.5, 22), ...row('sawbench', 19, 52), ...row('axestump', 19, 60), ...row('logpile', 19, 74), ...row('cookpot', 19, 44), ...row('stump/0', 19, 82), ...row('leaves', 19, 66)],
     enemies: [['saw', 45, 11]],
     pickups: [{ kind: 'item', id: 'seed.2', x: 46, y: 11 }],
@@ -133,11 +134,11 @@ export const KNOT_ROOMS: RoomDef[] = [
   {
     // Casas colgadas del borde del tocón. Con el Garfio se llega hasta el bosque.
     ...TOWN, id: 'n_homes', name: 'room.n_homes', width: 48, height: 54, map: [23, 2, 1.5, 2],
-    solids: [[0, 50, 48, 4], [0, 0, 1, 50], [47, 12, 1, 42], [47, 0, 1, 8], [2, 41, 14, 1], [30, 37, 16, 1], [2, 30, 12, 1], [32, 12, 16, 1], [16, 21, 6, 1]],
-    platforms: [[20, 45, 5], [20, 34, 5]],
-    rings: [[24, 25], [31, 18], [26, 9]],
+    solids: [[0, 50, 48, 4], [0, 0, 1, 50], [47, 12, 1, 42], [47, 0, 1, 8], [2, 41, 14, 1], [30, 37, 16, 1], [2, 30, 12, 1], [32, 12, 16, 1]],
+    platforms: [[20, 45, 5], [20, 34, 5], [16, 21, 6]],
+    rings: [[23, 25], [31, 18], [26, 9]],
     props: [...row('hut/2', 41, 8), ...row('hut/0', 37, 38), ...row('hut/1', 30, 7), ...row('ladder', 50, 9), ...row('clothesline', 32, 22), ...row('oillamp', 39.9, 33), ...row('oillamp', 32.9, 4), ...row('barrel', 50, 30), ...row('ribbon/1', 12, 44), ...row('sign', 12, 36)],
-    pickups: [{ kind: 'item', id: 'seed.3', x: 12, y: 30 }, { kind: 'gear', id: 'gear.homes', x: 19, y: 21 }],
+    pickups: [{ kind: 'item', id: 'seed.3', x: 12, y: 30 }, { kind: 'gear', id: 'gear.lofts', x: 19, y: 21 }],
     exits: [{ rect: [8, 47, 2, 3], to: 'n_square', spawn: 'homes', door: true, by: 'down' }, { rect: [47, 8, 1, 4], to: 'b_edge', spawn: 'homes', requires: 'hackett.dead' }],
     spawns: { bottom: [9, 50], top: [44.5, 12] },
   },
