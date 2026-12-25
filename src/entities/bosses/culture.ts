@@ -191,7 +191,7 @@ export class Culture extends Boss {
     this.badge.setVisible(Boolean(weapon));
     if (!weapon) return audio.sfx('dissolve');
     this.badge.setFrame(WEAPONS[weapon].frame).setAlpha(0.85);
-    this.game.tweens.add({ targets: this.badge, scale: { from: 2, to: 1 }, duration: 300, ease: 'Back.out' });
+    this.game.tweens.add({ targets: this.badge, scale: { from: 3, to: 1.6 }, duration: 300, ease: 'Back.out' });
     audio.sfx('form');
   }
 

@@ -30,6 +30,8 @@ export class Hud {
   private boss: BossView | null = null;
   /** La barra blanca que baja con retraso muestra cuánto quitó el último golpe. */
   private bossTrail = 0;
+  /** La sala es muy clara: los rótulos sueltos van en oscuro. */
+  private pale = false;
   private forced?: { text: TextKey; left: number };
   private current = '';
 
@@ -67,12 +69,16 @@ export class Hud {
   }
 
   roomName(def: RoomDef): void {
-    const text = centered(this.scene, VIEW_W / 2, 124, t(def.name), COLOR.cream).setDepth(12).setAlpha(0).setDropShadow(1, 2, COLOR.ink, 1);
+    // Sobre las paredes blancas de Programa Calma, la letra va oscura.
+    this.pale = def.theme === 'calm';
+    const text = centered(this.scene, VIEW_W / 2, 124, t(def.name), this.pale ? COLOR.ink : COLOR.cream).setDepth(12).setAlpha(0);
+    if (!this.pale) text.setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 350, hold: 1500, yoyo: true, onComplete: () => text.destroy() });
   }
 
   toast(key: TextKey, extra = ''): void {
-    const text = centered(this.scene, VIEW_W / 2, 90, t(key) + extra, COLOR.teal).setDepth(12).setDropShadow(1, 2, COLOR.ink, 1);
+    const text = centered(this.scene, VIEW_W / 2, 90, t(key) + extra, this.pale ? COLOR.ink : COLOR.teal).setDepth(12);
+    if (!this.pale) text.setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, y: 78, alpha: 0, duration: 700, delay: 1000, onComplete: () => text.destroy() });
   }
 
@@ -169,6 +175,9 @@ export class Hud {
     const ratio = this.boss.hp / this.boss.maxHp;
     this.bossTrail = Math.max(ratio, this.bossTrail - dt / 1400);
     if (ratio > this.bossTrail) this.bossTrail = ratio;
+    // El nombre lleva su propia sombra: en salas claras, la letra crema se perdía.
+    const wide = this.bossName?.width ?? 0;
+    if (wide && this.bossName?.visible) this.bars.fillStyle(COLOR.ink, 0.62).fillRect(x + (BOSS_W - wide) / 2 - 7, 16, wide + 14, 18);
     this.bars.fillStyle(COLOR.ink).fillRect(x - 2, 34, BOSS_W + 4, 10);
     this.bars.fillStyle(0x4a2434).fillRect(x, 36, BOSS_W, 6);
     this.bars.fillStyle(0xffe8c8).fillRect(x, 36, Math.round(BOSS_W * this.bossTrail), 6);

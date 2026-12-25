@@ -1,6 +1,6 @@
 # Capítulo 7. Química Verdín
 
-> **Estado: plan, a la espera del autor.** Nada de esto está construido. Las decisiones que cambian la historia están en la [sección 13](#13-decisiones-por-confirmar). Los diálogos son una muestra del tono, no los definitivos.
+> **Estado: construido y jugable.** Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí muestran la intención. Lo que decidió el autor está en la [sección 13](#13-decisiones).
 
 **Revela la trama del capítulo.**
 
@@ -17,7 +17,7 @@ Rook y Miri siguen unos frascos sin etiqueta hasta la fábrica que hace la enfer
 | **Muestra Nueve** | Nunca tuvo uno, y lo quiere |
 | **Lucanne** | Firmó cuatro informes con su nombre completo. Nadie contestó |
 | **Miri** | Se lo escribió en el brazo, por si se le olvidaba |
-| **Rook** | Descubre cuál es el nombre que le puso Miri con las manos |
+| **Rook** | Descubre que Miri le puso un nombre con las manos. Todavía no sabe cuál |
 
 **La diferencia con lo anterior.** En la Cantera pesaba hacer ruido. Aquí pesa lo que se acumula: nada mata de golpe, todo se suma de a poco. Es también la primera fábrica que hace algo que de verdad hace falta.
 
@@ -114,9 +114,9 @@ Entrega el **Sello ácido** y dice dónde está el antídoto: en el piso que Luc
 > **REMEDIOS:** Va a salir la mitad.
 > **FANGO:** Y con el nombre puesto.
 
-**Cierre.** En Promedio, el timbre suena y alguien contesta «tres». Después alguien contesta «once». Lía tose y pregunta cuatro cosas seguidas. Miri explica la seña de Rook: es «ruido» y «casa».
+**Cierre.** En Promedio, el timbre suena y alguien contesta «tres». Después alguien contesta «once». Lía tose y pregunta cuatro cosas seguidas.
 
-> **MIRI:** Es lo que oigo cuando llegas. Se cae algo, y ya sé que eres tú.
+**La seña de Rook, a medias.** Rook pregunta qué significa la que Miri hizo once veces. Antes puede hablar con Timo, que le cuenta que son dos señas juntas: algo que se cae, y una de las de techo. Rook junta las dos y pregunta si es «gotera». Miri dice que sí. No es mentira del todo, y tampoco es verdad: Eco avisa que las manos dijeron otra cosa, y no dice cuál. Con esas piezas ya se puede adivinar; nadie lo confirma. **Se revela completa en el capítulo 11.**
 
 **Última imagen.** Varro tiene el sexto alfiler entre los dedos y no sabe dónde ponerlo.
 
@@ -144,7 +144,7 @@ Entrega el **Sello ácido** y dice dónde está el antídoto: en el piso que Luc
 | Jefe | Quién es | Cómo se pelea | Qué deja |
 | --- | --- | --- | --- |
 | **El Cultivo** *(Invernaderos)* | Un moho al que le dieron de comer durante años | Crece con el último ataque que recibió, y ese deja de hacerle daño. Hay que cambiar de arma. El fuego lo seca por un momento | Paso a la Sala de mezclas |
-| **Dr. Fango** *(Sala de mezclas)* | Supervisor. Sapo | Lanza frascos de tres colores al suelo: lo que cae queda y se mezcla. En la segunda mitad inunda la sala; se pelea sobre la espuma que Rook arme con sus propios frascos | **Sello ácido** |
+| **Dr. Fango** *(Sala de mezclas)* | Supervisor. Sapo | Lanza frascos de tres colores al suelo: lo que cae queda y se mezcla. En la segunda mitad inunda la sala; se pelea sobre bloques de espuma, y sus frascos verdes los deshacen | **Sello ácido** |
 | **Muestra Nueve** *(Programa Calma)* | Un gel con la forma de Rook | Usa el arma que Rook tenga en la mano. Con la lanza, alcanza lejos; con la sierra, cubre el suelo. Cambiar de arma también lo cambia a él, y tarda un segundo: ahí se le pega | Paso a la Torre |
 | **Lucanne** *(jefa, 3 fases)* | Química jefa. Serpiente | Abajo | **Guardia reflectora** |
 
@@ -233,12 +233,13 @@ Todos con el ritmo nuevo, más rápido, que pidió el autor.
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 8: dos puntos de vida, no cuatro. Rook ya llega a 25 y la pelea perdía tensión |
-| Núcleos Hacedores | 5. Sirven a las cuatro armas |
+| Engranajes Corazón | 8: dos puntos de vida, no cuatro. Cinco en Verdín y tres bajo el agua del capítulo 1 |
+| Núcleos Hacedores | 8. Seis en Verdín y dos detrás de los espejos del Yermo |
 | Reliquias | 3 |
-| Informes de Lucanne | 4 |
+| Acuses de recibo de Lucanne | 4 |
+| Batas de los voluntarios | 6 |
 
-**Se abre al volver.** Con el Sello ácido, el fondo del Canal negro, el Colector y las Tuberías del capítulo 1: tres cámaras que se ven desde el principio del juego. Con la Guardia, dos espejos rotos del Yermo de Vidrio que nadie podía completar.
+**Se abre al volver.** Con el Sello ácido, el fondo de la Encrucijada, el Túnel de hilos y las Tuberías del capítulo 1: tres cámaras que se ven desde el principio del juego. *El Canal negro no podía ser: lo limpió el río en el capítulo 3.* Con la Guardia, dos espejos rotos del Yermo de Vidrio que nadie podía completar.
 
 ## 12. Misiones y plan de construcción
 
@@ -262,14 +263,26 @@ Todos con el ritmo nuevo, más rápido, que pidió el autor.
 | 5. La Torre, Lucanne y la etiqueta | Se siente raro no bajar la palanca |
 | 6. Regreso, secundarias, inglés, pruebas y documentos | Prólogo a capítulo 7 sin errores |
 
-## 13. Decisiones por confirmar
+## 13. Decisiones
 
-Son propuestas de Claude. Las tres primeras cambian la historia:
+Las tres primeras las decidió el autor; el resto lo aprobó «tal cual»:
 
-1. **Verdín no se destruye: cambia.** Sería la única de las ocho. Prepara el final, donde romper ya no alcanza. *Alternativa:* se apaga como las otras, y un hospital se queda sin remedios.
-2. **Miri se toma la muestra.** Lo decide ella y deja instrucciones, pero la mitad del capítulo se juega sin su humor. *Alternativa:* la toma por accidente, o se la toma Rook y se altera el control.
-3. **La seña de Rook se revela aquí:** «ruido» y «casa». *Alternativa:* guardarla para la radio del capítulo 11.
+1. **Verdín no se destruye: cambia.** Es la única de las ocho. Prepara el final, donde romper ya no alcanza.
+2. **Miri se toma la muestra.** Lo decide ella y deja instrucciones.
+3. **La seña de Rook, a medias aquí y completa en el 11.** Es «ruido» y «casa». En el capítulo 7 solo hay indicios y medias verdades.
 4. **El jarabe de Lía viene de Verdín** y lo compraba Barnaby sin saberlo.
 5. **Los Hacedores pusieron un calmante en el agua.** Es la pista más incómoda hasta ahora. Eco la suaviza con su primera mentira.
 6. **Fango no es malo ni bueno:** está anestesiado. Al despertar se queda a reparar.
 7. **Menos engranajes** desde este capítulo.
+
+## 14. Cómo quedó
+
+| Pregunta de cada etapa | Quién la contesta |
+| --- | --- |
+| El «cinco» da risa la primera vez y pena la segunda | El autor, jugando |
+| Un acertijo de líquidos se resuelve sin leer nada | El autor, jugando |
+| Se siente raro no bajar la palanca | El autor, jugando |
+| Se puede terminar de principio a fin | `tests/run.mjs`, con vida infinita |
+| Cada secreto pide su poder | `tests/heights.mjs` |
+
+Tres ajustes salieron de probarlo: las burbujas aguantan 4,4 segundos en vez de 3, porque con 3 no se llegaba a la cornisa; un golpe dado a un enemigo no cierra la llave que está al lado; y Miri se va de la sala antes de que el líquido suba.

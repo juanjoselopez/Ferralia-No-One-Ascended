@@ -56,6 +56,9 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Reliquia 3 | Archivo de turnos | Explorar |
 | Reliquia 1 | Pozo seco | Saltar |
 | Reliquia 2 | Tuberías mayores, boyas altas | Golpe en picada |
+| Engranaje | Encrucijada, bajo el agua | Sello ácido *(capítulo 7)* |
+| Engranaje | Túnel de hilos, bajo el agua | Sello ácido *(capítulo 7)* |
+| Engranaje | Tuberías mayores, bajo el agua | Sello ácido *(capítulo 7)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -500,12 +503,67 @@ La Veta          El oído ─ La Veta ─ Cintas ─ Filones ─ Cuatro cables �
 
 ### 5.6 Química Verdín
 
-- **Se ve y se siente:** laboratorio e invernadero enfermo. Colores que no deberían existir.
-- **Peligro y acertijo:** tres líquidos que se mezclan: uno quema, uno hace flotar y uno endurece.
-- **Enemigos:** Frasco (cambia de ataque según su color), Mutante doble (hay que vencer ambas mitades a la vez), Fumigador (nube que avanza), Muestra 9 (copia la última arma usada).
-- **Jefes:** el Cultivo *(bestia)* · Dr. Fango *(supervisor)* · Lucanne *(gerente)*.
-- **Sello ácido:** permite tocar el agua contaminada. **Guardia reflectora:** devuelve proyectiles a tiempo.
-- **Abre atrás:** el fondo del Canal negro, del Colector y de las Tuberías.
+*Jugable. Capítulo 7.* La historia de cada jefe y las decisiones están en [CAPITULO_7.md](CAPITULO_7.md).
+
+```text
+La Linde         Muelle de Puerto Salvia (carro) ─ El camino del carro ─ El lago rosado (└ La caseta del fondo) ─ Pasto celeste ─ El alambrado
+Promedio         El alambrado ─ Promedio (└ La enfermería) ─ Los tendederos
+Invernaderos     Los tendederos ─ Nave uno ─ Nave dos ─ Nave tres ─ La copa ─ Bandejas ─ El Cultivo
+Sala de mezclas  El Cultivo ─ Tres tuberías ─ Burbujas ─ Las llaves (└ El depósito) ─ Goteras ─ Laboratorio central
+Programa Calma   Laboratorio central ─ Sala de embarque ─ Mostrador ─ La fila ─ Ventanal nueve ─ Quinta fila
+La Torre         Quinta fila ─ La base ─ Primer descanso ─ Segundo descanso ─ Tercer descanso ─ Lo alto ─ La palanca
+```
+
+**La regla: lo que se acumula.** Nada mata de golpe. Un roce de ácido no hace nada; tres seguidos envenenan. El agua limpia de una ducha lo quita todo.
+
+**Los tres líquidos.** Salen de llaves que se abren a golpes, y también de los Frascos, de las goteras y del Dr. Fango. Se mezclan sin importar quién los haya tirado. Se declaran con `brews`, `spouts` y `puddles`; las reglas viven en `src/systems/spills.ts` y `src/story/brew.ts`.
+
+| Líquido | Solo | Con verde | Con azul |
+| --- | --- | --- | --- |
+| **Verde** *(burbujas en el dibujo)* | Envenena, y se come el óxido y la espuma vieja | — | — |
+| **Azul** *(rayas)* | Suelta burbujas que suben y aguantan a Rook | Nube que avanza y envenena a cualquiera | — |
+| **Blanco** *(puntos)* | Se endurece: queda un escalón | Se anulan | Balsa que sube y baja |
+
+**La Linde.** Un prado precioso donde no conviene tocar nada. Las flores siguen a Rook con la mirada. En el lago, las hojas se hunden al segundo paso (`brittle`).
+
+**Promedio** *(refugio).* Casas iguales, batas iguales, respuestas iguales. Tras el cierre del capítulo, cada quien contesta otra cosa.
+
+**Los Invernaderos.** Maleza que se quema, espuma vieja que vuelan las minas (`foams`) y una nave donde se sube en burbuja.
+
+**La Sala de mezclas.** Acertijos de líquidos. La tercera llave vacía la pileta, así que equivocarse no cuesta nada.
+
+**Programa Calma.** La estación Hacedora más amable, y la que peor espina da. El aire rosado (`calms`) frena a Rook y le borra los estados.
+
+**La Torre.** Se sube alrededor de una columna de vidrio. En el Tercer descanso el líquido sube detrás (`src/systems/tide.ts`): a quien alcanza, lo quema y lo empuja hacia arriba.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Frasco | Al romperse derrama su color | Elegir dónde romperlo |
+| Mutante doble | Dos mitades. Si cae una, la otra la levanta | Vencer a las dos casi a la vez |
+| Fumigador | Una nube que avanza delante de él | Viento, o pasar por arriba |
+| Maleza | Agarra desde el suelo y aprieta | Fuego |
+| Aséptico | Rayo limpiador, solo a quien está contaminado | Lavarse, o devolvérselo |
+| Reactivo | Se divide si lo golpean con lo que no es | Mirar su color: cada uno pide golpe, disparo o Eco |
+
+**Subjefe: el Cultivo.** Se acostumbra a lo que se repite: el arma que más lo golpea deja de hacerle daño, y su dibujo flota sobre él. El fuego lo seca por un momento.
+
+**Subjefe: Dr. Fango.** Lo que tira al suelo se queda y se mezcla. En la segunda mitad inunda la sala. Cuando prueba su propia muestra baja la guardia. **Da el Sello ácido.**
+
+**Subjefe: Muestra Nueve.** Pelea con las armas que Rook tenga en la mano. Al cambiarlas se deshace un segundo, y ahí se le pega.
+
+**Jefa: Lucanne, tres fases.** 1: veneno en arco, coletazos y embestidas. 2: se enrosca en la columna y mezcla; la espuma sirve de escalón y los golpes con ácido le abren las escamas. 3: la Torre se llena y la pelea sube con ella. **Da la Guardia reflectora.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(5)* | El lago rosado, Nave tres, La copa, Burbujas, Goteras |
+| Núcleos *(6)* | Fondo del lago, El alambrado, Nave uno, Las llaves, La fila, Segundo descanso |
+| Reliquias | La caseta del fondo, Quinta fila, Segundo descanso |
+| Batas *(6)* | Pasto celeste, Los tendederos, Nave dos, Bandejas, Goteras, Mostrador |
+| Acuses de recibo *(4, después del cierre)* | Sala de embarque, Mostrador, La fila, Quinta fila |
+
+**Abre atrás.** Con el Sello ácido, tres cámaras bajo el agua sucia del capítulo 1, que se ven desde el primer día: Encrucijada, Túnel de hilos y Tuberías. Con la Guardia, dos espejos rotos del Yermo: Sala de relevo y Sala de control. Son tres engranajes y dos núcleos.
+
+**Después.** Es la única fábrica que no cae. Se cierran dos de sus tres tuberías y queda la del remedio, ahora con etiqueta. La llevan Fango y Remedios.
 
 ### 5.7 Central Jaula de Tormentas
 

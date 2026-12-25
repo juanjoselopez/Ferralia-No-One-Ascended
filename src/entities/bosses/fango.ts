@@ -13,11 +13,11 @@ import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
 const HP = 158;
-const WALK = { speed: 78, ms: 1000, keepPx: 130 } as const;
-const THROW = { warnMs: 460, everyMs: 330 } as const;
+const WALK = { speed: 92, ms: 700, keepPx: 130 } as const;
+const THROW = { warnMs: 380, everyMs: 270 } as const;
 const SIP = { ms: 1500, bonus: 1.6, everyTurns: 4, rushMs: 5200 } as const;
 const HOP = { x: 190, y: -330 } as const;
-const STOMP = { warnMs: 420 } as const;
+const STOMP = { warnMs: 340 } as const;
 /** Filas que sube el líquido y lo que tarda; dónde flotan los bloques de espuma y cuánto tarda en volver uno deshecho. */
 const FLOOD = { high: 30, ms: 2600, floats: [9, 20, 31], floatPx: 46, backMs: 5200 } as const;
 /** Qué tira, en orden. Las parejas que se mezclan caen seguidas. */

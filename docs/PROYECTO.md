@@ -12,6 +12,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 4, construido: [CAPITULO_4.md](CAPITULO_4.md)
 - Plan del capítulo 5, construido: [CAPITULO_5.md](CAPITULO_5.md)
 - Plan del capítulo 6, construido: [CAPITULO_6.md](CAPITULO_6.md)
+- Plan del capítulo 7, construido: [CAPITULO_7.md](CAPITULO_7.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -20,8 +21,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-25 |
-| Etapa | Prólogo y capítulos 1 a 6 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Construir el capítulo 7 (Química Verdín), con el plan ya aprobado. Confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 7 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Recibir las notas del autor sobre el capítulo 7 y planear el 8 (Central Jaula de Tormentas). Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -136,7 +137,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2d: capítulo 4 (Aserradero Caída Verde). *Falta la opinión del autor.*
 - [x] Meta 2e: capítulo 5 (Refinería Pozo Negro). *Falta la opinión del autor.*
 - [x] Meta 2f: capítulo 6 (Cantera Veta Hueca). *Falta la opinión del autor.*
-- [ ] Meta 3: los tres complejos que quedan, uno por capítulo.
+- [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
+- [ ] Meta 3: los dos complejos que quedan, uno por capítulo.
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
@@ -145,9 +147,9 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
 - [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco.
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
-- [ ] Los capítulos 7 a 9 traen personajes de especies que ya usa otro (Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
+- [ ] Los capítulos 8 y 9 traen personajes de especies que ya usa otro (Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
 - [ ] Hasta dónde llega Inés: en el capítulo 6 contó para salvar, y ya no saca a nadie de una lista.
-- [ ] La vida de Rook: con todos los engranajes se llega a 25 puntos en el capítulo 6. Decidir si los próximos capítulos traen menos.
+- [ ] La vida de Rook: desde el capítulo 7 cada uno trae ocho engranajes en vez de dieciséis. Con todos se llega a 27 puntos.
 - [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
@@ -204,6 +206,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
 - **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
 - **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
+
+### 2026-12-25 · Capítulo 7 completo: Química Verdín
+
+- **Treinta y una salas** en seis zonas: La Linde, Promedio, los Invernaderos, la Sala de mezclas, Programa Calma y la Torre. Tres subjefes y Lucanne, que se pelea en tres fases.
+- **Tres líquidos que se mezclan.** Ácido, burbujas y espuma: los tira cualquiera y reaccionan entre sí. Se resuelve probando, y equivocarse no cuesta nada.
+- **Poderes:** Sello ácido y Guardia reflectora. **Técnicas:** Mala dosis, Horno, Réplica, Etiqueta y Salpicadura.
+- **Dos misiones principales y seis secundarias.** Cinco secretos nuevos en salas de los capítulos 1 y 2.
+- **La seña de Rook queda a medias,** como pidió el autor: indicios y una media verdad. Se completa en el capítulo 11.
+- **Seis temas nuevos,** cada zona con el suyo. El de Promedio toca casi siempre la misma nota.
+- **Menos vida que antes:** ocho engranajes, no dieciséis.
+- **Sin validar por una persona:** si los acertijos se entienden sin leer, la dificultad de los jefes, la música y si las escenas emocionan. El jugador automático usa vida infinita.
 
 ### 2026-12-25 · Capítulo 6 completo: Cantera Veta Hueca
 

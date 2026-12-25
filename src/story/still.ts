@@ -76,13 +76,23 @@ const top: Story = (game) => {
   if (state.has('lucanne.dead')) return audio.music('still');
   void (async () => {
     const boss = addBoss(game, new Lucanne(game, 28 * TILE, FLOOR * TILE));
-    if (state.has('C7-lucanne-three')) boss.skip();
+    if (state.has('C7-lucanne-three')) {
+      boss.skip();
+      game.miri?.destroy();
+      delete game.miri;
+    }
     boss.onCut = (next) => void (async () => {
       const talk = next === 2 ? 'C7-lucanne-two' : 'C7-lucanne-three';
       if (game.once(talk)) {
         game.combat.hazards.clear();
         await game.talk(talk);
         state.keep();
+      }
+      // Antes de que suba el líquido, Miri ya va por la escalera.
+      if (next === 3 && game.miri) {
+        const { miri } = game;
+        delete game.miri;
+        game.tweens.add({ targets: miri, alpha: 0, duration: 300, onComplete: () => miri.destroy() });
       }
       game.ui.hint(next === 2 ? 'hint.lucanne2' : 'hint.lucanne3', 9000);
       boss.resume();

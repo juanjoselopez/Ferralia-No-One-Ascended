@@ -42,6 +42,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | Resonancia | Foco sobre un cristal |
 | Cargas sísmicas | Abajo + C, sostener, en el suelo |
 | Martillo sísmico | Abajo + X en el suelo |
+| Guardia reflectora | X justo cuando llega un disparo |
 | Cambiar de chip | Abajo + V |
 | Hablar o usar | Enter o E |
 | Ver todas las habilidades | H |

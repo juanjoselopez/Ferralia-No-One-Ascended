@@ -189,6 +189,19 @@ Tras engancharse o rebotar en un hongo se recuperan el segundo salto y el Impuls
 
 **Técnicas.** *Golpe sordo* (llave): tras un rato en silencio, el primer golpe pega el doble y no suena. *Doble eco* (guantelete): el Disparo cargado se repite, más débil, donde cayó.
 
+### Movimientos del capítulo 7
+
+| Movimiento | Botones | Para explorar | Para pelear |
+| --- | --- | --- | --- |
+| Sello ácido | Siempre activo | Se camina por el fondo del agua contaminada | Tras tocar ácido, los golpes envenenan durante seis segundos |
+| Guardia reflectora | X justo cuando llega un disparo | Devuelve el rayo de los espejos rotos | El proyectil vuelve con más fuerza |
+
+**Técnicas.** *Mala dosis* (llave): el tercer golpe suma un roce de veneno. *Horno* (lanza): un enemigo quemado y envenenado estalla. *Réplica* (martillo): el temblor se repite. *Etiqueta* (guantelete): el primer disparo marca y los siguientes buscan. *Salpicadura* (sierra): el disco lleva consigo el líquido que cruza.
+
+### Líquidos, burbujas y nubes
+
+Todo lo que cae al suelo pasa por `src/systems/spills.ts`, sin importar quién lo haya tirado: dos líquidos que se tocan se mezclan. Lo que sale de una mezcla (burbuja, escalón, balsa o nube) es un `Product` de `src/systems/mixture.ts`: dura un rato y se va solo. Los enemigos también se envenenan (`src/entities/venom.ts`), salvo los `acidproof`. Los números están en `src/config/liquids.ts`.
+
 ### El ruido
 
 Todo lo que suena pasa por `src/systems/noise.ts`: quién lo hizo, dónde y hasta dónde llega. Lo que tiene oídos (piedras, cristales, topos, bocinas, puertas) se anota ahí y decide qué hacer. En las salas con `quiet` se dibuja un círculo con el alcance exacto: **ninguna regla depende de oír el juego.** Los números están en `NOISE`, en `src/config/physics.ts`.
@@ -449,7 +462,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 6; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas o Martillo, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 7; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello o Guardia, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.

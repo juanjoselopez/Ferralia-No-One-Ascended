@@ -89,6 +89,16 @@ const QUARRY = ['C6-01', 'C6-02', 'C6-03', 'C6-03-fall', 'C6-gate', 'C6-04', 'he
 await resume({ ...chapter6, checkpoint: { room: 'u_camp', spawn: 'beacon' }, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end'] });
 check('quien cerró tras la campana ve el final del capítulo 6', await until('ch6.done', 150));
 
+const chapter7 = { ...chapter6, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end', 'C6-count', 'C6-count-2', 'C6-count-3', 'C6-12', 'C6-12-2', 'C6-13', 'C6-pin', 'ch6.done'] };
+await resume({ ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' } });
+check('en la Linterna empieza el capítulo 7', await until('C7-01'));
+
+const LABELS = ['C7-01', 'C7-02', 'C7-03', 'C7-04', 'C7-05', 'C7-06', 'culture.dead', 'fango.dead', 'nine.dead', 'C7-08', 'C7-09', 'lucanne.dead', 'C7-10'];
+await resume({ ...chapter7, checkpoint: { room: 'pr_square', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS] });
+check('quien cerró tras la palanca ve despertar a Promedio', await until('C7-11', 90));
+await resume({ ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS, 'C7-11'] });
+check('y en la Linterna, el final del capítulo 7', await until('ch7.done', 150));
+
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);
 process.exit(failures.length || g.errors.length ? 1 : 0);

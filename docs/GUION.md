@@ -7371,43 +7371,1031 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ---
 
-## Capítulos 7 a 9. Tres fuegos
+## Capítulo 7. Química Verdín
 
-*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Una fábrica que hace la enfermedad y el jarabe, un pueblo que contesta «cinco», y Miri, que se toma un frasco a propósito para poder entrar.*
 
-### Complejo 6 · Química Verdín
+### Parte 1 · Promedio
 
-**C3-6A · Dr. Fango, sapo**
+*Una fábrica que hace la enfermedad y el jarabe. Nada mata de golpe: todo se acumula.*
 
-**FANGO:** La dosis hace el veneno. Yo solo calculo la dosis.
+### C7-01 · Puede ser
 
-**ROOK:** ¿Para quién?
+*La Linterna, de tarde. Lía está sentada con las manos sobre las rodillas. No tose. Tampoco se mueve.*
 
-**FANGO:** Para barrios enteros. En promedio.
+**ROOK:** Lía. ¿Existen las estrellas?
 
-> **Nueva habilidad: Sello ácido.**
+**LÍA:** Puede ser.
 
-**C3-6B · Química jefa Lucanne, serpiente**
+**ROOK:** ¿Y de qué están hechas?
 
-**LUCANNE:** Envié cuatro informes a Aldric Vantorre. Cuatro. Nunca respondió.
+**LÍA:** De algo.
 
-**ROOK:** ¿Por dónde los enviaste?
+**MIRI:** …Esa niña nunca en su vida ha dicho «puede ser».
 
-**LUCANNE:** Por la oficina del Senescal, como todo.
+**BARNABY:** Dejó de toser hace una semana. Le compré un jarabe.
 
-*Al caer:*
+**ROOK:** ¿Qué jarabe?
 
-**LUCANNE:** Las baterías van a la Central. Y si ves al Senescal… pregúntale por mis informes.
+**BARNABY:** Uno que trae un carro. No tiene etiqueta. El que lo vende tampoco habla mucho.
 
-> **Guardia reflectora.** Pista: *Central Jaula de Tormentas.*
+**ECO:** Es el mismo frasco que llenaban con lo que salía de la Veta.
 
-**C3-6C · La verdad a medias**
+**BARNABY:** Compré seis.
 
-**MIRI:** Entonces mi padre no los leyó.
+**MIRI:** No le des más.
 
-**ROOK:** Alguien se aseguró de eso.
+**BARNABY:** Preguntaba cuarenta cosas por día. Me quejaba, ¿sabes?
+
+**ROOK:** ¿Por dónde pasa el carro?
+
+**BARNABY:** Por el muelle de Puerto Salvia, de noche. Va y viene con las luces apagadas.
+
+### C7-02 · El pasto es celeste
+
+*La Linde. Un lago rosado, pasto celeste, flores del tamaño de una mesa que giran para mirar.*
+
+**MIRI:** Es precioso.
+
+**ECO:** Le recomiendo no tocar nada precioso.
+
+**ROOK:** ¿Qué es eso que brilla en los charcos?
+
+**ECO:** Un poco de todo. Un roce no hace nada. Dos, tampoco.
+
+**ROOK:** ¿Y tres?
+
+**ECO:** Tres ya es una costumbre.
+
+### C7-wash · Agua limpia
+
+*Una ducha de obra, sola en medio del campo. El caño dice «VERDÍN LÍNEA 2».*
+
+**MIRI:** Una ducha en medio de la nada.
+
+**ECO:** Para que los que trabajan aquí puedan volver a casa.
+
+**ROOK:** Alguien pensó en eso.
+
+**MIRI:** Y después hizo todo lo demás.
+
+### C7-stump · Todavía lee mal
+
+*Una flor enorme gira hasta quedar frente a Rook.*
+
+**MIRI:** Nos está mirando.
+
+**ROOK:** Es una flor.
+
+**MIRI:** Es una flor que nos está mirando.
+
+### C7-03 · Cinco
+
+*Promedio. Casas iguales, batas tendidas, todo del mismo gris verdoso. Suena un timbre y la gente sale a la puerta.*
+
+**REMEDIOS:** Buenas tardes. ¿Cómo se sienten hoy, del uno al diez?
+
+**VOLUNTARIA:** Cinco.
+
+**NICO:** Cinco.
+
+**VOLUNTARIO 88:** Cinco.
+
+**REMEDIOS:** Gracias. Pueden entrar.
+
+**ROOK:** ¿Todos cinco?
+
+**REMEDIOS:** Todos los días, desde que abrimos. ¿Y usted?
+
+**ROOK:** Depende.
+
+**REMEDIOS:** No tengo dónde anotar «depende».
+
+### C7-04 · La muestra del día
+
+*La enfermería. Remedios, alpaca de cofia, habla bajo y mira la puerta.*
+
+**REMEDIOS:** Entran por voluntarios. No hay otra puerta.
+
+**ROOK:** ¿Y qué hay que hacer?
+
+**REMEDIOS:** Tomarse la muestra. Adentro revisan los ojos: si están despiertos, no pasan.
+
+**ROOK:** Entonces no. Buscamos otra manera.
+
+**MIRI:** Ya está.
+
+**ROOK:** …¿Ya está qué?
+
+**MIRI:** Sabe a menta.
+
+**ROOK:** Miri.
+
+**MIRI:** Tomé la mitad, y dejé instrucciones. Mira.
+
+*Se levanta la manga. En el brazo, con tinta: «Me llamo Miri. Odio que me digan cálmate. Rook es de confianza».*
+
+**ROOK:** ¿Cuándo escribiste eso?
+
+**MIRI:** Anoche. Sabía que ibas a decir que no.
+
+> *«La próxima, avísame antes.»*
+>
+> **MIRI:** La próxima te aviso durante.
+
+> *«Si se te borra, te lo leo yo.»* — vínculo +5
+>
+> **MIRI:** …Con voz normal, eh. Nada de voz triste.
+
+**REMEDIOS:** Tarda un par de horas en subir. Que no se siente. Los que se sientan se quedan.
+
+**MIRI:** Yo entro por la puerta y tú por los vidrios. Te aviso por la radio qué se abre.
+
+### C7-05 · Por los vidrios
+
+*El primer invernadero. Vidrio empañado, plantas que se comieron el pasillo.*
+
+**MIRI:** Estoy adentro. Me dieron una bata y un número. Soy la doscientos seis.
+
+**ROOK:** ¿Cómo te sientes?
+
+**MIRI:** Con ganas de discutir. Vamos bien.
+
+**ECO:** Esa maleza no estaba en los planos.
+
+**ROOK:** Se ve seca.
+
+**ECO:** Lo está. No le voy a decir qué hacer con eso. Usted ya tiene cara de saberlo.
+
+### C7-radio-1 · Muy razonable
+
+*Por la radio. Miri habla un poco más despacio.*
+
+**MIRI:** Rook. Te abrí la nave tres. La señora de la puerta fue muy amable.
+
+**ROOK:** ¿Amable?
+
+**MIRI:** Me explicó que hay un horario. Es bastante razonable.
+
+**ROOK:** Miri, tú odias los horarios.
+
+**MIRI:** …Es cierto. Gracias. Lo voy a anotar.
+
+### C7-culture · Tiene hambre
+
+*La nave del fondo. En una bandeja del tamaño de una casa crece algo redondo y verde, que respira.*
+
+**ROOK:** ¿Eso es una planta?
+
+**ECO:** Es un cultivo. Hongos, sobre todo. Aquí le tiraban lo que salía mal.
+
+**ROOK:** ¿Cuántos años?
+
+**ECO:** Los suficientes para que le guste.
+
+### C7-culture-half · Se acostumbra
+
+*El Cultivo cambia de color.*
+
+**ECO:** Se acostumbró a esa arma.
+
+**ROOK:** ¿Se acostumbra a que le peguen?
+
+**ECO:** A todo lo que se repite. Pruebe con otra cosa.
+
+### C7-culture-end · Que descanse
+
+*El Cultivo se encoge hasta quedar del tamaño de un gato, y se duerme.*
+
+**ROOK:** Se durmió.
+
+**ECO:** Es la primera vez en años que nadie le da de comer.
+
+**ROOK:** Déjalo dormir.
+
+### C7-06 · Tres tuberías
+
+*La Sala de mezclas. Tuberías de vidrio con tres líquidos: uno verde, uno azul y uno blanco. No hay ningún cartel.*
+
+**ROOK:** No dice qué es cada cosa.
+
+**ECO:** Aquí nada lo dice.
+
+**ROOK:** ¿Y cómo saben cuál abrir?
+
+**ECO:** Prueban.
+
+### C7-radio-2 · Cinco
+
+*Por la radio.*
+
+**ROOK:** Miri. ¿Cómo estás?
+
+**MIRI:** …
+
+**MIRI:** Cinco.
+
+**ROOK:** Miri. ¿Qué dice tu brazo?
+
+**MIRI:** Tengo puesta una manga. Es muy cómoda.
+
+**ROOK:** Súbetela.
+
+**MIRI:** Después. Ahora toca sentarse.
+
+*Se corta la radio.*
+
+**ECO:** Dijo que no la dejáramos sentarse.
+
+**ROOK:** Ya sé lo que dijo.
+
+### C7-fango · En promedio
+
+*El laboratorio central. Dr. Fango, un sapo de delantal, prueba una cucharada de cada frasco y anota.*
+
+**FANGO:** Adelante, pase. ¿Cómo se siente, del uno al diez?
+
+**ROOK:** ¿Dónde está la chica que entró hoy?
+
+**FANGO:** ¿Cuál de todas? Hoy entraron cuatro.
+
+**ROOK:** Una lince. Discute.
+
+**FANGO:** Entonces todavía no llegó abajo. Abajo no discute nadie.
+
+**ROOK:** Hay gente enferma por ese jarabe.
+
+**FANGO:** No puede ser. Yo pruebo todo antes de mandarlo. Llevo once años sin sentir nada malo.
+
+**ROOK:** ¿Y algo bueno?
+
+**FANGO:** …
+
+**FANGO:** No está en el formulario.
+
+### C7-fango-half · Una inundación
+
+*Fango abre las tres llaves a la vez.*
+
+**FANGO:** No se asuste. Es solo una mezcla.
+
+**ECO:** El verde sube. El blanco, si se lo damos, flota.
+
+### C7-fango-end · Ciento seis
+
+*Fango se sienta en el suelo. Se le está pasando el efecto.*
+
+**FANGO:** Me tiemblan las manos.
+
+**ROOK:** Se te está pasando.
+
+**FANGO:** En promedio, nadie se muere. Lo escribí yo. Es una frase muy prolija.
+
+**ROOK:** ¿Y sin promedio?
+
+**FANGO:** …
+
+**FANGO:** Ciento seis.
+
+**FANGO:** Me los sabía. Todos los nombres. Me los sabía todo este tiempo, y no me molestaba.
+
+**FANGO:** Ahora me molesta. Qué horror. Ahora me molesta muchísimo.
+
+**ROOK:** Hay un antídoto.
+
+**FANGO:** Abajo, en la estación. La doctora Lucanne no deja que nadie lo toque. Llévese esto: con esto encima, el verde no le hace nada.
+
+**FANGO:** Y si la encuentra… pregúntele el nombre. No el número.
+
+### Parte 2 · Programa Calma
+
+*Debajo de Verdín hay un edificio Hacedor blanco y limpio, con música suave y sillas en fila. Todo sigue funcionando.*
+
+### C7-07 · Por favor, tome asiento
+
+*La estación. Luz blanca, plantas falsas y filas de sillas que se pierden de vista.*
+
+**VOZ GRABADA:** Bienvenidos. Por favor, tomen asiento. La espera es parte del viaje.
+
+**ROOK:** ¿Espera de qué?
+
+**ECO:** Es una sala de embarque.
+
+**ROOK:** ¿Aquí era? ¿Desde aquí subieron?
+
+**ECO:** Desde aquí esperaron.
+
+### C7-aseptic · Solo a los sucios
+
+*Una máquina blanca pasa al lado de Rook sin mirarlo. Más allá, otra dispara contra una rata embarrada.*
+
+**ROOK:** Ni me miró.
+
+**ECO:** Limpian. Y en usted no hay nada que limpiar, por ahora.
+
+**ROOK:** ¿Y si me ensucio?
+
+**ECO:** Conviene no averiguarlo de a tres.
+
+### C7-memory-1 · Se agregó al agua
+
+*Grabación, junto a un bebedero.*
+
+**VOZ GRABADA:** Desde hoy se agrega al agua. En dos días bajaron las peleas en la fila.
+
+**VOZ GRABADA:** La gente está mucho mejor. Ya no preguntan a qué hora salen.
+
+### C7-memory-2 · Nadie corrió
+
+*Grabación, entre las sillas.*
+
+**VOZ GRABADA:** Hacía falta que nadie corriera. Eso nos pidieron.
+
+**VOZ GRABADA:** Nadie corrió.
+
+### C7-memory-3 · Yo también tomé
+
+*Grabación, en la oficina de turno.*
+
+**VOZ GRABADA:** Yo estaba en contra. Lo tengo anotado.
+
+**VOZ GRABADA:** Hoy tomé yo también. Leo la nota y es mi letra, pero no me acuerdo por qué.
+
+### C7-doubt · Eso digo yo
+
+*Frente al mostrador de embarque, vacío.*
+
+**ROOK:** Eco. ¿Para qué hay que calmar a alguien que se va al cielo?
+
+**ECO:** …
+
+**ECO:** Para que no empujen en la fila.
+
+**ROOK:** ¿Eso dice el registro?
+
+**ECO:** No. Eso digo yo.
+
+**ROOK:** ¿Y qué dice el registro?
+
+**ECO:** Que faltaban asientos.
+
+### C7-nine · Eso no es un número
+
+*Algo transparente se levanta del piso y va tomando forma: orejas, bufanda, un arma. Es igual a Rook, pero se ve lo que hay detrás.*
+
+**NUEVE:** Buenas tardes. ¿Cómo se siente hoy, del uno al diez?
+
+**ROOK:** Con ganas de romper algo.
+
+**NUEVE:** …Eso no es un número.
+
+**NUEVE:** Me gusta.
+
+**ECO:** Muestra nueve. La copia de lo último que tocó.
+
+**NUEVE:** La última persona dijo «cinco». Todas dijeron «cinco». Tú eres mi primer… lo que sea eso.
+
+### C7-nine-half · ¿Esto es mío?
+
+*Nueve cambia de arma un instante después que Rook.*
+
+**NUEVE:** ¿Esto es mío o tuyo?
+
+**ROOK:** Mío.
+
+**NUEVE:** ¿Y esto que me pasa, de querer ganar?
+
+**ROOK:** Ese es tuyo.
+
+### C7-nine-end · Nadie me había preguntado
+
+*Nueve pierde la forma, y vuelve a armarse más chico.*
+
+**NUEVE:** Me dolió. Nadie me dijo que dolía. Me dijeron «cinco».
+
+**ROOK:** ¿Qué quieres hacer?
+
+**NUEVE:** …Nadie me había preguntado eso.
+
+**NUEVE:** ¿Puedo pensarlo?
+
+**ROOK:** Todo lo que quieras.
+
+**NUEVE:** La que hace una seña con las manos está al fondo. Quinta fila. Yo le guardé la silla.
+
+### C7-08 · La mano la hace sola
+
+*Una sala enorme con sillas en fila. Miri está en la quinta, de bata, con las manos sobre las rodillas. Rook se sienta al lado.*
+
+**ROOK:** Miri.
+
+**MIRI:** Buenas tardes.
+
+**ROOK:** Soy yo.
+
+**MIRI:** Mucho gusto. Ese lugar está ocupado, pero puede sentarse hasta que llegue la persona.
+
+**ROOK:** ¿Qué persona?
+
+**MIRI:** No sé. Le estoy guardando el lugar.
+
+**ROOK:** …
+
+*Rook le levanta la manga. La tinta se borró casi toda. Queda una palabra: «Rook».*
+
+**ROOK:** «Me llamo Miri. Odio que me digan cálmate. Rook es de confianza.»
+
+**MIRI:** Ahí no dice eso.
+
+**ROOK:** Decía.
+
+### C7-08-sign · Dos partes
+
+*Las manos de Miri se mueven solas. Hacen una seña, dos partes, y vuelven a las rodillas.*
+
+**ROOK:** ¿Qué significa eso?
+
+**MIRI:** No sé. Las manos la hacen cuando te miro.
+
+**ECO:** Es la que hizo once veces, aquella noche.
+
+**ROOK:** Ven. No te voy a decir que te calmes.
+
+**MIRI:** …Qué alivio.
+
+### C7-09 · Tarda en subir
+
+*La base de la Torre. Rook le da el antídoto a Miri. No pasa nada.*
+
+**ROOK:** ¿Y?
+
+**MIRI:** Sabe a menta.
+
+**ECO:** Tarda. El otro tuvo horas de ventaja.
+
+**ROOK:** Entonces subimos.
+
+**MIRI:** ¿Hay ascensor?
+
+**ROOK:** No.
+
+**MIRI:** Voy a dejar constancia de eso.
+
+**ROOK:** …¿Eso fue un chiste?
+
+**MIRI:** No sé. ¿Los hago?
+
+### C7-climb-1 · Algo volvió
+
+*Primer descanso. Se habla subiendo.*
+
+**MIRI:** Hace frío en las orejas.
+
+**ROOK:** ¿Y eso es bueno?
+
+**MIRI:** Hace un rato no me había dado cuenta de que tenía.
+
+### C7-climb-2 · El de la chatarra
+
+*Segundo descanso.*
+
+**MIRI:** Tú juntas cosas rotas.
+
+**ROOK:** Chatarra.
+
+**MIRI:** Chatarra. Me suena.
+
+### C7-climb-3 · Sarcasmo
+
+*Tercer descanso.*
+
+**ECO:** Quedan seis pisos.
+
+**MIRI:** Qué bien. Me tenía preocupada que fueran cinco.
+
+**ROOK:** Miri.
+
+**MIRI:** ¿Qué?
+
+**ROOK:** Nada. Sigue.
+
+### C7-lucanne · Quien calla
+
+*Lo alto de la Torre. Lucanne, una serpiente enroscada en la columna, corrige una hoja sin levantar la vista.*
+
+**LUCANNE:** Diecisiete minutos tarde para la ronda. ¿Número?
+
+**ROOK:** No tengo.
+
+**LUCANNE:** Todos tienen.
+
+**MIRI:** Yo tenía uno. Lo devolví.
+
+**LUCANNE:** Encontré la receta abajo, en la estación. Escribí que era peligrosa. Cuatro informes, con mi nombre completo: Lucanne Aída Serrat.
+
+**LUCANNE:** ¿Saben lo que se siente que no le contesten?
+
+**ROOK:** Que hay que preguntar otra vez.
+
+**LUCANNE:** Yo entendí que tenía permiso.
+
+### C7-lucanne-two · Mezcla
+
+*Lucanne se enrosca más arriba. Las tres tuberías empiezan a gotear.*
+
+**LUCANNE:** Un líquido solo no hace casi nada. Es la combinación. Siempre es la combinación.
+
+**MIRI:** ¡Rook! ¡El blanco! ¡Sube por el blanco!
+
+### C7-lucanne-three · El quinto informe
+
+*La Torre se llena desde abajo.*
+
+**LUCANNE:** Alguien va a leer esto. Tiene que leerlo alguien.
+
+**ECO:** El nivel sube. Le sugiero hacer lo mismo.
+
+### C7-lucanne-end · Acuse de recibo
+
+*Arriba de todo. Lucanne está desenroscada en el suelo, con una carpeta en la cola.*
+
+**LUCANNE:** Sesenta y dos con fiebre, ciento seis muertos, cuatro mil frascos por semana. Está todo aquí. Lo anoté todo.
+
+**ROOK:** Y lo seguiste haciendo.
+
+**LUCANNE:** …Sí.
+
+**LUCANNE:** Eso no lo anoté.
+
+**MIRI:** ¿Puedo ver los informes?
+
+*Miri los mira a contraluz, uno por uno.*
+
+**MIRI:** Este sello dice «recibido». Los cuatro.
+
+**LUCANNE:** ¿Los leyó?
+
+**MIRI:** No es el sello de mi padre. Es de la oficina del Senescal.
+
+**ROOK:** Entonces Aldric no los leyó.
 
 **MIRI:** Quiero que sea verdad. Por eso no me fío.
+
+**LUCANNE:** Usted los está leyendo.
+
+**MIRI:** Sí.
+
+**LUCANNE:** …Gracias.
+
+### C7-10 · La palanca
+
+*La sala de control. Tres tuberías salen de Verdín: el jarabe, el calmante y una con una cruz roja. Hay una sola palanca.*
+
+**ROOK:** ¿Y la de la cruz?
+
+**FANGO:** Remedio. Del verdadero. Fiebre, tos, heridas. Va a once hospitales.
+
+**ROOK:** Sale todo del mismo tanque.
+
+**FANGO:** Sí. Si la baja, se apaga todo.
+
+*Rook tiene la mano en la palanca. No la baja.*
+
+**MIRI:** Es la primera vez que te veo pensarlo.
+
+**ROOK:** Es la primera vez que alguien va a necesitar mañana lo que rompo hoy.
+
+**MIRI:** No es la primera. Es la primera que vemos la lista.
+
+**ROOK:** …
+
+**ROOK:** ¿Se puede cerrar una sola?
+
+**REMEDIOS:** Dos. La del jarabe y la del calmante. Con una llave de las grandes.
+
+**FANGO:** Va a salir la mitad.
+
+**REMEDIOS:** Y con el nombre puesto.
+
+**FANGO:** Me quedo. Si me dejan. Alguien tiene que escribir ciento seis cartas.
+
+### C7-11 · Tres
+
+*Promedio, a la hora del timbre.*
+
+**REMEDIOS:** ¿Cómo se sienten hoy, del uno al diez?
+
+**VOLUNTARIA:** …Tres.
+
+**VOLUNTARIO 88:** ¿Ayer? Bien.
+
+**NICO:** ¡Once!
+
+**REMEDIOS:** No hay once.
+
+**NICO:** ¡Ahora sí!
+
+**VOLUNTARIA:** Me duele la espalda. ¡Me duele la espalda! ¿Hace cuánto que me duele la espalda?
+
+### C7-12 · Cuarenta preguntas
+
+*La Linterna. Lía tose. Barnaby está a punto de llorar, y no es de tristeza.*
+
+**LÍA:** ¿Por qué la serpiente tenía nombre de señora? ¿Las flores miran con qué? ¿Quién le corta el pasto al pasto celeste? ¿Me puedo quedar con el frasco?
+
+**BARNABY:** Una por vez. No, mentira. Todas juntas.
+
+**ROOK:** ¿Existen las estrellas?
+
+**LÍA:** ¡Obvio que sí! ¿Quién te dijo que no?
+
+### C7-13 · Una gotera
+
+*Más tarde. Miri lava los frascos vacíos. Rook seca.*
+
+**ROOK:** Tengo una pregunta.
+
+**MIRI:** Una por vez.
+
+**ROOK:** La seña que hacías ahí abajo. La que hiciste once veces.
+
+**MIRI:** …¿Hice una seña?
+
+**ROOK:** Le pregunté a Timo. Dice que son dos juntas. La segunda es de techo.
+
+**MIRI:** Ese niño habla mucho para haber estado ocho años callado.
+
+**ROOK:** Y la primera es algo que se cae.
+
+**MIRI:** …
+
+**ROOK:** ¿Soy una gotera?
+
+**MIRI:** …
+
+**MIRI:** Sí.
+
+**MIRI:** Gotera. Me descubriste.
+
+**ROOK:** Tiene sentido.
+
+**ECO:** Las manos dijeron otra cosa.
+
+**MIRI:** Eco.
+
+**ECO:** No me preguntaron.
+
+### C7-pin · El sexto alfiler
+
+*El despacho del Senescal. Varro tiene el sexto alfiler entre los dedos y no lo clava.*
+
+**VARRO:** Verdín. ¿Cerró o no cerró?
+
+**CONTADOR:** Sigue trabajando, Senescal. Hace la mitad. Le pusieron etiqueta.
+
+**VARRO:** ¿Quién la compró?
+
+**CONTADOR:** Nadie.
+
+**VARRO:** Entonces, ¿de quién es?
+
+**CONTADOR:** …
+
+**VARRO:** Una fábrica rota la entiendo. Esto, no.
+
+**CONTADOR:** ¿Dónde pongo el alfiler?
+
+**VARRO:** Déjalo en la mesa.
+
+Voces de Promedio y del camino
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C7-lia-1 · De algo
+
+*Lía, en la Linterna, antes de que Rook vaya a Verdín.*
+
+**LÍA:** Hola.
+
+**ROOK:** ¿Nada más?
+
+**LÍA:** Está bien así.
+
+### C7-lia-2 · Una por vez
+
+*Lía, después.*
+
+**LÍA:** ¿Las goteras tienen dueño? ¿Y si tienen dueño, pagan alquiler?
+
+**ROOK:** Pregúntale a Miri.
+
+### C7-barnaby-1 · El vendedor
+
+*Barnaby, en la Linterna.*
+
+**BARNABY:** El carro llega con la marea baja. No toca timbre. Deja la caja y cobra.
+
+**BARNABY:** Yo no pregunté qué era. Yo, que le tengo una enciclopedia a cada cosa.
+
+### C7-barnaby-2 · Con la letra grande
+
+*Barnaby, después.*
+
+**BARNABY:** Llegó una caja de Verdín. Con etiqueta. Trae hasta los efectos no deseados, en letra grande.
+
+**BARNABY:** Lloré con los efectos no deseados. A mi edad.
+
+### C7-remedios-1 · Debajo de la manga
+
+*Remedios, en la enfermería. Baja la voz.*
+
+**REMEDIOS:** Les escribo el nombre debajo de la manga, para cuando despierten. Pero la fábrica cambia las batas todas las semanas, y las viejas las tiran.
+
+**REMEDIOS:** Hay seis que ya no me acuerdo. Si encuentra una bata vieja, mire la manga.
+
+### C7-remedios-2 · Seis
+
+**REMEDIOS:** Seis batas. Seis nombres. No me los diga ahora: hay gente escuchando que contesta «cinco».
+
+### C7-remedios-3 · Presentes
+
+*Con las seis mangas. Remedios lee los nombres en la puerta, uno por uno.*
+
+**REMEDIOS:** Hortensia Paz.
+
+**VOLUNTARIA:** …¿Sí?
+
+**REMEDIOS:** Hortensia Paz, once años, le gustaba cantar en el turno de noche.
+
+**VOLUNTARIA:** …¿Cantaba bien?
+
+**REMEDIOS:** No. Pero cantaba fuerte.
+
+### C7-remedios-4 · Se me acabó la tinta
+
+*Remedios, después.*
+
+**REMEDIOS:** Se me acabó la tinta. Nunca me había puesto tan contenta por quedarme sin algo.
+
+### C7-nico-1 · Tres números
+
+*Nico, ornitorrinco, tiene tres números bordados en la bata, dos tachados.*
+
+**NICO:** Me cambiaron el número tres veces. Primero fui un pato. Después, un castor. Ahora soy «otros».
+
+**ROOK:** ¿Y qué eres?
+
+**NICO:** Yo ya sé. Quiero que ellos lo escriban.
+
+**NICO:** La tabla está en la Sala de mezclas. No llego. Está alta.
+
+### C7-nico-2 · No llego
+
+**NICO:** ¿Ya la viste? Está alta porque la hizo alguien alto.
+
+### C7-table · Un renglón más
+
+*Una tabla enorme en la pared: especies, dosis y resultados. Hay lugar para un renglón más.*
+
+**ROOK:** Falta un renglón.
+
+**ECO:** Puedo dictarle la definición exacta. Tiene cuarenta palabras.
+
+**ROOK:** Con una alcanza.
+
+*Rook escribe: «Nico».*
+
+### C7-nico-3 · Escrito
+
+**NICO:** ¿Qué pusiste?
+
+**ROOK:** «Nico».
+
+**NICO:** …¿Con mayúscula?
+
+**ROOK:** Con mayúscula.
+
+**NICO:** Entonces ya está. Que el pato se quede con el número.
+
+### C7-nico-4 · Once
+
+*Nico, después.*
+
+**NICO:** Hoy me siento cuarenta y uno.
+
+### C7-sloth-1 · Diez frascos
+
+*El Voluntario 88, un perezoso. Contesta la pregunta de ayer.*
+
+**VOLUNTARIO 88:** Veinte años.
+
+**ROOK:** Todavía no pregunté nada.
+
+**VOLUNTARIO 88:** Ayer me preguntaron cuánto llevo aquí.
+
+**VOLUNTARIO 88:** Los frascos caminan. Antes no caminaban. ¿Puede romper diez?
+
+### C7-sloth-2 · ¿Puede romper diez?
+
+**VOLUNTARIO 88:** ¿Puede romper diez frascos?
+
+**ROOK:** Ya me lo pediste.
+
+**VOLUNTARIO 88:** Qué bueno. Entonces ya empezó.
+
+### C7-sloth-3 · Buenos días
+
+*Con los diez frascos rotos.*
+
+**VOLUNTARIO 88:** ¡Buenos días!
+
+**ROOK:** …Eso lo dije yo hace dos días.
+
+**VOLUNTARIO 88:** Fue un gusto.
+
+### C7-volunteer-1 · Cinco
+
+**VOLUNTARIA:** Cinco.
+
+**ROOK:** No pregunté.
+
+**VOLUNTARIA:** Cinco.
+
+### C7-volunteer-2 · La espalda
+
+*Después del cierre.*
+
+**VOLUNTARIA:** Tres. Dos y medio cuando me agacho. ¡Es maravilloso!
+
+### C7-fango-1 · Cartas
+
+*Fango, en la enfermería, rodeado de papeles.*
+
+**FANGO:** Voy por la catorce. La primera me llevó un día entero. No sabía cómo empezar.
+
+**ROOK:** ¿Y cómo empezaste?
+
+**FANGO:** Con el nombre.
+
+### C7-fango-2 · Una cucharada
+
+**FANGO:** Ya no pruebo nada. Ahora pregunto, y me dicen. Es lentísimo. Es como tiene que ser.
+
+### C7-lucanne-1 · Los acuses
+
+*Lucanne, en el control de la Torre, con la carpeta cerrada.*
+
+**LUCANNE:** Guardé copia de los cuatro acuses de recibo. Los repartí por la estación, por si alguien quería hacerlos desaparecer.
+
+**LUCANNE:** Nadie quiso. Eso fue lo peor.
+
+**ROOK:** ¿Dónde están?
+
+**LUCANNE:** Donde uno esperaría sentado.
+
+### C7-lucanne-2 · Todavía faltan
+
+**LUCANNE:** Cuatro acuses. Donde uno esperaría sentado.
+
+### C7-lucanne-3 · La misma mano
+
+*Con los cuatro acuses.*
+
+**LUCANNE:** Los cuatro están firmados por la misma mano. Ocho segundos entre el primero y el último.
+
+**ROOK:** Los firmó todos juntos.
+
+**LUCANNE:** Sin abrirlos. Tenía el quinto escrito, ¿sabe? No lo mandé.
+
+**ROOK:** ¿Qué decía?
+
+**LUCANNE:** «¿Hay alguien ahí?»
+
+### C7-nine-1 · ¿Qué nombre?
+
+*Nueve, en Promedio, con forma de persona y media.*
+
+**NUEVE:** Lo pensé. Quiero un nombre. Ellos tienen todos uno guardado en la manga.
+
+**NUEVE:** ¿Cuál me queda?
+
+> *«Depende.»*
+>
+> **NUEVE:** «Depende». Remedios no va a tener dónde anotarlo. Me encanta.
+
+> *«Quizás.»*
+>
+> **NUEVE:** «Quizás». Suena a que todavía puede pasar algo.
+
+> *«Nueve está bien.»*
+>
+> **NUEVE:** ¿Sí? ¿Aunque sea un número? …Entonces es mío, y no de ellos.
+
+**NUEVE:** Voy a practicarlo.
+
+### C7-nine-2 · Practicando
+
+**NUEVE:** Hola. Mucho gusto. Hola. Mucho gusto.
+
+**NUEVE:** Todavía se me cae la mano cuando saludo. Pero vuelve.
+
+### C7-pip-1 · Línea dos
+
+*Pip, con el bolso de cartero.*
+
+**PIP:** Rook, tengo una carta que no sé a quién darle. Es un pedido de remedios para un hospital del norte. Está bien hecho. Demasiado bien.
+
+**ROOK:** ¿Y qué tiene de raro?
+
+**PIP:** Que los hospitales no saben por dónde sale lo bueno. Alguien les dijo. Dice «línea dos».
+
+**PIP:** En Verdín tiene que estar el original.
+
+### C7-order · Una fenec
+
+*Un pedido clavado en la pared del depósito, con una firma al pie.*
+
+**ROOK:** «Línea dos. No confíen en ninguna otra. Pregunten por la enfermera.»
+
+**ECO:** Firma: N. Y un dibujo de dos orejas grandes.
+
+### C7-pip-2 · N
+
+*Con el pedido.*
+
+**PIP:** Dos orejas. Es la misma que cose las fundas.
+
+**ROOK:** Va adelante de nosotros.
+
+**PIP:** O va para el mismo lado. Yo reparto cartas, Rook: casi nadie va adelante. Van al mismo lado, y no se conocen.
+
+### C7-timo · La segunda es de techo
+
+*Timo, en Puerto Salvia. Rook le muestra la seña con las manos torpes.*
+
+**ROOK:** ¿Qué quiere decir esto?
+
+**TIMO:** ¿Quién te la enseñó?
+
+**ROOK:** Nadie. La vi.
+
+**TIMO:** Son dos juntas. La primera es algo que se cae. Bueno, algo que suena. La hiciste mal.
+
+**ROOK:** ¿Y la segunda?
+
+**TIMO:** La segunda tiene techo. Las que tienen techo son todas parecidas.
+
+**TIMO:** Pregúntale a quien te la hizo. Los nombres los explica quien los pone.
+
+### C7-miri-1 · Doscientos seis
+
+*Miri, en la Linterna, después del cierre.*
+
+**MIRI:** Guardé la bata. Tiene un bolsillo buenísimo.
+
+**ROOK:** ¿Te acuerdas de algo?
+
+**MIRI:** De todo. Es lo peor. Me acuerdo de estar bien.
+
+### C7-gown · Una bata vieja
+
+*Una bata tirada. Debajo de la manga hay un nombre.*
+
+**ROOK:** Tiene un nombre debajo de la manga.
+
+**ECO:** Lo anoto.
+
+### C7-sign-lake · No nadar
+
+*Un cartel torcido junto al lago rosado.*
+
+**ROOK:** «No nadar. No pescar. No oler.»
+
+**ECO:** El tercero es difícil de cumplir.
+
+### C7-chairs · Mil doscientas sillas
+
+*Las sillas de la estación.*
+
+**ECO:** Mil doscientas sillas, y cuatro mil boletos.
+
+**ROOK:** ¿Y los demás?
+
+**ECO:** Esperaron de pie.
+
+### C7-relic · Reliquias
+
+**Tarjeta de embarque:** Fila treinta y dos, asiento nueve. Está sin usar.
+
+**Vaso de papel:** Dice «Tome dos». Alguien escribió abajo, con lápiz: «¿Por qué?».
+
+**Almohadilla de cuello:** Tiene la forma de quien durmió mucho tiempo sentado.
+
+---
+
+## Capítulos 8 y 9. Dos fuegos
+
+*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 ### Complejo 7 · Central Jaula de Tormentas
 

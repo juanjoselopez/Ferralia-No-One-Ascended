@@ -160,12 +160,16 @@ export class Room {
     for (const [x, y, w, h] of foulWater(this.def)) {
       for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
       const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);
-      const [left, top, width, height] = [x * TILE, y * TILE + LIQUID_DROP_PX, w * TILE, h * TILE - LIQUID_DROP_PX];
+      // Una cámara bajo tierra está llena hasta el techo: ahí no hay superficie que dibujar.
+      const sunk = this.cell(x, y - 1) && this.cell(x + w - 1, y - 1);
+      const drop = sunk ? 0 : LIQUID_DROP_PX;
+      const [left, top, width, height] = [x * TILE, y * TILE + drop, w * TILE, h * TILE - drop];
       listen(this.scene, Phaser.Scenes.Events.PRE_RENDER, () => {
         const { worldView } = this.scene.cameras.main;
         g.clear();
         if (left > worldView.right || left + width < worldView.x) return;
         g.fillStyle(look.body, look.alpha).fillRect(left, top, width, height);
+        if (sunk) return;
         for (let px = 0; px < width; px += 4) {
           const lift = Math.round(Math.sin((left + px) / 13 + this.scene.time.now / 420) * 1.6);
           g.fillStyle(look.foam, 1).fillRect(left + px, top + lift - 1, 4, 2);

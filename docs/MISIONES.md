@@ -36,6 +36,8 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Los ausentes](#los-ausentes) | Principal | El Faro que no contesta | La Linterna | Ambas armas +40, vínculo +8 |
 | [En voz baja](#en-voz-baja) | Principal | La Linterna | El puesto de Grit | Ambas armas +45, vínculo +5 |
 | [Quién escucha](#quién-escucha) | Principal | El puesto de Grit | La Linterna | Ambas armas +50, vínculo +8 |
+| [Sin etiqueta](#sin-etiqueta) | Principal | La Linterna | Laboratorio central | Ambas armas +45, vínculo +4 |
+| [Del uno al diez](#del-uno-al-diez) | Principal | Laboratorio central | La Linterna | Ambas armas +55, vínculo +9 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -78,6 +80,12 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Ocho ecos](#ocho-ecos) | Secundaria | Puerta de fieltro | Donde esté Rocco | Llave +45 |
 | [Ruedas de fieltro](#ruedas-de-fieltro) | Secundaria | Vagonetas | La Linterna | Ambas armas +25, vínculo +4. Otra pista de Nela |
 | [Cuarenta puertas](#cuarenta-puertas) | Secundaria | Plaza del muelle | Plaza del muelle | Ambas armas +30, vínculo +4 |
+| [Debajo de la manga](#debajo-de-la-manga) | Secundaria | Enfermería de Promedio | Enfermería de Promedio | Ambas armas +45, vínculo +6 |
+| [No entra en la tabla](#no-entra-en-la-tabla) | Secundaria | Promedio | Promedio | Ambas armas +30, vínculo +5 |
+| [Diez frascos](#diez-frascos) | Secundaria | Promedio | Promedio | Ambas armas +30 |
+| [Línea dos](#línea-dos) | Secundaria | La Linterna | La Linterna | Ambas armas +35, vínculo +4. La pista más clara de Nela |
+| [Un nombre para Nueve](#un-nombre-para-nueve) | Secundaria | Promedio | Promedio | Ambas armas +25, vínculo +3 |
+| [Cuatro informes](#cuatro-informes) | Secundaria | La palanca | La palanca | Ambas armas +50, vínculo +4 |
 
 ## 3. Misiones principales
 
@@ -310,6 +318,36 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 5. Que Susurro oiga la campana | La campana | Golpearla con el Martillo |
 | 6. Cuéntalos a la salida | Campamento de la fila | Ver la escena |
 | 7. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
+
+### Sin etiqueta
+
+*Capítulo 7, parte 1.* Lía dejó de toser, y también dejó de preguntar. El jarabe que le compra Barnaby no tiene etiqueta.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 6 |
+| 1. Vuelve a la Linterna | La Linterna | Ver la escena |
+| 2. Sigue el carro sin luces desde Puerto Salvia | Muelle de Puerto Salvia | Subir al carro; deja a Rook en La Linde |
+| 3. Llega a Promedio | Promedio | Ver la escena |
+| 4. Habla con la enfermera | La enfermería | Ver la escena. Desde aquí Rook sigue sin Miri |
+| 5. Cruza los Invernaderos | El Cultivo | Vencer al Cultivo |
+| 6. Encuentra a quien prueba el jarabe | Laboratorio central | Vencerlo; él entrega el **Sello ácido** |
+
+### Del uno al diez
+
+*Capítulo 7, parte 2.* El antídoto está en el piso que Lucanne no deja pisar, y Miri también.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Laboratorio central | Vencer al Dr. Fango |
+| 1. Baja a la estación por el antídoto | Sala de embarque | Entrar a Programa Calma |
+| 2. Averigua qué se levanta del piso | Ventanal nueve | Vencer a Muestra Nueve |
+| 3. Encuentra a Miri | Quinta fila | Sentarse a su lado |
+| 4. Suban la Torre | La base | Ver la escena |
+| 5. Llega hasta Lucanne | Lo alto de la Torre | Vencerla; ella entrega la **Guardia reflectora** |
+| 6. Decide qué hacer con la palanca | La palanca | Ver la escena |
+| 7. Mira cómo amanece Promedio | Promedio | Ver la escena |
+| 8. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
 
 ### Cintas azules
 
@@ -754,13 +792,72 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | 1. Junta tres cajas de bisagras en la Cantera | Escalones, Costillas, Literas | Recogerlas |
 | 2. Llévaselas a Celia | Plaza del muelle | Hablar con Celia antes de tocar la campana |
 
+### Debajo de la manga
+
+*Capítulo 7.* Remedios escribe el nombre de cada voluntario dentro de su bata, antes de que lo olviden. Seis batas se perdieron.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La enfermería | Hablar con Remedios |
+| 1. Encuentra seis batas viejas | Pasto celeste, Los tendederos, Nave dos, Bandejas, Goteras, Mostrador | Recogerlas |
+| 2. Llévale los nombres a Remedios | La enfermería o Promedio | Hablar con ella |
+
+### No entra en la tabla
+
+*Capítulo 7.* A Nico le cambiaron el número tres veces porque ninguna tabla sabe qué es un ornitorrinco. Él sí sabe: quiere verlo escrito.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Promedio | Hablar con Nico |
+| 1. Busca la tabla en la Sala de mezclas | El depósito | Examinarla. Rook le agrega un renglón |
+| 2. Cuéntale a Nico qué escribiste | Promedio | Hablar con él |
+
+### Diez frascos
+
+*Capítulo 7.* El Voluntario 88 pide que alguien rompa diez Frascos. Lo pide dos veces, porque se olvida.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Promedio | Hablar con el Voluntario 88 |
+| 1. Rompe diez Frascos | La Linde, Invernaderos, Sala de mezclas | Vencer diez |
+| 2. Avísale al Voluntario 88 | Promedio | Hablar con él |
+
+### Línea dos
+
+*Capítulo 7.* Un hospital pide remedios a Verdín, y la firma del pedido tiene dos orejas.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Hablar con Pip durante el capítulo 7 |
+| 1. Busca el pedido original en el depósito de Verdín | El depósito | Recogerlo |
+| 2. Muéstraselo a Pip | La Linterna | Hablar con Pip |
+
+### Un nombre para Nueve
+
+*Capítulo 7.* Muestra Nueve se queda en Promedio, y quiere saber cómo llamarse.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Promedio | Al despertar el pueblo |
+| 1. Habla con Nueve en Promedio | Promedio | Hablar con Nueve |
+
+### Cuatro informes
+
+*Capítulo 7.* Lucanne guardó los acuses de recibo de lo que nadie contestó. Los cuatro tienen el mismo sello.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La palanca | Hablar con Lucanne, después de que Promedio despierte |
+| 1. Reúne los acuses de recibo en la estación | Sala de embarque, Mostrador, La fila, Quinta fila | Recogerlos |
+| 2. Muéstraselos a Lucanne | La palanca | Hablar con ella |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 7 a 9. Tres complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
+| 8 y 9. Dos complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
