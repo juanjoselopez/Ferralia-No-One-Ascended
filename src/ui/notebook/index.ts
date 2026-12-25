@@ -1,4 +1,4 @@
-/** Cuaderno de Rook: estado, técnicas, colección, misiones y mapa. Izquierda y derecha cambian de página. */
+/** Cuaderno de Rook: estado, habilidades, armas, colección, misiones y mapa. Izquierda y derecha cambian de página. */
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { COLOR, VIEW_H, VIEW_W } from '../../config/display';
@@ -6,11 +6,11 @@ import { t, type TextKey } from '../../i18n';
 import { input } from '../../systems/input';
 import { drawMap } from '../mapView';
 import { centered, label, panel } from '../widgets';
-import { collectionEntries, type Entry, questEntries, skillEntries } from './entries';
+import { collectionEntries, type Entry, questEntries, skillEntries, toolEntries } from './entries';
 import { drawList } from './listPage';
 import { drawStatus } from './statusPage';
 
-export type PageId = 'status' | 'skills' | 'items' | 'quests' | 'map';
+export type PageId = 'status' | 'tools' | 'skills' | 'items' | 'quests' | 'map';
 
 interface Page {
   id: PageId;
@@ -20,12 +20,13 @@ interface Page {
 
 const PAGES: readonly Page[] = [
   { id: 'status', title: 'notebook.status' },
+  { id: 'tools', title: 'notebook.tools', entries: toolEntries },
   { id: 'skills', title: 'notebook.skills', entries: skillEntries },
   { id: 'items', title: 'notebook.items', entries: collectionEntries },
   { id: 'quests', title: 'notebook.quests', entries: questEntries },
   { id: 'map', title: 'notebook.map' },
 ];
-const TAB_W = 116;
+const TAB_W = 100;
 
 export class Notebook {
   private page: number;

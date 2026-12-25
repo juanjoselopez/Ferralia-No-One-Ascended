@@ -2,7 +2,6 @@
 export const notebook = {
   es: {
     'notebook.status': 'Estado',
-    'notebook.skills': 'Técnicas',
     'notebook.items': 'Colección',
     'notebook.quests': 'Misiones',
     'notebook.map': 'Mapa',
@@ -145,11 +144,10 @@ export const notebook = {
     'hint.steam': 'Entra en el vapor para subir',
     'hint.raft': 'Espera la balsa y cruza',
     'hint.king': 'Cuando baja del muro queda cansado: aprovecha para golpearlo',
-    'hint.notebook': 'Con I abres el cuaderno: estado, técnicas y misiones',
+    'hint.notebook': 'Con I abres el cuaderno: estado, armas y misiones',
   },
   en: {
     'notebook.status': 'Status',
-    'notebook.skills': 'Skills',
     'notebook.items': 'Collection',
     'notebook.quests': 'Quests',
     'notebook.map': 'Map',
@@ -292,6 +290,6 @@ export const notebook = {
     'hint.steam': 'Step into the steam to rise',
     'hint.raft': 'Wait for the raft and cross',
     'hint.king': 'He\'s tired when he comes off the wall: strike then',
-    'hint.notebook': 'Press I for the notebook: status, skills and quests',
+    'hint.notebook': 'Press I for the notebook: status, weapons and quests',
   },
 } as const;

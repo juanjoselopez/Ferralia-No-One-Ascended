@@ -261,6 +261,8 @@ export class Player extends Actor {
 
   /** Segundo salto. Casi en el suelo se guarda la orden para el salto normal. */
   private boost(): void {
+    // Subiendo más rápido que un salto, el segundo solo frenaría: se guarda para después.
+    if (this.body.velocity.y < -ROOK.jumpSpeed) return;
     if (!state.can('boots') || this.airJumpUsed || this.grounded || this.game.isFirmGround(this.x, this.y + BOOTS.landingPx)) return;
     this.jumpBuffer = 0;
     this.airJumpUsed = true;

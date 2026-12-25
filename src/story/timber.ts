@@ -71,6 +71,8 @@ export function rollLog(game: GameScene, x: number, y: number, direction: 1 | -1
   const log = game.physics.add.image(x, y, ATLAS, 'prop/log').setDepth(DEPTH.npc + 2);
   log.body.setCircle(LOG.radius, log.width / 2 - LOG.radius, log.height / 2 - LOG.radius);
   game.physics.add.collider(log, game.room.solidLayer);
+  // También rueda sobre los troncos que ya hacen de puente.
+  game.physics.add.collider(log, game.barriers.filter((barrier) => barrier.active));
   const target = { rect: around(x, y, LOG.radius), onHit: (charged?: boolean) => (charged ? shatter() : audio.sfx('clank')) };
   game.combat.hittables.push(target);
   let falling = 0;
@@ -162,7 +164,10 @@ function addSlot(game: GameScene, slot: SlotDef): boolean {
 function addBridge(game: GameScene, { x, y, w }: SlotDef): void {
   const plank = game.physics.add.staticImage((x + w / 2) * TILE, y * TILE + 8, ATLAS, 'prop/logbridge').setDepth(DEPTH.tiles + 1);
   plank.setDisplaySize(w * TILE + 8, plank.height).refreshBody();
-  plank.body.setSize(w * TILE + 8, 14).setOffset(0, 2);
+  plank.body.setSize(w * TILE, 14);
+  // Al ras del suelo: con un píxel de más, el próximo tronco se trabaría.
+  plank.body.position.set(x * TILE, y * TILE);
+  plank.body.updateCenter();
   game.addBarrier(plank as unknown as Phaser.Physics.Arcade.Image);
 }
 

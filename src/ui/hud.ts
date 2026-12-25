@@ -5,25 +5,18 @@ import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
-import { TOOLS, type ToolDef } from '../data/abilities';
 import { WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
-import { input } from '../systems/input';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
-import { centered, label, panel } from './widgets';
+import { centered, panel } from './widgets';
 
-/** La barra del jefe queda a la derecha de la vida y las herramientas. */
+/** La barra del jefe queda a la derecha de la vida. */
 const BOSS_W = 350;
 const BOSS_X = VIEW_W - BOSS_W - 14;
-/** Espacio entre herramientas. */
-const TOOL_GAP = 26;
-
-/** Siempre a la vista: las dos armas, el Impulso y la Chispa. */
-const CORE_TOOLS = 4;
-/** Del resto, solo lo último que se aprendió; todo lo demás está en el cuaderno. */
-const RECENT_TOOLS = 4;
+/** Fila bajo la vida: el chip de Eco y, por un momento, el arma que gana experiencia. */
+const ROW = { x: 20, y: 39, gap: 34, xpMs: 2600 } as const;
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
@@ -38,17 +31,14 @@ export class Hud {
 
   readonly notices: Notices;
   private readonly guide: GuideLabel;
-  private readonly tools: { def: ToolDef; icon: Phaser.GameObjects.Image; text: Phaser.GameObjects.BitmapText }[];
+  private readonly chip: Phaser.GameObjects.Image;
+  private readonly weapons: { id: WeaponId; icon: Phaser.GameObjects.Image; xp: number; left: number }[];
 
   constructor(private readonly scene: Phaser.Scene) {
     this.notices = new Notices(scene);
     this.guide = new GuideLabel(scene);
-    // Bajo la vida: qué lleva Rook y con qué botón se usa.
-    this.tools = TOOLS.filter((def) => def.keys).map((def) => ({
-      def,
-      icon: scene.add.image(0, 39, ATLAS, def.frame).setDepth(10),
-      text: label(scene, 0, 29, def.keys?.keyboard ?? '').setDepth(10).setDropShadow(1, 1, COLOR.ink, 1),
-    }));
+    this.chip = scene.add.image(ROW.x, ROW.y, ATLAS, 'item/spark/0').setDepth(10);
+    this.weapons = (Object.keys(WEAPONS) as WeaponId[]).map((id) => ({ id, icon: scene.add.image(0, ROW.y, ATLAS, WEAPONS[id].frame).setDepth(10), xp: state.data.xp[id], left: 0 }));
     this.bars = scene.add.graphics().setDepth(10);
     this.hintBack = scene.add.graphics().setDepth(10);
   }
@@ -85,7 +75,7 @@ export class Hud {
     this.notices.tick(dt, hidden);
     this.guide.tick(hidden || Boolean(this.boss));
     this.bossName?.setVisible(!hidden);
-    this.drawTools(hidden);
+    this.drawRow(dt, hidden);
     if (!hidden) {
       this.drawHealth();
       if (heat !== undefined) this.drawHeat(heat);
@@ -99,25 +89,26 @@ export class Hud {
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text));
   }
 
-  private drawTools(hidden: boolean): void {
-    let x = 20;
-    const recent = state.data.abilities.filter((ability) => this.tools.findIndex(({ def }) => def.ability === ability) >= CORE_TOOLS).slice(-RECENT_TOOLS);
-    for (const [i, { def, icon, text }] of this.tools.entries()) {
-      const crowded = (i >= CORE_TOOLS && def.ability && !recent.includes(def.ability)) || (this.boss && x + text.width > BOSS_X - 12);
-      const visible = !hidden && !crowded && (!def.ability || state.can(def.ability));
-      icon.setVisible(visible).setX(x);
-      text.setVisible(visible).setX(x + 10);
-      // La Chispa muestra el chip con el que Eco pelea.
-      if (def.ability === 'spark' && state.chip) icon.setFrame(`item/${state.chip}/0`);
+  /** Solo lo que cambia mientras se juega. Las habilidades tienen su página en el cuaderno. */
+  private drawRow(dt: number, hidden: boolean): void {
+    const { chip } = state;
+    const choice = !hidden && state.chips.length > 1 && chip !== undefined;
+    this.chip.setVisible(choice);
+    if (choice) this.chip.setFrame(`item/${chip}/0`);
+    let x: number = ROW.x + (choice ? ROW.gap : 0);
+    for (const weapon of this.weapons) {
+      const xp = state.data.xp[weapon.id];
+      if (xp !== weapon.xp) Object.assign(weapon, { xp, left: xp > weapon.xp ? ROW.xpMs : 0 });
+      if (!hidden) weapon.left -= dt;
+      const visible = !hidden && weapon.left > 0;
+      weapon.icon.setVisible(visible).setX(x);
       if (!visible) continue;
-      const key = def.keys?.[input.device] ?? '';
-      if (text.text !== key) text.setText(key);
-      if (!def.ability) this.drawXp(def.frame === WEAPONS.wrench.frame ? 'wrench' : 'gauntlet', x);
-      x += Math.round(text.width) + TOOL_GAP;
+      this.drawXp(weapon.id, x);
+      x += ROW.gap;
     }
   }
 
-  /** Línea fina bajo cada arma: cuánto falta para el siguiente nivel. */
+  /** Línea fina bajo el arma: cuánto falta para el siguiente nivel. */
   private drawXp(weapon: WeaponId, x: number): void {
     const xp = state.data.xp[weapon];
     const { skills } = WEAPONS[weapon];

@@ -1,41 +1,42 @@
-/** Todo lo que Rook puede hacer. La barra de herramientas y las tarjetas se generan desde aquí. */
+/** Todo lo que Rook puede hacer. La página de habilidades y las tarjetas se generan desde aquí. */
 import type { Ability } from '../core/types';
 import type { TextKey } from '../i18n';
 import type { Device } from '../systems/input';
 
+/** En qué parte de la página de habilidades aparece. */
+export type ToolGroup = 'move' | 'fight' | 'eco';
+
 export interface ToolDef {
-  /** Falta en lo que Rook lleva desde el inicio. */
-  ability?: Ability;
+  ability: Ability;
+  group: ToolGroup;
   frame: string;
-  /** Botón que se muestra en cada tipo de control; sin él, solo aparece en el cuaderno. */
+  /** Botón que se muestra en cada tipo de control. No lo tienen los chips ni lo que está siempre activo. */
   keys?: Record<Device, string>;
 }
 
 const same = (key: string): Record<Device, string> => ({ keyboard: key, gamepad: key, touch: key });
 
 export const TOOLS: readonly ToolDef[] = [
-  { frame: 'item/wrench/0', keys: same('X') },
-  { frame: 'item/gauntlet/0', keys: { keyboard: 'C', gamepad: 'B', touch: 'C' } },
-  { ability: 'dash', frame: 'item/dash/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
-  { ability: 'spark', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
-  { ability: 'dive', frame: 'item/dive/0', keys: same('▾X') },
-  { ability: 'grip', frame: 'item/grip/0', keys: { keyboard: 'Z', gamepad: 'A', touch: 'Z' } },
-  { ability: 'mantle', frame: 'item/mantle/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
-  { ability: 'charge', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
-  { ability: 'recall', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
-  { ability: 'boots', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
-  { ability: 'lance', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
-  { ability: 'roll', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
-  { ability: 'mines', frame: 'item/mines/0', keys: { keyboard: '▾C', gamepad: '▾B', touch: '▾C' } },
-  { ability: 'rise', frame: 'item/rise/0', keys: same('▴X…') },
-  { ability: 'hook', frame: 'item/hook/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
-  { ability: 'disc', frame: 'item/disc/0', keys: { keyboard: 'Shift C', gamepad: 'RB B', touch: '» C' } },
-  { ability: 'ember', frame: 'item/ember/0' },
-  { ability: 'frost', frame: 'item/frost/0' },
-  { ability: 'wind', frame: 'item/wind/0' },
-  { ability: 'sound', frame: 'item/sound/0' },
-  { ability: 'counter', frame: 'item/counter/0' },
-  { ability: 'ricochet', frame: 'item/ricochet/0' },
+  { ability: 'dash', group: 'move', frame: 'item/dash/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
+  { ability: 'grip', group: 'move', frame: 'item/grip/0', keys: { keyboard: 'Z', gamepad: 'A', touch: 'Z' } },
+  { ability: 'mantle', group: 'move', frame: 'item/mantle/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
+  { ability: 'boots', group: 'move', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
+  { ability: 'roll', group: 'move', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
+  { ability: 'hook', group: 'move', frame: 'item/hook/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
+  { ability: 'dive', group: 'fight', frame: 'item/dive/0', keys: same('▾X') },
+  { ability: 'charge', group: 'fight', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
+  { ability: 'lance', group: 'fight', frame: 'item/lance/0', keys: { keyboard: 'X…', gamepad: 'X…', touch: 'X…' } },
+  { ability: 'mines', group: 'fight', frame: 'item/mines/0', keys: { keyboard: '▾C', gamepad: '▾B', touch: '▾C' } },
+  { ability: 'rise', group: 'fight', frame: 'item/rise/0', keys: same('▴X…') },
+  { ability: 'disc', group: 'fight', frame: 'item/disc/0', keys: { keyboard: 'Shift C', gamepad: 'RB B', touch: '» C' } },
+  { ability: 'counter', group: 'fight', frame: 'item/counter/0' },
+  { ability: 'ricochet', group: 'fight', frame: 'item/ricochet/0' },
+  { ability: 'spark', group: 'eco', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
+  { ability: 'recall', group: 'eco', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
+  { ability: 'sound', group: 'eco', frame: 'item/sound/0' },
+  { ability: 'ember', group: 'eco', frame: 'item/ember/0' },
+  { ability: 'frost', group: 'eco', frame: 'item/frost/0' },
+  { ability: 'wind', group: 'eco', frame: 'item/wind/0' },
 ];
 
 export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; heading: TextKey }> = {

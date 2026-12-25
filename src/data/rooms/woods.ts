@@ -117,7 +117,8 @@ export const WOODS_ROOMS: RoomDef[] = [
   {
     // La sembradora trabaja al fondo. Los capullos cuelgan arriba.
     ...WOODS, id: 'b_heart', name: 'room.b_heart', music: 'chamber', width: 40, height: 23, autosave: true, map: [21.5, 5, 1.5, 1],
-    solids: [[0, 19, 40, 4], [0, 0, 40, 2], [0, 2, 1, 13], [39, 2, 1, 13], [3, 9, 7, 1], [30, 9, 7, 1]],
+    solids: [[0, 19, 40, 4], [0, 0, 40, 2], [0, 2, 1, 13], [39, 2, 1, 13]],
+    platforms: [[3, 9, 7], [30, 9, 7]],
     rings: [[13, 6], [27, 6]],
     props: [...row('fern', 19, 4, 36)],
     npcs: [],

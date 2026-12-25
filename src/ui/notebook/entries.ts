@@ -1,12 +1,13 @@
 /** Contenido de las páginas con lista. Todo sale de los registros de `data/` y del estado de la partida. */
 import { COLOR } from '../../config/display';
-import { saveSettings, settings, state } from '../../core/state';
-import { TOOLS, ABILITY_TEXT } from '../../data/abilities';
+import { CHIPS, saveSettings, settings, state } from '../../core/state';
+import { ABILITY_TEXT, TOOLS, type ToolGroup } from '../../data/abilities';
 import { COLLECTION } from '../../data/collection';
 import { QUESTS, type QuestDef } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
 import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
 import { t, type TextKey } from '../../i18n';
+import { input } from '../../systems/input';
 import { questStatus, questStep } from '../../systems/progress';
 import { followedQuest } from '../../systems/route';
 
@@ -19,14 +20,17 @@ export interface Entry {
   /** Atenuada: aún no se consigue o ya terminó. */
   dim?: boolean;
   tint?: number;
-  /** La sigue la brújula. */
-  marked?: boolean;
+  /** Con qué botón se usa. Se escribe a la derecha de la fila. */
+  keys?: string;
+  /** La que está en uso: misión que sigue la brújula, o chip con el que pelea Eco. */
+  marked?: string;
   /** Qué hace el botón de confirmar, y cómo se anuncia. */
   pick?: { text: TextKey; run: () => void };
 }
 
+/** Niveles de las dos armas. */
 export function skillEntries(): Entry[] {
-  const weapons = (Object.keys(WEAPONS) as WeaponId[]).flatMap((id): Entry[] => {
+  return (Object.keys(WEAPONS) as WeaponId[]).flatMap((id): Entry[] => {
     const weapon = WEAPONS[id];
     const xp = state.data.xp[id];
     const level = levelOf(id, xp);
@@ -41,12 +45,27 @@ export function skillEntries(): Entry[] {
       }),
     ];
   });
-  const abilities = TOOLS.flatMap(({ ability, frame }): Entry[] => {
-    if (!ability || !state.can(ability)) return [];
-    const { name, text, heading } = ABILITY_TEXT[ability];
-    return [{ frame, title: t(name), heading: t(heading), body: t(text), tint: COLOR.teal }];
+}
+
+const GROUP_TINT: Record<ToolGroup, number> = { move: COLOR.teal, fight: COLOR.gold, eco: 0xc8a0f0 };
+
+/** Todo lo aprendido, por uso: moverse, pelear y lo que hace Eco. */
+export function toolEntries(): Entry[] {
+  return TOOLS.filter(({ ability }) => state.can(ability)).map(({ ability, group, frame, keys }): Entry => {
+    const { name, text } = ABILITY_TEXT[ability];
+    const chip = CHIPS.find((item) => item === ability);
+    const key = keys?.[input.device];
+    const using = chip !== undefined && state.chip === chip;
+    const how = key ? `${t('tools.key')}: ${key}` : t(chip ? 'tools.chip' : 'tools.always');
+    return {
+      frame, title: t(name), heading: `${t(`tools.${group}`)} · ${how}`, body: t(text), tint: GROUP_TINT[group], ...(key && { keys: key }),
+      ...(using && { marked: 'item/spark/0' }),
+      ...(chip && state.chips.length > 1 && { pick: { text: using ? 'tools.using' : 'tools.use', run: () => {
+        state.data.chip = chip;
+        state.keep();
+      } } }),
+    };
   });
-  return [...weapons, ...abilities];
 }
 
 export function collectionEntries(): Entry[] {
@@ -86,7 +105,7 @@ function questEntry(quest: QuestDef): Entry {
     title: t(quest.name), heading: `${t(quest.kind === 'main' ? 'quest.main' : 'quest.side')}${done ? ` · ${t('quest.done')}` : ''}`,
     body: [...now, ...(now.length && past.length ? [''] : []), ...past].join('\n'), dim: done,
     tint: quest.kind === 'main' ? COLOR.gold : COLOR.cream,
-    marked: settings.compass && followedQuest() === quest, ...(!done && { pick: follow(quest) }),
+    ...(settings.compass && followedQuest() === quest && { marked: 'item/compass/0' }), ...(!done && { pick: follow(quest) }),
   };
 }
 

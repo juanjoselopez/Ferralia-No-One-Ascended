@@ -46,6 +46,11 @@ export function installBot({ immortal, routes: ROUTES }) {
       if (flag ? state.has(flag) : follow.waited > 30) Object.assign(follow, { step: follow.step + 1, waited: 0 });
       return;
     }
+    const special = window.botModes?.[mode];
+    if (special) {
+      const scene = game.scene.getScene('game');
+      return special({ route, scene, player, room, combat, goal, follow, dx, up, frame, walk, press, pulse, next: () => Object.assign(follow, { step: follow.step + 1, waited: 0 }) });
+    }
     const { recall, optics } = game.scene.getScene('game');
     if (['puerta', 'consola', 'carga', 'gira', 'recuerdo'].includes(mode)) {
       const there = Math.abs(dx) < (mode === 'gira' ? 5 : 10) && player.grounded;
@@ -268,7 +273,7 @@ export function installBot({ immortal, routes: ROUTES }) {
     else if (player.grounded && Math.abs(up) > 4) {
       // Cayó en otro nivel: retoma desde el paso más cercano de esa fila.
       // Nunca se salta algo que hay que accionar.
-      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo', 'metal', 'valvula', 'palanca', 'cadena', 'monta', 'jaula', 'crecida', 'rueda', 'congela', 'trepa', 'bola', 'lee', 'golpea'].includes(m));
+      const action = route.findIndex(([, , m], i) => i >= follow.step && ['chispa', 'puerta', 'consola', 'carga', 'gira', 'recuerdo', 'metal', 'valvula', 'palanca', 'cadena', 'monta', 'jaula', 'crecida', 'rueda', 'congela', 'trepa', 'bola', 'lee', 'golpea', ...Object.keys(window.botModes ?? {})].includes(m));
       // Tampoco vuelve atrás de una rueda ya girada: el agua cambió el camino.
       const turned = route.slice(0, follow.step).findLastIndex(([, , m]) => m === 'rueda');
       const same = route.map(([c, r, m], i) => ({ i, off: Math.abs(c * 16 - player.x), ok: Math.abs(r * 16 - player.y) < 4 && ((!m || m === 'chispa' || m === 'planea') && (action < 0 || i < action) || (i === action && m === 'chispa' && Math.abs(c * 16 - player.x) < 120)) }))
@@ -315,6 +320,8 @@ export function installBot({ immortal, routes: ROUTES }) {
 
   /** A dónde va según lo ya hecho en el Yermo: norte, abajo y al final hacia el agua. */
   function errand(id) {
+    const fourth = window.botErrand?.(id);
+    if (fourth) return fourth;
     if (state.has('C3-01')) {
       if (id === 'u_lock') return 'lock_river';
       if (id === 's_square') return state.has('C3-05') ? 'square_dam' : 'square_up';
@@ -431,7 +438,7 @@ export function installBot({ immortal, routes: ROUTES }) {
     press('shoot', false);
 
     // Si la sala está cerrada, sale a buscar a quien falte.
-    const ambush = ['f_press', 't_hall'].includes(room.def.id) && frame - anchor.frame > 240;
+    const ambush = ['f_press', 't_hall', 'l_camp'].includes(room.def.id) && frame - anchor.frame > 240;
     const target = (scene.locked || ambush) && combat.enemies.find((enemy) => enemy.active && enemy.kind !== 'anvil');
     if (target) return walk(Math.sign(target.x - player.x));
 
@@ -576,13 +583,15 @@ export function installBot({ immortal, routes: ROUTES }) {
   }
 
   function fight(scene, boss) {
+    const { player, room } = scene;
+    if (window.botFights?.({ scene, player, room, frame, walk, press, pulse }, boss)) return;
     if (boss.wheels) return open(scene, boss);
     if (boss.coolers) return cool(scene, boss);
     if (boss.onStage) return audit(scene, boss);
     if (boss.phase_) return dig(scene, boss);
     if (boss.cars) return board(scene, boss);
     if (boss.perform) return duel(scene, boss);
-    const { player, combat } = scene;
+    const { combat } = scene;
     const dx = boss.x - player.x;
     const animation = boss.anims.currentAnim?.key ?? '';
     const fire = combat.hazards.list.find((hazard) => hazard.sprite.anims?.currentAnim?.key === 'fx/fire');
@@ -656,6 +665,8 @@ export function installBot({ immortal, routes: ROUTES }) {
     }
     if (boss) fight(scene, boss);
     else travel(scene);
+    // En los Secaderos, Eco abre el humo cada tanto.
+    if (!boss && /^k_/.test(id) && state.can('wind') && frame % 240 < 6) press('spark', true);
   };
   game.events.on('poststep', step);
   window.__s = () => follow.step;

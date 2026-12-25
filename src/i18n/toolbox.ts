@@ -1,0 +1,33 @@
+/** Textos de la página de habilidades. */
+export const toolbox = {
+  es: {
+    'notebook.skills': 'Armas',
+    'notebook.tools': 'Habilidades',
+    'tools.move': 'Movimiento',
+    'tools.fight': 'Combate',
+    'tools.eco': 'Eco',
+    'tools.key': 'Botón',
+    'tools.always': 'Siempre activa',
+    'tools.chip': 'Eco lo usa solo cuando hace falta',
+    'tools.use': 'Enter: pelear con este chip',
+    'tools.using': 'Eco pelea con este chip',
+    'tools.keyboard': 'H: ver todas tus habilidades',
+    'tools.gamepad': 'LT: ver todas tus habilidades',
+    'tools.touch': 'H: ver todas tus habilidades',
+  },
+  en: {
+    'notebook.skills': 'Weapons',
+    'notebook.tools': 'Abilities',
+    'tools.move': 'Movement',
+    'tools.fight': 'Combat',
+    'tools.eco': 'Eco',
+    'tools.key': 'Button',
+    'tools.always': 'Always on',
+    'tools.chip': 'Eco uses it on its own when needed',
+    'tools.use': 'Enter: fight with this chip',
+    'tools.using': 'Eco is fighting with this chip',
+    'tools.keyboard': 'H: see all your abilities',
+    'tools.gamepad': 'LT: see all your abilities',
+    'tools.touch': 'H: see all your abilities',
+  },
+} as const;

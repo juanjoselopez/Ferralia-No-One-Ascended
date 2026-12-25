@@ -10,6 +10,11 @@ const LIST = { x: 30, y: 48, w: 236, row: 22, visible: 12 } as const;
 const DETAIL = { x: 290, y: 56, w: 316 } as const;
 const FOOT = { x: 330, y: 326 } as const;
 
+function rightLabel(scene: Phaser.Scene, x: number, y: number, text: string): Phaser.GameObjects.BitmapText {
+  const key = label(scene, x, y, text, COLOR.cream);
+  return key.setX(x - Math.round(key.width));
+}
+
 export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: number): Phaser.GameObjects.GameObject[] {
   const chosen = entries[index];
   if (!chosen) return [centered(scene, VIEW_W / 2, 160, t('notebook.empty'), COLOR.grey)];
@@ -22,7 +27,8 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     if (active) g.fillStyle(0x4a3560).fillRect(LIST.x - 4, y, LIST.w + 8, LIST.row - 1);
     return [
       scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame).setAlpha(entry.dim ? 0.55 : 1),
-      ...(entry.marked ? [scene.add.image(LIST.x + LIST.w - 8, y + 10, ATLAS, 'item/compass/0')] : []),
+      ...(entry.marked ? [scene.add.image(LIST.x + LIST.w - 8, y + 10, ATLAS, entry.marked)] : []),
+      ...(entry.keys ? [rightLabel(scene, LIST.x + LIST.w, y, entry.keys)] : []),
       label(scene, LIST.x + 24, y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
     ];
   });

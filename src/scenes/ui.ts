@@ -92,7 +92,7 @@ export class UiScene extends Phaser.Scene {
       return;
     }
     if (this.notebook) {
-      if (input.pressed('map') || input.pressed('pause') || input.pressed('notes')) this.closeNotebook();
+      if (input.pressed('map') || input.pressed('pause') || input.pressed('notes') || input.pressed('tools')) this.closeNotebook();
       else this.notebook.tick();
       return;
     }
@@ -106,6 +106,7 @@ export class UiScene extends Phaser.Scene {
     else if (this.dialogue.open) return;
     else if (input.pressed('map')) this.openNotebook('map');
     else if (input.pressed('notes')) this.openNotebook('status');
+    else if (input.pressed('tools')) this.openNotebook('tools');
   }
 
   // --------------------------------------------------------- pausa y cuaderno
@@ -316,13 +317,17 @@ export class UiScene extends Phaser.Scene {
   abilityCard(name: TextKey, text: TextKey, heading: TextKey = 'ui.ability'): Promise<void> {
     audio.sfx('ability');
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.7).fillRect(0, 0, VIEW_W, VIEW_H);
-    g.fillStyle(0x1e4a50, 0.95).fillRect(0, 112, VIEW_W, 128);
-    g.fillStyle(COLOR.teal).fillRect(0, 112, VIEW_W, 2).fillRect(0, 238, VIEW_W, 2);
+    const body = centered(this, VIEW_W / 2, 204, wrap(this, t(text), VIEW_W - 60));
+    const bottom = Math.round(body.y + body.height + 12);
+    g.fillStyle(0x1e4a50, 0.95).fillRect(0, 112, VIEW_W, bottom - 112);
+    g.fillStyle(COLOR.teal).fillRect(0, 112, VIEW_W, 2).fillRect(0, bottom - 2, VIEW_W, 2);
     return this.showCard([
       g,
       centered(this, VIEW_W / 2, 122, t(heading), COLOR.teal),
       bigTitle(this, 146, t(name), 2),
-      centered(this, VIEW_W / 2, 204, t(text)),
+      body,
+      // El recordatorio del botón solo sirve si ya hay algo que ver en esa página.
+      ...(state.data.abilities.length && heading !== 'ui.gears' ? [centered(this, VIEW_W / 2, bottom + 6, t(`tools.${input.device}`), COLOR.grey)] : []),
     ], 1200);
   }
 

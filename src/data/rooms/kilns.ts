@@ -51,10 +51,10 @@ export const KILN_ROOMS: RoomDef[] = [
   {
     // Las aspas detenidas cierran el paso. El aire caliente sube a quien planea.
     ...KILN, id: 'k_fans', name: 'room.k_fans', width: 46, height: 66, map: [33.5, 2, 1.5, 4],
-    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [26, 45, 19, 2], [26, 47, 1, 9], [1, 31, 19, 2], [20, 22, 1, 5], [24, 20, 21, 2], [30, 12, 16, 2], [1, 14, 5, 1]],
-    turbines: [{ id: 'fans.low', x: 14, y: 50, gate: [26, 60] }, { id: 'fans.high', x: 34, y: 27, gate: [20, 31] }],
-    drafts: [[36, 60, 43], [10, 45, 29], [24, 31, 17]],
-    props: [...row('kiln', 60, 38), ...row('rack', 45, 40), ...row('rack', 31, 5), ...row('oillamp', 48.9, 34), ...row('oillamp', 34.9, 8), ...row('oillamp', 23.9, 38)],
+    solids: [[0, 60, 46, 6], [0, 0, 1, 56], [45, 12, 1, 54], [45, 0, 1, 8], [0, 0, 46, 2], [26, 45, 10, 2], [41, 45, 4, 2], [26, 47, 1, 9], [1, 31, 7, 2], [12, 31, 8, 2], [20, 22, 1, 5], [24, 20, 21, 2], [30, 12, 16, 2], [1, 14, 5, 1]],
+    turbines: [{ id: 'fans.low', x: 14, y: 54, gate: [26, 60] }, { id: 'fans.high', x: 13, y: 26, gate: [20, 31] }],
+    drafts: [[38, 60, 42], [10, 49, 29], [24, 31, 17]],
+    props: [...row('kiln', 60, 38), ...row('rack', 45, 30), ...row('rack', 31, 5), ...row('oillamp', 48.9, 34), ...row('oillamp', 34.9, 8), ...row('oillamp', 23.9, 38)],
     enemies: [['soot', 34, 38], ['pruner', 12, 20], ['soot', 38, 15]],
     pickups: [{ kind: 'gear', id: 'gear.fans', x: 3, y: 14 }],
     hints: [{ x: 14, range: 8, text: 'hint.fan', until: 'fans.low' }],
@@ -92,16 +92,16 @@ export const MANOR_ROOMS: RoomDef[] = [
     spawns: { left: [3, 19], right: [64.5, 19] },
   },
   {
-    // Vitrinas con lo último de cada especie. Los pozos tienen sierras en el fondo.
+    // Vitrinas con lo último de cada especie. Arriba a la derecha, una soga que solo corta el Disco.
     ...MANOR, id: 'v_gallery', name: 'room.v_gallery', width: 114, height: 28, map: [41.5, 2, 3.5, 1],
-    solids: [[0, 19, 114, 9], [0, 0, 114, 2], [0, 2, 1, 13], [113, 2, 1, 13], [50, 9, 9, 2]],
+    solids: [[0, 19, 114, 9], [0, 0, 114, 2], [0, 2, 1, 13], [113, 2, 1, 13], [50, 9, 9, 2], [97, 9, 16, 2], [103, 2, 1, 3]],
     carve: [[26, 19, 18, 9], [66, 19, 24, 9]],
     spikes: [[26, 27, 18], [66, 27, 24]],
-    rings: [[31, 8], [39, 8], [72, 8], [80, 7], [86, 9]],
-    ropes: [{ id: 'gallery.rope', x: 99, y: 7, gate: [103, 19] }],
-    props: [lamp(31, 8), lamp(39, 8), lamp(72, 8), lamp(80, 7), lamp(86, 9), ...row('bookcase', 19, 9, 18, 50, 60, 96), ...row('armchair', 19, 55, 108), ...row('bookcase', 9, 54.5)],
+    rings: [[31, 8], [39, 8], [72, 8], [80, 7], [86, 9], [93, 6]],
+    ropes: [{ id: 'gallery.rope', x: 101, y: 6, gate: [103, 9] }],
+    props: [lamp(31, 8), lamp(39, 8), lamp(72, 8), lamp(80, 7), lamp(86, 9), lamp(93, 6), ...row('bookcase', 19, 9, 18, 50, 60, 96), ...row('armchair', 19, 55, 108), ...row('bookcase', 9, 54.5)],
     enemies: [['pruner', 36, 4], ['bramble', 60, 19], ['pruner', 78, 4]],
-    pickups: [{ kind: 'item', id: 'item.tone', x: 51.5, y: 9, talk: 'C4-gallery' }],
+    pickups: [{ kind: 'item', id: 'item.tone', x: 51.5, y: 9, talk: 'C4-gallery' }, { kind: 'gear', id: 'gear.gallery', x: 109, y: 9 }],
     exits: [{ rect: [0, 15, 1, 4], to: 'v_hall', spawn: 'right' }, { rect: [113, 15, 1, 4], to: 'v_stairs', spawn: 'bottom' }],
     spawns: { left: [3, 19], right: [110.5, 19] },
   },
@@ -138,8 +138,18 @@ export const MANOR_ROOMS: RoomDef[] = [
   {
     // Río abajo sobre un tronco, con la avalancha detrás.
     ...MANOR, id: 'm_run', name: 'room.m_run', theme: 'timber', backdrop: 'stumps', music: 'chase', width: 250, height: 26, autosave: true, map: [0, 0, 0, 0],
-    solids: [[0, 19, 14, 7], [236, 19, 14, 7], [0, 25, 250, 1], [0, 0, 1, 19], [249, 0, 1, 19]],
-    props: [...row('logpile', 19, 5), ...row('logpile', 19, 246)],
+    solids: [[0, 19, 14, 7], [236, 19, 14, 7], [0, 25, 250, 1], [0, 0, 1, 19], [249, 0, 1, 19], [104, 9, 3, 10], [150, 12, 3, 7], [196, 8, 3, 11]],
+    water: [{ x: 14, w: 222, level: 20, flow: 70 }],
+    rings: [[100, 5], [192, 4]],
+    // Bajas, se saltan; altas, se pasa por debajo; las que van y vienen piden esperar.
+    blades: [
+      { path: [[46, 18.4], [46, 17.6]], speed: 40 }, { path: [[66, 18.4], [66, 17.6]], speed: 40 }, { path: [[84, 9], [84, 18]], speed: 110 }, { path: [[126, 18.4], [126, 17.6]], speed: 40 },
+      { path: [[138, 12], [138, 14.6]], speed: 60 }, { path: [[170, 18.4], [170, 17.6]], speed: 40 }, { path: [[180, 10], [180, 18]], speed: 120 }, { path: [[212, 18.4], [212, 17.6]], speed: 40 }, { path: [[222, 18.4], [222, 17.6]], speed: 40 },
+    ],
+    props: [
+      ...row('logpile', 19, 5), ...row('logpile', 19, 246), ...row('oillamp', 8, 105.5), ...row('ribbon/0', 9, 105.5), ...row('ribbon/0', 12, 151.5), ...row('ribbon/0', 8, 197.5),
+      ...['stump/0', 'stump/1'].flatMap((frame, i) => row(frame, 21.4, 28 + i * 14, 74 + i * 18, 116 + i * 16, 160 + i * 26, 206 + i * 22)).map((prop) => ({ ...prop, alpha: 0.5 })),
+    ],
     exits: [], spawns: { left: [10, 19] },
   },
 ];

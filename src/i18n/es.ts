@@ -8,6 +8,7 @@ import { glass } from './glass';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
+import { toolbox } from './toolbox';
 import { crisol } from './crisol';
 import { greenfall } from './greenfall';
 import { grove } from './grove';
@@ -21,6 +22,7 @@ export const es = {
   ...chapter1.es,
   ...dev.es,
   ...compass.es,
+  ...toolbox.es,
   ...notebook.es,
   ...undercity.es,
   ...glass.es,
@@ -69,8 +71,8 @@ export const es = {
   'opt.assist': 'Modo asistido (menos daño)',
   'opt.yes': 'Sí',
   'opt.no': 'No',
-  'controls.keyboard': 'Mover: flechas o WASD\nSaltar: Z o Espacio\nLlave: X (con arriba, golpe alto)\nGuantelete: C (con arriba, tiro alto)\nImpulso: Shift     Chispa: V\nEn el aire: abajo + X, picada. Muro + saltar, trepar\nHablar o usar: Enter o E\nCuaderno: I     Mapa: M     Pausa: Esc',
-  'controls.gamepad': 'Con control: A salta, X golpea, B dispara,\nRB impulsa, LB chispa, Y habla, Select mapa, Start pausa',
+  'controls.keyboard': 'Mover: flechas o WASD\nSaltar: Z o Espacio\nLlave: X (con arriba, golpe alto)\nGuantelete: C (con arriba, tiro alto)\nImpulso: Shift     Chispa: V\nEn el aire: abajo + X, picada. Muro + saltar, trepar\nHablar o usar: Enter o E\nHabilidades: H     Cuaderno: I     Mapa: M     Pausa: Esc',
+  'controls.gamepad': 'Con control: A salta, X golpea, B dispara,\nRB impulsa, LB chispa, Y habla, LT habilidades, Select mapa, Start pausa',
   'map.title': 'Mapa',
   'map.close': 'Pulsa mapa para cerrar',
 

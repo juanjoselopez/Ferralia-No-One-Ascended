@@ -14,6 +14,7 @@ const BUTTONS: [label: string, action: Action, css: string][] = [
   ['…', 'interact', 'right:5vmin;top:24vmin'],
   ['II', 'pause', 'right:4vmin;top:4vmin'],
   ['M', 'map', 'right:21vmin;top:4vmin'],
+  ['H', 'tools', 'right:38vmin;top:4vmin'],
 ];
 
 export function mountTouchControls(): void {

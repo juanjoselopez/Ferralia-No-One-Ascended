@@ -129,8 +129,10 @@ const dome: Story = (game) => {
 // ------------------------------------------------------------ la última corta
 
 const RIDE = { speed: 158, drift: 62, start: 17, end: 233, row: 19, scale: 1.5 } as const;
-const AVALANCHE = { startPx: -260, speed: 146, waitMs: 1500, retreatPx: 210, leashPx: 430 } as const;
-/** Muros bajo los que pasa el tronco, y sierras a la altura de Rook. */
+/** Va casi a la par del tronco: se asoma por el borde izquierdo y alcanza a quien se detiene. */
+const AVALANCHE = { startPx: -260, speed: 150, waitMs: 1500, retreatPx: 210, leashPx: 300, endPx: 229 * TILE } as const;
+/** Saltando sobre el tronco se conserva su marcha. */
+const CARRY_PX = 110;
 const ROPE_COLUMN = 242;
 
 /** Un tronco por el canal y la avalancha detrás. Al final, la soga que sostiene todo. */
@@ -152,11 +154,13 @@ const run: Story = (game) => {
     const on = player.body.touching.down && Math.abs(player.x - log.x) < log.displayWidth / 2 + 6 && Math.abs(player.y - log.y) < 8;
     riding ||= on;
     const arrived = log.x > RIDE.end * TILE;
-    log.setVelocityX(player.frozen || !riding || arrived ? 0 : on ? RIDE.speed : RIDE.drift);
+    const hopping = riding && !on && !player.grounded && !player.hook.active && !player.hook.flung && player.wade.medium === 'air' && Math.abs(player.x - log.x) < CARRY_PX;
+    log.setVelocityX(player.frozen || !riding || arrived ? 0 : on || hopping ? RIDE.speed : RIDE.drift);
     if (player.frozen) return;
+    if (hopping && !arrived) player.wind += RIDE.speed;
     const dt = game.game.loop.delta;
     if (riding) wait -= dt;
-    if (wait < 0) front = Math.max(front + (AVALANCHE.speed * dt) / 1000, player.x - AVALANCHE.leashPx);
+    if (wait < 0) front = Math.min(AVALANCHE.endPx, Math.max(front + (AVALANCHE.speed * dt) / 1000, player.x - AVALANCHE.leashPx));
     pile.forEach((image, i) => {
       image.setPosition(front - 14 - (i % 3) * 30, 20 * TILE - 20 - Math.floor(i / 2) * 40 + Math.sin(game.time.now / 90 + i) * 5);
       image.angle += dt * 0.35;

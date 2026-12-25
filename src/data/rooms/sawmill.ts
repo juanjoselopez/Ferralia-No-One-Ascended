@@ -84,10 +84,11 @@ export const MILL_ROOMS: RoomDef[] = [
   {
     // Tres plataformas colgadas entre dos bordes firmes. Para salir hay que columpiarse.
     ...MILL, id: 'm_deck', name: 'room.m_deck', width: 40, height: 28, autosave: true, map: [41.5, 0, 1.5, 1],
-    solids: [[0, 19, 6, 9], [34, 19, 6, 9], [0, 0, 1, 15], [39, 7, 1, 12], [35, 7, 5, 1]],
-    rings: [[29, 8]],
-    props: row('ribbon/1', 7, 38),
-    exits: [{ rect: [0, 15, 1, 4], to: 'm_drop', spawn: 'top' }, { rect: [39, 3, 1, 4], to: 'b_edge', spawn: 'left', requires: 'hackett.dead' }],
-    spawns: { left: [3, 19], right: [37, 7] },
+    solids: [[0, 19, 6, 9], [34, 19, 6, 9], [0, 0, 1, 15], [39, 8, 1, 11]],
+    platforms: [[33, 8, 6]],
+    rings: [[28, 8]],
+    props: row('ribbon/1', 8, 37),
+    exits: [{ rect: [0, 15, 1, 4], to: 'm_drop', spawn: 'top' }, { rect: [39, 4, 1, 4], to: 'b_edge', spawn: 'left', requires: 'hackett.dead' }],
+    spawns: { left: [3, 19], right: [36.5, 8] },
   },
 ];
