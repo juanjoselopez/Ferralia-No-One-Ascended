@@ -13,7 +13,8 @@ export const MELEE: readonly MeleeId[] = ['wrench', 'lance', 'maul'];
 export const RANGED: readonly RangedId[] = ['gauntlet', 'saw'];
 export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer' | 'muffle' | 'reply'
   | 'sweep' | 'stoke' | 'skewer' | 'trail' | 'contagion' | 'waves' | 'firm' | 'bell' | 'meteor' | 'epicenter' | 'hover' | 'teeth' | 'twin' | 'seeker' | 'orbit'
-  | 'dose' | 'oven' | 'aftershock' | 'tag' | 'splash';
+  | 'dose' | 'oven' | 'aftershock' | 'tag' | 'splash'
+  | 'ground' | 'fuse' | 'discharge' | 'rebound' | 'dynamo';
 
 export interface SkillDef {
   id: SkillId;
@@ -48,6 +49,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'blindside', xp: 640, name: 'skill.blindside', text: 'skill.blindside.text' },
       { id: 'muffle', xp: 840, name: 'skill.muffle', text: 'skill.muffle.text' },
       { id: 'dose', xp: 1060, name: 'skill.dose', text: 'skill.dose.text' },
+      { id: 'ground', xp: 1300, name: 'skill.ground', text: 'skill.ground.text' },
     ],
   },
   lance: {
@@ -59,6 +61,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'trail', xp: 230, name: 'skill.trail', text: 'skill.trail.text' },
       { id: 'contagion', xp: 360, name: 'skill.contagion', text: 'skill.contagion.text' },
       { id: 'oven', xp: 520, name: 'skill.oven', text: 'skill.oven.text' },
+      { id: 'fuse', xp: 700, name: 'skill.fuse', text: 'skill.fuse.text' },
     ],
   },
   maul: {
@@ -70,6 +73,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'meteor', xp: 250, name: 'skill.meteor', text: 'skill.meteor.text' },
       { id: 'epicenter', xp: 390, name: 'skill.epicenter', text: 'skill.epicenter.text' },
       { id: 'aftershock', xp: 560, name: 'skill.aftershock', text: 'skill.aftershock.text' },
+      { id: 'discharge', xp: 750, name: 'skill.discharge', text: 'skill.discharge.text' },
     ],
   },
   gauntlet: {
@@ -84,6 +88,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'tracer', xp: 740, name: 'skill.tracer', text: 'skill.tracer.text' },
       { id: 'reply', xp: 940, name: 'skill.reply', text: 'skill.reply.text' },
       { id: 'tag', xp: 1160, name: 'skill.tag', text: 'skill.tag.text' },
+      { id: 'rebound', xp: 1400, name: 'skill.rebound', text: 'skill.rebound.text' },
     ],
   },
   saw: {
@@ -95,6 +100,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'seeker', xp: 230, name: 'skill.seeker', text: 'skill.seeker.text' },
       { id: 'orbit', xp: 360, name: 'skill.orbit', text: 'skill.orbit.text' },
       { id: 'splash', xp: 520, name: 'skill.splash', text: 'skill.splash.text' },
+      { id: 'dynamo', xp: 700, name: 'skill.dynamo', text: 'skill.dynamo.text' },
     ],
   },
 };
@@ -107,6 +113,7 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   tar: 4, burner: 3, lamper: 4, walker: 3, torch: 5, absent: 6, dropper: 6, queue: 6,
   mole: 4, golem: 6, prospector: 5, echobat: 4, dangler: 4, listener: 6,
   vial: 3, twin: 5, sprayer: 6, vine: 4, aseptic: 6, reagent: 5,
+  rodman: 5, polar: 5, jumper: 5, shifter: 7, toll: 4, spool: 5,
 };
 
 /** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */

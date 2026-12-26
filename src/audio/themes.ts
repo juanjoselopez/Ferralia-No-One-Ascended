@@ -599,4 +599,93 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'drum', gain: 0.2, length: 0.1, notes: seq('k . h . s . h .') },
     ],
   },
+  // El Tendido: la tormenta empuja, y no va a ningún lado.
+  line: {
+    stepS: 0.15,
+    tracks: [
+      { wave: 'triangle', gain: 0.2, length: 0.6, notes: seq(`
+        E4 . . . . . G4 . . B4 . . | A4 . . G4 . . E4 . . . . . | C5 . . . . . B4 . . G4 . . | A4 . . . . . F#4 . . D4 . . |
+        E4 . . . . . B4 . . E5 . . | D5 . . . . . B4 . . G4 . . | C5 . . . . . A4 . . E4 . . | F#4 . . . . . D#4 . . . . . `) },
+      { wave: 'sawtooth', gain: 0.05, length: 0.3, notes: seq(`
+        E2 . E3 E2 . B2 E2 . E3 E2 . B2 | E2 . E3 E2 . B2 E2 . E3 E2 . B2 | C2 . C3 C2 . G2 C2 . C3 C2 . G2 | D2 . D3 D2 . A2 D2 . D3 D2 . A2 |
+        E2 . E3 E2 . B2 E2 . E3 E2 . B2 | G2 . G3 G2 . D3 G2 . G3 G2 . D3 | A2 . A3 A2 . E3 A2 . A3 A2 . E3 | B1 . B2 B1 . F#2 B1 . B2 B1 . F#2 `) },
+      { wave: 'drum', gain: 0.18, length: 0.1, notes: seq('k . h . . h s . h . . h') },
+    ],
+  },
+  // Mediodía: una canción de cuna que no se anima a terminar.
+  noon: {
+    stepS: 0.19,
+    tracks: [
+      { wave: 'sine', gain: 0.17, length: 0.9, attack: 0.01, notes: seq(`
+        A4 . C5 . F5 . . . | E5 . D5 . . . . . | D5 . . . A#4 . D5 . | C5 . . . . . . . |
+        A4 . C5 . F5 . . . | A5 . F5 . . . D5 . | G5 . . . F5 . D5 . | E5 . . . . . . . `) },
+      { wave: 'triangle', gain: 0.15, length: 0.5, notes: seq(`
+        F2 . . C3 . . F2 . | D2 . . A2 . . D2 . | A#1 . . F2 . . A#1 . | C2 . . G2 . . C2 . |
+        F2 . . C3 . . F2 . | D2 . . A2 . . D2 . | G2 . . D3 . . G2 . | C2 . . G2 . . C2 . `) },
+      { wave: 'drum', gain: 0.07, length: 0.05, notes: seq('h . h h . h h .') },
+    ],
+  },
+  // La Subestación: suena, se corta, vuelve.
+  grid: {
+    stepS: 0.16,
+    tracks: [
+      { wave: 'square', gain: 0.06, length: 0.35, notes: seq(`
+        C4 . D#4 . G4 . D#4 . | . . . . . . . . | C4 . D#4 . G#4 . G4 . | . . . . . . . . |
+        F4 . G#4 . C5 . G#4 . | . . . . . . . . | G4 . B4 . D5 . B4 . | . . . . . . . . `) },
+      { wave: 'triangle', gain: 0.22, length: 0.5, notes: seq(`
+        C2 . . C2 . . C3 . | C2 . . . . . . . | G#1 . . G#1 . . G#2 . | G#1 . . . . . . . |
+        F2 . . F2 . . F3 . | F2 . . . . . . . | G1 . . G1 . . G2 . | G1 . . . . . . . `) },
+      { wave: 'drum', gain: 0.2, length: 0.08, notes: seq('k . h . s . h . . . . . . . h .') },
+    ],
+  },
+  // Las Bobinas: dos líneas que se buscan y se rechazan.
+  coil: {
+    stepS: 0.14,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.06, length: 0.4, notes: seq(`
+        B4 . F#4 . B4 . D5 . | C5 . G4 . C5 . E5 . | B4 . F#4 . B4 . F#5 . | E5 . C5 . G4 . . . |
+        G4 . B4 . E5 . G5 . | F#5 . C#5 . A#4 . F#4 . | G4 . B4 . D5 . G5 . | F#5 . E5 . C#5 . A#4 . `) },
+      { wave: 'triangle', gain: 0.22, length: 0.4, notes: seq(`
+        B1 . B2 . B1 B2 . B2 | C2 . C3 . C2 C3 . C3 | B1 . B2 . B1 B2 . B2 | C2 . C3 . C2 C3 . C3 |
+        E2 . E3 . E2 E3 . E3 | F#1 . F#2 . F#1 F#2 . F#2 | G1 . G2 . G1 G2 . G2 | F#1 . F#2 . F#1 F#2 . F#2 `) },
+      { wave: 'drum', gain: 0.2, length: 0.08, notes: seq('k h . h s . k h') },
+    ],
+  },
+  // La Jaula: casi nada, y lejos.
+  cage: {
+    stepS: 0.3,
+    tracks: [
+      { wave: 'sine', gain: 0.15, length: 1.6, attack: 0.05, notes: seq(`
+        A4 . . . . . E4 . | . . . . F4 . . . | E4 . . . . . . . | . . . . . . . . |
+        A4 . . . . . C5 . | . . . . B4 . . . | G#4 . . . . . . . | . . . . . . . . `) },
+      { wave: 'triangle', gain: 0.16, length: 2.2, attack: 0.2, notes: seq(`
+        A2 . . . . . . . | F2 . . . . . . . | A2 . . . . . . . | E2 . . . . . . . |
+        A2 . . . . . . . | D2 . . . . . . . | E2 . . . . . . . | E2 . . . . . . . `) },
+    ],
+  },
+  // La Corona: un minué para una sola persona.
+  crown: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'square', gain: 0.05, length: 0.6, notes: seq(`
+        G4 . A#4 . D5 . | F#5 . . D5 . . | G5 . F5 . D#5 . | D#5 . . C5 . . | A4 . C5 . F5 . | D5 . . A#4 . . | G4 . A#4 . D#5 . | D5 . . . . . |
+        G5 . D5 . A#4 . | A4 . . D5 . . | A#4 . D5 . G5 . | G5 . . D#5 . . | C5 . F5 . A5 . | A#5 . . F5 . . | D#5 . C5 . A4 . | F#4 . . . . . `) },
+      { wave: 'triangle', gain: 0.18, length: 0.4, notes: seq(`
+        G2 . D3 . D3 . | D2 . A2 . A2 . | G2 . D3 . D3 . | C2 . G2 . G2 . | F2 . C3 . C3 . | A#1 . F2 . F2 . | D#2 . A#2 . A#2 . | D2 . A2 . A2 . |
+        G2 . D3 . D3 . | D2 . A2 . A2 . | G2 . D3 . D3 . | C2 . G2 . G2 . | F2 . C3 . C3 . | A#1 . F2 . F2 . | C2 . D#2 . D#2 . | D2 . A2 . A2 . `) },
+      { wave: 'drum', gain: 0.1, length: 0.05, notes: seq('k . h . h .') },
+    ],
+  },
+  // El turno: la misma canción de cuna, y esta vez termina.
+  shift: {
+    stepS: 0.27,
+    tracks: [
+      { wave: 'triangle', gain: 0.17, length: 1.2, attack: 0.02, notes: seq(`
+        A4 . C5 F5 . . | E5 . D5 . . . | D5 . A#4 D5 . . | C5 . . . . . |
+        A4 . C5 E5 . . | D5 . A4 . . . | A#4 . D5 G4 . . | F4 . . . . . `) },
+      { wave: 'sine', gain: 0.18, length: 1.4, notes: seq(`
+        F2 . . C3 . . | D2 . . A2 . . | A#1 . . F2 . . | C2 . . G2 . . |
+        A1 . . E2 . . | D2 . . A2 . . | G2 . . C2 . . | F2 . . C2 . . `) },
+    ],
+  },
 };

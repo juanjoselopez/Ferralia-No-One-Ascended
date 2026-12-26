@@ -106,6 +106,26 @@ const SOUNDS = {
     { wave: 'sine', from: 1320, to: 990, time: 0.18, gain: 0.2, delay: 0.12 },
   ],
   /** Pozo Negro. */
+  pulseOn: [{ wave: 'sine', from: 90, to: 180, time: 0.16, gain: 0.16 }, { wave: 'square', from: 60, to: 62, time: 0.1, gain: 0.03 }],
+  pulseOff: [{ wave: 'sine', from: 170, to: 60, time: 0.2, gain: 0.13 }],
+  zap: [
+    { wave: 'sawtooth', from: 1900, to: 240, time: 0.13, gain: 0.16 },
+    { wave: 'noise', from: 5200, to: 1400, time: 0.12, gain: 0.34 },
+  ],
+  thunder: [
+    { wave: 'noise', from: 5600, to: 700, time: 0.1, gain: 0.6 },
+    { wave: 'noise', from: 520, to: 46, time: 1.5, gain: 1, delay: 0.03 },
+    { wave: 'sine', from: 92, to: 30, time: 1.1, gain: 0.45, delay: 0.03 },
+  ],
+  polar: [
+    { wave: 'sine', from: 180, to: 520, time: 0.22, gain: 0.26 },
+    { wave: 'triangle', from: 520, to: 260, time: 0.24, gain: 0.14, delay: 0.1 },
+  ],
+  snore: [
+    { wave: 'noise', from: 170, to: 330, time: 0.85, gain: 0.2 },
+    { wave: 'noise', from: 520, to: 260, time: 0.7, gain: 0.08, delay: 1.1 },
+  ],
+  zip: [{ wave: 'noise', from: 900, to: 2400, time: 0.35, gain: 0.2 }],
   lampOn: [
     { wave: 'triangle', from: 900, to: 1500, time: 0.08, gain: 0.22 },
     { wave: 'sine', from: 420, to: 640, time: 0.3, gain: 0.14, delay: 0.04 },

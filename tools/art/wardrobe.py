@@ -9,9 +9,10 @@ import heads_refinery
 import heads_river
 import heads_road
 import heads_town
+import heads_volt
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS, **heads_volt.HEADS}
 
 NEW = {
     # Cogsend
@@ -78,6 +79,12 @@ NEW = {
     "sloth": dict(fur="#9C8466", belly="#E6D4B0", coat="#B8C4AC", eye="#7A5A3A", bulk=1.4, tail="none", wear=(("number", "#F0ECDC"),)),
     "volunteer": dict(fur="#8E7680", belly="#DCD8CC", coat="#B8C4AC", eye="#B8A870", hair="", tail="puff", bulk=1, wear=(("number", "#F0ECDC"),)),
     "fango": dict(fur="#7C9450", belly="#DCD8A0", coat="#5A6E7E", eye="#E8B83A", trim="", bulk=3, tail="none", wear=(("apron", "#F0F0E4"),)),
+    # Central Jaula de Tormentas
+    "nela": dict(fur="#DDB27C", belly="#F8E8CC", coat="#4A6478", hat="#B8504A", eye="#4A78C0", pants="#3A4458", wear=(("overalls", "#D8D0BC"),)),
+    "casimiro": dict(fur="#98949E", belly="#E8E4E0", coat="#6A8A9A", eye="#8A6A3A", bulk=1.6, tail="none", wear=(("plaid", "#8AA8B4"),)),
+    "abel": dict(fur="#6E4A5A", belly="#C8A0A0", coat="#3E4A5E", eye="#1C1826", hair="#D8A070", tail="none", wear=(("lapel", "#5A6A82"),)),
+    "dominga": dict(fur="#6AA85A", belly="#D8E09A", coat="#E0A040", hat="#D87A4A", eye="#E0902A", neck=2, tail="long", bulk=1.2, wear=(("beads", "#F4ECD8"),)),
+    "salas": dict(fur="#EDE8E2", belly="#EDE8E2", coat="#F4F4EE", eye="#5A7A3A", trim="", neck=3, tail="long", tail_color="#D8D2CC", wear=(("lapel", "#4E8A8E"),)),
 }
 
 

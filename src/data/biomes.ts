@@ -6,6 +6,7 @@
 import type { RoomDef } from '../core/types';
 import type { TextKey } from '../i18n';
 import { CALM_ROOMS, STILL_ROOMS } from './rooms/calm';
+import { CAGE_ROOMS, CROWN_ROOMS } from './rooms/cage';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
@@ -23,8 +24,10 @@ import { RUIN_ROOMS } from './rooms/ruins';
 import { SALVIA_ROOMS } from './rooms/salvia';
 import { SHAFT_ROOMS } from './rooms/shafts';
 import { CREST_ROOMS, SLUICE_ROOMS } from './rooms/sluice';
+import { COIL_ROOMS, GRID_ROOMS } from './rooms/substation';
 import { MILL_ROOMS } from './rooms/sawmill';
 import { KNOT_ROOMS, STUMP_ROOMS } from './rooms/stumps';
+import { LINE_ROOMS, NOON_ROOMS } from './rooms/tendido';
 import { TOWER_ROOMS } from './rooms/tower';
 import { TANK_ROOMS } from './rooms/tanks';
 import { TAR_ROOMS } from './rooms/tar';
@@ -88,6 +91,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'lab', name: 'biome.lab', color: 0x4a8a84, rooms: LAB_ROOMS, sheet: 'verdin' },
   { id: 'calm', name: 'biome.calm', color: 0x9ab8b4, rooms: CALM_ROOMS, sheet: 'calm' },
   { id: 'still', name: 'biome.still', color: 0x8a6a94, rooms: STILL_ROOMS, sheet: 'calm' },
+  { id: 'line', name: 'biome.line', color: 0x5a74a8, rooms: LINE_ROOMS, sheet: 'noon' },
+  { id: 'noon', name: 'biome.noon', color: 0xe0c890, rooms: NOON_ROOMS, sheet: 'noon' },
+  { id: 'grid', name: 'biome.grid', color: 0x7a98a8, rooms: GRID_ROOMS, sheet: 'noon' },
+  { id: 'coil', name: 'biome.coil', color: 0x8a5aa8, rooms: COIL_ROOMS, sheet: 'storm' },
+  { id: 'cage', name: 'biome.cage', color: 0x3e4a78, rooms: CAGE_ROOMS, sheet: 'storm' },
+  { id: 'crown', name: 'biome.crown', color: 0xc87a50, rooms: CROWN_ROOMS, sheet: 'storm' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

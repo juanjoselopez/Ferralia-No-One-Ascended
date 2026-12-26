@@ -26,6 +26,10 @@ import { waste } from './waste';
 import { whisper } from './whisper';
 import { average } from './average';
 import { calm } from './calm';
+import { goodnight } from './goodnight';
+import { linetwo } from './linetwo';
+import { noonday } from './noonday';
+import { stormcage } from './stormcage';
 import { unlabeled } from './unlabeled';
 import { verdin } from './verdin';
 import type { TextKey } from './index';
@@ -60,13 +64,17 @@ export const en: Record<TextKey, string> = {
   ...calm.en,
   ...unlabeled.en,
   ...verdin.en,
+  ...linetwo.en,
+  ...goodnight.en,
+  ...noonday.en,
+  ...stormcage.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 7 · test version',
+  'title.version': 'Prologue to Chapter 8 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

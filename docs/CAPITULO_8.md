@@ -1,6 +1,6 @@
 # Capítulo 8. Central Jaula de Tormentas
 
-> **Estado: plan.** Las decisiones que cambian la historia están en la [sección 12](#12-decisiones). Los diálogos son una muestra del tono.
+> **Estado: plan aprobado, en construcción.** Las decisiones que cambian la historia están en la [sección 12](#12-decisiones). Los diálogos son una muestra del tono.
 
 **Revela la trama del capítulo.**
 
@@ -192,8 +192,8 @@ Son 30 salas. Se llega desde los Tejados de Cogsend, en la cabina por la que se 
 | **Nela** | Fenec | Hermana mayor de Pip. Técnica. Duerme de a dos horas |
 | **Volta** | Colibrí | Supervisora de las Bobinas. Once años sin parar |
 | **Ferro Kade** | Pavo real | Dueño de la Central. Le teme a la oscuridad |
-| **Ulises** | Koala | No duerme hace tres años. Para un koala es una tragedia |
-| **Fermín** | Murciélago | Se mudó por trabajo. Usa tres pares de lentes oscuros |
+| **Casimiro** | Koala | No duerme hace tres años. Para un koala es una tragedia |
+| **Abel** | Murciélago | Se mudó por trabajo. Usa tres pares de lentes oscuros |
 | **Dominga** | Iguana | La única feliz con tanta luz |
 | **Dra. Salas** | Cebra | Atiende sola las cuarenta y una camas |
 | **Disyuntor 40** | Máquina | Da las gracias por la paciencia |
@@ -218,16 +218,16 @@ Volta y Kade eran una hurona y un toro en el primer boceto. Cambian porque ya ha
 | **Dos horas** *(8.1)* | Principal | Barnaby | Quién apaga Cogsend todas las noches |
 | **Buenas noches** *(8.2)* | Principal | Nela | Apagar la Central sin apagar el hospital |
 | **Cartas al viento** | Secundaria | Pip | Seis cartas que se volaron en el viaje |
-| **Una siesta** | Secundaria | Ulises | Conseguir oscuridad para una persona |
+| **Una siesta** | Secundaria | Casimiro | Conseguir oscuridad para una persona |
 | **La cuenta de la luz** | Secundaria | Dominga | Cacería de Medidores |
-| **Tres pares de lentes** | Secundaria | Fermín | Un murciélago que quiere volver a colgarse |
+| **Tres pares de lentes** | Secundaria | Abel | Un murciélago que quiere volver a colgarse |
 | **El turno** | Secundaria | Nela *(después)* | Sumar gente para cuidar la caldera. Se recorre el mundo pidiendo una hora a cada quien |
 
 Etapas: 1. el Tendido y Mediodía · 2. la Subestación y Disyuntor · 3. las Bobinas y Volta · 4. la Jaula sin Eco y el Trueno · 5. la Corona, Kade y la primera noche · 6. regreso, secundarias, inglés, pruebas del capítulo y documentos.
 
 ## 12. Decisiones
 
-*Por confirmar con el autor.*
+Las cuatro primeras las eligió el autor; la quinta sigue la regla de las ocho fábricas.
 
 1. **Eco se apaga durante la Jaula.** Presta su carga al hospital porque quiere.
 2. **Eco vuelve con una frase que no es suya:** «revisado once mil veces». Es la que dirá SIBYL en el capítulo 11. Quien no la reconozca no pierde nada.

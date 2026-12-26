@@ -64,7 +64,7 @@ export const TOWN_ROOMS: RoomDef[] = [
         { when: ['prologue.done'], talk: 'C1-plaza-olmo' }, { when: ['C1-memory-2', 'prologue.done'], talk: 'C1-olmo-doubt', once: true }, { when: ['C1-olmo-lamp'], talk: 'C1-olmo-3' }, { when: ['C2-15'], talk: 'C2-plaza-olmo' }, { when: ['C3-12'], talk: 'C3-plaza-olmo' }, { when: ['C4-lia'], talk: 'C4-olmo' },
       ], faceLeft: true },
       { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [
-        { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' }, { when: ['C2-15'], talk: 'C2-plaza-lia' }, { when: ['C3-12'], talk: 'C3-plaza-lia' }, { when: ['C4-end'], talk: 'C4-lia' }, { when: ['ch7.done'], talk: 'C7-lia-2' },
+        { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' }, { when: ['C2-15'], talk: 'C2-plaza-lia' }, { when: ['C3-12'], talk: 'C3-plaza-lia' }, { when: ['C4-end'], talk: 'C4-lia' }, { when: ['ch7.done'], talk: 'C7-lia-2' }, { when: ['C8-14'], talk: 'C8-lia-1' },
       ], away: [['C7-01', 'ch7.done']] },
     ],
     beacon: { x: 14, y: 19, spawn: 'beacon' },
@@ -109,8 +109,8 @@ export const TOWN_ROOMS: RoomDef[] = [
     lanterns: [[14, 27, 14, 5], [57, 76, 12.5, 7]],
     enemies: [['bat', 24, 14], ['bat', 36, 12], ['bat', 47, 14], ['bat', 61, 11], ['bat', 74, 10]],
     hints: [{ x: 22, range: 8, text: 'hint.shoot' }],
-    exits: [{ rect: [0, 0, 1, 22], to: 'plaza', spawn: 'right' }, { rect: [95, 0, 1, 19], to: 'alley', spawn: 'left' }],
+    exits: [{ rect: [0, 0, 1, 22], to: 'plaza', spawn: 'right' }, { rect: [95, 0, 1, 19], to: 'alley', spawn: 'left' }, { rect: [89, 16, 2, 3], to: 'te_dock', spawn: 'cabin', door: true, by: 'up', requires: 'C8-01' }],
     pickups: [{ kind: 'gear', id: 'gear.roofs', x: 12.5, y: 8 }, { kind: 'core', id: 'core.cables', x: 58.5, y: 4 }],
-    spawns: { left: [2.5, 22], right: [93, 19] },
+    spawns: { left: [2.5, 22], right: [93, 19], cabin: [90, 19] },
   },
 ];

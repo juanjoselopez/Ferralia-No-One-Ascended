@@ -4,13 +4,13 @@
  */
 import type { EnemyKind } from '../core/types';
 
-export const AILMENTS = ['burn', 'poison', 'wet', 'fear', 'daze'] as const;
+export const AILMENTS = ['burn', 'poison', 'wet', 'fear', 'daze', 'cramp'] as const;
 export type Ailment = (typeof AILMENTS)[number];
 
 /** Con qué se hizo daño: decide qué estado se junta. */
-export type Element = 'fire' | 'poison' | 'water' | 'fear' | 'noise';
+export type Element = 'fire' | 'poison' | 'water' | 'fear' | 'noise' | 'shock';
 
-export const AILMENT_OF: Record<Element, Ailment> = { fire: 'burn', poison: 'poison', water: 'wet', fear: 'fear', noise: 'daze' };
+export const AILMENT_OF: Record<Element, Ailment> = { fire: 'burn', poison: 'poison', water: 'wet', fear: 'fear', noise: 'daze', shock: 'cramp' };
 
 interface AilmentRule {
   /** Cuántos hay que juntar. */
@@ -38,6 +38,8 @@ export const AILMENT_RULES: Record<Ailment, AilmentRule> = {
   fear: { stacks: 5, gapMs: 3600, fadeMs: 1500, lastMs: 14_000, immuneMs: 9000 },
   /** Se cruzan izquierda y derecha, igual que con las esporas. */
   daze: { stacks: 4, gapMs: 900, fadeMs: 5000, lastMs: 2400, immuneMs: 8000 },
+  /** El cuerpo se traba un instante. La ropa mojada lo adelanta. */
+  cramp: { stacks: 3, gapMs: 900, fadeMs: 5200, lastMs: 700, immuneMs: 6000 },
 };
 
 /** Lo que el golpe de más quita con la ropa mojada, y el envión de quien está asustado. */
@@ -55,4 +57,5 @@ export const ELEMENT_OF: Partial<Record<EnemyKind, Element>> = {
   eel: 'water', jelly: 'water', suit: 'water', turtle: 'water', net: 'water',
   absent: 'fear', dropper: 'fear', queue: 'fear', dangler: 'fear',
   echobat: 'noise', listener: 'noise',
+  rodman: 'shock', polar: 'shock', jumper: 'shock', shifter: 'shock', spool: 'shock',
 };

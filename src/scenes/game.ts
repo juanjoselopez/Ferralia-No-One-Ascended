@@ -21,6 +21,7 @@ import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
+import { buildGrid } from '../story/grid';
 import { buildMachinery } from '../story/machinery';
 import { buildAirworks } from '../story/airworks';
 import { buildRefinery, type WallLamp } from '../story/refinery';
@@ -48,13 +49,18 @@ import { Molten } from '../systems/molten';
 import { QuestTracker } from '../systems/progress';
 import { Noise } from '../systems/noise';
 import { Optics } from '../systems/optics';
+import { PhaseDash } from '../systems/phase';
+import { Polarity } from '../systems/polarity';
+import { Pulse } from '../systems/pulse';
 import { RecallField } from '../systems/recall';
 import { addFlood, drawMud, type Flood } from '../systems/river';
 import { Room } from '../systems/room';
 import { Seismic } from '../systems/seismic';
 import { Spills } from '../systems/spills';
+import { Storm } from '../systems/storm';
 import { Sun } from '../systems/sun';
 import { Tarfire } from '../systems/tarfire';
+import { Volts } from '../systems/volts';
 import { Water } from '../systems/water';
 import type { UiScene } from './ui';
 
@@ -124,6 +130,14 @@ export class GameScene extends Phaser.Scene {
   readonly lamps: WallLamp[] = [];
   /** Argollas, ramas y cosas de las que se puede tirar. */
   readonly anchors: Anchor[] = [];
+  /** Ritmo de la corriente; sin él, todo está siempre encendido. */
+  pulse!: Pulse;
+  volts!: Volts;
+  phase!: PhaseDash;
+  /** Solo donde caen rayos. */
+  storm?: Storm;
+  /** Solo donde hay imanes. */
+  polarity?: Polarity;
   recall!: RecallField;
   compass!: Compass;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
@@ -173,8 +187,11 @@ export class GameScene extends Phaser.Scene {
     delete this.air;
     delete this.gloom;
     delete this.tarfire;
+    delete this.storm;
+    delete this.polarity;
 
     this.fx = new Effects(this);
+    this.volts = new Volts(this);
     this.combat = new Combat(this);
     this.mines = new Mines(this);
     this.spills = new Spills(this);
@@ -183,15 +200,19 @@ export class GameScene extends Phaser.Scene {
     this.room = new Room(this, def, this.fx);
     this.noise = new Noise(this);
     this.seismic = new Seismic(this);
+    this.phase = new PhaseDash(this);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
 
-    if (state.can('spark') && !def.cutscene) this.eco = new Eco(this, this.player.x, this.player.y - 50);
+    this.pulse = new Pulse(this, def);
+    if (state.can('spark') && !def.cutscene && !state.ecoSleeps) this.eco = new Eco(this, this.player.x, this.player.y - 50);
     const shade = shadeOf(def);
     if (shade) this.gloom = new Gloom(this, shade);
+    if (def.storm) this.storm = new Storm(this, def.storm.ms);
+    if (def.magnets) this.polarity = new Polarity(this, def.magnets);
     this.lamp = new Lamp(this);
     this.ailments = new Ailments(this);
     this.gas = new Gas(this, def.gas ?? []);
@@ -237,6 +258,7 @@ export class GameScene extends Phaser.Scene {
     buildQuarry(this);
     buildThickets(this);
     buildLaboratory(this);
+    buildGrid(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -245,7 +267,9 @@ export class GameScene extends Phaser.Scene {
     const dt = Math.min(delta, 40);
     playlog.time(this.room.def.id, delta);
     if (this.combat.frozen(dt)) return;
+    this.polarity?.tick(dt);
     this.player.tick(dt);
+    this.phase.tick();
     this.miri?.tick(dt);
     this.eco?.tick(dt);
     this.lamp.tick(dt);
@@ -260,6 +284,7 @@ export class GameScene extends Phaser.Scene {
     this.molten?.tick(dt);
     this.water?.tick(dt);
     this.flood?.tick(dt);
+    this.storm?.tick(dt);
     this.air?.tick(dt);
     this.mines.tick(dt);
     this.spills.tick(dt);

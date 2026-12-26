@@ -9,8 +9,9 @@ import { settings, state } from '../core/state';
 import { MELEE, RANGED, type WeaponId, WEAPONS } from '../data/skills';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
-import { Actor, approach, PERSON_FEET } from './actor';
+import { Actor, approach, PERSON_FEET, PERSON_HEIGHT } from './actor';
 import { Aerial } from './aerial';
+import { CableRide } from './cable';
 import { Gauntlet } from './gauntlet';
 import { Hook } from './hook';
 import { Lance } from './lance';
@@ -19,6 +20,8 @@ import { Wade } from './wade';
 import { Wrench } from './wrench';
 
 const GHOST_EVERY_MS = 35;
+/** Lo que ocupa Rook de pie. */
+const [BODY_W, BODY_H] = [14, 34];
 /** Cuánto se aparta de las púas el último lugar firme. */
 const SAFE_GAP_PX = 20;
 /** Parte de la velocidad que queda bajo una red. */
@@ -59,6 +62,8 @@ export class Player extends Actor {
   dizzy = 0;
   /** Ráfaga que lo empuja; quien sopla la renueva en cada cuadro. */
   wind = 0;
+  /** Camina por el techo. */
+  private upsideDown = false;
   private hurtTime = 0;
   private invulnerable = 0;
   private ghostTime = 0;
@@ -71,12 +76,13 @@ export class Player extends Actor {
   private readonly lance: Lance;
   readonly roll: Roll;
   readonly hook: Hook;
+  readonly cable: CableRide;
   readonly wade: Wade;
   /** Cuánto lleva pulsada la Chispa; al sostenerla, Eco recuerda. */
   private sparkHeld = 0;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
-    super(game, x, y, 'rook/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
+    super(game, x, y, 'rook/idle/0', { w: BODY_W, h: BODY_H, feet: PERSON_FEET });
     this.setDepth(DEPTH.player);
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
@@ -86,11 +92,43 @@ export class Player extends Actor {
     this.lance = new Lance(game, this);
     this.roll = new Roll(game, this);
     this.hook = new Hook(game, this);
+    this.cable = new CableRide(game, this);
     this.wade = new Wade(game, this);
   }
 
   get dashing(): boolean {
     return this.dashTime > 0;
+  }
+
+  /** Cruza rejas de energía y enemigos. */
+  get phasing(): boolean {
+    return this.dashing && state.can('phase');
+  }
+
+  /** Todavía no se repone de un golpe. */
+  get reeling(): boolean {
+    return this.hurtTime > 0;
+  }
+
+  /** Cabeza abajo, con los pies en el techo. El cuerpo no se mueve: cambia de lugar el dibujo. */
+  invert(on: boolean): void {
+    const up = PERSON_FEET - BODY_H;
+    // Los pies del dibujo dado vuelta tienen que quedar donde empieza el cuerpo.
+    const top = PERSON_HEIGHT - PERSON_FEET;
+    this.setFlipY(on).setOrigin(0.5, (on ? top + BODY_H : PERSON_FEET) / PERSON_HEIGHT);
+    this.body.setOffset((this.width - BODY_W) / 2, on ? top : up);
+    this.upsideDown = on;
+  }
+
+  /** Calambre: el cuerpo no responde por un momento. */
+  seize(ms: number): void {
+    this.hurtTime = Math.max(this.hurtTime, ms);
+    this.aerial.reset();
+    this.wrench.cancel();
+    this.gauntlet.reset();
+    this.lance.reset();
+    this.cable.drop();
+    this.body.setAllowGravity(true).setVelocityX(0);
   }
 
   /** Atraviesa plataformas al bajar. */
@@ -164,6 +202,7 @@ export class Player extends Actor {
     input.mirrored = this.dizzy > 0 && !this.frozen;
     if (this.frozen) {
       this.hook.cut();
+      this.cable.drop();
       this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
       this.wrench.cancel();
@@ -181,6 +220,11 @@ export class Player extends Actor {
       this.handleDash();
       if (this.roll.active) {
         // Empieza en este mismo cuadro.
+      } else if (!this.dashing && this.cable.tick(dt)) {
+        this.aerial.reset();
+        this.wrench.cancel();
+        this.gauntlet.tick(dt);
+        this.handleEco(dt);
       } else if (this.hook.tick(dt)) {
         this.aerial.reset();
         this.wrench.cancel();
@@ -243,6 +287,7 @@ export class Player extends Actor {
     this.dizzy -= dt;
     this.drowsy -= dt;
     this.hook.countDown(dt);
+    this.cable.countDown(dt);
     this.hurtTime -= dt;
     this.dropTime -= dt;
     this.aerial.countDown(dt);
@@ -392,7 +437,7 @@ export class Player extends Actor {
   }
 
   private applyFall(): void {
-    if (this.dashing || this.hook.active || this.aerial.diving || this.wade.medium !== 'air') return;
+    if (this.dashing || this.hook.active || this.cable.active || this.upsideDown || this.aerial.diving || this.wade.medium !== 'air') return;
     const falling = this.body.velocity.y > 0;
     this.body.setGravityY(falling ? (ROOK.fallGravityFactor - 1) * this.scene.physics.world.gravity.y : 0);
     if (this.body.velocity.y > ROOK.maxFallSpeed) this.body.setVelocityY(ROOK.maxFallSpeed);
@@ -422,7 +467,7 @@ export class Player extends Actor {
     if (this.hurtTime > 0) return this.loop('rook/hurt');
     if (this.wrench.thrusting) return this.still(this.wrench.frame);
     if (this.roll.active) return this.loop('rook/roll');
-    if (this.hook.active) return this.loop('rook/swing');
+    if (this.hook.active || this.cable.active) return this.loop('rook/swing');
     if (this.dashing) return this.loop('rook/dash');
     if (this.aerial.diving) return this.loop(this.wrench.divePose);
     if (this.aerial.grip) return this.loop('rook/wall');
@@ -430,6 +475,7 @@ export class Player extends Actor {
     const { aiming, up } = this.gauntlet;
     if (this.gliding && !aiming) return this.loop('rook/glide');
     if (aiming && up) return this.loop('rook/shootup');
+    if (this.upsideDown) return this.loop(Math.abs(this.body.velocity.x) > 12 ? 'rook/run' : 'rook/idle');
     if (!this.grounded) {
       if (!aiming && this.wade.medium === 'water' && this.body.velocity.y > -ROOK.jumpSpeed / 2) return this.loop('rook/swim');
       if (aiming) return this.loop('rook/airshoot');
@@ -454,9 +500,10 @@ export class Player extends Actor {
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
     const { extra, fling } = this.game.ailments.impact(element);
-    if (!settings.assist || this.assistShield) state.data.hp = Math.max(0, state.data.hp - damage - (damage ? extra : 0));
+    if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(0, state.data.hp - damage - (damage ? extra : 0)));
     playlog.hit(this.game.room.def.id);
     this.hook.cut();
+    this.cable.drop();
     this.invulnerable = ROOK.invulnerableMs;
     if (this.wrench.planted && !fling && state.data.hp > 0) {
       this.game.fx.shake(4, 140);
@@ -482,6 +529,17 @@ export class Player extends Actor {
     return true;
   }
 
+  /** «Fusible»: con la Lanza en la mano, el golpe que acabaría con Rook la quema a ella. Una vez por descanso. */
+  private fused(hp: number): number {
+    if (hp > 0 || state.melee !== 'lance' || state.fuseBlown || !state.skill('fuse')) return hp;
+    state.fuseBlown = true;
+    this.game.fx.levelUp(this);
+    this.game.volts.zap(this.x - 24, this.y - 60, this.x + 20, this.y, 1.6, 420);
+    this.game.ui.toast('skill.fuse');
+    audio.sfx('zap');
+    return 1;
+  }
+
   /** Vuelve al último lugar firme tras caer. */
   returnToSafety(): void {
     this.body.reset(this.safe.x, this.safe.y);
@@ -489,6 +547,7 @@ export class Player extends Actor {
     this.dashTime = 0;
     this.roll.end();
     this.hook.cut();
+    this.cable.drop();
     this.wade.medium = 'air';
     this.aerial.reset();
     this.hurtTime = 120;

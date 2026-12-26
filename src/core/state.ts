@@ -22,8 +22,11 @@ export interface Checkpoint {
 }
 
 /** Chips de Eco, en el orden en que aparecen y se recorren. */
-export const CHIPS = ['ember', 'frost', 'wind'] as const;
+export const CHIPS = ['ember', 'frost', 'wind', 'storm'] as const;
 export type Chip = (typeof CHIPS)[number];
+
+/** Entre qué sucesos Eco está apagado. */
+const ECO_OFF = { from: 'C8-lend', until: 'C8-wake' } as const;
 
 interface SaveData {
   version: number;
@@ -114,6 +117,8 @@ class GameState {
   ailments = healthy();
   /** Repetición de una nota de prueba: se juega, pero no se guarda. */
   sandbox = false;
+  /** «Fusible» ya se quemó desde el último descanso. */
+  fuseBlown = false;
 
   hasSave(): boolean {
     return read<SaveData>(SAVE_KEY)?.version === SAVE_VERSION;
@@ -180,6 +185,11 @@ class GameState {
 
   can(ability: Ability): boolean {
     return this.data.abilities.includes(ability);
+  }
+
+  /** Eco prestó su carga: está apagado y no acompaña. */
+  get ecoSleeps(): boolean {
+    return this.has(ECO_OFF.from) && !this.has(ECO_OFF.until);
   }
 
   /** Chip activo de Eco, o nada si aún no tiene ninguno. */
@@ -249,6 +259,7 @@ class GameState {
 
   healFully(): void {
     this.data.hp = this.data.maxHp;
+    this.fuseBlown = false;
     this.ailments = healthy();
   }
 }

@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { AILMENT_OF, AILMENT_RULES, AILMENTS, type Ailment, DIM_FEAR, type Element, LOUD, WET_DAMAGE } from '../config/ailments';
+import { CRAMP } from '../config/voltage';
 import { DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { settings, state } from '../core/state';
@@ -53,14 +54,29 @@ export class Ailments {
     now.count++;
     now.gap = rule.gapMs * (settings.assist ? 1.8 : 1);
     now.fade = rule.fadeMs;
-    if (now.count < rule.stacks) return;
+    if (now.count < this.enough(kind)) return;
     now.count = 0;
     now.left = rule.lastMs;
     now.bites = settings.assist ? Math.floor((rule.bite?.times ?? 0) / 2) : (rule.bite?.times ?? 0);
     audio.sfx('warn');
     if (kind === 'daze') this.game.player.dizzy = Math.max(this.game.player.dizzy, rule.lastMs);
+    if (kind === 'cramp') this.lock();
     if (this.game.once(`ail.${kind}`)) this.game.ui.hint(`hint.ail.${kind}`, 8000);
     else this.game.ui.toast(`ail.${kind}`);
+  }
+
+  /** Cuántos hacen falta para que haga efecto. */
+  private enough(kind: Ailment): number {
+    return kind === 'cramp' && (this.active('wet') || this.of('wet').count > 0) ? CRAMP.wetStacks : AILMENT_RULES[kind].stacks;
+  }
+
+  /** «Toma a tierra»: con la Llave en la mano, el Calambre se va por el suelo. */
+  private lock(): void {
+    const { player, volts } = this.game;
+    volts.zap(player.x - 10, player.y - 40, player.x + 10, player.y, 1, 300);
+    if (state.melee === 'wrench' && state.skill('ground')) return;
+    // Un momento después: antes tiene que terminar el retroceso del golpe.
+    this.game.time.delayedCall(120, () => player.active && !player.frozen && player.seize(CRAMP.lockMs));
   }
 
   /** Lo que un golpe provoca según el estado de Rook. Consume la ropa mojada y el miedo, y suma lo que trae el golpe. */

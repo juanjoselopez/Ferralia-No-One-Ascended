@@ -11,6 +11,7 @@ export type Speaker =
   | 'candida' | 'gaspar' | 'tita' | 'mabel' | 'varga'
   | 'grit' | 'basalto' | 'vera' | 'timo' | 'rocco'
   | 'remedios' | 'nico' | 'sloth' | 'volunteer' | 'fango' | 'lucanne' | 'nine'
+  | 'nela' | 'casimiro' | 'abel' | 'dominga' | 'salas' | 'volta' | 'kade' | 'switcher'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
   | 'record';
 

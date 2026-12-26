@@ -7,6 +7,7 @@ import { RIVER_FLAG } from '../core/world';
 import { idleFountain } from './nightshift';
 import { fountainWakes } from './epilogue';
 import type { Story } from './index';
+import { parkedCabin } from './nightfall';
 import { addGate, addSwitch } from './devices';
 
 const dump: Story = (game) => {
@@ -95,6 +96,7 @@ const well: Story = (game) => {
 };
 
 const roofs: Story = (game) => {
+  parkedCabin(game);
   game.fx.motes(0xffd890, true, 6);
   const gate = addGate(game, 12, 22);
   if (state.has('roofs.gate')) {

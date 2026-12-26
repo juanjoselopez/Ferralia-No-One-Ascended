@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still';
-export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown';
+export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool';
 
 export interface PropDef {
   frame: string;
@@ -330,6 +330,61 @@ export interface RelayDef extends LatchDef {
   direction: 1 | -1;
 }
 
+/** Con corriente o sin ella: cuándo existe algo que sigue el pulso. */
+export type Phaselike = 'lit' | 'shade';
+/** Peldaño de luz o de sombra: columna, fila, ancho (múltiplo de 3) y cuándo sostiene. */
+export type StepDef = readonly [x: number, y: number, w: number, when: Phaselike];
+/** Arco entre dos bornes, de arriba abajo: quema mientras está. */
+export type ArcDef = readonly [x: number, top: number, floor: number, when: Phaselike];
+
+/** Pararrayos: un golpe lo sube y otro lo baja. Levantado, llama al rayo. */
+export interface RodDef {
+  x: number;
+  floor: number;
+  up?: boolean;
+  /** El primer rayo que recibe abre esta compuerta para siempre. */
+  gate?: LatchDef;
+}
+
+export type Pole = 'plus' | 'minus';
+
+/** Placa magnética de tres en tres baldosas. Con el signo de Rook empuja; con el contrario atrae. */
+export interface MagnetDef {
+  pole: Pole;
+  /** Dónde está pegada: suelo, techo, o el muro que mira hacia la derecha o hacia la izquierda. */
+  side: 'floor' | 'ceiling' | 'right' | 'left';
+  /** Esquina y largo. En el suelo, la fila es la de su cara de arriba; en el techo, la de abajo. */
+  x: number;
+  y: number;
+  w: number;
+  /** Hasta dónde llega, en baldosas. */
+  reach: number;
+}
+
+/** Llaves que se reparten poca corriente. La línea dos está siempre primero. */
+export interface FeedDef {
+  /** Cuántas pueden estar arriba a la vez. */
+  capacity: number;
+  /** Tablero con la luz del hospital. */
+  lamp: readonly [x: number, y: number];
+  breakers: readonly {
+    x: number;
+    y: number;
+    /** Segunda manija de la misma llave, del otro lado de lo que abre. */
+    also?: readonly [x: number, y: number];
+    on?: boolean;
+    /** Compuertas que abre mientras tiene corriente: columna y fila del suelo. */
+    gates?: readonly (readonly [column: number, floor: number])[];
+    /** Peldaños que enciende. */
+    steps?: readonly TileStrip[];
+  }[];
+}
+
+/** Compuerta con varios nodos: de tormenta, uno tras otro, o terminales que une la Cadena de arco. */
+export interface CircuitDef extends LatchDef {
+  nodes: readonly (readonly [x: number, y: number])[];
+}
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -472,6 +527,25 @@ export interface RoomDef {
   /** Calmante en el aire: vuelve lento a Rook y le borra los estados. */
   calms?: readonly TileRect[];
   relays?: readonly RelayDef[];
+  /** Ritmo de la corriente. `on` es la parte del ciclo en que hay luz. */
+  pulse?: { ms: number; on?: number };
+  steps?: readonly StepDef[];
+  arcs?: readonly ArcDef[];
+  /** Rejas de energía: solo se cruzan con el Impulso de fase. */
+  fences?: readonly (readonly [column: number, floor: number])[];
+  /** Tormenta: cada cuánto cae un rayo. */
+  storm?: { ms: number };
+  rods?: readonly RodDef[];
+  /** Cables por los que se viaja colgado, siempre hacia el extremo más bajo. */
+  cables?: readonly (readonly [x1: number, y1: number, x2: number, y2: number])[];
+  /** Postes que cargan a Rook con su signo. */
+  posts?: readonly (readonly [x: number, floor: number, pole: Pole])[];
+  magnets?: readonly MagnetDef[];
+  feed?: FeedDef;
+  /** Nodos que solo enciende el Chip de Tormenta. */
+  circuits?: readonly CircuitDef[];
+  /** Terminales que solo une la Cadena de arco. */
+  bridges?: readonly CircuitDef[];
   plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;

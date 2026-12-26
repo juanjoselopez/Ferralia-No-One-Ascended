@@ -447,6 +447,85 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 55, gauntlet: 55 }, bond: 9 },
   },
   {
+    id: 'linetwo', kind: 'main', trunk: true, name: 'quest.linetwo', start: 'ch7.done',
+    steps: [
+      { done: 'C8-01', text: 'quest.linetwo.1', room: 'lantern' },
+      { done: 'C8-02', text: 'quest.linetwo.2', room: 'roofs' },
+      { done: 'C8-03', text: 'quest.linetwo.3', room: 'mi_square' },
+      { done: 'C8-04', text: 'quest.linetwo.4', room: 'mi_ward' },
+      { done: 'C8-05', text: 'quest.linetwo.5', room: 'mi_boiler' },
+      { done: 'C8-memory-3', text: 'quest.linetwo.6', room: 'su_board' },
+      { done: 'switcher.dead', text: 'quest.linetwo.7', room: 'su_breaker' },
+      { done: 'volta.dead', text: 'quest.linetwo.8', room: 'bo_volta' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 }, bond: 5 },
+  },
+  {
+    id: 'goodnight', kind: 'main', trunk: true, name: 'quest.goodnight', start: 'volta.dead',
+    steps: [
+      { done: 'C8-08', text: 'quest.goodnight.1', room: 'ja_ring' },
+      { done: 'C8-wake', text: 'quest.goodnight.2', room: 'ja_thunder' },
+      { done: 'C8-10', text: 'quest.goodnight.3', room: 'co_office' },
+      { done: 'kade.dead', text: 'quest.goodnight.4', room: 'co_kade' },
+      { done: 'C8-12', text: 'quest.goodnight.5', room: 'mi_square' },
+      { done: 'C8-13', text: 'quest.goodnight.6', room: 'mi_boiler' },
+      { done: 'C8-14', text: 'quest.goodnight.7', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 60, gauntlet: 60 }, bond: 9 },
+  },
+  {
+    id: 'stray', kind: 'side', name: 'quest.stray', start: 'C8-pip-1',
+    steps: [
+      { done: 'count.stray.6', text: 'quest.stray.1', room: 'te_lines' },
+      { done: 'C8-pip-3', text: 'quest.stray.2', room: 'mi_boiler' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 5 },
+  },
+  {
+    id: 'nap', kind: 'side', name: 'quest.nap', start: 'C8-casimiro-1',
+    steps: [
+      { done: 'count.blind.3', text: 'quest.nap.1', room: 'mi_yard' },
+      { done: 'C8-casimiro-3', text: 'quest.nap.2', room: 'mi_square' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 } },
+  },
+  {
+    id: 'toll', kind: 'side', name: 'quest.toll', start: 'C8-dominga-1',
+    steps: [
+      { done: 'kill.toll.8', text: 'quest.toll.1', room: 'mi_yard' },
+      { done: 'C8-dominga-3', text: 'quest.toll.2', room: 'mi_square' },
+    ],
+    reward: { xp: { gauntlet: 55 } },
+  },
+  {
+    id: 'perch', kind: 'side', name: 'quest.perch', start: 'C8-abel-1',
+    steps: [
+      { done: 'C8-perch', text: 'quest.perch.1', room: 'ja_ring' },
+      { done: 'C8-abel-3', text: 'quest.perch.2', room: 'mi_square' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 35 } },
+  },
+  {
+    id: 'clock', kind: 'side', name: 'quest.clock', start: 'C8-salas-1',
+    steps: [
+      { done: 'count.hand.2', text: 'quest.clock.1', room: 'su_shaft' },
+      { done: 'C8-salas-3', text: 'quest.clock.2', room: 'mi_ward' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 } },
+  },
+  {
+    id: 'shifts', kind: 'side', name: 'quest.shifts', start: 'C8-turn-1',
+    steps: [
+      { done: 'C8-turn-barnaby', text: 'quest.shifts.1', room: 'lantern' },
+      { done: 'C8-turn-rufina', text: 'quest.shifts.2', room: 'n_square' },
+      { done: 'C8-turn-bruno', text: 'quest.shifts.3', room: 'g_inn' },
+      { done: 'C8-turn-candida', text: 'quest.shifts.4', room: 'e_pier' },
+      { done: 'C8-turn-remedios', text: 'quest.shifts.5', room: 'pr_square' },
+      { done: 'C8-turn-3', text: 'quest.shifts.6', room: 'mi_boiler' },
+    ],
+    reward: { xp: { wrench: 70, gauntlet: 70 }, bond: 8 },
+  },
+  {
     id: 'sleeve', kind: 'side', name: 'quest.sleeve', start: 'C7-remedios-1',
     steps: [
       { done: 'count.sleeve.6', text: 'quest.sleeve.1', room: 'li_field' },

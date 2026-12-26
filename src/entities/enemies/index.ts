@@ -19,6 +19,8 @@ import { BrokenEcho, Sapper, Sentry } from './trench';
 import { Blob, Collector, Crawler, Meter } from './undercity';
 import { Aseptic, Reagent, Vine } from './lab';
 import { Sprayer, Twin, Vial } from './verdin';
+import { Jumper, Polar, Shifter } from './current';
+import { Rodman, Spool, Toll } from './volt';
 import { Bramble, Pruner, Soot, Spore } from './woods';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;
@@ -76,6 +78,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   vine: (game, x, y) => new Vine(game, x, y),
   aseptic: (game, x, y) => new Aseptic(game, x, y),
   reagent: (game, x, y) => new Reagent(game, x, y),
+  rodman: (game, x, y) => new Rodman(game, x, y),
+  polar: (game, x, y) => new Polar(game, x, y),
+  jumper: (game, x, y) => new Jumper(game, x, y),
+  shifter: (game, x, y) => new Shifter(game, x, y),
+  toll: (game, x, y) => new Toll(game, x, y),
+  spool: (game, x, y) => new Spool(game, x, y),
   torch: (game, x, y) => new Torch(game, x, y),
   absent: (game, x, y) => new Absent(game, x, y),
   dropper: (game, x, y) => new Dropper(game, x, y),

@@ -311,6 +311,53 @@ def lucanne() -> Canvas:
     return c
 
 
+def volta() -> Canvas:
+    """Volta: antiparras, pico de aguja y garganta encendida."""
+    c = Canvas(S, S)
+    c.part([poly((6, 73), (14, 60), (34, 56), (52, 63), (58, 73))], "#E0A038", shade=4)
+    c.part([ell(28, 50, 13, 14)], "#2E9A68", shade=3)
+    c.part([ell(33, 52, 10, 11)], "#E8447A", shade=2)
+    c.part([ell(30, 32, 16, 14)], "#2E9A68", shade=4)
+    for k in range(4):
+        c.part([cap(22 + k * 4, 20, 8 + k * 8, 6 + (k % 2) * 3, 2.6, .8)], "#E8447A", shade=1)
+    c.part([cap(44, 33, 72, 38, 2.4, .8)], "#2E2838", shade=1)
+    c.part([ell(38, 30, 9)], "#D8AE4A", shade=1)
+    c.flat([ell(38, 30, 6.6)], "#C8F0F8")
+    c.dot(38, 27, "#1C1220", 4, 6)
+    return c
+
+
+def kade() -> Canvas:
+    """Ferro Kade: cuello azul, monóculo y plumas con foco."""
+    c = Canvas(S, S)
+    for k in range(5):
+        x, y = 10 + k * 13, 16 - abs(k - 2) * -5
+        c.part([ell(x, y, 7, 8)], "#2A8A88", shade=2)
+        c.part([ell(x, y, 4, 4.6)], "#E0B048", shade=1)
+    c.part([poly((4, 73), (12, 60), (30, 55), (52, 58), (68, 73))], "#5E2A58", shade=4)
+    c.part([cap(34, 62, 34, 38, 10, 9)], "#2E5AC8", shade=3)
+    c.part([ell(38, 32, 14, 13)], "#2E5AC8", shade=4)
+    c.flat([ell(43, 32, 8, 6)], "#F4F2EC")
+    c.part([poly((50, 28), (66, 36), (50, 39))], "#C8B088", shade=1)
+    c.part([ell(43, 31, 6)], "#E0B048", shade=0)
+    c.flat([ell(43, 31, 4.4)], "#F8F8EC")
+    c.dot(43, 29, "#1C1220", 3, 4)
+    return c
+
+
+def switcher() -> Canvas:
+    """Disyuntor 40: un tablero con ojos."""
+    c = Canvas(S, S)
+    c.part([poly((8, 10), (66, 8), (68, 66), (8, 68))], "#C2CCD0", shade=5)
+    c.part([poly((13, 16), (62, 15), (62, 32), (13, 33))], "#343A4A", shade=1)
+    for k in range(16):
+        c.dot(16 + k % 8 * 6, 19 + k // 8 * 7, "#8AF08A" if k == 11 else "#5A6474", 3, 3)
+    c.part([poly((16, 38), (60, 37), (60, 55), (16, 56))], "#343A4A", shade=1)
+    for x in (28, 48):
+        c.flat([ell(x, 47, 6, 5)], "#FFD86A")
+    return c
+
+
 def nine() -> Canvas:
     """Muestra Nueve: Rook, en gel."""
     c = rook()
@@ -331,5 +378,5 @@ def classic_portraits() -> dict:
     hackett = out["hackett"]   # Dientes de castor
     hackett.part([poly((49, 47), (55, 47), (55, 54), (49, 54))], "#F4ECD8", shade=1)
     hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine())
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine(), volta=volta(), kade=kade(), switcher=switcher())
     return {name: canvas.outline().image() for name, canvas in out.items()}
