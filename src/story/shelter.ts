@@ -85,7 +85,7 @@ const choir: Story = (game) => {
   audio.music('none');
   const boss = addBoss(game, new Choir(game, FLOOR));
   void bossFight(game, {
-    boss, flag: 'choir.dead', subtitle: 'boss.choir.sub', intro: 'C11-choir', hint: 'hint.choir', xp: BOSS_XP.major, music: 'choir', after: 'none', quiet: true,
+    boss, flag: 'choir.dead', subtitle: 'boss.choir.sub', intro: 'C11-choir', hint: 'hint.choir11', xp: BOSS_XP.major, music: 'choir', after: 'none', quiet: true,
     stays: (still) => {
       still.destroy();
       boss.settle();

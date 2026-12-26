@@ -62,6 +62,11 @@ export class Swim {
     if (input.pressed('dash') && state.can('fins') && this.rest <= 0) return this.dash(), true;
     if (rook.spiral.tick(dt)) return true;
     if (input.pressed('jump') && this.kick <= 0) this.stroke(far > 0 ? this.heading : { x: 0, y: -1 });
+    // En las aguas de arriba, el fondo del estanque es el fondo de la sala.
+    if (!game.deep && rook.y > game.room.heightPx - 2) {
+      body.reset(rook.x, game.room.heightPx - 2);
+      wish.y = Math.min(0, wish.y);
+    }
     const flow = game.deep?.flow(rook.x, rook.y - SWIM.chestPx) ?? { x: 0, y: 0 };
     const slow = game.ailments.active('ballast') ? 0.6 : 1;
     const step = (SWIM.accel * dt) / 1000;

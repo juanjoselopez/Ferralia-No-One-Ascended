@@ -676,6 +676,8 @@ export interface RoomDef {
   cables?: readonly (readonly [x1: number, y1: number, x2: number, y2: number])[];
   /** Postes que cargan a Rook con su signo. */
   posts?: readonly (readonly [x: number, floor: number, pole: Pole])[];
+  /** A oscuras, pero sin nada que temer: no se acumula miedo. */
+  calm?: true;
   /** Ciudad hundida: fila desde la que todo es agua, salvo donde hay luz. */
   sea?: number;
   globes?: readonly GlobeDef[];

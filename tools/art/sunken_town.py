@@ -671,6 +671,41 @@ def greenlamp(c):
     c.flat([ell(24, 22, 7, 3)], HOT)
 
 
+def waterglass(c):
+    """El último vaso del Reparto."""
+    c.part([poly((1, 0), (11, 0), (10, 14), (2, 14))], GLASS, shade=2)
+    c.flat([poly((2, 4), (10, 4), (9.2, 13), (2.8, 13))], BLUE)
+    c.flat([cap(3.4, 2, 4, 12, .6)], HOT)
+
+
+def downdoor(c):
+    """La puerta de la Linterna, en el suelo."""
+    c.part([poly((3, 10), (70, 5), (72, 12), (5, 17))], WOOD, shade=2)
+    for x in (18, 34, 50):
+        c.flat([cap(x, 9 - x * .055, x + 1.4, 16 - x * .055, .5)], "#6A4A34")
+    c.part([poly((58, 5.6), (62, 5.2), (64, 12.4), (60, 12.8))], BRASS, shade=0)
+    for x, y, a in ((76, 14, -3), (82, 16, 5), (0, 16, -4)):
+        c.part([poly((x - 5, y), (x + 5, y + a * .6), (x + 4, y + 2 + a * .6), (x - 5, y + 2))], WOOD, shade=1)
+
+
+def strewn(k):
+    """Mapas en el suelo, y uno pisado."""
+    def paint(c):
+        for i, (x, y, w, slant) in enumerate(((6, 9, 24, 3), (26, 11, 30, -2), (50, 8, 22, 4))[k:k + 2] if k else ((6, 9, 24, 3), (26, 11, 30, -2), (50, 8, 22, 4))):
+            c.part([poly((x, y), (x + w, y - slant * .4), (x + w + slant, y + 5), (x + slant, y + 6))], PAPER, shade=1)
+            c.flat([cap(x + 5, y + 2.4, x + w * .5, y + 3.6, .5), cap(x + w * .5, y + 3.6, x + w - 3, y + 1.6, .5)], (RED, TEAL, BLUE)[(i + k) % 3])
+        if not k:
+            c.flat([ell(40, 14, 4, 1.4), ell(46, 13.4, 1.6, 1)], "#6A5A50")
+    return paint
+
+
+def handmic(c):
+    """El micrófono de Miri, colgando del cable."""
+    c.flat([cap(5, 0, 7, 9, .9), cap(7, 9, 5, 18, .9)], INK)
+    c.part([ell(5, 22, 4.6, 5)], LEAD, shade=1)
+    c.flat([cap(3, 21, 7, 21, .5), cap(3, 23, 7, 23, .5)], INK)
+
+
 def topmural(k):
     """Lo que Rook decide que hay arriba."""
     def paint(c):
@@ -703,8 +738,9 @@ PROPS = {
     "fountain11": (136, 82, fountain), "turnstile": (36, 44, turnstile), "gatesign": (76, 148, gatesign), "seatrow": (136, 31, seatrow), "stagelift": (80, 97, stagelift), "bigclock": (160, 160, bigclock), "luggage": (60, 41, luggage),
     "doll": (24, 33, doll), "pipewell": (60, 93, pipewell), "sluicegate": (56, 85, sluicegate), "ration": (46, 46, ration), "drytap": (48, 73, drytap), "lonecup": (28, 17, lonecup), "warhead": (70, 133, warhead),
     "warnsign": (40, 35, warnsign), "shellrack": (80, 57, shellrack), "console11": (120, 75, console), "radio11": (48, 46, radio), "taperec": (30, 24, taperec), "greenlamp": (48, 27, greenlamp),
+    "waterglass": (12, 15, waterglass), "downdoor": (90, 20, downdoor), "handmic": (11, 28, handmic),
 }
-SERIES = {"rucksack": (24, 25, rucksack, 2), "drawings": (62, 30, drawings, 2), "car": (112, 48, car, 2), "shopfront": (112, 85, shopfront, 3), "house11": (110, 101, house, 3), "bunk": (70, 75, bunk, 2), "namewall": (116, 97, namewall, 2), "topmural": (64, 52, topmural, 3)}
+SERIES = {"rucksack": (24, 25, rucksack, 2), "drawings": (62, 30, drawings, 2), "car": (112, 48, car, 2), "shopfront": (112, 85, shopfront, 3), "house11": (110, 101, house, 3), "bunk": (70, 75, bunk, 2), "namewall": (116, 97, namewall, 2), "topmural": (64, 52, topmural, 3), "strewn": (80, 18, strewn, 2)}
 
 
 def sunken_town() -> dict:

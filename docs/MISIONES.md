@@ -443,6 +443,34 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 4. Quítale la llave de Inés a quien pregunta | La proa | **Jefe:** el Auditor, tres fases |
 | 5. Camina hasta la compuerta | La proa | Caminar. Nadie empuja a Rook |
 
+### Buenos días
+
+*Capítulo 11, parte 1.* Una puerta que dice «Espere», treinta cunas y una ciudad entera bajo el mar. Donde se enciende una farola, no hay agua.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La esclusa | Al terminar el capítulo 10 |
+| 1. Encontrar una luz, y a alguien que conteste | Treinta cunas | Apoyar a Eco en la cuna vacía. **Vuelve** Eco, con el Foco |
+| 2. Salir de la escuela | Salida de emergencia | Ponerse el **Traje de buceo** |
+| 3. Cruzar la ciudad hasta el Refugio | Nueve vueltas a la manzana | Encender las tres farolas de la Avenida, romper la trampilla o rodearla, y remar en la boya |
+| 4. Sacar número en la Ventanilla | Ventanilla única | **Subjefe:** Centinela de Ración. Da las **Aletas de rescate** |
+| 5. Callar las sirenas de la Plaza | Cinco altavoces | **Subjefe:** Coro de Alarmas. Da el **Foco de fondo** |
+
+### Nadie ascendió
+
+*Capítulo 11, parte 2.* Doscientas doce entradas, y nadie encuentra el contador de salidas. Al fondo hay una luz que quedó encendida.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cinco altavoces | Al callar al Coro |
+| 1. Entrar a la Estación Ascenso | Puerta A | Ver la escena |
+| 2. Ayudar a terminar a quien no terminó | El andén de los que faltan | **Subjefe:** Buzo Sin Nombre. Se le llevan cinco chapas; no se le pega. Deja la luz de su casco |
+| 3. Llegar a la última llave | La última llave | **Jefe:** Cancerbero-1, dos fases. Da el **Salto espiral** |
+| 4. Bajar por el Silo | Personal autorizado | Ver el lugar vacío |
+| 5. Apagar el Último Argumento | Dos llaves | **Jefe:** tres fases. Da el **Cañón Hacedor** |
+| 6. Llegar a la luz que quedó encendida | SIBYL | Escuchar |
+| 7. Volver a la Linterna | La Linterna | Subir con el agua detrás y ver el cierre |
+
 ### Cintas azules
 
 *Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
@@ -1138,13 +1166,58 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | 6. Devuelve la caja de música en Candil | El muelle de Candil | Dejarla al lado de Cándida |
 | 7. Devuélvele el tambor a Timo, en Puerto Salvia | La plaza de Puerto Salvia | Dejarlo al lado de Timo |
 
+### Catorce noches
+
+*Capítulo 11.* Miri llamó todas las noches a la misma hora. Aquí abajo quedaron guardadas, y no llegan en orden.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cualquier antena | Encender la primera |
+| 1. Encender las antenas: Miri llamó todas las noches | Avenida Central, Enfermería, La fuente, Recreo, Presión normal, Puente del Sur, Doscientas doce butacas, Piso catorce, Personal autorizado, Una luz por cada uno, Un vaso por persona, Inventario | Encender las doce, de la noche dos a la trece. La trece completa la seña de Rook y cambia la llamada |
+
+### Pasar lista
+
+*Capítulo 11.* La clase de Eco. En la escuela había treinta, y Eco se acuerda del orden.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cualquier chapa | Recoger la primera |
+| 1. Encontrar las treinta chapas de la clase de Eco | Todo el Archivo | Recogerlas. Hay una o dos por sala |
+| 2. Llevarlas al aula | Treinta cunas | Volver a la cuna |
+
+### Volvía por alguien más
+
+*Capítulo 11.* El dueño del guantelete anotaba cada rescate. El último parte está sin firmar.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Salida de emergencia | Recoger el primero |
+| 1. Encontrar los partes de rescate de Tomás R. | Salida de emergencia, Cupos 001 a 212, La fuente, Objetos perdidos, Inventario | Recogerlos |
+
+### Una luz por cada uno
+
+*Capítulo 11.* Una calle cortada donde no vive nadie. Encenderla no abre ninguna puerta.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Una luz por cada uno | Entrar por debajo del Puente del Sur |
+| 1. Encender las diez farolas de una calle vacía | Una luz por cada uno | Encenderlas. Deja un engranaje |
+
+### Qué había arriba
+
+*Capítulo 11, después del cierre.* En el mural del Vertedero, la luz de arriba se borró hace años. En el suelo hay tres tarros.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | — | Al terminar el capítulo 11 |
+| 1. Volver al mural del Vertedero | Vertedero alto | Elegir qué se pinta: una lámpara, el cielo o una puerta con gente que saluda. **Queda así para siempre** |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
 
 ## 6. Cómo sumar una misión

@@ -25,10 +25,10 @@ export const SILO_ROOMS: RoomDef[] = [
   {
     // Inventario. Todo en su lugar, y nadie que lo pida.
     ...SILO, id: 'si_inventory', name: 'room.si_inventory', width: 104, height: 40, map: [24.6, 4, 3.4, 1.4],
-    solids: [[0, 19, 14, 21], [14, 36, 90, 4], [0, 0, 1, 15], [103, 0, 1, 15], [103, 19, 1, 17], [0, 0, 104, 2], [30, 12, 3, 24], [52, 2, 3, 22], [74, 14, 3, 22], [88, 19, 15, 2]],
+    solids: [[0, 19, 14, 21], [14, 36, 90, 4], [0, 0, 1, 15], [103, 0, 1, 15], [103, 19, 1, 17], [0, 0, 104, 2], [30, 12, 3, 24], [52, 2, 3, 22], [74, 2, 3, 30], [88, 19, 15, 2]],
     globes: [{ x: 7, y: 13, r: 5, on: true, mode: 'fixed' }, { x: 22, y: 29, r: 5.5, mode: 'timer', ms: 8000 }, { x: 42, y: 29, r: 6, turns: 1, on: true }, { x: 64, y: 12, r: 6, turns: 1 }, { id: 'lit.inventory', x: 82, y: 29, r: 6 }, { x: 93, y: 13, r: 5.5, on: true, mode: 'fixed' }],
     casks: [{ x: 42, y: 8 }, { x: 64, y: 8 }],
-    pads: [{ id: 'pad.inventory', x: 64, y: 36, gate: [75, 14] }],
+    pads: [{ id: 'pad.inventory', x: 64, y: 36, gate: [75, 36] }],
     nets: [{ id: 'net.inventory', strip: [77, 19, 11] }],
     irises: [{ id: 'iris.inventory', column: 100, floor: 19, lamps: ['lit.inventory'] }],
     props: [...row('shellrack', 36, 26, 48, 58, 70, 92), ...row('warnsign', 19, 10), ...row('gauge', 36, 38)],
@@ -43,7 +43,7 @@ export const SILO_ROOMS: RoomDef[] = [
     // Dos llaves, una en cada punta. Hacían falta dos para encenderlo.
     ...SILO, id: 'si_last', name: 'room.si_last', width: 40, height: 23, map: [28, 4, 1.4, 1], autosave: true, dark: false,
     solids: [[0, 19, 40, 4], [0, 0, 1, 15], [39, 0, 1, 15]],
-    globes: [{ x: 20, y: 9, r: 30, on: true, mode: 'fixed', hidden: true }],
+    globes: [{ x: 20, y: 9, r: 30, on: true, mode: 'fixed', hidden: true }, ...[6, 15, 25, 34].map((x) => ({ x, y: 13, r: 8.5, on: true }))],
     exits: [{ rect: [0, 15, 1, 4], to: 'si_inventory', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'ar_hall', spawn: 'left', requires: 'C11-argument-end' }],
     spawns: { left: [3, 19], right: [36.5, 19] },
   },
@@ -78,7 +78,7 @@ export const ARCHIVE_ROOMS: RoomDef[] = [
       [0, 172, 44, 4], [0, 0, 1, 172], [43, 0, 1, 172], [1, 160, 14, 2], [22, 152, 21, 2], [1, 144, 15, 2], [27, 136, 16, 2], [1, 128, 26, 2], [34, 120, 9, 2], [14, 112, 20, 2], [1, 104, 10, 2],
       [18, 96, 25, 2], [1, 86, 20, 2], [28, 78, 15, 2], [10, 70, 14, 2], [30, 62, 13, 2], [1, 54, 24, 2], [30, 46, 13, 2], [8, 38, 16, 2], [28, 30, 15, 2], [1, 22, 22, 2], [30, 14, 13, 2],
     ],
-    platforms: [[16, 156, 5], [18, 148, 4], [17, 140, 5], [28, 124, 5], [12, 108, 5], [12, 100, 5], [22, 91, 5], [22, 82, 5], [24, 74, 4], [25, 66, 4], [25, 58, 4], [25, 50, 4], [24, 42, 4], [24, 34, 4], [23, 26, 5], [23, 18, 5]],
+    platforms: [[17, 168, 5], [16, 164, 5], [30, 132, 5], [36, 116, 5], [16, 156, 5], [18, 148, 4], [17, 140, 5], [28, 124, 5], [12, 108, 5], [12, 100, 5], [22, 91, 5], [22, 82, 5], [24, 74, 4], [25, 66, 4], [25, 58, 4], [25, 50, 4], [24, 42, 4], [24, 34, 4], [23, 26, 5], [23, 18, 5]],
     pickups: [{ kind: 'item', id: 'tag11.29', x: 6, y: 104 }, { kind: 'item', id: 'tag11.30', x: 39, y: 46 }],
     exits: [{ rect: [30, 0, 13, 1], to: 'la_ruin', spawn: 'start', by: 'up' }],
     spawns: { start: [5, 172] },
@@ -88,7 +88,7 @@ export const ARCHIVE_ROOMS: RoomDef[] = [
 /** La Linterna, la noche que rompieron la puerta. Es la misma sala de siempre, y por eso duele: solo existe para una escena. */
 export const LAST_ROOMS: RoomDef[] = [
   {
-    theme: 'maker', backdrop: 'dome', music: 'none', id: 'la_ruin', name: 'room.la_ruin', width: 72, height: 23, map: [0, 0, 0, 0], cutscene: true, ambient: 0x8a8ab0, dark: 'dim',
+    theme: 'maker', backdrop: 'dome', music: 'none', id: 'la_ruin', name: 'room.la_ruin', width: 72, height: 23, map: [0, 0, 0, 0], cutscene: true, ambient: 0xa8a8c8, dark: 'dim',
     solids: [[0, 19, 72, 4], [0, 0, 1, 19], [71, 0, 1, 19], [24, 17, 16, 2]],
     carve: [[71, 15, 1, 4]],
     props: [

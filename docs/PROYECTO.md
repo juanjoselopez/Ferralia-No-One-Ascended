@@ -16,6 +16,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 8, construido: [CAPITULO_8.md](CAPITULO_8.md)
 - Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
 - Plan del capítulo 10, construido: [CAPITULO_10.md](CAPITULO_10.md)
+- Plan del capítulo 11, construido: [CAPITULO_11.md](CAPITULO_11.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -24,8 +25,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-26 |
-| Etapa | Prólogo y capítulos 1 a 10 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor conteste las [cuatro preguntas del capítulo 11](CAPITULO_11.md#14-para-decidir) y pase sus notas de los capítulos 7 a 10. Confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 11 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Que el autor pase sus notas de los capítulos 7 a 11. Planear el capítulo 12. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -233,9 +234,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Corrección:** los troncos de la última corta (capítulo 4) quedaban quietos en el aire en vez de caer.
 - **Sin validar por una persona:** si los tiempos se sienten bien y si algún fondo compite con lo que se juega.
 
-### 2026-12-26 · Plan del capítulo 11: Nadie ascendió
+### 2026-12-26 · Capítulo 11 completo: Nadie ascendió
 
-- Escrito y a la espera de cuatro respuestas. No se construyó nada.
+- **Treinta y cuatro salas** en nueve zonas: la Escuela, la Avenida, el Refugio, la Plaza, la Estación Ascenso, el Reparto, el Silo, el Archivo y la subida. Tres subjefes (Centinela de Ración, Coro de Alarmas y Buzo Sin Nombre) y dos jefes: Cancerbero-1, en dos fases, y El Último Argumento, en tres.
+- **La regla es encender.** Donde hay luz no hay agua. Farolas que se cansan, que se turnan y una boya en la que se rema; tambores que flotan hasta que les falta el agua.
+- **Poderes:** Traje de buceo, Aletas de rescate, Foco de fondo, Salto espiral y Cañón Hacedor.
+- **Dos misiones principales y cinco secundarias.** Once lugares del mundo de arriba se abren con lo aprendido abajo.
+- **Decisiones del autor:** Eco despierta en la escuela, al apoyarlo en su cuna; el Buzo es el traje vacío de Tomás, el dueño del guantelete; la seña de Rook se completa en la noche trece, o en la llamada para quien no la encontró; el Cañón da un disparo por Faro y el juego se puede terminar sin usarlo.
+- **Se dice la verdad del juego.** SIBYL la cuenta con las luces de su sala. El mural lo pintó una madre para que un niño no tuviera miedo.
+- **Quince temas nuevos.** La Linterna queda en silencio mientras Miri no vuelva.
+- **Para todo el juego:** entre dos cosas cercanas se usa la que está más cerca, y las escenas pueden moverse al compás de cada renglón.
+- **Sin validar por una persona:** la dificultad, si nadar y caminar en la misma sala marea, si se entiende que la luz aparta el agua, el ritmo de la escena de SIBYL, la música y el largo. El jugador automático usa vida infinita.
 
 ### 2026-12-26 · Nota del autor: la música de La Linterna
 

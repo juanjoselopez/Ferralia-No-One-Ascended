@@ -22,6 +22,7 @@ export class Cask {
   constructor(private readonly game: GameScene, column: number, row: number, index: number) {
     this.body = game.physics.add.image(column * TILE, row * TILE, ATLAS, `prop/cask/${index % 2}`).setDepth(DEPTH.prop + 7);
     this.body.body.setSize(CASK.size - 4, CASK.size - 1);
+    this.body.body.setAllowGravity(false);
     this.body.setImmovable(true).setPushable(false).setCollideWorldBounds(true).setMaxVelocity(CASK.most);
     game.physics.add.collider(this.body, game.room.solidLayer);
     game.physics.add.collider(this.body, game.room.platformLayer);

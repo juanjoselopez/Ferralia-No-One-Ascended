@@ -1,6 +1,6 @@
 # Capítulo 11. Nadie ascendió
 
-> **Estado: plan, a la espera del autor.** Nada de esto está construido. Lo que falta decidir está en la [sección 14](#14-para-decidir).
+> **Estado: construido.** Lo que decidió el autor está en la [sección 14](#14-lo-que-se-decidio). Los números de abajo son los del juego.
 
 **Revela la trama del capítulo, y la verdad del juego.**
 
@@ -50,12 +50,12 @@ Eco era el dron de una clase. Pasaba lista y contaba cuentos en el refugio, para
 
 **El Refugio.** Doscientos doce cupos. La fila sigue pintada en el piso y da nueve vueltas a la manzana. **El Centinela de Ración** la sigue cuidando.
 
-**El mural.** En una pared del Refugio está el mismo dibujo del Basural, a medio terminar. Hay un balde de pintura seca, y una grabación.
+**El mural.** En una pared del Refugio está el mismo dibujo del Vertedero, a medio terminar. Hay un balde de pintura seca, y una grabación.
 
 > **NIÑA:** Mamá pintó gente subiendo al cielo para que mi hermano no tuviera miedo.
 > **NIÑA:** Él preguntó adónde iban. Ella dijo: arriba.
 
-En el Basural, las figuras suben hacia una luz que ya no se distingue. En este sí se ve: es la lámpara del techo del Refugio.
+En el Vertedero, las figuras suben hacia una luz que ya no se distingue. En este sí se ve: es la lámpara del techo del Refugio.
 
 **La Plaza de las sirenas.** Cinco altavoces dan órdenes distintas a la vez: suban, bajen, esperen, corran, quédense en sus casas. Es **el Coro de Alarmas**. Rook los calla de a uno. El último no da una orden: lee una lista, y lo dejan terminar.
 
@@ -202,18 +202,18 @@ Son 33 salas nuevas.
 El traje es la habilidad que más mundo abre desde el Garfio.
 
 - **El túnel inundado de la Encrucijada** *(capítulo 1)* baja hasta la Avenida. Es la puerta de ida y vuelta del Archivo.
-- **Seis lugares con agua honda:** el pozo guardado del Yermo, el fondo de la Represa, el lago verde, el dique seco, la Cisterna y el casco hundido. Todos se ven desde la primera vez.
-- **Tres pozos con reja** para el Salto espiral.
-- **Tres mamparos de los Hacedores** para el Cañón. Uno está en la Cámara del prólogo, y es el secreto más viejo del juego.
+- **Cinco lugares con agua honda:** el Canal negro, las Esclusas internas, la Galería de vidrio, el Canal de troncos y la Rampa de pruebas. Todos se ven desde la primera vez.
+- **Tres redes** para el Salto espiral: el Portón del Aserradero, Techo bajo y la Puerta de fieltro.
+- **Tres mamparos de los Hacedores** para el Cañón: el Conducto alto, la Fachada de la Torre y la Cámara del prólogo, que es el secreto más viejo del juego.
 
 ## 10. Qué se encuentra
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 9: seis abajo y tres en salas viejas |
-| Núcleos Hacedores | 9: tres abajo y seis en salas viejas |
+| Engranajes Corazón | 8: cinco abajo y tres en salas viejas |
+| Núcleos Hacedores | 11: cuatro abajo y siete en salas viejas |
 | Reliquias | 3 |
-| Las catorce noches | 13. La primera ya se escuchó, y la catorce es la llamada |
+| Las catorce noches | 12 antenas. La primera ya se escuchó en el barco, y la catorce es la llamada |
 | Chapas de la lista | 30, de una clase entera |
 
 ## 11. Misiones
@@ -226,7 +226,7 @@ El traje es la habilidad que más mundo abre desde el Garfio.
 | **Pasar lista** | Secundaria | Eco | Treinta chapas en treinta lugares. Eco las nombra de corrido |
 | **Volvía por alguien más** | Secundaria | El gancho vacío | Cinco partes de rescate de Tomás R. El último está sin firmar |
 | **Una luz por cada uno** | Secundaria | La operadora | Encender todas las farolas de una calle, por nadie |
-| **Qué había arriba** | Secundaria, después del cierre | El mural | En el del Basural, la luz se borró hace años. Quien juega elige qué se pinta ahí |
+| **Qué había arriba** | Secundaria, después del cierre | El mural | En el del Vertedero, la luz se borró hace años. Quien juega elige qué se pinta ahí |
 
 ## 12. Música
 
@@ -256,28 +256,16 @@ El traje es la habilidad que más mundo abre desde el Garfio.
 - **SIBYL dice mucho.** La escena se corta en partes, con pausas, y Rook puede caminar entre una y otra.
 - **Cuatro minutos** suena a reloj en pantalla. No lo hay: el agua sube a la vista, y quien cae vuelve cerca.
 
-## 14. Para decidir
+## 14. Lo que se decidió
 
-**Preguntas al autor**
+*Respuestas del autor, 2026-12-26: aceptó las cuatro propuestas.*
 
-1. **¿Cómo despierta Eco?**
-   - a) *(recomendada)* En la escuela, al apoyarlo en su cuna. Pasa lista, y así se sabe de dónde vino.
-   - b) Rook le pasa la carga del guantelete y pierde los disparos hasta el Refugio.
-   - c) Sigue apagado hasta SIBYL. Todo el capítulo sin él, y el Foco recién al final.
-2. **¿Quién es el Buzo Sin Nombre?**
-   - a) *(recomendada)* El traje de Tomás, el dueño del guantelete, que sigue rescatando solo.
-   - b) Un compañero suyo, que lo está buscando.
-   - c) No se sabe. Es un traje vacío y nada más.
-3. **¿Dónde se completa la seña de Rook?**
-   - a) *(recomendada)* En la noche trece: Miri lo dice porque cree que nadie la oye. Quien no la encuentra la oye en la llamada, más corta.
-   - b) Solo en la llamada, en voz alta y a propósito.
-   - c) La explica Timo, cuando a Miri ya se la llevaron.
-4. **¿Qué se hace con el Cañón Hacedor?**
-   - a) *(recomendada)* Se lleva, con un disparo por Faro, y se puede terminar el juego sin usarlo. El capítulo 12 lo recuerda.
-   - b) Es un arma más, con niveles.
-   - c) Rook lo deja abajo.
+1. **Eco despierta en la escuela,** al apoyarlo en su cuna. Pasa lista, y así se sabe de dónde vino.
+2. **El Buzo Sin Nombre es el traje de Tomás,** el dueño del guantelete, que sigue rescatando solo.
+3. **La seña de Rook se completa en la noche trece.** Miri lo dice porque cree que nadie la oye. Quien no la encuentra la oye en la llamada, más corta.
+4. **El Cañón Hacedor se lleva,** con un disparo por Faro, y se puede terminar el juego sin usarlo. El capítulo 12 lo recuerda.
 
-**Se dan por buenas,** salvo que el autor diga otra cosa
+**Se dieron por buenas**
 
 5. Eco es un pedazo de SIBYL, como se decidió en el capítulo 8, y sigue siendo Eco.
 6. No hay reloj de aire. El miedo lo pone la oscuridad.
@@ -285,3 +273,9 @@ El traje es la habilidad que más mundo abre desde el Garfio.
 8. Las luces no se vuelven a apagar. Al terminar el capítulo, el Archivo queda encendido.
 9. SIBYL le da a Rook una copia en un cristal, para el capítulo 12.
 10. Miri habla por radio en todo el capítulo, pero no aparece.
+
+## 15. Lo que cambió al construirlo
+
+- **La boya se rema.** En el plan solo se empujaba, y detrás de ella Rook se caía al agua. Ahora se sube y avanza a golpes.
+- **SIBYL no tiene pantallas.** Lo que cuenta lo dibujan las luces de la pared: un río con candado, una canilla con soldados y una ciudad que se apaga por barrios.
+- **La luz de Tomás** se queda con Rook y alarga el Foco de fondo.

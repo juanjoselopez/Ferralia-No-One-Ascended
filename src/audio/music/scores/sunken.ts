@@ -5,7 +5,7 @@ import { boss } from './town';
 
 /** La Escuela, antes de que Eco despierte: nadie le dio cuerda del todo. */
 export const school: Score = {
-  stepS: 0.3, bar: 6, room: { size: 3.4, bright: 0.45 }, echoSteps: 3, level: 0.92,
+  stepS: 0.3, bar: 6, room: { size: 3.4, bright: 0.45 }, echoSteps: 3, level: 1.8,
   sections: { A: 'C F C G Am F Dm G', B: 'F C G Am F Em Dm G' },
   form: 'A B',
   parts: [
@@ -17,7 +17,7 @@ export const school: Score = {
 
 /** La misma, entera. */
 export const recess: Score = {
-  stepS: 0.27, bar: 6, room: { size: 2.6, bright: 0.5 }, echoSteps: 3, level: 0.96,
+  stepS: 0.27, bar: 6, room: { size: 2.6, bright: 0.5 }, echoSteps: 3, level: 1.4,
   sections: { A: 'C F C G Am F Dm G', B: 'F C G Am F Em Dm G' },
   form: "A A' B A''",
   parts: [
@@ -129,7 +129,7 @@ export const argus: Score = {
 
 /** El Archivo: casi nada. */
 export const archive: Score = {
-  stepS: 0.5, bar: 8, room: { size: 7, bright: 0.4 }, level: 0.86,
+  stepS: 0.5, bar: 8, room: { size: 7, bright: 0.4 }, level: 3,
   sections: { A: 'C C Am Am F F G G' },
   form: 'A',
   parts: [

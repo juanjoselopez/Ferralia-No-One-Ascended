@@ -12,7 +12,7 @@ import { approach } from '../actor';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = [170, 150] as const;
+const HP = [170, 230] as const;
 /** Qué despierta a cada cabeza, y cuánto tarda en olvidarlo. */
 const SENSE = { movePx: 70, forgetMs: 1300, guard: [1, 0.62, 0.3, 0] } as const;
 const HEADS = [{ x: 34, y: 60 }, { x: 44, y: 78 }, { x: 18, y: 96 }] as const;

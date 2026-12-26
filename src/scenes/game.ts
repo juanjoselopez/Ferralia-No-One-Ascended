@@ -20,6 +20,7 @@ import type { Enemy } from '../entities/enemy';
 import { spawnEnemy } from '../entities/enemies';
 import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
+import { addVisor } from '../entities/visor';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildGifts } from '../story/gifts';
@@ -231,6 +232,7 @@ export class GameScene extends Phaser.Scene {
     this.phase = new PhaseDash(this);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
+    addVisor(this, this.player);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);

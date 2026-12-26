@@ -10,21 +10,22 @@ export const ASCENT_ROOMS: RoomDef[] = [
   {
     // Las puertas se abren mientras dura la luz. Doscientas doce personas pasaron por aquí a la vez.
     ...ASCENT, id: 'as_gate', name: 'room.as_gate', width: 104, height: 36, map: [1, 6, 3.4, 1.3],
-    solids: [[0, 19, 22, 17], [22, 32, 82, 4], [0, 0, 1, 15], [103, 0, 1, 28], [0, 0, 104, 2], [38, 2, 3, 26], [62, 2, 3, 12], [62, 18, 3, 14], [84, 2, 3, 26]],
+    solids: [[0, 19, 22, 17], [22, 32, 82, 4], [0, 0, 1, 15], [103, 0, 1, 28], [0, 0, 104, 2], [38, 2, 3, 26], [62, 2, 3, 12], [62, 18, 3, 14], [84, 2, 3, 26], [68, 12, 8, 2], [69, 26, 6, 6]],
     globes: [
       { x: 10, y: 13, r: 5, on: true, mode: 'fixed' },
       { x: 28, y: 26, r: 6, mode: 'timer', ms: 5200, door: [39, 32] },
       { x: 50, y: 18, r: 6, mode: 'timer', ms: 6400, door: [63, 18] },
-      { x: 72, y: 12, r: 5.5, mode: 'buoy' },
       { id: 'lit.gate', x: 95, y: 26, r: 6 },
     ],
-    irises: [{ id: 'iris.gate', column: 85, floor: 32, lamps: ['lit.gate'] }],
-    props: [...row('turnstile', 32, 34, 45, 68), ...row('queueline', 32, 52), ...row('rucksack/0', 32, 48, 90), ...row('gatesign', 19, 13), ...row('bench11', 19, 16), ...row('kelp', 32, 26, 58, 98)],
-    enemies: [['wire', 30, 14], ['diver', 52, 32], ['signal', 56, 10], ['angler', 74, 24], ['diver', 92, 32]],
+    casks: [{ x: 72, y: 16 }],
+    pads: [{ id: 'pad.gate', x: 72, y: 26, gate: [85, 32] }],
+    irises: [{ id: 'iris.gate', column: 100, floor: 32, lamps: ['lit.gate'] }],
+    props: [...row('turnstile', 32, 34, 45, 66), ...row('queueline', 32, 52), ...row('rucksack/0', 32, 48, 90), ...row('gatesign', 19, 13), ...row('bench11', 19, 16), ...row('kelp', 32, 26, 58, 98)],
+    enemies: [['wire', 30, 14], ['diver', 52, 32], ['signal', 56, 10], ['angler', 80, 20], ['diver', 92, 32]],
     pickups: [{ kind: 'item', id: 'tag11.12', x: 81, y: 32 }, { kind: 'item', id: 'tag11.13', x: 46, y: 32 }],
-    hints: [{ x: 30, range: 8, text: 'hint.timer', until: 'lit.gate' }, { x: 76, range: 9, text: 'hint.drylight', until: 'lit.gate' }],
+    hints: [{ x: 30, range: 8, text: 'hint.timer', until: 'lit.gate' }, { x: 72, range: 9, text: 'hint.drylight', until: 'pad.gate' }],
     exits: [{ rect: [0, 15, 1, 4], to: 'pz_choir', spawn: 'right' }, { rect: [103, 28, 1, 4], to: 'as_seats', spawn: 'left' }],
-    spawns: { left: [3, 19], right: [100, 32] },
+    spawns: { left: [3, 19], right: [98, 32] },
   },
   {
     // Doscientas doce butacas que miran hacia arriba.
@@ -63,7 +64,7 @@ export const ASCENT_ROOMS: RoomDef[] = [
     pads: [{ id: 'pad.lost', x: 26, y: 20, gate: [71, 14] }],
     props: [...row('luggage', 32, 16, 28, 52, 66), ...row('luggage', 20, 30, 50), ...row('rucksack/0', 32, 22, 60), ...row('rucksack/1', 32, 46, 74), ...row('doll', 20, 56), ...row('kelp', 32, 36, 80)],
     enemies: [['diver', 30, 32], ['wire', 40, 12], ['diver', 58, 32], ['signal', 68, 24]],
-    pickups: [{ kind: 'relic', id: 'relic.36', x: 56, y: 20, talk: 'C11-relic-3' }, { kind: 'gear', id: 'gear.luggage', x: 78, y: 14 }, { kind: 'item', id: 'tomas.4', x: 76, y: 32, talk: 'C11-tomas-4' }, { kind: 'item', id: 'tag11.18', x: 32, y: 32 }],
+    pickups: [{ kind: 'relic', id: 'relic.36', x: 56, y: 20 }, { kind: 'gear', id: 'gear.luggage', x: 78, y: 14 }, { kind: 'item', id: 'tomas.4', x: 76, y: 32, talk: 'C11-tomas-4' }, { kind: 'item', id: 'tag11.18', x: 32, y: 32 }],
     hints: [{ x: 26, range: 8, text: 'hint.cask', until: 'pad.lost' }],
     exits: [{ rect: [0, 28, 1, 4], to: 'as_clock', spawn: 'right' }],
     spawns: { left: [3, 32] },
@@ -72,7 +73,7 @@ export const ASCENT_ROOMS: RoomDef[] = [
     // El andén de los que faltan.
     ...ASCENT, id: 'as_diver', name: 'room.as_diver', width: 64, height: 26, map: [10.6, 6, 2, 1], autosave: true,
     solids: [[0, 22, 64, 4], [0, 0, 1, 18], [63, 0, 1, 18], [0, 0, 64, 1]],
-    globes: [{ x: 32, y: 15, r: 5.5, on: true, mode: 'fixed' }],
+    globes: [{ x: 32, y: 15, r: 6.6, on: true, mode: 'fixed' }],
     props: [...row('stagelift', 22, 40), ...row('luggage', 22, 14), ...row('gatesign', 22, 50)],
     exits: [{ rect: [0, 18, 1, 4], to: 'as_clock', spawn: 'top' }, { rect: [63, 18, 1, 4], to: 're_pipes', spawn: 'left', requires: 'C11-diver-end' }],
     spawns: { left: [3, 22], right: [60.5, 22] },
@@ -126,9 +127,9 @@ export const SUPPLY_ROOMS: RoomDef[] = [
   },
   {
     // La última llave. Alguien la sigue cuidando.
-    ...SUPPLY, id: 're_cerberus', name: 'room.re_cerberus', width: 40, height: 23, map: [21.2, 6, 1.4, 1], autosave: true, dark: 'dim',
+    ...SUPPLY, id: 're_cerberus', name: 'room.re_cerberus', width: 40, height: 23, map: [21.2, 6, 1.4, 1], autosave: true, dark: 'dim', sea: -1,
     solids: [[0, 19, 40, 4], [0, 0, 1, 15], [39, 0, 1, 15]],
-    globes: [{ x: 20, y: 9, r: 30, on: true, mode: 'fixed', hidden: true }],
+    lamps: [{ x: 7, y: 10, on: true }, { x: 20, y: 10, on: true }, { x: 33, y: 10, on: true }],
     exits: [{ rect: [0, 15, 1, 4], to: 're_square', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'si_shaft', spawn: 'top', requires: 'C11-cerberus-end' }],
     spawns: { left: [3, 19], right: [36.5, 19] },
   },

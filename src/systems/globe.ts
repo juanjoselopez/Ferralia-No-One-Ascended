@@ -7,6 +7,7 @@ import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { GlobeDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
+import { Buoy } from './buoy';
 import { addIris, type Shutter } from './iris';
 import type { Hittable } from './combat';
 import type { Light } from './gloom';
@@ -28,9 +29,8 @@ export class Globe {
   private readonly image: Phaser.GameObjects.Image;
   private readonly door?: Shutter;
   private readonly target: Hittable;
-  /** Velocidad de una boya empujada. */
-  private vx = 0;
-  private vy = 0;
+  /** La que se muda. */
+  private readonly buoy?: Buoy;
   /** Las farolas que se turnan con esta. */
   readonly rivals: Globe[] = [];
 
@@ -38,9 +38,10 @@ export class Globe {
     this.x = def.x * TILE;
     this.y = def.y * TILE;
     this.full = def.r * TILE;
-    const kind = def.mode === 'buoy' ? 'buoy' : def.mode === 'timer' ? 'timer' : 'globe';
-    this.image = game.add.image(this.x, this.y, ATLAS, `prop/${kind}/0`).setDepth(DEPTH.prop + 6).setVisible(!def.hidden);
-    if (!def.hidden && kind !== 'buoy') this.mount();
+    const kind = def.mode === 'timer' ? 'timer' : 'globe';
+    this.image = game.add.image(this.x, this.y, ATLAS, `prop/${kind}/0`).setDepth(DEPTH.prop + 6).setVisible(!def.hidden && def.mode !== 'buoy');
+    if (def.mode === 'buoy') this.buoy = new Buoy(game, this.x, this.y);
+    else if (!def.hidden) this.mount();
     if (def.door) this.door = addIris(game, ...def.door);
     this.light = { x: this.x, y: this.y, r: this.full * GLOBE.glow, on: false };
     game.gloom?.lights.push(this.light);
@@ -74,14 +75,8 @@ export class Globe {
   }
 
   private struck(): void {
-    const { player } = this.game;
     if (this.held) return audio.sfx('clank');
-    if (this.def.mode === 'buoy') {
-      const [dx, dy] = [this.x - player.x, this.y - (player.y - 20)];
-      const far = Math.max(1, Math.hypot(dx, dy));
-      [this.vx, this.vy] = [(dx / far) * GLOBE.buoySpeed, (dy / far) * GLOBE.buoySpeed];
-      return audio.sfx('glint');
-    }
+    if (this.buoy) return this.buoy.shove();
     // Las que quedan registradas no se vuelven a apagar: nada de lo que Rook enciende se pierde.
     if (this.on && (this.def.id || this.def.mode === 'timer')) {
       this.left = this.def.ms ?? 0;
@@ -125,26 +120,14 @@ export class Globe {
         this.set(false);
       }
     }
-    if (this.def.mode === 'buoy') this.float(dt / 1000);
+    if (this.buoy) {
+      this.buoy.tick(dt);
+      this.x = this.buoy.body.x;
+      this.y = this.buoy.body.y;
+      Object.assign(this.target.rect, this.box());
+    }
     this.light.x = this.x;
     this.light.y = this.y;
-  }
-
-  private float(seconds: number): void {
-    const { room } = this.game;
-    const speed = Math.hypot(this.vx, this.vy);
-    if (speed > 0) {
-      const keep = Math.max(0, speed - GLOBE.buoyDrag * seconds) / speed;
-      this.vx *= keep;
-      this.vy *= keep;
-      const [nx, ny] = [this.x + this.vx * seconds, this.y + this.vy * seconds];
-      if (room.isSolid(nx + Math.sign(this.vx) * 12, this.y)) this.vx *= -0.5;
-      else this.x = nx;
-      if (room.isSolid(this.x, ny + Math.sign(this.vy) * 12)) this.vy *= -0.5;
-      else this.y = ny;
-    }
-    this.image.setPosition(Math.round(this.x), Math.round(this.y + Math.sin(this.game.time.now / 420) * 2));
-    Object.assign(this.target.rect, this.box());
   }
 
   covers(x: number, y: number): boolean {

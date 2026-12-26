@@ -119,8 +119,10 @@ export class Interactions {
 
   tick(): void {
     const { player } = this.game;
+    // Si hay dos cosas a mano, vale la que está más cerca.
+    const far = (item: Interaction): number => Math.abs(item.x - player.x);
     const near = player.frozen || !player.grounded ? undefined
-      : this.list.find((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40 && (item.ready?.() ?? true));
+      : this.list.filter((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40 && (item.ready?.() ?? true)).sort((a, b) => far(a) - far(b))[0];
     this.prompt.setVisible(Boolean(near));
     if (!near) return;
     this.prompt.setText(t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));

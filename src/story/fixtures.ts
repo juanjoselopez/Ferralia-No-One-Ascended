@@ -91,6 +91,9 @@ function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>): voi
 /** Series que se cierran solas con la última pieza, sin volver a hablar con nadie. */
 const SERIES = [{ prefix: 'bottle.', fact: 'count.bottle.6', talk: 'C9-bottles-end' }, { prefix: 'late.', fact: 'count.late.6', talk: 'C10-late-all' }] as const;
 
+/** Lo que se dice con la primera pieza de una serie. */
+const FIRST = [{ prefix: 'tag11.', talk: 'C11-tags-1' }] as const;
+
 export function addPickup(game: GameScene, def: PickupDef): void {
   const x = def.x * TILE;
   const y = def.y * TILE;
@@ -123,6 +126,8 @@ export function addPickup(game: GameScene, def: PickupDef): void {
       game.ui.toast('ui.gear', ` ${state.gears % GEARS_PER_LIFE}/${GEARS_PER_LIFE}`);
     }
     if (def.talk) await game.talk(def.talk);
+    const first = FIRST.find(({ prefix }) => def.id.startsWith(prefix));
+    if (first && game.once(first.talk)) await game.talk(first.talk);
     const last = SERIES.find(({ prefix, fact }) => def.id.startsWith(prefix) && state.done(fact));
     if (last && game.once(last.talk)) await game.talk(last.talk);
   });

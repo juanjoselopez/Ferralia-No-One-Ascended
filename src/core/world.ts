@@ -111,8 +111,10 @@ export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>
   ambient ?? ((/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG)) || (id === 'gr_stand' && eve()) ? NIGHT_TINT : undefined);
 
 /** Música de la sala. En la Grada, después de la botadura, la misma melodía queda sin banda. */
-export const tuneOf = ({ music }: RoomDef): MusicId => {
+export const tuneOf = ({ id, music }: RoomDef): MusicId => {
   if (music === 'stand' && state.has(STAY_FLAG)) return 'standafter';
+  // En la Linterna falta quien tarareaba.
+  if (id === 'lantern' && state.has('C11-08') && !state.has('C12-home')) return 'none';
   // Con Eco despierto, a la caja de música de la escuela le aparecen las notas que faltaban.
   return music === 'school' && state.has('C11-eco') ? 'recess' : music;
 };

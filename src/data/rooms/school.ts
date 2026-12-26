@@ -1,7 +1,7 @@
 /** La Escuela y el Refugio, capítulo 11.1: donde esperaron los más chicos, y donde esperó todo el mundo. */
 import type { PropDef, RoomDef } from '../../core/types';
 
-const SCHOOL = { theme: 'school', backdrop: 'school', music: 'school', dark: 'dim' } as const;
+const SCHOOL = { theme: 'school', backdrop: 'school', music: 'school', dark: 'dim', calm: true } as const;
 const SHELTER = { theme: 'shelter', backdrop: 'shelter', music: 'shelter', dark: true } as const;
 
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
@@ -42,7 +42,7 @@ export const SCHOOL_ROOMS: RoomDef[] = [
     enemies: [['wire', 27, 29], ['wire', 60, 29], ['wire', 70, 29]],
     examine: [{ x: 81, y: 19, talk: 'C11-rec-child' }],
     antennas: [{ id: 'night.5', x: 87, y: 19 }],
-    pickups: [{ kind: 'gear', id: 'gear.recess', x: 35, y: 11 }, { kind: 'item', id: 'tag11.1', x: 65, y: 14 }, { kind: 'relic', id: 'relic.34', x: 24, y: 30, talk: 'C11-relic-1' }],
+    pickups: [{ kind: 'gear', id: 'gear.recess', x: 35, y: 11 }, { kind: 'item', id: 'tag11.1', x: 65, y: 14 }, { kind: 'relic', id: 'relic.34', x: 24, y: 30 }],
     exits: [{ rect: [0, 15, 1, 4], to: 'sc_class', spawn: 'right' }, { rect: [91, 15, 1, 4], to: 'sc_exit', spawn: 'left' }],
     spawns: { left: [3, 19], right: [88.5, 19] },
   },

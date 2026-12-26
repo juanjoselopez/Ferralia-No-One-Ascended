@@ -168,7 +168,8 @@ export class Ailments {
       this.add('wet');
     }
     const fear = this.of('fear');
-    const lit = lamp.shining || !gloom || gloom.level < 0.5 || gloom.shade === 'half' || gloom.lit(player.x, player.y - 24);
+    // Donde no hay nada que temer, la oscuridad es solo oscuridad.
+    const lit = lamp.shining || !gloom || this.game.room.def.calm || gloom.level < 0.5 || gloom.shade === 'half' || gloom.lit(player.x, player.y - 24);
     if (!lit) {
       // En la penumbra de una cueva la pausa corre más lento.
       if (gloom.shade === 'dim') fear.gap += dt * (1 - DIM_FEAR);

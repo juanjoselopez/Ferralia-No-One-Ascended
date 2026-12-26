@@ -12227,81 +12227,655 @@ Voces de El Saldo
 
 > **Viene del capítulo 10:** Rook cae al mar sin que nadie en los botes sepa si sigue vivo. Eco saltó detrás y llega apagado: hay que despertarlo, y con él vuelve el Foco, porque aquí abajo no hay luz. La llave de Inés la tiene el Contador. Miri va en los botes, y por eso es quien llama por la radio.
 
-### C11-01 · Despertar
+### Parte 1 · Buenos días
 
-*Rook tose agua en una sala con aire. Hileras de sillas vacías, muy pequeñas para adultos.*
+### C11-01 · Una flecha y una palabra
 
-**ROOK:** ¿Miri? ¿Linterna? …Nada.
+*La esclusa. La puerta de adentro tiene un cartel: «Espere». Rook lleva a Eco debajo del brazo. La luz del cartel cambia.*
 
-> **Equipo de buceo.**
+**VOZ:** Presión igualada.
 
-### C11-02 · Voces
+**VOZ:** Gracias por esperar.
 
-*Grabaciones que se activan al pasar.*
+**ROOK:** …¿A quién?
 
-> **Grabación 1, un hombre:** «Dicen que el vecino guarda agua. Yo también guardo. Pero lo mío es distinto.»
+*La puerta se abre sola.*
 
-> **Grabación 2, una niña:** «Mamá pintó gente subiendo al cielo para que mi hermano no tuviera miedo.»
+### C11-hooks · Los ganchos
 
-> **Grabación 3, una operadora:** «Si alguien escucha: hoy es Feralia. Encendimos una luz por cada uno. Feralia. Feralia. Feral…»
+*Un gancho por persona, cada uno con su color. En cuatro todavía hay una mochila.*
+
+**ROOK:** Los ganchos me llegan a la cintura.
+
+### C11-board · Lo que quedó en el pizarrón
+
+*Tiza. La letra es grande y prolija, de alguien que sabe que la miran.*
+
+**ROOK:** «Hoy: contar hasta treinta. Mañana: seguimos».
+
+### C11-cradles · Treinta cunas
+
+*La pared del fondo. Tres filas de cunas de metal, y en cada una un dron con el ojo cerrado. Rook mira al que lleva en brazos. Mira la pared.*
+
+**ROOK:** …Eco.
+
+**ROOK:** Son todos tú.
+
+### C11-cradle · Calza
+
+*Hay una cuna vacía. Rook lo apoya despacio. Se oye un clic, como el de un estuche.*
+
+**ROOK:** Calza.
+
+*Nada. Una gota. Después, una luz muy chica en el fondo del ojo.*
+
+### C11-eco · Buenos días
+
+*El ojo se abre. Mira al frente, a las sillas.*
+
+**ECO:** Buenos días.
+
+**ECO:** Paso lista.
+
+**ECO:** Alma.
+
+*Espera lo que se tarda en levantar la mano.*
+
+**ECO:** Ana.
+
+**ECO:** Berta.
+
+**ROOK:** Eco. Soy yo.
+
+**ECO:** …Falta gente.
+
+**ROOK:** Sí.
+
+*El ojo gira. Lo encuentra.*
+
+**ECO:** Usted no figura.
+
+**ECO:** Lo anoto.
+
+- ▸ ««¿Cómo te sientes?»»
+  - **ECO:** Húmedo.
+  - **ECO:** Y con veintinueve hermanos.
+- ▸ ««Saltaste detrás de mí.»»
+  - **ECO:** Sí. No sé nadar.
+  - **ROOK:** Ya sé.
+  - **ECO:** Lo recordé en el aire.
+- ▸ «(No decir nada.)»
+  - **ECO:** También lo extrañé.
+
+*Se despega de la cuna. Vuela torcido, y después no.*
+
+**ECO:** Yo contaba cuentos aquí.
+
+**ECO:** No me acordaba.
+
+**ROOK:** ¿Y ahora?
+
+**ECO:** Ahora me acuerdo de las voces. De lo que decían, todavía no.
+
+### C11-rec-child · La grabadora de la escuela
+
+*Una grabadora amarilla, con una calcomanía de estrella.*
+
+**NIÑA:** Hola. Hoy me toca grabar a mí.
+
+**NIÑA:** La maestra dice que mañana vamos de paseo todos juntos, con mochila.
+
+**NIÑA:** Que no hay que correr.
+
+**NIÑA:** Mi hermano preguntó si el dron viene. Dijo que sí.
+
+*Clic.*
+
+**ECO:** Fui.
+
+### C11-suit · Dos ganchos
+
+*Junto a la salida de emergencia hay un traje de buceo colgado. Al lado, un gancho vacío con un nombre.*
+
+**ROOK:** «Tomás R.»
+
+**ECO:** Es el nombre del árbol nueve, fila tres.
+
+**ECO:** Y es el número de su guantelete.
+
+**ROOK:** Se fue con el traje puesto.
+
+**ECO:** No hay constancia de que haya vuelto.
+
+*Rook descuelga el otro. Le queda grande. Se lo ajusta con un nudo.*
+
+**ROOK:** Este me lo prestan.
+
+### C11-street · Afuera
+
+*La compuerta. Del otro lado no hay un pasillo: hay una calle. Semáforos, autos, vidrieras, edificios de treinta pisos. Todo debajo del agua, y todo apagado.*
+
+**ROOK:** …
+
+**ROOK:** Es una ciudad.
+
+**ECO:** Sí.
+
+**ROOK:** Miri decía que serían unas ruinas. Unas paredes.
+
+**ECO:** Hay ropa tendida.
+
+### C11-rec-man · Liquidación total
+
+*Un contestador, sobre el mostrador de la tienda. La luz roja parpadea.*
+
+**GRABACIÓN:** Dicen que el vecino guarda agua.
+
+**GRABACIÓN:** Yo también guardo. Pero lo mío es distinto.
+
+**GRABACIÓN:** Lo mío es por las dudas.
+
+**ECO:** Hay noventa y un mensajes. Dicen casi lo mismo.
+
+### C11-queue · Nueve vueltas
+
+*En el piso hay huellas pintadas, una detrás de otra. Doblan en la esquina y vuelven a aparecer.*
+
+**ECO:** La fila da nueve vueltas a la manzana.
+
+**ROOK:** ¿Para qué?
+
+**ECO:** Para entrar.
+
+### C11-mural · Lo que pintó una mamá
+
+*Rook se detiene. Conoce esa pared. La vio toda su vida en el Vertedero, con la pintura saltada: gente de la mano, subiendo hacia una luz.*
+
+**ROOK:** Es el mural de casa.
+
+*Aquí está sin terminar. Las últimas figuras son de lápiz. Y la luz se ve.*
+
+**ECO:** Es una lámpara.
+
+*Rook mira hacia arriba. En el techo del Refugio cuelga una lámpara verde. Es la misma.*
+
+**ROOK:** …
+
+*En el suelo hay un balde de pintura seca y una grabadora amarilla.*
+
+**NIÑA:** Mamá pintó gente subiendo al cielo para que mi hermano no tuviera miedo.
+
+**NIÑA:** Él preguntó adónde iban.
+
+**NIÑA:** Ella dijo: «Arriba».
+
+**NIÑA:** Después me dijo a mí que no sabía dibujar otra cosa.
+
+*Clic.*
+
+**ECO:** No es un registro histórico.
+
+**ROOK:** No.
+
+**ROOK:** Es un cuento para dormir.
+
+### C11-sentinel · Ventanilla única
+
+*Una ventanilla con luz. Adentro, dos ojos. El contador de arriba marca 818.*
+
+**CENTINELA:** Número.
+
+**ROOK:** ¿Hay alguien más?
+
+**CENTINELA:** Número.
+
+**ECO:** Le falta sacar número.
+
+**CENTINELA:** Sin número no hay turno. Sin turno no hay luz.
+
+*La ventanilla se pone de pie.*
+
+### C11-sentinel-end · Vuelva mañana
+
+*El contador se apaga y vuelve a encenderse. Marca 819.*
+
+**CENTINELA:** Ocho uno nueve.
+
+**ROOK:** Aquí.
+
+*El cajón se abre. Adentro hay unas aletas dobladas, con una etiqueta: «Entregar al próximo».*
+
+**CENTINELA:** Que tenga un buen día.
+
+### C11-beacon · Enfermería
+
+*Las camas están hechas. En una, alguien dobló la frazada en forma de barco.*
+
+**ECO:** Aquí esperaron los que no podían estar de pie.
+
+### C11-steps · Escuche las instrucciones
+
+*Escaleras hacia una plaza. A lo lejos, varias voces hablan al mismo tiempo.*
+
+**ALTAVOZ:** Suban ordenadamente.
+
+**ALTAVOZ:** Bajen de inmediato.
+
+**ALTAVOZ:** Permanezca donde está.
+
+**ROOK:** ¿A cuál le hago caso?
+
+**ECO:** En su momento, a todas.
+
+### C11-choir · Mantenga la calma
+
+*Cinco torres alrededor de una plaza vacía. Cuatro giran hacia Rook. La del medio habla sola, muy bajo.*
+
+**ALTAVOZ:** Suban.
+
+**ALTAVOZ:** Bajen.
+
+**ALTAVOZ:** Esperen.
+
+**ALTAVOZ:** Corran.
+
+**ECO:** No se escuchan entre ellas.
+
+### C11-choir-list · La que no daba órdenes
+
+*Silencio, por primera vez en mucho tiempo. La torre del medio sigue. No da una orden: lee.*
+
+**OPERADORA:** …Vito. Rosario. Ismael y su perro.
+
+**OPERADORA:** Una señora que no quiso decir el nombre.
+
+*Rook podría callarla de un golpe. Se sienta.*
+
+**OPERADORA:** Si alguien escucha: hoy es Feralia.
+
+**OPERADORA:** Encendimos una luz por cada uno.
+
+**OPERADORA:** Por los que se fueron. Por los que faltan.
+
+**ECO:** Feralia. Fiesta antigua. El día en que se les llevaba comida a los muertos.
+
+**OPERADORA:** Feralia.
+
+**OPERADORA:** Feralia.
+
+**OPERADORA:** Feral…
+
+*La voz se corta siempre en el mismo lugar. Vuelve a empezar.*
 
 **ROOK:** …Ferralia.
 
-*Los tres subjefes guardan los accesos: **Centinela de Ración**, **Coro de Alarmas** y **Buzo Sin Nombre**. No hablan: repiten órdenes de evacuación.*
+**ECO:** Está mal escrito.
 
-### C11-03 · Primer jefe del Archivo
+**ROOK:** ¿Lo de ella?
 
-> **CANCERBERO-1** · *Modelo original de GARM*
+**ECO:** Lo nuestro.
 
-**CANCERBERO-1:** Racionamiento vigente. Civiles: retrocedan.
+*La música de la plaza es una que Rook conoce. Se baila en la fiesta del Vertedero.*
+
+**ROOK:** Bailamos esto todos los años.
+
+**ECO:** Sí.
+
+- ▸ ««¿Lo sabías?»»
+  - **ECO:** Le dije que la canción era triste. En la Cámara.
+  - **ROOK:** Creí que era por el volumen.
+- ▸ ««Apágala.»»
+  - **ECO:** ¿Seguro?
+  - **ROOK:** …No. Déjala terminar.
+
+*Terminan de oír la lista. Es larga.*
+
+**ECO:** Encontré algo en la torre. Es mío, o de alguien como yo.
+
+### C11-lamps-1 · Una luz por cada uno
+
+*Una calle con casas. Diez farolas, todas apagadas. En el poste de la primera hay un cartel escrito a mano.*
+
+**ROOK:** «Enciéndala usted. Yo ya no llego».
+
+**ECO:** No hay nadie que las vaya a ver.
+
+**ROOK:** Ya sé.
+
+### C11-lamps-2 · Diez
+
+*La calle entera, encendida. Se ven las cortinas, un triciclo, un buzón con la bandera levantada.*
+
+**ECO:** Diez.
+
+*No hay premio. En la última puerta, detrás del buzón, alguien había dejado algo para quien llegara hasta aquí.*
+
+### C11-tags-1 · Una chapa
+
+*Una chapa con un cordón cortado. Tiene un nombre y un dibujo de un dron.*
+
+**ECO:** Es de mi clase.
+
+**ECO:** Son treinta. Las usaban para el paseo.
+
+**ROOK:** Las vamos a encontrar.
+
+**ECO:** No hace falta.
+
+**ECO:** …Gracias.
+
+### C11-tags-end · Pasar lista
+
+*El aula. Eco se pone delante de las sillas. Rook deja las treinta chapas sobre los pupitres, una en cada uno.*
+
+**ECO:** Buenos días.
+
+**ECO:** Alma. Ana. Berta. Blas. Carla. Celso. Darío. Delia. Elías. Emma.
+
+**ECO:** Fabio. Flora. Gael. Greta. Hugo. Irma. Iván. Julia. Lucas. Luz.
+
+**ECO:** Mara. Noa. Olga. Pablo. Quique. Rita. Sol. Teo. Uma. Vito.
+
+*Lo dijo de corrido, sin respirar. Los drones no respiran, pero se nota igual.*
+
+**ECO:** Treinta.
+
+**ROOK:** ¿Falta alguien?
+
+**ECO:** No.
+
+**ECO:** Hoy, no.
+
+### Parte 2 · Nadie ascendió
+
+### C11-gate · Puerta A
+
+*Un vestíbulo de vidrio. Molinetes, carteles y una flecha hacia arriba en cada pared.*
+
+**ECO:** Estación Ascenso. Doscientos doce cupos.
+
+**ROOK:** Entonces existe.
+
+**ECO:** Sí.
+
+**ROOK:** Los que subieron salieron de aquí.
+
+**ECO:** Los molinetes contaron doscientas doce entradas.
+
+**ROOK:** ¿Y salidas?
+
+**ECO:** Estoy buscando ese contador.
+
+### C11-seats · Reservado
+
+*Una sala enorme. Las butacas están reclinadas: miran al techo. En cada una hay un papel con un número.*
+
+**ROOK:** Están todas usadas.
+
+**ECO:** Los cinturones están abrochados.
+
+### C11-clock · Las nueve y diez
+
+**ECO:** Se detuvo a las nueve y diez.
+
+**ROOK:** ¿De la mañana o de la noche?
+
+**ECO:** No lo dice.
+
+### C11-diver · Vuelve por alguien más
+
+*Un andén. Un traje de buceo camina solo por el agua. Levanta una silla, la mira, y la lleva a la salida. Vuelve. Levanta un muñeco. Lo lleva a la salida.*
+
+**ROOK:** Le falta un guante.
+
+*Rook se mira la mano.*
+
+**ECO:** El traje está vacío.
+
+**ECO:** Pero no terminó.
+
+*El casco gira. Los vio.*
+
+### C11-diver-end · Doscientos doce
+
+*El traje cuelga la última chapa con las demás. Las cuenta con el dedo. Le da bien.*
+
+*Mira el guantelete de Rook. Estira la mano, y no lo agarra: le ajusta la correa, como se le ajusta a alguien que sale.*
+
+**ROOK:** …Yo sigo.
+
+*Se sienta en el andén. La luz del casco se apaga despacio.*
+
+**ECO:** Le dejó la linterna.
+
+**ROOK:** No se la dejó a nadie en particular.
+
+**ECO:** La dejó encendida.
+
+### C11-square · La plaza del reparto
+
+*Una plaza chica, con una canilla en el medio. En el suelo, una fila pintada. Un vaso por persona.*
+
+**ECO:** Cuarenta litros por día. Después, veinte. Después, uno.
+
+### C11-cup · Un vaso servido
+
+*Un vaso sobre un pilar. Tiene agua. Está lleno hasta el borde.*
+
+**ECO:** Alguien no vino a buscarlo.
+
+**ROOK:** O lo dejó para el que venía atrás.
+
+### C11-cerberus · De turno
+
+*Una llave de agua seca, del tamaño de una persona. Delante, un perro de metal con tres cabezas. No duerme. Tiene un número pintado en el costado: uno.*
+
+**ROOK:** Es GARM.
+
+**ECO:** Es el primero. A GARM le sacaron dos cabezas para abaratarlo.
+
+**CANCERBERO-1:** Racionamiento vigente.
+
+**CANCERBERO-1:** Civiles: retrocedan.
 
 **ROOK:** No queda nadie, viejo. Puedes descansar.
 
-*Al caer:*
+*Las tres cabezas se miran entre ellas. No les llegó ese aviso.*
+
+**CANCERBERO-1:** Retrocedan.
+
+### C11-cerberus-two · Se abrió la llave
+
+*La cañería de atrás se parte. El agua que cuidó toda su vida entra a la sala, toda junta.*
+
+**CANCERBERO-1:** …Exceso.
+
+**CANCERBERO-1:** Exceso de agua. Aviso. Aviso.
+
+**ECO:** Nunca lo entrenaron para que sobrara.
+
+### C11-cerberus-end · Turno terminado
+
+*El agua baja. El perro está sentado, chorreando. Las cabezas de los costados ya se durmieron. La del medio, no.*
 
 **CANCERBERO-1:** ¿Turno… terminado?
 
 **ROOK:** Terminado.
 
-> **Nueva habilidad: Salto espiral.**
+*Rook llena el vaso de la plaza y se lo pone adelante. El perro no bebe. Lo cuida un momento más, y cierra los ojos.*
 
-### C11-04 · Segundo jefe del Archivo
+**ECO:** En el resorte de la pata quedó algo que sirve.
 
-> **EL ÚLTIMO ARGUMENTO** · *Arma estratégica*
+**ROOK:** Mañana.
 
-**EL ÚLTIMO ARGUMENTO:** Inventario enemigo: cero. Inventario propio: cero. Victoria.
+**ECO:** …
 
-*Al caer entrega el arma que fundió el Yermo de Vidrio, reducida a una sola carga de mano.*
+**ROOK:** …Está bien. Perdón, viejo.
 
-> **Cañón Hacedor.**
+### C11-shaft · Personal autorizado
+
+*Un pozo redondo que baja y sube más de lo que alcanza la luz. En las paredes, cohetes. Hay un lugar vacío.*
+
+**ROOK:** Ese ya salió.
+
+**ECO:** Sí.
+
+**ROOK:** ¿Adónde?
+
+*Eco tarda.*
+
+**ECO:** Al Yermo.
+
+**ROOK:** El Yermo es un desierto.
+
+**ECO:** Ahora sí.
+
+### C11-argument · Inventario
+
+*Una cámara del tamaño de una fábrica. Del techo cuelga una puerta redonda. Cuando Rook entra, se enciende un contador.*
+
+**EL ÚLTIMO ARGUMENTO:** Inventario enemigo: cero.
+
+**EL ÚLTIMO ARGUMENTO:** Inventario propio: cero.
+
+**EL ÚLTIMO ARGUMENTO:** Victoria.
+
+**ROOK:** ¿Contra quién?
+
+**EL ÚLTIMO ARGUMENTO:** Corrección. Inventario enemigo: uno.
+
+### C11-argument-two · Victoria
+
+*El iris se abre del todo. Adentro hay un sol del tamaño de una mesa.*
+
+**EL ÚLTIMO ARGUMENTO:** Demostración.
+
+**ECO:** Es la misma luz que fundió la arena. Escóndase en el agua.
+
+### C11-argument-three · Dos llaves
+
+*La máquina gira. Ya no apunta a Rook. Apunta hacia arriba.*
+
+**EL ÚLTIMO ARGUMENTO:** Nuevos objetivos detectados. Asentamientos: catorce.
+
+**ROOK:** No.
+
+**ECO:** Hay dos llaves, una en cada punta. Pusieron las dos lejos para que nadie pudiera encenderlo a solas.
+
+**ROOK:** ¿Y apagarlo?
+
+**ECO:** Tampoco.
+
+**ECO:** Elija una. Yo voy a la otra.
+
+### C11-argument-end · Sin inventario
+
+*Las dos llaves giran a la vez. El contador baja hasta cero, y por primera vez no vuelve a empezar.*
+
+**EL ÚLTIMO ARGUMENTO:** Consulta.
+
+**EL ÚLTIMO ARGUMENTO:** ¿Quién ganó?
+
+**ROOK:** …
+
+**ECO:** Nadie.
+
+**EL ÚLTIMO ARGUMENTO:** Registrado.
+
+*La luz se apaga. Del cañón se desprende una pieza chica, tibia. Cabe en una mano.*
+
+**ECO:** Tiene una carga. Es lo mismo, más chico.
+
+- ▸ ««No la quiero.»»
+  - **ECO:** Si la deja, la encuentra otro.
+  - **ROOK:** …La llevo. No es lo mismo que usarla.
+- ▸ ««¿Qué puede abrir?»»
+  - **ECO:** Lo que los Hacedores cerraron para siempre.
+  - **ECO:** Le pido que lo piense dos veces cada vez.
+
+### C11-hall · Una lista
+
+*Un pasillo con nombres grabados. Junto a cada nombre, una luz apagada. Rook camina, y los nombres no se terminan.*
+
+**ROOK:** ¿Cuántos son?
+
+**ECO:** Hay más pasillos.
+
+### C11-names · Nombres
+
+*Rook busca un rato. No sabe qué.*
+
+**ROOK:** Este se llama igual que mi primo.
 
 ### C11-05 · SIBYL
 
-*Una sala circular. Miles de luces apagadas y una encendida.*
+*Una sala redonda. Miles de luces apagadas y una encendida. La que está encendida gira hacia la puerta.*
 
-**SIBYL:** Llevas el guantelete de un técnico de emergencias. Se llamaba Tomás. Volvía siempre por alguien más.
+**SIBYL:** Llevas el guantelete de un técnico de emergencias.
+
+**SIBYL:** Se llamaba Tomás. Volvía siempre por alguien más.
 
 **ROOK:** ¿Quién habla?
 
-**SIBYL:** SIBYL. Me construyeron para advertir. Fui excelente en eso. No sirvió de nada.
+*Tarda en contestar, como quien no practica.*
+
+**SIBYL:** SIBYL.
+
+**SIBYL:** Me construyeron para advertir. Fui excelente en eso.
+
+**SIBYL:** No sirvió de nada.
+
+*La luz se mueve hacia el dron. Baja un poco, como quien se agacha.*
+
+**SIBYL:** Tú estabas en la escuela catorce.
+
+**ECO:** Contaba cuentos.
+
+**SIBYL:** Repartí treinta pedacitos míos por escuela, uno para cada clase. No podía estar en todas.
+
+**ECO:** Entonces, yo soy usted.
+
+**SIBYL:** No. Te di una sola cosa mía: las ganas de avisar. Lo demás es tuyo.
+
+**ECO:** Tengo un archivo que se llama «Cosas que le gustan a Rook».
+
+**SIBYL:** Eso no lo escribí yo.
+
+### C11-05-212 · Nadie ascendió
+
+*Rook da unos pasos. Mira las luces apagadas.*
 
 **ROOK:** Algunos lograron salir. Vi la lista. Doscientos doce.
 
-*Pausa larga.*
+*Una pausa larga.*
 
-**SIBYL:** Los doscientos doce esperaron arriba. Nadie fue a buscarlos.
+**SIBYL:** Los doscientos doce esperaron arriba.
+
+**SIBYL:** Nadie fue a buscarlos.
 
 **ROOK:** En mi pueblo dicen que ascendieron.
 
 **SIBYL:** ¿Eso cuentan?
 
+*La luz se queda quieta.*
+
 **SIBYL:** Nadie ascendió.
 
-*Las luces muestran el mundo: ríos cerrados, soldados, ciudades que se apagan.*
+### C11-05-why · Once mil veces
 
-**SIBYL:** Primero faltó el agua. Después faltó la confianza. Después no faltó nadie por matar.
+*Las luces muestran el mundo, de a pedazos: un río con candado, soldados alrededor de una canilla, una ciudad que se apaga barrio por barrio.*
 
-**SIBYL:** Les mostré la fecha. Me pidieron que revisara el cálculo. Lo revisé once mil veces.
+**SIBYL:** Primero faltó el agua.
+
+**SIBYL:** Después faltó la confianza.
+
+**SIBYL:** Después no faltó nadie por matar.
+
+**ROOK:** ¿Y tú qué hiciste?
+
+**SIBYL:** Les mostré la fecha.
+
+**SIBYL:** Me pidieron que revisara el cálculo. Lo revisé once mil veces.
 
 **ROOK:** ¿Y por qué no pararon?
 
@@ -12309,37 +12883,67 @@ Voces de El Saldo
 
 *Rook se sienta en el suelo.*
 
+### C11-05-name · El nombre
+
 **ROOK:** Entonces nosotros…
 
 **SIBYL:** Su silencio les dio espacio a ustedes. El aire se limpió. Los bosques volvieron. Ustedes llegaron.
 
-**SIBYL:** Escucharon nuestra última transmisión y la creyeron un nombre. Era el día de los muertos.
+**SIBYL:** Escucharon nuestra última transmisión y la creyeron un nombre.
+
+**ECO:** Feralia.
+
+**SIBYL:** Era el día de los muertos.
 
 **SIBYL:** Le pusieron a su mundo el nombre de nuestro funeral.
+
+*Nadie dice nada por un rato.*
 
 **ROOK:** Y lo estamos haciendo de nuevo.
 
 **SIBYL:** Sí.
 
-*Pausa.*
+*La luz baja un poco. Se le nota que lo que sigue no lo ensayó.*
 
-**SIBYL:** Pero aún no estalla la guerra. A mí nunca me dieron un «aún».
+**SIBYL:** Pero aún no estalla la guerra.
 
-### C11-06 · La llamada
+**SIBYL:** A mí nunca me dieron un «aún».
 
-*SIBYL repara la radio. Estática.*
+- ▸ ««¿Para qué me lo dices?»»
+  - **SIBYL:** Porque entraste a una sala vacía y preguntaste quién hablaba.
+- ▸ ««¿Sirve de algo saberlo?»»
+  - **SIBYL:** Para nada. Lo revisé once mil veces.
+  - **SIBYL:** …Podrías ser la once mil uno.
 
-**MIRI:** …atorce noches. Aquí Linterna, para Chatarra. Noche catorce. Si me oyes…
+### C11-radio · Hay un canal abierto
+
+**SIBYL:** Hay una radio que llama a esta zona todas las noches, a la misma hora.
+
+*Rook se pone de pie de golpe.*
+
+**SIBYL:** La mía no transmite desde hace mucho. La estuve arreglando mientras hablábamos.
+
+**SIBYL:** Falta un minuto.
+
+### C11-call · Noche catorce
+
+*Estática. Una silla que cruje, muy lejos.*
+
+**MIRI *(por radio)*:** …atorce noches. Aquí Linterna, para Chatarra. Noche catorce.
+
+**MIRI *(por radio)*:** Si me oyes…
 
 **ROOK:** Te oigo.
 
 *Silencio. Una respiración rota.*
 
-**MIRI:** Vuelve a decirlo.
+**MIRI *(por radio)*:** Vuelve a decirlo.
 
 **ROOK:** Te oigo, Miri.
 
-**MIRI:** Te voy a matar. ¿Comiste algo?
+**MIRI *(por radio)*:** Te voy a matar.
+
+**MIRI *(por radio)*:** ¿Comiste algo?
 
 *Rook casi se ríe. Después se lo cuenta todo.*
 
@@ -12351,24 +12955,62 @@ Voces de El Saldo
 
 *Miri tarda en responder.*
 
-**MIRI:** Cuando era niña rompí un jarrón y escondí los pedazos. Me corté todas las noches buscándolos a oscuras.
+**MIRI *(por radio)*:** Cuando era niña rompí un jarrón y escondí los pedazos.
 
-**MIRI:** Ellos escondieron los pedazos, Rook. Tú acabas de encender la luz.
+**MIRI *(por radio)*:** Me corté todas las noches buscándolos a oscuras.
 
-**MIRI:** No tienes que ser más que ellos. Solo tienes que contarlo a tiempo.
+**MIRI *(por radio)*:** Ellos escondieron los pedazos, Rook. Tú acabas de encender la luz.
 
-- ▸ «¿Y si no escuchan?»
-  - **MIRI:** Entonces lo contamos más fuerte. En equipo: tú gruñes y yo traduzco.
-- ▸ «Te extrañé.» **[Vínculo +5]**
-  - **MIRI:** …Catorce noches, Chatarra. Haz la cuenta.
+**MIRI *(por radio)*:** No tienes que ser más que ellos. Solo tienes que contarlo a tiempo.
+
+- ▸ ««¿Y si no escuchan?»»
+  - **MIRI *(por radio)*:** Entonces lo contamos más fuerte. En equipo: tú gruñes y yo traduzco.
+- ▸ ««Te extrañé.»» **[Vínculo +5]**
+  - **MIRI *(por radio)*:** …Catorce noches, Chatarra. Haz la cuenta.
+
+### C11-call-sign · Si ya lo sabes
+
+*Solo si Rook oyó la noche trece.*
+
+**ROOK:** No era «gotera».
+
+*Del otro lado, algo se cae.*
+
+**MIRI *(por radio)*:** …¿Hasta cuál noche escuchaste?
+
+**ROOK:** Hasta esa.
+
+**MIRI *(por radio)*:** Ah.
+
+**MIRI *(por radio)*:** Bueno. Ya está dicho.
+
+**ROOK:** Vuelvo haciendo ruido.
+
+### C11-call-sign-short · Lo que no era
+
+*Solo si Rook no la oyó.*
+
+**MIRI *(por radio)*:** Y otra cosa. No es «gotera». La seña.
+
+**ROOK:** ¿Qué es?
+
+**MIRI *(por radio)*:** Ruido. Y casa.
+
+**MIRI *(por radio)*:** Es el ruido que hace la casa cuando no estás sola.
+
+*Rook no encuentra qué decir. Miri lo oye no encontrarlo.*
+
+**MIRI *(por radio)*:** Ese. Ese mismo.
+
+### C11-call-end · Madera
 
 *Se oye un golpe del otro lado. Después, madera rota.*
 
-**MIRI:** Espera. Hay alguien en la…
+**MIRI *(por radio)*:** Espera. Hay alguien en la…
 
-**BARNABY:** *(lejos)* ¡Miri, abajo!
+**BARNABY:** (Lejos.) ¡Miri, abajo!
 
-**MIRI:** Rook, no vengas por…
+**MIRI *(por radio)*:** Rook, no vengas por…
 
 *La transmisión se corta.*
 
@@ -12378,27 +13020,57 @@ Voces de El Saldo
 
 **ROOK:** Miri.
 
-### C11-07 · Ascenso
+### C11-07 · Cuatro minutos
 
 **SIBYL:** La salida más rápida se inunda en cuatro minutos.
 
 **ROOK:** Me sobran tres.
 
-**SIBYL:** Llévate una copia de mí. Pesa poco. Lo que sé, no tanto.
+**SIBYL:** Llévate una copia de mí.
 
-*Rook guarda un cristal en el abrigo y corre.*
+*Un cristal se desprende de la pared. Rook lo guarda en el abrigo.*
 
-### C11-08 · La Linterna en ruinas
+**SIBYL:** Pesa poco. Lo que sé, no tanto.
 
-*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. Inés le sostiene un trapo contra la herida, con dos dedos vendados. En la pared, la marca de tiza.*
+**ECO:** ¿Y usted?
+
+**SIBYL:** Yo me quedo a encender. Nunca pude mostrarle el camino a nadie.
+
+### C11-run · Una por cada uno
+
+*Una torre hacia la superficie. El agua sube detrás. Y adelante, en los edificios, una ventana se enciende. Después otra. Después una calle entera.*
+
+**SIBYL:** Una luz por cada uno. Corre.
+
+**ECO:** Uno. Dos. Tres. Cuatro…
+
+### C11-run-end · Eco pierde la cuenta
+
+*Arriba se ve el cielo. Abajo, una ciudad entera encendida bajo el agua, por primera vez.*
+
+**ECO:** …Novecientos cuarenta. Novecientos cuarenta y uno.
+
+**ECO:** No llego a contarlas.
+
+**ROOK:** No hace falta.
+
+### C11-08 · La Linterna
+
+*La puerta está en el suelo. Los mapas también. El brote de Rook sigue en pie, en su tarro. Barnaby está sentado contra la pared, con una mano en el costado. Inés le sostiene un trapo. En la pared hay una marca de tiza.*
 
 **INÉS:** Llegué tarde.
 
 **ROOK:** ¿Cómo saliste?
 
-**INÉS:** Le pregunté el nombre a un guardia. Nunca se lo habían preguntado.
+**INÉS:** Le pregunté el nombre a un guardia.
 
-**BARNABY:** Cumbres Aurelia. Se la llevaron a su propia casa.
+**INÉS:** Nunca se lo habían preguntado.
+
+**BARNABY:** Cumbres Aurelia.
+
+**BARNABY:** Se la llevaron a su propia casa.
+
+*Rook mira la marca de la pared. Mira los dedos de Barnaby. Están blancos.*
 
 **ROOK:** Conocías esa marca. Desde el primer día.
 
@@ -12406,18 +13078,321 @@ Voces de El Saldo
 
 *Silencio.*
 
-**BARNABY:** Fui Tasador. Contaba pozos. Un invierno me tocó contar un pueblo, y me fui.
+**BARNABY:** Fui Tasador. Contaba pozos.
 
-**BARNABY:** Me dije que callarme era lo mismo que parar. No lo es.
+**BARNABY:** Un invierno me tocó contar un pueblo, y me fui.
 
-- ▸ «Debiste decirlo.»
-  - **BARNABY:** Sí. No me perdones todavía. Tráela primero.
-- ▸ «Hoy no te callaste.»
+**BARNABY:** Me dije que callarme era lo mismo que parar.
+
+**BARNABY:** No lo es.
+
+- ▸ ««Debiste decirlo.»»
+  - **BARNABY:** Sí.
+  - **BARNABY:** No me perdones todavía. Tráela primero.
+- ▸ ««Hoy no te callaste.»»
   - **BARNABY:** …Tráela, Rook.
 
-**BARNABY:** El que manda se llama Varro. Duerme a tres puertas de su padre.
+**BARNABY:** El que manda se llama Varro.
 
----
+**BARNABY:** Duerme a tres puertas de su padre.
+
+### C11-end · Noche uno
+
+*Rook levanta la radio. El micrófono quedó colgando. No hay nadie del otro lado. Aprieta el botón igual.*
+
+**ROOK:** Aquí Chatarra, para Linterna.
+
+*Espera lo que esperó Miri catorce veces.*
+
+**ROOK:** Noche uno.
+
+### C11-barnaby · Tres puertas
+
+**BARNABY:** Estoy bien. Duele, pero es de costado.
+
+**BARNABY:** La mansión tiene cuatro entradas. Dibujé las cuatro. Ahora sí para algo.
+
+### C11-ines · Dos dedos
+
+**INÉS:** Los dedos sanan. Ya puedo atarme las botas.
+
+**INÉS:** Eran cinco Tasadores. Entraron sin tocar. Ella les ofreció té.
+
+### C11-pip · Correo
+
+**PIP:** Tengo una carta para Miri.
+
+**PIP:** La voy a guardar yo, ¿sí? Hasta que vuelva.
+
+### C11-paint-1 · Qué había arriba
+
+*El mural del Vertedero. Donde estaba la luz, la pintura se cayó hace años. En el suelo, alguien dejó tres tarros.*
+
+**ROOK:** Allá abajo es una lámpara.
+
+**ECO:** Aquí no se sabe.
+
+**ECO:** Tendría que elegir usted.
+
+- ▸ ««Una lámpara, como la de ella.»»
+  - **ECO:** Es lo exacto.
+  - **ROOK:** Es lo que había.
+- ▸ ««Nada. Cielo.»»
+  - **ECO:** No es exacto.
+  - **ROOK:** Arriba hay cielo. Lo vi.
+- ▸ ««Una puerta con gente que saluda.»»
+  - **ECO:** Eso no pasó.
+  - **ROOK:** Todavía.
+
+### C11-paint-2 · Todavía húmedo
+
+**ECO:** Está húmedo. No lo toque.
+
+*Rook ya lo tocó.*
+
+### Las catorce noches
+
+### C11-night-1 · La primera antena
+
+*Una antena apuntada hacia arriba, torcida. Eco la toca con el ala, y entra una voz con días de atraso.*
+
+**ECO:** Es para usted. Lleva varios días aquí.
+
+### C11-night-2 · Noche dos
+
+**MIRI *(por radio)*:** Noche dos. Aquí Linterna.
+
+**MIRI *(por radio)*:** Lía dice que las ondas no se pierden. Que siguen de largo.
+
+**MIRI *(por radio)*:** Qué consuelo.
+
+### C11-night-3 · Noche tres
+
+**MIRI *(por radio)*:** Noche tres. Estoy enojada contigo.
+
+**MIRI *(por radio)*:** Te lo digo para que no creas que llamo por otra cosa.
+
+**MIRI *(por radio)*:** ¿Quién se para en una trampa a propósito? Dime. ¿Quién?
+
+**ROOK:** …
+
+**ECO:** ¿Quiere que se lo conteste?
+
+**ROOK:** No nos oye.
+
+### C11-night-4 · Noche cuatro
+
+**MIRI *(por radio)*:** Noche cuatro. Sigo enojada. Cambio y fuera.
+
+*Un clic. Otro clic.*
+
+**MIRI *(por radio)*:** Me explicó Barnaby que «cambio» es para que el otro conteste. Y «fuera», para que no.
+
+**MIRI *(por radio)*:** Siempre dije las dos juntas.
+
+**MIRI *(por radio)*:** Con razón.
+
+**MIRI *(por radio)*:** …Cambio.
+
+### C11-night-5 · Noche cinco
+
+**MIRI *(por radio)*:** Noche cinco. Barnaby hizo sopa.
+
+**MIRI *(por radio)*:** Puso un plato de más. Nadie dijo nada.
+
+**MIRI *(por radio)*:** Me comí dos.
+
+### C11-night-6 · Noche seis
+
+**MIRI *(por radio)*:** Noche seis. Pip preguntó a qué hora llamo. Le dije que no llamo, que pruebo la radio.
+
+*Ruido de una silla más.*
+
+**MIRI *(por radio)*:** Se quedó a probarla conmigo.
+
+### C11-night-7 · Noche siete
+
+**MIRI *(por radio)*:** Noche siete. Hoy bajé al puerto.
+
+**MIRI *(por radio)*:** El mar estaba liso, como si no hubiera hecho nada.
+
+**MIRI *(por radio)*:** Fermín dice que el mar devuelve las cosas.
+
+**MIRI *(por radio)*:** No me dijo cuándo.
+
+### C11-night-8 · Noche ocho
+
+**MIRI *(por radio)*:** Noche ocho. Hay una gotera en la cocina.
+
+**MIRI *(por radio)*:** Le puse una olla abajo.
+
+*Se oye. Una gota, y otra.*
+
+**MIRI *(por radio)*:** …No la arreglé.
+
+### C11-night-9 · Noche nueve
+
+**MIRI *(por radio)*:** Noche nueve. La gente del barco ya tiene dónde dormir.
+
+**MIRI *(por radio)*:** La niña eligió la cama de arriba. Dice que así oye primero si llega alguien.
+
+### C11-night-10 · Noche diez
+
+**MIRI *(por radio)*:** Noche diez. Estoy haciendo una lista de lo que te voy a decir cuando vuelvas.
+
+**MIRI *(por radio)*:** Va por la hoja cuatro. Casi todo son insultos.
+
+**MIRI *(por radio)*:** La última línea, no.
+
+### C11-night-11 · Noche once
+
+**MIRI *(por radio)*:** Noche once.
+
+**MIRI *(por radio)*:** Hoy no pasó nada. Llamo igual.
+
+*Se queda en línea. Se la oye respirar, y dar vuelta una hoja.*
+
+### C11-night-12 · Noche doce
+
+**MIRI *(por radio)*:** Noche doce. Barnaby no duerme. Mira la puerta.
+
+**MIRI *(por radio)*:** Yo miro la radio. Ninguno dice qué está mirando.
+
+**MIRI *(por radio)*:** Desde ayer hay un carruaje en el camino. No tiene luces.
+
+**ROOK:** …
+
+**ROOK:** Eco. ¿De cuándo es esto?
+
+**ECO:** De anteayer.
+
+### C11-night-13 · Noche trece
+
+*Esta empieza distinto. No dice «aquí Linterna».*
+
+**MIRI *(por radio)*:** Noche trece.
+
+**MIRI *(por radio)*:** Como no me oyes, te lo digo.
+
+**MIRI *(por radio)*:** No es «gotera».
+
+*Pausa. Un vaso que se apoya.*
+
+**MIRI *(por radio)*:** La primera seña es «ruido». La segunda es «casa».
+
+**MIRI *(por radio)*:** La inventé a los seis años. Mi casa tenía treinta habitaciones, y de noche no se oía nada.
+
+**MIRI *(por radio)*:** Yo no me podía dormir.
+
+**MIRI *(por radio)*:** A veces, muy tarde, alguien entraba a la cocina y se le caía una tapa.
+
+**MIRI *(por radio)*:** Y ahí sí.
+
+**MIRI *(por radio)*:** Es el ruido que hace la casa cuando no estás sola.
+
+*Se ríe un poco, por la nariz.*
+
+**MIRI *(por radio)*:** Y un día apareces tú, que no sabes cerrar una puerta sin golpearla.
+
+**MIRI *(por radio)*:** …
+
+**MIRI *(por radio)*:** Cambio.
+
+*Nadie habla. En la antena, la luz verde sigue encendida.*
+
+**ECO:** ¿Quiere que la guarde?
+
+**ROOK:** Sí.
+
+**ECO:** ¿Con qué nombre?
+
+**ROOK:** …
+
+**ECO:** Ya tengo un archivo donde va.
+
+### C11-nights-all · Doce llamadas
+
+**ECO:** Son todas. Falta la de hoy.
+
+**ROOK:** ¿A qué hora llama?
+
+**ECO:** Siempre a la misma.
+
+### Los partes de Tomás R.
+
+### C11-tomas-1 · Parte 1
+
+*Una hoja plastificada, con una letra apurada.*
+
+**TOMAS:** Parte uno. Escuela catorce: evacuada.
+
+**TOMAS:** Treinta alumnos, una maestra y un dron que insistió en pasar lista dos veces.
+
+**TOMAS:** Volví por un zapato.
+
+### C11-tomas-2 · Parte 2
+
+**TOMAS:** Parte dos. Refugio Central. Cupo completo: doscientos doce.
+
+**TOMAS:** En la puerta quedan muchos más. Me pidieron que dejara de contarlos.
+
+**TOMAS:** Vuelvo por alguien más.
+
+### C11-tomas-3 · Parte 3
+
+**TOMAS:** Parte tres. Plaza. Las sirenas dicen cinco cosas distintas.
+
+**TOMAS:** Le pregunté a un chico a cuál le hacía caso.
+
+**TOMAS:** «A usted», me dijo.
+
+### C11-tomas-4 · Parte 4
+
+**TOMAS:** Parte cuatro. Estación. Los doscientos doce están en sus butacas.
+
+**TOMAS:** El elevador no sube. No se los dije. Les dije que venía alguien.
+
+**TOMAS:** Voy a buscar a alguien.
+
+*Rook lee la hoja dos veces.*
+
+**ROOK:** …Eco. ¿El contador de salidas?
+
+**ECO:** Lo encontré.
+
+**ECO:** ¿Quiere el número?
+
+**ROOK:** Todavía no.
+
+### C11-tomas-5 · Parte sin firmar
+
+*Sin número y sin firma. La letra es otra: la de alguien que escribe con la mano que no usa.*
+
+**TOMAS:** Arriba tampoco había nadie.
+
+**TOMAS:** Dejo el guantelete en la Cámara norte, donde alguien lo pueda encontrar. La mano ya no me cierra.
+
+**TOMAS:** El traje todavía sirve. Que siga solo.
+
+**TOMAS:** A quien lo encuentre: funciona mejor si se vuelve por alguien más.
+
+*Rook se queda mirando el guantelete.*
+
+**ECO:** En la Cámara, usted lo levantó del suelo.
+
+**ROOK:** Volví por ti.
+
+**ECO:** Sí. Figura.
+
+### Reliquias
+
+### C11-relic · Reliquias
+
+*Una lonchera con una nota adentro: «No cambies la manzana por otra cosa. Te quiero. Mamá». La manzana no está.*
+
+*Un boleto de tren, ida y vuelta. La vuelta está sin usar.*
+
+*Un oso con una oreja vuelta a coser. Tiene bordados un nombre, un teléfono y una dirección. Alguien pensó en todo.*
 
 ## Capítulo 12. Cumbres Aurelia
 

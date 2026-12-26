@@ -229,8 +229,8 @@ export class UiScene extends Phaser.Scene {
     return this.dialogue.open;
   }
 
-  talk(id: string): Promise<void> {
-    return this.dialogue.play(id);
+  talk(id: string, onLine?: (line: number) => void): Promise<void> {
+    return this.dialogue.play(id, onLine);
   }
 
   /** Una conversación dicha al pasar: la partida sigue. */

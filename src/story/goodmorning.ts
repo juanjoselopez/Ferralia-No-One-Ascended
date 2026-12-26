@@ -128,7 +128,7 @@ async function wake(game: GameScene, drop: () => void): Promise<void> {
 
 /** Con las treinta chapas, la lista se puede pasar entera. */
 function rollCall(game: GameScene): void {
-  if (state.has('C11-tags-end')) return desks(game);
+  if (state.has('C11-tags-end')) return hangTags(game);
   if (!state.done('count.tag11.30')) return;
   const spot = game.things.add({ x: CRADLE.column * TILE, y: FLOOR * TILE, range: 30, label: 'ui.cradle', run: async () => {
     game.things.remove(spot);
@@ -138,7 +138,7 @@ function rollCall(game: GameScene): void {
     ui.letterbox(true);
     audio.music('none');
     await ui.closeCurtain('fade');
-    desks(game);
+    hangTags(game);
     player.body.reset(33 * TILE, FLOOR * TILE);
     player.face(-1);
     ui.openCurtain('fade');
@@ -151,9 +151,19 @@ function rollCall(game: GameScene): void {
   } });
 }
 
-/** Una chapa en cada pupitre, y las que no entran, en el escalón. */
-function desks(game: GameScene): void {
-  for (let i = 0; i < 30; i++) game.add.image((13.2 + (i % 15) * 1.12) * TILE, (17.1 - (i < 15 ? 0 : 0.35)) * TILE, ATLAS, 'item/classtag/0').setScale(0.6).setDepth(DEPTH.prop + 2);
+/** Las treinta chapas, colgadas de un hilo a lo largo del aula. */
+function hangTags(game: GameScene): void {
+  const [left, right, top, sag] = [13 * TILE, 31 * TILE, 11.4 * TILE, 14];
+  const height = (k: number): number => top + Math.sin(k * Math.PI) * sag;
+  const cord = game.add.graphics().setDepth(DEPTH.prop + 1).lineStyle(2, 0x3a2c34).beginPath().moveTo(left, top);
+  for (let k = 0; k <= 1; k += 0.05) cord.lineTo(left + (right - left) * k, height(k));
+  cord.lineTo(right, top).strokePath();
+  for (const x of [left, right]) cord.fillStyle(0x8a8494).fillCircle(x, top, 3);
+  for (let i = 0; i < 30; i++) {
+    const k = (i + 0.7) / 30.4;
+    const tag = game.add.image(left + (right - left) * k, height(k) - 1, ATLAS, 'item/classtag/0').setOrigin(0.5, 0).setScale(0.8).setDepth(DEPTH.prop + 2);
+    game.tweens.add({ targets: tag, angle: { from: -4, to: 4 }, duration: 1500 + (i % 5) * 130, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  }
 }
 
 // ------------------------------------------------------------- el traje
@@ -227,7 +237,8 @@ const lamps: Story = (game) => {
     state.keep();
     ui.letterbox(false);
     player.frozen = false;
-    addPickup(game, { kind: 'gear', id: 'gear.eachlight', x: 115, y: 26 });
+    const prize = game.room.def.pickups?.find(({ needs }) => needs === 'C11-lamps-2');
+    if (prize) addPickup(game, prize);
   });
 };
 

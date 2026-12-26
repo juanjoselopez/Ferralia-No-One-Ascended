@@ -18,7 +18,7 @@ const ARENA = {
 } as const;
 
 /** Pip recibe el correo donde esté. */
-export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' },
+export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['C11-08'], talk: 'C11-pip', once: true }, { when: ['count.letter.3', 'C1-03'], talk: 'C1-pip-letters', once: true }, { when: ['C1-pip-letters'], talk: 'C1-pip-2' },
   { when: ['C2-inn'], talk: 'C2-pip-bread-1', once: true }, { when: ['C2-bread-3'], talk: 'C2-pip-bread-4', once: true },
   { when: ['C3-01'], talk: 'C3-pip-1', once: true }, { when: ['C3-ramona-nela'], talk: 'C3-pip-2', once: true }, { when: ['C4-end', 'C4-pico-1'], talk: 'C4-pip', once: true },
   { when: ['C5-nela'], talk: 'C5-pip-1', once: true }, { when: ['C6-vera-nela'], talk: 'C6-pip-1', once: true },
@@ -161,7 +161,7 @@ const TUNNELS: RoomDef[] = [
       { frame: 'prop/lantern/on', x: 5, y: 39 }, { frame: 'prop/barrel', x: 20.5, y: 56 },
     ],
     enemies: [['crawler', 18, 13.4]],
-    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }, { kind: 'core', id: 'core.vault', x: 26, y: 9 }],
+    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }, { kind: 'core', id: 'core.sealed', x: 26, y: 9 }],
     hints: [{ x: 14, range: 7, text: 'hint.grip' }],
     exits: [
       { rect: [29, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },
@@ -181,13 +181,14 @@ const TUNNELS: RoomDef[] = [
     ],
     lanterns: [[1, 24, 10, 6], [40, 70, 9, 8]],
     npcs: [
-      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C2-dunes'], talk: 'C2-barnaby', once: true }, { when: ['C3-marks'], talk: 'C3-barnaby', once: true }, { when: ['C4-end'], talk: 'C4-barnaby', once: true }, { when: ['C5-06'], talk: 'C5-barnaby-1', once: true }, { when: ['kill.lamper.6', 'C5-barnaby-1'], talk: 'C5-barnaby-3', once: true }, { when: ['C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C5-barnaby-1'], talk: 'C5-barnaby-2' }, { when: ['C5-barnaby-3', 'C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C6-13'], talk: 'C6-barnaby', once: true }, { when: ['C7-01'], talk: 'C7-barnaby-1', once: true }, { when: ['C7-13'], talk: 'C7-barnaby-2', once: true }, { when: ['C8-01'], talk: 'C8-barnaby-1', once: true, unless: 'C8-14' }, { when: ['C8-14'], talk: 'C8-barnaby-2', once: true }, { when: ['C8-turn-1'], talk: 'C8-turn-barnaby', once: true },
-        { when: ['C9-01'], talk: 'C9-barnaby-1', once: true }, { when: ['C9-barnaby-1', 'count.stroke.3'], talk: 'C9-barnaby-3', once: true }, { when: ['C9-barnaby-1'], talk: 'C9-barnaby-2' }, { when: ['C9-barnaby-3'], talk: 'C9-barnaby-4' }], faceLeft: true, requires: 'C1-06' },
+      { id: 'barnaby', x: 38, y: 17, talk: 'C1-05-barnaby', again: 'C1-05-barnaby2', after: [{ when: ['C11-08'], talk: 'C11-barnaby', once: true }, { when: ['C2-dunes'], talk: 'C2-barnaby', once: true }, { when: ['C3-marks'], talk: 'C3-barnaby', once: true }, { when: ['C4-end'], talk: 'C4-barnaby', once: true }, { when: ['C5-06'], talk: 'C5-barnaby-1', once: true }, { when: ['kill.lamper.6', 'C5-barnaby-1'], talk: 'C5-barnaby-3', once: true }, { when: ['C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C5-barnaby-1'], talk: 'C5-barnaby-2' }, { when: ['C5-barnaby-3', 'C4-barnaby'], talk: 'C4-barnaby-1' }, { when: ['C6-13'], talk: 'C6-barnaby', once: true }, { when: ['C7-01'], talk: 'C7-barnaby-1', once: true }, { when: ['C7-13'], talk: 'C7-barnaby-2', once: true }, { when: ['C8-01'], talk: 'C8-barnaby-1', once: true, unless: 'C8-14' }, { when: ['C8-14'], talk: 'C8-barnaby-2', once: true }, { when: ['C8-turn-1'], talk: 'C8-turn-barnaby', once: true },
+        { when: ['C9-01'], talk: 'C9-barnaby-1', once: true }, { when: ['C9-barnaby-1', 'count.stroke.3'], talk: 'C9-barnaby-3', once: true }, { when: ['C9-barnaby-1'], talk: 'C9-barnaby-2' }, { when: ['C9-barnaby-3'], talk: 'C9-barnaby-4' }, { when: ['C11-08'], talk: 'C11-barnaby' }], faceLeft: true, requires: 'C1-06' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri', again: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }], requires: 'C1-06', until: 'C2-north-go' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }, { when: ['C2-15', 'count.report.3'], talk: 'C2-numbers', once: true }, { when: ['C2-05'], talk: 'C2-hum', once: true }], requires: 'mirrors.done', until: 'C3-05' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C4-cards-1', after: [...MIRI_LETTERS, { when: ['C9-18'], talk: 'C9-miri-1', once: true }], requires: 'C4-end', away: [['C5-01', 'C5-10'], ['C6-01', 'C6-12'], ['C7-01', 'C7-12'], ['C8-01', 'C8-13'], ['C9-01', 'C9-18']] },
       { id: 'lia', x: 33.6, y: 17, talk: 'C7-lia-1', after: [{ when: ['C7-13'], talk: 'C7-lia-2' }], requires: 'C7-01', until: 'ch7.done' },
       { id: 'lia', x: 33.6, y: 17, talk: 'C9-lia-1', again: 'C9-lia-2', requires: 'C9-18', until: 'ch10.done', faceLeft: true },
+      { id: 'ines', x: 45.6, y: 19, talk: 'C11-ines', requires: 'C11-08', until: 'C12-home', faceLeft: true },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06', away: [['C8-02', 'ch8.done']] },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },

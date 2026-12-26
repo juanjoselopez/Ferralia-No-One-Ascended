@@ -357,7 +357,7 @@ def sibyl():
             x, y = W / 2 + cos(a) * r, 210 - sin(a) * r * .93
             if 0 < x < W and 0 < y < 330:
                 back.part(rect(x - 1.5, y - 1.5, 3, 3), "#9A8A5C", rng.uniform(-.35, .05))
-    back.glow(W / 2, 210, 150, "#FFE8A0", .4)
+    back.glow(W / 2, 210, 150, "#FFE8A0", .14)
     back.part(rect(0, 322, W, 38), "#3E3622", lambda u, v: .1 - .4 * v, rim=.3)
     far = Plane("#FFF0C0", "#080604", 1)
     for side in (-1, 1):   # Dos galerías que rodean la sala.

@@ -27,9 +27,10 @@ export const GLOBE = {
   glow: 1.75,
   /** Aviso antes de apagarse sola. */
   warnMs: 1400,
-  buoySpeed: 250,
-  buoyDrag: 150,
 } as const;
+
+/** Boya encendida: se corre de un golpe y se rema de pie. */
+export const BUOY = { speed: 210, drag: 110, restMs: 260, deckPx: 34, tallPx: 22 } as const;
 
 /** Túnel seco del Foco: empieza un poco adelante de Eco, para no dejar a Rook sin agua. */
 export const DRYLIGHT = { fromPx: 44, reachPx: 168, longPx: 226 } as const;

@@ -57,6 +57,7 @@ export class Argument extends Boss {
     this.once('destroy', () => {
       this.art.destroy();
       this.glare.destroy();
+      this.recall();
       this.mend();
     });
   }
@@ -175,7 +176,9 @@ export class Argument extends Boss {
   private tally(): void {
     this.exposed = false;
     this.goal = RAIL.high;
-    const here = Math.max(0, Math.min(CELLS.count - 1, this.cellAt(this.game.player.x)));
+    // En la tercera fase, los extremos donde están las llaves también cuentan.
+    const edge = this.phase === 2 ? 1 : 0;
+    const here = Math.max(-edge, Math.min(CELLS.count - 1 + edge, this.cellAt(this.game.player.x)));
     const others = Array.from({ length: CELLS.count }, (_, i) => i).filter((i) => i !== here && this.cells[i] !== 'hole').sort(() => Math.random() - 0.5);
     this.marks_ = [here, ...others].slice(0, this.phase === 2 ? KEYS.marks : COUNT.marks);
     let beat = 0;
@@ -285,12 +288,13 @@ export class Argument extends Boss {
     const side = this.keys.findIndex((key) => Math.abs(player.x - key) < KEYS.nearPx && player.grounded);
     const other = this.keys[1 - side];
     if (side < 0 || other === undefined || (this.round.at > 0 && side === this.used)) {
-      this.escort = undefined;
+      this.recall();
       this.turned = Math.max(0, this.turned - dt * 0.4);
       return;
     }
     // Eco va hasta la otra punta y espera ahí.
     this.escort ??= { x: eco?.x ?? player.x };
+    if (eco) eco.led = true;
     this.escort.x = approach(this.escort.x, other, (KEYS.ecoPx * dt) / 1000);
     eco?.setPosition(this.escort.x, FLOOR * TILE - 44 + Math.sin(this.game.time.now / 200) * 2);
     if (Math.abs(this.escort.x - other) > 4) return;
@@ -299,13 +303,20 @@ export class Argument extends Boss {
     if (this.turned < KEYS.turnMs) return;
     this.turned = 0;
     this.used = side;
-    this.escort = undefined;
+    this.recall();
     this.round.at++;
     audio.sfx('gate');
     this.game.fx.shake(9, 520);
     this.marks_ = [];
     this.onKey?.(this.round.at);
     super.takeHit({ damage: 1, x: this.x, y: this.y, kind: 'melee' });
+  }
+
+  /** Eco vuelve con Rook. */
+  private recall(): void {
+    this.escort = undefined;
+    const { eco } = this.game;
+    if (eco) eco.led = false;
   }
 
   private used = -1;
