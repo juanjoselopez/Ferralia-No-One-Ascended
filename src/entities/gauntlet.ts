@@ -77,7 +77,7 @@ export class Gauntlet {
     }
     if (ranged === 'saw') return this.throwSaw();
     if (ranged === 'rail') return this.fireRail();
-    if (this.cooldown > 0 || !combat.shots.canShoot()) return false;
+    if (this.cooldown > 0 || !combat.shots.canShoot() || state.isSeized('gauntlet')) return false;
     this.cooldown = state.skill('rapid') ? ROOK.rapidCooldownMs : ROOK.shotCooldownMs;
     playlog.shot();
     this.shots++;

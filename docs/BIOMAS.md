@@ -62,6 +62,8 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Engranaje | Mercado en fuga, altillo con reja | Impulso de fase *(capítulo 8)* |
 | Tres engranajes | Vertedero, Patio de Crisol, Oído Nueve | Carrera límite *(capítulo 9)* |
 | Tres núcleos | La Zanja, muralla de la Represa, Oído Nueve | Riel temblor *(capítulo 9)* |
+| Un engranaje y dos núcleos | Estación de reparto, Archivo de cifras, Bomba del gremio | Grillete *(capítulo 10)* |
+| Un engranaje y dos núcleos | El registro, Dormitorios de Crisol, depósito de Química Verdín | Canje *(capítulo 10)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -681,6 +683,63 @@ La Capitana      Pasillo de entrega ─ Del lado que no se ve ─ Bodega ─ Pue
 **Abre atrás.** Con la Carrera límite, un hueco tapado a un paso de donde Rook despierta, en el Vertedero; el altillo del Patio, en Crisol; y el de la sala de bocinas, en Oído Nueve. Con el Riel temblor, puertas blindadas en la Zanja, en la muralla de la Represa y en Oído Nueve. Son tres engranajes y tres núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
 
 **Después.** No hay botadura. La Capitana tapa la salida y los otros cuatro cascos se quedan: puestos para arriba son aljibes, y para abajo, techos.
+
+### 5.9 El Saldo
+
+*Jugable. Capítulo 10.* El barco de los Tasadores. La historia de cada jefe y las decisiones están en [CAPITULO_10.md](CAPITULO_10.md).
+
+```text
+Los postes       La Linterna ─ Veintidós postes ─ La cuesta ─ El puente de tablas ─ El último tramo ─ (Cogsend)
+La Sentina       A cuenta ─ La fila ─ Agua negra ─ Detrás del vidrio ─ Estante uno ─ El tanque
+El Entrepuente   El tanque ─ Una cortina ─ El Entrepuente (└ La cocina)
+El Depósito      El Entrepuente ─ Las puertas de una calle ─ Un pozo, una campana ─ Prohibido correr… ─ Estante dos ─ Dos años de pan ─ La sala de pesaje ─ Para cuando falte ─ Uno por uno
+Los Libros       Uno por uno ─ Todos para el mismo lado ─ Escalera de papel ─ Tinteros ─ La escribana mayor ─ Lo que no se debe leer ─ Ventanas abiertas
+La Cubierta      Ventanas abiertas ─ Afuera (└ El camarote └ atajo al Entrepuente) ─ Diez pueblos ─ Dos botes ─ La proa ─ Abajo ─ La esclusa
+```
+
+**La regla: restar.** Rook empieza sin nada y recupera por partes. Cada zona pide justo lo que se recuperó en la anterior. La tiza apaga poderes y tapia puertas; el agua la borra. Las balanzas se abren cuando los dos platos pesan igual, y Rook pesa uno.
+
+**El camino de los postes.** Noche despejada y neblina baja. Los faroles se encienden al pasar. A mitad de camino, los de atrás se apagan solos. El último tramo es una emboscada que no se gana.
+
+**La Sentina.** Lo más bajo del barco. Agua negra de un lado y, detrás de un vidrio, toda el agua limpia que faltaba. Se avanza sin botas ni guantes: tirando de argollas y arrastrando bultos. Cuando Agua suelta su sello, el agua negra se aclara.
+
+**El Entrepuente** *(refugio).* Cuarenta y una personas viven «a cuenta». De una viga cuelgan cuerdas con nudos: una por persona.
+
+**El Depósito.** Las puertas de una calle, un pozo entero, campanas. Todo con etiqueta. Un sello en la pared prohíbe correr y saltar dos veces hasta que se rompe.
+
+**Los Libros.** Escritorios hasta donde llega la vista. Suelos de papel que aguantan un paso, estanques de tinta y prensas de sellar. Las rejas no tienen argolla: se cruzan con el Canje.
+
+**La Cubierta.** Llueve, y la tiza no dura. En la vela mayor hay una cuenta de diez pueblos.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Marcador | Un palo largo con tiza: apaga un poder de lejos | Arrancarle la máscara con la cadena: deja de pelear |
+| Cobrador | Corre, se lleva un poder en la bolsa y huye | Alcanzarlo |
+| Ábaco | Dispara sus cuentas por filas | Saltar entre filas |
+| Sellador | Una prensa que camina a saltos | Pasar por debajo cuando sube |
+| Gorgojo | Nada en el grano y sale debajo de los pies | No quedarse quieto |
+| Pajarita | Un formulario doblado que vuela y corta | Fuego |
+
+**Subjefe: Agua.** Un caimán del que solo se ve la máscara. Salta a morder y, si falla, queda en seco. La cadena también lo saca. A media vida vacía el tanque y pelea en el fondo.
+
+**Subjefe: Grano.** Dispara trigo y se cambia de lugar con los sacos que marcó. Si el saco marcado está roto, llega mal parada. **Da el Canje.**
+
+**Subjefe: Aire.** No baja nunca. Con el Canje, Rook queda arriba y él, en el suelo.
+
+**Jefe: el Auditor, tres fases.** 1: traza rayas que estallan en el orden en que las hizo, y cada toque apaga un poder. 2: parte la cubierta en Debe y Haber y cobra de un lado por vez. 3: usa lo que le quitó a Rook.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(6)* | Agua negra, Detrás del vidrio, La cocina, Un pozo una campana, Dos años de pan, Diez pueblos |
+| Núcleos *(6)* | La cuesta, La fila, El Entrepuente, Prohibido correr…, Todos para el mismo lado, Lo que no se debe leer |
+| Reliquias | Detrás del vidrio, La sala de pesaje, Tinteros |
+| Objetos con nombre *(3)* | La fila, Prohibido correr…, La sala de pesaje |
+| Cartas *(6)* | El puente de tablas, Agua negra, Un pozo una campana, Escalera de papel, Lo que no se debe leer, El camarote |
+| Cosas con etiqueta *(6)* | Las puertas de una calle, Un pozo una campana, Dos años de pan, Escalera de papel, Tinteros, Diez pueblos |
+
+**Abre atrás.** Seis jaulas en salas viejas, a la vista desde la primera vez que se pasa por ahí. Con el Grillete, las que tienen la argolla del lado de adentro: la Estación de reparto, el Archivo de cifras de Crisol y la Bomba del gremio de Puerto Salvia. Con el Canje, las que no tienen argolla pero sí un bulto: el registro de las Compuertas, los Dormitorios de Crisol y el depósito de Química Verdín. Son dos engranajes y cuatro núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** Rook cae al mar. Mientras no exista el capítulo 11, el Faro de la esclusa deja volver a cualquier lugar, como si fuera la víspera: así ninguna misión del barco se pierde.
 
 ## 6. Archivo Hundido y Cumbres Aurelia
 

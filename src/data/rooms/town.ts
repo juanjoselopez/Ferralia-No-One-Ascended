@@ -55,7 +55,7 @@ export const TOWN_ROOMS: RoomDef[] = [
       { frame: 'prop/house/0', x: 5, y: 19 }, { frame: 'prop/house/2', x: 24, y: 19 }, { frame: 'prop/door', x: 24, y: 19 },
       { frame: 'prop/house/1', x: 34, y: 19 }, { frame: 'prop/fountain', x: 45, y: 19 }, { frame: 'prop/stall', x: 55, y: 19 },
       { frame: 'prop/crate', x: 62, y: 19 }, { frame: 'prop/house/0', x: 85, y: 19, flip: true }, { frame: 'prop/barrel', x: 66, y: 19 },
-      { frame: 'prop/screen/off', x: 73, y: 19 },
+      { frame: 'prop/screen/off', x: 73, y: 19 }, { frame: 'prop/signpost', x: 92.6, y: 17 },
     ],
     lanterns: [[1, 20, 9, 7], [20, 42, 8, 8], [42, 64, 7, 8], [80, 99, 8, 7]],
     npcs: [
@@ -75,8 +75,9 @@ export const TOWN_ROOMS: RoomDef[] = [
       { rect: [0, 0, 1, 19], to: 'sink', spawn: 'right' },
       { rect: [23, 16, 2, 3], to: 'well', spawn: 'left', door: true },
       { rect: [99, 0, 1, 17], to: 'roofs', spawn: 'left' },
+      { rect: [91.6, 14, 2, 3], to: 'po_last', spawn: 'right', door: true, requires: 'ch10.done' },
     ],
-    spawns: { left: [2.5, 19], beacon: [14, 19], well: [24, 19], right: [97, 17] },
+    spawns: { left: [2.5, 19], road: [92.6, 17], beacon: [14, 19], well: [24, 19], right: [97, 17] },
   },
   {
     id: 'well', name: 'room.well', theme: 'town', backdrop: 'town', music: 'dump',

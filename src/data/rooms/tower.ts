@@ -22,10 +22,13 @@ export const TOWER_ROOMS: RoomDef[] = [
   },
   {
     ...OFFICE, id: 't_archive', name: 'room.t_archive', width: 78, height: 23, map: [10.5, 2, 3, 1],
-    solids: [[0, 19, 78, 4], [0, 0, 78, 4], [0, 4, 1, 11], [77, 4, 1, 11], [25, 16, 6, 3], [45, 15, 6, 4], [55, 12, 9, 1]],
+    // Capítulo 10: la argolla está del otro lado de los barrotes.
+    grates: [{ id: 'grate.cabinet', column: 12, floor: 12, tug: [17, 9] }],
+    platforms: [[8, 12, 4], [4, 16, 3]],
+    solids: [[12, 12, 9, 1], [12, 7, 9, 1], [20, 8, 1, 4], [0, 19, 78, 4], [0, 0, 78, 4], [0, 4, 1, 11], [77, 4, 1, 11], [25, 16, 6, 3], [45, 15, 6, 4], [55, 12, 9, 1]],
     props: [...row('plant', 19, 7, 22, 70), ...row('files', 19, 13, 36, 39, 55), ...row('files', 16, 26.6), ...row('desk', 19, 62)],
     enemies: [['tallyman', 34, 19], ['welder', 58, 19], ['helio', 72, 19]],
-    pickups: [{ kind: 'item', id: 'report.1', x: 29.4, y: 16 }, { kind: 'relic', id: 'relic.8', x: 60, y: 12 }],
+    pickups: [{ kind: 'core', id: 'core.cabinet', x: 18.6, y: 12 }, { kind: 'item', id: 'report.1', x: 29.4, y: 16 }, { kind: 'relic', id: 'relic.8', x: 60, y: 12 }],
     exits: [{ rect: [0, 15, 1, 4], to: 't_facade', spawn: 'top' }, { rect: [77, 15, 1, 4], to: 't_hall', spawn: 'left' }],
     spawns: { left: [3, 19], right: [74.5, 19] },
   },

@@ -5,6 +5,7 @@ import { COLOR, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { DIALOGUES, type Line } from '../data/dialogues';
 import { t } from '../i18n';
+import { PORTRAIT } from './dialogueBox';
 import { label, panel, wrap } from './widgets';
 
 /** Bajo la fila de estados, para no tapar la vida ni el camino. */
@@ -62,7 +63,7 @@ export class Barks {
     const width = FACE + said.width + 24;
     const height = Math.max(FACE + 6, said.height + 12);
     panel(g, 0, 0, width, height, 0.88);
-    const face = this.scene.add.image(4, 3, ATLAS, `portrait/${who}`).setOrigin(0).setDisplaySize(FACE, FACE);
+    const face = this.scene.add.image(4, 3, ATLAS, `portrait/${PORTRAIT[who] ?? who}`).setOrigin(0).setDisplaySize(FACE, FACE);
     this.layer = this.scene.add.container(Math.round((VIEW_W - width) / 2), TOP - 8, [g, face, said]).setDepth(14).setAlpha(0);
     this.scene.tweens.add({ targets: this.layer, alpha: 1, y: TOP, duration: 140 });
     audio.sfx('talk');

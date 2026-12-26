@@ -41,6 +41,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
   private cooldown = 0;
   private clock = 0;
   private tension = 0;
+  /** Una escena lo mueve: no sigue a Rook. */
+  led = false;
   private hp = state.data.hp;
   private foes = 0;
   private dimmed = false;
@@ -53,6 +55,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
   }
 
   tick(dt: number): void {
+    if (this.led) return;
     this.cooldown -= dt;
     this.clock += dt;
     const { player } = this.game;
@@ -132,6 +135,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
     }
     // El humo se abre antes que nada: dentro no se ve ni a quién apuntar.
     if (state.can('wind') && this.game.air?.clear(player.x, player.y)) return this.gust();
+    // Una puerta de tiza no aguanta una ráfaga.
+    if (state.can('wind') && this.game.wipes.some((wipe) => wipe({ x: player.x + (player.facing > 0 ? 0 : -90), y: player.y - 50, w: 90, h: 50 }))) return this.gust();
     const close = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX * 0.6);
     // Sin nadie encima, el agua va primero.
     if (state.can('frost') && !close?.conductive && this.game.water?.freeze()) return;

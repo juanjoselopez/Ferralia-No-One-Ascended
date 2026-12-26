@@ -71,7 +71,14 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
   { from: 'C9-03', until: 'C9-06', rooms: /^(va_|gr_stand)/ },
   { from: 'C9-06', until: 'C9-ines', rooms: /^gr_(stand|mess|loft)/ },
   { from: 'C9-part-2', until: 'C9-buyers', rooms: /^(di_slip|cu_(?!deck))/ },
+  { from: 'C10-go', until: 'C10-03', rooms: /^po_(first|slope|bridge)/ },
 ];
+
+/** Salas de El Saldo. */
+const SHIP = /^(bi|en|st|bk|dk|fo)_/;
+
+/** Mientras Rook está a bordo, los Faros solo llevan a otros Faros del barco. */
+export const withinReach = (room: string): boolean => !state.has('C10-taken') || state.has('ch10.done') || SHIP.test(room);
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
 

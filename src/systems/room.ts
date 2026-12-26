@@ -7,7 +7,7 @@ import type { RoomDef, Theme, TileRect } from '../core/types';
 import { ambientOf, foulWater, layerLook, propLook } from '../core/world';
 import type { Effects } from './effects';
 
-const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30, marsh: 31, mean: 32, hothouse: 33, lab: 34, calm: 35, still: 36, line: 37, noon: 38, grid: 39, coil: 40, cage: 41, crown: 42, strand: 43, stand: 44, dry: 45, weld: 46, hull: 47, flag: 48 };
+const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30, marsh: 31, mean: 32, hothouse: 33, lab: 34, calm: 35, still: 36, line: 37, noon: 38, grid: 39, coil: 40, cage: 41, crown: 42, strand: 43, stand: 44, dry: 45, weld: 46, hull: 47, flag: 48, posts: 49, bilge: 50, tween: 51, store: 52, books: 53, deckhouse: 54, abyssal: 55 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
 const SHEET_COLUMNS = 24;
 const FILL_START = 16;
@@ -20,6 +20,8 @@ const LIQUID_DROP_PX = 5;
 const FOUL_LOOK = {
   sewer: { body: 0x4a7a34, alpha: 0.78, foam: 0xa8d05a, under: 0x6ea040 },
   marsh: { body: 0xd87aa8, alpha: 0.62, foam: 0xffe0f0, under: 0xf0a8c8 },
+  /** Los Libros: tinteros del tamaño de un estanque. */
+  books: { body: 0x141a3a, alpha: 0.92, foam: 0x5a6ab8, under: 0x2a3468 },
 } as const;
 
 export interface Lantern {
@@ -157,7 +159,8 @@ export class Room {
 
   /** Agua contaminada: un cuerpo translúcido con una superficie que ondula. */
   private drawLiquids(): void {
-    const look = this.def.theme === 'marsh' ? FOUL_LOOK.marsh : FOUL_LOOK.sewer;
+    const { theme } = this.def;
+    const look = theme === 'marsh' || theme === 'books' ? FOUL_LOOK[theme] : FOUL_LOOK.sewer;
     for (const [x, y, w, h] of foulWater(this.def)) {
       for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
       const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);

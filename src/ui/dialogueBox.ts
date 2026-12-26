@@ -16,7 +16,7 @@ const FRAME = { x: BOX.x + 4, y: BOX.y + 4, inset: 4 } as const;
 const TEXT_X = BOX.x + 106;
 const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
-const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice' };
+export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
 /** Lo que se dice en voz baja se ve más apagado. */
@@ -99,10 +99,16 @@ export class DialogueBox {
     this.options?.destroy();
     if (!this.choose) return;
     const { list, index } = this.choose;
-    const texts = list.map((choice, i) =>
-      label(this.scene, TEXT_X + 6, BOX.y + BOX.h + 11 + i * LINE_HEIGHT, `${i === index ? '▸ ' : '  '}${t(choice.text)}`, i === index ? COLOR.gold : COLOR.cream));
+    let line = 0;
+    const texts = list.map((choice, i) => {
+      // Lo que no entra en un renglón sigue en el de abajo, debajo de su primera palabra.
+      const words = wrap(this.scene, t(choice.text), TEXT_W - 34).split('\n');
+      const item = label(this.scene, TEXT_X + 6, BOX.y + BOX.h + 11 + line * LINE_HEIGHT, `${i === index ? '▸ ' : '  '}${words.join('\n   ')}`, i === index ? COLOR.gold : COLOR.cream);
+      line += words.length;
+      return item;
+    });
     const g = this.scene.add.graphics();
-    panel(g, TEXT_X - 6, BOX.y + BOX.h + 4, Math.max(...texts.map((item) => item.width)) + 28, list.length * LINE_HEIGHT + 16);
+    panel(g, TEXT_X - 6, BOX.y + BOX.h + 4, Math.max(...texts.map((item) => item.width)) + 28, line * LINE_HEIGHT + 16);
     this.options = this.scene.add.container(0, 0, [g, ...texts]).setDepth(51);
   }
 

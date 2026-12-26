@@ -17,6 +17,7 @@ import { Gauntlet } from './gauntlet';
 import { Hook } from './hook';
 import { Lance } from './lance';
 import { Roll } from './roll';
+import { Shackle } from './shackle';
 import { Sprint } from './sprint';
 import { Wade } from './wade';
 import { Wrench } from './wrench';
@@ -78,6 +79,7 @@ export class Player extends Actor {
   private readonly lance: Lance;
   readonly roll: Roll;
   readonly hook: Hook;
+  readonly shackle: Shackle;
   readonly cable: CableRide;
   readonly wade: Wade;
   readonly sprint: Sprint;
@@ -99,6 +101,7 @@ export class Player extends Actor {
     this.lance = new Lance(game, this);
     this.roll = new Roll(game, this);
     this.hook = new Hook(game, this);
+    this.shackle = new Shackle(game, this);
     this.cable = new CableRide(game, this);
     this.wade = new Wade(game, this);
     this.sprint = new Sprint(game, this);
@@ -131,6 +134,26 @@ export class Player extends Actor {
   /** Protección breve después de rebotar contra algo. */
   shield(ms: number): void {
     this.invulnerable = Math.max(this.invulnerable, ms);
+  }
+
+  /** Le acaban de quitar algo: si lo estaba usando, se corta. */
+  shed(): void {
+    if (this.dashing && !state.can('dash')) this.endDash();
+    if (!state.can('grip')) this.aerial.reset();
+    if (!state.can('hook')) this.hook.cut();
+    this.sprint.reset();
+    this.gauntlet.reset();
+  }
+
+  /** Aparece en otro lado: sin envión, con los dos saltos y un instante de resguardo. */
+  settle(ms: number): void {
+    this.dashTime = 0;
+    this.aerial.reset();
+    this.hook.cut();
+    this.sprint.reset();
+    this.airDashUsed = this.airJumpUsed = false;
+    this.body.setAllowGravity(true).setVelocity(0, 0);
+    this.shield(ms);
   }
 
   /** Lo que se mueve bajo los pies avisa a qué velocidad va. */
@@ -226,6 +249,7 @@ export class Player extends Actor {
     input.mirrored = this.dizzy > 0 && !this.frozen;
     if (this.frozen) {
       this.hook.cut();
+      this.shackle.cut();
       this.cable.drop();
       this.aerial.reset();
       this.body.setAccelerationX(0).setVelocityX(0);
@@ -336,6 +360,7 @@ export class Player extends Actor {
     this.dizzy -= dt;
     this.drowsy -= dt;
     this.hook.countDown(dt);
+    this.shackle.tick(dt);
     this.cable.countDown(dt);
     this.hurtTime -= dt;
     this.dropTime -= dt;
@@ -564,7 +589,7 @@ export class Player extends Actor {
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
     const { extra, fling } = this.game.ailments.impact(element);
-    if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(0, state.data.hp - damage - (damage ? extra : 0)));
+    if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(this.game.spare ? 1 : 0, state.data.hp - damage - (damage ? extra : 0)));
     playlog.hit(this.game.room.def.id);
     this.hook.cut();
     this.cable.drop();

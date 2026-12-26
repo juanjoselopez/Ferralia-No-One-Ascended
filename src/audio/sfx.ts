@@ -84,6 +84,12 @@ const SOUNDS = {
   ],
   roll: [{ wave: 'noise', from: 500, to: 1500, time: 0.26, gain: 0.4 }],
   bubble: [{ wave: 'sine', from: 260, to: 620, time: 0.12, gain: 0.3 }],
+  chain: [{ wave: 'noise', from: 5200, to: 2100, time: 0.09, gain: 0.34 }, { wave: 'square', from: 1650, to: 1180, time: 0.06, gain: 0.1, delay: 0.03 }, { wave: 'square', from: 1420, to: 990, time: 0.06, gain: 0.1, delay: 0.09 }],
+  drag: [{ wave: 'noise', from: 520, to: 240, time: 0.42, gain: 0.42 }],
+  stamp: [{ wave: 'noise', from: 900, to: 140, time: 0.12, gain: 0.6 }, { wave: 'sine', from: 170, to: 70, time: 0.16, gain: 0.45 }],
+  bead: [{ wave: 'triangle', from: 1900, to: 1500, time: 0.035, gain: 0.2 }],
+  paper: [{ wave: 'noise', from: 4200, to: 6400, time: 0.1, gain: 0.24 }],
+  swap: [{ wave: 'sine', from: 420, to: 1260, time: 0.14, gain: 0.26 }, { wave: 'sine', from: 1260, to: 420, time: 0.14, gain: 0.26, delay: 0.09 }],
   chalk: [{ wave: 'noise', from: 3800, to: 2600, time: 0.09, gain: 0.35 }],
   /** Aviso de ataque: el mismo timbre para todos los jefes. */
   warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
@@ -220,6 +226,13 @@ const SOUNDS = {
   drillroar: [
     { wave: 'sawtooth', from: 74, to: 190, time: 0.6, gain: 0.34 },
     { wave: 'noise', from: 900, to: 300, time: 0.8, gain: 0.7 },
+  ],
+  /** La campana de Cogsend: chica, algo rajada, y se oye desde el puente. */
+  townbell: [
+    { wave: 'sine', from: 588, to: 584, time: 2.6, gain: 0.5 },
+    { wave: 'sine', from: 705, to: 701, time: 1.9, gain: 0.24 },
+    { wave: 'triangle', from: 1480, to: 1470, time: 0.7, gain: 0.12 },
+    { wave: 'noise', from: 5200, to: 1800, time: 0.05, gain: 0.3 },
   ],
   /** La campana de Susurro. Suena una sola vez en todo el juego. */
   bell: [

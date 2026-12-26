@@ -11,9 +11,10 @@ import heads_road
 import heads_town
 import heads_volt
 import heads_hull
+import heads_ledger
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS, **heads_volt.HEADS, **heads_hull.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS, **heads_volt.HEADS, **heads_hull.HEADS, **heads_ledger.HEADS}
 
 NEW = {
     # Cogsend
@@ -90,6 +91,12 @@ NEW = {
     "marga": dict(fur="#E0B064", belly="#F6E6C4", coat="#5A7A8E", eye="#6A4A2A", neck=13, tail="long", tail_color="#C8945A", wear=(("shawl", "#C8584A"), ("apron", "#F0E4CC"))),
     "nilo": dict(fur="#8A7E96", belly="#D8A8AC", coat="#D8783A", eye="#5A4A3A", tail="none", bulk=3, wear=(("stripes", "#F4EEC8"), ("overalls", "#4A6A7A"))),
     "yara": dict(fur="#CFA878", belly="#F6E8D0", coat="#4A6A9A", hat="#F0F0E8", eye="#6A5030", grow=.76, tail="long", bulk=0, wear=(("braces", "#C8443A"),)),
+    # El Saldo
+    "ofelia": dict(fur="#8E8898", belly="#C8C0CC", coat="#7A5A48", hat="#C8683E", eye="#6A4A3A", trim="", tail="cat", bulk=3.4, wear=(("shawl", "#4E7A7E"), ("apron", "#E8DCC4"))),
+    "nemesio": dict(fur="#8A6A4A", belly="#E0C4A0", coat="#5A6474", eye="#4A3A2A", trim="", tail="flat", tail_color="#8A6A4A", neck=1, wear=(("overalls", "#4A5668"),)),
+    "baltasar": dict(fur="#E8B0A4", belly="#F8D8CC", coat="#6A7A5A", eye="#5A6A8A", trim="", tail="none", bulk=2.6, wear=(("lapel", "#D8CCA8"), ("patch", "#A87A4A"))),
+    "girl": dict(fur="#34405A", belly="#F6F2EA", coat="#C8783E", hat="#6E9A8E", eye="#4A7AA8", grow=.7, tail="none", bulk=1, wear=(("knit", "#E8C050"),)),
+    "masked": dict(coat="#2C2638", mask="#F6F0E2", trim="", tail="none", neck=1, wear=(("high", "#A8323C"), ("brooch", "#C8A048"))),
     "auditor": dict(coat="#1E1A2A", mask="#EFE6D0", trim="", tail="none", neck=1, wear=(("high", "#6E2A2C"),)),
 }
 

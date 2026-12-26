@@ -29,15 +29,15 @@ export async function openGame() {
       await page.waitForTimeout(40);
     },
     /** Salta directo a una sala con los sucesos indicados ya ocurridos. */
-    async enter(room, spawn, { flags = [], abilities = [], hp = 5 } = {}) {
-      await page.evaluate(([room, spawn, flags, abilities, hp]) => {
+    async enter(room, spawn, { flags = [], abilities = [], hp = 5, seized = [], pickups = [] } = {}) {
+      await page.evaluate(([room, spawn, flags, abilities, hp, seized, pickups]) => {
         const { game, state } = window.ferralia;
         state.newGame();
-        Object.assign(state.data, { flags, abilities, hp });
+        Object.assign(state.data, { flags, abilities, hp, seized, pickups });
         for (const key of ['title', 'credits', 'game', 'ui']) game.scene.stop(key);
         game.scene.start('ui');
         game.scene.start('game', { room, spawn });
-      }, [room, spawn, flags, abilities, hp]);
+      }, [room, spawn, flags, abilities, hp, seized, pickups]);
       await page.waitForTimeout(500);
     },
     info: () => page.evaluate(() => {

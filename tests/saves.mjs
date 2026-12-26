@@ -4,6 +4,7 @@
  * Con un número prueba solo desde ese capítulo: `node tests/saves.mjs 8`.
  */
 import { openGame } from './browser.mjs';
+import { kit } from './ledger-kit.mjs';
 
 const FROM = Number(process.argv[2] ?? 2);
 const g = await openGame();
@@ -116,6 +117,21 @@ const YARD = ['C9-01', 'C9-02', 'C9-03', 'bulk.wreck', 'hulk.dead', 'C9-memory',
 const speed = [...chapter9.abilities, 'sprint'];
 await continues(9, 'quien cerró con Harrow vencido llega a la Grada', { ...chapter9, checkpoint: { room: 'al_sea', spawn: 'left' }, abilities: speed, flags: [...chapter9.flags, ...YARD] }, 'C9-15', 150);
 await continues(9, 'quien cerró en la Grada ve el final del capítulo 9', { ...chapter9, checkpoint: { room: 'lantern', spawn: 'beacon' }, abilities: [...speed, 'rail'], flags: [...chapter9.flags, ...YARD, 'C9-15'] }, 'ch9.done', 240);
+
+/** El 10 quita y devuelve poderes: el guardado tiene que recordar qué falta. */
+const saved = (room, spawn, extra = [], abilities = []) => {
+  const { flags, abilities: known, seized } = kit(room);
+  return { ...CHAPTER_2, checkpoint: { room, spawn }, flags: [...flags, ...extra], abilities: [...known, ...abilities], seized };
+};
+const { seized: none, ...older } = saved('po_first', 'left');
+void none;
+const eve = { ...older, checkpoint: { room: 'lantern', spawn: 'beacon' }, flags: older.flags.filter((flag) => !flag.startsWith('C10')) };
+await continues(10, 'en la Linterna empieza el capítulo 10, con un guardado que no sabe de embargos', eve, 'C10-01', 90);
+await continues(10, 'quien cerró después de la emboscada despierta en la celda', saved('bi_cell', 'start'), 'C10-07', 200);
+if (FROM <= 10) check('y sigue sin sus poderes', await g.page.evaluate(() => !window.ferralia.state.can('dash') && !window.ferralia.state.can('spark') && window.ferralia.state.can('shackle')));
+await continues(10, 'quien cerró con Grano en el suelo ve la noche uno', saved('st_grano', 'right', ['grain.dead']), 'C10-night', 200);
+await continues(10, 'quien cerró durante la caída ve el final del capítulo 10', saved('fo_sink', 'start'), 'ch10.done', 260);
+if (FROM <= 10) check('y vuelve con todo lo suyo', await g.page.evaluate(() => window.ferralia.state.data.seized.length === 0));
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

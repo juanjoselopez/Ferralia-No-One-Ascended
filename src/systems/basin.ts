@@ -11,6 +11,8 @@ import { addShutter, type Shutter } from '../story/devices';
 import type { Blow } from './combat';
 
 export const COLOR = { body: 0x2f8fb0, deep: 0x1c5a86, top: 0xd8fbff, shine: 0x7fdcea } as const;
+/** Lo que se junta en el fondo de un barco. */
+const BLACK = { body: 0x1c2426, deep: 0x0c1214, top: 0x7a8a84, shine: 0x3c4a48 } as const;
 
 /** Tramo vertical por donde puede pasar el agua, en px. */
 interface Hollow {
@@ -152,6 +154,8 @@ export class Basin {
     const { x, w } = { x: this.def.x * TILE, w: this.def.w * TILE };
     const view = this.game.cameras.main.worldView;
     if (this.empty || x > view.right || x + w < view.x) return;
+    const foul = this.def.foulUntil !== undefined && !state.has(this.def.foulUntil);
+    const look = foul ? BLACK : COLOR;
     const y = Math.round(this.surface);
     const same = (one: Hollow[], two: Hollow[] = []) => one.length === two.length && one.every(({ from, to }, i) => from === two[i]?.from && to === two[i]?.to);
     // Se juntan las columnas vecinas que tienen los mismos huecos.
@@ -162,22 +166,22 @@ export class Basin {
       for (const { from, to } of column) {
         const top = Math.max(from, y);
         if (to <= top) continue;
-        back.fillStyle(COLOR.deep, 0.55).fillRect(x + i * TILE, top, (end - i) * TILE, to - top);
-        front.fillStyle(COLOR.body, 0.3).fillRect(x + i * TILE, top + 2, (end - i) * TILE, to - top - 2);
+        back.fillStyle(look.deep, foul ? 0.8 : 0.55).fillRect(x + i * TILE, top, (end - i) * TILE, to - top);
+        front.fillStyle(look.body, foul ? 0.62 : 0.3).fillRect(x + i * TILE, top + 2, (end - i) * TILE, to - top - 2);
       }
     });
     const drift = ((this.def.flow ?? 0) * time) / 1000;
     for (let i = 0; i < w; i += 8) {
       if (x + i + 8 < view.x || x + i > view.right || !this.hollows[Math.floor(i / TILE)]?.some(({ from, to }) => from <= y && to > y)) continue;
       const lift = Math.round(Math.sin((x + i - drift) / 19 + time / 500) * 1.5);
-      front.fillStyle(COLOR.top, 0.9).fillRect(x + i, y + lift, 8, 2);
-      front.fillStyle(COLOR.shine, 0.4).fillRect(x + i, y + lift + 2, 8, 3);
+      front.fillStyle(look.top, 0.9).fillRect(x + i, y + lift, 8, 2);
+      front.fillStyle(look.shine, 0.4).fillRect(x + i, y + lift + 2, 8, 3);
     }
     if (!this.def.flow) return;
     // Rayas que corren con la corriente.
     for (let i = 0; i < w; i += 46) {
       const at = x + ((((i + drift * 1.4) % w) + w) % w);
-      front.fillStyle(COLOR.top, 0.28).fillRect(at, y + 12 + ((i / 46) % 3) * 14, Math.min(20, x + w - at), 2);
+      front.fillStyle(look.top, 0.28).fillRect(at, y + 12 + ((i / 46) % 3) * 14, Math.min(20, x + w - at), 2);
     }
   }
 }

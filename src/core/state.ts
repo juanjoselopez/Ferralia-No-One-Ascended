@@ -28,12 +28,17 @@ export type Chip = (typeof CHIPS)[number];
 /** Entre qué sucesos Eco está apagado. */
 const ECO_OFF = { from: 'C8-lend', until: 'C8-wake' } as const;
 
+/** Lo que se puede embargar: cualquier poder y las dos armas de siempre. */
+export type Seizable = Ability | 'wrench' | 'gauntlet';
+
 interface SaveData {
   version: number;
   checkpoint: Checkpoint;
   hp: number;
   maxHp: number;
   abilities: Ability[];
+  /** Lo que le quitaron a Rook: lo sabe hacer, pero hoy no puede. */
+  seized: Seizable[];
   /** Hechos ocurridos: escenas vistas, puertas abiertas, decisiones. */
   flags: string[];
   visited: string[];
@@ -64,6 +69,7 @@ function freshSave(): SaveData {
     hp: ROOK.startHp,
     maxHp: ROOK.startHp,
     abilities: [],
+    seized: [],
     flags: [],
     visited: [],
     pickups: [],
@@ -118,6 +124,10 @@ class GameState {
   data: SaveData = freshSave();
   /** Quemadura, veneno y demás. Pasan de una sala a otra, pero no se guardan: descansar los quita. */
   ailments = healthy();
+  /** Marcas de tiza: qué poder está apagado y cuánto le queda, en ms. No se guardan. */
+  readonly marks = new Map<Ability, number>();
+  /** Poderes que no funcionan en esta sala. */
+  banned: readonly Ability[] = [];
   /** Repetición de una nota de prueba: se juega, pero no se guarda. */
   sandbox = false;
   /** «Fusible» ya se quemó desde el último descanso. */
@@ -128,11 +138,13 @@ class GameState {
   }
 
   newGame(): void {
+    this.marks.clear();
     this.data = freshSave();
     this.ailments = healthy();
   }
 
   load(): void {
+    this.marks.clear();
     this.ailments = healthy();
     const saved = read<SaveData>(SAVE_KEY);
     this.data = saved?.version === SAVE_VERSION ? { ...freshSave(), ...saved, xp: { ...freshSave().xp, ...saved.xp } } : freshSave();
@@ -173,7 +185,7 @@ class GameState {
   }
 
   skill(id: SkillId): boolean {
-    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => WEAPONS[weapon].skills.some((skill) => skill.id === id && this.data.xp[weapon] >= skill.xp));
+    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => this.owns(weapon) && WEAPONS[weapon].skills.some((skill) => skill.id === id && this.data.xp[weapon] >= skill.xp));
   }
 
   set(flag: string): void {
@@ -187,12 +199,30 @@ class GameState {
   }
 
   can(ability: Ability): boolean {
+    return this.knows(ability) && !this.isSeized(ability) && !this.marks.has(ability) && !this.banned.includes(ability);
+  }
+
+  /** Lo aprendió alguna vez, aunque hoy se lo hayan quitado. */
+  knows(ability: Ability): boolean {
     return this.data.abilities.includes(ability);
+  }
+
+  isSeized(thing: Seizable): boolean {
+    return this.data.seized.includes(thing);
+  }
+
+  /** Quita cosas hasta que alguien las devuelva. */
+  seize(things: readonly Seizable[]): void {
+    this.data.seized = [...new Set([...this.data.seized, ...things])];
+  }
+
+  restore(things: readonly Seizable[]): void {
+    this.data.seized = this.data.seized.filter((thing) => !things.includes(thing));
   }
 
   /** Eco prestó su carga: está apagado y no acompaña. */
   get ecoSleeps(): boolean {
-    return this.has(ECO_OFF.from) && !this.has(ECO_OFF.until);
+    return (this.has(ECO_OFF.from) && !this.has(ECO_OFF.until)) || this.isSeized('spark');
   }
 
   /** Chip activo de Eco, o nada si aún no tiene ninguno. */
@@ -206,7 +236,7 @@ class GameState {
   }
 
   learn(ability: Ability): void {
-    if (this.can(ability)) return;
+    if (this.knows(ability)) return;
     this.data.abilities.push(ability);
     for (const weapon of this.weapons) if (WEAPONS[weapon].needs === ability) this.inherit(weapon);
   }
@@ -219,7 +249,7 @@ class GameState {
 
   owns(weapon: WeaponId): boolean {
     const { needs } = WEAPONS[weapon];
-    return !needs || this.can(needs);
+    return !(weapon === 'wrench' || weapon === 'gauntlet' ? this.isSeized(weapon) : false) && (!needs || this.can(needs));
   }
 
   /** Armas que Rook ya tiene. */

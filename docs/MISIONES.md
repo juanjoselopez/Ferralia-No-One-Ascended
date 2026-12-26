@@ -413,6 +413,36 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 8. Mira cómo está la Grada | La Grada | Ver la escena |
 | 9. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
 
+### Lo que queda
+
+*Capítulo 10, parte 1.* Un farol por cada quien vuelve tarde, y alguien que los va apagando. Lo que faltaba en los pueblos está en un barco.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 9 |
+| 1. Vuelve a la Linterna. Lía no se durmió | La Linterna | Ver la escena |
+| 2. Acompaña a Lía hasta su calle | El último tramo | Hablar con Lía para salir. Al final, aguantar la emboscada: **no se gana** |
+| 3. Encuentra cómo salir de la celda | A cuenta | Tirar de la argolla con el **Grillete** y hablar con Inés |
+| 4. Entra al agua negra: la tiza se borra | Agua negra | Tocar el agua. **Vuelve el guantelete** |
+| 5. Busca el estante donde guardaron tus cosas | Estante uno | **Vuelven** la Llave, el Impulso, los guantes y las botas |
+| 6. Consigue el sello del agua | El tanque | **Subjefe:** Agua |
+| 7. Averigua quién vive en el Entrepuente | El Entrepuente | Ver la llegada y el recuento |
+| 8. Encuentra a Eco en el Depósito | Estante dos | **Vuelve** Eco con todo lo suyo. En el estante de al lado, las otras herramientas |
+| 9. Consigue el sello del grano | Para cuando falte | **Subjefe:** Grano. Da el **Canje** |
+
+### Saldado
+
+*Capítulo 10, parte 2.* Un piso entero de escritorios, tres sellos, dos botes y alguien que pregunta nombres y no tiene.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Para cuando falte | Al vencer a Grano |
+| 1. Sube a los Libros y habla con quien anota | La escribana mayor | Dictarle a Tinta una frase para cada ciudad. Detrás está el tercer estante: **vuelve** lo que faltaba |
+| 2. Consigue el sello del aire | Ventanas abiertas | **Subjefe:** Aire |
+| 3. Abre los botes con los tres sellos | Dos botes | Ver la escena |
+| 4. Quítale la llave de Inés a quien pregunta | La proa | **Jefe:** el Auditor, tres fases |
+| 5. Camina hasta la compuerta | La proa | Caminar. Nadie empuja a Rook |
+
 ### Cintas azules
 
 *Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
@@ -1042,13 +1072,78 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | 1. Copia tres rayas de tiza en el Astillero | Torre de carga, Las Naves, Casco cuatro | Encontrarlas |
 | 2. Llévaselas a Barnaby | La Linterna | Hablar con él |
 
+### Un nombre para cada máscara
+
+*Capítulo 10.* Agua, Grano y Aire eran niños de pueblos contados. En el Depósito quedó lo que traían en la mano, con el nombre escrito.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La fila, Prohibido correr entre los muebles o La sala de pesaje | Encontrar el primero de los tres objetos |
+| 1. Encuentra el balde de un niño y dile a Agua su nombre | El balde, en La fila; Agua, en El tanque | Llevarlo encima al vencerlo, o volver después |
+| 2. Encuentra la cuchara de una niña y dile a Grano su nombre | La cuchara, en La sala de pesaje; Grano, en Para cuando falte | Igual |
+| 3. Encuentra la cometa de un niño y dile a Aire su nombre | La cometa, en Prohibido correr entre los muebles; Aire, en Ventanas abiertas | Igual. Los tres se quitan la máscara |
+
+### La nacida a bordo
+
+*Capítulo 10.* Tiene siete años y nunca vio tierra, una hoja ni una fruta. En el libro figura como «excedente».
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Entrepuente | Hablar con la niña |
+| 1. Encuentra tres cosas que la niña nunca vio | Dos años de pan, Todos para el mismo lado, El camarote de quien no duerme | Recogerlas |
+| 2. Llévaselas | El Entrepuente | Hablar con ella. **Quien juega le elige el nombre:** Alba, Isla o Lucía |
+
+### Las manos de Nemesio
+
+*Capítulo 10.* Hizo todas las cerraduras del barco para pagar una deuda. Le cobraron el acero.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La cocina | Hablar con Nemesio |
+| 1. Encuentra las tres ganzúas | Prohibido correr entre los muebles, Uno por uno, Escalera de papel | Recogerlas |
+| 2. Llévaselas a Nemesio | La cocina | Hablar con él. Abre un cofre que estaba a la vista: tiene un Engranaje |
+
+### Un sombrero
+
+*Capítulo 10.* Baltasar debe un sombrero desde hace nueve años. Ya vale un barco.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La cocina | Hablar con Baltasar |
+| 1. Encuentra el sombrero de Baltasar | Lo que no se debe leer | Recogerlo |
+| 2. Llévaselo | La cocina | Hablar con él |
+
+### Correo retenido
+
+*Capítulo 10.* Seis cartas que alguien marcó como «no urgentes».
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cualquiera de las seis | Recoger la primera |
+| 1. Encuentra las seis cartas que nunca llegaron | El puente de tablas, Agua negra, Un pozo una campana, Escalera de papel, Lo que no se debe leer, El camarote de quien no duerme | Recogerlas |
+| 2. Dáselas a Pip, en la Linterna | La Linterna | Hablar con Pip, después del cierre |
+
+### A cada quien lo suyo
+
+*Capítulo 10, después del cierre.* Seis cosas con etiqueta. Cada una vuelve a su casa y se queda ahí.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cualquiera de las seis | Recoger la primera |
+| 1. Encuentra las seis cosas con etiqueta que hay en el barco | Las puertas de una calle, Un pozo una campana, Dos años de pan, Escalera de papel, Tinteros, Diez pueblos | Recogerlas |
+| 2. Devuelve la mecedora en Cogsend | La plaza | Dejarla al lado de la Vecina |
+| 3. Devuelve la puerta azul en las Escaleras de Puerto Salvia | La casa de Amparo | Dejarla en su puerta |
+| 4. Devuelve el letrero del Parador | El Parador | Dejarlo al lado de Dunia |
+| 5. Devuelve la rueda en Nudo | El Claro | Dejarla al lado de Tilo |
+| 6. Devuelve la caja de música en Candil | El muelle de Candil | Dejarla al lado de Cándida |
+| 7. Devuélvele el tambor a Timo, en Puerto Salvia | La plaza de Puerto Salvia | Dejarlo al lado de Timo |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado; qué hizo Varro con las cartas |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
 

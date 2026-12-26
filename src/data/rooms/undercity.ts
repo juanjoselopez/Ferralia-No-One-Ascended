@@ -22,7 +22,8 @@ export const PIP_MAIL: readonly LaterTalk[] = [{ when: ['count.letter.3', 'C1-03
   { when: ['C2-inn'], talk: 'C2-pip-bread-1', once: true }, { when: ['C2-bread-3'], talk: 'C2-pip-bread-4', once: true },
   { when: ['C3-01'], talk: 'C3-pip-1', once: true }, { when: ['C3-ramona-nela'], talk: 'C3-pip-2', once: true }, { when: ['C4-end', 'C4-pico-1'], talk: 'C4-pip', once: true },
   { when: ['C5-nela'], talk: 'C5-pip-1', once: true }, { when: ['C6-vera-nela'], talk: 'C6-pip-1', once: true },
-  { when: ['C7-01'], talk: 'C7-pip-1', once: true }, { when: ['item.order', 'C7-pip-1'], talk: 'C7-pip-2', once: true }];
+  { when: ['C7-01'], talk: 'C7-pip-1', once: true }, { when: ['item.order', 'C7-pip-1'], talk: 'C7-pip-2', once: true },
+  { when: ['ch10.done', 'count.late.6'], talk: 'C10-pip-mail', once: true }];
 
 const pipes = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/v', x, y, alpha: 0.7 }));
 const mains = (...at: [x: number, y: number][]): PropDef[] => at.map(([x, y]) => ({ frame: 'prop/pipe/h', x, y, alpha: 0.8 }));
@@ -174,7 +175,7 @@ const TUNNELS: RoomDef[] = [
     props: [
       { frame: 'prop/pillar', x: 66, y: 19, alpha: 0.6 }, { frame: 'prop/telescope', x: 32, y: 17 }, { frame: 'prop/radio', x: 45, y: 19 },
       { frame: 'prop/board', x: 50, y: 15.6 }, { frame: 'prop/bunk', x: 17, y: 19 }, { frame: 'prop/bunk', x: 12, y: 19, flip: true }, { frame: 'prop/pillar', x: 5, y: 19, alpha: 0.6 },
-      { frame: 'prop/crate', x: 60, y: 19 },
+      { frame: 'prop/crate', x: 60, y: 19 }, { frame: 'prop/ladder', x: 63.4, y: 19 }, { frame: 'prop/ladder', x: 63.4, y: 17 },
     ],
     lanterns: [[1, 24, 10, 6], [40, 70, 9, 8]],
     npcs: [
@@ -184,13 +185,13 @@ const TUNNELS: RoomDef[] = [
       { id: 'miri', x: 47.5, y: 19, talk: 'C1-06-miri2', after: [{ when: ['C2-memory-1'], talk: 'C2-miri-wall', once: true }, { when: ['C2-15', 'count.report.3'], talk: 'C2-numbers', once: true }, { when: ['C2-05'], talk: 'C2-hum', once: true }], requires: 'mirrors.done', until: 'C3-05' },
       { id: 'miri', x: 47.5, y: 19, talk: 'C4-cards-1', after: [...MIRI_LETTERS, { when: ['C9-18'], talk: 'C9-miri-1', once: true }], requires: 'C4-end', away: [['C5-01', 'C5-10'], ['C6-01', 'C6-12'], ['C7-01', 'C7-12'], ['C8-01', 'C8-13'], ['C9-01', 'C9-18']] },
       { id: 'lia', x: 33.6, y: 17, talk: 'C7-lia-1', after: [{ when: ['C7-13'], talk: 'C7-lia-2' }], requires: 'C7-01', until: 'ch7.done' },
-      { id: 'lia', x: 33.6, y: 17, talk: 'C9-lia-1', again: 'C9-lia-2', requires: 'C9-18', faceLeft: true },
+      { id: 'lia', x: 33.6, y: 17, talk: 'C9-lia-1', again: 'C9-lia-2', requires: 'C9-18', until: 'ch10.done', faceLeft: true },
       { id: 'pip', x: 21, y: 19, talk: 'C1-05-pip', after: PIP_MAIL, requires: 'C1-06', away: [['C8-02', 'ch8.done']] },
     ],
     beacon: { x: 56, y: 19, spawn: 'beacon' },
     examine: [{ x: 32, y: 17, talk: 'C1-05-telescope' }, { x: 51.5, y: 19, talk: 'C1-05-board' }, { x: 4.4, y: 19, talk: 'C1-05-door', after: [{ when: ['C1-06-miri'], talk: 'C2-door' }] }],
-    exits: [{ rect: [71, 15, 1, 4], to: 'u_climb', spawn: 'lantern' }, { rect: [0, 15, 1, 4], to: 'g_door', spawn: 'right', requires: 'C1-06' }],
-    spawns: { left: [3, 19], right: [68.5, 19], beacon: [56, 19] },
+    exits: [{ rect: [71, 15, 1, 4], to: 'u_climb', spawn: 'lantern' }, { rect: [0, 15, 1, 4], to: 'g_door', spawn: 'right', requires: 'C1-06' }, { rect: [62.4, 16, 2, 3], to: 'po_first', spawn: 'hatch', door: true, by: 'up', requires: 'ch10.done' }],
+    spawns: { left: [3, 19], right: [68.5, 19], beacon: [56, 19], road: [63.4, 19] },
   },
 ];
 

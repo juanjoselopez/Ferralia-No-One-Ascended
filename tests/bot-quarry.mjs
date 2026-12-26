@@ -109,11 +109,12 @@ export function installQuarry() {
       const { player, room, walk, press, frame, dx, up, next, route, follow } = it;
       if (player.grounded && Math.abs(dx) < 14 && Math.abs(up) < 5) return next();
       // Cayó más de lo que alcanza un salto: retoma desde el paso de esa altura.
-      if (player.grounded && up > 104 && route) {
+      const leap = state.can('boots') ? 104 : 70;
+      if (player.grounded && up > leap && route) {
         const back = route.slice(0, follow.step).findLastIndex(([, row]) => Math.abs(row * T - player.y) < 5);
         if (back >= 0) return void Object.assign(follow, { step: back, waited: 0 });
         // En una repisa que no está en la ruta: sigue por el paso más cercano que alcance de un salto.
-        const near = route.map(([column, row], i) => ({ i, off: Math.abs(column * T - player.x), rise: player.y - row * T })).filter(({ rise, i }) => i <= follow.step && rise > 8 && rise < 104).sort((a, b) => a.off - b.off)[0];
+        const near = route.map(([column, row], i) => ({ i, off: Math.abs(column * T - player.x), rise: player.y - row * T })).filter(({ rise, i }) => i <= follow.step && rise > 8 && rise < leap).sort((a, b) => a.off - b.off)[0];
         if (near && near.off < 200) return void Object.assign(follow, { step: near.i, waited: 0 });
       }
       walk(Math.abs(dx) > 5 ? Math.sign(dx) : 0);

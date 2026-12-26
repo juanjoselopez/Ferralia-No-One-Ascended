@@ -53,11 +53,14 @@ export const LAB_ROOMS: RoomDef[] = [
   {
     // El depósito: la tabla de Nico, y el pedido que firmó alguien con dos orejas grandes.
     ...LAB, id: 'me_store', name: 'room.me_store', width: 58, height: 23, map: [26, 2, 2, 1],
-    solids: [[0, 19, 58, 4], [0, 0, 58, 4], [0, 4, 1, 15], [57, 4, 1, 15], [40, 12, 17, 1]],
-    platforms: [[34, 15, 5]],
+    solids: [[7, 12, 9, 1], [7, 7, 9, 1], [15, 8, 1, 4], [0, 19, 58, 4], [0, 0, 58, 4], [0, 4, 1, 15], [57, 4, 1, 15], [40, 12, 17, 1]],
+    // Capítulo 10: una reja sin argolla, y un bulto adentro.
+    grates: [{ column: 7, floor: 12 }],
+    parcels: [[11, 12]],
+    platforms: [[3, 12, 4], [1, 16, 2], [34, 15, 5]],
     props: [...row('door', 19, 6), ...row('vialcrate', 19, 13, 30), ...row('chart', 17, 22), ...row('files', 19, 37), ...row('vialcrate', 12, 46), ...row('jars', 19, 50)],
     enemies: [['vial', 42, 19], ['vial', 48, 19]],
-    pickups: [{ kind: 'item', id: 'item.order', x: 53, y: 12, talk: 'C7-order' }],
+    pickups: [{ kind: 'core', id: 'core.stock', x: 13.6, y: 12 }, { kind: 'item', id: 'item.order', x: 53, y: 12, talk: 'C7-order' }],
     examine: [{ x: 22, y: 19, talk: 'C7-table' }],
     exits: [{ rect: [5, 16, 2, 3], to: 'me_valves', spawn: 'store', door: true }],
     spawns: { door: [6, 19] },

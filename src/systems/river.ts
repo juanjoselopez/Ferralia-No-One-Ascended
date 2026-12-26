@@ -12,11 +12,14 @@ const BROWN = { body: 0x7a5636, deep: 0x54381f, foam: 0xe8d0a0, crest: 0xb08a5a 
 /** El petróleo es negro con un brillo que cambia de color. */
 const TAR = { body: 0x1a1622, deep: 0x0e0c14, foam: 0x7a6aa8, crest: 0x3a3450 } as const;
 
+/** Trigo suelto: hunde igual, pero brilla. */
+const WHEAT = { body: 0xd8ac58, deep: 0xa87a34, foam: 0xfff0b8, crest: 0xf0cc7c } as const;
+
 /** Dibuja el barro por delante de los pies. */
 export function drawMud(game: GameScene): void {
-  const { mud = [], tar } = game.room.def;
+  const { mud = [], tar, grain } = game.room.def;
   if (!mud.length) return;
-  const tone = tar ? TAR : BROWN;
+  const tone = grain ? WHEAT : tar ? TAR : BROWN;
   const g = game.add.graphics().setDepth(DEPTH.front - 2);
   listen(game, 'prerender', () => {
     const view = game.cameras.main.worldView;

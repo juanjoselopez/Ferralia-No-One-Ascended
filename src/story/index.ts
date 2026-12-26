@@ -42,8 +42,15 @@ import { wardStories } from './ward';
 import { wasteStories } from './waste';
 import { welderStories } from './welders';
 import { yardStories } from './yard';
+import { bilgeStories } from './bilge';
+import { bookStories } from './books';
+import { deckStories } from './deck';
+import { postStories } from './posts';
+import { sinkingStories } from './sinking';
+import { storeStories } from './store';
+import { tweenStories } from './tween';
 
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories, ...tendidoStories, ...substationStories, ...cageStories, ...shoreStories, ...standStories, ...welderStories, ...hullStories, ...flagshipStories, ...launchStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories, ...tendidoStories, ...substationStories, ...cageStories, ...shoreStories, ...standStories, ...welderStories, ...hullStories, ...flagshipStories, ...launchStories, ...postStories, ...bilgeStories, ...tweenStories, ...storeStories, ...bookStories, ...deckStories, ...sinkingStories };

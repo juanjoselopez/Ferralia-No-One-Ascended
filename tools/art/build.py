@@ -16,6 +16,8 @@ from harbor import harbor_frames
 from hull_props import hull_frames
 from hullland import hull_backdrops
 from interface import interface_frames
+from ledger_props import ledger_frames
+from ledgerland import ledger_backdrops
 from mirrors import mirror_frames
 from oilland import oil_backdrops
 from people import people_frames
@@ -45,7 +47,7 @@ def all_frames(style: str) -> dict:
     Canvas.style = style
     return {**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(),
             **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames(),
-            **interface_frames(), **timber_frames(), **grove_frames(), **refinery_frames(), **quarry_frames(), **verdin_frames(), **voltage_frames(), **hull_frames(), **arsenal_frames()}
+            **interface_frames(), **timber_frames(), **grove_frames(), **refinery_frames(), **quarry_frames(), **verdin_frames(), **voltage_frames(), **hull_frames(), **ledger_frames(), **arsenal_frames()}
 
 
 def union(a: tuple, b: tuple) -> tuple:
@@ -96,7 +98,7 @@ def main():
     save(classic, "atlas-classic.webp")
     (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
     save(tileset(), "tiles.png")
-    for name, px in {**backdrops(), **water_backdrops(), **wood_backdrops(), **oil_backdrops(), **quarry_backdrops(), **verdin_backdrops(), **voltage_backdrops(), **hull_backdrops()}.items():
+    for name, px in {**backdrops(), **water_backdrops(), **wood_backdrops(), **oil_backdrops(), **quarry_backdrops(), **verdin_backdrops(), **voltage_backdrops(), **hull_backdrops(), **ledger_backdrops()}.items():
         save(Image.fromarray(px, "RGBA"), f"bg/{name.replace('/', '-')}.png", 64)
     image, metrics = build_font(HERE / "jersey-10.ttf")
     save(image, "font.png")

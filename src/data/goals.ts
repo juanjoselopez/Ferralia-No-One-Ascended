@@ -4,6 +4,7 @@
  * se ubican solos a partir de los datos de las salas (ver `systems/route.ts`).
  */
 import { GIFTS } from './gifts';
+import { RETURNS } from './returns';
 
 export interface Place {
   room: string;
@@ -24,6 +25,9 @@ const at = (room: string, x: number, y = 19): Place[] => [{ room, x, y }];
 
 /** Dónde quedó cada cañón, según lo elegido. */
 const giftGoals = (): Record<string, Place[]> => Object.fromEntries(([1, 2, 3, 4] as const).map((n) => [`gift.${n}`, GIFTS.filter(({ cannon }) => cannon === n).map(({ room, x, y, flag, hang }): Place => ({ room, x, y: hang ? 28 : y, needs: flag }))]));
+
+/** A dónde vuelve cada cosa con etiqueta. */
+const returnGoals = (): Record<string, Place[]> => Object.fromEntries(RETURNS.map(({ n, room, x, y }) => [`C10-back-${n}`, [{ room, x, y }]]));
 
 export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   // Prólogo
@@ -180,6 +184,22 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C9-15': at('gr_stand', 40, 21),
   'C9-18': at('lantern', 44),
   'C9-float': at('gr_pool', 34),
+  // Capítulo 10
+  'C10-01': at('lantern', 47.5),
+  'C10-taken': [{ room: 'lantern', x: 62.6, y: 19, until: 'C10-go' }, { room: 'po_last', x: 20, y: 19 }],
+  'C10-07-door': [{ room: 'bi_cell', x: 20, y: 19, until: 'grate.cell' }, { room: 'bi_cell', x: 34, y: 19 }],
+  'C10-wash': at('bi_sump', 22, 24),
+  'C10-shelf-1': at('bi_shelf', 24),
+  'C10-water-end': at('bi_tank', 6, 12),
+  'C10-count': [{ room: 'en_hall', x: 16, y: 23, until: 'C10-08' }, { room: 'en_hall', x: 72, y: 23 }],
+  'C10-eco': at('st_shelf', 46),
+  'C10-grain-end': arena('st_grano'),
+  'C10-letters-end': at('bk_tinta', 36),
+  'C10-air-end': arena('bk_aire'),
+  'C10-aboard': at('dk_boats', 24),
+  'auditor.dead': arena('dk_bow'),
+  'C10-settled': at('dk_bow', 27),
+  ...returnGoals(),
   ...giftGoals(),
   'buckets.all': [
     { room: 's_square', x: 42.4, y: 22, carrying: false },
