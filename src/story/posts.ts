@@ -174,6 +174,8 @@ const first: Story = (game) => {
   talkOnce(game, 83, 'C10-02-mark');
 };
 
+const GLANCE = { leastMs: 520, msPerPx: 1.5 } as const;
+
 const slope: Story = (game) => {
   if (!walking()) return void addPosts(game, true, () => []);
   state.save({ room: 'po_slope', spawn: 'left' });
@@ -189,14 +191,23 @@ const slope: Story = (game) => {
     player.face(-1);
     await game.wait(500);
     // De a uno, sin apuro, desde el primero.
+    const { main } = game.cameras;
+    let from = main.midPoint.x;
+    const look = async (x: number): Promise<void> => {
+      // La primera mirada cruza toda la cuesta: cuanto más lejos, más tarda.
+      const ms = Math.max(GLANCE.leastMs, Math.abs(x - from) * GLANCE.msPerPx);
+      main.stopFollow().pan(x, Math.max(180, player.y - 40), ms, 'Sine.easeInOut');
+      from = x;
+      await game.wait(ms + 160);
+    };
     for (const post of posts.slice(0, 4)) {
-      game.cameras.main.stopFollow().pan(Math.max(320, post.x + 160), Math.max(180, game.player.y - 40), 520, 'Sine.easeInOut');
-      await game.wait(700);
+      await look(Math.max(320, post.x + 160));
       post.set(false);
       await game.wait(420);
     }
-    game.cameras.main.startFollow(player, true, 0.14, 0.16, 0, 34);
-    await game.wait(500);
+    await look(player.x);
+    main.startFollow(player, true, 0.14, 0.16, 0, 34);
+    await game.wait(300);
     await ui.talk('C10-02-dark');
     state.set('C10-02-dark');
     state.keep();

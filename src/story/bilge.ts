@@ -180,6 +180,33 @@ const tank: Story = (game) => {
   })();
 };
 
+const SHORE = 34.8;
+
+/** Sube con el agua, nadando, y sale a la orilla de un salto. */
+async function swimsUp(game: GameScene, keeper: Phaser.GameObjects.Sprite): Promise<void> {
+  const basin = game.water?.basins[0];
+  if (!basin) return keeper.destroy();
+  const bed = keeper.y;
+  // Con la máscara en el suelo nada igual, pero se le ve la cara.
+  keeper.setFlipX(false).play('agua/swim');
+  const float = (): void => void (keeper.y = Math.min(bed, basin.surface + 14));
+  listen(game, 'update', () => keeper.active && keeper.anims.currentAnim?.key === 'agua/swim' && float());
+  await new Promise<void>((resolve) => {
+    game.tweens.add({ targets: keeper, x: (SHORE - 3.4) * TILE, duration: 5200, ease: 'Sine.inOut', onComplete: () => resolve() });
+  });
+  await game.until(() => !basin.moving);
+  keeper.play('agua/leap');
+  audio.sfx('splash');
+  const from = { x: keeper.x, y: keeper.y };
+  await new Promise<void>((resolve) => {
+    game.tweens.addCounter({ from: 0, to: 1, duration: 520, onUpdate: (tween) => {
+      const t = tween.getValue() ?? 1;
+      keeper.setPosition(from.x + (SHORE * TILE - from.x) * t, from.y + (RIM * TILE - from.y) * t - Math.sin(t * Math.PI) * 26);
+    }, onComplete: () => resolve() });
+  });
+  keeper.destroy();
+}
+
 /** Se oye que abajo empieza a caer agua limpia. */
 async function firstSeal(game: GameScene): Promise<void> {
   const { ui } = game;
@@ -201,8 +228,7 @@ async function firstSeal(game: GameScene): Promise<void> {
   audio.music('bilge');
   // El tanque se vuelve a llenar, y el agua sube a Rook hasta la orilla.
   game.water?.basins[0]?.setLevel(RIM + 1);
-  keeper.destroy();
-  visitKeeper(game, 'agua', 34.8, RIM);
+  void swimsUp(game, keeper).then(() => visitKeeper(game, 'agua', SHORE, RIM));
   release(game);
 }
 
