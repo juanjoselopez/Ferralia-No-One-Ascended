@@ -13,7 +13,8 @@ import type { GameScene } from '../scenes/game';
 
 type Awning = NonNullable<RoomDef['awnings']>[number];
 
-const SHADE = { color: 0x16304a, alpha: 0.3 } as const;
+/** La sombra es más densa junto a lo que la da, se aclara hacia el suelo y ahí deja su mancha. El borde es blando. */
+const SHADE = { color: 0x16304a, high: 0.36, low: 0.2, ground: 0.3, groundPx: 3, softPx: 9 } as const;
 const STRIPES = [0xc4622d, 0xf2d7b0] as const;
 const CLOTH_PX = 9;
 /** Una plataforma delgada solo protege lo que tiene cerca. */
@@ -71,7 +72,8 @@ export class Sun {
   /** Recorre cada columna desde arriba: bajo el primer techo, todo es sombra. */
   private drawShade(awnings: readonly Awning[]): void {
     const { room } = this.game;
-    const g = this.game.add.graphics().setDepth(DEPTH.front - 2).fillStyle(SHADE.color, SHADE.alpha);
+    const g = this.game.add.graphics().setDepth(DEPTH.front - 2);
+    const runs: { col: number; from: number; to: number }[] = [];
     for (let col = 0; col < room.def.width; col++) {
       const cloth = awnings.filter(([x, , w]) => col >= x && col < x + w).map(([, y]) => y);
       let covered = false;
@@ -82,17 +84,39 @@ export class Sun {
         const open = !solid && (covered || row - plank <= PLANK_REACH);
         if (open && from < 0) from = row;
         if (!open && from >= 0) {
-          g.fillRect(col * TILE, from * TILE, TILE, (row - from) * TILE);
+          runs.push({ col, from, to: row });
           from = -1;
         }
         covered ||= solid || cloth.includes(row);
         if (room.isPlatform(col * TILE + 1, row * TILE + 1)) plank = row;
       }
     }
+    for (const { col, from, to } of runs) {
+      this.cast(g, col * TILE, from * TILE, TILE, to * TILE);
+      for (const side of [-1, 1] as const) {
+        const next = col + side;
+        const meets = runs.some((run) => run.col === next && run.from < to && run.to > from);
+        const walled = room.isSolid(next * TILE + 1, ((from + to) / 2) * TILE);
+        if (!meets && !walled) this.soften(g, side < 0 ? col * TILE : (col + 1) * TILE, from * TILE, to * TILE, side);
+      }
+    }
+  }
+
+  private cast(g: Phaser.GameObjects.Graphics, x: number, top: number, width: number, bottom: number): void {
+    const { color, high, low, ground, groundPx } = SHADE;
+    g.fillGradientStyle(color, color, color, color, high, high, low, low).fillRect(x, top, width, bottom - top);
+    g.fillStyle(color, ground).fillRect(x, bottom - groundPx, width, groundPx);
+  }
+
+  /** El borde que se deshace hacia la luz. */
+  private soften(g: Phaser.GameObjects.Graphics, x: number, top: number, bottom: number, side: -1 | 1): void {
+    const { color, high, low, softPx } = SHADE;
+    const [a, b, c, d] = side < 0 ? [0, high, 0, low] : [high, 0, low, 0];
+    g.fillGradientStyle(color, color, color, color, a, b, c, d).fillRect(side < 0 ? x - softPx : x, top, softPx, bottom - top);
   }
 
   private drift(seconds: number): void {
-    this.moving.clear().fillStyle(SHADE.color, SHADE.alpha);
+    this.moving.clear();
     for (const sail of this.sails) {
       const [from, to, y, w] = sail.def;
       sail.x += sail.direction * SUN.sailSpeed * seconds;
@@ -101,7 +125,11 @@ export class Sun {
       sail.image.setPosition(Math.round(sail.x), y * TILE);
       for (let px = 0; px < w * TILE; px += 4) {
         const x = Math.round(sail.x) + px;
-        this.moving.fillRect(x, y * TILE + CLOTH_PX, 4, this.game.room.floorBelow(x, y * TILE) - y * TILE - CLOTH_PX);
+        this.cast(this.moving, x, y * TILE + CLOTH_PX, 4, this.game.room.floorBelow(x, y * TILE));
+      }
+      for (const side of [-1, 1] as const) {
+        const x = Math.round(sail.x) + (side < 0 ? 0 : w * TILE);
+        this.soften(this.moving, x, y * TILE + CLOTH_PX, this.game.room.floorBelow(x, y * TILE), side);
       }
     }
   }

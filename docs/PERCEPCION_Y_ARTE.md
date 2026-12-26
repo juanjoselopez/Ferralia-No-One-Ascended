@@ -84,7 +84,11 @@ Está en `src/story/endings.ts`.
 - **Una marca de tiza se escribe sobre algo:** una casa, un muro o una chimenea.
 - Lo lejano se apaga con color (`distant`), no con transparencia: a través de una casa no se ve nada.
 
+- **La sombra del Yermo** tiene el borde blando y una mancha en el suelo. Antes parecía un vidrio.
+
 ### Los fondos
+
+![Nueve lugares con sus fondos y sus apoyos](img/fondos.png)
 
 - **Ochenta y tres lugares, cuatro planos cada uno:** cielo, lejos, medio y cerca. Se generan con `tools/art/scenery/` (`npm run art -- fondos`).
 - **Cada plano tiene un trabajo.** El cielo da la hora. Lo lejano dice en qué parte del mundo se está. El medio muestra qué se hacía ahí. Lo cercano es una silueta y nunca compite con el suelo.

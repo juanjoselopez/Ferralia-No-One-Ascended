@@ -81,14 +81,14 @@ async function byName(game: GameScene, pair: readonly Phaser.GameObjects.Image[]
   const crew = ['neighbor', 'traveler', 'worker', 'neighbor', 'baltasar', 'worker', 'traveler', 'nemesio'] as const;
   const boarding = crew.map(async (id, i) => {
     await game.wait(i * 620);
-    const person = game.add.sprite(6 * TILE, FLOOR * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc);
+    const person = game.add.sprite(4.4 * TILE, FLOOR * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc);
     person.setOrigin(0.5, 62 / 64);
     await walk(game, person, id, (BOATS[i % 2] ?? BOATS[0]) - 1 + (i % 3), 2600 + (i % 2) * 1500);
     await climbAboard(game, person, pair[i % 2] ?? pair[0]);
   });
   await Promise.all(boarding);
   pair.forEach((boat) => boat.setFrame('prop/lifeboat/1'));
-  const girl = things.addPerson('girl', 8, FLOOR);
+  const girl = things.addPerson('girl', 4.4, FLOOR);
   await walk(game, girl, 'girl', 24.4, 3200);
   girl.play('girl/point');
   await game.wait(900);
