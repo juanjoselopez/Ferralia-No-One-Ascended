@@ -103,7 +103,7 @@ export const TWEEN_ROOMS: RoomDef[] = [
     beacon: { x: 24, y: 23, spawn: 'beacon' },
     pickups: [{ kind: 'core', id: 'core.tween', x: 86, y: 13 }],
     npcs: [
-      { id: 'ofelia', x: 50, y: 23, talk: 'C10-ofelia-1', again: 'C10-ofelia-2', requires: 'C10-08', away: ABOARD, faceLeft: true, after: [{ when: ['grain.dead'], talk: 'C10-ofelia-3', once: true }, { when: ['air.dead'], talk: 'C10-ofelia-4' }] },
+      { id: 'ofelia', x: 50, y: 23, talk: 'C10-ofelia-1', again: 'C10-ofelia-2', requires: 'C10-08', away: ABOARD, faceLeft: true, after: [{ when: ['C10-ofelia-1', 'grain.dead'], talk: 'C10-ofelia-3', once: true }, { when: ['C10-ofelia-1', 'air.dead'], talk: 'C10-ofelia-4' }] },
       { id: 'girl', x: 57, y: 23, talk: 'C10-girl-1', again: 'C10-girl-2', requires: 'C10-08', away: ABOARD, after: [
         { when: ['count.wonder.1'], talk: 'C10-girl-3', once: true }, { when: ['count.wonder.2'], talk: 'C10-girl-4', once: true }, { when: ['C10-girl-1', 'count.wonder.3'], talk: 'C10-girl-5', once: true }, { when: ['C10-girl-5'], talk: 'C10-girl-6' },
       ] },

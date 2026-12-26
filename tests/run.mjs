@@ -2,12 +2,14 @@
 import { mkdirSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { installHull } from './bot-hull.mjs';
+import { installLedger } from './bot-ledger.mjs';
 import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
 import { installStorm } from './bot-storm.mjs';
 import { installVerdin } from './bot-verdin.mjs';
 import { openGame } from './browser.mjs';
+import { kit, LEDGER_ORDER } from './ledger-kit.mjs';
 import { ROUTES } from './routes.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
@@ -32,18 +34,22 @@ const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'do
   'roofs', 'te_dock', 'te_lines', 'te_storm', 'te_climb', 'te_gate', 'mi_square', 'mi_ward', 'mi_boiler', 'mi_yard', 'su_hall', 'su_beat', 'su_fuses', 'su_shaft', 'su_board', 'su_breaker', 'bo_door', 'bo_rails', 'bo_pairs', 'bo_core', 'bo_volta',
   'ja_ring', 'ja_walk', 'ja_sockets', 'ja_dark', 'ja_thunder', 'co_lobby', 'co_hall', 'co_office', 'co_kade', 'lantern',
   's_quay', 'va_shore', 'va_ribs', 'va_wreck', 'va_hull', 'va_bunks', 'gr_stand', 'gr_mess', 'di_gate', 'di_crane', 'di_yard', 'di_tarp', 'so_door', 'so_fans', 'so_plates', 'so_tower', 'so_remache', 'ask_room',
-  'di_tarp', 'di_slip', 'cu_quay', 'cu_1', 'cu_2', 'cu_3', 'cu_4', 'cu_deck', 'al_ramp', 'al_hold', 'al_tower', 'al_bridge', 'al_deck', 'al_sea', 'gr_stand', 'lantern', 'ask_hall', 'study', 'lantern'];
+  'di_tarp', 'di_slip', 'cu_quay', 'cu_1', 'cu_2', 'cu_3', 'cu_4', 'cu_deck', 'al_ramp', 'al_hold', 'al_tower', 'al_bridge', 'al_deck', 'al_sea', 'gr_stand', 'lantern', 'ask_hall', 'study', 'lantern',
+  'po_first', 'po_slope', 'po_bridge', 'po_last', 'bi_cell', 'bi_row', 'bi_sump', 'bi_tanks', 'bi_shelf', 'bi_tank', 'en_door', 'en_hall', 'st_gate', 'st_doors', 'st_beds', 'st_shelf', 'st_silo', 'st_weigh', 'st_grano', 'lantern', 'st_grano', 'st_lift',
+  'bk_desks', 'bk_stairs', 'bk_ink', 'bk_tinta', 'bk_vault', 'bk_aire', 'dk_hatch', 'dk_mast', 'dk_boats', 'dk_bow', 'fo_sink', 'fo_lock', 'ask_hall', 'study', 'fo_lock'];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = Number(process.env.STUCK_MS ?? 60_000);
 const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay', 'f_pit', 'f_press', 'f_bridge', 't_hall', 't_office', 'f_hooks', 'f_reverse', 'f_lift', 't_facade',
   'r_shoal', 'r_boats', 'r_nets', 'r_silt', 'r_dredge', 's_tower', 'w_drain', 'c_basin', 'h_hall', 'h_wall', 'l_camp', 'l_den', 'm_deck', 'b_heart', 'k_roof', 'v_dome', 'm_run', 'p_nod', 'o_valves', 'a_showers', 'a_leak', 'q_office', 'z_lift', 'z_exit', 'x_heap', 'i_post', 'tu_core', 'ba_office', 'ba_beam', 'ba_run', 'y_bell', 'i_choir', 'i_song',
-  'in_vat', 'me_lab', 'ca_mirror', 'de_top', 'pr_square', 'de_control', 'su_breaker', 'bo_volta', 'ja_thunder', 'co_kade', 'mi_boiler', 'mi_square', 'lantern', 'va_shore', 'va_hull', 'gr_stand', 'gr_mess', 'di_tarp', 'so_remache', 'cu_deck', 'al_deck', 'al_sea'];
+  'in_vat', 'me_lab', 'ca_mirror', 'de_top', 'pr_square', 'de_control', 'su_breaker', 'bo_volta', 'ja_thunder', 'co_kade', 'mi_boiler', 'mi_square', 'lantern', 'va_shore', 'va_hull', 'gr_stand', 'gr_mess', 'di_tarp', 'so_remache', 'cu_deck', 'al_deck', 'al_sea', 'po_last', 'bi_cell', 'bi_tank', 'en_hall', 'st_grano', 'bk_tinta', 'bk_aire', 'dk_boats', 'dk_bow'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
 const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
 if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
+/** El capítulo 10 tiene su propio estado: lo que le quitaron y lo que recuperó en cada sala. */
+const TENTH = LEDGER_ORDER.includes(from);
 const NINTH = /^(va|gr|di|so|cu|al)_/.test(from ?? '');
 const EIGHTH = NINTH || /^(te|mi|su|bo|ja|co)_/.test(from ?? '');
 const SEVENTH = EIGHTH || /^(li|pr|in|me|ca|de)_/.test(from ?? '');
@@ -110,6 +116,7 @@ if (NINTH) {
     ...(past('gr_mess') ? ['C9-06', 'C9-ines', 'C9-ines-out'] : []), ...(past('di_yard') && /^so_|di_slip|cu_|al_/.test(from) ? ['C9-08'] : []), ...(past('so_remache') ? ['remache.dead', 'C9-remache-end', 'C9-ask', 'C9-part-2'] : []),
     ...[1, 2, 3, 4].flatMap((n) => (past(`cu_${n}`) ? [`hull.${n}`, `C9-rec-${n}`] : [])), ...(past('cu_deck') ? ['buyers.dead', 'C9-buyers-end'] : []), ...(past('al_ramp') ? ['C9-ramp'] : []));
 }
+if (TENTH) Object.assign(DONE, kit(from));
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
 if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
@@ -120,6 +127,7 @@ await g.page.evaluate(installQuarry);
 await g.page.evaluate(installVerdin);
 await g.page.evaluate(installStorm);
 await g.page.evaluate(installHull);
+await g.page.evaluate(installLedger);
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
 /** Pisar tantas veces la misma sala es dar vueltas; el Parador, la más transitada, se pisa seis. */
@@ -140,7 +148,7 @@ const astray = [];
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch9.done')) break;
+  if (info.flags.includes('ch10.done')) break;
   if (until && info.room === until) break;
   if (guided && seen.at(-1) !== info.room && advice?.next) {
     if (advice.next === info.room) advised++;

@@ -28,7 +28,7 @@ export const BOOK_ROOMS: RoomDef[] = [
     brittle: [[18, 54, 6], [27, 50, 6], [18, 46, 6], [27, 42, 6], [30, 38, 5], [22, 34, 6], [14, 30, 6], [18, 22, 6], [27, 18, 6], [32, 15, 4]],
     platforms: [[14, 38, 4], [44, 25, 5], [4, 16, 5], [12, 10, 5]],
     props: [...row('desk10/1', 58, 8, 44), ...row('desk10/0', 46, 6), ...row('paperpile/0', 36, 47), ...row('paperpile/1', 26, 5), ...row('desk10/0', 12, 44)],
-    enemies: [['folder', 24, 48], ['folder', 32, 34], ['stamper', 44, 36], ['folder', 20, 16]],
+    enemies: [['folder', 45, 47], ['stamper', 44, 36], ['folder', 8, 20]],
     pickups: [{ kind: 'item', id: 'back.4', x: 6, y: 16, talk: 'C10-back' }, { kind: 'item', id: 'late.4', x: 46, y: 25, talk: 'C10-late' }, { kind: 'item', id: 'pick.3', x: 14, y: 10, talk: 'C10-pick' }],
     exits: [{ rect: [0, 54, 1, 4], to: 'bk_desks', spawn: 'right' }, { rect: [51, 8, 1, 4], to: 'bk_ink', spawn: 'left' }],
     spawns: { left: [3, 58], right: [48.5, 12] },

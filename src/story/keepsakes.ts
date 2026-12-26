@@ -73,8 +73,12 @@ export function addKeeper(game: GameScene, id: KeeperId, column: number, floor: 
 /** Dice el nombre. La máscara queda en el suelo. */
 export async function tellName(game: GameScene, id: KeeperId, sprite: Phaser.GameObjects.Sprite): Promise<void> {
   const { bare, talks } = KEEPERS[id];
+  // Nadie se va en medio de esto.
+  const { player } = game;
+  player.frozen = true;
   await game.wait(500);
   await game.talk(talks.name);
+  player.frozen = true;
   await game.wait(700);
   sprite.play(bare);
   const mask = game.add.image(sprite.x - 26, sprite.y - 30, ATLAS, 'fx/mask/0').setDepth(DEPTH.npc + 1);
@@ -84,6 +88,8 @@ export async function tellName(game: GameScene, id: KeeperId, sprite: Phaser.Gam
   await game.talk(talks.bare);
   state.set(talks.name);
   state.keep();
+  // La escena que lo llamó decide cuándo devolver el control.
+  player.frozen = game.locked;
   const told = Object.values(KEEPERS).filter(({ talks: { name } }) => state.has(name)).length;
   if (told === Object.keys(KEEPERS).length && state.can('spark') && game.once('C10-names-end')) await game.talk('C10-names-end');
 }

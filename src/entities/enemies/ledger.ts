@@ -363,20 +363,20 @@ export class Weevil extends Enemy {
 
 // ----------------------------------------------------------- Pajarita
 
-const FOLDER = { hp: 8, seePx: 240, hover: 74, drift: 58, swoop: 250, warnMs: 380, restMs: 1300 } as const;
+const FOLDER = { hp: 8, seePx: 240, hover: 74, drift: 58, swoop: 250, warnMs: 380, restMs: 1700, leashX: 250, leashY: 118 } as const;
 
-/** Un formulario doblado que aprendió a volar. El papel arde. */
+/** Un formulario doblado que aprendió a volar. El papel arde. Cuida su pedazo de sala: no persigue más allá. */
 export class Folder extends Enemy {
   override readonly flammable = true;
   private mode: 'drift' | 'warn' | 'swoop' = 'drift';
   private clock = 500 + Math.random() * 700;
   private aim = { x: 0, y: 0 };
-  private readonly home: number;
+  private readonly home: { x: number; y: number };
 
   constructor(game: GameScene, x: number, y: number) {
     super(game, x, y, 'folder/fly/0', { w: 24, h: 18, feet: 26 }, FOLDER.hp);
     this.body.setAllowGravity(false);
-    this.home = y;
+    this.home = { x, y };
     this.loop('folder/fly');
   }
 
@@ -401,11 +401,14 @@ export class Folder extends Enemy {
       this.clock = FOLDER.restMs;
       return this.loop('folder/fly');
     }
-    const seen = Math.abs(dx) < FOLDER.seePx && Math.abs(dy) < 200;
-    this.face(dx);
-    const goalY = seen ? player.y - FOLDER.hover - 20 : this.home;
-    const sway = Math.sin(this.game.time.now / 420 + this.home) * 26;
-    this.body.setVelocity(seen ? Math.sign(dx) * (Math.abs(dx) > 70 ? FOLDER.drift : -FOLDER.drift * 0.4) : 0, Math.max(-70, Math.min(70, (goalY + sway - this.y) * 1.6)));
+    const { home } = this;
+    const near = Math.abs(player.x - home.x) < FOLDER.leashX && Math.abs(player.y - 20 - home.y) < FOLDER.leashY;
+    const seen = near && Math.abs(dx) < FOLDER.seePx;
+    const back = home.x - this.x;
+    this.face(seen ? dx : back);
+    const goalY = seen ? player.y - FOLDER.hover - 20 : home.y;
+    const sway = Math.sin(this.game.time.now / 420 + home.y) * 26;
+    this.body.setVelocity(seen ? Math.sign(dx) * (Math.abs(dx) > 70 ? FOLDER.drift : -FOLDER.drift * 0.4) : Math.abs(back) > 8 ? Math.sign(back) * FOLDER.drift : 0, Math.max(-70, Math.min(70, (goalY + sway - this.y) * 1.6)));
     if (!seen || this.clock > 0) return;
     this.mode = 'warn';
     this.clock = FOLDER.warnMs;
