@@ -12,7 +12,6 @@ import type { Hittable } from '../systems/combat';
 import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
 import type { Story } from './index';
-import { rollLog } from './timber';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
 
@@ -182,11 +181,36 @@ const run: Story = (game) => {
   addWedge(game);
 };
 
+/** Cómo está dibujada la pila (`pile`, en tools/art/grove.py) y cómo se viene abajo. */
+const PILE = { rows: [[4, 50], [3, 32], [2, 14]], left: 17, step: 25, shift: 13, half: 55, high: 62, runPx: 380, slope: 0.72, radius: 16, runMs: 1700, gapMs: 210 } as const;
+
+/** Sin la soga, los troncos ruedan de a uno hacia el Aserradero: primero los de arriba. */
+async function topples(game: GameScene, pile: Phaser.GameObjects.Image): Promise<void> {
+  const { x, y, scaleX: scale } = pile;
+  const spots = PILE.rows.flatMap(([count, ly], row) => Array.from({ length: count }, (_, k) => [PILE.left + row * PILE.shift + k * PILE.step, ly] as const));
+  const logs = spots.map(([lx, ly]) => game.add.image(x + (lx - PILE.half) * scale, y - (PILE.high - ly) * scale, ATLAS, 'prop/log').setDepth(DEPTH.prop + 2));
+  pile.destroy();
+  const floor = y - PILE.radius;
+  const order = [...logs].sort((a, b) => a.y - b.y || b.x - a.x);
+  for (const [i, log] of order.entries()) {
+    const from = { x: log.x, y: log.y };
+    audio.sfx(i % 2 ? 'roll' : 'boom');
+    game.fx.shake(3 + i, 340);
+    game.tweens.addCounter({ from: 0, to: 1, duration: PILE.runMs, onUpdate: (tween) => {
+      const gone = (tween.getValue() ?? 1) ** 2 * PILE.runPx;
+      log.setPosition(from.x + gone, Math.min(floor, from.y + gone * PILE.slope)).setAngle((gone / PILE.radius) * 57.3);
+    }, onComplete: () => log.destroy() });
+    for (const k of [0, 1]) game.fx.puff(from.x + 40 + k * 46, y - 6, 1.8);
+    await game.wait(PILE.gapMs);
+  }
+  await game.wait(700);
+}
+
 /** La soga que traba el acopio: solo la corta el Disco. */
 function addWedge(game: GameScene): void {
   const [x, y] = [ROPE_COLUMN * TILE, 15.4 * TILE];
   const rope: Phaser.GameObjects.Image = game.add.image(x, y, ATLAS, 'prop/rope').setDepth(DEPTH.prop + 5).setScale(1.3);
-  game.add.image(x + 60, 19 * TILE + 1, ATLAS, 'prop/logpile').setOrigin(0.5, 1).setDepth(DEPTH.prop + 1).setScale(1.4);
+  const pile = game.add.image(x + 60, 19 * TILE + 1, ATLAS, 'prop/logpile').setOrigin(0.5, 1).setDepth(DEPTH.prop + 1).setScale(1.4);
   void game.until(() => game.player.x > 236.5 * TILE).then(() => game.ui.hint('hint.rope', 12_000));
   const target: Hittable = { rect: { x: x - 9, y: y - 40, w: 18, h: 80 }, onHit: (_charged, blow) => {
     if (blow !== 'cut') return audio.sfx('clank');
@@ -202,14 +226,8 @@ function addWedge(game: GameScene): void {
     game.tweens.add({ targets: rope, y: rope.y + 460, angle: 12, duration: 620, ease: 'Quad.in' });
     audio.music('none');
     ui.letterbox(true);
-    await game.wait(1300);
-    for (let i = 0; i < 9; i++) {
-      audio.sfx('boom');
-      game.fx.shake(4 + i, 300);
-      rollLog(game, (238 + (i % 5) * 2) * TILE, (4 + (i % 3) * 2) * TILE, i % 2 ? 1 : -1);
-      for (const k of [0, 1, 2]) game.fx.puff((234 + ((i * 3 + k * 5) % 14)) * TILE, (18 - k * 3) * TILE, 2);
-      await game.wait(260);
-    }
+    await game.wait(900);
+    await topples(game, pile);
     await game.ui.closeCurtain('fade');
     await game.wait(900);
     state.set('mill.fallen');
