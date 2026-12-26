@@ -11,6 +11,7 @@ import { BOSS_XP } from '../data/skills';
 import { Ossia, PERCHES } from '../entities/bosses/ossia';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { reveal } from './endings';
 import { ambush } from './forge';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
@@ -89,6 +90,8 @@ const office: Story = (game) => {
         audio.sfx('boom');
         await game.wait(80);
       }
+      // El destello tapa el derrumbe: cuando se va, el piso ya no está.
+      fx.whiteout(520);
       const edge = (player.x < 20 * TILE ? 3 : 37) * TILE;
       player.body.reset(edge, 19 * TILE);
       Object.assign(player.safe, { x: edge, y: 19 * TILE });
@@ -102,7 +105,7 @@ const office: Story = (game) => {
       if (player.y > 18.9 * TILE) player.body.reset(column * TILE, 19 * TILE);
       boss.body.reset(20 * TILE, 19 * TILE);
       boss.body.setAllowGravity(true);
-      fx.whiteout(300);
+      fx.whiteout(520);
       audio.sfx('splash');
     }
     await game.talk(next === 2 ? 'C2-12-two' : 'C2-12-three');
@@ -112,7 +115,7 @@ const office: Story = (game) => {
 
   async function run(): Promise<void> {
     const { player } = game;
-    if (!state.has('ossia.beaten')) await bossFight(game, { boss, flag: 'ossia.beaten', music: 'boss', subtitle: 'boss.ossia.sub', intro: 'C2-12', hint: stage === 3 ? 'hint.ossia3' : stage === 2 ? 'hint.ossia2' : 'hint.ossia', xp: BOSS_XP.major, after: 'none' });
+    if (!state.has('ossia.beaten')) await bossFight(game, { boss, flag: 'ossia.beaten', music: 'boss', subtitle: 'boss.ossia.sub', intro: 'C2-12', hint: stage === 3 ? 'hint.ossia3' : stage === 2 ? 'hint.ossia2' : 'hint.ossia', xp: BOSS_XP.major, quiet: true, after: 'none' });
     else boss.destroy();
     fire?.();
     game.locked = true;
@@ -120,9 +123,9 @@ const office: Story = (game) => {
     const ossia = game.things.addPerson('ossia', 32, 19, true);
     ossia.play('ossia/tired');
     player.frozen = true;
-    if (player.x > 29 * TILE) await player.walkTo(28 * TILE);
+    if (player.x > 29 * TILE) player.body.reset(28 * TILE, 19 * TILE);
     player.face(1);
-    await game.wait(500);
+    await reveal(game);
     await game.talk('C2-12-end');
     plant.setAngle(0);
     await teach(game, 'lance');
@@ -206,6 +209,8 @@ const escape: Story = (game) => {
   });
 };
 
+const FLEE = { px: 940, ms: 3400 } as const;
+
 function addCage(game: GameScene, column: number, index: number): void {
   const flag = SAVED[index] ?? SAVED[0];
   const x = column * TILE;
@@ -224,7 +229,12 @@ function addCage(game: GameScene, column: number, index: number): void {
     game.fx.boom(x, 18 * TILE, 1.2);
     cage.destroy();
     game.ui.toast('ui.freed', ` ${SAVED.filter((id) => state.has(id)).length}/${SAVED.length}`);
-    crew.forEach((person, i) => game.tweens.add({ targets: person, x: person.x + 520, duration: 2300, delay: i * 130, onComplete: () => person.destroy() }));
+    // Corren más rápido que Rook, hasta perderse de vista.
+    crew.forEach((person, i) => {
+      const run = `${person.texture.key === ATLAS ? person.frame.name.split('/')[0] : ''}/run`;
+      if (game.anims.exists(run)) person.play(run);
+      game.tweens.add({ targets: person, x: person.x + FLEE.px, duration: FLEE.ms, delay: i * 130, onComplete: () => person.destroy() });
+    });
   } });
 }
 

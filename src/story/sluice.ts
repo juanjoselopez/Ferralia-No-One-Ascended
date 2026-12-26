@@ -1,11 +1,12 @@
 /** Sucesos de las Compuertas: la letra de Elia, Gully y el camino a la cima. */
 import { audio } from '../audio/engine';
-import { TILE } from '../config/display';
+import { DEPTH, TILE } from '../config/display';
 import { state } from '../core/state';
 import { BOSS_XP } from '../data/skills';
 import { Gully } from '../entities/bosses/gully';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { reveal } from './endings';
 import { bubbles } from './gallery';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
@@ -57,7 +58,7 @@ const basin: Story = (game) => {
 
   async function run(): Promise<void> {
     if (state.has('gully.beaten')) boss.destroy();
-    else await bossFight(game, { boss, flag: 'gully.beaten', subtitle: 'boss.gully.sub', intro: 'C3-gully-2', hint: 'hint.gully', xp: BOSS_XP.major, after: 'sluice' });
+    else await bossFight(game, { boss, flag: 'gully.beaten', subtitle: 'boss.gully.sub', intro: 'C3-gully-2', hint: 'hint.gully', xp: BOSS_XP.major, quiet: true, after: 'sluice' });
     const { player } = game;
     game.locked = true;
     // El agua solo se mueve mientras Rook puede moverse: primero vuelve a su nivel.
@@ -68,13 +69,15 @@ const basin: Story = (game) => {
     player.body.reset((side + (side < 20 ? -2.5 : 2.5)) * TILE, 19 * TILE);
     const gully = game.things.addPerson('gully', side, 19, side > 20 ? false : true);
     player.face(gully.x - player.x);
-    await game.wait(400);
+    await reveal(game);
     await game.talk('C3-gully-end');
     await teach(game, 'roll');
     state.set('gully.dead');
     state.keep();
-    game.fx.puff(gully.x, gully.y - 14, 1.4);
-    gully.destroy();
+    // Se va rodando, por donde vino.
+    const out = side < 20 ? -3 : 43;
+    gully.setDepth(DEPTH.tiles - 1).play('gully/roll').setFlipX(side < 20);
+    game.tweens.add({ targets: gully, x: out * TILE, duration: 1500, ease: 'Quad.in', onComplete: () => gully.destroy() });
     game.locked = false;
     game.ui.hint('hint.roll', 8000);
   }

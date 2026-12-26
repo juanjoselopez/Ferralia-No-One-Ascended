@@ -142,6 +142,12 @@ export function descend(game: GameScene, foes: readonly Enemy[]): void {
   });
 }
 
+/** Alguien lo apoya: baja los últimos centímetros y se asienta. */
+export function setDown<T extends Phaser.GameObjects.Image>(game: GameScene, thing: T): T {
+  game.tweens.add({ targets: thing, y: { from: thing.y - 12, to: thing.y }, scaleX: { from: thing.scaleX * 0.7, to: thing.scaleX }, scaleY: { from: thing.scaleY * 0.7, to: thing.scaleY }, duration: 260, ease: 'Back.out' });
+  return thing;
+}
+
 /** Levanta una escotilla y baja escalón por escalón: el suelo lo va tapando de los pies a la cabeza. */
 export async function goDown(game: GameScene, figure: Figure): Promise<void> {
   const { x, y } = figure;

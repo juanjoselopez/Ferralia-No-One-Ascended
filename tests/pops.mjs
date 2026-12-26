@@ -19,7 +19,7 @@ export function installPops() {
   const nameOf = (thing) => (thing.type === 'Rectangle' || thing.type === 'Graphics' ? thing.type : `${thing.texture?.key === 'atlas' ? '' : `${thing.texture?.key}:`}${thing.frame?.name ?? ''}`);
   const covered = () => {
     const { curtain } = game.scene.getScene('ui');
-    return !curtain || curtain.flood > 0.9 || (curtain.alpha > 0.92 && Math.abs(curtain.x) < 4 && Math.abs(curtain.y) < 4);
+    return !curtain || scene.cameras.main.fadeEffect.isRunning || curtain.flood > 0.9 || (curtain.alpha > 0.92 && Math.abs(curtain.x) < 4 && Math.abs(curtain.y) < 4);
   };
   const note = (kind, name, extra) => {
     const last = log.at(-1);

@@ -7,7 +7,7 @@ import { state } from '../core/state';
 import { ambientOf, NIGHT_FLAG } from '../core/world';
 import type { GameScene } from '../scenes/game';
 import { stage } from './headcount';
-import { comeOut } from './passing';
+import { comeOut, setDown } from './passing';
 
 const FLOOR = 19;
 
@@ -161,7 +161,7 @@ export function candle(game: GameScene): boolean {
   void game.wait(2300).then(async () => {
     await ui.talk('C8-14');
     game.fx.glow(51 * TILE, 15.4 * TILE, 1.1);
-    game.add.image(51 * TILE, 16 * TILE, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4).setScale(0.7);
+    setDown(game, game.add.image(51 * TILE, 16 * TILE, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4).setScale(0.7));
     audio.sfx('lampOn');
     await game.wait(2000);
     state.set('C8-14');

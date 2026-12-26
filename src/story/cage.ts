@@ -14,6 +14,7 @@ import { addRod, type Lure } from '../systems/storm';
 import { addBoss, bossFight } from './bosses';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { setDown } from './passing';
 import { weather } from './tendido';
 import { talkOnce, teach } from './undercity';
 
@@ -300,7 +301,7 @@ async function lends(game: GameScene): Promise<void> {
   ui.openCurtain('fade');
   await game.wait(1200);
   await ui.talk('C8-kade-end');
-  game.add.image(20.6 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.npc);
+  setDown(game, game.add.image(20.6 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.npc));
   gloom?.lights.push({ x: 20.6 * TILE, y: FLOOR * TILE - 18, r: 110, on: true });
   audio.sfx('lampOn');
   audio.music('chamber');

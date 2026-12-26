@@ -153,7 +153,7 @@ const cutting: Story = (game) => {
   if (state.has('hackett.dead')) return audio.music('mill');
   const boss = addBoss(game, new Hackett(game, 30 * TILE, DECK.row * TILE, decks));
   void (async () => {
-    await bossFight(game, { boss, flag: 'hackett.dead', subtitle: 'boss.hackett.sub', intro: 'C4-hackett', hint: 'hint.hackett', xp: BOSS_XP.minor, after: 'mill' });
+    await bossFight(game, { boss, flag: 'hackett.dead', subtitle: 'boss.hackett.sub', intro: 'C4-hackett', hint: 'hint.hackett', xp: BOSS_XP.minor, quiet: true, stays: (still) => still.destroy(), after: 'mill' });
     const { player } = game;
     player.frozen = true;
     game.locked = true;
@@ -163,7 +163,7 @@ const cutting: Story = (game) => {
     const side = player.x < at * TILE ? -1 : 1;
     const hackett = game.things.addPerson('hackett', at, DECK.row, side < 0);
     hackett.play('hackett/tired');
-    game.fx.puff(hackett.x, hackett.y - 6, 1.4);
+    game.fx.puff(hackett.x, hackett.y - 2, 0.9);
     await game.wait(1100);
     await player.walkTo((at + side * 3.6) * TILE);
     player.face(-side);

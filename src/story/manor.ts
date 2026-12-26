@@ -12,6 +12,7 @@ import type { Hittable } from '../systems/combat';
 import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
 import type { Story } from './index';
+import { setDown } from './passing';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
 
@@ -256,7 +257,7 @@ export function jarSprout(game: GameScene): boolean {
   void game.wait(1300).then(async () => {
     ui.letterbox(true);
     await ui.talk('C4-end');
-    game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
+    setDown(game, game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6));
     miri.setFlipX(true);
     await game.wait(1600);
     state.set('C4-end');

@@ -177,11 +177,20 @@ const core: Story = (game) => {
       if (game.once('C6-awoken-half')) void game.talk('C6-awoken-half').then(() => game.ui.hint('hint.awoken2', 9000));
       else game.ui.hint('hint.awoken2', 9000);
     };
-    await bossFight(game, { boss, flag: 'awoken.beaten', music: 'dread', subtitle: 'boss.awoken.sub', intro: 'C6-awoken', hint: 'hint.awoken', xp: BOSS_XP.minor, after: 'none' });
+    let at = 20 * TILE;
+    await bossFight(game, { boss, flag: 'awoken.beaten', music: 'dread', subtitle: 'boss.awoken.sub', intro: 'C6-awoken', hint: 'hint.awoken', xp: BOSS_XP.minor, quiet: true, stays: (still) => {
+      // Se apaga donde quedó. Pesa, y se nota.
+      at = still.x;
+      still.destroy();
+      audio.sfx('boom');
+      game.fx.shake(9, 500);
+      for (const dx of [-34, 0, 34]) game.fx.puff(at + dx, 19 * TILE - 6, 1.8);
+    }, after: 'none' });
     const { player } = game;
     player.frozen = true;
     game.locked = true;
-    const wreck = game.add.sprite(20 * TILE, 19 * TILE + 4, ATLAS, 'awoken/stuck/0').setOrigin(0.5, 1).setDepth(DEPTH.npc - 1).setTint(0x8a8a98);
+    const wreck = game.add.sprite(at, 19 * TILE + 4, ATLAS, 'awoken/stuck/0').setOrigin(0.5, 1).setDepth(DEPTH.npc - 1);
+    void game.wait(300).then(() => wreck.setTint(0xc4c4cc)).then(() => game.wait(500)).then(() => wreck.setTint(0x8a8a98));
     await game.wait(1200);
     player.face(wreck.x - player.x);
     await game.talk('C6-10');
