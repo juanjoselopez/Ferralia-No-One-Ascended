@@ -181,7 +181,7 @@ for (const [who, room, spawn, act, id] of [
   ['casimiro', 'mi_square', 'beacon', () => gain('blind.1', 'blind.2', 'blind.3'), 'nap'],
   ['dominga', 'mi_square', 'beacon', () => (progress.kills.toll = 8), 'toll'],
   ['abel', 'mi_square', 'beacon', () => progress.flags.push('C8-perch'), 'perch'],
-  ['salas', 'mi_ward', 'door', () => gain('hand.1', 'hand.2'), 'clock'],
+  ['salas', 'mi_ward', 'door', () => gain('hand.1', 'hand.2'), 'hands'],
 ]) {
   await speak(room, spawn, who);
   act();

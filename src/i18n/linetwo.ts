@@ -148,7 +148,7 @@ export const linetwo = {
     'C8-07-off.2': 'Lo de arriba. Lo que respira detrás de la reja. Eso tiene descarga de sobra.',
     'C8-07-off.3': 'Es de donde sale todo. Nadie que haya subido lo quiso contar.',
     'C8-07-off.4': 'Yo voy contigo. No sé volar ni hago preguntas raras, pero llevo linterna.',
-    'C8-07-off.5': '¿Anda?',
+    'C8-07-off.5': '¿Funciona?',
     'C8-07-off.6': 'No.',
   },
   en: {

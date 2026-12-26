@@ -1,6 +1,6 @@
 # Capítulo 8. Central Jaula de Tormentas
 
-> **Estado: plan aprobado, en construcción.** Las decisiones que cambian la historia están en la [sección 12](#12-decisiones). Los diálogos son una muestra del tono.
+> **Estado: construido y jugable.** Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí muestran la intención. Las decisiones que cambian la historia están en la [sección 12](#12-decisiones).
 
 **Revela la trama del capítulo.**
 
@@ -43,9 +43,9 @@ Rook y Miri suben a la Central que ilumina medio mundo buscando apagarla, y encu
 **Mediodía.** El pueblo de la Central. La luz no se apaga nunca, y se paga por minuto. Hace años que nadie duerme bien.
 
 > **ROOK:** ¿Qué hora es?
-> **ULISES:** Mediodía.
+> **CASIMIRO:** Mediodía.
 > **ROOK:** Hace rato me dijiste lo mismo.
-> **ULISES:** Hace rato también.
+> **CASIMIRO:** Hace rato también.
 
 **El hospital de la línea dos.** Cuarenta y una camas. En el sótano, una fenec con ojeras alimenta una caldera a mano. No reconoce a Pip: la última vez no sabía escribir.
 
@@ -172,7 +172,7 @@ Pero en la pelea se cortó la línea dos.
 | **5. La Jaula** `ja_` | 5 | Oscuridad, y de golpe todo | Rayos, sin Eco | Recordar lo que se vio en un relámpago |
 | **6. La Corona** `co_` | 5 | Oro, espejos, arañas de luz | Arcos entre lámparas | Todo junto |
 
-Son 30 salas. Se llega desde los Tejados de Cogsend, en la cabina por la que se fue Nela.
+Son 30 salas; una de la Corona, *Lo que no se muestra*, está escondida. Se llega desde los Tejados de Cogsend, en la cabina por la que se fue Nela.
 
 ## 8. Enemigos
 
@@ -204,14 +204,18 @@ Volta y Kade eran una hurona y un toro en el primer boceto. Cambian porque ya ha
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 8 |
-| Núcleos Hacedores | 6 |
+| Engranajes Corazón | 8 *(uno, en el Mercado)* |
+| Núcleos Hacedores | 9 *(tres, en salas antiguas)* |
 | Reliquias | 3 |
 | Cartas de Pip que se llevó el viento | 6 |
+| Cortinas para Casimiro | 3 |
+| Agujas del reloj del hospital | 2 |
+| Cortinas para Casimiro | 3 |
+| Agujas del reloj del hospital | 2 |
 
-**Se abre al volver.** Con el Impulso de fase, las rejas de energía de la Cámara Hacedora, del Mercado y de la Estación de reparto. Con la Cadena de arco, dos circuitos cortados del capítulo 1.
+**Se abre al volver.** Con el Impulso de fase, el altillo del Mercado y la boca del conducto que cae a la Cámara Hacedora. Con el Chip de Tormenta, el tablero muerto del Pasillo de alarmas. Con la Cadena de arco, el desván de la Estación de reparto.
 
-## 11. Misiones y plan de construcción
+## 11. Misiones
 
 | Misión | Tipo | Quién la da | De qué trata |
 | --- | --- | --- | --- |
@@ -219,11 +223,11 @@ Volta y Kade eran una hurona y un toro en el primer boceto. Cambian porque ya ha
 | **Buenas noches** *(8.2)* | Principal | Nela | Apagar la Central sin apagar el hospital |
 | **Cartas al viento** | Secundaria | Pip | Seis cartas que se volaron en el viaje |
 | **Una siesta** | Secundaria | Casimiro | Conseguir oscuridad para una persona |
+| **Las doce** | Secundaria | Dra. Salas | Dos agujas para el reloj que marca los remedios |
 | **La cuenta de la luz** | Secundaria | Dominga | Cacería de Medidores |
 | **Tres pares de lentes** | Secundaria | Abel | Un murciélago que quiere volver a colgarse |
 | **El turno** | Secundaria | Nela *(después)* | Sumar gente para cuidar la caldera. Se recorre el mundo pidiendo una hora a cada quien |
 
-Etapas: 1. el Tendido y Mediodía · 2. la Subestación y Disyuntor · 3. las Bobinas y Volta · 4. la Jaula sin Eco y el Trueno · 5. la Corona, Kade y la primera noche · 6. regreso, secundarias, inglés, pruebas del capítulo y documentos.
 
 ## 12. Decisiones
 

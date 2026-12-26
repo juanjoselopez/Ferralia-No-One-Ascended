@@ -336,6 +336,9 @@ check('vuelve al punto de guardado con vida completa', back.room === 'dump' && b
 const things = await g.page.evaluate(() => [...window.ferralia.rooms.values()].flatMap(({ pickups = [] }) => pickups.map(({ id, kind }) => ({ id, kind }))));
 const twice = things.map(({ id }) => id).filter((id, i, all) => all.indexOf(id) !== i);
 check(`ningún objeto se repite ${twice}`, !twice.length);
+const errands = await g.page.evaluate(() => window.ferralia.quests.map(({ id }) => id));
+const same = errands.filter((id, i, all) => all.indexOf(id) !== i);
+check(`ninguna misión se repite ${same}`, !same.length);
 const gears = things.filter(({ kind }) => kind === 'gear').length;
 check(`los engranajes suman vidas enteras (${gears})`, gears % 4 === 0);
 

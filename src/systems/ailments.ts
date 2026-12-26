@@ -129,6 +129,11 @@ export class Ailments {
     return kind !== undefined;
   }
 
+  /** Un relámpago también es una luz. */
+  glimpse(): void {
+    this.clear('fear');
+  }
+
   private clear(kind: Ailment): void {
     Object.assign(this.of(kind), { count: 0, left: 0, bites: 0, immune: Math.max(this.of(kind).immune, 1200) });
   }

@@ -8393,55 +8393,1099 @@ Voces de Promedio y del camino
 
 ---
 
-## Capítulos 8 y 9. Dos fuegos
+## Capítulo 8. Central Jaula de Tormentas
 
-*Los complejos que faltan. En cada uno: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Una central que ilumina medio mundo, un pueblo donde siempre es mediodía, y una hermana que duerme de a dos horas para que un hospital no se apague.*
 
-### Complejo 7 · Central Jaula de Tormentas
+### Parte 1 · Línea dos
 
-*Miri acompaña a Rook.*
+*Alguien se queda despierto para que los demás duerman.*
 
-**C3-7A · Nela**
+### C8-01 · Dos horas
 
-*Una fenec con uniforme de técnica mantiene viva una caldera, casi sin fuerzas.*
+*La Linterna, de noche. La luz se corta de golpe. Nadie se sorprende: Barnaby ya tenía la vela en la mano.*
+
+**BARNABY:** Ocho en punto.
+
+**ROOK:** ¿Siempre es a la misma hora?
+
+**BARNABY:** Dos horas, todas las noches. Trescientas doce noches. Las tengo anotadas.
+
+**MIRI:** Pensé que era un fusible.
+
+**BARNABY:** Un fusible no es puntual.
+
+**ECO:** La línea de los Tejados viene de la Central Jaula de Tormentas. Alguien baja una palanca, y dos horas después la sube.
+
+**ROOK:** ¿Una máquina?
+
+**ECO:** Anoche se atrasó cuatro minutos. Las máquinas no se quedan dormidas.
+
+**MIRI:** La Central ilumina medio mundo. Si la paramos, a los del mapa se les apaga la mitad.
+
+**ROOK:** Primero quiero saber quién baja la palanca.
+
+**BARNABY:** Queda una cabina de mantenimiento, en el último tejado. Chilla, pero anda.
+
+### C8-02 · Última parada
+
+*El Tendido. La cabina se detiene con un golpe. Llueve de costado. Algo se mueve entre las bolsas del fondo.*
+
+**MIRI:** Un rayo cortó el cable de arrastre. Lo puedo empalmar.
+
+**ROOK:** Miri, ¿tú trajiste bolsas?
+
+**MIRI:** No.
+
+### C8-02-pip · Correo
+
+*Una de las bolsas tiene orejas.*
+
+**PIP:** …Correo.
+
+**ROOK:** Pip.
+
+**PIP:** La línea pasa por lugares donde todavía no pregunté por mi hermana.
+
+**ECO:** ¿Todo eso son cartas?
+
+**PIP:** Ciento doce. Las conté dos veces porque el viaje es largo.
+
+**ROOK:** ¿Para quién?
+
+**PIP:** Para Nela. No tienen dirección, así que las llevo yo.
+
+**MIRI:** Se queda conmigo. Con un cable nuevo llegamos por arriba.
+
+**ROOK:** Yo voy por los cables que quedan.
+
+**PIP:** ¡Rook! Si se te cruza una carta, agárrala. El viento abrió una bolsa.
+
+### C8-storm · Lo más alto
+
+*Antenas a medio levantar. La nube de arriba no se mueve de su lugar.*
+
+**ROOK:** Esa nube no avanza.
+
+**ECO:** No puede. Algo la tiene agarrada.
+
+**ROOK:** ¿Y los rayos?
+
+**ECO:** Buscan lo más alto que sea de metal. En este momento, usted.
+
+### C8-sign · Un cartel
+
+*Un cartel recién pintado, con dos focos.*
+
+**ROOK:** «Mediodía. Veinticuatro horas de luz. No nos haga acordar.»
+
+### C8-03 · Mediodía
+
+*Mediodía. Luz blanca, sin sombras. Un koala sentado en la calle mira un punto fijo. Miri y Pip ya están ahí.*
+
+**MIRI:** Tardaste.
+
+**ROOK:** Vine colgando. ¿Dónde estamos?
+
+**CASIMIRO:** En Mediodía.
+
+**ROOK:** ¿Y qué hora es?
+
+**CASIMIRO:** Mediodía.
+
+**ROOK:** Hace un rato el reloj decía lo mismo.
+
+**CASIMIRO:** Hace un rato también.
+
+**MIRI:** ¿Nunca apagan la luz?
+
+**CASIMIRO:** Es de la Central. Viene con la casa. La cobran por minuto, así que apagar tampoco se puede.
+
+**ROOK:** ¿Y cuándo duermen?
+
+**CASIMIRO:** Soy koala.
+
+**CASIMIRO:** No me preguntes eso, por favor.
+
+**PIP:** Señor, ¿vio pasar a una fenec? Orejas grandes. Más grandes.
+
+**CASIMIRO:** En el hospital hay una. En el sótano. No sube nunca.
+
+**PIP:** …
+
+### C8-04 · Cuarenta y una camas
+
+*El hospital. Camas en fila, todas ocupadas. Una cebra con bata escribe de pie, apoyada en la pared para no caerse.*
+
+**DRA. SALAS:** Si vienen a cobrar la luz, ya pagué.
+
+**ROOK:** No cobramos nada.
+
+**DRA. SALAS:** Entonces hablen bajo. Son cuarenta y una camas y estoy yo.
+
+**ECO:** Hay once respiradores conectados.
+
+**DRA. SALAS:** Doce. La cama veinte también, desde ayer.
+
+**MIRI:** ¿Y si se corta la luz?
+
+**DRA. SALAS:** No se corta. Esa línea no la cuida la Central.
+
+**ROOK:** ¿Quién la cuida?
+
+**DRA. SALAS:** Abajo. Golpeen antes de entrar: si está durmiendo, le quedan cuarenta minutos.
+
+### C8-05 · La línea dos
+
+*El sótano. Una fenec con un pañuelo en la cabeza echa carbón a una caldera, sin mirar atrás. Hay un catre tendido y una lista de turnos con el mismo nombre veinticuatro veces.*
 
 **NELA:** No la apaguen de golpe. Hay un hospital en la línea dos.
 
-**MIRI:** ¿Nela? ¿La hermana de Pip?
+**ROOK:** No vinimos a apagar nada. Todavía.
 
-**NELA:** ¿Pip sabe escribir ya?
+**NELA:** La Central cobra tanto que el hospital no llega. Así que la línea dos la alimento yo, a mano.
 
-**ROOK:** Mucho. Muchísimo.
+**MIRI:** ¿Sola?
 
-*Nela explica cómo desviar la línea. Desde ahora Rook puede sabotear sin cortar el hospital.*
+**NELA:** Aguanta dos horas sin mí. Mientras duermo, tomo prestada la luz de un pueblo del final de la línea.
 
-**C3-7B · Volta, hurona**
+**ROOK:** De ocho a diez.
 
-**VOLTA:** ¡Nadie apaga mi tormenta!
+**NELA:** …¿Cómo sabes?
 
-> **Nueva habilidad: Impulso de fase.**
+**ROOK:** Es Cogsend.
 
-**C3-7C · Magnate Ferro Kade, toro**
+**NELA:** …
 
-**KADE:** El cuarenta por ciento de esta luz va a un astillero que no está en ningún mapa.
+**NELA:** ¿Se enojan mucho?
 
-**MIRI:** ¿Y para qué quiere barcos un planeta sin agua?
+**ROOK:** Prenden una vela.
 
-**KADE:** Para ir a buscar la de otros.
+### C8-05-pip · Tuya
 
-> **Cadena de arco.** Pista: *Astillero Coraza.*
+*Nela se da vuelta por primera vez. Ve a alguien con orejas grandes, medio escondida detrás de Miri.*
 
-**C3-7D · Hermanas**
+**NELA:** ¿Y tú de quién eres?
 
-*La Linterna.*
+**PIP:** …
 
-**PIP:** Tengo ciento doce cartas sin entregar.
+**PIP:** Tuya.
 
-**NELA:** Léemelas todas.
+*La pala se cae. El fuego sigue haciendo ruido.*
 
-*Pip se le cuelga del cuello. Barnaby mira el piso.*
+**NELA:** Tú no sabías escribir.
 
-### Complejo 8 · Astillero Coraza
+**PIP:** Ahora sé. Traje pruebas.
+
+**NELA:** Pip. No puedo parar. Si paro ahora, son doce respiradores.
+
+**PIP:** Ya sé. Te miro, nomás.
+
+### C8-05-board · Un rato después
+
+*Nela habla sin dejar la pala.*
+
+**NELA:** En la Subestación hay un tablero de los Hacedores. Desde ahí se puede separar la línea dos del resto de la Central. Después apaguen lo que quieran.
+
+**ROOK:** ¿Por qué no lo hiciste tú?
+
+**NELA:** Queda a tres horas.
+
+**MIRI:** Yo me quedo. Alguien tiene que aprender a usar esto antes de que te caigas.
+
+### C8-fence · Una reja que zumba
+
+*El patio. Arriba, una reja de luz corta el paso.*
+
+**ROOK:** ¿Se puede pasar?
+
+**ECO:** Tendría que ir más rápido que la luz. O parecerle luz.
+
+**ROOK:** ¿Qué hay detrás?
+
+**ECO:** Algo respira. Muy grande. Y muy despacio.
+
+### C8-pulse · Todo junto
+
+*La Subestación. Paredes claras, tableros apagados. El piso se enciende y se apaga, como si respirara.*
+
+**ROOK:** Se prende y se apaga.
+
+**ECO:** Y siempre avisa. Los Hacedores eran muy considerados con eso.
+
+### C8-overload · Tercera llave
+
+*El tablero del hospital se pone rojo. La voz de Nela sale de una bocina vieja.*
+
+**NELA:** ¡Ey! ¿Quién anda ahí arriba? Me bailan las luces.
+
+**ROOK:** Soy yo.
+
+**NELA:** Alcanza para dos llaves. La tercera soy yo.
+
+### C8-06 · Los cuarenta
+
+*Un tablero del tamaño de una casa. Cuarenta lamparitas. Una sola sigue encendida.*
+
+**ROOK:** ¿Qué es esto?
+
+**ECO:** El mapa de quién tenía luz. Cuarenta distritos.
+
+**ROOK:** Queda uno.
+
+**ECO:** El cuarenta. Es este edificio.
+
+### C8-memory-1 · Registro del reparto, primer año
+
+*Una voz amable, de las que se usan para dar malas noticias.*
+
+**VOZ GRABADA:** Buenos días. A partir de hoy, los cortes serán por turnos: dos horas por distrito. Así alcanza para todos.
+
+**VOZ GRABADA:** Distrito doce, dos horas. Gracias por su paciencia.
+
+### C8-memory-2 · Registro del reparto, cuarto año
+
+**VOZ GRABADA:** Buenos días. Quedan nueve distritos. Los cortes serán de seis horas.
+
+**VOZ GRABADA:** El distrito doce ya no contesta. Se le guarda el turno.
+
+**ROOK:** ¿A dónde se fueron los del doce?
+
+**ECO:** No dice que se fueran. Dice que no contestan.
+
+### C8-memory-3 · Registro del reparto, último
+
+**VOZ GRABADA:** Buenos días. Queda un distrito.
+
+**VOZ GRABADA:** …
+
+**VOZ GRABADA:** Gracias por su paciencia.
+
+*La grabación sigue andando un rato. Se oye una silla. Nadie más habla.*
+
+**ROOK:** Si se fueron todos, ¿quién apagó la última luz?
+
+**ECO:** Nadie. Se cansó sola.
+
+### C8-switcher · Gracias por su paciencia
+
+*Una máquina enorme se levanta. En la frente le parpadean distritos que ya no existen.*
+
+**DISYUNTOR 40:** Distrito treinta y uno: dos horas. Gracias por su paciencia.
+
+**ROOK:** Ahí no vive nadie.
+
+**DISYUNTOR 40:** Hay una persona de pie en el distrito treinta y uno.
+
+**DISYUNTOR 40:** Se procede al corte.
+
+### C8-switcher-half · Atraso
+
+**DISYUNTOR 40:** Este equipo registra un atraso de trescientos años.
+
+**DISYUNTOR 40:** Se atenderán dos distritos por vez.
+
+### C8-switcher-end · Distrito cuarenta y uno
+
+*La máquina se sienta despacio, para no hacer ruido.*
+
+**DISYUNTOR 40:** Todos los distritos fueron atendidos.
+
+**DISYUNTOR 40:** Falta uno.
+
+**ROOK:** ¿Cuál?
+
+**DISYUNTOR 40:** Distrito cuarenta y uno: este equipo.
+
+**DISYUNTOR 40:** Gracias por su paciencia.
+
+*Se le apaga el pecho. Después, la frente, luz por luz.*
+
+**ECO:** La línea dos quedó separada. Fue lo último que hizo.
+
+**ROOK:** Nadie le avisó que podía parar.
+
+### C8-post · Contagio
+
+*Un poste de cobre con un signo pintado. El aire huele a metal.*
+
+**ECO:** Ese poste contagia su signo. Con el mismo signo, las cosas se rechazan.
+
+**ROOK:** ¿Y con el contrario?
+
+**ECO:** Se buscan. Aunque no les convenga.
+
+### C8-volta · Once años
+
+*Las Bobinas. Un zumbido que cambia de lugar. Es alguien.*
+
+**VOLTA:** ¡No no no no no! ¿Quién dejó entrar a alguien? ¡Estoy trabajando estoy trabajando!
+
+**ROOK:** ¿Tú cuidas las bobinas?
+
+**VOLTA:** ¡Las cuarenta y ocho! ¡Once años! ¡Si paro yo para todo, y si para todo paro yo!
+
+**ROOK:** ¿Hace once años que no te sientas?
+
+**VOLTA:** ¿Sentarse? ¿Eso se puede?
+
+**ECO:** Su corazón va a mil doscientos por minuto.
+
+**VOLTA:** ¡Mil trescientos! ¡Fuera de mis bobinas!
+
+### C8-volta-half · Más café
+
+**VOLTA:** ¡Me hiciste perder cuatro segundos! ¡Cuatro!
+
+**VOLTA:** ¡Todo a máxima, todo a máxima!
+
+### C8-volta-end · Se me está apagando
+
+*Volta aterriza. Es la primera vez en once años que toca el piso.*
+
+**VOLTA:** Me estoy apagando me estoy apagando me estoy…
+
+**ROOK:** ¿Qué le pasa?
+
+**ECO:** Constantes estables. Está…
+
+**VOLTA:** Zzz.
+
+**ECO:** Dormida.
+
+### C8-volta-cut · Se cayó
+
+*Rook le acomoda las antiparras. Detrás, una bobina se apaga. Después otra. Después la pared entera.*
+
+**NELA:** ¡Rook! ¡La línea dos! ¿Me escuchas? ¡Se cayó la línea dos!
+
+### C8-07 · Una noche
+
+*El sótano del hospital. La caldera está fría. Nela enciende fósforos con las manos temblando. Miri tiene el reloj.*
+
+**NELA:** Volta sobrecargó todo antes de caerse. Quemó la conexión. La caldera tarda diez minutos en levantar presión.
+
+**MIRI:** Los respiradores tienen batería para cuatro.
+
+**ROOK:** ¿Y qué más hay? Algo que dé corriente. Lo que sea.
+
+*Nadie contesta. Eco baja hasta quedar a la altura del tablero.*
+
+**ECO:** Tengo carga para una noche.
+
+**ROOK:** No.
+
+**ECO:** Son cuarenta y una camas.
+
+**ROOK:** ¿Y tú?
+
+**ECO:** Yo no soy un hospital.
+
+**ROOK:** Eco. ¿Vuelves?
+
+**ECO:** Con una descarga lo bastante grande, sí.
+
+**ROOK:** ¿Es verdad?
+
+**ECO:** Ya sé cómo suena cuando no lo es. Esta vez es verdad.
+
+*Rook le abre la tapa del pecho. Eco mira el cable, después a Rook.*
+
+**ECO:** Avíseme si pasa algo interesante.
+
+### C8-07-off · Lo que respira
+
+*La luz del tablero se pone verde. La de Eco se apaga.*
+
+**MIRI:** …
+
+**MIRI:** Lo de arriba. Lo que respira detrás de la reja. Eso tiene descarga de sobra.
+
+**NELA:** Es de donde sale todo. Nadie que haya subido lo quiso contar.
+
+**MIRI:** Yo voy contigo. No sé volar ni hago preguntas raras, pero llevo linterna.
+
+**ROOK:** ¿Funciona?
+
+**MIRI:** No.
+
+### Parte 2 · Buenas noches
+
+*Eco está apagado. Lo que hay arriba solo se ve cuando cae un rayo.*
+
+### C8-08 · ¿Cuántos faltan?
+
+*La Jaula. Negro. Un relámpago muestra barrotes gruesos como árboles, y vuelve el negro.*
+
+**ROOK:** Eco, ¿cuántos faltan?
+
+*Nadie contesta.*
+
+**MIRI:** …Tres.
+
+**MIRI:** Faltan tres.
+
+**ROOK:** ¿Tres qué?
+
+**MIRI:** No sé. Lo que sea que él contaba.
+
+### C8-perch · Marcas en una viga
+
+*Una viga alta, gastada en dos lugares. Es la única cosa oscura y seca de toda la Central.*
+
+**ROOK:** Hay marcas de garras. Muchas, una al lado de la otra.
+
+**MIRI:** Aquí se colgaba alguien a dormir.
+
+### C8-09 · Un farol de papel
+
+*Un tramo donde no llega ni la tormenta. Miri enciende un farol de papel del Festival, arrugado de estar en el bolsillo.*
+
+**ROOK:** ¿Lo traías desde Cogsend?
+
+**MIRI:** Desde el Festival. Se me olvidó que lo tenía.
+
+**ROOK:** Le hablo y no está. Lo hago todo el tiempo.
+
+**MIRI:** Yo de chica le hablaba a una lámpara.
+
+**ROOK:** ¿Y te contestaba?
+
+**MIRI:** No. Pero no se iba.
+
+**ROOK:** Miri. ¿Tú vas a estar?
+
+**MIRI:** …
+
+**MIRI:** Hoy sí.
+
+### C8-thunder · Lo que respira
+
+*Un relámpago largo. Hay un ave del tamaño de una casa, con un collar de cobre y cuatro cadenas. Cada vez que respira, truena.*
+
+**MIRI:** Es un animal.
+
+**ROOK:** Es la luz. Toda la luz sale de ahí.
+
+**MIRI:** Rook, tiene miedo.
+
+**ROOK:** Yo también. ¿De qué está hecho el collar?
+
+**MIRI:** De cobre. Cuatro trabas. No se abren a golpes.
+
+**ROOK:** ¿Y con un rayo?
+
+### C8-thunder-half · La mitad
+
+**MIRI:** ¡Dos! ¡Sabe que lo estás ayudando!
+
+**ROOK:** ¡Entonces que deje de bajarme las antenas!
+
+**MIRI:** ¡Dije que sabe! ¡No que esté de acuerdo!
+
+### C8-wake · Once mil
+
+*El collar cae. El Trueno no huye. Baja la cabeza hasta donde Rook tiene a Eco, y lo roza con un ala.*
+
+*Un chispazo. El ojo de Eco se enciende de otro color.*
+
+**ECO:** …Revisado once mil veces. Resultado sin cambios.
+
+**ROOK:** ¿Eco?
+
+**ECO:** …Perdón. Eso no es mío.
+
+**ROOK:** ¿Y de quién es?
+
+**ECO:** No sé. Estaba ahí cuando desperté.
+
+### C8-wake-up · Dos horas y cuarto
+
+*El ojo vuelve a su color de siempre.*
+
+**ECO:** Buenas noches, Rook. ¿Cuánto dormí?
+
+**ROOK:** Mucho.
+
+**MIRI:** Dos horas y cuarto.
+
+**ECO:** ¿Pasó algo interesante?
+
+*El Trueno abre las alas. La nube que llevaba años quieta se mueve por primera vez.*
+
+### C8-lobby · Ni una sombra
+
+*La Corona. Oro, espejos, arañas de luz. Hay lámparas debajo de las mesas.*
+
+**ECO:** Conté cuatrocientas seis lámparas. Todavía no llegué al pasillo.
+
+**ROOK:** ¿Para qué quiere tantas?
+
+**MIRI:** Para mostrar que puede. Conozco a varios así.
+
+**ECO:** También hay una debajo de la cama.
+
+### C8-10 · Números
+
+*La oficina de Kade. Un libro abierto y papeles sueltos. Eco lee el libro. Miri, los papeles.*
+
+**ECO:** El cuarenta por ciento de la luz va a un astillero. El astillero no figura en ningún mapa.
+
+**ROOK:** ¿Un astillero? Si no hay mar.
+
+**ECO:** Tampoco figura quién lo paga. Falta la hoja.
+
+*Miri tiene una hoja en la mano. Conoce la firma. La mira más de lo que se tarda en leer una firma.*
+
+**ROOK:** ¿Qué dice esa?
+
+**MIRI:** …
+
+**MIRI:** Números.
+
+### C8-10-copy · Te alcanzo
+
+*La dobla en cuatro y la guarda. Eco mira el libro. No la vio.*
+
+**MIRI:** Me quedo a copiar esto. Ve tú. Te alcanzo.
+
+### C8-kade · No se vende menos
+
+*El salón del trono. Cuatro arañas de luz. Un pavo real con la cola apagada elige una uva.*
+
+**KADE:** ¿Vienes por la tarifa? No se baja.
+
+**ROOK:** Vengo por la palanca.
+
+**KADE:** Soltaste a mi pájaro. ¿Sabes cuánto cuesta una nube quieta?
+
+**ROOK:** ¿Cuánto cuesta una noche?
+
+**KADE:** ¿Una noche?
+
+**KADE:** Aquí no vendemos eso.
+
+### C8-kade-2 · Ofrezco el doble
+
+*Una araña se apaga. Kade la mira con más preocupación que a Rook.*
+
+**KADE:** ¿Ves esas lámparas? Son mías. Todo lo que brilla es mío.
+
+**KADE:** ¡Prendan las arañas! ¡Pago el doble!
+
+### C8-kade-3 · Apagón
+
+*Afuera, el Trueno se aleja. Con él se va la luz: primero la ciudad, después el palacio, después el salón.*
+
+**KADE:** …No.
+
+**KADE:** No, no, no. ¿Quién está ahí? ¿Quién anda?
+
+**ECO:** Dispara a lo que oye. Le recomiendo no contestarle.
+
+### C8-kade-end · No está a la venta
+
+*Kade está en el piso, con la cola sobre la cabeza.*
+
+**KADE:** ¡Prende algo! ¡Lo que sea! ¡Te lo compro!
+
+**ROOK:** No está a la venta.
+
+**KADE:** ¡Tengo todo! ¡Dime cuánto!
+
+**ROOK:** ¿Desde cuándo le tienes miedo?
+
+**KADE:** …
+
+**KADE:** Desde siempre. Desde antes de tener plata.
+
+### C8-kade-lamp · Te lo presto
+
+*Rook saca el farol de papel de Miri, lo enciende y se lo pone al lado.*
+
+**ROOK:** Te lo presto.
+
+**KADE:** …Cuarenta mil lámparas.
+
+**KADE:** Y esta es la primera que alguien me prende.
+
+**ECO:** ¿Para quién es la luz del astillero?
+
+**KADE:** Para el que se cansó de esperar que vuelva el agua. Va a ir a buscar la de otros.
+
+### C8-12 · La primera noche
+
+*Mediodía. Los focos se apagan de a uno. El cielo, que siempre fue blanco, es azul oscuro. Todo el pueblo está en la calle.*
+
+**DOMINGA:** ¿Qué le pasa al techo?
+
+**ABEL:** No es el techo.
+
+### C8-12-stars · Así nomás
+
+*Abel se saca un par de lentes. Después otro. Después el último.*
+
+**ABEL:** Es de noche.
+
+**CASIMIRO:** ¿Y ahora qué se hace?
+
+**ROOK:** Se duerme.
+
+**CASIMIRO:** ¿Así nomás? ¿Sin pagar?
+
+**ROOK:** Así nomás.
+
+### C8-12-snore · Doscientos siete
+
+*Alguien aplaude. Alguien más. A los diez minutos no queda nadie de pie.*
+
+**ECO:** Doscientos ocho habitantes. Doscientos siete roncan.
+
+**ROOK:** ¿Y el que falta?
+
+*En el sótano del hospital sigue habiendo luz.*
+
+### C8-13 · El turno
+
+*El sótano. Nela echa carbón. Ya casi no levanta la pala.*
+
+**NELA:** Ahora es más fácil. Sin la Central, solo hay que cuidar esto. Todo el tiempo.
+
+**ROOK:** ¿Cuánto dormiste esta semana?
+
+**NELA:** Lo normal. De a dos horas.
+
+*Rook le saca la pala de las manos.*
+
+**ROOK:** La primera guardia es mía.
+
+**NELA:** No sabes cómo se hace.
+
+**MIRI:** Yo sí. Me enseñaste. La segunda es mía.
+
+**PIP:** ¡La tercera!
+
+**NELA:** Tú no llegas a la boca de la caldera.
+
+**PIP:** Me subo a una bolsa de correo.
+
+*La doctora Salas baja con un lápiz. Tacha un nombre de la lista. Lo tacha veintitrés veces.*
+
+**DRA. SALAS:** Queda una hora con tu nombre. La de mañana al mediodía. Antes no te quiero ver.
+
+**NELA:** ¿Y si pasa algo?
+
+**DRA. SALAS:** Va a pasar algo. Y va a haber alguien.
+
+### C8-13-letters · Carta uno
+
+*Nela se sienta en el catre. Es la primera vez que lo usa sin despertador. Pip se sienta al lado y abre un sobre.*
+
+**PIP:** Carta uno. «Hola, Nela. Hoy aprendí la letra N.»
+
+**NELA:** …
+
+**PIP:** Carta dos. «Hola, Nela. La N me sale al revés.»
+
+*A la carta cuatro, Nela ya está dormida. Pip se da cuenta y no para.*
+
+**PIP:** Carta cinco. «Hola, Nela.»
+
+### C8-14 · Las ocho
+
+*La Linterna, dos días después. Barnaby mira el reloj con la vela en la mano. Son las ocho. No pasa nada.*
+
+**BARNABY:** Ocho y uno.
+
+**MIRI:** ¿Qué esperas?
+
+**BARNABY:** Nada. Es la costumbre.
+
+*Barnaby mira la vela. La enciende igual y la pone en la ventana.*
+
+**ROOK:** ¿Y eso?
+
+**BARNABY:** Por si alguien está despierto.
+
+### C8-pin · El séptimo alfiler
+
+*El despacho del Senescal. Sobre la mesa hay un alfiler que nadie clavó y otro que Varro acaba de sacar.*
+
+**VARRO:** La Central está apagada. ¿Y el hospital?
+
+**CONTADOR:** Funciona, Senescal.
+
+**VARRO:** ¿Quién lo sostiene, si se fueron todos los que cobraban?
+
+**CONTADOR:** Se turnan.
+
+**VARRO:** …
+
+**VARRO:** ¿Quién lo ordenó?
+
+**CONTADOR:** Nadie, Senescal. Hay una lista en la pared.
+
+*Varro mira el mapa un rato largo.*
+
+**VARRO:** Una bomba se desarma. Una huelga se compra. Eso, no.
+
+**VARRO:** Que adelanten el barco.
+
+Voces de Mediodía
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C8-casimiro-1 · Una siesta
+
+*Casimiro, koala, sentado en la calle principal.*
+
+**CASIMIRO:** Los koalas dormimos veinte horas por día. Yo llevo tres años en cero.
+
+**ROOK:** ¿Probaste con cerrar los ojos?
+
+**CASIMIRO:** La luz pasa igual. Ya se aprendió mis párpados.
+
+**CASIMIRO:** Si consiguieras tres cortinas gruesas, me armo un cuarto oscuro. Aunque sea por una hora.
+
+### C8-casimiro-2 · Contando ovejas
+
+**CASIMIRO:** Conté ovejas. Voy por la noventa y un mil. Ya me sé los nombres.
+
+### C8-casimiro-3 · Una hora
+
+*Con las tres cortinas. Casimiro se mete entre las telas. Se oye un ronquido. Pasa una hora.*
+
+**ROOK:** ¿Casimiro?
+
+**CASIMIRO:** ¡¿Qué?!
+
+**ROOK:** Pasó la hora.
+
+**CASIMIRO:** ¿Y me despiertas para decírmelo?
+
+**CASIMIRO:** …Soñé que era de noche. Era preciosa. No pasaba nada.
+
+### C8-casimiro-4 · Turnos de cortina
+
+**CASIMIRO:** Alquilo el cuarto oscuro. Diez minutos por persona. Hay fila hasta la esquina y nadie se queja.
+
+### C8-casimiro-5 · Zzz
+
+*De noche. Casimiro duerme sentado, con una sonrisa enorme.*
+
+**CASIMIRO:** Zzz.
+
+### C8-dominga-1 · La cuenta de la luz
+
+*Dominga, iguana, toma sol en una silla de playa.*
+
+**DOMINGA:** A mí no me mires así. Soy la única en este pueblo que descansa. Media tarde y me duermo como una reina.
+
+**ROOK:** ¿Media tarde? ¿Cómo sabes cuándo es?
+
+**DOMINGA:** Cuando me duermo.
+
+**DOMINGA:** Lo que no soporto son los Medidores. Se te prenden y te cobran por estar parada. Si bajas ocho, te lo agradezco yo y el barrio entero.
+
+### C8-dominga-2 · Sacúdete
+
+**DOMINGA:** Si se te prende uno, corre de golpe. Se marean.
+
+### C8-dominga-3 · Pagado
+
+*Con ocho Medidores menos.*
+
+**DOMINGA:** Hoy pasé la tarde entera sin que me cobraran nada. ¿Sabes qué hice?
+
+**ROOK:** ¿Qué?
+
+**DOMINGA:** Nada. ¡Nada! ¡Y gratis!
+
+### C8-dominga-4 · Sol del bueno
+
+**DOMINGA:** Dicen que quieren traer la noche. Yo no me opongo. Alguna vez tuve frío y sobreviví.
+
+### C8-dominga-5 · Me pongo un poncho
+
+*De noche. Dominga, con un poncho hasta las orejas que no tiene.*
+
+**DOMINGA:** Tengo frío. Tengo sueño. No veo nada.
+
+**DOMINGA:** Hacía años que no veía a mi vecino contento. Me aguanto.
+
+### C8-abel-1 · Tres pares de lentes
+
+*Abel, murciélago, con tres pares de lentes puestos uno sobre otro.*
+
+**ABEL:** Vine por el trabajo. El aviso decía «excelente iluminación».
+
+**ROOK:** ¿No te avisaron?
+
+**ABEL:** Me avisaron. Pensé que era una virtud.
+
+**ABEL:** Hace años que no me cuelgo a dormir. Alguna vez hubo un lugar oscuro arriba, en la Jaula. Una viga. Quisiera saber si sigue ahí.
+
+### C8-abel-2 · Al revés
+
+**ABEL:** Duermo acostado, como todo el mundo. Es horrible. Se me va la sangre a los pies.
+
+### C8-abel-3 · La viga
+
+*Rook le cuenta de las marcas.*
+
+**ROOK:** La viga sigue. Está llena de marcas, una al lado de la otra.
+
+**ABEL:** ¿Muchas?
+
+**ROOK:** Treinta, cuarenta.
+
+**ABEL:** Éramos cuarenta y dos.
+
+**ABEL:** Pensé que yo era el único que extrañaba.
+
+### C8-abel-4 · Una carta para cada uno
+
+**ABEL:** Le pedí a la cartera que les escriba a todos. Me preguntó la dirección. Le dije: «algún lugar con luz».
+
+### C8-abel-5 · Cabeza abajo
+
+*De noche. Abel mira hacia arriba, sin lentes.*
+
+**ABEL:** No me duelen los ojos.
+
+**ABEL:** Esta noche duermo en la viga. Me guardé un lugar al lado, por si llega alguien.
+
+### C8-salas-1 · Las doce
+
+*La doctora Salas, en el hospital, sin sentarse.*
+
+**DRA. SALAS:** El reloj de la plaza se quedó sin agujas buenas. Marca las doce, siempre. ¿Sabe lo que es dar un remedio cada ocho horas con un reloj así?
+
+**ROOK:** ¿Y cómo hace?
+
+**DRA. SALAS:** Cuento.
+
+**DRA. SALAS:** Las agujas viejas se las llevaron a la Central, de repuesto. Si encuentra las dos, dejo de contar.
+
+### C8-salas-2 · Once mil doscientos
+
+**DRA. SALAS:** …once mil doscientos cuatro, once mil doscientos cinco. Hable, lo escucho igual.
+
+### C8-salas-3 · Las cuatro y veinte
+
+*Con las dos agujas.*
+
+**DRA. SALAS:** Las cuatro y veinte.
+
+**ROOK:** ¿Está bien?
+
+**DRA. SALAS:** No tengo idea. Pero es la primera vez en años que no son las doce.
+
+### C8-salas-4 · Tictac
+
+**DRA. SALAS:** Los de la sala tres dicen que el tictac no los deja dormir. Es la mejor queja que recibí en mi vida.
+
+### C8-salas-5 · Cama cuarenta y dos
+
+*De noche.*
+
+**DRA. SALAS:** Tengo cuarenta y una camas ocupadas y una para mí. Hoy la estreno.
+
+### C8-nela-1 · De a dos horas
+
+*Nela, en el sótano, con la pala.*
+
+**NELA:** Dos horas alcanzan, si no sueñas.
+
+### C8-nela-2 · La Subestación
+
+**NELA:** La Subestación está saliendo por el patio. Si el tablero se pone rojo, soy yo gritando.
+
+### C8-nela-3 · Falta lo de arriba
+
+**NELA:** ¡La sentí! La línea dos quedó sola. Ahora faltan las bobinas. Ahí manda Volta. No la hagas enojar: ya viene enojada.
+
+### C8-nela-4 · Lo cuido
+
+**NELA:** Tu amigo da luz pareja. Más que mi caldera.
+
+**NELA:** Lo miro cada cinco minutos. Por eso no te preocupes.
+
+### C8-nela-5 · Ya arrancó
+
+**NELA:** Ya levantó presión. Puedes contarle que lo hizo bien.
+
+### C8-pip-1 · Cartas al viento
+
+*Pip, sentada sobre las bolsas de correo, mirando a su hermana.*
+
+**PIP:** Trabaja tanto que no la quiero interrumpir. Mientras tanto ordeno las cartas.
+
+**PIP:** Me faltan seis. Las que se volaron. Si las ves, están escritas con letra cada vez mejor.
+
+### C8-pip-2 · Ciento seis
+
+**PIP:** Tengo ciento seis. No le puedo leer ciento seis. Se va a dar cuenta.
+
+### C8-pip-3 · Ciento doce
+
+*Con las seis cartas.*
+
+**PIP:** ¡La cuarenta! ¡La sesenta y uno! ¿Las leíste?
+
+**ROOK:** Una venía abierta.
+
+**PIP:** ¿Cuál?
+
+**ROOK:** La que dice «hoy no me pasó nada, te escribo igual».
+
+**PIP:** …Esa es la mejor.
+
+### C8-pip-4 · En orden
+
+**PIP:** Están en orden. Ahora falta que tenga un rato.
+
+### C8-stray · Carta suelta
+
+*Un sobre pegado a una chapa por el viento. «Para Nela».*
+
+**ROOK:** Otra de Pip.
+
+### C8-miri-1 · Aprendiendo a palear
+
+*Miri, con hollín hasta el codo.*
+
+**MIRI:** Llevo diez paladas y ya me duele todo. Ella hace cuatrocientas por día.
+
+**MIRI:** Tú ve. Y si ves algo que brille demasiado, no lo toques.
+
+### C8-turn-1 · Veinticuatro horas
+
+*Nela, al día siguiente, recién levantada. Durmió catorce horas.*
+
+**NELA:** Hice la cuenta. Son veinticuatro horas y somos cinco. Falta gente.
+
+**ROOK:** ¿Cuánta?
+
+**NELA:** Una hora por semana, cada uno. No hace falta que sepan. Yo les enseño.
+
+**ROOK:** Conozco a algunos.
+
+### C8-turn-2 · Una hora
+
+**NELA:** A la gente le cuesta pedir una hora. Es más fácil si la pide otro.
+
+### C8-turn-barnaby · La de las ocho
+
+*Barnaby, en la Linterna.*
+
+**ROOK:** Falta gente para cuidar la caldera del hospital. Una hora por semana.
+
+**BARNABY:** La de las ocho.
+
+**ROOK:** ¿Seguro?
+
+**BARNABY:** A esa hora ya estoy despierto. Me acostumbraron.
+
+### C8-turn-rufina · Después de la siembra
+
+*Rufina, en el Claro.*
+
+**ROOK:** Falta gente para cuidar una caldera. Una hora por semana.
+
+**RUFINA:** ¿Se puede ir con pollos?
+
+**ROOK:** …Creo que sí.
+
+**RUFINA:** Entonces somos nueve.
+
+### C8-turn-bruno · Eso es un pozo
+
+*Bruno, en el Yermo.*
+
+**ROOK:** Falta gente para cuidar una caldera. Hay que palear.
+
+**BRUNO:** ¿Palear para abajo?
+
+**ROOK:** Para adentro.
+
+**BRUNO:** Es raro. Me anoto.
+
+### C8-turn-candida · Turno de noche
+
+*Cándida, en Candil.*
+
+**ROOK:** Falta gente para cuidar una caldera. De noche.
+
+**CÁNDIDA:** Cuarenta años prendiendo faroles. ¿Tú crees que sé dormir de noche?
+
+**CÁNDIDA:** Ponme en la peor hora. La de las cuatro.
+
+### C8-turn-remedios · Ya tengo la cofia
+
+*Remedios, en Promedio.*
+
+**ROOK:** Falta gente en un hospital. Una hora por semana.
+
+**REMEDIOS:** ¿Tienen nombre los pacientes?
+
+**ROOK:** Todos.
+
+**REMEDIOS:** Dígales que voy.
+
+### C8-turn-3 · La lista
+
+*La lista de la pared no tiene dos nombres iguales seguidos. Nela la mira de lejos.*
+
+**NELA:** Veinticuatro horas. Once nombres.
+
+**ROOK:** ¿Y la tuya?
+
+**NELA:** Los martes al mediodía.
+
+**NELA:** ¿Qué se hace con todo lo que sobra?
+
+**PIP:** ¡Carta cuarenta y uno!
+
+### C8-turn-4 · Martes
+
+**NELA:** Hoy es jueves. No tengo nada que hacer hasta el martes. Me da un poco de miedo. Me gusta.
+
+### C8-lia-1 · Estrellas
+
+*Lía, en la Linterna.*
+
+**LÍA:** Si de noche se apaga todo, ¿qué queda prendido?
+
+**ROOK:** Nada, creo.
+
+**LÍA:** ¿Y si queda algo y no se ve porque hay humo?
+
+### C8-barnaby-1 · La luz de otro
+
+*Barnaby, antes de salir.*
+
+**BARNABY:** Trescientas doce noches enojado con un fusible.
+
+**BARNABY:** Si resulta que es una persona, dile que no hay apuro.
+
+### C8-barnaby-2 · No hay apuro
+
+**BARNABY:** Así que era una hermana. Le hubiera prestado tres horas.
+
+### C8-relic · Reliquias
+
+**VOZ GRABADA:** El cuaderno de un operario del distrito doce: «Hoy tocó a nosotros. Jugamos a las cartas a oscuras. Ganó mi hija, que hacía trampa».
+
+**VOZ GRABADA:** Una vela sin usar, con una etiqueta: «Para cuando nos toque».
+
+**VOZ GRABADA:** Una lamparita de noche con forma de luna. Es lo único de Kade que no tiene grabado su nombre.
+
+---
+
+## Capítulo 9. Astillero Coraza
+
+*Borrador. El último complejo: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
 
 **C3-8A · Remache, mapache**
 

@@ -104,7 +104,7 @@ export const CROWN_ROOMS: RoomDef[] = [
     props: [...row('goldcolumn', 30, 10, 54, 80, 112), ...row('wallmirror', 28, 48.6, 75), ...row('chandelier/1', 6, 10, 32, 57, 78, 96), ...row('door', 14, 120)],
     enemies: [['shifter', 54, 30], ['toll', 62, 18], ['shifter', 78, 30], ['jumper', 112, 30]],
     pickups: [{ kind: 'gear', id: 'gear.crown', x: 48.5, y: 14 }],
-    hints: [{ x: 57, range: 4, text: 'hint.circuit', until: 'crown.circuit' }, { x: 100.5, range: 2, text: 'hint.bridge', until: 'crown.bridge' }],
+    hints: [{ x: 57, range: 4, text: 'hint.circuit', until: 'crown.circuit', needs: 'can.storm' }, { x: 100.5, range: 2, text: 'hint.bridge', until: 'crown.bridge', needs: 'can.arc' }],
     exits: [{ rect: [0, 26, 1, 4], to: 'co_lobby', spawn: 'right' }, { rect: [125, 26, 1, 4], to: 'co_office', spawn: 'left' }, { rect: [119, 11, 2, 3], to: 'co_attic', spawn: 'door', door: true, needs: 'can.arc' }],
     spawns: { left: [3, 30], right: [122.5, 30], attic: [120, 14] },
   },

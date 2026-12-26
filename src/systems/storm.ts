@@ -94,6 +94,7 @@ export class Storm {
   flash(): void {
     const { gloom, tweens } = this.game;
     if (!gloom) return;
+    this.game.ailments.glimpse();
     tweens.killTweensOf(gloom);
     gloom.level = BOLT.dimLevel;
     tweens.add({ targets: gloom, level: 1, delay: BOLT.flashMs * 0.35, duration: BOLT.flashMs, ease: 'Sine.in' });

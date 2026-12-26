@@ -45,9 +45,11 @@ export class Pulse {
     return left < PULSE.warnMs;
   }
 
-  /** Si algo que solo existe con luz, o solo sin ella, está ahora. */
-  has(when: Phaselike): boolean {
-    return this.on === (when === 'lit');
+  /** Si algo que solo existe con luz, o solo sin ella, está ahora. Lo que sostiene a Rook aguanta `lateMs` más: así se salta de uno a otro. */
+  has(when: Phaselike, lateMs = 0): boolean {
+    if (this.on === (when === 'lit')) return true;
+    if (this.held !== undefined) return false;
+    return (this.on ? this.at : this.at - this.ms * this.share) < lateMs;
   }
 
   hold(on: boolean | undefined): void {

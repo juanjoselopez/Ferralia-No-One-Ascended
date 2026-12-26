@@ -3,7 +3,7 @@ export const noonday = {
   es: {
     'C8-casimiro-1.1': 'Los koalas dormimos veinte horas por día. Yo llevo tres años en cero.',
     'C8-casimiro-1.2': '¿Probaste con cerrar los ojos?',
-    'C8-casimiro-1.3': 'La luz pasa igual. Se me aprendió los párpados.',
+    'C8-casimiro-1.3': 'La luz pasa igual. Ya se aprendió mis párpados.',
     'C8-casimiro-1.4': 'Si consiguieras tres cortinas gruesas, me armo un cuarto oscuro. Aunque sea por una hora.',
     'C8-casimiro-2.1': 'Conté ovejas. Voy por la noventa y un mil. Ya me sé los nombres.',
     'C8-casimiro-3.1': '¿Casimiro?',
@@ -94,7 +94,7 @@ export const noonday = {
     'C8-turn-3.3': 'Los martes al mediodía.',
     'C8-turn-3.4': '¿Qué se hace con todo lo que sobra?',
     'C8-turn-3.5': '¡Carta cuarenta y uno!',
-    'C8-turn-4.1': 'Hoy es jueves. No tengo nada que hacer hasta el martes. Me da un poco de miedo. Está bueno.',
+    'C8-turn-4.1': 'Hoy es jueves. No tengo nada que hacer hasta el martes. Me da un poco de miedo. Me gusta.',
     'C8-lia-1.1': 'Si de noche se apaga todo, ¿qué queda prendido?',
     'C8-lia-1.2': 'Nada, creo.',
     'C8-lia-1.3': '¿Y si queda algo y no se ve porque hay humo?',

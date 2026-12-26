@@ -349,6 +349,37 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 7. Mira cómo amanece Promedio | Promedio | Ver la escena |
 | 8. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
 
+### Dos horas
+
+*Capítulo 8, parte 1.* Cogsend se queda sin luz todas las noches, dos horas, a las ocho en punto. Alguien baja una palanca.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 7 |
+| 1. Vuelve a la Linterna | La Linterna | Ver la escena |
+| 2. Sube a la cabina, en los Tejados de Cogsend | Tejados | Subir; deja a Rook en Última parada |
+| 3. Cruza el Tendido | Mediodía | Llegar al pueblo por los cables |
+| 4. Busca el hospital | Hospital de Mediodía | Ver la escena |
+| 5. Baja a ver quién cuida la línea dos | La línea dos | Ver la escena. Miri se queda paleando y Rook sigue solo |
+| 6. Llega al tablero de la Subestación | Los cuarenta | Usar el Recuerdo en los tres registros |
+| 7. Detén a la máquina de los cortes | Sala de cortes | **Subjefe:** Disyuntor 40 |
+| 8. Encuentra a quien maneja las Bobinas | Bobina cuarenta y ocho | **Subjefa:** Volta. Da el **Impulso de fase** |
+
+### Buenas noches
+
+*Capítulo 8, parte 2.* Eco le prestó su carga al hospital. La Jaula se cruza sin él.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Bobina cuarenta y ocho | Vencer a Volta |
+| 1. Sube a la Jaula por la reja de los patios | Patios de atrás, La Jaula | Cruzar la reja con el Impulso de fase |
+| 2. Averigua qué respira ahí arriba | El Trueno | **Subjefe:** el Trueno. Devuelve a Eco, con el **Chip de Tormenta** |
+| 3. Entra a la Corona | Las cuentas | Ver la escena |
+| 4. Encuentra la palanca | El salón encendido | **Jefe:** Ferro Kade. Da la **Cadena de arco** |
+| 5. Mira cómo está Mediodía | Mediodía | Ver la escena |
+| 6. Baja al sótano del hospital | La línea dos | Ver la escena |
+| 7. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
+
 ### Cintas azules
 
 *Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
@@ -851,13 +882,77 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | 1. Reúne los acuses de recibo en la estación | Sala de embarque, Mostrador, La fila, Quinta fila | Recogerlos |
 | 2. Muéstraselos a Lucanne | La palanca | Hablar con ella |
 
+### Cartas al viento
+
+*Capítulo 8.* De las ciento doce cartas de Pip, seis se volaron en el viaje.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La línea dos | Hablar con Pip |
+| 1. Encuentra las seis cartas que se volaron | De torre en torre, Torre nueve, Patios de atrás, Contratiempo, Cabeza abajo, Donde no llueve | Recogerlas |
+| 2. Devuélveselas a Pip | La línea dos | Hablar con Pip |
+
+### Una siesta
+
+*Capítulo 8.* Casimiro no duerme hace tres años. Para un koala es una tragedia.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Mediodía | Hablar con Casimiro |
+| 1. Consigue tres cortinas gruesas | Patios de atrás, Alcanza para dos, Mismo signo | Recogerlas |
+| 2. Llévaselas a Casimiro | Mediodía | Hablar con él |
+
+### La cuenta de la luz
+
+*Capítulo 8.* A Dominga le encanta el sol, pero no los que lo cobran.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Mediodía | Hablar con Dominga |
+| 1. Vence a ocho Medidores | Patios de atrás, Subestación, la Corona | Vencer ocho. Un Impulso se los saca de encima |
+| 2. Avísale a Dominga | Mediodía | Hablar con ella |
+
+### Tres pares de lentes
+
+*Capítulo 8.* Abel es un murciélago que se mudó por trabajo a un pueblo sin noche. Quiere volver a colgarse de algo.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Mediodía | Hablar con Abel |
+| 1. Busca una viga con marcas en la Jaula | La Jaula | Examinarla |
+| 2. Cuéntale a Abel | Mediodía | Hablar con él |
+
+### Las doce
+
+*Capítulo 8.* El reloj del hospital no tiene agujas. La doctora Salas da los remedios contando en voz alta.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Hospital de Mediodía | Hablar con la doctora Salas |
+| 1. Encuentra las dos agujas del reloj | Pozo de tableros, La bobina mayor | Recogerlas |
+| 2. Llévaselas a la doctora Salas | Hospital de Mediodía | Hablar con ella |
+
+### El turno
+
+*Capítulo 8, después del cierre.* La caldera se cuida a mano. Con una hora de cada quien, alcanza. Es la misión que recorre el mundo: visita gente de cinco capítulos.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La línea dos | Hablar con Nela, después de la primera noche |
+| 1. Pídele una hora a Barnaby | La Linterna | Hablar con él |
+| 2. Pídele una hora a Rufina, en el Claro | El Claro | Hablar con ella |
+| 3. Pídele una hora a Bruno, en el Yermo | El Parador | Hablar con él |
+| 4. Pídele una hora a Cándida, en Candil | Candil | Hablar con ella |
+| 5. Pídele una hora a Remedios, en Promedio | Promedio | Hablar con ella |
+| 6. Vuelve con Nela | La línea dos | Hablar con ella |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 8 y 9. Dos complejos | Una por complejo: supervisor, sabotaje y gerente | Lo que falta de la respuesta a Brakk; llegar hasta Nela; qué hizo Varro con las cartas |
+| 9. Astillero Coraza | Supervisor, sabotaje y gerente; la confesión de Miri | Lo que falta de la respuesta a Brakk; qué hizo Varro con las cartas |
 | 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |

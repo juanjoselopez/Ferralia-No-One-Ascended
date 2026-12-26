@@ -400,6 +400,8 @@ export interface HintDef {
   text: TextKey;
   /** Deja de mostrarse tras este suceso. */
   until?: string;
+  /** Solo se muestra a quien ya tiene lo que el consejo pide, como `can.arc`. */
+  needs?: string;
 }
 
 export interface RoomDef {

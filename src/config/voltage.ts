@@ -1,7 +1,7 @@
 /** Números de la Central Jaula de Tormentas: el pulso, los rayos, los cables, los imanes y lo que Rook aprende ahí. */
 
-/** Ritmo de la corriente si la sala no dice otro: cuánto dura el ciclo, qué parte está encendida y cuánto antes avisa. */
-export const PULSE = { ms: 3400, on: 0.56, warnMs: 480 } as const;
+/** Ritmo de la corriente si la sala no dice otro: cuánto dura el ciclo, qué parte está encendida, cuánto antes avisa y cuánto más sostiene un peldaño. */
+export const PULSE = { ms: 3400, on: 0.56, warnMs: 480, lateMs: 260 } as const;
 /** Arco eléctrico entre dos bornes: medio ancho que quema y cuánto empuja. */
 export const ARC_LINE = { halfPx: 7, push: 150, lift: -130 } as const;
 

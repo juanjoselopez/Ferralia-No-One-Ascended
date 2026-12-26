@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { ARC_LINE, FEED } from '../config/voltage';
+import { ARC_LINE, FEED, PULSE } from '../config/voltage';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
@@ -36,7 +36,7 @@ function addStep(game: GameScene, [x, y, w, when]: StepDef): void {
   const glow = game.gloom && { x: (x + w / 2) * TILE, y: y * TILE, r: 46, on: true, strength: 0.6 };
   if (glow) game.gloom?.lights.push(glow);
   listen(game, 'update', () => {
-    const here = pulse.has(when);
+    const here = pulse.has(when, PULSE.lateMs);
     // Antes de irse o de volver, parpadea.
     const blink = pulse.wavering && Math.floor(game.time.now / 60) % 2 === 0;
     for (const piece of pieces) {

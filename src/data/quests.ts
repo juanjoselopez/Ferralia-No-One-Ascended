@@ -506,10 +506,10 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 45, gauntlet: 35 } },
   },
   {
-    id: 'clock', kind: 'side', name: 'quest.clock', start: 'C8-salas-1',
+    id: 'hands', kind: 'side', name: 'quest.hands', start: 'C8-salas-1',
     steps: [
-      { done: 'count.hand.2', text: 'quest.clock.1', room: 'su_shaft' },
-      { done: 'C8-salas-3', text: 'quest.clock.2', room: 'mi_ward' },
+      { done: 'count.hand.2', text: 'quest.hands.1', room: 'su_shaft' },
+      { done: 'C8-salas-3', text: 'quest.hands.2', room: 'mi_ward' },
     ],
     reward: { xp: { wrench: 45, gauntlet: 45 } },
   },
