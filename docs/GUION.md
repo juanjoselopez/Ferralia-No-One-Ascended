@@ -10825,21 +10825,175 @@ Voces de la Grada
 
 ## Capítulo 10. La cuenta
 
-### C10-01 · Emboscada
+*Nada faltaba: alguien lo guardaba. Un barco por dentro, cuarenta y una personas y una compuerta.*
 
-*Camino al pueblo. Marcas de tiza en cada poste. Los faroles se apagan de a uno.*
+### Parte 1 · Lo que queda
 
-**TASADOR:** Uno de agua. Uno de grano. Uno de aire.
+*La misma noche de la fiesta. Nada faltaba en los pueblos: alguien lo guardaba.*
 
-**AUDITOR:** Y un cabo suelto.
+### C10-01 · Hoy
 
-*Pelea imposible de ganar. Rook cae de rodillas.*
+*La Linterna, ya tarde. Lía tiene puesto el abrigo y un farol en la mano. No se durmió.*
 
-### C10-02 · Varro
+**LÍA:** Tengo que contarlo en mi calle.
 
-*Un barco en alta mar. Rook lleva cadenas. Detrás de la pared, una voz muy baja dice nombres.*
+**BARNABY:** Mañana, Lía. Es tarde.
 
-**VOZ:** …Benita Soler. Hilario…
+**LÍA:** Mañana puede que se tape.
+
+*Barnaby abre la boca. No encuentra con qué contestarle.*
+
+**MIRI:** Son cuatro lomas. La llevamos y volvemos.
+
+**ECO:** Aprovecho para saludar a los postes. Hay uno que tiene la bisagra floja.
+
+### C10-01-nothing · Nada
+
+*Barnaby se levanta. Se queda parado un momento. Se vuelve a sentar.*
+
+**ROOK:** ¿Qué?
+
+**BARNABY:** …Nada. Abríguense.
+
+### C10-ready · ¿Vamos?
+
+**LÍA:** ¿Vamos?
+
+> *«Vamos.»*
+>
+> **LÍA:** ¡Yo llevo el farol!
+
+> *«Todavía no.»*
+>
+> **LÍA:** Bueno. Pero la estrella no espera.
+
+### C10-02 · El camino de los postes
+
+*Una escotilla entre el pasto. Noche despejada, neblina a la altura de las rodillas. Un farol en cada poste, hasta donde se ve.*
+
+**LÍA:** Son veintidós postes. Uno por cada quien vuelve tarde.
+
+**ROOK:** ¿Y quién los enciende?
+
+**LÍA:** El primero que pasa. Es la regla.
+
+### C10-02-star · Todavía está
+
+**LÍA:** Todavía está. Miren. Encima del molino.
+
+**MIRI:** Cuando yo era niña, mi madre me decía que las estrellas eran agujeros en una tela.
+
+**LÍA:** ¿Y qué hay del otro lado?
+
+**MIRI:** Nunca me lo dijo. Creo que quería que preguntara.
+
+### C10-02-mark · Una raya
+
+*Un poste con el número seis. Abajo, una raya de tiza.*
+
+**LÍA:** Alguien rayó el seis.
+
+*Rook pasa el dedo. La tiza está fresca.*
+
+**ECO:** Empieza arriba y afloja al final. Como las tres que copiamos en el Astillero.
+
+### C10-02-dark · Atrás
+
+*El poste nueve tiene dos rayas. El diez, tres. Lía mira hacia atrás.*
+
+**LÍA:** Ese lo encendí yo.
+
+*Los faroles que quedaron atrás se apagan. De a uno. Sin apuro.*
+
+**MIRI:** Rook.
+
+**ROOK:** Ya vi.
+
+### C10-03 · Lo que tarden
+
+*El puente. Rook se detiene en la primera tabla.*
+
+**ROOK:** Llévatela. No paren hasta la campana.
+
+**MIRI:** ¿Cuánto necesitas?
+
+**ROOK:** Lo que tarden en llegar.
+
+**MIRI:** Después de este puente no se te va a oír.
+
+**ROOK:** Entonces toquen fuerte.
+
+*Miri le da la mano a Lía. No suelta a Rook todavía.*
+
+> *««Corre. Te alcanzo.»»* — vínculo +2
+>
+> **MIRI:** Más te vale. No sé cocinar para una sola persona.
+
+> *««Déjame un plato servido.»»* — vínculo +5
+>
+> **MIRI:** …Lo dejo. Y no lo toca nadie.
+
+### C10-03-lia · El farol
+
+*Lía deja su farol en el suelo, encendido, al lado de Rook.*
+
+**LÍA:** Para que no estés a oscuras. Me lo devuelves.
+
+### C10-04 · Uno de agua
+
+*El último tramo. Cinco faroles. Del otro lado de la neblina hay cuatro máscaras, y ninguna corre.*
+
+**AGUA:** Uno de agua.
+
+**GRANO:** Uno de grano.
+
+**AIRE:** Uno de aire.
+
+**AUDITOR:** Y dos personas.
+
+*Mira detrás de Rook. No hay nadie más.*
+
+**AUDITOR:** Falta una.
+
+**ROOK:** Falta. Sí.
+
+### C10-04-first · Embargado
+
+**AUDITOR:** Una llave de chatarra. Usada.
+
+### C10-04-second · Embargado
+
+**AUDITOR:** Un par de botas. Un par de guantes.
+
+### C10-04-third · Embargado
+
+**AUDITOR:** Un dron. Antiguo.
+
+**ECO:** Perdón, prefiero que no me…
+
+### C10-04-fourth · Embargado
+
+**AUDITOR:** Herramientas varias.
+
+### C10-04-bell · La campana
+
+*El último farol se apaga. Rook está de rodillas. Lejos, en el pueblo, suena una campana. Suena fuerte. No para.*
+
+**ROOK:** …Llegaron.
+
+*Es la primera vez que el Auditor levanta la vista de lo que escribe.*
+
+**AUDITOR:** Se ríe.
+
+**AUDITOR:** Anótenlo.
+
+### C10-05 · A cuenta
+
+*Madera mojada. Un crujido que va y viene: un barco. Rook tiene una cadena en cada muñeca, y las dos terminan en la pared.*
+
+*Del otro lado de las tablas, una voz muy baja dice nombres.*
+
+**INÉS:** …Delia Ruano. Nicanor Vega. Benita Soler. Hilario…
 
 *La voz se detiene. No le sale el que sigue.*
 
@@ -10847,41 +11001,1231 @@ Voces de la Grada
 
 *Silencio.*
 
-**VOZ:** …Hilario Cruz.
+**INÉS:** …Hilario Cruz.
 
-*La puerta se abre. Una figura enmascarada juega con una tiza.*
+**INÉS:** Tú no estabas en la lista.
 
-**ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez… y lo haces tú, gratis.
+**ROOK:** Me anotaron anoche.
+
+**INÉS:** ¿Llegaron? Las que iban contigo.
+
+**ROOK:** Sonó la campana.
+
+*Se oye que apoya la cabeza contra la madera.*
+
+**INÉS:** Entonces hoy la cuenta les salió mal.
+
+### C10-05-eco · Nada
+
+**ROOK:** ¿Eco?
+
+*Nadie contesta.*
+
+**INÉS:** Tus cosas están arriba, en el Depósito. Todo lo que se llevan va al Depósito.
+
+**ROOK:** No es una cosa.
+
+**INÉS:** Ya lo sé. Ellos no.
+
+### C10-06 · La máscara sin rayas
+
+*Pasos. El Contador entra primero, con una bandeja, y no mira a nadie. Detrás viene alguien con una máscara de hueso. Es la única que no tiene una sola raya.*
+
+**ENMASCARADO:** No te levantes.
+
+**ROOK:** No puedo.
+
+**ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez, y lo haces tú. Gratis.
 
 **ROOK:** El agua volvió.
 
-**ENMASCARADO:** En dos ríos. En los demás solo ven fábricas ardiendo, y buscan a quién culpar.
+**ENMASCARADO:** En dos ríos. En los demás solo ven fábricas apagadas, y buscan a quién culpar.
 
 **ENMASCARADO:** El miedo hace la cuenta por nosotros. Yo solo la cobro.
 
 **ROOK:** Se van a matar por lo que queda.
 
-**ENMASCARADO:** No todos. Alguien siempre queda para vender lo último.
+**ENMASCARADO:** No todos. Siempre queda alguien para comprar lo último.
 
-*Hace una marca de tiza en el pecho de Rook.*
+### C10-06-turns · ¿Quién lo ordenó?
+
+*Se agacha. No pregunta por la Linterna. Pregunta otra cosa, y se nota que hace días que la tiene atravesada.*
+
+**ENMASCARADO:** El hospital de Mediodía. Los que cobraban se fueron, y sigue encendido.
+
+**ENMASCARADO:** ¿Quién ordenó los turnos?
+
+> *««Nadie.»»*
+>
+> **ROOK:** Había una lista en la pared. La gente se anotó.
+
+> *««¿Por qué te importa?»»*
+>
+> **ROOK:** Había una lista en la pared. Se anotó quien quiso. Si te molesta, es por algo.
+
+*Se queda mirando a Rook. Los ojos, detrás del hueso, son amarillos.*
+
+**ENMASCARADO:** Eso no puede sostenerse.
+
+**ROOK:** Lleva once días.
+
+### C10-06-mark · Pendiente
+
+*Saca una tiza nueva. Traza una sola raya en el pecho de Rook.*
+
+**ENMASCARADO:** Pendiente.
+
+**ENMASCARADO:** El guantelete no sale. Lo probaron tres personas. Le hicieron una marca para que no moleste.
+
+**ENMASCARADO:** Mañana llegamos a donde cierro las cuentas.
+
+*Se van. El Contador deja la bandeja del otro lado de la reja. Le queda un poco lejos a cualquiera. La empuja con el pie hasta que ya no.*
+
+### C10-07 · La cadena
+
+**INÉS:** ¿Ya se fueron?
+
+**ROOK:** Sí.
+
+**INÉS:** Las cadenas son nuevas. Las paredes, no.
+
+### C10-07-pull · De un tirón
+
+*Rook tira. La madera podrida cede de golpe. La cadena sale de la pared. De las muñecas, no.*
+
+**INÉS:** Eso. Úsala.
+
+### C10-07-door · Quien pregunta
+
+*La puerta de Inés, en el pasillo. Tiene una cerradura de tres vueltas.*
+
+**ROOK:** Voy a abrir.
+
+**INÉS:** No se abre. La llave la tiene quien pregunta.
+
+**INÉS:** Escúchame. Arriba, en el Entrepuente, hay cuarenta y una personas. Las tienen a cuenta, hasta que alguien pague lo que deben.
+
+**INÉS:** Hay dos botes. Los cierran con tres sellos: agua, grano y aire.
+
+**ROOK:** ¿Y tú?
+
+**INÉS:** Sácalas a ellas y vuelve por mí. En ese orden.
+
+**ROOK:** No me gusta ese orden.
+
+**INÉS:** A mí tampoco. Por eso te lo digo a ti.
+
+### C10-wash · La tiza se va
+
+*El agua negra le llega al pecho. La marca del guantelete se deshace y se va flotando.*
+
+**ROOK:** …Claro. Es tiza.
+
+### C10-shelf-1 · Estante uno
+
+*Un estante con números. En el de abajo, unas botas conocidas. En la etiqueta dice: «Sin valor».*
+
+**ROOK:** Tienen valor.
+
+### C10-tank · Toda el agua
+
+*Un tanque del tamaño de una plaza. Agua limpia hasta el borde. En el medio, quieta sobre la superficie, una máscara.*
+
+**AGUA:** No se toca el agua.
+
+**ROOK:** Abajo hay gente tomando agua de sentina.
+
+**AGUA:** No se toca. Yo cuido que no se toque.
+
+**ROOK:** ¿Cuidas que no la tome nadie?
+
+*La máscara se hunde despacio.*
+
+### C10-tank-half · Hasta el fondo
+
+**AGUA:** Si no la cuido, se acaba. Siempre se acaba.
+
+### C10-tank-end · El primer sello
+
+*La máscara queda flotando boca arriba. La espalda del caimán sube y baja.*
+
+**AGUA:** Se va a gastar.
+
+**ROOK:** Es agua. Para eso está.
+
+*Rook toma el sello de cera que lleva atado al cuello. Se oye que en la sentina empieza a caer agua limpia.*
+
+### C10-tank-name · Simón
+
+*Rook saca el balde rojo. Tiene un nombre pintado, con letra de niño.*
+
+**ROOK:** Simón Arce. Seis años. Pozo Hondo.
+
+### C10-tank-bare · Sin máscara
+
+*El caimán no se mueve. Levanta una mano despacio y se quita la máscara.*
+
+**SIMÓN:** …Yo iba a buscar agua.
+
+**SIMÓN:** Me mandaban a mí porque era el que menos derramaba.
+
+**ROOK:** Llévaselo a los de abajo. Todavía no derramas.
+
+*La máscara queda en el fondo del tanque. Nadie la levanta.*
+
+### C10-08 · Cuarenta y una
+
+*Una cortina hecha con una vela vieja. Detrás hay luz, olor a sopa y muchas caras que dejaron de hablar al mismo tiempo.*
+
+**OFELIA:** Cierre la cortina, que se escapa el calor.
+
+*Nadie se mueve. La elefanta mira las cadenas de Rook. Después mira a los demás.*
+
+**OFELIA:** Es de los nuestros.
+
+*Vuelven a hablar todos juntos.*
+
+**OFELIA:** Ofelia. ¿Y usted?
+
+**ROOK:** Rook.
+
+**OFELIA:** Rook. Bien. No sé escribir, así que lo digo. Mientras alguien lo diga, está.
+
+### C10-08-debt · Lo que se debe
+
+**ROOK:** ¿Qué deben?
+
+**OFELIA:** Yo, un pozo. Me lo vendieron seco. Él, un sombrero. Aquella señora, los intereses de su marido, que en paz descanse.
+
+**OFELIA:** Nos tienen a cuenta. El día que alguien pague, nos bajan.
+
+**ROOK:** ¿Y alguien pagó alguna vez?
+
+*Ofelia mira a la niña que está sentada en el piso, con un gorro hecho con una media.*
+
+**OFELIA:** Ella tiene siete años y nació aquí. Saque usted la cuenta.
+
+### C10-08-plan · Tres sellos
+
+**ROOK:** Hay dos botes en la cubierta.
+
+**OFELIA:** Cerrados con tres sellos. Uno lo trae usted colgado.
+
+**OFELIA:** El de grano está en el Depósito. El de aire, en los Libros. Para subir hay que pasar por los dos.
+
+**LA NIÑA:** ¿Y después dónde vamos?
+
+*Nadie le contesta enseguida.*
+
+**ROOK:** A tierra.
+
+**LA NIÑA:** ¿Qué es tierra?
+
+### C10-count · El recuento
+
+*Una campanilla. En cuatro segundos no queda nadie de pie. Ofelia tira de Rook hacia una hamaca vacía y le echa una manta encima.*
+
+**OFELIA:** No respire fuerte.
+
+### C10-count-walk · Con un lápiz
+
+*Entra el Contador. Camina entre las hamacas con un lápiz. Va tocando el borde de cada una.*
+
+**CONTADOR:** …Treinta y nueve. Cuarenta. Cuarenta y una.
+
+### C10-count-tail · Una cola naranja
+
+*Se detiene. Toca una hamaca más. Debajo de la manta asoma la punta de una cola naranja.*
+
+**CONTADOR:** …
+
+*Mira la cola. Mira el papel. Se oye el lápiz.*
+
+**CONTADOR:** Cuarenta y una.
+
+*Se va. Cierra la cortina, para que no se escape el calor.*
+
+### C10-count-after · Le dio
+
+**OFELIA:** Le dio cuarenta y dos.
+
+**ROOK:** Escribió cuarenta y una.
+
+**OFELIA:** Ocho años contándonos. Es la primera vez que se equivoca.
+
+### C10-shelf-2 · Estante dos
+
+*Otro estante. Las herramientas de Rook, limpias y ordenadas por tamaño.*
+
+**ROOK:** …Ordenan bien.
+
+### C10-eco · Artículo 4112
+
+*Entre dos relojes parados hay una bolsa de tela con una antena que no entra. La etiqueta dice: «Artículo 4112. Dron. Estado: triste».*
+
+**ECO:** Cuatrocientos nueve. Una tetera. Cuatrocientos diez. Una tetera más chica.
+
+**ROOK:** Eco.
+
+*La bolsa se queda quieta.*
+
+**ECO:** Cuatrocientos once. Imaginé una voz.
+
+### C10-eco-bag · Sin la bolsa
+
+*Rook le saca la bolsa de encima.*
+
+**ECO:** …
+
+**ECO:** Estuve catalogando para no pensar. Hay cuatrocientas once cosas en este pasillo.
+
+**ROOK:** ¿Y cuántas te faltaban?
+
+**ECO:** Una.
+
+### C10-eco-after · Triste
+
+**ECO:** La etiqueta dice «triste».
+
+**ROOK:** ¿Te molesta?
+
+**ECO:** No. Es la única de todo el pasillo que está bien puesta.
+
+### C10-memory · Formulario uno
+
+*El Recuerdo. Una mesa larga, hace siglos. Alguien lee en voz alta, muy cansado.*
+
+**VOZ GRABADA:** Formulario uno. Lo que queda en el depósito. Agua: una. Grano: uno. Aire: uno.
+
+**VOZ GRABADA:** Firma quien cuenta.
+
+*Se oye un lápiz. Después, nada más.*
+
+**ECO:** Es el mismo formulario. El de los Tasadores. Hasta la raya del final.
+
+**ROOK:** ¿Lo copiaron de los Hacedores?
+
+**ECO:** Sería el inventario de la mudanza. Antes de irse, uno cuenta lo que deja.
+
+*Rook mira la mesa vacía.*
+
+**ROOK:** ¿Una de agua?
+
+### C10-grain · Dos años de pan
+
+*Trigo del piso al techo. Al medio, alguien enorme con una máscara que le queda chica.*
+
+**GRANO:** Trescientas cuarenta toneladas. Las cuento todas las mañanas.
+
+**ROOK:** En Veleta no hay pan.
+
+**GRANO:** Porque es para cuando falte.
+
+**ROOK:** Ya falta.
+
+*Los cachetes se le mueven. No contesta enseguida.*
+
+**GRANO:** …Es para cuando falte más.
+
+### C10-grain-half · Una cosa por otra
+
+*Marca un saco con tiza. De golpe, ella está donde estaba el saco.*
+
+**GRANO:** Nada sale de aquí si no entra otra cosa. Uno por uno.
+
+### C10-grain-end · El segundo sello
+
+*Está sentada en el trigo. Le caen granos de los cachetes, y los va juntando.*
+
+**GRANO:** Si lo reparto se termina.
+
+**ROOK:** Y si no, se pudre. Huele.
+
+*Ella huele. Se queda con un puñado en la mano, sin saber dónde guardarlo.*
+
+*Le da a Rook el sello y la tiza con la que hacía los cambios.*
+
+### C10-grain-name · Rosalba
+
+*Rook saca una cuchara de madera. Atrás tiene un nombre, hecho con un clavo caliente.*
+
+**ROOK:** Rosalba Peña. Cinco años. Molino Viejo.
+
+*Ella no agarra la cuchara. La mira.*
+
+**GRANO:** Mi mamá me dejaba raspar la olla.
+
+### C10-grain-bare · Sin máscara
+
+*Se quita la máscara. Debajo tiene la marca de la correa y la cara mojada.*
+
+**ROSALBA:** Me la comí. La última. Había para una sola y me la dieron a mí.
+
+**ROOK:** Tenías cinco años.
+
+**ROSALBA:** …¿Cuántos son, abajo?
+
+**ROOK:** Cuarenta y una personas.
+
+*Rosalba agarra un saco. Después, otro.*
+
+### C10-night · Noche uno
+
+*La Linterna. La fiesta sigue colgada del techo. En la mesa hay un plato servido, tapado con otro plato. Miri está sentada frente a la radio.*
+
+**BARNABY:** Tienes que dormir.
+
+**MIRI:** Dejé la puerta sin traba.
+
+*Barnaby tiene la mano en el bolsillo. Adentro hay algo que cruje, como papel, y algo que mancha los dedos de blanco.*
+
+**BARNABY:** Miri. Yo sé cómo…
+
+**MIRI:** ¿Cómo qué?
+
+*Barnaby mira la radio.*
+
+**BARNABY:** …Cómo se prende. Hay que darle dos golpes.
+
+### C10-night-radio · Dos golpes
+
+*Miri le da dos golpes. Estática.*
+
+**MIRI:** Aquí Linterna, para Chatarra. Noche uno.
+
+**MIRI:** …
+
+**MIRI:** No sé qué se dice después.
+
+### Parte 2 · Saldado
+
+*Un piso entero de escritorios, una tormenta y una palanca.*
+
+### C10-desks · Todos para el mismo lado
+
+*Filas de escritorios hasta donde llega la vista. Nadie levanta la cabeza. Se oyen lápices.*
+
+**ROOK:** ¿Nos vieron?
+
+**ECO:** Sí. Pero no les toca. Cada quien mira su hoja.
+
+### C10-tinta · Yo anoto
+
+*Detrás del escritorio más grande hay una pulpo con lentes. Escribe en ocho libros a la vez y no levanta la vista de ninguno.*
+
+**TINTA:** Un momento. Estoy en ocho cosas.
+
+*Termina una línea. Después otra. Después las otras seis.*
+
+**TINTA:** Tinta, escribana mayor. Usted no tiene turno.
+
+**ROOK:** ¿Usted lleva la cuenta de todo esto?
+
+**TINTA:** No, no. Yo no cuento. Anoto. Cuentan los demás, y yo lo paso en limpio.
+
+**ROOK:** ¿Y sabe para qué es?
+
+*Un brazo deja de escribir. Los otros siete siguen.*
+
+**TINTA:** Es la segunda vez que me lo preguntan este mes.
+
+**ROOK:** ¿Quién fue la primera?
+
+**TINTA:** Una liebre. No le contesté. No tenía cómo.
+
+### C10-tinta-orphans · Libro nueve
+
+*Abre un libro que no estaba en la mesa. Es finito, y tiene polvo.*
+
+**TINTA:** «Personal criado a bordo». Uno por cada pueblo contado. Los traían chicos, porque comen menos y no preguntan.
+
+**TINTA:** Les ponían la máscara y un oficio. Lo que trajeran en la mano iba al Depósito, con etiqueta.
+
+**ROOK:** ¿Saben cómo se llamaban?
+
+**TINTA:** Lo sé yo. Está anotado. Nadie vino nunca a pedirme este libro.
+
+*En la primera hoja hay tres renglones: Pozo Hondo, Molino Viejo y Loma del Viento. En la última, una liebre de cinco años, de Nudo Viejo.*
+
+### C10-letters · Cuatro cartas
+
+**TINTA:** Y esto es de hoy. Cuatro cartas, para pasar en limpio. Salen con el primer pájaro.
+
+*Son para Espiga, Veleta, Alto Vitral y Puerto Salvia. Las cuatro dicen lo mismo.*
+
+**ROOK:** «Las otras tres ya zarparon. Le conviene ser la primera en llegar.»
+
+**ECO:** Los barcos no zarparon. Están en el fondo del Astillero, y uno tiene un huerto encima.
+
+**ROOK:** Es mentira.
+
+**TINTA:** Yo no sé si es mentira. Yo copio.
+
+*Se queda con las cuatro plumas en el aire.*
+
+**TINTA:** Aunque a veces se me va la mano. Hay renglones que quedan más largos de lo que me dieron.
+
+**TINTA:** Díctame. Una frase por carta. Rápido, antes de que me arrepienta.
+
+### C10-letter-1 · Para Espiga
+
+*Le sobra grano. Le falta agua.*
+
+> *««Pregúntenle a Puerto Salvia por el agua. Les sobra.»»*
+>
+> **TINTA:** «…les sobra.» Punto.
+
+> *««Las otras tres también tienen miedo.»»*
+>
+> **TINTA:** «…miedo.» Va con acento en ningún lado.
+
+### C10-letter-2 · Para Veleta
+
+*Le sobra viento. Le falta pan.*
+
+> *««Hay trescientas cuarenta toneladas de trigo en este barco. Son suyas.»»*
+>
+> **TINTA:** Eso no me lo dictaron nunca. Trescientas cuarenta.
+
+> *««Nadie zarpó. Vayan a ver.»»*
+>
+> **TINTA:** «…a ver.» Corta. Me gusta.
+
+### C10-letter-3 · Para Alto Vitral
+
+*Le sobraba luz. Le falta aire limpio.*
+
+> *««Sin las ocho chimeneas, abran una ventana.»»*
+>
+> **TINTA:** ¿Se puede? Yo tampoco abrí nunca ninguna.
+
+> *««El que les vendió el barco se lo vendió a cuatro.»»*
+>
+> **TINTA:** A cuatro. Con el mismo sello. Yo lo pasé en limpio.
+
+### C10-letter-4 · Para Puerto Salvia
+
+*Le sobra agua. Ya discutió toda una noche en la plaza.*
+
+> *««Celia: es verdad lo que dice tu media ciudad. La otra media también.»»*
+>
+> **TINTA:** ¿Eso ayuda a alguien?
+
+> *««Sigan discutiendo. No manden a nadie.»»*
+>
+> **TINTA:** Es el primer consejo que copio en treinta años.
+
+### C10-letters-end · Con el mismo sello
+
+*Tinta sella las cuatro. La cera es la de siempre.*
+
+**TINTA:** Se van a dar cuenta.
+
+**ROOK:** ¿Tiene miedo?
+
+**TINTA:** No sé. Nunca me tocó a mí.
+
+*Le señala una puerta con el único brazo que tiene libre.*
+
+**TINTA:** Ahí están sus últimas cosas. Figuran como «sin clasificar». Yo no supe qué poner.
+
+### C10-air · Nunca bajo
+
+*Ventanas altas, abiertas. Papeles que no terminan de caer. Allá arriba, algo da vueltas y no hace ruido.*
+
+**AIRE:** No bajo. Dígalo desde ahí.
+
+**ROOK:** ¿Qué cosa?
+
+**AIRE:** Lo que venga a pedir. Todos vienen a pedir.
+
+**ROOK:** El sello.
+
+**AIRE:** Eso se paga. El aire también.
+
+**ECO:** El aire no es de nadie.
+
+**AIRE:** Eso dicen los que tienen.
+
+### C10-air-down · El suelo
+
+*Mira el piso. Mueve un pie. Lo levanta, como si quemara.*
+
+**AIRE:** ¿Qué es esto? ¿Por qué está quieto?
+
+### C10-air-half · El viento
+
+**AIRE:** Si bajo, me cuentan. Si bajo, me cuentan.
+
+### C10-air-end · El tercer sello
+
+*Está en el suelo, con las alas abiertas. No sabe cerrarlas.*
+
+**AIRE:** Desde arriba no se veía que había gente. Se veían puntos.
+
+**ROOK:** ¿Y ahora?
+
+**AIRE:** …Tiene pelo en las orejas.
+
+*Se arranca el sello con el pico y lo empuja por el piso.*
+
+### C10-air-name · Julián
+
+*Rook saca la cometa. En una varilla hay un nombre, en tinta azul.*
+
+**ROOK:** Julián Soto. Cinco años. Loma del Viento.
+
+**AIRE:** Es mía.
+
+*Lo dice muy rápido. Después se toca la boca, como si se le hubiera escapado.*
+
+**AIRE:** Se me fue el hilo. Yo salí a buscarla, y cuando volví ya no había nadie.
+
+### C10-air-bare · Sin máscara
+
+*Se quita la máscara para mirarla mejor.*
+
+**JULIÁN:** Desde entonces no bajé. Por si la veía.
+
+*Tiene los ojos muy claros. Los de alguien que miró siempre de lejos.*
+
+### C10-deck · Lluvia
+
+*Afuera es de noche y llueve de costado. En la vela mayor hay una cuenta pintada: diez pueblos.*
+
+**ECO:** La tiza no aguanta aquí.
+
+**ROOK:** Mejor.
+
+### C10-boats · Sin lápiz
+
+*Rook pone los tres sellos en el candado de los botes. Cede. Detrás, en la escotilla, asoma una trompa.*
+
+**OFELIA:** De a dos. Los que tienen buenas piernas, al final. Rosa. Eugenio. Tomasa y el bebé. Lázaro. {girl}.
+
+*Los nombra uno por uno. Nadie lleva la cuenta. Nadie falta.*
+
+### C10-boats-girl · Tierra
+
+*La niña se detiene en el borde. Es la primera vez que ve el cielo sin techo.*
+
+**LA NIÑA:** ¿Eso siempre estuvo ahí?
+
+**ROOK:** Siempre.
+
+*Sube {girl}, con una mano en el gorro para que no se le vuele.*
+
+### C10-boats-last · En ese orden
+
+**OFELIA:** Falta usted.
+
+**ROOK:** Falta la llave de Inés.
+
+**OFELIA:** Entonces lo digo de nuevo: Rook. Mientras alguien lo diga, está.
+
+*Los botes quedan colgados sobre el agua, llenos. Falta que alguien los baje. La palanca está en la proa.*
+
+### C10-audit · Nombre
+
+*La proa. El Auditor está de pie, con el libro abierto bajo la lluvia. La tinta se corre y él sigue escribiendo.*
+
+**AUDITOR:** Faltan cuarenta y una personas en el Entrepuente.
+
+**ROOK:** No faltan. Están ahí.
+
+**AUDITOR:** Falta el agua de tres tanques. Falta trigo. Faltan tres empleados.
+
+**AUDITOR:** Usted resta mucho.
+
+### C10-audit-two · Debe y Haber
+
+**AUDITOR:** De este lado, lo que se debe. De este, lo que hay.
+
+**AUDITOR:** Se cobra de los dos.
+
+### C10-audit-three · Lo que quité
+
+*La máscara tiene una rajadura de arriba abajo. No sale nada de adentro.*
+
+**AUDITOR:** Todavía tengo lo suyo.
+
+### C10-audit-end · Esa pregunta
+
+*El Auditor cae de rodillas. El libro queda abierto en el agua.*
+
+**ROOK:** ¿Cómo te llamas?
+
+### C10-audit-pages · Busca
+
+*Pasa las hojas. Busca. Pasa las hojas para el otro lado.*
+
+**AUDITOR:** …
+
+**AUDITOR:** Esa pregunta la hago yo.
+
+**ROOK:** Por eso.
+
+*La primera hoja está arrancada. Hace mucho: el borde ya está gastado de tanto tocarlo.*
+
+*Una llave de tres vueltas cae sobre las tablas.*
+
+### C10-lever · Es matemática
+
+*Rook levanta la llave. Se oye un aplauso. Es uno solo, sin apuro.*
+
+*En la otra punta de la proa está la máscara sin rayas, con la mano sobre la palanca de los botes.*
+
+**ENMASCARADO:** Con cuidado, baja. De golpe, suelta.
+
+*Los botes crujen. Alguien, abajo, dice un nombre en voz baja. Después otro.*
+
+**ENMASCARADO:** No voy a pelear contigo. Nunca peleo.
+
+**ENMASCARADO:** Cuarenta y una personas, o una. Es matemática.
+
+*Entre Rook y él hay una compuerta con una cuenta de tiza. La lluvia no la borra: está pintada.*
+
+**ROOK:** Bájalos primero.
+
+**ENMASCARADO:** Cuando estés encima.
+
+**ECO:** Rook. No me parece que…
+
+**ROOK:** Eco. Cuéntame qué hay en el agua.
+
+*Eco tarda.*
+
+**ECO:** La señal. La de abajo. Está justo aquí.
+
+### C10-key · Se cae
+
+*El Contador está contra la baranda, muy derecho. Al pasar a su lado, a Rook se le cae algo.*
+
+*El Contador mira al frente. Pone un pie encima.*
+
+### C10-settled · Saldado
+
+*Rook está de pie sobre la cuenta pintada. La palanca baja despacio. Los botes tocan el agua sin un golpe. Se oyen los remos.*
+
+*El enmascarado los mira alejarse. Cumplió. Parece que le molesta.*
+
+**ENMASCARADO:** Podías haber elegido.
+
+**ROOK:** Elegí.
+
+### C10-settled-mark · Una raya que cruza
+
+*Se acerca. Con la tiza cruza la raya que tenía Rook en el pecho.*
 
 **ENMASCARADO:** Saldado.
 
-*Arrojan a Rook al mar, con el guantelete todavía encendido.*
+### C10-jump · No sabe nadar
 
-### C10-03 · Caída
+*La compuerta se abre. No hay grito. Un golpe de agua, y después, lluvia.*
 
-*Bajo el agua. La luz se aleja. El guantelete habla por primera vez desde el prólogo.*
+**ECO:** No sé nadar.
 
-**VOZ:** Credencial reconocida. Diríjase a la salida. Por favor.
+*No se lo dice a nadie. Mira el hueco. Pliega las aspas.*
 
-*Una compuerta se abre en el fondo.*
+**ECO:** Bueno.
+
+### C10-22 · Por favor
+
+*Bajo el agua. La luz se aleja. El guantelete sigue encendido, y algo muy abajo le contesta.*
+
+**VOZ:** Credencial reconocida.
+
+**VOZ:** Diríjase a la salida.
+
+**VOZ:** Por favor.
+
+### C10-lock · La esclusa
+
+*Una sala con aire. Rook tose agua. A su lado, Eco, apagado, con una burbuja en el ojo.*
+
+**ROOK:** ¿Eco?
+
+*Nada.*
+
+**ROOK:** ¿Miri?
+
+*Nada. En algún lado, una gota cae cada tres segundos. Alguien dejó una luz encendida.*
+
+### C10-hall · ¿Usted cómo se llama?
+
+*El pasillo. El Contador abre la puerta con una bandeja. Inés está sentada en el piso. Tiene dos dedos vendados con un pedazo de manga.*
+
+**INÉS:** …Tomasa Reyes. Rook.
+
+*Levanta la vista. Es la primera vez que alguien entra sin preguntar nada.*
+
+**INÉS:** ¿Usted cómo se llama?
+
+*El Contador no contesta. Deja la bandeja en el suelo. Se queda en la puerta, y no la cierra.*
+
+**CONTADOR:** …Hace mucho que no me lo preguntan.
+
+### C10-hall-key · Debajo del plato
+
+*Cuando se va, Inés levanta el plato. Debajo hay una llave de tres vueltas.*
+
+**INÉS:** …
+
+**INÉS:** Benita Soler. Hilario Cruz.
+
+*Se pone de pie.*
+
+### C10-pin · No da
+
+*El despacho del Senescal. Varro se seca las manos. En el mapa no queda ningún alfiler.*
+
+**TASADOR:** Senescal. La celda dos está vacía.
+
+**VARRO:** Ya la van a encontrar. ¿Y el Contador? Que venga a cerrar el libro.
+
+**TASADOR:** Tampoco está.
+
+*Varro toma un lápiz. Suma. Se detiene y suma otra vez, desde arriba.*
+
+**VARRO:** Cuarenta y una menos cuarenta y una. Menos una. Menos dos.
+
+**VARRO:** Más tres máscaras en el suelo.
+
+*Parte el lápiz sin querer. Lo mira como si fuera de otra persona.*
+
+**VARRO:** No da.
+
+**VARRO:** …Nunca me había pasado.
+
+**TASADOR:** ¿Y la heredera, Senescal?
+
+**VARRO:** Ya sé dónde llama. Todas las noches, a la misma hora.
+
+Voces de El Saldo
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C10-signpost · Faltan cuatro lomas
+
+**ROOK:** «Cogsend: cuatro lomas». Alguien agregó abajo: «y media».
+
+### C10-lastpost · El veintidós
+
+*El último poste. Todos los faroles volvieron a encenderse menos este.*
+
+**ROOK:** Uno por cada quien vuelve tarde.
+
+### C10-inesdoor · La puerta de Inés
+
+*Detrás de la puerta, la voz sigue. Va por el nombre veinte.*
+
+**INÉS:** Todavía estoy aquí. Tú sigue.
+
+### C10-glass · Un vidrio en el medio
+
+*Del otro lado del vidrio hay agua limpia hasta donde se ve. De este, un balde con un dedo de agua marrón.*
+
+**ROOK:** Faltaba, decían.
+
+### C10-pail · Un balde rojo
+
+*Un balde de lata, rojo, del tamaño de una mano chica. Tiene un nombre pintado: «Simón Arce». La etiqueta dice: «Pozo Hondo. 6 años. Asignado a Agua».*
+
+**ROOK:** Asignado a Agua.
+
+### C10-spoon · Una cuchara
+
+*Una cuchara de madera con el borde gastado de un solo lado. Atrás: «Rosalba Peña». La etiqueta dice: «Molino Viejo. 5 años. Asignada a Grano».*
+
+**ROOK:** Raspaba la olla.
+
+### C10-kite · Una cometa
+
+*Una cometa de papel, con la cola hecha de pañuelos. En la varilla: «Julián Soto». La etiqueta dice: «Loma del Viento. 5 años. Asignado a Aire».*
+
+**ROOK:** Todavía vuela.
+
+### C10-water-later · Simón
+
+*El caimán está sentado al borde del tanque, con la máscara puesta. Mira el agua como si esperara instrucciones.*
+
+**AGUA:** No se toca. …Creo.
+
+### C10-water-told · Simón
+
+**SIMÓN:** Bajé cuatro veces hoy. No derramé nada.
+
+### C10-grain-later · Rosalba
+
+*Está separando trigo bueno de trigo malo. Lo hace con la máscara puesta y muy despacio.*
+
+**GRANO:** Este sirve. Este no. Este sirve.
+
+### C10-grain-told · Rosalba
+
+**ROSALBA:** Nemesio dice que la olla de abajo es chica. Le dije que me la suba, que se la agrando.
+
+### C10-air-later · Julián
+
+*Está parado en el suelo, muy tieso, con la máscara torcida.*
+
+**AIRE:** Me siguen hormigueando los pies.
+
+### C10-air-told · Julián
+
+**JULIÁN:** Caminé hasta la ventana. ¿Sabía que las tablas suenan distinto unas de otras?
+
+### C10-names-end · Tres nombres
+
+**ECO:** Tengo un catálogo nuevo. Tiene tres cosas y ninguna es una cosa.
+
+**ROOK:** Falta uno.
+
+**ECO:** La hoja está arrancada. Dejé el lugar en blanco.
+
+### C10-ofelia-1 · La lista
+
+*De una viga cuelgan cuerdas con nudos de colores. Una por persona.*
+
+**OFELIA:** Los nudos los hago yo. Este es Lázaro, este es Tomasa, este chiquito es el bebé de Tomasa.
+
+**OFELIA:** Si un día me falla la cabeza, tocan la cuerda y se acuerdan.
+
+**ROOK:** ¿Y ese lugar vacío?
+
+**OFELIA:** El suyo. ¿De qué color lo quiere?
+
+> *««Naranja.»»*
+>
+> **OFELIA:** Se va a ver de lejos. Mejor.
+
+> *««El que sobre.»»*
+>
+> **OFELIA:** Aquí no sobra nadie. Le hago uno verde.
+
+### C10-ofelia-2 · Cada noche
+
+**OFELIA:** Cada noche los digo a todos. Tardo cuatro minutos. Es la mejor parte del día.
+
+### C10-ofelia-3 · Pan
+
+**OFELIA:** Bajó trigo. Alguien lo dejó en la puerta y se fue corriendo, con lo grande que es.
+
+**OFELIA:** Hace once años que no hago pan. No me olvidé. Yo no me olvido.
+
+### C10-ofelia-4 · Tres
+
+**OFELIA:** Ya están los tres. Avíseme desde arriba. Nosotros no hacemos ruido.
+
+### C10-girl-1 · Preguntas
+
+*La niña tiene una lista de preguntas. No sabe escribir, así que las lleva en los dedos.*
+
+**LA NIÑA:** ¿Qué es un árbol?
+
+**ROOK:** …Alto.
+
+**LA NIÑA:** ¿Como el mástil?
+
+**ROOK:** Sí. Pero se queda.
+
+**LA NIÑA:** ¿Y la tierra? ¿Y una fruta? Ofelia me cuenta, pero no me las puede mostrar.
+
+**ROOK:** A lo mejor hay algo en el Depósito.
+
+**LA NIÑA:** ¿Me las traes? Las quiero ver, nada más. Después las devuelvo.
+
+### C10-girl-2 · Dos dedos
+
+**LA NIÑA:** Tengo tres dedos levantados. Bajo uno cuando me traigas algo.
+
+### C10-girl-3 · Uno menos
+
+*Mira lo que trajo Rook. Lo huele. Lo pone contra la oreja.*
+
+**LA NIÑA:** No hace ruido.
+
+**ROOK:** No.
+
+**LA NIÑA:** Me gusta igual.
+
+### C10-girl-4 · Dos menos
+
+**LA NIÑA:** ¿Y de esto hay mucho?
+
+**ROOK:** Por todos lados. La gente ni lo mira.
+
+*La niña no le cree.*
+
+### C10-girl-5 · La nacida a bordo
+
+*Tierra en un frasco. Una hoja. Una fruta. Las pone en fila sobre la hamaca y se queda un rato largo sin preguntar nada.*
+
+**LA NIÑA:** En el libro figuro como «excedente».
+
+**LA NIÑA:** Ofelia dice que eso no es un nombre. Dice que mi mamá me iba a poner uno y no llegó.
+
+**LA NIÑA:** ¿Tú tienes alguno que te sobre?
+
+> *««Alba. Es cuando empieza a verse.»»*
+>
+> **LA NIÑA:** Alba. …Alba. Suena a ventana.
+
+> *««Isla. Es tierra con agua alrededor.»»*
+>
+> **LA NIÑA:** Isla. Entonces ya vivía ahí.
+
+> *««Lucía. Es alguien que alumbra.»»*
+>
+> **LA NIÑA:** Lucía. ¿Aunque sea chica?
+
+*Va corriendo hasta donde está Ofelia. Se la oye decirlo tres veces. Ofelia hace un nudo nuevo.*
+
+### C10-girl-6 · Con nombre
+
+**LA NIÑA:** Hoy me llamaron para comer. ¡Por el nombre!
+
+### C10-soil · Un frasco de tierra
+
+**ROOK:** Un frasco con tierra. La etiqueta dice: «Muestra. Sin dueño».
+
+### C10-leaf · Una hoja
+
+**ROOK:** Una hoja, prensada adentro de un libro de deudas.
+
+### C10-fruit · Una naranja
+
+*Una naranja, en el escritorio de alguien que no come. Todavía huele.*
+
+**ROOK:** No la va a extrañar.
+
+### C10-nemesio-1 · Son buenas
+
+*Un pangolín con las muñecas encadenadas, igual que Rook. Mira los grilletes de Rook con interés.*
+
+**NEMESIO:** Esos son míos. Los hice yo. Buen acero, ¿no?
+
+**ROOK:** No se abren.
+
+**NEMESIO:** No. Son muy buenos.
+
+**NEMESIO:** Debía doscientas monedas. Me dijeron: haz las cerraduras y quedamos a mano. Las hice. Me cobraron el acero.
+
+**ROOK:** ¿Puedes abrir las que hiciste?
+
+**NEMESIO:** Con mis ganzúas. Me las sacaron, claro. Son tres, y andan por ahí con etiqueta.
+
+### C10-nemesio-2 · Tres ganzúas
+
+**NEMESIO:** Una es larga, otra es corta y otra es la que uso siempre.
+
+### C10-pick · Una ganzúa
+
+**ROOK:** Una ganzúa. La etiqueta dice: «Herramienta. Peligro».
+
+### C10-nemesio-3 · La que uso siempre
+
+*Nemesio se saca los grilletes en lo que tarda en decir su nombre. Después mira los de Rook.*
+
+**NEMESIO:** Le saco los suyos.
+
+**ROOK:** Déjame la cadena.
+
+**NEMESIO:** ¿Seguro?
+
+**ROOK:** Me sirvió más que a ellos.
+
+*Nemesio le afloja un eslabón para que no lastime. Después abre un cofre que estaba a la vista de todos hacía años.*
+
+**NEMESIO:** Ese lo cerré yo también. Siempre supe qué había adentro.
+
+### C10-nemesio-4 · A mano
+
+**NEMESIO:** Ahora sí quedamos a mano.
+
+### C10-baltasar-1 · Un sombrero
+
+*Un cerdo con el pelo aplastado. Se lleva la mano a la cabeza para saludar y no encuentra nada.*
+
+**BALTASAR:** Perdón. La costumbre.
+
+**BALTASAR:** Debo un sombrero. Lo compré en cuotas. Para pagar la segunda cuota pedí un préstamo, y para el préstamo dejé el sombrero.
+
+**ROOK:** ¿Cuánto hace?
+
+**BALTASAR:** Nueve años. Ya vale un barco.
+
+### C10-baltasar-2 · Era marrón
+
+**BALTASAR:** Era marrón, con una cinta roja. No era gran cosa. Pero me hacía ver más alto.
+
+### C10-hat · El sombrero
+
+*Un sombrero marrón con cinta roja. La etiqueta de atrás tiene el precio: «Menos que una sopa».*
+
+**ROOK:** Nueve años.
+
+### C10-baltasar-3 · Menos que una sopa
+
+*Baltasar mira el sombrero. Mira la etiqueta. La lee dos veces.*
+
+**BALTASAR:** «Menos que una sopa».
+
+**ROOK:** ¿Está enojado?
+
+*Lo piensa en serio.*
+
+**BALTASAR:** Quiero sopa. ¿Usted quiere? Invito yo.
+
+*Se pone el sombrero. Es cierto que se ve más alto.*
+
+### C10-baltasar-4 · Le queda
+
+**BALTASAR:** Ahora sí. Buenas noches.
+
+### C10-doors · Las puertas de una calle
+
+*Diez puertas, con sus números. Es una calle entera. Las etiquetas dicen de quién era cada una, y cuánto debía.*
+
+**ROOK:** Se llevaron las puertas.
+
+### C10-well · Un pozo
+
+*Un pozo con brocal y todo. Cuando Rook tira una moneda, suena contra la madera.*
+
+**ROOK:** Este es el de Ofelia.
+
+### C10-back · Algo con etiqueta
+
+*La etiqueta tiene un nombre y un pueblo.*
+
+**ROOK:** Esto tiene dueño.
+
+### C10-late · Una carta
+
+*Una carta abierta con cuidado y vuelta a doblar. Alguien escribió encima, con lápiz: «Retenida. No urgente».*
+
+**ROOK:** Para quien la esperaba, sí.
+
+### C10-late-all · Las seis
+
+**ECO:** Son las seis. La más vieja tiene once años.
+
+**ROOK:** Pip sabe adónde van.
+
+### C10-pip-mail · Correo atrasado
+
+*Pip mira los sobres uno por uno. Los da vuelta. Vuelve a empezar.*
+
+**PIP:** Esta dirección es la de mi tía. Este es el del faro, el que siempre me pregunta.
+
+**PIP:** Yo les decía que no había nada. Se lo decía en la cara.
+
+**ROOK:** No sabías.
+
+**PIP:** Salgo ahora. Son seis casas. Duermo mañana.
+
+### C10-elia · El cajón
+
+*Cartas ajenas, ordenadas por fecha. Cinco son de Elia, para Miri. Las que se comió la carcoma eran copias.*
+
+*Los dobleces están gastados. Alguien las leyó muchas veces y las volvió a guardar igual.*
+
+**ROOK:** Las leía.
+
+**ECO:** Una por año. En la misma fecha.
+
+*Rook se las guarda en el abrigo.*
+
+### C10-chart · No bajar
+
+*Una carta marina clavada con dos cuchillos. En medio del mar hay un punto rojo. Al lado, con letra prolija: «No bajar».*
+
+**ECO:** Vamos hacia ahí.
+
+### C10-chair · Una silla chica
+
+*Una silla de niño, muy vieja. No es de madera ni de hierro. En el respaldo tiene números que nadie usa.*
+
+**ROOK:** ¿Quién guarda una silla así?
+
+### C10-bed · Una cama tendida
+
+**ROOK:** Hay polvo en la almohada.
+
+### C10-lockdoor · Cerrada
+
+*La puerta interior tiene un cartel con una flecha y una palabra: «Espere».*
+
+**ROOK:** Cerrada.
+
+### C10-back-1 · La mecedora
+
+*La Vecina reconoce la mecedora antes de verla entera. Por el crujido.*
+
+**VECINA:** Era de mi madre. Se la llevaron por una bolsa de carbón.
+
+*Se sienta. La mecedora cruje.*
+
+**VECINA:** Ahí está.
+
+### C10-back-2 · La puerta
+
+*Amparo mira la puerta azul. La toca con dos dedos, como si quemara.*
+
+**AMPARO:** Fermín la pintó dos veces. La primera vez no le gustó el azul.
+
+*La cuelga sin ayuda. Abre. Cierra. La abre otra vez.*
+
+**AMPARO:** Cierra.
+
+**ROOK:** ¿Y la torcida?
+
+**AMPARO:** Se la guardo a Fermín. Le tiene cariño.
+
+### C10-back-3 · El letrero
+
+**DUNIA:** ¡El letrero del Parador! Hace seis años que la gente pasa de largo porque cree que esto es un establo.
+
+### C10-back-4 · La rueda
+
+**TILO:** Es la rueda del carro grande. Con ese carro llevábamos los árboles nuevos.
+
+**TILO:** Le salió un brote. Mira. La madera no sabía que estaba embargada.
+
+### C10-back-5 · La caja de música
+
+*Cándida le da cuerda. Suena una canción corta, un poco desafinada.*
+
+**CÁNDIDA:** Con esto dormíamos a los niños cuando había noche.
+
+**CÁNDIDA:** Ahora hay noche otra vez. Llega justo.
+
+### C10-back-6 · El tambor
+
+*Un tambor forrado en trapo, para que no suene. Timo le saca el trapo. Mira a Vera. Vera asiente.*
+
+**TIMO:** ¡PUM!
+
+*En la plaza de Puerto Salvia hay gente de Susurro. Nadie se tapa los oídos.*
+
+### C10-backs-end · Las seis
+
+**ECO:** Seis cosas en su lugar. Y borré seis renglones de mi catálogo. Es la primera vez que borro algo y me gusta.
+
+### C10-relic · Reliquias
+
+- *Vale sin cobrar:* Un vale de metal muy fino: «Vale por una hora de agua caliente». No está usado. Alguien lo guardó para después.
+- *Pesa de un kilo:* Una pesa de los Hacedores. Dice «un kilo» y pesa novecientos gramos. Alguien la limó por abajo, con mucho cuidado.
+- *Sello de «Recibido»:* Un sello de goma que dice «Recibido». La almohadilla está seca de tan vieja. El sello, casi nuevo.
 
 ---
 
 ## Capítulo 11. Nadie ascendió
 
 *El Archivo Hundido: una ciudad humana entera bajo el mar.*
+
+> **Viene del capítulo 10:** Rook cae al mar sin que nadie en los botes sepa si sigue vivo. Eco saltó detrás y llega apagado: hay que despertarlo, y con él vuelve el Foco, porque aquí abajo no hay luz. La llave de Inés la tiene el Contador. Miri va en los botes, y por eso es quien llama por la radio.
 
 ### C11-01 · Despertar
 

@@ -1,6 +1,6 @@
 # Capítulo 10. La cuenta
 
-> **Estado: en construcción.** Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí muestran la intención. Lo que eligió el autor está en la [sección 13](#13-decisiones).
+> **Estado: construido y jugable.** Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí muestran la intención. Lo que eligió el autor está en la [sección 13](#13-decisiones).
 
 **Revela la trama del capítulo.**
 
@@ -184,7 +184,7 @@ Los tres primeros son niños de pueblos contados, igual que Inés. Crecieron con
 | Poder nuevo | De dónde sale | Botones | Para explorar | Para pelear |
 | --- | --- | --- | --- | --- |
 | **Grillete** | Las cadenas | ▴Shift | Tira de argollas y bultos desde lejos, también a través de una reja | Arranca escudos y máscaras. Sin máscara, un Tasador deja de pelear |
-| **Canje** | Grano | ▾V: marca, y otra vez para cambiar | Cambia a Rook de lugar con lo que marcó, aunque haya una reja o un vidrio en medio | El enemigo queda donde estaba Rook, y recibe lo que venía |
+| **Canje** | Grano | ▴Shift sostenido | Cambia a Rook de lugar con lo que marcó, aunque haya una reja o un vidrio en medio | El enemigo queda donde estaba Rook, y recibe lo que venía |
 
 **Estado nuevo: Embargo.** Una marca de tiza apaga un poder por unos segundos. Se recupera golpeando a quien la puso o tocando agua.
 
@@ -236,8 +236,8 @@ Los tres primeros son niños de pueblos contados, igual que Inés. Crecieron con
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 8: cinco en el barco y tres en salas viejas |
-| Núcleos Hacedores | 8: cinco y tres |
+| Engranajes Corazón | 8: seis en el barco y dos en salas viejas |
+| Núcleos Hacedores | 10: seis en el barco y cuatro en salas viejas |
 | Reliquias | 3 |
 | Cartas que nunca llegaron | 6 |
 | Cosas con etiqueta | 6, para devolver a su casa |
@@ -257,7 +257,7 @@ Los tres primeros son niños de pueblos contados, igual que Inés. Crecieron con
 
 ## 12. Música
 
-Diez temas nuevos: los postes, la Sentina, el Entrepuente, el Depósito, los Libros, la Cubierta, los tres guardianes (un tema, tres instrumentos), el Auditor, la noche uno y la caída. La Linterna conserva el suyo.
+Nueve temas nuevos: los postes, la Sentina, el Entrepuente, el Depósito, los Libros, la Cubierta, los tres guardianes, el Auditor y la caída. La Linterna no tiene uno nuevo: la noche uno queda en silencio.
 
 ## 13. Decisiones
 

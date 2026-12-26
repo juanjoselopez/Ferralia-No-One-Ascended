@@ -64,12 +64,14 @@ export const SALVIA_ROOMS: RoomDef[] = [
   },
   {
     ...HARBOR, id: 's_pump', name: 'room.s_pump', theme: 'dock', backdrop: 'sewer', width: 50, height: 23, map: [28, 5, 1.5, 1],
-    solids: [[0, 19, 50, 4], [0, 0, 50, 4], [0, 0, 2, 23], [48, 0, 2, 23], [36, 10, 12, 1], [30, 4, 2, 7]], carve: [[42, 10, 3, 1]],
+    solids: [[15, 12, 9, 1], [15, 7, 9, 1], [23, 8, 1, 4], [0, 19, 50, 4], [0, 0, 50, 4], [0, 0, 2, 23], [48, 0, 2, 23], [36, 10, 12, 1], [30, 4, 2, 7]], carve: [[42, 10, 3, 1]],
     lids: [{ id: 'lid.pump', strip: [42, 10, 3] }],
-    platforms: [[38, 15, 5]],
+    // Capítulo 10: la argolla está del otro lado de los barrotes.
+    grates: [{ id: 'grate.pumproom', column: 15, floor: 12, tug: [20, 9] }],
+    platforms: [[11, 12, 4], [38, 15, 5]],
     props: [...row('door', 19, 7), ...row('files', 19, 13), ...row('desk', 19, 19.5), ...row('barrel', 19, 45), ...row('crate', 19, 34.6)],
     npcs: [{ id: 'mateo', x: 22.5, y: 19, talk: 'C3-mateo-1', again: 'C3-mateo-2', after: [{ when: ['C3-mateo-1', 'count.part.3'], talk: 'C3-mateo-3', once: true }, { when: ['C3-mateo-3'], talk: 'C3-mateo-4' }] }],
-    pickups: [{ kind: 'gear', id: 'gear.pump', x: 35, y: 10 }],
+    pickups: [{ kind: 'core', id: 'core.pumproom', x: 21.6, y: 12 }, { kind: 'gear', id: 'gear.pump', x: 35, y: 10 }],
     hints: [{ x: 43.5, range: 3, text: 'hint.rise', until: 'lid.pump' }],
     exits: [{ rect: [6, 16, 2, 3], to: 's_square', spawn: 'pump', door: true }],
     spawns: { door: [7, 19] },

@@ -139,10 +139,14 @@ export const CREST_ROOMS: RoomDef[] = [
   },
   {
     ...CREST, id: 'h_ledger', name: 'room.h_ledger', music: 'gallery', width: 66, height: 23, map: [48.5, 0, 2.5, 1],
-    solids: hall(66, 23, 19, 3),
+    // Capítulo 10: una reja sin argolla, y un bulto adentro.
+    grates: [{ column: 31, floor: 12 }],
+    parcels: [[35, 12]],
+    platforms: [[27, 12, 4]],
+    solids: [...hall(66, 23, 19, 3), [31, 12, 9, 1], [31, 7, 9, 1], [39, 8, 1, 4]],
     props: [...row('bigledger', 19, 34), ...row('files', 19, 24, 44, 48), ...row('bench', 19, 54), ...row('lamp/on', 19, 9, 58)],
     examine: [{ x: 34, y: 19, talk: 'C3-ledger' }],
-    pickups: [{ kind: 'item', id: 'mark.6', x: 50.5, y: 19 }],
+    pickups: [{ kind: 'gear', id: 'gear.margin', x: 37.6, y: 12 }, { kind: 'item', id: 'mark.6', x: 50.5, y: 19 }],
     beacon: { x: 15, y: 19, spawn: 'beacon' },
     exits: [{ rect: [0, 15, 1, 4], to: 'h_walk', spawn: 'right' }, { rect: [65, 15, 1, 4], to: 'h_hall', spawn: 'left' }],
     spawns: { left: [3, 19], right: [62.5, 19], beacon: [15, 19] },

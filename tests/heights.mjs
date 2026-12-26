@@ -5,6 +5,7 @@
  * Para repetir solo algunos: node tests/heights.mjs gear.nets,core.
  */
 import { installHull } from './bot-hull.mjs';
+import { installLedger } from './bot-ledger.mjs';
 import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
@@ -155,6 +156,12 @@ const CASES = [
   ['core.deaf', 'tu_hunt', 'left', [80, 12], [[80, 12], [80, 12, 'riel', 'blast.hunt', 1], [89, 12]], 'rail'],
   ['core.sapper', 'g_sap', 'right', [88, 11], [[88, 11], [88, 11, 'riel', 'blast.sap', 1], [96, 11]], 'rail'],
   ['core.rampart', 'h_walk', 'right', [102, 18], [[102, 18], [106, 13, 'sube'], [110, 8, 'sube'], [110, 8, 'riel', 'blast.walk', 1], [118, 8]], 'rail'],
+  ['gear.turnstile', 'u_station', 'left', [96.6, 12], [[96.6, 12], [96.6, 12, 'tira', 'grate.turnstile', 1], [105.6, 12]], 'shackle'],
+  ['core.cabinet', 't_archive', 'left', [9.6, 12], [[9.6, 12], [9.6, 12, 'tira', 'grate.cabinet', 1], [18.6, 12]], 'shackle'],
+  ['core.pumproom', 's_pump', 'door', [12.6, 12], [[12.6, 12], [12.6, 12, 'tira', 'grate.pumproom', 1], [21.6, 12]], 'shackle'],
+  ['gear.margin', 'h_ledger', 'left', [28.6, 12], [[28.6, 12], [28.6, 12, 'canje', 0, 1], [37.6, 12]], 'swap'],
+  ['core.bunk', 'f_dorm', 'left', [66.6, 14], [[66.6, 14], [66.6, 14, 'canje', 0, 1], [75.6, 14]], 'swap'],
+  ['core.stock', 'me_store', 'left', [4.6, 12], [[4.6, 12], [4.6, 12, 'canje', 0, 1], [13.6, 12]], 'swap'],
 ];
 
 const g = await openGame();
@@ -178,6 +185,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(installVerdin);
   await g.page.evaluate(installStorm);
   await g.page.evaluate(installHull);
+  await g.page.evaluate(installLedger);
   await g.page.evaluate(() => (window.botErrand = undefined));
   await g.page.evaluate(installBot, { immortal: true, routes: { [room]: route } });
   const found = g.page.waitForFunction((id) => window.ferralia.state.data.pickups.includes(id), id, { timeout: LIMIT_MS });
@@ -187,7 +195,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
 for (const item of CASES) {
   const [id, , , , , power] = item;
   if (only && !only.some((name) => id.startsWith(name))) continue;
-  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc', 'sprint', 'rail'];
+  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc', 'sprint', 'rail', 'shackle', 'swap'];
   const ok = (await reaches(item, powers)) || (await reaches(item, powers));
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}`);
   if (!ok) {

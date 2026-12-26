@@ -15,6 +15,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 7, construido: [CAPITULO_7.md](CAPITULO_7.md)
 - Plan del capítulo 8, construido: [CAPITULO_8.md](CAPITULO_8.md)
 - Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
+- Plan del capítulo 10, construido: [CAPITULO_10.md](CAPITULO_10.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -23,8 +24,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-26 |
-| Etapa | Prólogo y capítulos 1 a 9 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Recibir las notas del autor sobre los capítulos 7, 8 y 9, y planear el 10 (*La cuenta*): la emboscada en la fiesta y la captura. Confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 10 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Recibir las notas del autor sobre los capítulos 7 a 10, y planear el 11 (*Nadie ascendió*): el fondo del mar. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -149,7 +150,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
 - [x] Meta 2h: capítulo 8 (Central Jaula de Tormentas). *Falta la opinión del autor.*
 - [x] Meta 3: capítulo 9 (Astillero Coraza), el último complejo. *Falta la opinión del autor.*
-- [ ] Meta 4: captura, Archivo Hundido y regreso.
+- [ ] Meta 4: captura *(capítulo 10, jugable)*, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas
@@ -224,6 +225,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Los temas entran de a poco** cuando relevan a otro. Los de pelea y huida siguen entrando de golpe.
 - **Prueba nueva** en `tests/notes.mjs`: las escenas de La Linterna no cambian su tema por otro; a lo sumo se callan.
 - **Para mirar:** en la partida del autor, Lucanne lo venció diez veces y Muestra Nueve, cuatro. El resto de los subjefes y jefes, entre ninguna y dos.
+
+### 2026-12-26 · Capítulo 10 completo: La cuenta
+
+- **Treinta y dos salas** en siete zonas: el camino de los postes, la Sentina, el Entrepuente, el Depósito, los Libros, la Cubierta y el fondo. Tres subjefes (Agua, Grano y Aire) y el Auditor, en tres fases.
+- **La regla es restar.** Una emboscada que no se gana le quita a Rook todos los poderes. Vuelven por partes: el agua, tres estantes y Eco.
+- **Poderes:** Grillete y Canje. **Estado nuevo:** Embargo, una marca de tiza que apaga un poder por unos segundos. Se ve arriba, al lado de los otros estados.
+- **Dos misiones principales y seis secundarias.** Si Rook encontró el objeto de un guardián, le dice su nombre y se quita la máscara. A la niña nacida a bordo le elige el nombre quien juega.
+- **Decisiones del autor:** Rook pierde todo y lo recupera por partes; a Eco también lo capturan; Rook se entrega por las cuarenta y una personas; los guardianes son niños de pueblos contados.
+- **Nueve temas nuevos.** La Linterna queda en silencio la primera noche sin Rook.
+- **Para todo el juego:** las respuestas largas ahora se parten en dos renglones en lugar de salirse de la pantalla.
+- **Sin validar por una persona:** la dificultad, si perder todo molesta o entusiasma, si la caída emociona, la música y el largo. El jugador automático usa vida infinita.
 
 ### 2026-12-26 · Capítulo 9 completo: Astillero Coraza
 
