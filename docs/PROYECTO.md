@@ -24,7 +24,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-26 |
 | Etapa | Prólogo y capítulos 1 a 8 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Decidir los cuatro puntos abiertos del [plan del capítulo 9](CAPITULO_9.md#13-decisiones) y construirlo. Siguen por confirmar las decisiones de los capítulos 4 y 6 |
+| Próximo paso | Construir el [capítulo 9](CAPITULO_9.md), con la historia ya decidida. Siguen por confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -113,6 +113,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | Mientras se construye un capítulo, el jugador automático recorre solo ese capítulo. La partida completa, del prólogo al final, se corre cuando todo el juego esté hecho | Pedido del autor: tanta espera no rendía |
 | 2026-12-25 | Capítulo 8: Eco se apaga durante la Jaula porque quiere; vuelve con una frase que no es suya, pista de SIBYL sin explicar; Pip y Nela se reencuentran y Nela descansa; Miri esconde la firma y miente, y lo confiesa en el 9 | Elegido por el autor |
 | 2026-12-25 | La Central cae, a diferencia de Verdín. Lo que se salva es el hospital, a mano y por turnos | Propuesta de Claude, dentro del plan aprobado |
+| 2026-12-26 | Capítulo 9: Miri cuenta sola lo de su firma, al final; el Astillero se transforma de a poco; Puerto Salvia compró un barco sin que Celia lo supiera | Elegido por el autor |
+| 2026-12-26 | Inés advierte de la trampa y se la llevan. Contesta el interrogatorio con nombres. Escapa en el 11 y ayuda en el 12 | Idea del autor. Encaja con lo que ya se contó de ella desde el capítulo 3 |
 | 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
@@ -156,7 +158,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco. *Punto de partida, en el plan del 9: Eco oye una señal que viene de abajo del mar.*
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
 - [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
-- [ ] Hasta dónde llega Inés: en el capítulo 6 contó para salvar, y ya no saca a nadie de una lista.
+- [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.
+- [ ] ¿Barnaby es quien contó Nudo Viejo, el pueblo de Inés? Está propuesto en [CAPITULO_9.md](CAPITULO_9.md#14-lo-que-cambia-más-adelante-por-inés).
 - [ ] La vida de Rook: desde el capítulo 7 cada uno trae ocho engranajes en vez de dieciséis. Con todos se llega a 27 puntos.
 - [x] Eco es un fragmento de SIBYL. El autor eligió insinuarlo en el capítulo 8; se descubre en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?

@@ -1,6 +1,6 @@
 # Capítulo 9. Astillero Coraza
 
-> **Estado: propuesta.** Todavía no hay nada construido. Las decisiones que cambian la historia están en la [sección 13](#13-decisiones). Los diálogos son una muestra del tono.
+> **Estado: historia decidida, sin construir.** Lo que eligió el autor está en la [sección 13](#13-decisiones). Los diálogos son una muestra del tono.
 
 **Revela la trama del capítulo.**
 
@@ -83,6 +83,19 @@ Ahí están el Obrero de Cogsend, que por fin encontró a dónde iban las piezas
 > **ROOK:** ¿Y le parece raro?
 > **MARGA:** Me parece que las telas son de distinto color.
 
+**Inés.** Esa noche, en el comedor de los doscientos, hay alguien con un plato servido y sin tiza en las manos.
+
+> **INÉS:** Siéntense. Tengo hasta que se enfríe.
+> **MIRI:** ¿Hasta que se enfríe qué?
+> **INÉS:** La sopa. Son puntuales.
+> **INÉS:** No adelantaron el barco por el barco. Lo adelantaron para que ustedes vinieran corriendo.
+> **MIRI:** ¿Es una trampa?
+> **INÉS:** No para mañana. Mañana les van a dejar ganar. Es para después, cuando estén festejando.
+> **ROOK:** Quédate. Te escondemos.
+> **INÉS:** Si me escondo, cuentan casa por casa. Sé cómo lo hacen. Les enseñé a varios.
+
+*Alguien raya la puerta con tiza, del lado de afuera.* Inés le deja a Rook una libreta: los treinta y uno de Pozo Negro, los cuarenta y siete de Veta Hueca y los que fue encontrando. Sin una sola raya. Sale por su propio pie, para que no entren al pueblo. Desde la tribuna se ve cómo se la llevan. Le alcanzan una máscara de hueso. No se la pone.
+
 **El Dique.** Cuatro cascos idénticos. Los letreros dicen «Aljibe». Debajo de una lona, un cañón del largo de una calle.
 
 **Remache.** Un pelícano soldador que guarda los remaches en el pico. Once años sin preguntar. Hoy preguntó, le contestaron lo de siempre, y decidió soltar todo lo que soldó: corta los tirantes de las Naves con la gente trabajando abajo.
@@ -97,6 +110,24 @@ Ahí están el Obrero de Cogsend, que por fin encontró a dónde iban las piezas
 Es la única pelea del juego en la que el rival quiere lo mismo que Rook. Vencido, entrega el arnés que usan para empujar barcos: la **Carrera límite**.
 
 ### Parte 9.2 · Ocho de ocho
+
+**Una sala sin ventanas** *(escena sin Rook, como las de Varro).* Una mesa, dos sillas, una lámpara. Del otro lado se sienta el **Auditor**: la máscara con más rayas de todas.
+
+> **AUDITOR:** Nombre.
+> **INÉS:** Inés.
+> **AUDITOR:** Ese se lo pusimos nosotros.
+> **INÉS:** Entonces es mío. Me lo regalaron.
+> **AUDITOR:** ¿Cuántas personas hay en el refugio de Cogsend?
+> **INÉS:** No las conté.
+> **AUDITOR:** Usted cuenta todo.
+> **INÉS:** Contaba. Ahora pregunto cómo se llaman.
+> **AUDITOR:** Bien. Deme un nombre.
+> **INÉS:** Delia Ruano.
+> **AUDITOR:** ¿Quién es?
+> **INÉS:** Casillero uno. Pozo Negro. Ustedes escribieron «sin novedad».
+> *El Auditor le hace una seña a alguien. La puerta se cierra. Desde el pasillo solo se ve la luz de abajo.*
+> **AUDITOR:** Tenemos toda la noche.
+> **INÉS:** Son treinta y uno. Me alcanza.
 
 **Los Cuatro cascos.** Por dentro son iguales, sala por sala, y cada uno tiene la bandera de una ciudad. En el camarote del comandante suena una grabación de bienvenida. Es la misma cuatro veces, y cambia una palabra.
 
@@ -153,10 +184,23 @@ Harrow entiende para qué lo usaron y abre él mismo las válvulas. La Capitana 
 > **BARNABY:** ¿Una qué?
 > **LÍA:** ¡Una! ¡Existe! ¡Yo lo dije!
 
-**La hoja.** Aparte, junto a la ventana, Miri saca el papel doblado en cuatro. *(Cuándo y cómo lo hace es una de las [decisiones](#13-decisiones).)*
+**La hoja.** Aparte, junto a la ventana, Miri saca el papel doblado en cuatro. Nadie se lo pidió. Rook lo sospechaba desde la oficina de Kade, y esperó.
 
 > **MIRI:** Es mi firma. Tenía diecinueve años. Me la pusieron en la mesa con otras treinta.
 > **MIRI:** No la leí. Igual que mi padre.
+> **ROOK:** Ahora sí lees.
+> **MIRI:** Ahora no puedo dejar de leer.
+
+**Del otro lado de la puerta.** Un pasillo. El Contador espera sentado, con una bandeja que nadie tocó. La luz de abajo de la puerta parpadea.
+
+> **VOZ DE INÉS:** …Nicanor Vega. Benita Soler. Hilario…
+> *Un silencio largo.*
+> **VOZ DE INÉS:** …Hilario Cruz.
+> *Sale el Auditor. Se está cambiando los guantes.*
+> **CONTADOR:** ¿Dijo dónde queda el refugio?
+> **AUDITOR:** Dijo treinta y un nombres. Tres veces.
+> **CONTADOR:** ¿Y?
+> **AUDITOR:** Y a la cuarta me di cuenta de que los estaba esperando.
 
 **Última imagen.** El despacho de Varro. En el mapa ya no quedan alfileres. Sobre la mesa hay cuatro cartas, con cuatro sellos distintos.
 
@@ -173,6 +217,7 @@ Harrow entiende para qué lo usaron y abre él mismo las válvulas. La Capitana 
 | **Miri** | Una firma escondida y una mentira | La dice en voz alta |
 | **Eco** | Volvió con una frase ajena | Oye una señal que viene de abajo del mar. No dice nada más: es la puerta del capítulo 11 |
 | **Brakk** | «Me debes una respuesta» | Sigue la deuda, pero ahora la buscan entre varios. Se salda en el final |
+| **Inés** | «Yo ya no saco a nadie de una lista» | La obligan a contar, y contesta con nombres |
 | **Barnaby** | Reconoce la tiza y se calla | Ve la caja de la que salió. Pide sentarse |
 | **Varro** | Alguien se turna, y eso le da miedo | Le hicieron el trabajo. Es peor que verlo enojado |
 | **Los Hacedores** | Alguien repartía lo que quedaba | Dos barcos con niños a bordo. Cada uno contestó al otro |
@@ -259,11 +304,12 @@ Son unas 31 salas. Se llega en la Draga, desde Puerto Salvia. El primer Faro del
 | **Marga** | Jirafa | Cose las banderas. Ve por encima de todo y nadie le pregunta qué ve |
 | **Nilo** | Hipopótamo | Prueba los cascos por si hacen agua. No sabe nadar y no quiere que se sepa |
 | **Yara** | Suricata | Diez años. Lleva la cuenta de los días para la botadura |
+| **El Auditor** | Nadie lo sabe: máscara de hueso | Hace las preguntas de los Tasadores. Nunca levanta la voz |
 | **Los cuatro delegados** | Avestruz, gorila, tucán y cangrejo | Uno por ciudad: Espiga, Veleta, Alto Vitral y Puerto Salvia |
 
 En el primer boceto, Remache era un mapache y Harrow, un lobo. Cambian porque Nadia y la Viajera ya son de esas especies.
 
-**Vuelven:** Brakk y los doscientos, el Obrero, la Draga, Barnaby, Lía, Pip y Nela. Celia aparece al final, furiosa con su propia ciudad.
+**Vuelven:** Inés, Brakk y los doscientos, el Obrero, la Draga, Barnaby, Lía, Pip y Nela. Celia aparece al final, furiosa con su propia ciudad.
 
 ### Las cuatro ciudades
 
@@ -317,16 +363,32 @@ Hasta ahora se hablaba de «las ciudades» sin nombrarlas. Este capítulo les po
 
 ## 13. Decisiones
 
-Cambian la historia y las elige el autor.
+**Del autor** *(2026-12-26)*
 
-1. **La confesión de Miri.** Cuándo y cómo dice que la firma es suya.
-2. **Qué queda del Astillero.** El plan propone que la Capitana se hunda y tape la salida, y que los otros cuatro cascos empiecen a convertirse en otra cosa.
-3. **Puerto Salvia compró un barco.** El miedo ya llegó a la gente conocida.
-4. **Inés.** Escribió los nombres en el libro de Varro, y él ya sabe que fue «una tasadora».
+1. **Miri lo cuenta ella sola, al final,** junto a la ventana, después de la fiesta.
+2. **El Astillero se transforma de a poco.** La Capitana se hunde y tapa la salida. Los otros cuatro cascos empiezan a ser aljibes y techos.
+3. **Puerto Salvia compró un barco,** y Celia no lo sabía.
+4. **Inés llega a La Grada a advertir de la trampa y se la llevan.** Se ve cómo cambió por la forma en que contesta el interrogatorio, y lo que le hacen se insinúa sin mostrarse. En el 11 escapa y se suma; en el 12 ayuda.
 
-Se dan por buenas, salvo que el autor diga otra cosa:
+**Se dan por buenas,** salvo que el autor diga otra cosa
 
 5. El Riel temblor es un arma nueva con niveles, y no un nivel más del Disparo cargado.
 6. Las especies de Remache y Harrow, y los nombres de las cuatro ciudades.
 7. Los dos barcos de los Hacedores llevaban niños. Es la pista más dura hasta ahora; nadie saca la conclusión.
 8. El capítulo termina en fiesta. La emboscada abre el 10.
+
+## 14. Lo que cambia más adelante por Inés
+
+Nada de lo ya construido se toca: Inés viene cambiando desde el capítulo 3, y esto es lo que seguía. El interrogador se llama Auditor porque es la palabra que usarían los Tasadores.
+
+| Capítulo | Lo que había | Lo que se suma |
+| --- | --- | --- |
+| **10. La cuenta** | Rook, con cadenas, en el barco de Varro | Detrás de la pared, una voz baja dice nombres. Se calla en uno. Rook, que tiene la libreta, dice el que sigue |
+| **11. Nadie ascendió** | Rook, sin nadie, en el Archivo | **Sigue igual.** Esa soledad es del capítulo. Inés aparece recién en la Linterna en ruinas, sosteniendo a Barnaby. Escapó porque le preguntó el nombre a un guardia, y nadie se lo había preguntado nunca |
+| **12. Cumbres Aurelia** | Pip, Nela y Brakk ayudan por radio | Inés conoce la casa por dentro: abre la sala de los libros y se cruza con el Auditor. No interviene en la decisión sobre Aldric |
+
+**Cómo se cuenta el interrogatorio.** Nunca se ve daño. Se ve una puerta, la luz de abajo, una bandeja sin tocar, unos guantes que alguien se cambia. Sin gritos y sin música.
+
+**Inés no delata a nadie.** Cuando los Tasadores encuentren la Linterna, en el 11, no va a ser por ella, y conviene que quede claro.
+
+**Propuesta, por confirmar: quién contó Nudo Viejo.** El pueblo de Inés figura como «Contado» en una hoja del capítulo 4, con letra «muy prolija». En el 11, Barnaby confiesa: «Un invierno me tocó contar un pueblo, y me fui». Podría ser el mismo pueblo. Barnaby se fue porque ahí quedó una niña de cinco años y se la llevaron; Inés es esa niña. Se encontrarían en la Linterna en ruinas sin saberlo, y uno de los dos se da cuenta primero.

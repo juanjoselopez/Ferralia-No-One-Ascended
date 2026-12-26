@@ -9558,13 +9558,25 @@ Voces de Mediodía
 
 **TASADOR:** Uno de agua. Uno de grano. Uno de aire.
 
-**TASADORA:** Y un cabo suelto.
+**AUDITOR:** Y un cabo suelto.
 
 *Pelea imposible de ganar. Rook cae de rodillas.*
 
 ### C10-02 · Varro
 
-*Un barco en alta mar. Rook lleva cadenas. Una figura enmascarada juega con una tiza.*
+*Un barco en alta mar. Rook lleva cadenas. Detrás de la pared, una voz muy baja dice nombres.*
+
+**VOZ:** …Benita Soler. Hilario…
+
+*La voz se detiene. No le sale el que sigue.*
+
+**ROOK:** Cruz.
+
+*Silencio.*
+
+**VOZ:** …Hilario Cruz.
+
+*La puerta se abre. Una figura enmascarada juega con una tiza.*
 
 **ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez… y lo haces tú, gratis.
 
@@ -9761,7 +9773,13 @@ Voces de Mediodía
 
 ### C11-08 · La Linterna en ruinas
 
-*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. En la pared, la marca de tiza.*
+*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. Inés le sostiene un trapo contra la herida, con dos dedos vendados. En la pared, la marca de tiza.*
+
+**INÉS:** Llegué tarde.
+
+**ROOK:** ¿Cómo saliste?
+
+**INÉS:** Le pregunté el nombre a un guardia. Nunca se lo habían preguntado.
 
 **BARNABY:** Cumbres Aurelia. Se la llevaron a su propia casa.
 
@@ -9795,6 +9813,8 @@ Voces de Mediodía
 **PIP:** Aquí hay más agua que en todo Cogsend.
 
 **NELA:** Diecinueve veces más. La medí.
+
+**INÉS:** *(a su lado, en voz baja)* La puerta de servicio es la tercera. Los libros están detrás de la segunda.
 
 **BRAKK:** *(se suma a la línea)* Mis doscientos están en la puerta. Aún me debes una respuesta.
 
