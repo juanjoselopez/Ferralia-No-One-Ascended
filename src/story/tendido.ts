@@ -49,10 +49,10 @@ const dock: Story = (game) => {
   void game.wait(1500).then(async () => {
     await ui.talk('C8-02');
     // Una de las bolsas tiene orejas.
-    const pip = things.addPerson('pip', 14.6, 22, true).setAlpha(0);
+    const pip = things.addPerson('pip', 14.6, 22, true).setScale(0.8, 0.3);
     game.fx.puff(pip.x, pip.y - 14, 1);
     audio.sfx('grip');
-    game.tweens.add({ targets: pip, alpha: 1, duration: 260 });
+    game.tweens.add({ targets: pip, scaleX: 1, scaleY: 1, duration: 340, ease: 'Back.out' });
     player.face(1);
     await game.wait(500);
     await ui.talk('C8-02-pip');

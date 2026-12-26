@@ -11,6 +11,7 @@ import { Tide } from '../systems/tide';
 import { addBoss, bossFight } from './bosses';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { goDown } from './passing';
 import { teach } from './undercity';
 
 const vapor = (game: GameScene): void => {
@@ -92,7 +93,8 @@ const top: Story = (game) => {
       if (next === 3 && game.miri) {
         const { miri } = game;
         delete game.miri;
-        game.tweens.add({ targets: miri, alpha: 0, duration: 300, onComplete: () => miri.destroy() });
+        miri.body.setEnable(false);
+        void goDown(game, miri).then(() => miri.destroy());
       }
       game.ui.hint(next === 2 ? 'hint.lucanne2' : 'hint.lucanne3', 9000);
       boss.resume();

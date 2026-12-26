@@ -51,7 +51,8 @@ const office: Story = (game) => {
     await ui.talk('C10-tinta-orphans');
     scribe.play('tinta/write');
     await game.wait(700);
-    letters.setVisible(true);
+    letters.setVisible(true).setScale(0.4);
+    game.tweens.add({ targets: letters, scale: 1, duration: 240, ease: 'Back.out' });
     audio.sfx('paper');
     await ui.talk('C10-letters');
     for (const n of [1, 2, 3, 4]) {

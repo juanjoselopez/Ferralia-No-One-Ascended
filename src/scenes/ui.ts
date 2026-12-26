@@ -13,6 +13,7 @@ import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
 import { Barks } from '../ui/barks';
+import { Curtain } from '../ui/curtain';
 import { DialogueBox } from '../ui/dialogueBox';
 import type { Bearing } from '../ui/guideLabel';
 import { Hud } from '../ui/hud';
@@ -23,17 +24,6 @@ import { bigTitle, centered, panel, wrap } from '../ui/widgets';
 import type { GameScene, Passage } from './game';
 
 const BAR_H = 34;
-const CURTAIN_MS = 300;
-/** Desde dónde entra el telón, en pantallas. Al abrir sigue de largo hacia el lado contrario. */
-const CURTAIN_FROM: Record<Passage, { x: number; y: number; alpha: number }> = {
-  right: { x: 1, y: 0, alpha: 1 },
-  left: { x: -1, y: 0, alpha: 1 },
-  up: { x: 0, y: -1, alpha: 1 },
-  down: { x: 0, y: 1, alpha: 1 },
-  door: { x: 0, y: 0, alpha: 0 },
-  fade: { x: 0, y: 0, alpha: 0 },
-};
-
 export class UiScene extends Phaser.Scene {
   private dialogue!: DialogueBox;
   private hud!: Hud;
@@ -47,7 +37,7 @@ export class UiScene extends Phaser.Scene {
   private card?: { ready: number; close: () => void } | undefined;
   private cinematic = false;
   /** Telón negro que tapa el cambio de sala. */
-  private curtain!: Phaser.GameObjects.Rectangle;
+  private curtain!: Curtain;
   private barks!: Barks;
 
   constructor() {
@@ -64,7 +54,7 @@ export class UiScene extends Phaser.Scene {
     this.hud = new Hud(this);
     this.barks = new Barks(this);
     this.bars = [-BAR_H, VIEW_H].map((y) => this.add.rectangle(0, y, VIEW_W, BAR_H, 0x000000).setOrigin(0).setDepth(40));
-    this.curtain = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0d0a18).setOrigin(0).setDepth(75);
+    this.curtain = new Curtain(this, 75);
     // Al cambiar de pestaña el juego se pausa solo.
     const autoPause = () => {
       if (document.hidden && this.scene.isActive('game') && !this.death) this.openMenu();
@@ -227,21 +217,11 @@ export class UiScene extends Phaser.Scene {
 
   /** Barre la pantalla en el sentido de la marcha. */
   closeCurtain(by: Passage): Promise<void> {
-    const from = CURTAIN_FROM[by];
-    // Ya está cerrada (viene de un texto en negro): volver a cerrarla dejaría ver la escena anterior.
-    if (this.curtain.alpha === 1 && !this.curtain.x && !this.curtain.y && !this.tweens.isTweening(this.curtain)) return Promise.resolve();
-    this.tweens.killTweensOf(this.curtain);
-    this.curtain.setPosition(from.x * VIEW_W, from.y * VIEW_H).setAlpha(from.alpha);
-    return new Promise((resolve) => {
-      this.tweens.add({ targets: this.curtain, x: 0, y: 0, alpha: 1, duration: CURTAIN_MS, ease: 'Sine.inOut', onComplete: () => resolve() });
-    });
+    return this.curtain.close(by);
   }
 
   openCurtain(by: Passage): void {
-    const { x, y, alpha } = CURTAIN_FROM[by];
-    this.tweens.killTweensOf(this.curtain);
-    this.curtain.setPosition(0, 0).setAlpha(1);
-    this.tweens.add({ targets: this.curtain, x: -x * VIEW_W, y: -y * VIEW_H, alpha, duration: CURTAIN_MS + 60, delay: 60, ease: 'Sine.inOut' });
+    this.curtain.open(by);
   }
 
   get talking(): boolean {

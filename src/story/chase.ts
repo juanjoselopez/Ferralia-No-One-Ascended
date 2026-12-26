@@ -40,8 +40,9 @@ async function ambush(game: GameScene): Promise<void> {
   audio.music('chase');
   const column = game.player.x / TILE;
   [-6, 5, 10].forEach((offset, i) => {
-    const drone = game.spawn('scout', Math.min(41, Math.max(3, column + offset)), 11).setAlpha(0);
-    game.tweens.add({ targets: drone, alpha: 1, duration: 350, delay: i * 120 });
+    const drone = game.spawn('scout', Math.min(41, Math.max(3, column + offset)), 11);
+    // Bajan de los techos.
+    game.tweens.add({ targets: drone, y: { from: -40, to: drone.y }, duration: 620, delay: i * 120, ease: 'Sine.out' });
   });
   await game.wait(700);
   await game.talk('P-06-drones');

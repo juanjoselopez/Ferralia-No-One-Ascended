@@ -8,7 +8,9 @@ import { BOSS_XP } from '../data/skills';
 import { type Decks, Hackett } from '../entities/bosses/hackett';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { walk } from './headcount';
 import type { Story } from './index';
+import { intoShadow } from './passing';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
 
@@ -41,9 +43,7 @@ const gate: Story = (game) => {
     miri.setDepth(DEPTH.tiles + 3).anims.play('miri/idle', true);
     await game.wait(650);
     miri.face(1);
-    await new Promise<void>((resolve) => {
-      game.tweens.add({ targets: miri, alpha: 0, scale: 0.82, duration: 380, onComplete: () => resolve() });
-    });
+    await intoShadow(game, miri);
     miri.destroy();
     delete game.miri;
     game.tweens.add({ targets: glow, alpha: 0.7, duration: 160, yoyo: true });
@@ -176,7 +176,12 @@ const cutting: Story = (game) => {
     state.keep();
     game.locked = false;
     game.ui.hint('hint.hook', 12_000);
-    game.tweens.add({ targets: [hackett, miri], alpha: 0, delay: 4000, duration: 900, onComplete: () => [hackett, miri].forEach((person) => person.destroy()) });
+    // Se va cada uno por su lado, caminando.
+    void game.wait(3600).then(async () => {
+      const out = side < 0 ? -3 : 43;
+      await Promise.all([walk(game, miri, 'miri', out, 2600), walk(game, hackett, 'hackett', 40 - out, 4800)]);
+      [hackett, miri].forEach((person) => person.destroy());
+    });
   })();
 };
 

@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import tones from '../assets/tones.json';
 import { loadImage } from './image';
+import { state } from './state';
 import { facesOf } from './world';
 import type { Backdrop } from './types';
 
@@ -10,6 +11,8 @@ const URLS: ReadonlyMap<string, string> = new Map(Object.entries(FILES).map(([pa
 
 /** De lo más lejos a lo más cerca, y cuánto se mueve cada capa cuando se mueve la cámara. */
 const LAYERS = [['sky', 0], ['far', 0.14], ['mid', 0.27], ['near', 0.44]] as const;
+/** Lo que se mueve cada plano, de atrás hacia adelante. */
+export const PLANES: readonly number[] = LAYERS.map(([, factor]) => factor);
 /** Cuántas capas quedan en memoria: alcanza para ir y volver entre zonas vecinas sin leerlas de nuevo. */
 const KEEP = 26;
 /** El título las usa siempre. */
@@ -28,6 +31,26 @@ export function looksOf(backdrop: Backdrop): Look[] {
     return face ? [{ key: `${face}-${layer}`, factor }] : [];
   });
 }
+
+/** Las capas con las que Rook recuerda un lugar, si desde entonces cambió. */
+export function recalled(backdrop: Backdrop): Look[] | undefined {
+  const memory = state.data.sights[backdrop];
+  if (!memory || memory === signature(backdrop)) return undefined;
+  const looks = memory.split(' ').flatMap((key): Look[] => {
+    const layer = LAYERS.find(([name]) => key.endsWith(`-${name}`));
+    return layer && URLS.has(key) ? [{ key, factor: layer[1] }] : [];
+  });
+  return looks.length ? looks : undefined;
+}
+
+const signature = (backdrop: Backdrop): string => looksOf(backdrop).map(({ key }) => key).join(' ');
+
+export function remember(backdrop: Backdrop): void {
+  state.data.sights[backdrop] = signature(backdrop);
+}
+
+/** Todo lo que hay que leer antes de entrar: el lugar como está y, si cambió, como era. */
+export const neededFor = (backdrop: Backdrop): Look[] => [...looksOf(backdrop), ...(recalled(backdrop) ?? [])];
 
 /** El color que queda en el ojo después de mirar un lugar: rojo, verde y azul. */
 export function toneOf(backdrop: Backdrop): readonly number[] {

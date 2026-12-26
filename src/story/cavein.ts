@@ -11,6 +11,7 @@ import { Gloom } from '../systems/gloom';
 import { around } from '../systems/hazards';
 import { input } from '../systems/input';
 import type { Story } from './index';
+import { intoShadow } from './passing';
 
 // -------------------------------------------------------------- la viga
 
@@ -354,9 +355,8 @@ async function leave(game: GameScene, wave: Slide): Promise<void> {
   state.set('vein.out');
   if (miri) void miri.runTo(SLIDE.mouth * TILE + 6);
   await player.walkTo(SLIDE.mouth * TILE);
-  await new Promise<void>((resolve) => {
-    game.tweens.add({ targets: miri ? [player, miri] : [player], alpha: 0, duration: 320, onComplete: () => resolve() });
-  });
+  miri?.body.setEnable(false);
+  await Promise.all((miri ? [player, miri] : [player]).map((figure) => intoShadow(game, figure)));
   audio.sfx('boom');
   game.fx.shake(12, 900);
   wave.close();

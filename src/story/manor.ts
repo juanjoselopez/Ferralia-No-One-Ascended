@@ -196,7 +196,7 @@ function addWedge(game: GameScene): void {
     const { player, ui } = game;
     player.frozen = true;
     audio.sfx('slashHeavy');
-    game.tweens.add({ targets: rope, alpha: 0, y: rope.y + 40, duration: 260 });
+    game.tweens.add({ targets: rope, y: rope.y + 460, angle: 12, duration: 620, ease: 'Quad.in' });
     audio.music('none');
     ui.letterbox(true);
     await game.wait(1300);

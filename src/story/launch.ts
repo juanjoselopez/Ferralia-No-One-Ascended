@@ -7,6 +7,7 @@ import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { comeOut } from './passing';
 import { clear } from './stands';
 import { blankWall, unseen } from './welders';
 
@@ -225,9 +226,8 @@ const hall: Story = (game) => {
   void game.wait(2100).then(async () => {
     await ui.talk('C9-19');
     await game.wait(700);
-    audio.sfx('door');
-    const auditor = things.addPerson('auditor', 24, FLOOR, true).setAlpha(0);
-    game.tweens.add({ targets: auditor, alpha: 1, duration: 300 });
+    const auditor = things.addPerson('auditor', 23, FLOOR, true);
+    await comeOut(game, [auditor], 24);
     await walk(game, auditor, 'auditor', 20.4, 900);
     auditor.play('auditor/gloves');
     tallyman.play('tallyman/idle').setPosition(14.4 * TILE, FLOOR * TILE);

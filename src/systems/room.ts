@@ -18,6 +18,8 @@ const FILL_COUNT = 4;
 const PLATFORM_START = 20;
 const SPIKE_TILE = 23;
 const SUPPORT_START = 24;
+/** En cuántos pasos cambia la luz de una sala. */
+const DYE_STEPS = 28;
 /** Detrás de todo lo que se usa, delante del fondo. */
 const SUPPORT_DEPTH = DEPTH.prop - 2;
 /** La superficie queda un poco bajo el borde del suelo. */
@@ -42,6 +44,8 @@ export class Room {
   readonly platformLayer: Phaser.Tilemaps.TilemapLayer;
   readonly lanterns: Lantern[] = [];
   readonly backdrop: Backdrop;
+  private readonly layers: Phaser.Tilemaps.TilemapLayer[] = [];
+  private readonly decor: Phaser.GameObjects.Image[] = [];
   private readonly solid: boolean[][];
   private readonly platform = new Set<string>();
   private readonly spikes = new Set<string>();
@@ -65,6 +69,7 @@ export class Room {
     this.drawProps();
     this.drawLiquids();
     this.drawLanterns(fx);
+    this.drawLight();
   }
 
   private buildSolid(): boolean[][] {
@@ -131,13 +136,33 @@ export class Room {
     const layer = tileset && map.createLayer(0, tileset, 0, 0);
     if (!layer) throw new Error(`No se pudo dibujar la sala ${this.def.id}`);
     layer.setDepth(DEPTH.tiles);
-    const ambient = ambientOf(this.def);
-    if (ambient) layer.forEachTile((tile) => { tile.tint = ambient; });
+    this.layers.push(layer as Phaser.Tilemaps.TilemapLayer);
     return layer as Phaser.Tilemaps.TilemapLayer;
   }
 
-  private drawProps(): void {
+  /** La luz del lugar. Si el cielo está cambiando, las paredes y los objetos cambian con él. */
+  private drawLight(): void {
     const ambient = ambientOf(this.def);
+    if (!ambient) return;
+    if (!this.backdrop.aging || this.def.ambient) this.dye(ambient);
+    else this.scene.time.delayedCall(this.backdrop.agingWait, () => this.dye(ambient, this.backdrop.aging));
+  }
+
+  /** Tiñe la sala entera; con `ms`, de a poco. */
+  dye(color: number, ms = 0): void {
+    const goal = Phaser.Display.Color.ValueToColor(color);
+    const white = Phaser.Display.Color.ValueToColor(0xffffff);
+    const paint = (part: number): void => {
+      const { r, g, b } = Phaser.Display.Color.Interpolate.ColorWithColor(white, goal, DYE_STEPS, part);
+      const tint = Phaser.Display.Color.GetColor(r, g, b);
+      this.layers.forEach((layer) => layer.forEachTile((tile) => { tile.tint = tint; }));
+      this.decor.forEach((image) => image.setTint(tint));
+    };
+    if (!ms) return paint(DYE_STEPS);
+    for (let part = 1; part <= DYE_STEPS; part++) this.scene.time.delayedCall((ms * part) / DYE_STEPS, () => paint(part));
+  }
+
+  private drawProps(): void {
     for (const prop of this.def.props ?? []) {
       const far = (prop.alpha ?? 1) < 1 && !prop.front;
       const image = this.scene.add
@@ -146,7 +171,7 @@ export class Room {
         .setFlipX(prop.flip ?? false)
         .setDepth(prop.front ? DEPTH.front : DEPTH.prop - (far ? 1 : 0));
       if (far) image.setTint(distant(prop.alpha ?? 1));
-      if (ambient) image.setTint(ambient);
+      else this.decor.push(image);
     }
   }
 

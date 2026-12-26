@@ -181,10 +181,10 @@ const office: Story = (game) => {
     player.frozen = true;
     game.locked = true;
     ui.letterbox(true);
+    const from = miri ? miri.x / TILE : -1;
     miri?.destroy();
     delete game.miri;
-    const friend = things.addPerson('miri', 22, FLOOR).play('miri/run').setAlpha(0);
-    game.tweens.add({ targets: friend, alpha: 1, duration: 180 });
+    const friend = things.addPerson('miri', from, FLOOR).play('miri/run');
     game.tweens.add({ targets: friend, x: 33.4 * TILE, duration: 1900, onComplete: () => friend.play('miri/idle') });
     await player.walkTo(27 * TILE);
     player.face(1);

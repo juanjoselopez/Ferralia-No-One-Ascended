@@ -12,6 +12,7 @@ import { addBoss, bossFight } from './bosses';
 import { addShutter, addSwitch } from './devices';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { dropIn } from './passing';
 import { release } from './stands';
 
 const GROUND = 22;
@@ -63,10 +64,8 @@ const deck: Story = (game) => {
   const { player } = game;
   void game.until(() => player.x > 17 * TILE && player.grounded && !player.frozen).then(async () => {
     const boss = addBoss(game, new Buyers(game, FLOOR * TILE, SIDES));
-    boss.buyers.forEach((buyer) => {
-      buyer.setAlpha(0);
-      game.tweens.add({ targets: buyer, alpha: 1, duration: 700 });
-    });
+    // Bajan del puente de un salto, uno detrás de otro. Nadie quiere ser el último.
+    boss.buyers.forEach((buyer, i) => void dropIn(game, buyer, i * 170));
     boss.onQuarrel = () => {
       if (game.once('C9-buyers-quarrel')) void game.ui.bark('C9-buyers-quarrel');
     };

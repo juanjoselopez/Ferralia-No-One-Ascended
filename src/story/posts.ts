@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { dropGate } from './devices';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { fromShadow } from './passing';
 import { clear, release } from './stands';
 import { talkOnce } from './undercity';
 
@@ -282,7 +283,7 @@ async function endure(game: GameScene, posts: readonly Post[]): Promise<void> {
   state.data.seized = [];
   const four = WAITING.map(([id, x, y]) => {
     const reaper = new Reaper(game, x * TILE, y * TILE, id);
-    reaper.setFlipX(true).setAlpha(0);
+    reaper.setFlipX(true).setVisible(false);
     game.combat.add(reaper);
     game.collide(reaper);
     return reaper;
@@ -294,7 +295,9 @@ async function endure(game: GameScene, posts: readonly Post[]): Promise<void> {
   player.face(1);
   [0, 39].forEach((column) => dropGate(game, column, FLOOR));
   for (const reaper of four) {
-    game.tweens.add({ targets: reaper, alpha: 1, duration: 700 });
+    // Salen de la noche: primero el contorno.
+    reaper.setVisible(true);
+    void fromShadow(game, reaper);
     audio.sfx('step');
     await game.wait(420);
   }

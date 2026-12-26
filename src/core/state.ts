@@ -59,6 +59,8 @@ interface SaveData {
   bond: number;
   /** Lugar donde quedó cada cosa que se puede mover, como las grúas. */
   dials: Record<string, number>;
+  /** Cómo se veía cada lugar la última vez que Rook estuvo ahí: si cambió, lo ve cambiar. */
+  sights: Record<string, string>;
   log: PlayLog;
 }
 
@@ -77,6 +79,7 @@ function freshSave(): SaveData {
     kills: {},
     bond: 20,
     dials: {},
+    sights: {},
     log: { rooms: {}, shots: 0, swings: 0 },
   };
 }

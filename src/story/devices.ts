@@ -12,21 +12,27 @@ export interface Gate {
   open(): void;
 }
 
+const GATE = { dropPx: 5 * TILE, fallMs: 260 } as const;
+
 /** Compuerta que cae detrás de Rook y cierra la arena. */
 export function dropGate(game: GameScene, column: number, floorRow: number): Gate {
-  const gate = addGate(game, column, floorRow);
+  const gate = addGate(game, column, floorRow, true);
   audio.sfx('gate');
-  game.fx.shake(4, 200);
   return gate;
 }
 
 /** Compuerta de 4 baldosas de alto que sube al abrirse. */
-export function addGate(game: GameScene, column: number, floorRow: number): Gate {
+export function addGate(game: GameScene, column: number, floorRow: number, falling = false): Gate {
   const x = (column + 0.5) * TILE;
   const y = (floorRow - 2) * TILE;
   const door = game.physics.add.staticImage(x, y, ATLAS, 'prop/gate').setDepth(DEPTH.prop + 5);
   door.body.setSize(TILE, 4 * TILE);
   game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image);
+  // Ya frena desde el primer momento, pero se la ve caer: la hoja baja del marco y levanta polvo al llegar.
+  if (falling) game.tweens.add({ targets: door, y: { from: y - GATE.dropPx, to: y }, duration: GATE.fallMs, ease: 'Quad.in', onComplete: () => {
+    game.fx.shake(4, 200);
+    game.fx.puff(x, floorRow * TILE - 4, 1);
+  } });
   let opened = false;
   return {
     open: () => {

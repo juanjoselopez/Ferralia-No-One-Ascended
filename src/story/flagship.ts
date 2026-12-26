@@ -7,15 +7,18 @@ import { BOSS_XP } from '../data/skills';
 import { HarrowDeck } from '../entities/bosses/harrow';
 import { HarrowRamp } from '../entities/bosses/harrowRamp';
 import { HarrowSea } from '../entities/bosses/harrowSea';
-import type { GameScene } from '../scenes/game';
+import type { GameScene, Passage } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { dropGate } from './devices';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { goDown } from './passing';
 import { release } from './stands';
 import { teach } from './undercity';
 
 const FLOOR = 19;
+/** El barco resbala por la grada: a qué velocidad pasa la costa, y cuánto sube al bajar la cubierta. */
+const SLIP = { speed: 14, climb: 34, rampMs: 2600, rush: 190, rushMs: 1500 } as const;
 
 /** Del lado que no se ve desde la tribuna. */
 const ramp: Story = (game) => {
@@ -27,9 +30,9 @@ const ramp: Story = (game) => {
     await ui.talk('C9-ramp');
     // Miri baja por la escotilla, hacia las válvulas.
     await walk(game, miri, 'miri', 3.4, 1100);
-    game.tweens.add({ targets: miri, alpha: 0, y: miri.y + 14, duration: 420, onComplete: () => miri.destroy() });
-    audio.sfx('door');
-    await game.wait(600);
+    await goDown(game, miri);
+    miri.destroy();
+    await game.wait(300);
     state.set('C9-ramp');
     state.healFully();
     state.save({ room: 'al_ramp', spawn: 'beacon' });
@@ -65,22 +68,30 @@ async function launch(game: GameScene, gates: readonly ReturnType<typeof dropGat
     fx.shake(4 + i, 180);
     await game.wait(300);
   }
+  // Primero se mueve el astillero, apenas: tarda un momento en notarse que el que se mueve es el barco.
+  audio.sfx('creak');
+  game.room.backdrop.glide(SLIP.speed, SLIP.climb, SLIP.rampMs);
+  await game.wait(900);
   const boss = addBoss(game, new HarrowRamp(game, 6.5 * TILE, FLOOR * TILE));
   boss.face(1);
   await bossFight(game, { boss, flag: 'harrow.2', subtitle: 'boss.harrow.two', intro: 'C9-harrow-two', hint: 'hint.harrow2', xp: 0, music: 'boss', quiet: true, more: true, gates, after: 'none' });
-  // Toca el agua.
+  // Se suelta del todo: la costa pasa corriendo, la proa toca el agua y la ola barre la cubierta.
   player.frozen = true;
+  audio.sfx('creak');
+  game.room.backdrop.glide(SLIP.rush, SLIP.climb, SLIP.rushMs);
+  fx.shake(5, SLIP.rushMs);
+  await game.wait(SLIP.rushMs);
   audio.sfx('quake');
   audio.sfx('splash');
   fx.shake(14, 900);
-  await game.wait(500);
-  afloat(game);
+  afloat(game, 'wave');
 }
 
-function afloat(game: GameScene): void {
+/** Atrás de la ola queda la misma cubierta, bajo el mismo cielo. Lo que se fue es la tierra. */
+function afloat(game: GameScene, by: Passage = 'fade'): void {
   state.healFully();
   state.save({ room: 'al_sea', spawn: 'left' });
-  game.travel({ room: 'al_sea', spawn: 'left', by: 'fade' });
+  game.travel({ room: 'al_sea', spawn: 'left', by });
 }
 
 const sea: Story = (game) => {
@@ -115,12 +126,12 @@ async function hisShip(game: GameScene): Promise<void> {
   player.frozen = true;
   // Se da vuelta una vez, saluda y baja.
   harrow.play('harrow/walk').setFlipX(false);
-  game.tweens.add({ targets: harrow, x: 37 * TILE, duration: 1900 });
-  await game.wait(1900);
-  harrow.play('harrow/salute').setFlipX(true);
-  await game.wait(1100);
-  game.tweens.add({ targets: harrow, y: harrow.y + 60, alpha: 0, duration: 900 });
+  game.tweens.add({ targets: harrow, x: 33.6 * TILE, duration: 1300 });
   await game.wait(1300);
+  harrow.play('harrow/salute').setFlipX(true);
+  await game.wait(1300);
+  await goDown(game, harrow);
+  await game.wait(500);
   // Cuatro golpes desde abajo: tres válvulas y la que se traba.
   for (let i = 0; i < 4; i++) {
     audio.sfx('clank');

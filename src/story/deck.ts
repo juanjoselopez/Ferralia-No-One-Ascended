@@ -12,6 +12,7 @@ import { addBoss, bossFight } from './bosses';
 import { dropGate } from './devices';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { climbAboard, fromShadow } from './passing';
 import { release } from './stands';
 import { talkOnce } from './undercity';
 
@@ -83,13 +84,7 @@ async function byName(game: GameScene, pair: readonly Phaser.GameObjects.Image[]
     const person = game.add.sprite(6 * TILE, FLOOR * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc);
     person.setOrigin(0.5, 62 / 64);
     await walk(game, person, id, (BOATS[i % 2] ?? BOATS[0]) - 1 + (i % 3), 2600 + (i % 2) * 1500);
-    audio.sfx('step');
-    await new Promise<void>((resolve) => {
-      game.tweens.add({ targets: person, y: person.y - 20, alpha: { value: 0, delay: 160 }, duration: 320, onComplete: () => {
-        person.destroy();
-        resolve();
-      } });
-    });
+    await climbAboard(game, person, pair[i % 2] ?? pair[0]);
   });
   await Promise.all(boarding);
   pair.forEach((boat) => boat.setFrame('prop/lifeboat/1'));
@@ -99,13 +94,14 @@ async function byName(game: GameScene, pair: readonly Phaser.GameObjects.Image[]
   await game.wait(900);
   await ui.talk('C10-boats-girl');
   await game.wait(600);
-  game.tweens.add({ targets: girl, y: girl.y - 24, x: girl.x + 58, alpha: { value: 0, delay: 360 }, duration: 620 });
-  await game.wait(900);
+  girl.play('girl/idle');
+  await climbAboard(game, girl, pair[1] ?? pair[0]);
+  await game.wait(300);
   player.face(-1);
   await ui.talk('C10-boats-last');
   await walk(game, ofelia, 'ofelia', 29, 2600);
-  game.tweens.add({ targets: ofelia, alpha: 0, y: ofelia.y - 16, duration: 420 });
-  await game.wait(700);
+  await climbAboard(game, ofelia, pair[1] ?? pair[0]);
+  await game.wait(300);
   main.startFollow(player, true, 0.14, 0.16, 0, 34);
   state.set('C10-aboard');
   state.healFully();
@@ -199,12 +195,13 @@ async function hisName(game: GameScene, props: Bow): Promise<void> {
   audio.sfx('pickup');
   await game.wait(900);
   // Un aplauso. Uno solo, sin apuro.
-  const masked = things.addPerson('masked', SPOT.lever - 1.3, FLOOR, true).setAlpha(0);
-  const counter = things.addPerson('tallyman', SPOT.counter, FLOOR, true).setAlpha(0);
+  // Estaban ahí desde antes, donde no llega ninguna luz.
+  const masked = things.addPerson('masked', SPOT.lever - 1.3, FLOOR, true).setTint(0x0e0a16);
+  const counter = things.addPerson('tallyman', SPOT.counter, FLOOR, true).setTint(0x0e0a16);
   for (let i = 0; i < 4; i++) {
     audio.sfx('knock');
     await game.wait(620);
-    if (i === 1) game.tweens.add({ targets: [masked, counter], alpha: 1, duration: 500 });
+    if (i === 1) for (const figure of [masked, counter]) void fromShadow(game, figure);
   }
   masked.setFlipX(true).play('masked/lever');
   main.stopFollow().pan(27 * TILE, main.midPoint.y, 1300, 'Sine.easeInOut');

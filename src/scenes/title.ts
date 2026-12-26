@@ -3,7 +3,7 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, DEPTH, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
-import { looksOf, stock } from '../core/scenery';
+import { neededFor, stock } from '../core/scenery';
 import { state } from '../core/state';
 import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
@@ -68,7 +68,7 @@ export class TitleScene extends Phaser.Scene {
     menu?.setDepth(-1);
     const arrival: Arrival = state.data.checkpoint;
     this.cameras.main.fadeOut(400, 13, 10, 24);
-    const ready = stock(this.textures, looksOf(getRoom(arrival.room).backdrop));
+    const ready = stock(this.textures, neededFor(getRoom(arrival.room).backdrop));
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => void ready.then(() => {
       this.scene.launch('ui');
       this.scene.start('game', arrival);

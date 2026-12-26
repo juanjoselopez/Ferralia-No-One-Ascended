@@ -88,8 +88,9 @@ async function asks(game: GameScene): Promise<void> {
   ui.letterbox(false);
   nine.play('nine/melt');
   audio.sfx('dissolve');
-  game.tweens.add({ targets: nine, scaleY: 0.1, alpha: 0, duration: 900, onComplete: () => nine.destroy() });
-  await game.wait(900);
+  // Se aplasta, queda un charco, y el charco se va por la rejilla.
+  game.tweens.chain({ targets: nine, tweens: [{ scaleY: 0.1, scaleX: 1.3, duration: 700, ease: 'Sine.in' }, { scaleX: 0.05, scaleY: 0.05, duration: 800, ease: 'Quad.in' }], onComplete: () => nine.destroy() });
+  await game.wait(1500);
   state.set('nine.dead');
   state.healFully();
   state.save({ room: 'ca_mirror', spawn: 'left' });
