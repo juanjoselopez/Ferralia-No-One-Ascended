@@ -61,7 +61,7 @@ export const SLUICE_ROOMS: RoomDef[] = [
     props: [...back('bigwheel', 32, 22, 82), ...back('glasswall', 28, 50), ...row('makerlamp', 18, 3.4), ...row('makerlamp', 14, 99)],
     enemies: [['eel', 22, 24], ['jelly', 50, 24], ['eel', 80, 35], ['jelly', 84, 20], ['turtle', 48, 36]],
     leaks: [{ id: 'leak.4', x: 41, y: 14 }],
-    pickups: [{ kind: 'item', id: 'mark.5', x: 82, y: 8 }],
+    pickups: [{ kind: 'item', id: 'mark.5', x: 82, y: 8 }, { kind: 'gear', id: 'gear.lockdeep', x: 21, y: 36 }],
     hints: [{ x: 7, range: 4, text: 'hint.wheel' }],
     exits: [{ rect: [0, 14, 1, 4], to: 'c_wheels', spawn: 'right' }, { rect: [103, 10, 1, 4], to: 'c_cold', spawn: 'left' }],
     spawns: { left: [3, 18], right: [100.5, 14] },

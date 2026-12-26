@@ -152,7 +152,7 @@ export const DECK_ROOMS: RoomDef[] = [
     props: [...row('sealdoor/0', 19, 8), ...row('sealdoor/0', 19, 36)],
     beacon: { x: 22, y: 19, spawn: 'beacon' },
     examine: [{ x: 36, y: 19, talk: 'C10-lockdoor' }],
-    exits: [],
-    spawns: { start: [14, 19], beacon: [22, 19] },
+    exits: [{ rect: [35, 16, 2, 3], to: 'sc_hall', spawn: 'left', door: true, requires: 'C11-01' }],
+    spawns: { start: [14, 19], beacon: [22, 19], door: [36, 19] },
   },
 ];

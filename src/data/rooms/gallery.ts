@@ -33,7 +33,7 @@ const GALLERIES: RoomDef[] = [
     props: [...back('glasswall', 21, 8, 48.5, 92), ...back('glasswall', 16, 24, 40, 58, 80), ...row('makerlamp', 22, 14, 50, 106), ...row('sign', 22, 46.6)],
     enemies: [['eel', 34, 24.6], ['jelly', 46, 15], ['eel', 66, 24.6], ['eel', 78, 24.6], ['jelly', 90, 17]],
     leaks: [{ id: 'leak.1', x: 98, y: 14 }],
-    pickups: [{ kind: 'gear', id: 'gear.glassgallery', x: 57, y: 14.4 }, { kind: 'item', id: 'mark.3', x: 111, y: 22 }],
+    pickups: [{ kind: 'gear', id: 'gear.glassgallery', x: 57, y: 14.4 }, { kind: 'item', id: 'mark.3', x: 111, y: 22 }, { kind: 'core', id: 'core.glassdeep', x: 72, y: 27 }],
     exits: [{ rect: [0, 18, 1, 4], to: 'w_intake', spawn: 'right' }, { rect: [115, 18, 1, 4], to: 'w_levels', spawn: 'left' }],
     spawns: { left: [3, 22], right: [112.5, 22] },
   },

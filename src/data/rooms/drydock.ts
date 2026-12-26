@@ -95,7 +95,7 @@ export const DRY_ROOMS: RoomDef[] = [
     bulkheads: [{ id: 'bulk.slip2', column: 80, floor: 20 }],
     props: [...row('barrel', 20, 5, 96), ...row('crate', 20, 98.6)],
     enemies: [['plated', 90, 20]],
-    pickups: [{ kind: 'core', id: 'core.slip', x: 55, y: 12 }],
+    pickups: [{ kind: 'core', id: 'core.slip', x: 55, y: 12 }, { kind: 'core', id: 'core.slipdeep', x: 60, y: 26 }],
     hints: [{ x: 9, range: 6, text: 'hint.sprint', until: 'bulk.slip2', needs: 'can.sprint' }, { x: 42, range: 5, text: 'hint.skim', until: 'bulk.slip2', needs: 'can.sprint' }],
     exits: [{ rect: [0, 16, 1, 4], to: 'di_tarp', spawn: 'right' }, { rect: [103, 16, 1, 4], to: 'cu_quay', spawn: 'left' }],
     spawns: { left: [3, 20], right: [100.5, 20] },

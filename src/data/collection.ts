@@ -13,6 +13,12 @@ export interface CollectionDef {
 const record = (id: string, name: TextKey, text: TextKey): CollectionDef => ({ id, kind: 'record', frame: 'item/note/0', name, text });
 const relic = (id: string, name: TextKey, text: TextKey): CollectionDef => ({ id, kind: 'relic', frame: 'item/relic/0', name, text });
 
+/** Las treinta chapas de la clase de Eco, cada una con su nombre. */
+const CLASS_TAGS = [
+  'tag11.1', 'tag11.2', 'tag11.3', 'tag11.4', 'tag11.5', 'tag11.6', 'tag11.7', 'tag11.8', 'tag11.9', 'tag11.10', 'tag11.11', 'tag11.12', 'tag11.13', 'tag11.14', 'tag11.15',
+  'tag11.16', 'tag11.17', 'tag11.18', 'tag11.19', 'tag11.20', 'tag11.21', 'tag11.22', 'tag11.23', 'tag11.24', 'tag11.25', 'tag11.26', 'tag11.27', 'tag11.28', 'tag11.29', 'tag11.30',
+] as const;
+
 export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.1', 'relic.1', 'P-04.6'),
   relic('relic.2', 'relic.2', 'C1-relic.1'),
@@ -47,6 +53,9 @@ export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.31', 'relic.31', 'C10-relic.1'),
   relic('relic.32', 'relic.32', 'C10-relic.2'),
   relic('relic.33', 'relic.33', 'C10-relic.3'),
+  relic('relic.34', 'relic.34', 'C11-relic.1'),
+  relic('relic.35', 'relic.35', 'C11-relic.2'),
+  relic('relic.36', 'relic.36', 'C11-relic.3'),
   record('P-10-memory-1', 'record.1', 'P-10.30'),
   record('P-10-memory-2', 'record.2', 'P-10.32'),
   record('P-10-memory-3', 'record.3', 'P-10.35'),
@@ -136,6 +145,12 @@ export const COLLECTION: readonly CollectionDef[] = [
   { id: 'item.oldletters', kind: 'item', frame: 'item/mail/0', name: 'item.oldletters', text: 'item.oldletters.text' },
   { id: 'item.celkey', kind: 'item', frame: 'item/celkey/0', name: 'item.celkey', text: 'item.celkey.text' },
   { id: 'C6-rocco-3', kind: 'item', frame: 'item/bolt/0', name: 'item.felted', text: 'item.felted.text' },
+  ...(['tomas.1', 'tomas.2', 'tomas.3', 'tomas.4', 'tomas.5'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/rescue/0', name: id, text: `${id}.text` })),
+  ...CLASS_TAGS.map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/classtag/0', name: id, text: 'item.classtag.text' })),
+  { id: 'item.classphoto', kind: 'item', frame: 'item/photo/0', name: 'item.classphoto', text: 'item.classphoto.text' },
+  { id: 'nights.all', kind: 'item', frame: 'item/tone/0', name: 'item.nights', text: 'item.nights.text' },
+  { id: 'C11-diver-end', kind: 'item', frame: 'item/focus/0', name: 'item.rescuelight', text: 'item.rescuelight.text' },
+  { id: 'C11-07', kind: 'item', frame: 'item/crystal/0', name: 'item.crystal', text: 'item.crystal.text' },
 ];
 
 export const collectionEntry = (id: string): CollectionDef | undefined => COLLECTION.find((entry) => entry.id === id);

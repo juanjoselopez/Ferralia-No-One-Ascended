@@ -817,6 +817,55 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 25 }, bond: 3 },
   },
   {
+    id: 'goodmorning', kind: 'main', trunk: true, name: 'quest.goodmorning', start: 'ch10.done',
+    steps: [
+      { done: 'C11-eco', text: 'quest.goodmorning.1', room: 'sc_class' },
+      { done: 'C11-suit', text: 'quest.goodmorning.2', room: 'sc_exit' },
+      { done: 'C11-queue', text: 'quest.goodmorning.3', room: 'rf_queue' },
+      { done: 'C11-sentinel-end', text: 'quest.goodmorning.4', room: 'rf_sentinel' },
+      { done: 'C11-choir-end', text: 'quest.goodmorning.5', room: 'pz_choir' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 } },
+  },
+  {
+    id: 'noneascended', kind: 'main', trunk: true, name: 'quest.noneascended', start: 'C11-choir-end',
+    steps: [
+      { done: 'C11-gate', text: 'quest.noneascended.1', room: 'as_gate' },
+      { done: 'C11-diver-end', text: 'quest.noneascended.2', room: 'as_diver' },
+      { done: 'C11-cerberus-end', text: 'quest.noneascended.3', room: 're_cerberus' },
+      { done: 'C11-shaft', text: 'quest.noneascended.4', room: 'si_shaft' },
+      { done: 'C11-argument-end', text: 'quest.noneascended.5', room: 'si_last' },
+      { done: 'C11-05', text: 'quest.noneascended.6', room: 'ar_sibyl' },
+      { done: 'C11-08', text: 'quest.noneascended.7', room: 'up_run' },
+    ],
+    reward: { xp: { wrench: 60, gauntlet: 60 }, bond: 5 },
+  },
+  {
+    id: 'nights', kind: 'side', name: 'quest.nights', start: 'C11-nights',
+    steps: [{ done: 'nights.all', text: 'quest.nights.1', room: 'sc_play' }],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 6 },
+  },
+  {
+    id: 'rollcall', kind: 'side', name: 'quest.rollcall', start: 'C11-tags-1',
+    steps: [{ done: 'count.tag11.30', text: 'quest.rollcall.1', room: 'sc_play' }, { done: 'C11-tags-end', text: 'quest.rollcall.2', room: 'sc_class' }],
+    reward: { xp: { wrench: 40, gauntlet: 40 } },
+  },
+  {
+    id: 'onemore', kind: 'side', name: 'quest.onemore', start: 'tomas.1',
+    steps: [{ done: 'count.tomas.5', text: 'quest.onemore.1', room: 'sc_exit' }],
+    reward: { xp: { wrench: 30, gauntlet: 40 } },
+  },
+  {
+    id: 'eachlight', kind: 'side', name: 'quest.eachlight', start: 'C11-lamps-1',
+    steps: [{ done: 'C11-lamps-2', text: 'quest.eachlight.1', room: 'av_lamps' }],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'above', kind: 'side', name: 'quest.above', start: 'ch11.done',
+    steps: [{ done: 'C11-paint-1', text: 'quest.above.1', room: 'dump' }],
+    reward: { xp: { wrench: 20, gauntlet: 20 }, bond: 3 },
+  },
+  {
     id: 'nextboard', kind: 'side', name: 'quest.nextboard', start: 'C5-leak-end',
     steps: [{ done: 'C5-nadia-1', text: 'quest.nextboard.1', room: 'g_inn' }],
     reward: { xp: { wrench: 25, gauntlet: 25 }, bond: 4 },

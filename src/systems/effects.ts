@@ -33,6 +33,14 @@ export class Effects {
     this.scene.tweens.add({ targets: drop, y: y + 20, alpha: 0, duration: 460, ease: 'Quad.in', onComplete: () => drop.destroy() });
   }
 
+  /** Burbujas que se escapan y suben. */
+  bubbles(x: number, y: number, count: number): void {
+    for (let i = 0; i < count; i++) {
+      const bubble = this.scene.add.image(x + (Math.random() - 0.5) * 18, y + (Math.random() - 0.5) * 14, ATLAS, 'fx/dot/0').setTint(0xd8f8ff).setAlpha(0.85).setScale(0.6 + Math.random() * 0.9).setDepth(DEPTH.fx);
+      this.scene.tweens.add({ targets: bubble, y: y - 30 - Math.random() * 34, x: bubble.x + (Math.random() - 0.5) * 20, alpha: 0, duration: 620 + Math.random() * 500, onComplete: () => bubble.destroy() });
+    }
+  }
+
   /** Soplido de Eco: tres bocanadas que corren hacia adelante. */
   gust(x: number, y: number, direction: number): void {
     for (const i of [0, 1, 2]) {

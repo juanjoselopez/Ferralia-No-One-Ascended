@@ -29,6 +29,12 @@ const giftGoals = (): Record<string, Place[]> => Object.fromEntries(([1, 2, 3, 4
 /** A dónde vuelve cada cosa con etiqueta. */
 const returnGoals = (): Record<string, Place[]> => Object.fromEntries(RETURNS.map(({ n, room, x, y }) => [`C10-back-${n}`, [{ room, x, y }]]));
 
+/** Dónde espera cada noche atrasada de Miri. */
+const NIGHT_SPOTS = [
+  [5, 'sc_play', 87, 19], [2, 'av_street', 50, 18], [7, 'av_bridge', 102, 32], [9, 'av_tower', 24, 28], [11, 'av_lamps', 120, 26], [3, 'rf_beacon', 40, 19],
+  [4, 'pz_fountain', 98, 24], [8, 'as_seats', 106, 20], [6, 're_pipes', 12, 19], [12, 're_square', 20, 22], [10, 'si_shaft', 47, 15], [13, 'si_inventory', 90, 19],
+] as const;
+
 export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   // Prólogo
   'sink.gate': at('sink', 50, 16),
@@ -199,6 +205,23 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C10-aboard': at('dk_boats', 24),
   'auditor.dead': arena('dk_bow'),
   'C10-settled': at('dk_bow', 27),
+  // Capítulo 11
+  'C11-eco': at('sc_class', 41),
+  'C11-suit': at('sc_exit', 24),
+  'C11-queue': at('rf_queue', 8, 32),
+  'C11-sentinel-end': arena('rf_sentinel'),
+  'C11-choir-end': arena('pz_choir'),
+  'C11-gate': at('as_gate', 8),
+  'C11-diver-end': at('as_diver', 32, 22),
+  'C11-cerberus-end': arena('re_cerberus'),
+  'C11-shaft': at('si_shaft', 8, 78),
+  'C11-argument-end': arena('si_last'),
+  'C11-05': at('ar_sibyl', 22, 26),
+  'C11-08': [{ room: 'ar_sibyl', x: 38, y: 26, until: 'C11-call' }, { room: 'up_run', x: 36, y: 6 }],
+  'C11-tags-end': at('sc_class', 41),
+  'C11-paint-1': at('dump', 36),
+  'C11-lamps-2': Array.from({ length: 10 }, (_, i): Place => ({ room: 'av_lamps', x: 18 + i * 11, y: 26, until: `feralia.${i + 1}` })),
+  'nights.all': NIGHT_SPOTS.map(([n, room, x, y]): Place => ({ room, x, y, until: `night.${n}` })),
   ...returnGoals(),
   ...giftGoals(),
   'buckets.all': [

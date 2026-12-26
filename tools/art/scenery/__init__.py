@@ -3,9 +3,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from . import brig, fleet, oil, prologue, stone, tally, tide, timber, verdin, volt, waste
+from . import brig, fleet, oil, prologue, stone, sunken, tally, tide, timber, verdin, volt, waste
 
-SCENES = {name: paint for part in (prologue, waste, tide, timber, oil, stone, verdin, volt, fleet, tally, brig) for name, paint in part.SCENES.items()}
+SCENES = {name: paint for part in (prologue, waste, tide, timber, oil, stone, verdin, volt, fleet, tally, brig, sunken) for name, paint in part.SCENES.items()}
 ORDER = ("sky", "far", "mid", "near")
 
 

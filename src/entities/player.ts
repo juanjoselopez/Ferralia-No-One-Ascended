@@ -13,12 +13,15 @@ import { input } from '../systems/input';
 import { Actor, approach, PERSON_FEET, PERSON_HEIGHT } from './actor';
 import { Aerial } from './aerial';
 import { CableRide } from './cable';
+import { Cannon } from './cannon';
 import { Gauntlet } from './gauntlet';
 import { Hook } from './hook';
 import { Lance } from './lance';
 import { Roll } from './roll';
 import { Shackle } from './shackle';
+import { Spiral } from './spiral';
 import { Sprint } from './sprint';
+import { Swim } from './swim';
 import { Wade } from './wade';
 import { Wrench } from './wrench';
 
@@ -76,7 +79,7 @@ export class Player extends Actor {
   private wasGrounded = true;
   private assistShield = true;
   private readonly aerial: Aerial;
-  private readonly wrench: Wrench;
+  readonly wrench: Wrench;
   private readonly gauntlet: Gauntlet;
   private readonly lance: Lance;
   readonly roll: Roll;
@@ -84,6 +87,9 @@ export class Player extends Actor {
   readonly shackle: Shackle;
   readonly cable: CableRide;
   readonly wade: Wade;
+  readonly swim: Swim;
+  readonly spiral: Spiral;
+  readonly cannon: Cannon;
   readonly sprint: Sprint;
   /** Velocidad de lo que pisa ahora o pisaba hace un instante: al saltar, se la lleva. */
   private carried = { x: 0, left: 0 };
@@ -106,6 +112,9 @@ export class Player extends Actor {
     this.shackle = new Shackle(game, this);
     this.cable = new CableRide(game, this);
     this.wade = new Wade(game, this);
+    this.swim = new Swim(game, this);
+    this.spiral = new Spiral(game, this);
+    this.cannon = new Cannon(game, this);
     this.sprint = new Sprint(game, this);
   }
 
@@ -263,52 +272,77 @@ export class Player extends Actor {
       this.sprint.reset();
       this.held = undefined;
       this.wind = 0;
-      this.body.setAllowGravity(true);
+      this.spiral.reset();
+      this.cannon.reset();
+      this.body.setAllowGravity(!this.swim.hover());
       if (this.wade.medium === 'water') this.wade.tick(dt);
     } else if (this.held) {
       this.dangle(this.held);
     } else if (this.hurtTime <= 0 && this.roll.tick()) {
       this.gauntlet.reset();
+    } else if (this.hurtTime <= 0 && this.cannon.tick(dt)) {
+      this.gauntlet.reset();
+      this.wrench.cancel();
     } else if (this.hurtTime <= 0) {
       this.swapArms();
-      this.handleDash();
-      if (this.roll.active) {
-        // Empieza en este mismo cuadro.
-      } else if (!this.dashing && this.cable.tick(dt)) {
-        this.aerial.reset();
-        this.wrench.cancel();
-        this.gauntlet.tick(dt);
-        this.handleEco(dt);
-      } else if (this.hook.tick(dt)) {
-        this.aerial.reset();
-        this.wrench.cancel();
-        this.gauntlet.tick(dt);
-        this.handleEco(dt);
-      } else if (this.dashing) {
-        if (input.pressed('shoot') && state.can('disc') && this.game.disc.throw(this.x + this.facing * 14, this.y - 20, this.facing)) this.gauntlet.raise();
-        // La estocada alarga el Impulso lo que dura el golpe.
-        this.dashTime = this.wrench.tickDash() || this.dashTime;
-      } else {
-        this.wade.tick(dt);
-        this.sprint.tick(dt);
-        this.handleRun(dt);
-        this.sprint.ram();
-        if (this.wade.medium === 'mud') this.aerial.reset();
-        else if (this.aerial.tickGrip()) this.airDashUsed = this.airJumpUsed = false;
-        this.handleJump();
-        this.handleDive();
-        if (this.wade.medium === 'air') this.aerial.tickGlide();
-        if (!this.aerial.diving) this.wrench.tick();
-        if (this.lance.tick(dt)) this.gauntlet.raise();
-        if (this.wrench.busy) this.gauntlet.lower();
-        if (this.gauntlet.tick(dt)) this.wrench.cancel();
-        this.handleEco(dt);
-      }
+      if (this.swim.tick(dt)) this.fightAfloat(dt);
+      else this.walk(dt);
     }
     if (this.hurtTime > -ROOK.reelMs) this.stayInside();
     this.applyFall();
     this.trackGround();
     this.animate();
+  }
+
+  /** Todo lo que se hace con los pies en el suelo, en el aire o a medio mojar. */
+  private walk(dt: number): void {
+    this.handleDash();
+    if (this.roll.active) {
+      // Empieza en este mismo cuadro.
+    } else if (!this.dashing && this.cable.tick(dt)) {
+      this.aerial.reset();
+      this.wrench.cancel();
+      this.gauntlet.tick(dt);
+      this.handleEco(dt);
+    } else if (this.hook.tick(dt)) {
+      this.aerial.reset();
+      this.wrench.cancel();
+      this.gauntlet.tick(dt);
+      this.handleEco(dt);
+    } else if (this.dashing) {
+      if (input.pressed('shoot') && state.can('disc') && this.game.disc.throw(this.x + this.facing * 14, this.y - 20, this.facing)) this.gauntlet.raise();
+      // La estocada alarga el Impulso lo que dura el golpe.
+      this.dashTime = this.wrench.tickDash() || this.dashTime;
+    } else {
+      this.wade.tick(dt);
+      this.sprint.tick(dt);
+      this.handleRun(dt);
+      this.sprint.ram();
+      if (this.wade.medium === 'mud') this.aerial.reset();
+      else if (this.aerial.tickGrip()) this.airDashUsed = this.airJumpUsed = false;
+      if (!this.spiral.tick(dt)) this.handleJump();
+      this.handleDive();
+      if (this.wade.medium === 'air') this.aerial.tickGlide();
+      if (!this.aerial.diving) this.wrench.tick();
+      if (this.lance.tick(dt)) this.gauntlet.raise();
+      if (this.wrench.busy) this.gauntlet.lower();
+      if (this.gauntlet.tick(dt)) this.wrench.cancel();
+      this.handleEco(dt);
+    }
+  }
+
+  /** Bajo el agua se pelea igual; lo que cambia es cómo se mueve. */
+  private fightAfloat(dt: number): void {
+    this.aerial.reset();
+    this.hook.cut();
+    this.cable.drop();
+    this.sprint.reset();
+    this.dashTime = 0;
+    this.wrench.tick();
+    if (this.lance.tick(dt)) this.gauntlet.raise();
+    if (this.wrench.busy) this.gauntlet.lower();
+    if (this.gauntlet.tick(dt)) this.wrench.cancel();
+    this.handleEco(dt);
   }
 
   /** Colgado de algo que lo lleva: solo puede forcejear. Quien lo sostiene mira cuántas veces lo hizo. */
@@ -368,6 +402,7 @@ export class Player extends Actor {
     this.dropTime -= dt;
     this.carried.left -= dt;
     this.aerial.countDown(dt);
+    this.spiral.countDown(dt);
     this.roll.countDown(dt);
     if (this.invulnerable > 0) {
       this.invulnerable -= dt;
@@ -446,7 +481,7 @@ export class Player extends Actor {
   }
 
   /** El envión: se lleva la velocidad de lo que pisaba. */
-  private launch(): void {
+  launch(): void {
     const { x, left } = this.carried;
     if (left <= 0 || Math.abs(x) < 20) return;
     const speed = this.body.velocity.x + x * CARRY.factor;
@@ -527,7 +562,7 @@ export class Player extends Actor {
   }
 
   private applyFall(): void {
-    if (this.dashing || this.hook.active || this.cable.active || this.upsideDown || this.aerial.diving || this.wade.medium !== 'air') return;
+    if (this.dashing || this.spiral.active || this.hook.active || this.cable.active || this.upsideDown || this.aerial.diving || this.swim.active || this.wade.medium !== 'air') return;
     const falling = this.body.velocity.y > 0;
     this.body.setGravityY(falling ? (ROOK.fallGravityFactor * (this.laden ? BALLAST.fall : 1) - 1) * this.scene.physics.world.gravity.y : 0);
     if (this.body.velocity.y > ROOK.maxFallSpeed) this.body.setVelocityY(ROOK.maxFallSpeed);
@@ -556,9 +591,9 @@ export class Player extends Actor {
     if (this.posed) return this.loop(this.posed);
     if (this.hurtTime > 0) return this.loop('rook/hurt');
     if (this.wrench.thrusting) return this.still(this.wrench.frame);
-    if (this.roll.active) return this.loop('rook/roll');
+    if (this.roll.active || this.spiral.active) return this.loop('rook/roll');
     if (this.hook.active || this.cable.active) return this.loop('rook/swing');
-    if (this.dashing) return this.loop('rook/dash');
+    if (this.dashing || this.swim.dashing) return this.loop('rook/dash');
     if (this.aerial.diving) return this.loop(this.wrench.divePose);
     if (this.aerial.grip) return this.loop('rook/wall');
     if (this.wrench.busy) return this.still(this.wrench.frame);
@@ -567,6 +602,7 @@ export class Player extends Actor {
     if (aiming && up) return this.loop('rook/shootup');
     if (this.upsideDown) return this.loop(Math.abs(this.body.velocity.x) > 12 ? 'rook/run' : 'rook/idle');
     if (!this.grounded) {
+      if (!aiming && this.swim.active) return this.loop('rook/swim');
       if (!aiming && this.wade.medium === 'water' && this.body.velocity.y > -ROOK.jumpSpeed / 2) return this.loop('rook/swim');
       if (aiming) return this.loop('rook/airshoot');
       return this.loop(this.body.velocity.y < 0 ? 'rook/jump' : 'rook/fall');
@@ -645,6 +681,8 @@ export class Player extends Actor {
     this.hook.cut();
     this.cable.drop();
     this.wade.medium = 'air';
+    this.swim.reset();
+    this.spiral.reset();
     this.aerial.reset();
     this.hurtTime = 120;
   }

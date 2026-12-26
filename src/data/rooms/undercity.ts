@@ -58,7 +58,7 @@ const TUNNELS: RoomDef[] = [
       { frame: 'prop/plank', x: 39, y: 19 }, { frame: 'prop/crate', x: 65, y: 19 },
     ],
     enemies: [['blob', 96, 19], ['crawler', 80.5, 8.6], ['blob', 70, 19], ['meter', 64, 19], ['crawler', 44, 8.6], ['blob', 41, 19], ['meter', 15, 19], ['crawler', 21, 8.6]],
-    pickups: [{ kind: 'gear', id: 'gear.canal', x: 60, y: 4 }],
+    pickups: [{ kind: 'gear', id: 'gear.canal', x: 60, y: 4 }, { kind: 'gear', id: 'gear.canaldeep', x: 56, y: 23 }],
     hints: [{ x: 68, range: 7, text: 'hint.meter' }],
     exits: [{ rect: [109, 15, 1, 4], to: 'u_gate', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_lock', spawn: 'right' }],
     spawns: { right: [106.5, 19], left: [3, 19] },
@@ -76,9 +76,9 @@ const TUNNELS: RoomDef[] = [
     solids: [[0, 29, 60, 10], [0, 0, 60, 5], [0, 0, 2, 39], [58, 0, 2, 39], [2, 15, 11, 2], [2, 21, 14, 1], [47, 21, 11, 2], [47, 5, 1, 12]],
     hardrocks: [{ id: 'hard.junction', column: 11, floor: 21 }],
     seals: [{ id: 'junction.root', column: 47, floor: 21 }],
-    carve: [[0, 25, 2, 4], [58, 25, 2, 4], [40, 29, 8, 7], [48, 33, 7, 3]],
+    carve: [[0, 25, 2, 4], [58, 25, 2, 4], [40, 29, 8, 7], [48, 33, 7, 3], [55, 32, 5, 4]],
     // El fondo se ve desde el primer día. Con el Sello ácido, además, se camina.
-    liquids: [[40, 29, 8, 7], [48, 33, 7, 3]],
+    liquids: [[40, 29, 8, 7], [48, 33, 7, 3], [55, 32, 5, 4]],
     platforms: [[26, 26, 5], [32, 23, 5], [25, 20, 6], [40, 22, 3]],
     buoys: [[20.4, 19]],
     props: [
@@ -90,8 +90,9 @@ const TUNNELS: RoomDef[] = [
     examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood' }],
     beacon: { x: 53.5, y: 29, spawn: 'beacon' },
     hints: [{ x: 14, range: 6, text: 'hint.collector' }],
-    exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_station', spawn: 'right' }],
-    spawns: { right: [56, 29], left: [3.5, 29], beacon: [53.5, 29] },
+    // Por el fondo se llega a la Avenida. El túnel estuvo ahí desde siempre.
+    exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_station', spawn: 'right' }, { rect: [59, 32, 1, 4], to: 'av_metro', spawn: 'right', requires: 'ch11.done' }],
+    spawns: { flooded: [56.5, 36], right: [56, 29], left: [3.5, 29], beacon: [53.5, 29] },
   },
   {
     // Subjefe 2: la Hilandera, que tiene a Pip.
@@ -151,7 +152,8 @@ const TUNNELS: RoomDef[] = [
     // Conducto vertical: enseña el Agarre y une el Subsuelo con la plaza y la Linterna.
     ...BASE, id: 'u_climb', name: 'room.u_climb', width: 30, height: 60, map: [9, 4, 1.5, 2],
     solids: [[0, 0, 8, 60], [22, 0, 8, 60], [0, 56, 30, 4], [0, 0, 30, 5], [13, 40, 3, 12], [15, 9, 7, 2], [12, 18, 2, 12]],
-    carve: [[22, 52, 8, 4], [0, 36, 8, 4], [1, 20, 7, 4]],
+    carve: [[22, 52, 8, 4], [0, 36, 8, 4], [1, 20, 7, 4], [22, 5, 6, 4]],
+    vaults: [{ id: 'vault.climb', column: 22, floor: 9 }],
     platforms: [[8, 40, 5], [8, 24, 3]],
     marks: [{ id: 'mark.climb', column: 7, floor: 24 }],
     props: [
@@ -159,7 +161,7 @@ const TUNNELS: RoomDef[] = [
       { frame: 'prop/lantern/on', x: 5, y: 39 }, { frame: 'prop/barrel', x: 20.5, y: 56 },
     ],
     enemies: [['crawler', 18, 13.4]],
-    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }],
+    pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }, { kind: 'core', id: 'core.vault', x: 26, y: 9 }],
     hints: [{ x: 14, range: 7, text: 'hint.grip' }],
     exits: [
       { rect: [29, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },

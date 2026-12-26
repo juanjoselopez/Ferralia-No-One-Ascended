@@ -92,9 +92,14 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
 
 /** Salas de El Saldo. */
 const SHIP = /^(bi|en|st|bk|dk|fo)_/;
+/** La esclusa y todo lo que hay abajo. */
+const SUNKEN = /^(fo|sc|av|rf|pz|as|re|si|ar)_/;
 
-/** Mientras Rook está a bordo, los Faros solo llevan a otros Faros del barco. */
-export const withinReach = (room: string): boolean => !state.has('C10-taken') || state.has('ch10.done') || SHIP.test(room);
+/** A bordo, los Faros solo llevan a otros Faros del barco; abajo, a los de abajo. Nadie sabe todavía que Rook está con vida. */
+export const withinReach = (room: string): boolean => {
+  if (!state.has('C10-taken') || state.has('ch11.done')) return true;
+  return state.has('ch10.done') ? SUNKEN.test(room) : SHIP.test(room);
+};
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
 
@@ -106,7 +111,11 @@ export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>
   ambient ?? ((/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG)) || (id === 'gr_stand' && eve()) ? NIGHT_TINT : undefined);
 
 /** Música de la sala. En la Grada, después de la botadura, la misma melodía queda sin banda. */
-export const tuneOf = ({ music }: RoomDef): MusicId => (music === 'stand' && state.has(STAY_FLAG) ? 'standafter' : music);
+export const tuneOf = ({ music }: RoomDef): MusicId => {
+  if (music === 'stand' && state.has(STAY_FLAG)) return 'standafter';
+  // Con Eco despierto, a la caja de música de la escuela le aparecen las notas que faltaban.
+  return music === 'school' && state.has('C11-eco') ? 'recess' : music;
+};
 
 /** Con el río de vuelta no queda barro donde esconderse. */
 export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));
@@ -129,5 +138,9 @@ export const cleanWater = (def: RoomDef): readonly WaterDef[] => [
 ];
 
 /** Si alguien está hoy en la sala: hay quien llega, quien se va y quien pasa un tiempo en otro lado. */
-export const isPresent = ({ requires, until, away }: Pick<NpcDef, 'requires' | 'until' | 'away'>): boolean =>
+/** Se la llevaron a su propia casa. */
+const GONE = { id: 'miri', from: 'C11-08', until: 'C12-home' } as const;
+
+export const isPresent = ({ id, requires, until, away }: Pick<NpcDef, 'id' | 'requires' | 'until' | 'away'>): boolean =>
+  !(id === GONE.id && state.has(GONE.from) && !state.has(GONE.until)) &&
   (!requires || state.has(requires)) && !(until && state.has(until)) && !away?.some(([from, to]) => state.has(from) && !state.has(to));

@@ -14,6 +14,7 @@ import faces_machines as machines
 import faces_quarry as quarry
 import faces_refinery as refinery
 import faces_sewer as sewer
+import faces_sunken as sunken
 import faces_tide as tide
 import faces_volt as volt
 import faces_waste as waste
@@ -35,6 +36,7 @@ CAST = {
     volt: ("nela", "casimiro", "abel", "dominga", "salas", "volta", "kade", "switcher"),
     hull: ("remache", "harrow", "marga", "nilo", "yara", "auditor", "ostrich", "gorilla", "toucan", "crab"),
     ledger: ("ofelia", "nemesio", "baltasar", "girl", "tinta", "masked", "agua", "simon", "grano", "rosalba", "aire", "julian"),
+    sunken: ("sibyl", "cerberus", "argument", "sentinel", "siren", "operator", "child", "radio", "tomas"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 

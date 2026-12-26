@@ -24,6 +24,7 @@ import { Rodman, Spool, Toll } from './volt';
 import { Bramble, Pruner, Soot, Spore } from './woods';
 import { Abacus, Folder, Marker, Stamper, Taker, Weevil } from './ledger';
 import { Captain, Marine } from './navy';
+import { Angler, DeepSuit, Porter, Signal, Warder, Wire } from './sunken';
 import { Barnacle, Claw, Plated, Riveter } from './yard';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;
@@ -103,6 +104,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   stamper: (game, x, y) => new Stamper(game, x, y),
   weevil: (game, x, y) => new Weevil(game, x, y),
   folder: (game, x, y) => new Folder(game, x, y),
+  wire: (game, x, y) => new Wire(game, x, y),
+  diver: (game, x, y) => new DeepSuit(game, x, y),
+  angler: (game, x, y) => new Angler(game, x, y),
+  warder: (game, x, y) => new Warder(game, x, y),
+  signal: (game, x, y) => new Signal(game, x, y),
+  porter: (game, x, y) => new Porter(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

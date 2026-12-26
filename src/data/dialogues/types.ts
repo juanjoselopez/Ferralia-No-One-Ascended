@@ -14,6 +14,7 @@ export type Speaker =
   | 'nela' | 'casimiro' | 'abel' | 'dominga' | 'salas' | 'volta' | 'kade' | 'switcher'
   | 'remache' | 'harrow' | 'marga' | 'nilo' | 'yara' | 'auditor' | 'ostrich' | 'gorilla' | 'toucan' | 'crab' | 'marine'
   | 'ofelia' | 'nemesio' | 'baltasar' | 'girl' | 'tinta' | 'counter' | 'agua' | 'grano' | 'aire' | 'simon' | 'rosalba' | 'julian'
+  | 'sibyl' | 'cerberus' | 'argument' | 'sentinel' | 'siren' | 'operator' | 'child' | 'radio' | 'tomas'
   /** La máscara sin rayas: quien juega ya sabe quién es. Rook, no. */
   | 'masked'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */

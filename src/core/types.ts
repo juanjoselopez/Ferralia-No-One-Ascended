@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc' | 'sprint' | 'rail' | 'shackle' | 'swap';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'deckhouse' | 'abyssal';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'afloat' | 'posts' | 'bilge' | 'tween' | 'store' | 'silo' | 'books' | 'storm' | 'cabin10' | 'deepsea';
-export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'strand' | 'stand' | 'standafter' | 'dry' | 'weld' | 'hull' | 'hull2' | 'hull3' | 'hull4' | 'flag' | 'foreman' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'weather' | 'mask' | 'audit' | 'sinking' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc' | 'sprint' | 'rail' | 'shackle' | 'swap' | 'suit' | 'fins' | 'drylight' | 'spiral' | 'cannon';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'deckhouse' | 'abyssal' | 'school' | 'avenue' | 'shelter' | 'ascent' | 'supply' | 'silo11' | 'archive';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'afloat' | 'posts' | 'bilge' | 'tween' | 'store' | 'silo' | 'books' | 'storm' | 'cabin10' | 'deepsea' | 'school' | 'avenue' | 'shelter' | 'plaza' | 'ascent' | 'supply' | 'silo11' | 'archive' | 'sibyl' | 'citylit';
+export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'strand' | 'stand' | 'standafter' | 'dry' | 'weld' | 'hull' | 'hull2' | 'hull3' | 'hull4' | 'flag' | 'foreman' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'weather' | 'mask' | 'audit' | 'sinking' | 'school' | 'recess' | 'avenue' | 'shelter' | 'plaza' | 'ascent' | 'supply' | 'argus' | 'archive' | 'uprun' | 'sentinel' | 'choir' | 'diver11' | 'cerberus' | 'argument' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool' | 'barnacle' | 'riveter' | 'captain' | 'marine' | 'plated' | 'claw' | 'marker' | 'taker' | 'abacus' | 'stamper' | 'weevil' | 'folder';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool' | 'barnacle' | 'riveter' | 'captain' | 'marine' | 'plated' | 'claw' | 'marker' | 'taker' | 'abacus' | 'stamper' | 'weevil' | 'folder' | 'wire' | 'diver' | 'angler' | 'warder' | 'signal' | 'porter';
 
 export interface PropDef {
   frame: string;
@@ -461,6 +461,64 @@ export interface BanDef {
   y: number;
 }
 
+/** Farola de los Hacedores: encendida, abre un círculo sin agua. Centro y radio en baldosas. */
+export interface GlobeDef {
+  /** Con nombre, una vez encendida no se apaga más. */
+  id?: string;
+  x: number;
+  y: number;
+  r: number;
+  on?: boolean;
+  /** `fixed` no se puede golpear; `timer` se apaga sola; `buoy` está siempre prendida y se empuja a golpes. */
+  mode?: 'switch' | 'fixed' | 'timer' | 'buoy';
+  /** Cuánto dura encendida la que se apaga sola. */
+  ms?: number;
+  /** Las del mismo grupo se turnan: al encender una se apagan las otras. */
+  turns?: number;
+  needs?: string;
+  /** Reja que está abierta solo mientras dura esta luz: columna y fila del suelo. */
+  door?: readonly [column: number, floor: number];
+  /** La luz viene del techo o de una pelea: no hay farola que ver. */
+  hidden?: boolean;
+}
+
+/** Mamparo que se abre para siempre cuando todas sus farolas están encendidas. */
+export interface IrisDef extends LatchDef {
+  lamps: readonly string[];
+}
+
+/** Placa de peso: se abre con un tambor que cae encima. */
+export interface PadDef {
+  id: string;
+  x: number;
+  y: number;
+  gate: readonly [column: number, floor: number];
+}
+
+/** Torre de altavoces: cada tanto empuja el agua. En seco no se oye más que un ruido. */
+export interface SirenDef {
+  x: number;
+  /** Fila donde se apoya. */
+  y: number;
+  ms: number;
+}
+
+/** Red o reja fina que cierra un hueco de arriba: la rompe el Salto espiral. */
+export interface NetDef {
+  id: string;
+  strip: TileStrip;
+}
+
+/** Antena de los Hacedores: guarda una noche que Miri llamó y nadie contestó. */
+export interface AntennaDef {
+  id: string;
+  x: number;
+  y: number;
+}
+
+/** Corriente del fondo: zona y empuje en px por segundo. No existe donde hay luz. */
+export type CurrentDef = readonly [rect: TileRect, vx: number, vy: number];
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -618,6 +676,21 @@ export interface RoomDef {
   cables?: readonly (readonly [x1: number, y1: number, x2: number, y2: number])[];
   /** Postes que cargan a Rook con su signo. */
   posts?: readonly (readonly [x: number, floor: number, pole: Pole])[];
+  /** Ciudad hundida: fila desde la que todo es agua, salvo donde hay luz. */
+  sea?: number;
+  globes?: readonly GlobeDef[];
+  currents?: readonly CurrentDef[];
+  irises?: readonly IrisDef[];
+  /** Tambores huecos: suben en el agua y caen en la luz. */
+  casks?: readonly { x: number; y: number }[];
+  pads?: readonly PadDef[];
+  /** Tapas del suelo que solo hunde un tambor. */
+  grounds?: readonly NetDef[];
+  nets?: readonly NetDef[];
+  /** Mamparos de los Hacedores: solo los abre el Cañón. */
+  vaults?: readonly LatchDef[];
+  sirens?: readonly SirenDef[];
+  antennas?: readonly AntennaDef[];
   magnets?: readonly MagnetDef[];
   feed?: FeedDef;
   /** Nodos que solo enciende el Chip de Tormenta. */
