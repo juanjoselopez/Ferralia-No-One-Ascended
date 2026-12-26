@@ -159,7 +159,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
 - [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
 - [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.
-- [ ] ¿Barnaby es quien contó Nudo Viejo, el pueblo de Inés? Está propuesto en [CAPITULO_9.md](CAPITULO_9.md#14-lo-que-cambia-más-adelante-por-inés).
+- [x] Barnaby es quien contó Nudo Viejo, el pueblo de Inés. Se descubre en el 11. Ver [CAPITULO_9.md](CAPITULO_9.md#14-lo-que-cambia-más-adelante-por-inés).
 - [ ] La vida de Rook: desde el capítulo 7 cada uno trae ocho engranajes en vez de dieciséis. Con todos se llega a 27 puntos.
 - [x] Eco es un fragmento de SIBYL. El autor eligió insinuarlo en el capítulo 8; se descubre en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?

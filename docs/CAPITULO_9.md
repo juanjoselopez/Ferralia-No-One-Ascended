@@ -391,4 +391,4 @@ Nada de lo ya construido se toca: Inés viene cambiando desde el capítulo 3, y 
 
 **Inés no delata a nadie.** Cuando los Tasadores encuentren la Linterna, en el 11, no va a ser por ella, y conviene que quede claro.
 
-**Propuesta, por confirmar: quién contó Nudo Viejo.** El pueblo de Inés figura como «Contado» en una hoja del capítulo 4, con letra «muy prolija». En el 11, Barnaby confiesa: «Un invierno me tocó contar un pueblo, y me fui». Podría ser el mismo pueblo. Barnaby se fue porque ahí quedó una niña de cinco años y se la llevaron; Inés es esa niña. Se encontrarían en la Linterna en ruinas sin saberlo, y uno de los dos se da cuenta primero.
+**Quién contó Nudo Viejo** *(confirmado por el autor).* El pueblo de Inés figura como «Contado» en una hoja del capítulo 4, con letra «muy prolija». En el 11, Barnaby confiesa: «Un invierno me tocó contar un pueblo, y me fui». Es el mismo pueblo. Barnaby se fue porque ahí quedó una niña de cinco años y se la llevaron; Inés es esa niña. Se encuentran en la Linterna en ruinas sin saberlo, y uno de los dos se da cuenta primero. En este capítulo solo se ve que Barnaby reconoce la tiza.
