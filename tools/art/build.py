@@ -1,4 +1,4 @@
-"""Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos` para rehacer solo los fondos."""
+"""Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos` y `-- baldosas` para rehacer solo eso."""
 import json
 import sys
 from pathlib import Path
@@ -101,6 +101,8 @@ def scenery():
 
 
 def main():
+    if "baldosas" in sys.argv:
+        return save(tileset(), "tiles.png")
     scenery()
     if "fondos" in sys.argv:
         return

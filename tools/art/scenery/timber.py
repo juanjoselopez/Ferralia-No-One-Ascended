@@ -153,7 +153,7 @@ def woods():
         for k in range(9):   # Musgo y hongos en escalera.
             y = 40 + k * 31
             if (k + int(x)) % 3 == 0:
-                near.part(oval(x + w * .37, y + 6, 9, 3.2), "#D8A860", lambda u, v: .2 - .5 * v, rim=.3)
+                near.part(oval(x + w * (.3 + .1 * min(1, y / 240)), y + 6, 9, 3.2), "#D8A860", lambda u, v: .2 - .5 * v, rim=.3)
         near.part(line([(x - w * .2, 40), (x - w * .34, 150), (x - w * .22, 260)], 1), "#4E8048", .1)
     for x in range(-10, W, 52):
         foliage(near, x, 2 + (x * 5) % 14, 46, 20, "#2E6A44", rng, 20, 13, .02)

@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 
 from pixel import Canvas, cap, ell, mix, poly, rgb, tones
+from supports import PARTS, supports
 
 T = 16
 # Cada tema: relleno, detalle, superficie superior y plataforma.
@@ -69,7 +70,7 @@ THEMES = {
 # Temas que comparten la trama de otro, con sus propios colores.
 PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
-COLUMNS = 24
+COLUMNS = 24 + len(PARTS)
 
 
 def fill_tile(theme, rng):
@@ -253,7 +254,10 @@ def tileset() -> Image.Image:
     sheet = np.zeros((T * len(THEMES), T * COLUMNS, 4), np.uint8)
     for row, (theme, colors) in enumerate(THEMES.items()):
         _, detail, top, board = (rgb(v) for v in colors)
-        for col in range(COLUMNS):
+        # Aparte, para que los apoyos no cambien el azar de las baldosas.
+        for col, px in enumerate(supports(theme, colors, np.random.default_rng(row + 900))):
+            sheet[row * T:(row + 1) * T, (24 + col) * T:(25 + col) * T] = px
+        for col in range(SPIKE + 1):
             px = np.zeros((T, T, 4), np.uint8)
             if col < PLATFORM:
                 px[..., :3], px[..., 3] = fill_tile(theme, rng), 255

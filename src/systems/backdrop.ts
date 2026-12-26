@@ -62,7 +62,7 @@ export class Backdrop {
     const all = looksOf(this.id);
     const fresh = looks.map((look): Sheet => {
       const depth = DEPTH.backdrop + all.findIndex(({ key }) => key === look.key) * 2 + (alpha ? 0 : 1);
-      const sheet = add.tileSprite(0, 0, VIEW_W, VIEW_H, look.key);
+      const sheet = add.tileSprite(0, 0, VIEW_W, VIEW_H, look.key, '__BASE');
       const parts = [sheet];
       // En salas altas la capa baja: lo que cuelga del techo sigue hacia arriba en lugar de quedar cortado en el aire.
       if (look.factor && this.travelY) {
