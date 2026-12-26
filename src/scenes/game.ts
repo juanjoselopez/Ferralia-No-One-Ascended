@@ -7,6 +7,7 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { playlog } from '../core/playlog';
+import { looksOf, stock } from '../core/scenery';
 import { state } from '../core/state';
 import { cleanWater, lingers, miriVisits, tuneOf } from '../core/world';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
@@ -453,7 +454,9 @@ export class GameScene extends Phaser.Scene {
       audio.sfx('door');
       this.tweens.add({ targets: this.player, alpha: 0, duration: 220 });
     }
-    void this.ui.closeCurtain(by).then(() => this.scene.restart({ ...arrival, by }));
+    // El fondo de la próxima sala se lee mientras se cierra el telón.
+    const ready = stock(this.textures, looksOf(getRoom(arrival.room).backdrop));
+    void Promise.all([this.ui.closeCurtain(by), ready]).then(() => this.scene.restart({ ...arrival, by }));
   }
 
   onDeath(): void {

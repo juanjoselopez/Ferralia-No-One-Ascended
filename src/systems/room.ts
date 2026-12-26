@@ -1,10 +1,11 @@
 /** Convierte la definición de una sala en baldosas, objetos y fondos. */
 import * as Phaser from 'phaser';
-import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
+import { DEPTH, TILE, VIEW_H } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
 import type { RoomDef, Theme, TileRect } from '../core/types';
-import { ambientOf, foulWater, layerLook, propLook } from '../core/world';
+import { ambientOf, foulWater, propLook } from '../core/world';
+import { Backdrop } from './backdrop';
 import type { Effects } from './effects';
 
 const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30, marsh: 31, mean: 32, hothouse: 33, lab: 34, calm: 35, still: 36, line: 37, noon: 38, grid: 39, coil: 40, cage: 41, crown: 42, strand: 43, stand: 44, dry: 45, weld: 46, hull: 47, flag: 48, posts: 49, bilge: 50, tween: 51, store: 52, books: 53, deckhouse: 54, abyssal: 55 };
@@ -35,6 +36,7 @@ export class Room {
   readonly solidLayer: Phaser.Tilemaps.TilemapLayer;
   readonly platformLayer: Phaser.Tilemaps.TilemapLayer;
   readonly lanterns: Lantern[] = [];
+  readonly backdrop: Backdrop;
   private readonly solid: boolean[][];
   private readonly platform = new Set<string>();
   private readonly spikes = new Set<string>();
@@ -44,7 +46,7 @@ export class Room {
     this.widthPx = def.width * TILE;
     this.heightPx = def.height * TILE;
     this.solid = this.buildSolid();
-    this.drawBackdrop();
+    this.backdrop = new Backdrop(scene, def.backdrop, Math.max(0, this.heightPx - VIEW_H));
     this.solidLayer = this.layer(this.solidTiles());
     this.solidLayer.setCollisionByExclusion([-1]);
     this.platformLayer = this.layer(this.platformTiles());
@@ -120,28 +122,6 @@ export class Room {
     const ambient = ambientOf(this.def);
     if (ambient) layer.forEachTile((tile) => { tile.tint = ambient; });
     return layer as Phaser.Tilemaps.TilemapLayer;
-  }
-
-  /** Tres capas que se mueven a distinta velocidad. */
-  private drawBackdrop(): void {
-    const { backdrop } = this.def;
-    const travelY = Math.max(0, this.heightPx - VIEW_H);
-    const sky = layerLook(backdrop, 'sky');
-    this.scene.add.image(0, 0, sky.key).setTint(sky.tint ?? 0xffffff).setOrigin(0).setScrollFactor(0).setDepth(DEPTH.backdrop);
-    [['far', 0.18], ['near', 0.42]].forEach(([name, factor], i) => {
-      const look = layerLook(backdrop, String(name));
-      const strip = this.scene.add
-        .tileSprite(0, 0, VIEW_W, VIEW_H, look.key)
-        .setTint(look.tint ?? 0xffffff)
-        .setOrigin(0)
-        .setScrollFactor(0)
-        .setDepth(DEPTH.backdrop + 1 + i);
-      listen(this.scene, Phaser.Scenes.Events.PRE_RENDER, () => {
-        const camera = this.scene.cameras.main;
-        strip.tilePositionX = Math.round(camera.scrollX * Number(factor));
-        strip.y = Math.round((travelY - camera.scrollY) * Number(factor) * 0.3);
-      });
-    });
   }
 
   private drawProps(): void {

@@ -1,5 +1,5 @@
 /** Juega todo lo construido, de principio a fin, y falla si algo lo impide. Uso: npm test */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { installBot } from './bot.mjs';
 import { installHull } from './bot-hull.mjs';
 import { installLedger } from './bot-ledger.mjs';
@@ -10,6 +10,7 @@ import { installStorm } from './bot-storm.mjs';
 import { installVerdin } from './bot-verdin.mjs';
 import { openGame } from './browser.mjs';
 import { kit, LEDGER_ORDER } from './ledger-kit.mjs';
+import { installPops } from './pops.mjs';
 import { ROUTES } from './routes.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
@@ -128,6 +129,10 @@ await g.page.evaluate(installVerdin);
 await g.page.evaluate(installStorm);
 await g.page.evaluate(installHull);
 await g.page.evaluate(installLedger);
+/** Con --saltos=archivo se anota todo lo que aparece o desaparece de golpe. */
+const pops = process.argv.find((arg) => arg.startsWith('--saltos='))?.slice(9);
+if (pops) await g.page.evaluate(installPops);
+const keepPops = async () => pops && writeFileSync(pops, JSON.stringify(await g.page.evaluate(() => window.pops)));
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
 /** Pisar tantas veces la misma sala es dar vueltas; el Parador, la más transitada, se pisa seis. */
@@ -160,6 +165,7 @@ while (!failure) {
   if (guided) advice = await g.page.evaluate(() => ({ ...window.ferralia.game.scene.getScene('game').compass?.guide }));
   if (seen.at(-1) !== info.room) {
     seen.push(info.room);
+    await keepPops();
     since = Date.now();
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
@@ -173,6 +179,7 @@ if (failure) {
     return { step: window.__s?.(), facing: player.facing, speed: [Math.round(player.body.velocity.x), Math.round(player.body.velocity.y)], grounded: player.grounded, pools: molten?.pools.map(({ surface }) => Math.round(surface / 16)), foes: combat.enemies.map(({ kind, x, y }) => [kind, Math.round(x / 16), Math.round(y / 16)]) };
   })));
 }
+await keepPops();
 if (!failure) await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
 const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));

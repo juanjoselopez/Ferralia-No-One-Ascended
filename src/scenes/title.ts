@@ -3,7 +3,9 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, DEPTH, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { looksOf, stock } from '../core/scenery';
 import { state } from '../core/state';
+import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
 import { Effects } from '../systems/effects';
@@ -15,6 +17,7 @@ import type { Arrival } from './game';
 function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
   scene.add.image(0, 0, 'abyss-sky').setOrigin(0);
   scene.add.image(0, 0, 'abyss-far').setOrigin(0);
+  scene.add.image(0, 0, 'abyss-mid').setOrigin(0);
   return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near').setOrigin(0);
 }
 
@@ -65,10 +68,11 @@ export class TitleScene extends Phaser.Scene {
     menu?.setDepth(-1);
     const arrival: Arrival = state.data.checkpoint;
     this.cameras.main.fadeOut(400, 13, 10, 24);
-    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+    const ready = stock(this.textures, looksOf(getRoom(arrival.room).backdrop));
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => void ready.then(() => {
       this.scene.launch('ui');
       this.scene.start('game', arrival);
-    });
+    }));
   }
 
   override update(): void {
