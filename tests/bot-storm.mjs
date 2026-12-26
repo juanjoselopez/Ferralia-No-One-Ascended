@@ -163,6 +163,25 @@ export function installStorm() {
       if (!brawl(it) && stand(it, goal[0] * T)) pulse('spark', 60);
     },
 
+    /** Disparo cargado a una terminal: [columna, fila, 'arco', suceso, lado, fila de la terminal si pide saltar]. */
+    arco(it) {
+      const { player, goal, press, next, follow, frame } = it;
+      if (state.has(goal[3])) {
+        press('shoot', false);
+        press('jump', false);
+        follow.waited = (follow.waited ?? 0) + 1;
+        return follow.waited > 50 ? next() : undefined;
+      }
+      const high = goal[5] ? goal[5] * T + 16 : undefined;
+      if (player.grounded && !stand(it, goal[0] * T, goal[4] ?? 1)) return press('shoot', false), (follow.held = 0);
+      follow.held = (follow.held ?? 0) + 1;
+      if (follow.held < 110) return press('shoot', follow.held > 4);
+      if (high === undefined) return press('shoot', false), follow.held > 170 && (follow.held = 0);
+      // La terminal está arriba: salta y suelta a su altura.
+      press('jump', player.grounded ? frame % 8 < 6 : player.body.velocity.y < 0 || (!player.airJumpUsed && player.y > high && frame % 4 < 2));
+      if (!player.grounded && player.y <= high) press('shoot', false), (follow.held = 0);
+    },
+
     /** Espera a que se corte un arco y lo cruza: [columna del otro lado, fila, 'apaga', columna del arco]. */
     apaga(it) {
       const { player, goal, scene, walk, press, dx, next } = it;

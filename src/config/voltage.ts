@@ -15,7 +15,7 @@ export const CABLE = { handPx: 40, gripPx: 11, accel: 300, minSpeed: 90, maxSpee
 export const MAGNET = { lift: 190, hold: 26, pull: 260, side: 175, heavy: 0.62, dropMs: 420 } as const;
 
 /** Reparto de la Subestación: lo que tarda en saltar una llave de más. */
-export const FEED = { tripMs: 1500 } as const;
+export const FEED = { tripMs: 1500, againMs: 450 } as const;
 
 /** Impulso de fase: lo que hiere a quien atraviesa y cuánto lo deja quieto. */
 export const PHASE = { damage: 3, stunMs: 900 } as const;

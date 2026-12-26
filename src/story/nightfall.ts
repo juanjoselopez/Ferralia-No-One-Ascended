@@ -43,6 +43,16 @@ export function eightSharp(game: GameScene): boolean {
   return true;
 }
 
+/** Cambia el fondo de Mediodía por el de noche, sin salir de la sala. */
+function nightSky(game: GameScene): void {
+  for (const child of game.children.list) {
+    const picture = child as Phaser.GameObjects.Image;
+    const key = picture.texture?.key ?? '';
+    if (key.startsWith('noon-')) picture.setTexture(key.replace('noon-', 'noonnight-'));
+    else if (picture.frame?.name === 'prop/noonlamp/1') picture.setFrame('prop/noonlamp/0');
+  }
+}
+
 /** La cabina de mantenimiento, en el último tejado. */
 export function parkedCabin(game: GameScene): void {
   if (!state.has('C8-01')) return;
@@ -70,8 +80,13 @@ export function powerless(game: GameScene): boolean {
     }
     await game.wait(700);
     await ui.talk('C8-12');
+    // Un momento a oscuras del todo; cuando los ojos se acostumbran, hay cielo.
+    game.tweens.add({ targets: veil, alpha: 0.96, duration: 900 });
+    await game.wait(1100);
+    nightSky(game);
     audio.music('chamber');
-    await game.wait(900);
+    game.tweens.add({ targets: veil, alpha: 0.18, duration: 2600, ease: 'Sine.out' });
+    await game.wait(3000);
     await ui.talk('C8-12-stars');
     await game.wait(700);
     // A los diez minutos no queda nadie de pie.

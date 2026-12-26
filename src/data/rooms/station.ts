@@ -62,13 +62,17 @@ export const STATION_ROOMS: RoomDef[] = [
     // Estación de reparto: el nivel del agua baja marca a marca, igual que en los informes de Miri.
     ...MAKER, id: 'u_station', name: 'room.u_station', width: 122, height: 23, map: [26.5, 5, 3, 1],
     solids: [[0, 19, 122, 4], [0, 0, 122, 6], [0, 6, 1, 13], [121, 6, 1, 13], [56, 6, 2, 8]],
-    carve: [[0, 15, 1, 4], [121, 15, 1, 4], [80, 19, 9, 4], [18, 19, 11, 4]],
+    carve: [[0, 15, 1, 4], [121, 15, 1, 4], [80, 19, 9, 4], [18, 19, 11, 4], [58, 1, 4, 5], [62, 1, 10, 4]],
+    platforms: [[62, 15, 4]],
+    // El desván del andén: la compuerta pide un arco que salte de terminal en terminal.
+    bridges: [{ id: 'station.bridge', column: 64, floor: 5, nodes: [[61.8, 17.4], [60.6, 9.6], [63.4, 2.4]] }],
     spikes: [[80, 22, 9], [18, 22, 11]],
     props: [
       ...back('pillar', 19, 116, 94, 70, 38, 8), ...row('gauge', 19, 105, 66, 13), ...row('bench', 19, 110, 100, 95, 75, 61, 45, 35),
       ...row('mural/truth', 16.6, 50), ...row('drain', 13, 90, 78, 40, 28), ...row('barrel', 19, 92),
     ],
     enemies: [['rat', 98, 19], ['rat', 93, 19], ['bat', 84, 9], ['tallyman', 71, 19], ['rat', 60, 19], ['bat', 46, 9], ['collector', 38, 19], ['bat', 24, 9]],
+    pickups: [{ kind: 'core', id: 'core.loft', x: 69, y: 5 }],
     recalls: [{ x: 40, y: 19, talk: 'C2-recall-queue' }, { x: 40, y: 19, talk: 'C3-recall-station', needs: 'sound.got' }],
     runners: [[58, 19, -1, 9]],
     exits: [{ rect: [121, 15, 1, 4], to: 'u_junction', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_archive', spawn: 'right' }],

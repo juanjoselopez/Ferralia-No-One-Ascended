@@ -26,7 +26,8 @@ export class PhaseDash {
       const { x, y } = enemy.middle;
       volts.zap(x - 16, y - 14, x + 16, y + 14);
       audio.sfx('zap', panned(this.game, x, y));
-      enemy.takeHit({ damage: PHASE.damage, x: player.x - player.facing * 30, y, kind: 'melee' });
+      // Lo atraviesa: el golpe le llega por la espalda y ningún escudo sirve.
+      enemy.takeHit({ damage: PHASE.damage, x: x - enemy.facing * 30, y, kind: 'melee' });
       if (enemy.active && !enemy.scripted) enemy.shock(PHASE.stunMs);
     }
   }

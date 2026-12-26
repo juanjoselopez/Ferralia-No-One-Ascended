@@ -32,9 +32,12 @@ export const TOWER_ROOMS: RoomDef[] = [
   {
     ...OFFICE, id: 't_hall', name: 'room.t_hall', width: 104, height: 23, map: [13.5, 2, 4, 1],
     solids: [[0, 19, 104, 4], [0, 0, 104, 6], [0, 6, 1, 9], [103, 6, 1, 9], [18, 6, 1, 9], [46, 6, 1, 9], [58, 6, 1, 9], [90, 6, 1, 9]],
+    // Sobre las alarmas quedó un tablero muerto: revive con una tormenta.
+    carve: [[59, 1, 4, 5], [63, 1, 12, 4]],
+    circuits: [{ id: 'siren.circuit', column: 66, floor: 5, nodes: [[61, 16.6], [61, 10], [64.6, 2.4]] }],
     platforms: [[30, 15, 5], [70, 15, 8]],
     props: [...row('plant', 19, 10, 52, 97), ...row('files', 19, 50, 55), ...row('desk', 19, 30, 80)],
-    pickups: [{ kind: 'item', id: 'report.2', x: 53, y: 19 }],
+    pickups: [{ kind: 'item', id: 'report.2', x: 53, y: 19 }, { kind: 'core', id: 'core.siren', x: 72, y: 5 }],
     hints: [{ x: 52, range: 4, text: 'hint.alarm' }],
     exits: [{ rect: [0, 15, 1, 4], to: 't_archive', spawn: 'right' }, { rect: [103, 15, 1, 4], to: 't_lobby', spawn: 'left' }],
     spawns: { left: [3, 19], right: [100.5, 19] },

@@ -207,7 +207,12 @@ function addFeed(game: GameScene, { capacity, lamp, breakers }: FeedDef): void {
       check();
     });
   };
+  // Una serie de golpes seguidos cuenta como uno: si no, la llave sube y vuelve a bajar.
+  let touched = 0;
   units.forEach((unit) => unit.rects.forEach((rect) => game.combat.hittables.push({ rect, onHit: () => {
+    const again = game.time.now < touched;
+    touched = game.time.now + FEED.againMs;
+    if (again) return;
     unit.set(!unit.up);
     audio.sfx('clank');
     check();
