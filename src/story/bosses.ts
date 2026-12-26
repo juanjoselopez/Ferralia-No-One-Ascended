@@ -8,6 +8,7 @@ import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { gainXp } from '../systems/progress';
 import { dropGate, type Gate } from './devices';
+import { bursts, linger, yields, type Still } from './endings';
 
 interface BossFight {
   boss: Boss;
@@ -25,8 +26,10 @@ interface BossFight {
   more?: boolean;
   /** Fila del suelo donde caen las compuertas. */
   floor?: number;
-  /** Termina sin explosiones: quien pelea se detiene, no cae. */
+  /** Termina sin explosiones: quien pelea se detiene, no cae. La pantalla corta a negro, y la escena que sigue la vuelve a abrir. */
   quiet?: boolean;
+  /** Con `quiet`, para seguir en el mismo lugar y sin corte: recibe la figura de quien peleaba, quieta donde quedó. */
+  stays?: (still: Still) => void;
   /** Música de la pelea. Los subjefes tienen la suya; la de jefe se guarda para quien cierra un capítulo. */
   music?: MusicId;
   /** Música al terminar. */
@@ -72,17 +75,15 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
     enemy.destroy();
   });
   audio.music('none');
-  for (let i = 0; i < 5 && !fight.quiet; i++) {
-    game.fx.boom(boss.x + ((i % 3) - 1) * 30, boss.y - 20 - (i % 2) * 28, 1.2);
-    audio.sfx('boom');
-    game.fx.shake(5, 150);
-    await game.wait(200);
-  }
+  if (!fight.quiet) await bursts(game, boss);
+  const still = fight.quiet && linger(game, boss);
   game.combat.retire(boss);
   game.dropHeal(Math.min(37 * TILE, Math.max(3 * TILE, boss.x)), boss.y - 40);
   boss.destroy();
   state.set(flag);
   for (const weapon of state.weapons) gainXp(game, weapon, xp);
+  if (still && fight.stays) fight.stays(still);
+  else if (still) await yields(game, still);
   if (more) return gates;
   state.healFully();
   state.keep();

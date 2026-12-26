@@ -258,7 +258,7 @@ export class GameScene extends Phaser.Scene {
     audio.music(tuneOf(def));
     if (def.map[2]) state.visit(def.id);
     if (def.autosave) state.save({ room: def.id, spawn: arrival.spawn });
-    this.ui.enterRoom(def);
+    this.ui.enterRoom(def, arrival.by);
     this.ui.openCurtain(arrival.by ?? 'fade');
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
@@ -422,7 +422,6 @@ export class GameScene extends Phaser.Scene {
     if (!spiked && !soaked && !burnt && player.y < this.room.heightPx + 50) return;
     player.hurt(1, player.x + 1, false, burnt ? 'fire' : soaked ? 'poison' : undefined);
     if (state.data.hp <= 0) return;
-    this.cameras.main.fadeIn(260, 13, 10, 24);
     player.returnToSafety();
   }
 

@@ -10,6 +10,7 @@ import { HarrowSea } from '../entities/bosses/harrowSea';
 import type { GameScene, Passage } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { dropGate } from './devices';
+import type { Still } from './endings';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
 import { goDown } from './passing';
@@ -17,6 +18,8 @@ import { release } from './stands';
 import { teach } from './undercity';
 
 const FLOOR = 19;
+/** La parte alta de la cubierta cuando el barco baja. */
+const HOME = 6.5;
 /** El barco resbala por la grada: a qué velocidad pasa la costa, y cuánto sube al bajar la cubierta. */
 const SLIP = { speed: 14, climb: 34, rampMs: 2600, rush: 190, rushMs: 1500 } as const;
 
@@ -47,19 +50,33 @@ const deck: Story = (game) => {
   if (state.has('harrow.2')) return afloat(game);
   void (async () => {
     let gates: Awaited<ReturnType<typeof bossFight>> | undefined;
+    let fallen: Still | undefined;
     if (!state.has('harrow.1')) {
       const boss = addBoss(game, new HarrowDeck(game, 28 * TILE, FLOOR * TILE));
       boss.onBackfire = () => {
         if (game.once('C9-harrow-fire')) void game.ui.bark('C9-harrow-fire');
       };
-      gates = await bossFight(game, { boss, flag: 'harrow.1', subtitle: 'boss.harrow.sub', intro: 'C9-harrow', hint: 'hint.harrow', xp: 0, music: 'boss', quiet: true, more: true, after: 'none' });
+      gates = await bossFight(game, { boss, flag: 'harrow.1', subtitle: 'boss.harrow.sub', intro: 'C9-harrow', hint: 'hint.harrow', xp: 0, music: 'boss', quiet: true, more: true, stays: (still) => (fallen = still), after: 'none' });
     }
-    await launch(game, gates ?? [0, 39].map((column) => dropGate(game, column, FLOOR)));
+    await launch(game, gates ?? [0, 39].map((column) => dropGate(game, column, FLOOR)), fallen);
   })();
 };
 
+/** Se levanta y sube a la parte alta. Es su barco. */
+async function getsUp(game: GameScene, fallen: Still): Promise<void> {
+  const home = HOME * TILE;
+  const harrow = game.add.sprite(fallen.x, fallen.y, ATLAS, 'harrow/idle/0').setOrigin(fallen.originX, fallen.originY).setDepth(fallen.depth).setFlipX(true);
+  fallen.destroy();
+  await game.wait(420);
+  harrow.play('harrow/walk');
+  await new Promise<void>((resolve) => {
+    game.tweens.add({ targets: harrow, x: home, duration: Math.abs(harrow.x - home) * 5.4, onComplete: () => resolve() });
+  });
+  harrow.destroy();
+}
+
 /** Los puntales caen de a uno. El barco empieza a bajar. */
-async function launch(game: GameScene, gates: readonly ReturnType<typeof dropGate>[]): Promise<void> {
+async function launch(game: GameScene, gates: readonly ReturnType<typeof dropGate>[], fallen?: Still): Promise<void> {
   const { player, fx } = game;
   player.frozen = true;
   game.locked = true;
@@ -71,10 +88,11 @@ async function launch(game: GameScene, gates: readonly ReturnType<typeof dropGat
   // Primero se mueve el astillero, apenas: tarda un momento en notarse que el que se mueve es el barco.
   audio.sfx('creak');
   game.room.backdrop.glide(SLIP.speed, SLIP.climb, SLIP.rampMs);
-  await game.wait(900);
-  const boss = addBoss(game, new HarrowRamp(game, 6.5 * TILE, FLOOR * TILE));
+  if (fallen) await getsUp(game, fallen);
+  else await game.wait(900);
+  const boss = addBoss(game, new HarrowRamp(game, HOME * TILE, FLOOR * TILE));
   boss.face(1);
-  await bossFight(game, { boss, flag: 'harrow.2', subtitle: 'boss.harrow.two', intro: 'C9-harrow-two', hint: 'hint.harrow2', xp: 0, music: 'boss', quiet: true, more: true, gates, after: 'none' });
+  await bossFight(game, { boss, flag: 'harrow.2', subtitle: 'boss.harrow.two', intro: 'C9-harrow-two', hint: 'hint.harrow2', xp: 0, music: 'boss', quiet: true, more: true, stays: () => undefined, gates, after: 'none' });
   // Se suelta del todo: la costa pasa corriendo, la proa toca el agua y la ola barre la cubierta.
   player.frozen = true;
   audio.sfx('creak');
@@ -99,6 +117,9 @@ const sea: Story = (game) => {
   void (async () => {
     const boss = addBoss(game, new HarrowSea(game, 33.5 * TILE, FLOOR * TILE));
     boss.face(-1);
+    game.player.frozen = true;
+    // Que termine de escurrir el agua.
+    await game.wait(1100);
     await bossFight(game, { boss, flag: 'harrow.dead', subtitle: 'boss.harrow.three', intro: 'C9-harrow-three', hint: 'hint.harrow3', xp: BOSS_XP.major, music: 'boss', quiet: true, gates: [], after: 'none' });
     await hisShip(game);
   })();

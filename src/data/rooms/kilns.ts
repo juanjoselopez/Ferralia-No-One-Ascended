@@ -76,7 +76,7 @@ export const KILN_ROOMS: RoomDef[] = [
     ...KILN, id: 'k_roof', name: 'room.k_roof', backdrop: 'stumps', width: 40, height: 23, autosave: true, map: [37, 2, 1.5, 1],
     solids: [[0, 19, 40, 4], [0, 0, 1, 15], [39, 0, 1, 15]],
     platforms: [[6, 15, 6], [17, 12, 6], [28, 15, 6]],
-    props: row('chalkmark', 17, 20),
+    props: [...row('stack', 19, 20), ...row('chalkmark', 17.4, 20)],
     exits: [{ rect: [0, 15, 1, 4], to: 'k_ash', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'v_hall', spawn: 'left', requires: 'ines2.dead' }],
     spawns: { left: [3, 19], right: [36.5, 19] },
   },

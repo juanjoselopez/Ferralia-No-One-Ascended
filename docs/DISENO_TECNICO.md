@@ -370,7 +370,7 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 - **Nadie es primo de nadie.** Cada personaje tiene especie, silueta, ropa y mirada propias. Si dos se confunden en sombra, uno se rediseña.
 - **Expresión:** a Ferralia le falta agua, comida y sueño, y se nota. La boca va recta o caída (`mouth` en `anatomy.py`). Una sonrisa se dibuja a mano y necesita un motivo de personaje.
 - **El retrato manda.** Lo que se ve en el retrato (sombrero, manchas, cuernos, bufanda) se tiene que ver en el sprite.
-- Tres capas de fondo como mínimo.
+- **Cuatro planos de fondo:** cielo, lejos, medio y cerca, cada uno con más aire que el anterior. Todo lo que se ve se apoya o cuelga de algo. Reglas y motivos en [PERCEPCION_Y_ARTE.md](PERCEPCION_Y_ARTE.md).
 - El color cuenta la historia: naranja y crema al inicio, violeta en la huida, fuego en el jefe.
 
 | Personaje | Paleta |
@@ -418,7 +418,8 @@ src/
                      luz: lamp y gloom; gas: gas; de dónde viene un sonido: hearing;
                      ruido: noise; onda de las Cargas: seismic; disparos: shots;
                      estados: ailments; llamas de la Lanza: embers; petróleo: tarfire;
-                     camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding)
+                     camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding;
+                     fondos: backdrop y gaze; apoyos: supports y rigging)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -455,6 +456,10 @@ docs/                Esta documentación
 - **Con qué se hace daño:** `strike` y `hurt` aceptan un elemento (`fire`, `poison`, `water`, `fear`, `noise`), que decide qué estado se junta. Los enemigos lo declaran en `ELEMENT_OF`; los jefes, en su clase.
 - **Oscuridad:** `dark: true` es penumbra; `dark: 'dim'`, una cueva donde casi no se ve; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
 - **Quién está y quién no:** un vecino aparece con `requires`, se va con `until` y pasa un tiempo en otro lado con `away`. Lo decide `isPresent`, en `src/core/world.ts`.
+- **Entrar y salir de una escena:** con `src/story/passing.ts` (puerta, escotilla, sombra, bote) o caminando. Nadie se vuelve transparente ni aparece en su sitio.
+- **El final de una pelea:** `src/story/endings.ts`. Con `quiet`, la pantalla corta a negro y la escena que sigue empieza con `reveal(game)`. Con `stays`, sigue en el mismo lugar y sin corte.
+- **Un fondo nuevo:** se pinta en `tools/art/scenery/` y se genera con `npm run art -- fondos`. Si la historia lo cambia, la variante se declara en `FACES` (`src/core/world.ts`) y solo trae los planos distintos.
+- **Un objeto que cuelga** se declara en `HUNG` (`src/systems/rigging.ts`); uno que va clavado a la pared, en `HELD` (`tests/afloat.mjs`).
 - **Saltos de lugar o de tiempo:** `ui.interlude(lugar, momento)` deja la pantalla en negro con dos líneas. Sin eso, un cambio de sala después de una escena se siente como un corte.
 - **Una pista:** si enseña una habilidad, se anota en `HINT_NEEDS` (`src/data/abilities.ts`). Quien todavía no la tiene lee que le falta, en vez de una combinación que no va a funcionar.
 - **Crecidas:** `flood` en la sala. `high` es la fila que alcanza: todo lo que esté más arriba es refugio.

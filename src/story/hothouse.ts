@@ -8,6 +8,7 @@ import { Culture } from '../entities/bosses/culture';
 import { Fango } from '../entities/bosses/fango';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { reveal, type Still } from './endings';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
 
@@ -49,14 +50,23 @@ const vat: Story = (game) => {
     })();
     const last = { x: boss.x };
     const track = game.time.addEvent({ delay: 200, loop: true, callback: () => boss.active && (last.x = boss.x) });
-    await bossFight(game, { boss, flag: 'culture.dead', subtitle: 'boss.culture.sub', intro: 'C7-culture', hint: 'hint.culture', xp: BOSS_XP.minor, quiet: true, after: 'hothouse' });
+    await bossFight(game, { boss, flag: 'culture.dead', subtitle: 'boss.culture.sub', intro: 'C7-culture', hint: 'hint.culture', xp: BOSS_XP.minor, quiet: true, stays: (still) => shrinks(game, still), after: 'hothouse' });
     track.destroy();
-    game.fx.puff(last.x, 18 * TILE, 2.4);
+    await game.wait(SHRINK_MS);
+    game.fx.puff(last.x, 18 * TILE, 1.6);
     asleep(game, last.x / TILE);
     await game.wait(700);
     await game.talk('C7-culture-end');
   })();
 };
+
+const SHRINK_MS = 1100;
+
+/** Se va desinflando, con un temblor, hasta el tamaño que tenía al nacer. */
+function shrinks(game: GameScene, still: Still): void {
+  audio.sfx('dissolve');
+  game.tweens.add({ targets: still, scaleX: 0.34, scaleY: 0.26, duration: SHRINK_MS, ease: 'Back.in', onComplete: () => still.destroy() });
+}
 
 /** Del tamaño de un gato, y dormido. */
 function asleep(game: GameScene, column: number): void {
@@ -104,9 +114,8 @@ async function wearsOff(game: GameScene): Promise<void> {
   game.spills.clear();
   const side = player.x < 20 * TILE ? 25 : 15;
   const doctor = game.things.addPerson('fango', side, 19, side > 20);
-  game.fx.puff(doctor.x, doctor.y - 14, 1.4);
-  await game.wait(700);
   player.face(doctor.x - player.x);
+  await reveal(game);
   doctor.play('fango/fallen');
   ui.letterbox(true);
   await game.wait(900);

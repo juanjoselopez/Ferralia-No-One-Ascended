@@ -8,6 +8,7 @@ import { addLightPlatforms, addMemory, addNode, dropGate } from './devices';
 import { campHole } from './cut';
 import { headcount } from './headcount';
 import type { Story } from './index';
+import { descend } from './passing';
 import { riverGate } from './riverbed';
 import { drips, talkOnce } from './undercity';
 
@@ -143,10 +144,7 @@ const vault: Story = (game) => {
     if (game.once('C1-vault-trap')) await game.talk('C1-vault-trap');
     audio.music('chase');
     for (const wave of WAVES) {
-      for (const [kind, column] of wave) {
-        const enemy = game.spawn(kind, column, 25);
-        game.fx.puff(enemy.x, enemy.y - 12, 1.4);
-      }
+      descend(game, wave.map(([kind, column]) => game.spawn(kind, column, 25)));
       audio.sfx('warn');
       await game.until(() => game.combat.enemies.length === 0);
       await game.wait(600);

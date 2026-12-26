@@ -45,8 +45,11 @@ const FACES: readonly { when: string | (() => boolean); of: Backdrop; now: strin
   { when: STAR_FLAG, of: 'dome', now: 'starry' },
 ];
 
+/** Lugares que son otro con algo distinto: la misma cubierta, pero ya en el agua. */
+const SAME: Partial<Record<Backdrop, Backdrop>> = { afloat: 'flag' };
+
 /** El lugar y, después, lo que la historia le cambió. */
-export const facesOf = (backdrop: Backdrop): string[] => [backdrop, ...FACES.filter(({ when, of }) => of === backdrop && (typeof when === 'string' ? state.has(when) : when())).map(({ now }) => now)];
+export const facesOf = (backdrop: Backdrop): string[] => [...(SAME[backdrop] ? [SAME[backdrop]] : []), backdrop, ...FACES.filter(({ when, of }) => of === backdrop && (typeof when === 'string' ? state.has(when) : when())).map(({ now }) => now)];
 
 /** La Refinería agotó lo que le quedaba en las tuberías. */
 export const PIT_FLAG = 'pit.closed';

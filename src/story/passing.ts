@@ -5,6 +5,7 @@
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
+import type { Enemy } from '../entities/enemy';
 import type { GameScene } from '../scenes/game';
 
 type Figure = Phaser.GameObjects.Sprite;
@@ -15,7 +16,7 @@ const LEAF = { width: 28, height: 48, openMs: 170, shutMs: 200, frame: 0x4a3a4c,
 /** Lo que tarda alguien en perderse en la sombra de un umbral, y cuánto se achica al alejarse. */
 const STEP = { ms: 340, scale: 0.93, gapMs: 170 } as const;
 const BOARD = { hopMs: 360, arc: 22, rail: 18, sit: 26, sitMs: 260 } as const;
-const DROP = { px: 300, ms: 420 } as const;
+const DROP = { px: 300, ms: 420, gapMs: 150, settleMs: 640 } as const;
 const HATCH = { width: 44, liftMs: 260, rungs: 4, rungMs: 210, deep: 78, share: 0.92 } as const;
 
 const tinted = (game: GameScene, figure: Figure, from: number, to: number, ms: number): Promise<void> => new Promise((resolve) => {
@@ -107,17 +108,38 @@ export async function climbAboard(game: GameScene, figure: Figure, boat: Phaser.
   await tween(game, { targets: figure, y: seat.y + BOARD.sit, duration: BOARD.sitMs, ease: 'Sine.inOut' });
 }
 
-/** Cae de arriba, aterriza y levanta polvo. */
+/** Desde dónde se cae: por detrás del techo, si hay uno a la vista, o desde afuera de la pantalla. */
+function aloft(game: GameScene, x: number, y: number): number {
+  const { top } = game.cameras.main.worldView;
+  for (let row = Math.floor(y / TILE) - 3; row * TILE > top - TILE; row--) if (game.room.isSolid(x, row * TILE + 8)) return (row + 1) * TILE - 2;
+  return top - 8;
+}
+
+/** Cae de arriba, aterriza y levanta polvo. Las baldosas del techo lo tapan hasta que asoma. */
 export async function dropIn(game: GameScene, figure: Figure, delay = 0): Promise<void> {
-  const { y } = figure;
+  const { y, depth } = figure;
   const body = figure.body as Phaser.Physics.Arcade.Body | null;
   if (body) body.enable = false;
-  figure.setAlpha(1).setY(y - DROP.px);
-  await tween(game, { targets: figure, y, delay, duration: DROP.ms, ease: 'Quad.in' });
+  figure.setAlpha(1).setY(aloft(game, figure.x, y)).setDepth(DEPTH.tiles - 1);
+  await tween(game, { targets: figure, y, delay, duration: DROP.ms * Math.sqrt((y - figure.y) / DROP.px), ease: 'Quad.in' });
+  if (!figure.active) return;
+  figure.setDepth(depth);
   if (body) body.enable = true;
   audio.sfx('land');
   game.fx.puff(figure.x, y - 4, 1.2);
   game.fx.shake(5, 160);
+}
+
+/** Una tanda de enemigos que entra: cada uno cae un poco después que el anterior, y los que vuelan bajan sin golpe. */
+export function descend(game: GameScene, foes: readonly Enemy[]): void {
+  foes.forEach((foe, i) => {
+    const delay = i * DROP.gapMs;
+    foe.lands(delay + DROP.settleMs);
+    if (foe.body.allowGravity) return void dropIn(game, foe, delay);
+    const { y } = foe;
+    foe.setY(game.cameras.main.worldView.top - 8);
+    void tween(game, { targets: foe, y, delay, duration: DROP.settleMs, ease: 'Sine.out' });
+  });
 }
 
 /** Levanta una escotilla y baja escalón por escalón: el suelo lo va tapando de los pies a la cabeza. */

@@ -79,7 +79,7 @@ const hull: Story = (game) => {
       game.ui.hint('hint.hulk2', 7000);
       boss.resume();
     })();
-    await bossFight(game, { boss, flag: 'hulk.dead', subtitle: 'boss.hulk.sub', intro: 'C9-hulk', hint: 'hint.hulk', xp: BOSS_XP.minor, quiet: true, after: 'none' });
+    await bossFight(game, { boss, flag: 'hulk.dead', subtitle: 'boss.hulk.sub', intro: 'C9-hulk', hint: 'hint.hulk', xp: BOSS_XP.minor, quiet: true, stays: (still) => still.destroy(), after: 'none' });
     // Eco recibe la guardia. El barco puede descansar.
     const dead = game.add.image(35.6 * TILE, 19 * TILE + 1, ATLAS, 'hulk/dead/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3);
     dead.setTint(0xffe0c0);

@@ -15,6 +15,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { breach } from './cut';
 import type { Gate } from './devices';
+import { reveal } from './endings';
 import { returnToPins, riverArrives } from './epilogue';
 import { nameSign } from './headcount';
 import { quietGirl } from './marsh';
@@ -121,15 +122,19 @@ const throne: Story = (game) => {
 
   async function run(): Promise<void> {
     let gates: readonly Gate[] | undefined;
-    if (!state.has('rattigan.mech')) gates = await machine();
-    if (!state.has('rattigan.beaten')) await onFoot(gates);
+    // Sale de entre los restos de su máquina, no de otro lado.
+    let wreck = 14 * TILE;
+    if (!state.has('rattigan.mech')) gates = await machine((x) => (wreck = Math.max(4 * TILE, Math.min(36 * TILE, x))));
+    if (!state.has('rattigan.beaten')) await onFoot(gates, wreck);
     await surrender();
   }
 
-  async function machine(): Promise<readonly Gate[]> {
+  async function machine(falls: (x: number) => void): Promise<readonly Gate[]> {
     const boss = addBoss(game, new Rattigan(game, 12 * TILE, 19 * TILE));
     boss.onHalf = () => void armor(boss);
-    return bossFight(game, { boss, flag: 'rattigan.mech', subtitle: 'boss.rattigan.sub', intro: 'C1-04', xp: BOSS_XP.minor, more: true });
+    const gates = await bossFight(game, { boss, flag: 'rattigan.mech', subtitle: 'boss.rattigan.sub', intro: 'C1-04', xp: BOSS_XP.minor, more: true });
+    falls(boss.x);
+    return gates;
   }
 
   async function armor(boss: Rattigan): Promise<void> {
@@ -140,17 +145,17 @@ const throne: Story = (game) => {
     game.ui.hint('hint.armor', 8000);
   }
 
-  async function onFoot(gates: readonly Gate[] | undefined): Promise<void> {
-    const king = addBoss(game, new King(game, 14 * TILE));
+  async function onFoot(gates: readonly Gate[] | undefined, x: number): Promise<void> {
+    const king = addBoss(game, new King(game, x));
     game.fx.puff(king.x, king.y - 10, 1.6);
     audio.music('boss');
-    await bossFight(game, { boss: king, flag: 'rattigan.beaten', music: 'boss', subtitle: 'boss.rattigan2.sub', intro: 'C1-04-mech', hint: 'hint.king', xp: BOSS_XP.major, ...(gates && { gates }) });
+    await bossFight(game, { boss: king, flag: 'rattigan.beaten', music: 'boss', subtitle: 'boss.rattigan2.sub', intro: 'C1-04-mech', hint: 'hint.king', xp: BOSS_XP.major, quiet: true, ...(gates && { gates }) });
   }
 
   async function surrender(): Promise<void> {
     const king = game.things.addPerson('rattigan', 24, 19, game.player.x < 24 * TILE);
-    game.fx.puff(king.x, king.y - 10, 1.4);
-    await game.wait(400);
+    game.player.face(king.x - game.player.x);
+    await reveal(game);
     await game.talk('C1-04-end');
     await teach(game, 'grip');
     state.set('rattigan.dead');

@@ -135,6 +135,24 @@ if (pops) await g.page.evaluate(installPops);
 const keepPops = async () => pops && writeFileSync(pops, JSON.stringify(await g.page.evaluate(() => window.pops)));
 await g.page.evaluate(installBot, { immortal: !process.argv.includes('--mortal'), routes: ROUTES });
 
+/** Con --pelicula=carpeta se guardan cuadros mientras hay una escena, para revisar a ojo cómo entra y sale cada cosa. */
+const film = process.argv.find((arg) => arg.startsWith('--pelicula='))?.slice(11);
+const FRAME_MS = 220;
+let filming = Boolean(film);
+if (film) {
+  mkdirSync(film, { recursive: true });
+  void (async () => {
+    for (let n = 0; filming; ) {
+      const [busy, room] = await g.page.evaluate(() => {
+        const scene = window.ferralia.game.scene.getScene('game');
+        return [scene.locked || scene.player?.frozen, scene.room?.def.id];
+      }).catch(() => [false]);
+      if (busy) await g.page.screenshot({ type: 'jpeg', quality: 70, path: `${film}/${String(n++).padStart(5, '0')}-${room}.jpg` }).catch(() => undefined);
+      await g.wait(FRAME_MS).catch(() => undefined);
+    }
+  })();
+}
+
 /** Pisar tantas veces la misma sala es dar vueltas; el Parador, la más transitada, se pisa seis. */
 const MAX_VISITS = 12;
 
@@ -179,6 +197,7 @@ if (failure) {
     return { step: window.__s?.(), facing: player.facing, speed: [Math.round(player.body.velocity.x), Math.round(player.body.velocity.y)], grounded: player.grounded, pools: molten?.pools.map(({ surface }) => Math.round(surface / 16)), foes: combat.enemies.map(({ kind, x, y }) => [kind, Math.round(x / 16), Math.round(y / 16)]) };
   })));
 }
+filming = false;
 await keepPops();
 if (!failure) await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));

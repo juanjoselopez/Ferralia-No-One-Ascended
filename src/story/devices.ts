@@ -12,7 +12,7 @@ export interface Gate {
   open(): void;
 }
 
-const GATE = { dropPx: 5 * TILE, fallMs: 260 } as const;
+const GATE = { dropPx: 5 * TILE, fallMs: 340, riseMs: 500 } as const;
 
 /** Compuerta que cae detrás de Rook y cierra la arena. */
 export function dropGate(game: GameScene, column: number, floorRow: number): Gate {
@@ -28,8 +28,10 @@ export function addGate(game: GameScene, column: number, floorRow: number, falli
   const door = game.physics.add.staticImage(x, y, ATLAS, 'prop/gate').setDepth(DEPTH.prop + 5);
   door.body.setSize(TILE, 4 * TILE);
   game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image);
-  // Ya frena desde el primer momento, pero se la ve caer: la hoja baja del marco y levanta polvo al llegar.
-  if (falling) game.tweens.add({ targets: door, y: { from: y - GATE.dropPx, to: y }, duration: GATE.fallMs, ease: 'Quad.in', onComplete: () => {
+  /** Apenas por encima de lo que se ve. */
+  const above = (): number => game.cameras.main.worldView.y - door.height;
+  // Ya frena desde el primer momento, pero se la ve caer: la hoja baja desde arriba y levanta polvo al llegar.
+  if (falling) game.tweens.add({ targets: door, y: { from: Math.min(y - GATE.dropPx, above()), to: y }, duration: GATE.fallMs, ease: 'Quad.in', onComplete: () => {
     game.fx.shake(4, 200);
     game.fx.puff(x, floorRow * TILE - 4, 1);
   } });
@@ -41,10 +43,9 @@ export function addGate(game: GameScene, column: number, floorRow: number, falli
       door.body.enable = false;
       audio.sfx('gate');
       game.fx.shake(3, 300);
-      game.tweens.add({ targets: door, y: y - 4 * TILE + 4, duration: 500, ease: 'Quad.in', onComplete: () => {
-        // Si sobre el marco no hay techo macizo, la hoja asomaría flotando.
-        if (!game.room.isSolid(x, y - 5.5 * TILE)) door.setVisible(false);
-      } });
+      // Si sobre el marco no hay techo macizo donde guardarse, la hoja asomaría flotando: sigue de largo hasta salir de la vista.
+      const housed = game.room.isSolid(x, y - 5.5 * TILE);
+      game.tweens.add({ targets: door, y: housed ? y - 4 * TILE + 4 : Math.min(y - GATE.dropPx, above()), duration: housed ? GATE.riseMs : GATE.riseMs * 1.5, ease: 'Quad.in', onComplete: () => door.setVisible(housed) });
     },
   };
 }

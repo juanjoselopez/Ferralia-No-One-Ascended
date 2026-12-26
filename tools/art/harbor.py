@@ -234,6 +234,9 @@ def harbor_frames() -> dict:
     out["prop/chalkboard"] = art(84, 54, ([poly((2, 2), (82, 2), (82, 48), (2, 48))], WOOD, 1), ([poly((6, 6), (78, 6), (78, 44), (6, 44))], "#2A4A42", 0), ([cap(14, 16, 50, 16, .8), cap(14, 24, 62, 24, .8), cap(14, 32, 40, 32, .8)], "#D8E4D8", 0))
     out["prop/makerlamp"] = art(26, 78, ([cap(13, 77, 13, 22, 1.8)], PALE, 1), ([ell(13, 13, 9)], "#6FB8B0", 2), ([ell(13, 14, 5)], "#CFF6EE", 0))
     out["prop/float"] = art(30, 36, ([poly((4, 6), (26, 6), (28, 18), (26, 32), (4, 32), (2, 18))], "#C87A3C", 3), ([cap(3, 11, 27, 11, 1.4), cap(3, 26, 27, 26, 1.4)], DARK, 1))
+    # Chimenea de azotea: una superficie donde escribir cuando detrás solo hay cielo.
+    bricks = [cap(7 + (k % 2) * 5 + j * 10, 15 + k * 6, 12 + (k % 2) * 5 + j * 10, 15 + k * 6, .7) for k in range(9) for j in range(3 - k % 2)]
+    out["prop/stack"] = art(46, 72, ([poly((4, 8), (42, 8), (41, 71), (5, 71))], "#8A6470", 5), (bricks, "#6E4E5E", 0), ([poly((1, 4), (45, 4), (45, 11), (1, 11))], "#A8848C", 2), ([poly((12, 0), (18, 0), (18, 5), (12, 5)), poly((28, 0), (34, 0), (34, 5), (28, 5))], DARK, 1))
     out["prop/chalkmark"] = art(30, 26, ([cap(4 + k * 5, 3, 4 + k * 5, 22, .9) for k in range(4)] + [cap(1, 19, 24, 5, .9)], "#E8604A", 0))
     out["prop/wallhouse"] = art(64, 48, ([poly((2, 46), (2, 16), (62, 16), (62, 46))], PALE, 3), ([poly((0, 17), (32, 2), (64, 17))], "#7AA8A4", 2), ([poly((26, 46), (26, 28), (38, 28), (38, 46))], "#3E6A6A", 1), ([ell(14, 28, 5), ell(50, 28, 5)], "#3E6A6A", 1))
     for i in range(2):

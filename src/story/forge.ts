@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addShutter } from './devices';
 import type { Story } from './index';
+import { descend } from './passing';
 import { talkOnce, teach } from './undercity';
 
 /** Brasas en el aire; con la fábrica caída, solo ceniza y otra música. */
@@ -39,11 +40,8 @@ export function ambush(game: GameScene, { flag, between: [left, right], floor, f
     doors.forEach((door) => door.set(false));
     audio.sfx('warn');
     game.fx.shake(4, 220);
-    const spawned = foes.map(([kind, x, y]) => {
-      const foe = game.spawn(kind, x, y);
-      game.fx.puff(foe.x, foe.y - 16, 1.3);
-      return foe;
-    });
+    const spawned = foes.map(([kind, x, y]) => game.spawn(kind, x, y));
+    descend(game, spawned);
     // Un yunque es parte del lugar: no cuenta como guardia.
     await game.until(() => spawned.every((foe) => !foe.active || foe.kind === 'anvil'));
     state.set(flag);

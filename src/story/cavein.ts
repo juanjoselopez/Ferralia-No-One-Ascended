@@ -54,6 +54,8 @@ async function trapped(game: GameScene): Promise<void> {
   player.frozen = true;
   game.locked = true;
   ui.letterbox(true);
+  // El gato ya estaba tirado ahí, como cualquier herramienta de una mina.
+  const jack = game.add.image(30.6 * TILE, floor + 1, ATLAS, 'prop/jack').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
   audio.sfx('quake');
   game.fx.shake(5, 700);
   await game.wait(700);
@@ -65,7 +67,6 @@ async function trapped(game: GameScene): Promise<void> {
   await game.wait(420);
   audio.sfx('rubble');
   const girder = game.add.image(x, 5 * TILE, ATLAS, 'prop/girder').setOrigin(0.5, 1).setDepth(DEPTH.front);
-  const jack = game.add.image(30.6 * TILE, floor + 1, ATLAS, 'prop/jack').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
   game.tweens.add({ targets: girder, y: floor - BEAM.high, duration: 260, ease: 'Quad.in' });
   await player.walkTo(x);
   player.face(1);

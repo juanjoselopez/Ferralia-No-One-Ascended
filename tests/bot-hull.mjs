@@ -44,8 +44,8 @@ export function installHull() {
   }
 
   Object.assign(window.botModes, {
-    /** Golpea la palanca de una grúa hasta que la carga llega a su lugar: [columna, fila, 'palanca', id de la grúa, lugar]. */
-    palanca(it) {
+    /** Golpea la palanca de una grúa hasta que la carga llega a su lugar: [columna, fila, 'grua', id de la grúa, lugar]. */
+    grua(it) {
       const { goal, scene, pulse, press, next } = it;
       const { spots, size } = scene.room.def.cranes.find(({ id }) => id === goal[3]);
       const piece = named(scene, `prop/container/${size[0]}x${size[1]}`).find((child) => Math.abs(child.x - spots[goal[4]][0] * T) < 3 && Math.abs(child.y - spots[goal[4]][1] * T) < 3);

@@ -9,6 +9,8 @@ export function installPops() {
   const JUMP_PX = 30;
   const CAMERA_PX = 70;
   const SETTLE_MS = 350;
+  /** Efectos, objetos, caritas de Eco, el parpadeo de Rook al recibir un golpe, pedazos, y las franjas de cielo de las salas altas. */
+  const IGNORED = /^(fx|item|proyectil|emote|rook|shard|undefined|prop\/looserock)[/:]|:top$/;
   const log = (window.pops = []);
   let known = new Map();
   let room;
@@ -17,7 +19,7 @@ export function installPops() {
   const nameOf = (thing) => (thing.type === 'Rectangle' || thing.type === 'Graphics' ? thing.type : `${thing.texture?.key === 'atlas' ? '' : `${thing.texture?.key}:`}${thing.frame?.name ?? ''}`);
   const covered = () => {
     const { curtain } = game.scene.getScene('ui');
-    return !curtain || (curtain.alpha > 0.92 && Math.abs(curtain.x) < 4 && Math.abs(curtain.y) < 4);
+    return !curtain || curtain.flood > 0.9 || (curtain.alpha > 0.92 && Math.abs(curtain.x) < 4 && Math.abs(curtain.y) < 4);
   };
   const note = (kind, name, extra) => {
     const last = log.at(-1);
@@ -48,7 +50,7 @@ export function installPops() {
       if (scroll && Math.hypot(scene.cameras.main.scrollX - scroll[0], scene.cameras.main.scrollY - scroll[1]) > CAMERA_PX) note('cámara', '', {});
       for (const [thing, a] of now) {
         const b = known.get(thing);
-        if (/^(fx|item|proyectil)\//.test(a.name)) continue;
+        if (IGNORED.test(a.name)) continue;
         if (!b) {
           if (a.onscreen && a.alpha > 0.5) note('aparece', a.name, { x: Math.round(a.x / 16), y: Math.round(a.y / 16) });
         } else if (a.onscreen && b.onscreen) {
@@ -59,7 +61,7 @@ export function installPops() {
           if (/-(sky|far|mid|near)/.test(a.name) && a.name !== b.name) note('fondo', `${b.name} → ${a.name}`, {});
         }
       }
-      for (const [thing, b] of known) if (!now.has(thing) && !thing.scene && b.onscreen && b.alpha > 0.5 && !/^(fx|item)\//.test(b.name)) note('desaparece', b.name, { x: Math.round(b.x / 16), y: Math.round(b.y / 16) });
+      for (const [thing, b] of known) if (!now.has(thing) && !thing.scene && b.onscreen && b.alpha > 0.5 && !IGNORED.test(b.name)) note('desaparece', b.name, { x: Math.round(b.x / 16), y: Math.round(b.y / 16) });
     }
     known = now;
     scroll = [scene.cameras.main.scrollX, scene.cameras.main.scrollY];

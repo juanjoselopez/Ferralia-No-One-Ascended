@@ -36,7 +36,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     water: [{ x: 24, w: 20, level: 23, needs: 'river.free' }],
     platforms: [[29, 22, 10], [56, 17, 6], [62, 13, 4]],
     props: [
-      ...row('boat/0', 25.8, 34), ...row('salvia/1', 22, 60), ...row('salvia/0', 22, 80), ...row('tap', 22, 51), ...row('lamp/off', 22, 10, 47, 72), ...row('crate', 22, 17, 19.6), ...row('barrel', 22, 87), ...row('sign', 22, 6), ...row('chalkmark', 19, 76.8),
+      ...row('boat/0', 25.8, 34), ...row('salvia/1', 22, 60), ...row('salvia/0', 22, 80), ...row('tap', 22, 51), ...row('lamp/off', 22, 10, 47, 72), ...row('crate', 22, 17, 19.6), ...row('barrel', 22, 87), ...row('sign', 22, 6), ...row('chalkmark', 21.2, 81.3),
     ],
     npcs: [{ id: 'soldier', x: 53.5, y: 22, talk: 'C3-soldier-1', after: [{ when: ['C3-13'], talk: 'C3-soldier-2' }], faceLeft: true }, { id: 'corwen', x: 20, y: 22, talk: 'C3-corwen-1', requires: 'C3-13' }],
     enemies: [['soldier', 78, 22]],
@@ -52,7 +52,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     props: [
       ...far('salvia/1', 22, 18.8, 56.4), ...far('salvia/2', 22, 30.6, 71.4), ...far('salvia/0', 22, 44.4, 78),
       ...row('salvia/2', 22, 14), ...row('salvia/0', 22, 50), ...row('stall', 22, 63), ...row('fountain', 22, 38), ...row('salvia/1', 22, 84), ...row('door', 22, 23), ...row('salvia/0', 22, 23.2), ...row('ladder', 22, 96), ...row('ladder', 20, 96), ...row('ladder', 18, 96),
-      ...row('lamp/off', 22, 8, 57, 75, 103), ...row('bench', 22, 69.5), ...row('barrel', 22, 46.5, 59), ...row('bucket', 22, 45.4, 42.4), ...row('crate', 20, 92), ...row('chalkmark', 18, 47.5),
+      ...row('lamp/off', 22, 8, 57, 75, 103), ...row('bench', 22, 69.5), ...row('barrel', 22, 46.5, 59), ...row('bucket', 22, 45.4, 42.4), ...row('crate', 20, 92), ...row('chalkmark', 21.2, 51.3),
     ],
     npcs: SQUARE,
     beacon: { x: 32, y: 22, spawn: 'beacon' },
@@ -85,7 +85,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     ],
     platforms: [[37, 50, 6], [5, 42, 6], [37, 34, 6], [5, 26, 6], [37, 18, 5], [34, 12, 5]],
     props: [
-      ...row('ladder', 54, 9), ...row('lamp/off', 46, 4), ...row('salvia/0', 46, 14), ...row('salvia/2', 38, 34), ...row('salvia/1', 30, 14), ...row('salvia/2', 22, 36), ...row('salvia/0', 14, 13), ...row('bench', 38, 24), ...row('crate', 22, 20), ...row('barrel', 14, 26), ...row('chalkmark', 11, 8.6),
+      ...row('ladder', 54, 9), ...row('lamp/off', 46, 4), ...row('salvia/0', 46, 14), ...row('salvia/2', 38, 34), ...row('salvia/1', 30, 14), ...row('salvia/2', 22, 36), ...row('salvia/0', 14, 13), ...row('bench', 38, 24), ...row('crate', 22, 20), ...row('barrel', 14, 26), ...row('chalkmark', 13.2, 14.3),
     ],
     enemies: [['soldier', 26, 38], ['net', 20, 33], ['soldier', 30, 22]],
     hints: [{ x: 20, range: 9, text: 'hint.bucket', until: 'bucket.1' }],
@@ -102,7 +102,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     rings: [[81, 7]],
     lids: [{ id: 'lid.roofs', strip: [66, 14, 3] }],
     platforms: [[86, 3, 4], [36, 13, 4], [54, 14, 4], [76, 13, 4], [94, 12, 5]],
-    props: [...row('lamp/off', 18, 12), ...row('crate', 20, 25), ...row('barrel', 16, 50), ...row('chalkmark', 13.4, 47), ...row('crate', 21, 72), ...row('pole', 17, 92), ...row('lamp/off', 16, 115)],
+    props: [...row('lamp/off', 18, 12), ...row('crate', 20, 25), ...row('barrel', 16, 50), ...row('stack', 16, 47), ...row('chalkmark', 14.4, 47), ...row('crate', 21, 72), ...row('pole', 17, 92), ...row('lamp/off', 16, 115)],
     enemies: [['net', 30, 10], ['soldier', 68, 21], ['scout', 78, 9], ['soldier', 88, 17], ['net', 104, 9], ['soldier', 118, 16]],
     pickups: [{ kind: 'gear', id: 'gear.tiles', x: 96.5, y: 12 }, { kind: 'core', id: 'core.roofs', x: 70, y: 14 }, { kind: 'gear', id: 'gear.gutter', x: 88, y: 3 }],
     hints: [{ x: 67.5, range: 2, text: 'hint.rise', until: 'lid.roofs' }],

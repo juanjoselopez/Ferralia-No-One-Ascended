@@ -6,6 +6,7 @@ import type { Miri } from '../entities/miri';
 import type { GameScene } from '../scenes/game';
 import { addGate } from './devices';
 import type { Story } from './index';
+import { descend } from './passing';
 
 const HACK_MS = 12_000;
 
@@ -39,11 +40,8 @@ async function meet(game: GameScene): Promise<void> {
 async function ambush(game: GameScene): Promise<void> {
   audio.music('chase');
   const column = game.player.x / TILE;
-  [-6, 5, 10].forEach((offset, i) => {
-    const drone = game.spawn('scout', Math.min(41, Math.max(3, column + offset)), 11);
-    // Bajan de los techos.
-    game.tweens.add({ targets: drone, y: { from: -40, to: drone.y }, duration: 620, delay: i * 120, ease: 'Sine.out' });
-  });
+  // Bajan de los techos.
+  descend(game, [-6, 5, 10].map((offset) => game.spawn('scout', Math.min(41, Math.max(3, column + offset)), 11)));
   await game.wait(700);
   await game.talk('P-06-drones');
   if (game.miri) game.miri.mode = 'follow';
@@ -82,9 +80,13 @@ const market: Story = (game) => {
       { at: 400, spawn: () => game.spawn('scout', 78, 11) },
       { at: 2600, spawn: () => game.spawn('rat', 73, 19) },
       { at: 5200, spawn: () => game.spawn('scout', 80, 10) },
-      { at: 6600, spawn: () => game.spawn('shield', 72, 19).face(1) },
+      { at: 6600, spawn: () => game.spawn('shield', 72, 19) },
     ];
-    waves.forEach(({ at, spawn }) => game.time.delayedCall(at, spawn));
+    waves.forEach(({ at, spawn }) => game.time.delayedCall(at, () => {
+      const foe = spawn();
+      foe.face(1);
+      descend(game, [foe]);
+    }));
     await game.ui.progress('hack.title', HACK_MS);
     miri.mode = 'follow';
     gate.open();

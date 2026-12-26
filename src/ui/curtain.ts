@@ -9,9 +9,17 @@ import type { Passage } from '../scenes/game';
 const INK = 0x0d0a18;
 /** Ancho del borde que se desvanece. */
 const FEATHER = 150;
-/** Una ola que tapa la pantalla: del agua de adelante a la espuma del borde. */
-const WAVES = [{ color: 0xf6ecf0, lift: 26, swell: 13, pace: 0.011 }, { color: 0xb9a9cc, lift: 13, swell: 10, pace: 0.008 }, { color: 0x6d679c, lift: 0, swell: 8, pace: 0.006 }] as const;
+/** Una ola que tapa la pantalla: de la espuma del borde al agua de abajo. `long` es el ancho de cada cresta. */
+const WAVES = [
+  { color: 0xfff4ee, lift: 24, swell: 9, long: 190, pace: 0.0042 },
+  { color: 0xc9b4d2, lift: 15, swell: 8, long: 150, pace: -0.0034 },
+  { color: 0x8e80b4, lift: 0, swell: 7, long: 220, pace: 0.0026 },
+  { color: 0x6d679c, lift: -34, swell: 9, long: 260, pace: -0.002 },
+  { color: 0x565488, lift: -120, swell: 12, long: 310, pace: 0.0016 },
+] as const;
 const CREST = 60;
+/** Cada cuántos píxeles se dibuja el borde, y las burbujas de la espuma. */
+const RIPPLE = { stepPx: 6, foam: 46 } as const;
 
 interface Pace {
   /** Desde dónde entra, en pantallas. Al abrir sigue de largo hacia el lado contrario. */
@@ -100,10 +108,23 @@ export class Curtain {
     water.clear();
     if (!flood) return;
     const now = this.scene.time.now;
-    for (const { color, lift, swell, pace } of WAVES) {
-      const level = VIEW_H + CREST - flood * (VIEW_H + CREST * 2) - lift;
-      const edge = Array.from({ length: 33 }, (_, i) => ({ x: i * 20, y: level + Math.sin(i * 0.7 + now * pace) * swell + Math.sin(i * 1.9 - now * pace * 0.6) * swell * 0.4 }));
-      water.fillStyle(color).fillPoints([...edge, { x: VIEW_W, y: VIEW_H }, { x: 0, y: VIEW_H }] as Phaser.Math.Vector2[], true);
+    const base = VIEW_H + CREST - flood * (VIEW_H + CREST * 2);
+    const crest = (x: number, { lift, swell, long, pace }: (typeof WAVES)[number]) =>
+      Math.round(base - lift + Math.sin((x / long) * Math.PI * 2 + now * pace) * swell + Math.sin((x / long) * 4.7 - now * pace * 1.7) * swell * 0.35);
+    for (const wave of WAVES) {
+      water.fillStyle(wave.color);
+      for (let x = 0; x < VIEW_W; x += RIPPLE.stepPx) {
+        const y = crest(x, wave);
+        if (y < VIEW_H) water.fillRect(x, y, RIPPLE.stepPx, VIEW_H - y);
+      }
+    }
+    // Espuma suelta: salta por encima del borde y queda prendida debajo.
+    water.fillStyle(WAVES[0].color);
+    for (let i = 0; i < RIPPLE.foam; i++) {
+      const x = (i * 97) % VIEW_W;
+      const hop = Math.abs(Math.sin(now * 0.005 + i * 1.7));
+      const size = 2 + (i % 3);
+      water.fillRect(x, crest(x, WAVES[0]) + (i % 4 ? 10 + (i % 5) * 6 : -hop * 22), size, size);
     }
   }
 

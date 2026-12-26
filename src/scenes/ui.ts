@@ -208,8 +208,9 @@ export class UiScene extends Phaser.Scene {
 
   // --------------------------------------------- lo que usa la historia
 
-  enterRoom(def: RoomDef): void {
-    const fresh = this.room?.id !== def.id;
+  enterRoom(def: RoomDef, by?: Passage): void {
+    // Detrás de una ola está el mismo lugar: no hace falta presentarlo otra vez.
+    const fresh = this.room?.id !== def.id && by !== 'wave';
     this.room = def;
     this.hud.trackBoss(null);
     if (fresh && !def.cutscene) this.hud.roomName(def);

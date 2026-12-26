@@ -9,6 +9,7 @@ import { Heap } from '../entities/bosses/heap';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { grit as dust, lodger } from './cut';
+import { reveal } from './endings';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
 
@@ -132,10 +133,9 @@ const post: Story = (game) => {
     player.frozen = true;
     game.locked = true;
     const old = game.things.addPerson('grit', 12, 19, player.x < 12 * TILE);
-    game.fx.puff(old.x, old.y - 14, 1.4);
     player.face(old.x - player.x);
     audio.music('song');
-    await game.wait(900);
+    await reveal(game);
     await game.talk('C6-grit-end');
     state.set('C6-grit-end');
     await teach(game, 'seismic');

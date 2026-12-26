@@ -61,6 +61,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
 | [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md), [capítulo 5](docs/CAPITULO_5.md), [capítulo 6](docs/CAPITULO_6.md), [capítulo 7](docs/CAPITULO_7.md), [capítulo 8](docs/CAPITULO_8.md), [capítulo 9](docs/CAPITULO_9.md) y [capítulo 10](docs/CAPITULO_10.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
+| [Percepción y arte](docs/PERCEPCION_Y_ARTE.md) | Transiciones, apoyo de los objetos y fondos: la teoría, las reglas y las fuentes |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 
 ## Licencia
