@@ -22,7 +22,7 @@ const CHEER_KILLS = 3;
 /** La pelea sigue «viva» este tiempo después de perder de vista al último enemigo. */
 const CALM_DOWN_MS = 2600;
 /** Color con que Eco avisa qué chip lleva. */
-const CHIP_TINT: Record<Chip, number> = { ember: 0xffb080, frost: 0x9ae4ff, wind: 0xb8f0b0 };
+const CHIP_TINT: Record<Chip, number> = { ember: 0xffb080, frost: 0x9ae4ff, wind: 0xb8f0b0, storm: 0xc8b0ff };
 
 /** Algo que reacciona a la Chispa. */
 export interface Conductor {
@@ -143,6 +143,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
       if (enemy?.conductive && !enemy.scripted) enemy.blow(enemy.x > player.x ? 1 : -1);
       return;
     }
+    // El rayo le llega a cualquiera: no necesita que sea una máquina.
+    if (enemy && state.chip === 'storm') return this.game.volts.summon(enemy);
     if (enemy?.conductive) {
       this.bolt(enemy.x, enemy.middle.y);
       enemy.shock(STUN_MS);

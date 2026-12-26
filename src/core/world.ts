@@ -12,14 +12,19 @@ export const LIGHT_FLAG = 'C3-mateo-3';
 /** El Aserradero quedó bajo su propia cosecha. */
 export const MILL_FLAG = 'mill.fallen';
 
+/** Mediodía tiene noche. */
+export const NIGHT_FLAG = 'C8-12';
+
 /** Crisol apagada pierde su resplandor. */
 const FALLEN_TINT = 0x8088a8;
+const NIGHT_TINT = 0x7884b4;
 /** Fondos que cambian tras un suceso, por capa. */
 const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
   { flag: RIVER_FLAG, keys: new Map([['river-far', 'riverfree-far'], ['harbor-far', 'harborfree-far']]) },
   { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
   { flag: MILL_FLAG, keys: new Map([['stumps-far', 'stumpsfree-far'], ['stumps-near', 'stumpsfree-near']]) },
+  { flag: NIGHT_FLAG, keys: new Map(['sky', 'far', 'near'].map((layer) => [`noon-${layer}`, `noonnight-${layer}`] as const)) },
   { flag: 'pit.closed', keys: new Map([['candle-sky', 'candlenight-sky'], ['candle-far', 'candlenight-far'], ['town-sky', 'townclear-sky'], ['burn-sky', 'burnout-sky'], ['burn-far', 'burnout-far'], ['tar-far', 'tarquiet-far'], ['tank-far', 'tankquiet-far']]) },
 ];
 /** La Refinería agotó lo que le quedaba en las tuberías. */
@@ -37,6 +42,8 @@ const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = 
   { flag: 'mabel.dead', frames: new Map([['prop/billboard', 'prop/billboard/blank']]) },
   { flag: 'C4-after', frames: new Map([['prop/daysboard/0', 'prop/daysboard/1']]) },
   { flag: 'C6-bell-end', frames: new Map([['prop/soup', 'prop/bundle']]) },
+  { flag: NIGHT_FLAG, frames: new Map([['prop/noonlamp/1', 'prop/noonlamp/0'], ['prop/noonclock/0', 'prop/noonclock/1']]) },
+  { flag: 'C8-13', frames: new Map([['prop/turnboard/0', 'prop/turnboard/1']]) },
   { flag: 'C7-10', frames: new Map([['prop/stillcolumn/1', 'prop/stillcolumn/0']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
@@ -50,6 +57,7 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
   { from: 'C6-beam', until: 'C6-bell', rooms: /^ba_run/ },
   { from: 'C7-01', until: 'C7-04', rooms: /^(li_(?!hut)|pr_|s_quay)/ },
   { from: 'C7-09', until: 'C7-10', rooms: /^de_/ },
+  { from: 'C8-lend', until: 'C8-10', rooms: /^(ja_|co_|mi_yard)/ },
 ];
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
@@ -63,6 +71,9 @@ export function layerLook(backdrop: string, layer: string): { key: string; tint?
   if (backdrop === 'forge' && state.has(COLD_FLAG)) return { key, tint: FALLEN_TINT };
   return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? key };
 }
+
+/** Tinte de la sala: el propio, o el de la noche si ya llegó. */
+export const ambientOf = ({ id, ambient }: RoomDef): number | undefined => ambient ?? (/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG) ? NIGHT_TINT : undefined);
 
 /** Con el río de vuelta no queda barro donde esconderse. */
 export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));

@@ -13,6 +13,7 @@ import faces_quarry as quarry
 import faces_refinery as refinery
 import faces_sewer as sewer
 import faces_tide as tide
+import faces_volt as volt
 import faces_waste as waste
 from brush import SIZE
 from pixel import Canvas
@@ -29,6 +30,7 @@ CAST = {
     refinery: ("candida", "gaspar", "tita", "mabel", "varga"),
     quarry: ("grit", "basalto", "vera", "timo", "rocco"),
     lab: ("remedios", "nico", "sloth", "volunteer", "fango", "lucanne", "nine"),
+    volt: ("nela", "casimiro", "abel", "dominga", "salas", "volta", "kade", "switcher"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 

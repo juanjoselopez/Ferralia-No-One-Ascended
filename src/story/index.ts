@@ -1,4 +1,5 @@
 import type { GameScene } from '../scenes/game';
+import { cageStories } from './cage';
 import { calmStories } from './calm';
 import { chaseStories } from './chase';
 import { crestStories } from './crest';
@@ -25,6 +26,8 @@ import { spillStories } from './spill';
 import { stationStories } from './station';
 import { stillStories } from './still';
 import { stumpStories } from './stumps';
+import { substationStories } from './substation';
+import { tendidoStories } from './tendido';
 import { towerStories } from './tower';
 import { townStories } from './town';
 import { undercityStories } from './undercity';
@@ -37,4 +40,4 @@ import { yardStories } from './yard';
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories, ...tendidoStories, ...substationStories, ...cageStories };

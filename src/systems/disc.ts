@@ -7,6 +7,7 @@ import { audio } from '../audio/engine';
 import { SAW } from '../config/arms';
 import { DEPTH } from '../config/display';
 import { DISC } from '../config/physics';
+import { DYNAMO } from '../config/voltage';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { overlaps } from '../core/types';
@@ -178,6 +179,11 @@ export class SawDisc {
       const result = combat.inflict(enemy, { damage: DISC.damage + (teeth ? SAW.teethDamage : 0), x: x - Math.sign(disc.vx) * 14, y, kind: 'shot', heavy: true, weapon: 'saw', ...(disc.wet && { venom: 2 }) });
       fx.spark(x, y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
+      // «Dinamo»: mientras gira en el lugar, da corriente.
+      if (result === 'hurt' && enemy.active && !enemy.scripted && disc.course !== 'out' && disc.course !== 'back' && state.skill('dynamo')) {
+        enemy.shock(DYNAMO.stunMs);
+        this.game.volts.zap(x - 14, y - 10, enemy.middle.x, enemy.middle.y);
+      }
     }
     for (const target of [...combat.hittables]) {
       if (!overlaps(box, target.rect) || !ready(target)) continue;

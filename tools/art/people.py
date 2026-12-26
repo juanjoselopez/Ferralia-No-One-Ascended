@@ -493,6 +493,13 @@ LOOKS = {
     "volunteer": Look("#8E7680", "#DCD8CC", "#B8C4AC", ears="round", muzzle=4, eye="#B8A870", coat_len=11, hair="#DCD8CC"),
     "fango": Look("#7C9450", "#DCD8A0", "#5A6E7E", ears="none", muzzle=5, eye="#E8B83A", coat_len=8, bulk=2.4, trim="#F0F0E4"),
 }
+LOOKS |= {
+    "nela": Look("#DDB27C", "#F8E8CC", "#4A6478", ears="long", tail="fluffy", muzzle=2.6, eye="#4A78C0", coat_len=9, hat="#B8504A"),
+    "casimiro": Look("#98949E", "#E8E4E0", "#6A8A9A", ears="round", muzzle=2, eye="#8A6A3A", coat_len=10, hat="#4A5E8A"),
+    "abel": Look("#6E4A5A", "#C8A0A0", "#3E4A5E", ears="long", muzzle=3, eye="#1C1826", coat_len=9, hair="#D8A070"),
+    "dominga": Look("#6AA85A", "#D8E09A", "#E0A040", ears="none", muzzle=5.4, eye="#E0902A", coat_len=12, hat="#D87A4A"),
+    "salas": Look("#EDE8E2", "#EDE8E2", "#F4F4EE", ears="long", muzzle=6, eye="#5A7A3A", coat_len=13, trim="#4E8A8E"),
+}
 # Miri con la bata de Promedio: la misma, sin nada de lo suyo.
 LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11)
 
@@ -525,6 +532,20 @@ def framed(look: Look, pose: Pose, k: float):
     out = Image.new("RGBA", (round(W * k), round(H * k)))
     out.paste(draw_person(look, pose, k * look.grow).image(), (round(CX * k * (1 - look.grow)), round(FLOOR * k * (1 - look.grow))))
     return out
+
+
+def noon_sets() -> dict:
+    """Capítulo 8: gente que se cae de sueño, y una técnica que alimenta una caldera a mano."""
+    seat = dict(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), back_arm=.7)
+    doze = [Pose(**seat, lean=.5, arm=.6, elbow=.5, bob=b, blink=True) for b in (0, .7)]
+    shovel = [Pose(lean=.9, legs=((.5, .4), (-.4, .2)), arm=.7, elbow=.3, back_arm=.5), Pose(lean=.2, legs=((.3, .2), (-.3, .1)), arm=1.5, elbow=.2, back_arm=1.3),
+              Pose(lean=-.3, legs=((.3, .2), (-.4, .2)), arm=2.1, elbow=.3, back_arm=1.7), Pose(lean=.3, arm=1.1, elbow=.4, back_arm=.8)]
+    return {
+        "nela": {"idle": idle(), "run": run(), "shovel": shovel, "doze": doze, "read": [Pose(**seat, arm=1.3, elbow=1.2, bob=b) for b in (0, .4)]},
+        "casimiro": {"idle": [Pose(crouch=2, lean=.4, arm=.3, bob=b, blink=b > .5) for b in (0, .4, .8, .4)], "doze": doze},
+        "abel": {"idle": idle(), "run": run(), "doze": doze}, "dominga": {"idle": idle(), "doze": doze},
+        "salas": {"idle": idle(), "run": run(), "write": [Pose(arm=1.2, elbow=1.5, back_arm=.8, bob=b) for b in (0, .6)], "doze": doze},
+    }
 
 
 def patient_sets() -> dict:
@@ -595,6 +616,8 @@ def people_frames() -> dict:
     }
     patients = patient_sets()
     sets |= patients
+    sets |= noon_sets()
+    sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}
     # Con bata hace todo lo que hace siempre.
     sets["gowned"] = {**sets["miri"], **patients["gowned"]}
     sets["rook"]["sit"] = patients["gowned"]["sit"]

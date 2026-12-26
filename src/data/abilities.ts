@@ -23,6 +23,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'boots', group: 'move', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
   { ability: 'roll', group: 'move', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
   { ability: 'hook', group: 'move', frame: 'item/hook/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
+  { ability: 'phase', group: 'move', frame: 'item/phase/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
   { ability: 'dive', group: 'fight', frame: 'item/dive/0', keys: same('▾X') },
   { ability: 'drill', group: 'fight', frame: 'item/drill/0', keys: same('▾X') },
   { ability: 'charge', group: 'fight', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
@@ -36,6 +37,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'counter', group: 'fight', frame: 'item/counter/0' },
   { ability: 'ricochet', group: 'fight', frame: 'item/ricochet/0' },
   { ability: 'mirror', group: 'fight', frame: 'item/guard/0' },
+  { ability: 'arc', group: 'fight', frame: 'item/arc/0' },
   { ability: 'seal', group: 'move', frame: 'item/seal/0' },
   { ability: 'spark', group: 'eco', frame: 'item/spark/0', keys: { keyboard: 'V', gamepad: 'LB', touch: 'V' } },
   { ability: 'recall', group: 'eco', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
@@ -45,6 +47,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'ember', group: 'eco', frame: 'item/ember/0' },
   { ability: 'frost', group: 'eco', frame: 'item/frost/0' },
   { ability: 'wind', group: 'eco', frame: 'item/wind/0' },
+  { ability: 'storm', group: 'eco', frame: 'item/storm/0' },
 ];
 
 /** Avisos que solo sirven con cierto poder. Sin él, se dice cuál falta: así nadie cree que lo está haciendo mal. */
@@ -53,6 +56,7 @@ export const HINT_NEEDS: Partial<Record<TextKey, Ability>> = {
   'hint.recall': 'recall', 'hint.grip': 'grip', 'hint.draft': 'mantle', 'hint.charge': 'charge', 'hint.dashjump': 'dash', 'hint.buoy': 'dive', 'hint.spark': 'spark',
   'hint.focus': 'lamp', 'hint.glint': 'lamp', 'hint.burst': 'lamp', 'hint.drill': 'drill',
   'hint.seal': 'seal', 'hint.relay': 'mirror',
+  'hint.fence': 'phase', 'hint.circuit': 'storm', 'hint.bridge': 'arc',
   'hint.chime': 'chime', 'hint.seismic': 'seismic', 'hint.hammer': 'hammer',
 };
 
@@ -85,4 +89,7 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   hammer: { name: 'ability.hammer', text: 'ability.hammer.text', heading: 'ui.ability' },
   seal: { name: 'ability.seal', text: 'ability.seal.text', heading: 'ui.ability' },
   mirror: { name: 'ability.mirror', text: 'ability.mirror.text', heading: 'ui.technique' },
+  phase: { name: 'ability.phase', text: 'ability.phase.text', heading: 'ui.ability' },
+  storm: { name: 'ability.storm', text: 'ability.storm.text', heading: 'ui.element' },
+  arc: { name: 'ability.arc', text: 'ability.arc.text', heading: 'ui.ability' },
 };

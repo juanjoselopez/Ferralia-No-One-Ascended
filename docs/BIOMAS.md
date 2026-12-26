@@ -59,6 +59,7 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Engranaje | Encrucijada, bajo el agua | Sello ácido *(capítulo 7)* |
 | Engranaje | Túnel de hilos, bajo el agua | Sello ácido *(capítulo 7)* |
 | Engranaje | Tuberías mayores, bajo el agua | Sello ácido *(capítulo 7)* |
+| Engranaje | Mercado en fuga, altillo con reja | Impulso de fase *(capítulo 8)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -567,12 +568,60 @@ La Torre         Quinta fila ─ La base ─ Primer descanso ─ Segundo descans
 
 ### 5.7 Central Jaula de Tormentas
 
-- **Se ve y se siente:** torres, relámpagos y cielo abierto. Todo se enciende y se apaga.
-- **Peligro y acertijo:** ciclos eléctricos; se redirige la corriente sin cortar la línea del hospital.
-- **Enemigos:** Pararrayos (atrae el rayo hacia quien tenga cerca), Polaridad (parejas que se atraen o repelen), Cortocircuito (se teletransporta entre enchufes), Guardia de fase (solo existe la mitad del tiempo).
-- **Jefes:** el Trueno Domado *(bestia)* · Volta *(supervisora)* · Ferro Kade *(gerente)*.
-- **Impulso de fase:** atraviesa barreras de energía. **Cadena de arco:** salta entre enemigos.
-- **Abre atrás:** rejas de energía de la Cámara y del Mercado.
+*Jugable. Capítulo 8.* La historia de cada jefe y las decisiones están en [CAPITULO_8.md](CAPITULO_8.md).
+
+```text
+El Tendido       Tejados (cabina) ─ Última parada ─ De torre en torre ─ La nube quieta ─ Torre nueve ─ Loma de los focos
+Mediodía         Loma de los focos ─ Mediodía (└ Hospital de Mediodía └ La línea dos) ─ Patios de atrás
+La Subestación   Patios de atrás ─ La Subestación ─ Contratiempo ─ Alcanza para dos ─ Pozo de tableros ─ Los cuarenta ─ Sala de cortes
+Las Bobinas      Sala de cortes ─ Mismo signo ─ Cabeza abajo ─ De a dos ─ La bobina mayor ─ Bobina cuarenta y ocho
+La Jaula         Patios de atrás (reja de fase) ─ La Jaula ─ Entre relámpagos ─ Tres antenas ─ Donde no llueve ─ El Trueno
+La Corona        El Trueno ─ La Corona ─ Galería de los espejos (└ Lo que no se muestra) ─ Las cuentas ─ El salón encendido
+```
+
+**La regla: el ritmo.** Todo se enciende y se apaga. Antes de cambiar, parpadea.
+
+**El Tendido.** Se viaja colgando de los cables: basta saltar cerca. El rayo avisa dónde va a caer y prefiere los pararrayos levantados, que se suben y se bajan a golpes. Uno levantado junto a un enchufe abre su compuerta.
+
+**Mediodía** *(refugio).* Nunca oscurece y se paga por minuto. Tras el cierre del capítulo tiene noche, y cada quien habla distinto.
+
+**La Subestación.** Peldaños que solo sostienen con corriente, otros que solo sostienen sin ella, y arcos entre bornes. En *Alcanza para dos* hay tres llaves y corriente para dos: la de más se cae sola, y eso también se aprovecha.
+
+**Las Bobinas.** Los postes contagian su signo. Placas del mismo signo levantan a Rook, lo empujan o lo dejan caminar por el techo.
+
+**La Jaula.** A oscuras y sin Eco: no hay Chispa, ni Foco, ni quien conteste. Se ve cuando cae un rayo, y lo eléctrico brilla por su cuenta.
+
+**La Corona.** Sin una sola sombra. Rejas que solo se cruzan en fase, circuitos que pide el Chip de Tormenta y terminales que une la Cadena de arco.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Pararrayos | Lleva una antena: el rayo cae cerca de él | Alejarse, o llevarlo junto a otros |
+| Carrete | Rueda y deja un cable vivo detrás | Saltarlo; también quema a los suyos |
+| Medidor | Se prende a Rook y le cobra | Sacárselo con un Impulso |
+| Cortocircuito | Salta de enchufe en enchufe | Esperarlo en el siguiente |
+| Guardia de fase | Solo existe con la luz encendida | Contar el pulso |
+| Polaridad | De a dos: se atraen y chocan con lo que haya en medio | Apartarse a tiempo |
+
+**Subjefe: Disyuntor 40.** Corta la corriente de una parte de la sala por vez. Solo recibe daño con el pecho encendido.
+
+**Subjefa: Volta.** Vuela y embiste en línea. Le cambia el signo a Rook; hay que hacerla chocar contra la bobina contraria. **Da el Impulso de fase.**
+
+**Subjefe: el Trueno.** No se le pega: se atraen los rayos hacia las cuatro trabas de su collar. **Devuelve a Eco, con el Chip de Tormenta.**
+
+**Jefe: Ferro Kade, tres fases.** 1: arcos al ritmo de las lámparas. 2: compra la luz de la sala, y cada lámpara encendida lo cura. 3: apagón; dispara a cualquier ruido, muerto de miedo. **Da la Cadena de arco.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(7)* | De torre en torre, Torre nueve, Contratiempo, Cabeza abajo, La bobina mayor, Entre relámpagos, Galería de los espejos |
+| Núcleos *(6)* | La nube quieta, Patios de atrás, Alcanza para dos, De a dos, Tres antenas, Lo que no se muestra |
+| Reliquias | Torre nueve, Pozo de tableros, Lo que no se muestra |
+| Cartas *(6)* | De torre en torre, Torre nueve, Patios de atrás, Contratiempo, Cabeza abajo, Donde no llueve |
+| Cortinas *(3)* | Patios de atrás, Alcanza para dos, Mismo signo |
+| Agujas *(2)* | Pozo de tableros, La bobina mayor |
+
+**Abre atrás.** Con el Impulso de fase, el altillo del Mercado en fuga y la boca del conducto por donde se cae a la Cámara Hacedora. Con el Chip de Tormenta, el tablero muerto del Pasillo de alarmas, en Crisol. Con la Cadena de arco, el desván de la Estación de reparto. Son un engranaje y tres núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** La Central cae. El hospital sigue: su caldera se cuida a mano y por turnos. En Mediodía se duerme.
 
 ### 5.8 Astillero Coraza
 

@@ -5,6 +5,7 @@ import { DEPTH } from '../config/display';
 import { MAUL, TRAIL } from '../config/arms';
 import { REFLECT } from '../config/liquids';
 import { CHARGE, LANCE, NOISE, REPLY, ROOK } from '../config/physics';
+import { CHAIN, REBOUND } from '../config/voltage';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { overlaps } from '../core/types';
@@ -212,6 +213,12 @@ export class Shots {
     }
   }
 
+  /** Cadena de arco: el Disparo cargado sigue de largo por el aire. Con «Rebote» llega más lejos y vuelve. */
+  private arc(target: Enemy): void {
+    const again = state.skill('rebound');
+    this.game.volts.chain(target, { damage: CHAIN.damage, weapon: 'gauntlet', jumps: CHAIN.jumps + (again ? REBOUND.extra : 0), stunMs: CHAIN.stunMs, back: again });
+  }
+
   private shotLands(shot: Shot): boolean {
     const { sprite, vx, kind, weapon, damage, struck, charged = false, fire = false } = shot;
     const box = around(sprite.x, sprite.y, charged ? 10 : kind === 'shot' ? 5 : 11);
@@ -223,6 +230,7 @@ export class Shots {
       this.game.fx.spark(sprite.x, sprite.y);
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
       if (result === 'hurt' && weapon === 'gauntlet' && kind === 'shot') this.mark(target);
+      if (result === 'hurt' && charged && kind === 'shot' && struck.size === 1 && state.can('arc')) this.arc(target);
       return result !== 'hurt' || shot.pierce-- <= 0;
     }
     const object = this.combat.hittables.find(({ rect }) => overlaps(box, rect));

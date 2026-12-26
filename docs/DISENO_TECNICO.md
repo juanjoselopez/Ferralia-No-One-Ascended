@@ -121,8 +121,9 @@ Lo que dejan ciertos golpes y lugares. Todos funcionan igual: se juntan de a uno
 | Quemadura | Fuego, sol del Yermo, rayos de luz, petróleo encendido | 3 | Quita uno hasta tres veces, cada 1,7 s. Nunca la última tuerca | Agua o hielo |
 | Veneno | Agua contaminada, escorpiones, lodo, zarzas | 3 | Quita uno dos veces, cada 5,4 s. Puede acabar con Rook | Recoger vida |
 | Ropa mojada | Nadar, chorros, golpes de agua | 3 | El próximo golpe quita uno más. Mojado, el fuego no prende | Fuego, o esperar |
-| Miedo | Oscuridad sin luz, golpes de sombras | 5 | El próximo golpe manda a volar | Encender el Foco |
+| Miedo | Oscuridad sin luz, golpes de sombras | 5 | El próximo golpe manda a volar | Encender el Foco. Un relámpago también lo espanta |
 | Aturdimiento | Sonares, bocinas y derrumbes cercanos | 4 | Izquierda y derecha se cruzan | Esperar |
+| Calambre | Arcos, rayos y cables vivos | 3 (2 con la ropa mojada) | Rook queda duro medio segundo | Esperar |
 
 Descansar en un Faro los borra. El modo asistido alarga las pausas y reduce a la mitad lo que quitan. Las esporas siguen mareando al instante, como siempre.
 
@@ -198,6 +199,25 @@ Tras engancharse o rebotar en un hongo se recuperan el segundo salto y el Impuls
 
 **Técnicas.** *Mala dosis* (llave): el tercer golpe suma un roce de veneno. *Horno* (lanza): un enemigo quemado y envenenado estalla. *Réplica* (martillo): el temblor se repite. *Etiqueta* (guantelete): el primer disparo marca y los siguientes buscan. *Salpicadura* (sierra): el disco lleva consigo el líquido que cruza.
 
+### Movimientos del capítulo 8
+
+| Movimiento | Botones | Para explorar | Para pelear |
+| --- | --- | --- | --- |
+| Impulso de fase | Shift | Atraviesa las rejas de energía | Atraviesa enemigos: los hiere por la espalda y los deja quietos |
+| Cadena de arco | C cargado | Une terminales separadas y abre su compuerta | El Disparo cargado salta a dos enemigos más |
+
+**Técnicas.** *Toma a tierra* (llave): el Calambre no traba y el tercer golpe descarga en otros. *Fusible* (lanza): el golpe que acabaría con Rook le deja una tuerca, una vez por descanso. *Descarga* (martillo): cae un rayo donde pega. *Rebote* (guantelete): la Cadena llega más lejos y vuelve. *Dinamo* (sierra): girando en el lugar, aturde.
+
+### Electricidad
+
+- **Pulso** (`src/systems/pulse.ts`): un solo reloj por sala. Peldaños, arcos y enemigos le preguntan si hay corriente. Avisa antes de cambiar.
+- **Rayos** (`src/systems/storm.ts`): caen cerca de Rook o sobre el pararrayos levantado más próximo, y alumbran las salas a oscuras.
+- **Cables** (`src/entities/cable.ts`): Rook se cuelga solo al pasar cerca. Abajo, o salto, suelta.
+- **Signo** (`src/systems/polarity.ts`): placas que levantan, empujan o sostienen del techo.
+- **Llaves de reparto, rejas, circuitos y terminales** (`src/story/grid.ts`): se declaran como datos de la sala (`feed`, `fences`, `circuits`, `bridges`).
+
+Los números están en `src/config/voltage.ts`.
+
 ### Líquidos, burbujas y nubes
 
 Todo lo que cae al suelo pasa por `src/systems/spills.ts`, sin importar quién lo haya tirado: dos líquidos que se tocan se mezclan. Lo que sale de una mezcla (burbuja, escalón, balsa o nube) es un `Product` de `src/systems/mixture.ts`: dura un rato y se va solo. Los enemigos también se envenenan (`src/entities/venom.ts`), salvo los `acidproof`. Los números están en `src/config/liquids.ts`.
@@ -252,6 +272,7 @@ Las armas son para pelear; los poderes de Eco, para resolver acertijos. Todos at
 | Recuerdo con sonido | Pueblo hundido | El Recuerdo dura más, se oye, y un pulso señala hacia lo escondido en la sala |
 | Viento | Aserradero Caída Verde | Mueve plataformas colgantes, hace girar aspas, despeja humo y desvía proyectiles |
 | Resonancia | Cantera Veta Hueca | El Foco hace cantar los cristales: abren compuertas y engañan a quien se guía por el oído |
+| Tormenta | Central Jaula de Tormentas | Un rayo sobre el enemigo más cercano, que salta a los demás. Enciende nodos de tormenta |
 | Foco | Refinería Pozo Negro | Alumbra hacia donde mira Rook y deshace a los Ausentes antes de que tomen cuerpo. Ver [el Ala Cerrada](BIOMAS.md#54-refinería-pozo-negro) |
 
 ### Vínculo con Miri
@@ -313,7 +334,7 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 
 ## 5. Sonido
 
-- **Música:** 46 temas propios, tocados en vivo por el juego con instrumentos grabados, como en las consolas de 32 bits. No son canciones ya grabadas: el juego lee una partitura y hace sonar cada nota.
+- **Música:** 53 temas propios, tocados en vivo por el juego con instrumentos grabados, como en las consolas de 32 bits. No son canciones ya grabadas: el juego lee una partitura y hace sonar cada nota.
 - **Efectos:** sintetizados con Web Audio.
 - **Referencias de estilo, sin copiar melodías:** *Solatorobo* (acordeón, cuerdas y pueblos cálidos), *Mega Man X* y *Zero* (guitarra, bajo y batería en la acción), *Hollow Knight* (piano, cuerdas y coro con mucho aire).
 - **Las melodías no cambiaron** respecto de la primera versión. Lo nuevo es quién las toca, los acordes, las segundas voces, los bajos y la percusión. Cada tema tiene varias secciones antes de repetirse.
@@ -348,7 +369,7 @@ src/
                      luz: lamp y gloom; gas: gas; de dónde viene un sonido: hearing;
                      ruido: noise; onda de las Cargas: seismic; disparos: shots;
                      estados: ailments; llamas de la Lanza: embers; petróleo: tarfire;
-                     camino de Miri: airway; plataformas que bajan: riding)
+                     camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; plataformas que bajan: riding)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -363,7 +384,7 @@ tools/check_docs.py  Avisa si la documentación no coincide con el juego
 tools/art/           Programas en Python que dibujan todo el arte
 tools/audio/         Recorta y empaqueta los instrumentos grabados
 tools/listen/        Página para escuchar toda la música sin jugar
-tests/               Jugador automático (bot, bot-mill, bot-refinery, bot-quarry y routes), reglas, agua, misiones y secretos
+tests/               Jugador automático (bot, uno por capítulo desde el 4, y routes), reglas, agua, misiones y secretos
 docs/                Esta documentación
 ```
 
@@ -462,7 +483,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 7; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello o Guardia, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 8; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello, Guardia, Impulso de fase, Tormenta o Cadena, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde, `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/volt.mjs` el pulso, las llaves, los poderes, las técnicas y los encargos del 8, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
@@ -485,6 +506,8 @@ Cada uno tiene una prueba que falla si vuelve.
 | Rook parpadeaba al bajar en un contrapeso | La plataforma bajaba más rápido que la gravedad de un cuadro, y Rook quedaba en el aire cada dos cuadros | Lo que baja con alguien encima usa `src/systems/riding.ts` |
 | Miri saltaba sin parar bajo una repisa | Iba en línea recta hacia Rook | Busca camino por el aire (`src/systems/airway.ts`) |
 | El Garfio salía como Impulso | Se exigía arriba y Shift en el mismo cuadro | La orden se guarda 190 ms, en cualquier orden |
+| Dos misiones se llamaban `clock`: una pisaba el nombre y los objetivos de la otra | Los identificadores se escriben a mano | `tests/rules.mjs` revisa que ninguna misión repita identificador y `npm run docs`, que ningún texto repita clave |
+| Una llave de reparto subía y bajaba con la misma serie de golpes | Cada golpe la movía | Lo que cambia de estado a golpes ignora los que llegan pegados al anterior |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
 
 ### Modo desarrollador: notas de prueba

@@ -99,7 +99,7 @@ export class Hud {
       if (!hidden) this.forced.left -= dt;
       if (this.forced.left <= 0) delete this.forced;
     }
-    const near = room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
+    const near = room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && (!hint.needs || state.done(hint.needs)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text));
   }
 

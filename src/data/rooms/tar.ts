@@ -8,7 +8,7 @@ const TOWN = { theme: 'stilt', backdrop: 'candle', music: 'candle', tar: true } 
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
 
 const PEOPLE: NpcDef[] = [
-  { id: 'candida', x: 24, y: 19, talk: 'C5-candida-1', again: 'C5-candida-2', after: [{ when: ['count.tag.8', 'C5-candida-1', 'C5-leak-end'], talk: 'C5-candida-3', once: true }, { when: ['C5-10', 'C5-candida-1'], talk: 'C5-candida-4' }], requires: 'C5-04' },
+  { id: 'candida', x: 24, y: 19, talk: 'C5-candida-1', again: 'C5-candida-2', after: [{ when: ['count.tag.8', 'C5-candida-1', 'C5-leak-end'], talk: 'C5-candida-3', once: true }, { when: ['C5-10', 'C5-candida-1'], talk: 'C5-candida-4' }, { when: ['C8-turn-bruno'], talk: 'C8-turn-candida', once: true }], requires: 'C5-04' },
   { id: 'tita', x: 41, y: 19, talk: 'C5-tita-1', again: 'C5-tita-2', after: [{ when: ['item.night', 'C5-tita-1'], talk: 'C5-tita-3', once: true }, { when: ['C5-10'], talk: 'C5-tita-5' }, { when: ['C5-tita-3', 'C5-10'], talk: 'C5-tita-4' }], requires: 'C5-04' },
   { id: 'gaspar', x: 66, y: 19, talk: 'C5-gaspar-1', again: 'C5-gaspar-2', after: [{ when: ['count.crumb.3', 'C5-gaspar-1'], talk: 'C5-gaspar-3', once: true }, { when: ['C5-gaspar-3', 'C5-10'], talk: 'C5-gaspar-4' }], faceLeft: true },
   { id: 'miri', x: 74, y: 19, talk: 'C5-miri-1', after: [...MIRI_LETTERS, { when: ['C5-06'], talk: 'C5-miri-2' }, { when: ['C5-09'], talk: 'C5-miri-3' }], requires: 'C5-04', until: 'C5-10', faceLeft: true },

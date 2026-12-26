@@ -81,7 +81,7 @@ const AVERAGE: NpcDef[] = [
   { id: 'volunteer', x: 55, y: 19, talk: 'C7-volunteer-1', after: [{ when: ['C7-11'], talk: 'C7-volunteer-2' }], requires: 'C7-03' },
   { id: 'sloth', x: 68, y: 19, talk: 'C7-sloth-1', again: 'C7-sloth-2', after: [{ when: ['kill.vial.10', 'C7-sloth-1'], talk: 'C7-sloth-3', once: true }], requires: 'C7-03', faceLeft: true },
   { id: 'nico', x: 29, y: 19, talk: 'C7-nico-1', again: 'C7-nico-2', after: [{ when: ['C7-table', 'C7-nico-1'], talk: 'C7-nico-3', once: true }, { when: ['C7-nico-3', 'C7-11'], talk: 'C7-nico-4' }], requires: 'C7-03' },
-  { id: 'remedios', x: 46, y: 19, talk: 'C7-remedios-4', requires: 'C7-11', faceLeft: true },
+  { id: 'remedios', x: 46, y: 19, talk: 'C7-remedios-4', after: [{ when: ['C8-turn-candida'], talk: 'C8-turn-remedios', once: true }], requires: 'C7-11', faceLeft: true },
   { id: 'nine', x: 80, y: 19, talk: 'C7-nine-1', again: 'C7-nine-2', requires: 'C7-11', faceLeft: true },
 ];
 

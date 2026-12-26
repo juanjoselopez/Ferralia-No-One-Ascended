@@ -10,7 +10,7 @@ const check = (name, ok) => {
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${name}`);
   if (!ok) failures.push(name);
 };
-const ALL = ['dash', 'spark', 'dive', 'grip', 'mantle', 'charge', 'recall', 'counter', 'ember', 'boots', 'lance', 'rise', 'frost', 'sound', 'roll', 'mines', 'ricochet', 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror'];
+const ALL = ['dash', 'spark', 'dive', 'grip', 'mantle', 'charge', 'recall', 'counter', 'ember', 'boots', 'lance', 'rise', 'frost', 'sound', 'roll', 'mines', 'ricochet', 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc'];
 const KINDS = await g.page.evaluate(() => [...new Set([...window.ferralia.rooms.values()].flatMap(({ enemies = [] }) => enemies.map(([kind]) => kind)))].concat('suit'));
 
 /** Junta a Rook con un enemigo y le aplica cada ataque. Devuelve los que lanzaron un error. */
@@ -25,10 +25,10 @@ const trial = (kind, hp) => g.page.evaluate(async ([kind, hp]) => {
   };
   const hit = (extra) => (foe) => foe.takeHit({ damage: 2, x: foe.x - 10, y: foe.y - 10, kind: 'melee', ...extra });
   const attacks = {
-    chispa: gust(undefined), brasa: gust('ember'), escarcha: gust('frost'), viento: gust('wind'),
+    chispa: gust(undefined), brasa: gust('ember'), escarcha: gust('frost'), viento: gust('wind'), rayo: gust('storm'),
     llave: hit({}), pesado: hit({ heavy: true }), alzada: hit({ launch: true, heavy: true }), picada: hit({ kind: 'dive' }), disparo: hit({ kind: 'shot' }), cargado: hit({ kind: 'shot', charged: true, heavy: true }),
     explosion: hit({ kind: 'shot', blast: true, charged: true, heavy: true }), fuego: hit({ fire: true, heavy: true }), arder: (foe) => foe.burning.start(), hielo: (foe) => foe.freeze(), garfio: (foe) => scene.player.hook.catch?.(foe),
-    contragolpe: () => combat.riposte(), veneno: hit({ venom: 3 }), acido: (foe) => foe.venom.add(3), destello: () => scene.lamp.burst(),
+    contragolpe: () => combat.riposte(), veneno: hit({ venom: 3 }), acido: (foe) => foe.venom.add(3), destello: () => scene.lamp.burst(), descarga: (foe) => foe.shock(900), cadena: hit({ kind: 'shot', charged: true, heavy: true }),
   };
   const broken = [];
   for (const [name, run] of Object.entries(attacks)) {

@@ -13,6 +13,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 5, construido: [CAPITULO_5.md](CAPITULO_5.md)
 - Plan del capítulo 6, construido: [CAPITULO_6.md](CAPITULO_6.md)
 - Plan del capítulo 7, construido: [CAPITULO_7.md](CAPITULO_7.md)
+- Plan del capítulo 8, construido: [CAPITULO_8.md](CAPITULO_8.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -21,8 +22,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-25 |
-| Etapa | Prólogo y capítulos 1 a 7 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Recibir las notas del autor sobre el capítulo 7 y planear el 8 (Central Jaula de Tormentas). Confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 8 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Recibir las notas del autor sobre los capítulos 7 y 8, y planear el 9 (Astillero Coraza), la última fábrica. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -109,6 +110,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | La seña de Rook se insinúa en el capítulo 7, con información parcial y medias verdades, y se revela completa en el 11 | Decisión del autor |
 | 2026-12-25 | Cada entrega son dos archivos: uno con las herramientas de notas, para el autor, y otro sin ellas, para itch.io (`npm run build:itch`). Al terminar la última misión, un aviso dice que es una prueba de concepto | Pedido del autor |
 | 2026-12-25 | Mientras se construye un capítulo, el jugador automático recorre solo ese capítulo. La partida completa, del prólogo al final, se corre cuando todo el juego esté hecho | Pedido del autor: tanta espera no rendía |
+| 2026-12-25 | Capítulo 8: Eco se apaga durante la Jaula porque quiere; vuelve con una frase que no es suya, pista de SIBYL sin explicar; Pip y Nela se reencuentran y Nela descansa; Miri esconde la firma y miente, y lo confiesa en el 9 | Elegido por el autor |
+| 2026-12-25 | La Central cae, a diferencia de Verdín. Lo que se salva es el hospital, a mano y por turnos | Propuesta de Claude, dentro del plan aprobado |
 | 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
@@ -209,6 +212,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
 - **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
 - **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
+
+### 2026-12-25 · Capítulo 8 completo: Central Jaula de Tormentas
+
+- **Treinta salas** en seis zonas: el Tendido, Mediodía, la Subestación, las Bobinas, la Jaula y la Corona. Tres subjefes y Ferro Kade, que se pelea en tres fases.
+- **El ritmo es la regla del capítulo.** Suelos, arcos y enemigos que se encienden y se apagan. Además: cables para viajar, rayos que se guían con pararrayos, signos que levantan o cuelgan del techo.
+- **Media parte sin Eco.** La Jaula se cruza a oscuras, entre relámpagos y sin nadie que conteste.
+- **Poderes:** Impulso de fase, Chip de Tormenta y Cadena de arco. **Técnicas:** Toma a tierra, Fusible, Descarga, Rebote y Dinamo. **Estado nuevo:** Calambre.
+- **Dos misiones principales y seis secundarias.** *El turno* vuelve a visitar gente de cinco capítulos. Cuatro secretos nuevos en salas antiguas.
+- **Siete temas nuevos.**
+- **Corregido al probar:** dos misiones compartían identificador; el Impulso de fase no hería a quien llevaba escudo; las llaves subían y bajaban con la misma serie de golpes; el cielo de Mediodía seguía celeste cuando hablaban de las estrellas; Miri rebotaba sin parar sobre un Topo quieto (capítulo 6).
+- **Sin validar por una persona:** la dificultad, si la Jaula a oscuras da tensión o cansa, la música y si las escenas emocionan. El jugador automático usa vida infinita.
 
 ### 2026-12-25 · Música propia para la portada
 

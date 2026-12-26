@@ -6,6 +6,7 @@ import { audio } from '../audio/engine';
 import { AFTERSHOCK, type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL } from '../config/arms';
 import { COUNTER, GRAIN, NOISE, RISE, ROOK, TEMPER_DAMAGE } from '../config/physics';
 import { playlog } from '../core/playlog';
+import { CHAIN, DISCHARGE, GROUND } from '../config/voltage';
 import { state } from '../core/state';
 import type { MeleeId } from '../data/skills';
 import type { GameScene } from '../scenes/game';
@@ -181,7 +182,24 @@ export class Wrench {
     }
     if (move !== 'third') return;
     game.fx.shake(4, 120);
+    if (state.skill('ground')) this.earth();
     if (state.skill('quake') && rook.grounded) game.combat.shots.quake(rook.x + rook.facing * 30, rook.y, rook.facing);
+  }
+
+  /** «Toma a tierra»: el Remate descarga sobre lo que haya cerca de quien lo recibe. */
+  private earth(): void {
+    const { rook, game } = this;
+    const foe = game.combat.nearestEnemy(rook.x + rook.facing * 34, rook.y - 26, 58);
+    if (foe) game.volts.chain(foe, { damage: GROUND.damage, weapon: 'wrench', jumps: GROUND.jumps, stunMs: CHAIN.stunMs });
+  }
+
+  /** «Descarga»: donde pega el Martillo, un momento después cae un rayo. */
+  private discharge(x: number, y: number): void {
+    const { game } = this;
+    game.time.delayedCall(DISCHARGE.delayMs, () => {
+      game.volts.bolt(x, y);
+      game.combat.blast(x, y - 20, DISCHARGE.radius, { damage: DISCHARGE.damage, heavy: true, weapon: 'maul' });
+    });
   }
 
   /** «Réplica»: el suelo contesta un momento después. */
@@ -203,6 +221,7 @@ export class Wrench {
     game.fx.puff(x, rook.y - 4, 1.4);
     audio.sfx('quake');
     game.noise.make(x, rook.y - 8, NOISE.blast);
+    if (arm === 'maul' && state.skill('discharge')) this.discharge(x, rook.y);
     if (arm === 'maul' && state.skill('epicenter')) game.combat.shots.epicenter(x, rook.y);
     else if (arm === 'maul' && state.skill('waves')) for (const side of [-1, 1] as const) game.combat.shots.quake(rook.x + side * 34, rook.y, side, 'maul');
   }

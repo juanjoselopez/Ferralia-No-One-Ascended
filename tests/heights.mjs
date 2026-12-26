@@ -7,6 +7,7 @@
 import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
+import { installStorm } from './bot-storm.mjs';
 import { installVerdin } from './bot-verdin.mjs';
 import { installBot } from './bot.mjs';
 import { openGame } from './browser.mjs';
@@ -17,6 +18,10 @@ const FLAGS = ['prologue.done', 'C1-06', 'miri.base', 'garm.dead', 'garm.fell', 
   'C4-edge', 'C4-hook', 'C4-names', 'C4-spores', 'C4-cabin', 'C4-envelope', 'C4-grave', 'C4-roots', 'roots.dead', 'C4-kiln', 'C4-soot', 'C4-list', 'ines2.dead', 'C4-manor', 'C4-orangery', 'cardo.dead', 'mill.fallen', 'C4-run', 'C4-after', 'C4-end', 'C4-pin', 'ch4.done'];
 /** En Verdín, además, las escenas de paso ya ocurrieron. */
 const VERDIN = ['C5-03', 'ch5.done', 'C6-pin', 'ch6.done', 'C7-01', 'C7-02', 'C7-wash', 'C7-stump', 'C7-03', 'C7-04', 'C7-05', 'C7-06', 'C7-07', 'C7-radio-1', 'C7-radio-2', 'C7-aseptic', 'C7-doubt', 'C7-memory-1', 'C7-memory-2', 'C7-memory-3', 'C7-08', 'C7-09', 'C7-climb-1', 'C7-climb-2', 'C7-climb-3'];
+/** Y en la Central, todo menos el final: Eco ya despertó. */
+const CENTRAL = ['C7-10', 'C7-11', 'C7-12', 'C7-13', 'ch7.done', 'C8-01', 'C8-02', 'C8-storm', 'C8-03', 'C8-04', 'C8-05', 'C8-fence', 'C8-pulse', 'C8-06', 'C8-overload', 'C8-switcher', 'switcher.dead', 'C8-post', 'C8-volta', 'volta.dead', 'C8-lend', 'C8-08', 'C8-09', 'C8-thunder', 'thunder.dead', 'C8-wake', 'C8-lobby', 'C8-stray', 'C8-toll'];
+const STORM = /^(te|mi|su|bo|ja|co)_/;
+const LATE = /^(li|pr|in|me|ca|de|te|mi|su|bo|ja|co)_/;
 const LIMIT_MS = 16_000;
 
 /** [premio, sala, entrada, dónde empieza, ruta, poder sin el que no se llega] */
@@ -84,6 +89,35 @@ const CASES = [
   ['core.second', 'de_second', 'top', [22, 28], [[22, 28], [15, 24, 'sube'], [8, 24]]],
   ['relic.24', 'de_second', 'bottom', [28, 50], [[28, 50], [56, 50]]],
   ['gear.shrine', 'u_shrine', 'beacon', [30, 17], [[30, 17], [30, 17, 'canta', 'choir.shrine', [[1, 34, 1], [0, 26, -1]]], [18.6, 14, 'sube'], [13, 10, 'sube'], [4, 10]], 'chime'],
+  // Capítulo 8, y lo que abren sus poderes en zonas anteriores.
+  ['gear.awning', 'market', 'left', [16.6, 10], [[16.6, 10], [22.7, 6, 'sube'], [28, 6, 'fase', 24], [30, 6]], 'phase'],
+  ['core.fall', 'chamber', 'fall', [3, 19], [[3, 19], [1, 1.6, 'muro-'], [11, 5, 'planea'], [16, 5, 'fase', 13], [18, 5]], 'phase'],
+  ['core.loft', 'u_station', 'left', [66, 19], [[66, 19], [65.4, 19, 'arco', 'station.bridge', -1], [63.4, 15, 'sube'], [59.6, 4, 'muro-'], [62.6, 5, 'planea'], [69, 5]], 'arc'],
+  ['core.siren', 't_hall', 'right', [62, 19], [[62, 19], [61, 19, 'nodo', 'siren.circuit'], [60, 5, 'muro-'], [64, 5, 'planea'], [72, 5]], 'storm'],
+  ['gear.line', 'te_lines', 'left', [47, 20], [[47, 20], [58, 31, 'cae']]],
+  ['stray.1', 'te_lines', 'left', [45, 20], [[45, 20], [44, 14, 'sube']]],
+  ['core.storm', 'te_storm', 'right', [76, 22], [[76, 22], [80, 17, 'sube'], [88, 12, 'sube']]],
+  ['gear.pylon', 'te_climb', 'bottom', [22, 17], [[22, 17], [45, 24, 'cable', 24, true], [48, 24]]],
+  ['relic.25', 'te_climb', 'bottom', [13, 21], [[13, 21], [8.5, 17, 'sube'], [4, 13, 'sube']]],
+  ['core.yard', 'mi_yard', 'left', [44.6, 12], [[44.6, 12], [50, 12, 'fase', 47], [61.5, 12]], 'phase'],
+  ['stray.3', 'mi_yard', 'left', [23, 20], [[23, 20], [16, 15, 'sube']]],
+  ['gear.beat', 'su_beat', 'left', [71, 13], [[68.5, 22, 'late', 'lit'], [74, 13, 'sube']]],
+  ['stray.4', 'su_beat', 'right', [100, 26], [[100, 26], [106.5, 22, 'sube']]],
+  ['core.fuses', 'su_fuses', 'left', [20, 26], [[20, 26], [22, 26, 'reparto', true], [33, 26], [44, 26, 'reparto', true], [58, 26], [60, 26, 'reparto', false], [62.4, 26, 'reparto', true], [60, 26, 'reparto', true], [50, 26], [18, 26], [15.6, 21, 'sube'], [13.4, 17, 'sube'], [8.6, 16, 'sube'], [4, 16]]],
+  ['relic.26', 'su_shaft', 'top', [38, 20], [[38, 20], [41, 36, 'cae']]],
+  ['hand.1', 'su_shaft', 'top', [21.5, 27], [[21.5, 27], [10.5, 26, 'late', 'shade'], [4, 20, 'sube']]],
+  ['blind.3', 'bo_door', 'right', [82, 23], [[82, 23], [76, 18, 'sube']]],
+  ['gear.coil', 'bo_rails', 'left', [76.5, 21], [[76.5, 21, 'poste', 'plus'], [98, 26, 'techo', 77.6]]],
+  ['stray.5', 'bo_rails', 'left', [52, 21], [[52, 21], [56.5, 16, 'sube']]],
+  ['core.pairs', 'bo_pairs', 'left', [55, 24], [[55, 24], [58, 24, 'poste', 'minus'], [63.6, 11, 'iman', 69], [60, 11]]],
+  ['gear.windings', 'bo_core', 'bottom', [20, 60], [[20, 60], [40, 60]]],
+  ['hand.2', 'bo_core', 'bottom', [10.5, 35], [[10.5, 35], [4, 30, 'sube']]],
+  ['gear.cage', 'ja_walk', 'left', [47.4, 19], [[47.4, 19], [53.5, 14, 'sube']]],
+  ['core.sockets', 'ja_sockets', 'left', [35, 17], [[35, 17], [43, 12, 'sube']]],
+  ['stray.6', 'ja_dark', 'left', [48, 21], [[48, 21], [42.5, 16, 'sube']]],
+  ['gear.crown', 'co_hall', 'left', [50, 19], [[50, 19], [44.4, 18, 'sube'], [47, 14, 'sube'], [48.5, 14]]],
+  ['relic.27', 'co_attic', 'door', [28, 18], [[28, 18], [35, 15, 'sube'], [42, 14, 'sube'], [54, 14]]],
+  ['core.attic', 'co_attic', 'door', [28, 22], [[28, 22], [55, 22]]],
 ];
 
 const g = await openGame();
@@ -92,7 +126,7 @@ const only = process.argv[2]?.split(',');
 
 async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(() => window.bot?.stop());
-  await g.enter(room, spawn, { abilities, flags: /^(li|pr|in|me|ca|de)_/.test(room) ? [...FLAGS, ...VERDIN] : FLAGS });
+  await g.enter(room, spawn, { abilities, flags: [...FLAGS, ...(LATE.test(room) ? VERDIN : []), ...(STORM.test(room) ? CENTRAL : [])] });
   await g.wait(500);
   await g.page.evaluate(([x, y]) => {
     const scene = window.ferralia.game.scene.getScene('game');
@@ -105,6 +139,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(installRefinery);
   await g.page.evaluate(installQuarry);
   await g.page.evaluate(installVerdin);
+  await g.page.evaluate(installStorm);
   await g.page.evaluate(() => (window.botErrand = undefined));
   await g.page.evaluate(installBot, { immortal: true, routes: { [room]: route } });
   const found = g.page.waitForFunction((id) => window.ferralia.state.data.pickups.includes(id), id, { timeout: LIMIT_MS });
@@ -114,7 +149,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
 for (const item of CASES) {
   const [id, , , , , power] = item;
   if (only && !only.some((name) => id.startsWith(name))) continue;
-  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror'];
+  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc'];
   const ok = (await reaches(item, powers)) || (await reaches(item, powers));
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}`);
   if (!ok) {

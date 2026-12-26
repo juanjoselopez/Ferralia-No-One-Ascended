@@ -43,6 +43,8 @@ const LEASH_PX = 330;
 const DODGE_CHANCE = 0.75;
 /** Cuánto tarda en volver a fijarse en un enemigo que no vio venir. */
 const DISTRACTED_MS = 2200;
+/** Tras tantos saltos seguidos sobre lo mismo, despega. */
+const HOPS = { most: 3, againMs: 1500 } as const;
 
 export type MiriMode = 'follow' | 'stay' | 'hack' | 'lever';
 
@@ -58,6 +60,9 @@ export class Miri extends Actor {
   private think = 0;
   /** Está en pleno salto de esquive. */
   private dodging = false;
+  /** Saltos seguidos sobre el mismo estorbo, y cuándo fue el último. */
+  private hops = 0;
+  private hopped = 0;
   /** Hasta cuándo sigue a salvo tras aterrizar de un esquive. */
   private safeUntil = 0;
   /** Enemigos ya evaluados: hasta cuándo los ignora, o 0 si los vio venir. */
@@ -132,6 +137,14 @@ export class Miri extends Actor {
    * Si solo estorba, lo cruza por encima, salvo que del otro lado no haya suelo.
    */
   private hopOver(threat: Enemy): void {
+    const { now } = this.scene.time;
+    this.hops = now - this.hopped < HOPS.againMs ? this.hops + 1 : 0;
+    this.hopped = now;
+    // Algo que no se mueve de abajo, como un Topo: en vez de rebotar sobre él, se va volando.
+    if (this.hops >= HOPS.most) {
+      this.hops = 0;
+      return this.takeOff();
+    }
     const side = Math.sign(threat.x - this.x) || 1;
     const charging = threat.body.velocity.x * -side > 60;
     const stay = charging || this.overVoid(this.x + side * 90);
