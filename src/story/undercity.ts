@@ -18,6 +18,7 @@ import type { Gate } from './devices';
 import { returnToPins, riverArrives } from './epilogue';
 import { nameSign } from './headcount';
 import { quietGirl } from './marsh';
+import { otherSide, party, sevenGaps } from './launch';
 import { candle, eightSharp } from './nightfall';
 import { fortyQuestions } from './still';
 import type { Story } from './index';
@@ -170,7 +171,7 @@ const climb: Story = (game) => {
 /** Llegada al refugio: Miri se queda y Rook gana libertad para explorar solo con Eco. */
 const lantern: Story = (game) => {
   game.fx.motes(0xffe0a0, true, 5);
-  if (readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || breach(game) || nameSign(game) || quietGirl(game) || fortyQuestions(game) || eightSharp(game) || candle(game) || state.has('C1-06')) return;
+  if (readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || breach(game) || nameSign(game) || quietGirl(game) || fortyQuestions(game) || eightSharp(game) || candle(game) || sevenGaps(game) || party(game) || otherSide(game) || state.has('C1-06')) return;
   game.locked = true;
   const barnaby = game.things.addPerson('barnaby', 57, 19);
   game.when(62, () => void arrive());

@@ -12,6 +12,7 @@ export type Speaker =
   | 'grit' | 'basalto' | 'vera' | 'timo' | 'rocco'
   | 'remedios' | 'nico' | 'sloth' | 'volunteer' | 'fango' | 'lucanne' | 'nine'
   | 'nela' | 'casimiro' | 'abel' | 'dominga' | 'salas' | 'volta' | 'kade' | 'switcher'
+  | 'remache' | 'harrow' | 'marga' | 'nilo' | 'yara' | 'auditor' | 'ostrich' | 'gorilla' | 'toucan' | 'crab' | 'marine'
   /** Voz grabada de un Hacedor; se distingue de quienes hablan en el presente. */
   | 'record';
 

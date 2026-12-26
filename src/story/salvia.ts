@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { afterRiver, returnToPins } from './epilogue';
 import { loudPier } from './headcount';
+import { furtherOn } from './launch';
 import { darkCart } from './marsh';
 import type { Story } from './index';
 import { mooredDredge } from './stumps';
@@ -86,6 +87,7 @@ const quay: Story = (game) => {
   streetlights(game);
   mooredDredge(game);
   darkCart(game);
+  furtherOn(game);
   talkOnce(game, 9, 'C3-quay');
 };
 

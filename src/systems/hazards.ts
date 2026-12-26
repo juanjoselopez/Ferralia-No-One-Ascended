@@ -19,6 +19,8 @@ export interface Hazard {
   fire?: boolean;
   /** Tan liviano que el Viento lo aparta. */
   light?: boolean;
+  /** Tan pesado que solo la Llave, con «Palanca», lo devuelve. */
+  heavy?: boolean;
 }
 
 /** Qué deja un ataque y cuántas tuercas quita. */
@@ -55,7 +57,14 @@ export class Hazards {
     const { player, miri } = this.game;
     const { element, might } = typeof by === 'string' ? { element: by, might: 1 } : by;
     if (miri?.mode === 'follow' && overlaps(rect, miri.hitbox())) miri.hurt();
-    return overlaps(rect, player.hitbox()) && player.hurt(might, fromX, true, element);
+    return overlaps(rect, player.hitbox()) && !this.walled(fromX) && player.hurt(might, fromX, true, element);
+  }
+
+  /** Una compuerta, un mamparo o una carga entre quien pega y Rook detienen el golpe. */
+  private walled(fromX: number): boolean {
+    const { player, barriers } = this.game;
+    const [left, right] = [Math.min(fromX, player.x), Math.max(fromX, player.x)];
+    return barriers.some(({ active, body }) => active && body?.enable === true && body.left > left && body.right < right && body.top < player.y - 26 && body.bottom > player.y - 8);
   }
 
   /** Guardia reflectora: lo que llegó justo cuando Rook golpeaba vuelve por donde vino. Devuelve true si se dio vuelta. */
@@ -78,6 +87,17 @@ export class Hazards {
     });
   }
 
+  /** «Palanca»: lo pesado que haya en una zona sale hacia el otro lado. */
+  bat(rect: Rect, direction: 1 | -1): void {
+    this.list = this.list.filter((hazard) => {
+      const { sprite: { x, y } } = hazard;
+      if (!hazard.heavy || !overlaps(rect, around(x, y, 10))) return true;
+      this.game.combat.shots.hurl(x, y, direction);
+      this.discard(hazard);
+      return false;
+    });
+  }
+
   private splash(x: number, y: number, source: Source): void {
     this.game.fx.puff(x, y, 0.7);
     this.strike(around(x, y, 10), x, source);
@@ -90,8 +110,7 @@ export class Hazards {
 
   /** Piedra lanzada en arco. */
   stone(x: number, y: number, tx: number, ty: number): void {
-    const stone = this.arc('fx/pebble/0', x, y, tx, ty, 0.82, () => audio.sfx('rubble'), false);
-    this.list.push(stone);
+    this.list.push({ ...this.arc('fx/pebble/0', x, y, tx, ty, 0.82, () => audio.sfx('rubble'), false), heavy: true });
   }
 
   /** Medidor que lanza Rattigan: gira en arco y se rompe al caer. */
@@ -230,7 +249,7 @@ export class Hazards {
     const mark = this.game.add.image(tx, floor - 2, ATLAS, 'fx/target/0').setDepth(DEPTH.fx);
     this.game.tweens.add({ targets: mark, alpha: 0.3, duration: 120, yoyo: true, repeat: -1 });
     audio.sfx('missile');
-    this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => { mark.destroy(); }), extra: mark });
+    this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => { mark.destroy(); }), extra: mark, heavy: true });
   }
 
   /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */

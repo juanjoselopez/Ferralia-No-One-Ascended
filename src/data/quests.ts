@@ -474,6 +474,86 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 60, gauntlet: 60 }, bond: 9 },
   },
   {
+    id: 'onepiece', kind: 'main', trunk: true, name: 'quest.onepiece', start: 'ch8.done',
+    steps: [
+      { done: 'C9-01', text: 'quest.onepiece.0', room: 'lantern' },
+      { done: 'C9-02', text: 'quest.onepiece.1', room: 's_quay' },
+      { done: 'hulk.dead', text: 'quest.onepiece.2', room: 'va_hull' },
+      { done: 'C9-memory', text: 'quest.onepiece.3', room: 'va_bunks' },
+      { done: 'C9-06', text: 'quest.onepiece.4', room: 'gr_stand' },
+      { done: 'C9-ines', text: 'quest.onepiece.5', room: 'gr_mess' },
+      { done: 'C9-08', text: 'quest.onepiece.6', room: 'di_tarp' },
+      { done: 'C9-ask', text: 'quest.onepiece.7', room: 'so_remache' },
+    ],
+    reward: { xp: { wrench: 55, gauntlet: 55 }, bond: 5 },
+  },
+  {
+    id: 'eight', kind: 'main', trunk: true, name: 'quest.eight', start: 'C9-ask',
+    steps: [
+      { done: 'C9-rec-1', text: 'quest.eight.1', room: 'cu_1' },
+      { done: 'C9-rec-2', text: 'quest.eight.2', room: 'cu_2' },
+      { done: 'C9-rec-3', text: 'quest.eight.3', room: 'cu_3' },
+      { done: 'C9-rec-4', text: 'quest.eight.4', room: 'cu_4' },
+      { done: 'C9-buyers-end', text: 'quest.eight.5', room: 'cu_deck' },
+      { done: 'harrow.1', text: 'quest.eight.6', room: 'al_deck' },
+      { done: 'harrow.dead', text: 'quest.eight.7', room: 'al_deck' },
+      { done: 'C9-15', text: 'quest.eight.8', room: 'gr_stand' },
+      { done: 'C9-18', text: 'quest.eight.9', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 65, gauntlet: 65 }, bond: 10 },
+  },
+  {
+    id: 'cannons', kind: 'side', name: 'quest.cannons', start: 'C9-cannon-1',
+    steps: [
+      { done: 'C9-cannon-5', text: 'quest.cannons.1', room: 'gr_stand' },
+      { done: 'gift.1', text: 'quest.cannons.2', room: 'y_bell' },
+      { done: 'gift.2', text: 'quest.cannons.3', room: 'mi_square' },
+      { done: 'gift.3', text: 'quest.cannons.4', room: 'g_inn' },
+      { done: 'gift.4', text: 'quest.cannons.5', room: 'plaza' },
+      { done: 'C9-cannon-end', text: 'quest.cannons.6', room: 'gr_stand' },
+    ],
+    reward: { xp: { wrench: 90, gauntlet: 90 }, bond: 8 },
+  },
+  {
+    id: 'bottles', kind: 'side', name: 'quest.bottles', start: 'count.bottle.1',
+    steps: [
+      { done: 'C9-bottles-end', text: 'quest.bottles.1', room: 'va_shore' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 }, bond: 6 },
+  },
+  {
+    id: 'onflag', kind: 'side', name: 'quest.onflag', start: 'C9-yara-1',
+    steps: [
+      { done: 'count.drawing.8', text: 'quest.onflag.1', room: 'di_crane' },
+      { done: 'C9-yara-3', text: 'quest.onflag.2', room: 'gr_stand' },
+    ],
+    reward: { xp: { wrench: 55, gauntlet: 55 }, bond: 4 },
+  },
+  {
+    id: 'tester', kind: 'side', name: 'quest.tester', start: 'C9-nilo-1',
+    steps: [
+      { done: 'C9-float', text: 'quest.tester.1', room: 'gr_pool' },
+      { done: 'C9-nilo-3', text: 'quest.tester.2', room: 'gr_pool' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 } },
+  },
+  {
+    id: 'captains', kind: 'side', name: 'quest.captains', start: 'C9-marga-1',
+    steps: [
+      { done: 'kill.captain.8', text: 'quest.captains.1', room: 'cu_quay' },
+      { done: 'C9-marga-3', text: 'quest.captains.2', room: 'gr_loft' },
+    ],
+    reward: { xp: { wrench: 60, gauntlet: 40 } },
+  },
+  {
+    id: 'loose', kind: 'side', name: 'quest.loose', start: 'C9-barnaby-1',
+    steps: [
+      { done: 'count.stroke.3', text: 'quest.loose.1', room: 'di_stack' },
+      { done: 'C9-barnaby-3', text: 'quest.loose.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 45, gauntlet: 45 }, bond: 5 },
+  },
+  {
     id: 'stray', kind: 'side', name: 'quest.stray', start: 'C8-pip-1',
     steps: [
       { done: 'count.stray.6', text: 'quest.stray.1', room: 'te_lines' },

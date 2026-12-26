@@ -6,6 +6,7 @@ from PIL import Image
 import faces_cogsend as cogsend
 import faces_grove as grove
 import faces_harbor as harbor
+import faces_hull as hull
 import faces_lab as lab
 import faces_lead as lead
 import faces_machines as machines
@@ -31,6 +32,7 @@ CAST = {
     quarry: ("grit", "basalto", "vera", "timo", "rocco"),
     lab: ("remedios", "nico", "sloth", "volunteer", "fango", "lucanne", "nine"),
     volt: ("nela", "casimiro", "abel", "dominga", "salas", "volta", "kade", "switcher"),
+    hull: ("remache", "harrow", "marga", "nilo", "yara", "auditor", "ostrich", "gorilla", "toucan", "crab"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 
@@ -53,11 +55,12 @@ def portrait_frames() -> dict:
 def cast_sheet() -> Image.Image:
     """Cada retrato junto a su sprite: la forma rápida de ver si alguien no se parece a sí mismo."""
     from creatures import creature_frames
+    from hull_bosses import hull_bosses
     from people import people_frames
     from tide import tide_frames
     from timber import timber_frames
 
-    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames()}
+    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames(), **hull_bosses()}
     alias = {"drone": "scout/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
     frames = {name.split("/")[1]: image for name, image in portrait_frames().items()}

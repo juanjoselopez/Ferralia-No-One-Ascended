@@ -380,6 +380,39 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 6. Baja al sótano del hospital | La línea dos | Ver la escena |
 | 7. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
 
+### Un pedazo cada uno
+
+*Capítulo 9, parte 1.* Las otras siete fábricas trabajaban, sin saberlo, para la octava. A los siete papeles les falta el mismo pedazo.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar el capítulo 8 |
+| 1. Vuelve a la Linterna | La Linterna | Ver la escena |
+| 2. Baja al Muelle de Puerto Salvia. La Draga espera | Muelle seco | Subir; deja a Rook donde termina el río |
+| 3. Cruza el Varadero | El Casco Vacío | **Subjefe:** el Casco Vacío |
+| 4. Averigua qué llevaba ese barco | La bodega | Oír el registro. Se activa al pasar |
+| 5. Sigue las luces, playa arriba | La Grada | Ver la escena |
+| 6. Come algo en el comedor de los doscientos | El comedor de los doscientos | Sentarse con Inés |
+| 7. Entra al Dique y mira qué están armando | Debajo de la lona | Ver la escena |
+| 8. Busca en las Naves al soldador que hizo una pregunta | Nave ocho | **Subjefe:** Remache. Da la **Carrera límite** |
+
+### Ocho de ocho
+
+*Capítulo 9, parte 2.* Cuatro barcos iguales, vendidos cuatro veces a quien le tenía miedo a otro de la lista.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Debajo de la lona | Después del interrogatorio |
+| 1. Prueba la Carrera límite en la rampa y entra al primer casco | Rampa de pruebas, Casco uno | Abrir el camarote y oír el grabador |
+| 2. Entra al segundo casco | Casco dos | Igual. Aquí falta la escalera |
+| 3. Entra al tercer casco | Casco tres | Igual. Aquí sobra una torreta |
+| 4. Entra al cuarto casco | Casco cuatro | Igual. Aquí hay alguien que espera órdenes |
+| 5. Averigua quién viene a buscar los barcos | Pasillo de entrega | **Subjefes:** los cuatro compradores |
+| 6. Llega a la Capitana antes de que la boten | La Capitana | Subir por el lado que no se ve y vencer la primera fase |
+| 7. Detén al Almirante Harrow | La Capitana | **Jefe:** Almirante Harrow. Da el **Riel temblor** |
+| 8. Mira cómo está la Grada | La Grada | Ver la escena |
+| 9. Vuelve a la Linterna | La Linterna | Ver las escenas de cierre |
+
 ### Cintas azules
 
 *Capítulo 4.* Alguien ató cintas azules para no perderse. La primera está en un tocón.
@@ -946,14 +979,76 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | 5. Pídele una hora a Remedios, en Promedio | Promedio | Hablar con ella |
 | 6. Vuelve con Nela | La línea dos | Hablar con ella |
 
+### Cuatro cañones
+
+*Capítulo 9, después del cierre.* Los cañones se funden, pero ¿en qué? Brakk pregunta y Rook elige, uno por uno. Cada elección aparece en un pueblo que ya se conocía.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Grada | Hablar con Brakk, sin botadura |
+| 1. Decide con Brakk en qué se convierte cada cañón | La Grada | Cuatro elecciones de a dos |
+| 2. Mira cómo quedó el primero | Susurro o Puerto Salvia | Badajo para la campana de Vera, u olla para Ramona |
+| 3. Mira cómo quedó el segundo | Mediodía | Pararrayos en la loma, o estufa para el hospital |
+| 4. Mira cómo quedó el tercero | El Parador o el Claro | Bomba de agua, o chimenea para la escuela |
+| 5. Mira cómo quedó el cuarto | Cogsend o Candil | Columpios, o una baranda en el muelle |
+| 6. Cuéntale a Brakk, en la Grada | La Grada | Hablar con él. Es la tercera parte de la respuesta que Rook le debe |
+
+### Botellas al mar
+
+*Capítulo 9.* Dos niños se escribían de un barco a otro. Los dos creían que el mar era grande por culpa del otro barco.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Cualquiera de las seis | Recoger la primera botella |
+| 1. Encuentra las seis botellas | Donde termina el río, Costillas, La bodega, Contenedores, Los Cuatro cascos, Casco cuatro | Recogerlas. La última cierra la misión |
+
+### Una bandera para un barco
+
+*Capítulo 9.* Un barco sin bandera es un bote grande. Los niños hicieron ocho dibujos y se los llevó el viento.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Grada | Hablar con Yara |
+| 1. Encuentra los ocho dibujos que se llevó el viento | Varadero *(2)*, la Grada, el Dique *(2)*, las Naves, los Cascos *(2)* | Recogerlos |
+| 2. Llévaselos a Yara, en la Grada | La Grada | Hablar con ella y elegir. La bandera queda izada |
+
+### El que prueba los cascos
+
+*Capítulo 9.* Nilo es hipopótamo, probador de barcos y no sabe nadar.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Tanque de pruebas | Hablar con Nilo |
+| 1. Métete en el tanque de pruebas y flota sin hacer nada | Tanque de pruebas | Quedarse quieto en el agua cuatro segundos |
+| 2. Habla con Nilo | Tanque de pruebas | Hablar con él |
+
+### Sin capitán
+
+*Capítulo 9.* Desde la claraboya de Marga se ve todo: también a los marinos que caminan contra una pared porque nadie les dijo que doblaran.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | Taller de banderas | Hablar con Marga |
+| 1. Vence a ocho capitanes de Escuadra | Dique, Cascos, Capitana | Vencer ocho |
+| 2. Avísale a Marga, en su taller | Taller de banderas | Hablar con ella |
+
+### Un cabo suelto
+
+*Capítulo 9.* Barnaby pide que le copien unas rayas de tiza. Dice que es una curiosidad.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Hablar con Barnaby |
+| 1. Copia tres rayas de tiza en el Astillero | Torre de carga, Las Naves, Casco cuatro | Encontrarlas |
+| 2. Llévaselas a Barnaby | La Linterna | Hablar con él |
+
 ## 5. Lo que viene *(propuesta)*
 
 Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 9. Astillero Coraza | Supervisor, sabotaje y gerente; la confesión de Miri | Lo que falta de la respuesta a Brakk; qué hizo Varro con las cartas |
-| 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado |
+| 10. La cuenta | Advertir a las ciudades; la captura | Devolver a cada casa lo embargado; qué hizo Varro con las cartas |
 | 11. Archivo Hundido | Saber qué les pasó a los Hacedores | Los 212: encontrar dónde esperaron |
 | 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
 

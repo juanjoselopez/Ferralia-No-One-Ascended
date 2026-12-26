@@ -3,6 +3,8 @@
  * Solo van aquí los que ocurren en una escena: objetos, vecinos, enemigos y recuerdos
  * se ubican solos a partir de los datos de las salas (ver `systems/route.ts`).
  */
+import { GIFTS } from './gifts';
+
 export interface Place {
   room: string;
   /** Columna y fila del suelo, en baldosas. */
@@ -19,6 +21,9 @@ export interface Place {
 /** Las arenas de jefe miden una pantalla: basta con señalar su centro. */
 const arena = (room: string, y = 19): Place[] => [{ room, x: 20, y }];
 const at = (room: string, x: number, y = 19): Place[] => [{ room, x, y }];
+
+/** Dónde quedó cada cañón, según lo elegido. */
+const giftGoals = (): Record<string, Place[]> => Object.fromEntries(([1, 2, 3, 4] as const).map((n) => [`gift.${n}`, GIFTS.filter(({ cannon }) => cannon === n).map(({ room, x, y, flag, hang }): Place => ({ room, x, y: hang ? 28 : y, needs: flag }))]));
 
 export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   // Prólogo
@@ -157,6 +162,25 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C8-12': at('mi_square', 47),
   'C8-13': at('mi_boiler', 17),
   'C8-14': at('lantern', 44),
+  // Capítulo 9
+  'C9-01': at('lantern', 47.5),
+  'C9-02': at('s_quay', 34, 22),
+  'hulk.dead': arena('va_hull'),
+  'C9-06': at('gr_stand', 27, 21),
+  'C9-ines': at('gr_mess', 31),
+  'C9-08': at('di_tarp', 20, 24),
+  'C9-ask': arena('so_remache'),
+  'C9-rec-1': at('cu_1', 67, 22),
+  'C9-rec-2': at('cu_2', 67, 22),
+  'C9-rec-3': at('cu_3', 67, 22),
+  'C9-rec-4': at('cu_4', 67, 22),
+  'C9-buyers-end': arena('cu_deck'),
+  'harrow.1': arena('al_deck'),
+  'harrow.dead': arena('al_deck'),
+  'C9-15': at('gr_stand', 40, 21),
+  'C9-18': at('lantern', 44),
+  'C9-float': at('gr_pool', 34),
+  ...giftGoals(),
   'buckets.all': [
     { room: 's_square', x: 42.4, y: 22, carrying: false },
     { room: 's_stairs', x: 12.9, y: 46, carrying: true, until: 'bucket.1' },

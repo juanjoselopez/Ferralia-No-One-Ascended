@@ -500,12 +500,18 @@ LOOKS |= {
     "dominga": Look("#6AA85A", "#D8E09A", "#E0A040", ears="none", muzzle=5.4, eye="#E0902A", coat_len=12, hat="#D87A4A"),
     "salas": Look("#EDE8E2", "#EDE8E2", "#F4F4EE", ears="long", muzzle=6, eye="#5A7A3A", coat_len=13, trim="#4E8A8E"),
 }
+LOOKS |= {
+    "marga": Look("#E0B064", "#F6E6C4", "#5A7A8E", ears="horns", muzzle=6, eye="#6A4A2A", coat_len=12, scarf="#C8584A"),
+    "nilo": Look("#8A7E96", "#D8A8AC", "#D8783A", ears="round", muzzle=7, eye="#5A4A3A", coat_len=6, bulk=2.4),
+    "yara": Look("#CFA878", "#F6E8D0", "#4A6A9A", ears="round", muzzle=4, eye="#6A5030", coat_len=6, hat="#F0F0E8"),
+    "auditor": Look("#4A4250", "#8A7C6C", "#1E1A2A", ears="none", muzzle=4, mask="#EFE6D0", coat_len=13, pants="#14101E", boots="#14101E"),
+}
 # Miri con la bata de Promedio: la misma, sin nada de lo suyo.
 LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11)
 
 
 # Quienes son más grandes que el resto.
-SIZES = {"brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42, "fango": 1.12}
+SIZES = {"marga": 1.12, "nilo": 1.3, "auditor": 1.14, "brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42, "fango": 1.12}
 
 
 def rolled(fur: str, scarf: str, light: str, i: int):
@@ -545,6 +551,19 @@ def noon_sets() -> dict:
         "casimiro": {"idle": [Pose(crouch=2, lean=.4, arm=.3, bob=b, blink=b > .5) for b in (0, .4, .8, .4)], "doze": doze},
         "abel": {"idle": idle(), "run": run(), "doze": doze}, "dominga": {"idle": idle(), "doze": doze},
         "salas": {"idle": idle(), "run": run(), "write": [Pose(arm=1.2, elbow=1.5, back_arm=.8, bob=b) for b in (0, .6)], "doze": doze},
+    }
+
+
+def hull_sets() -> dict:
+    """Capítulo 9: una costurera, un probador de barcos, una nena que cuenta días y quien hace las preguntas."""
+    seat = dict(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), back_arm=.7)
+    sew = [Pose(arm=1.2, elbow=1.3, back_arm=1), Pose(arm=1.9, elbow=.7, back_arm=1, bob=.3), Pose(arm=1.5, elbow=1.1, back_arm=1), Pose(arm=1.2, elbow=1.5, back_arm=1, bob=.3)]
+    wave = [Pose(arm=2.7, elbow=e, back_arm=-.4, bob=b) for e, b in ((.2, 0), (.8, -.8))]
+    sit = [Pose(**seat, arm=.8, elbow=.5, bob=b) for b in (0, .4)]
+    return {
+        "marga": {"idle": idle(), "sew": sew}, "nilo": {"idle": idle(), "run": run(), "sit": sit},
+        "yara": {"idle": idle(), "run": run(), "wave": wave},
+        "auditor": {"idle": [Pose(arm=.15, bob=b) for b in (0, .2, .4, .2)], "run": run(), "sit": [Pose(**{**seat, "back_arm": 1.1}, arm=1.2, elbow=.9, bob=b) for b in (0, .2)], "gloves": [Pose(arm=1.3 + d, elbow=1.2, back_arm=1.2 - d) for d in (0, .25)]},
     }
 
 
@@ -617,6 +636,9 @@ def people_frames() -> dict:
     patients = patient_sets()
     sets |= patients
     sets |= noon_sets()
+    sets |= hull_sets()
+    sets["ines"]["sit"] = patients["gowned"]["sit"]
+    sets["tallyman"]["sit"] = patients["gowned"]["sit"]
     sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}
     # Con bata hace todo lo que hace siempre.
     sets["gowned"] = {**sets["miri"], **patients["gowned"]}

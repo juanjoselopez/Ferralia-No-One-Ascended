@@ -5,23 +5,25 @@ export const TOWN_ROOMS: RoomDef[] = [
   {
     id: 'dump', name: 'room.dump', theme: 'scrap', backdrop: 'dump', music: 'dump',
     width: 76, height: 23, map: [0, 2, 4, 1],
-    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 15, 2], [38, 2, 15, 2], [38, 4, 1, 4], [69, 4, 7, 2]],
+    solids: [[0, 19, 76, 4], [0, 0, 1, 19], [0, 14, 5, 1], [20, 17, 6, 2], [26, 15, 6, 4], [48, 16, 5, 3], [53, 13, 4, 6], [38, 8, 15, 2], [38, 2, 15, 2], [38, 4, 1, 4], [69, 4, 7, 2]],
     carve: [[38, 19, 4, 2]],
     platforms: [[60, 15, 5], [66, 12, 5], [57, 9, 6]],
+    // Un hueco tapado con un mamparo oxidado, a un paso de donde Rook despierta: pide la Carrera límite.
+    bulkheads: [{ id: 'bulk.dump', column: 4, floor: 19 }],
     // Bóveda Hacedora: se ve desde el primer minuto y se abre al volver con la Chispa.
     sparkDoors: [{ id: 'dump.vault', column: 50, floor: 8, node: [53, 5.6] }],
     // La cumbre pide dos saltos.
-    pickups: [{ kind: 'gear', id: 'gear.dump', x: 41, y: 8 }, { kind: 'core', id: 'core.dump', x: 73, y: 4 }],
+    pickups: [{ kind: 'gear', id: 'gear.buried', x: 2.4, y: 19 }, { kind: 'gear', id: 'gear.dump', x: 41, y: 8 }, { kind: 'core', id: 'core.dump', x: 73, y: 4 }],
     props: [
       { frame: 'prop/heap/1', x: 9, y: 19 }, { frame: 'prop/mural/myth', x: 36, y: 17.4 }, { frame: 'prop/heap/0', x: 45, y: 19 },
       { frame: 'prop/barrel', x: 23, y: 17 }, { frame: 'prop/crate', x: 29, y: 15 }, { frame: 'prop/heap/2', x: 55, y: 13 },
-      { frame: 'prop/heap/1', x: 68, y: 19, flip: true }, { frame: 'prop/heap/2', x: 2.5, y: 19.4, front: true },
+      { frame: 'prop/heap/1', x: 68, y: 19, flip: true }, { frame: 'prop/heap/2', x: 2.5, y: 14.3 },
       { frame: 'prop/heap/2', x: 74, y: 19.5, front: true, flip: true },
     ],
     examine: [{ x: 36, y: 19, talk: 'P-01-mural' }],
-    hints: [{ x: 6, range: 8, text: 'hint.move' }, { x: 18, range: 5, text: 'hint.jump' }, { x: 36, range: 6, text: 'hint.interact' }],
+    hints: [{ x: 8, range: 6, text: 'hint.bulkhead', until: 'bulk.dump', needs: 'can.sprint' }, { x: 6, range: 8, text: 'hint.move' }, { x: 18, range: 5, text: 'hint.jump' }, { x: 36, range: 6, text: 'hint.interact' }],
     exits: [{ rect: [75, 0, 1, 19], to: 'sink', spawn: 'left' }],
-    spawns: { start: [5, 19], right: [73, 19] },
+    spawns: { start: [7, 19], right: [73, 19] },
   },
   {
     id: 'sink', name: 'room.sink', theme: 'scrap', backdrop: 'dump', music: 'dump',
@@ -58,14 +60,14 @@ export const TOWN_ROOMS: RoomDef[] = [
     lanterns: [[1, 20, 9, 7], [20, 42, 8, 8], [42, 64, 7, 8], [80, 99, 8, 7]],
     npcs: [
       { id: 'neighbor', x: 39.5, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }, { when: ['C2-bread-2'], talk: 'C2-bread-3', once: true }] },
-      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }], faceLeft: true },
+      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }], faceLeft: true, until: 'C9-01' },
       { id: 'traveler', x: 49, y: 19, talk: 'P-03-traveler', after: [{ when: ['prologue.done'], talk: 'C1-plaza-traveler' }, { when: ['C2-15'], talk: 'C2-plaza-traveler' }], faceLeft: true },
       { id: 'olmo', x: 62, y: 17.5, talk: 'P-03-olmo', after: [
         { when: ['prologue.done'], talk: 'C1-plaza-olmo' }, { when: ['C1-memory-2', 'prologue.done'], talk: 'C1-olmo-doubt', once: true }, { when: ['C1-olmo-lamp'], talk: 'C1-olmo-3' }, { when: ['C2-15'], talk: 'C2-plaza-olmo' }, { when: ['C3-12'], talk: 'C3-plaza-olmo' }, { when: ['C4-lia'], talk: 'C4-olmo' },
       ], faceLeft: true },
       { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [
         { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' }, { when: ['C2-15'], talk: 'C2-plaza-lia' }, { when: ['C3-12'], talk: 'C3-plaza-lia' }, { when: ['C4-end'], talk: 'C4-lia' }, { when: ['ch7.done'], talk: 'C7-lia-2' }, { when: ['C8-14'], talk: 'C8-lia-1' },
-      ], away: [['C7-01', 'ch7.done']] },
+      ], away: [['C7-01', 'ch7.done'], ['C9-18', 'ch10.done']] },
     ],
     beacon: { x: 14, y: 19, spawn: 'beacon' },
     hints: [{ x: 14, range: 5, text: 'hint.beacon' }],

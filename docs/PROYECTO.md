@@ -14,6 +14,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 6, construido: [CAPITULO_6.md](CAPITULO_6.md)
 - Plan del capítulo 7, construido: [CAPITULO_7.md](CAPITULO_7.md)
 - Plan del capítulo 8, construido: [CAPITULO_8.md](CAPITULO_8.md)
+- Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -22,8 +23,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-26 |
-| Etapa | Prólogo y capítulos 1 a 8 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Recibir las notas del autor sobre los capítulos 7 y 8, y planear el 9 (Astillero Coraza), la última fábrica. Confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 9 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Recibir las notas del autor sobre los capítulos 7, 8 y 9, y planear el 10 (*La cuenta*): la emboscada en la fiesta y la captura. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -112,6 +113,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | Mientras se construye un capítulo, el jugador automático recorre solo ese capítulo. La partida completa, del prólogo al final, se corre cuando todo el juego esté hecho | Pedido del autor: tanta espera no rendía |
 | 2026-12-25 | Capítulo 8: Eco se apaga durante la Jaula porque quiere; vuelve con una frase que no es suya, pista de SIBYL sin explicar; Pip y Nela se reencuentran y Nela descansa; Miri esconde la firma y miente, y lo confiesa en el 9 | Elegido por el autor |
 | 2026-12-25 | La Central cae, a diferencia de Verdín. Lo que se salva es el hospital, a mano y por turnos | Propuesta de Claude, dentro del plan aprobado |
+| 2026-12-26 | Capítulo 9: Miri cuenta sola lo de su firma, al final; el Astillero se transforma de a poco; Puerto Salvia compró un barco sin que Celia lo supiera | Elegido por el autor |
+| 2026-12-26 | Inés advierte de la trampa y se la llevan. Contesta el interrogatorio con nombres. Escapa en el 11 y ayuda en el 12 | Idea del autor. Encaja con lo que ya se contó de ella desde el capítulo 3 |
 | 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
@@ -144,19 +147,21 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2e: capítulo 5 (Refinería Pozo Negro). *Falta la opinión del autor.*
 - [x] Meta 2f: capítulo 6 (Cantera Veta Hueca). *Falta la opinión del autor.*
 - [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
-- [ ] Meta 3: los dos complejos que quedan, uno por capítulo.
+- [x] Meta 2h: capítulo 8 (Central Jaula de Tormentas). *Falta la opinión del autor.*
+- [x] Meta 3: capítulo 9 (Astillero Coraza), el último complejo. *Falta la opinión del autor.*
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
-- [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco.
+- [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco. *Punto de partida, en el plan del 9: Eco oye una señal que viene de abajo del mar.*
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
-- [ ] Los capítulos 8 y 9 traen personajes de especies que ya usa otro (Volta, Kade, Remache y Harrow). Cambiarlas o distinguirlas al construir cada uno.
-- [ ] Hasta dónde llega Inés: en el capítulo 6 contó para salvar, y ya no saca a nadie de una lista.
+- [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
+- [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.
+- [x] Barnaby es quien contó Nudo Viejo, el pueblo de Inés. Se descubre en el 11. Ver [CAPITULO_9.md](CAPITULO_9.md#14-lo-que-cambia-más-adelante-por-inés).
 - [ ] La vida de Rook: desde el capítulo 7 cada uno trae ocho engranajes en vez de dieciséis. Con todos se llega a 27 puntos.
-- [ ] Idea por confirmar: Eco es un fragmento de SIBYL, enviado a buscar a alguien que escuche. Se descubriría en el Archivo Hundido.
+- [x] Eco es un fragmento de SIBYL. El autor eligió insinuarlo en el capítulo 8; se descubre en el Archivo Hundido.
 - [ ] ¿Se aprueba el reparto de poderes elementales de Eco (ver DISENO_TECNICO)?
 - [ ] ¿Se mantienen los nombres Tasadores y Cogsend?
 - [ ] ¿Conviene el Impulso a mitad del jefe o como premio al final?
@@ -219,6 +224,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Los temas entran de a poco** cuando relevan a otro. Los de pelea y huida siguen entrando de golpe.
 - **Prueba nueva** en `tests/notes.mjs`: las escenas de La Linterna no cambian su tema por otro; a lo sumo se callan.
 - **Para mirar:** en la partida del autor, Lucanne lo venció diez veces y Muestra Nueve, cuatro. El resto de los subjefes y jefes, entre ninguna y dos.
+
+### 2026-12-26 · Capítulo 9 completo: Astillero Coraza
+
+- **Treinta y cuatro salas** en seis zonas: el Varadero, la Grada, el Dique, las Naves, los Cuatro cascos y la Capitana. Tres subjefes (el Casco Vacío, Remache y los cuatro compradores) y el Almirante Harrow, que se pelea en tres fases.
+- **El peso es la regla del capítulo.** Grúas que sirven de escalón y de ascensor, contenedores que regalan su envión, torretas que se dan vuelta, una marejada, chapas que cuelgan y un barco que se inclina.
+- **Poderes:** Carrera límite y Riel temblor, que es un arma con niveles. **Técnicas:** Palanca, Arpón, Ancla, Retroceso y Hélice. **Estado nuevo:** Lastre.
+- **Dos misiones principales y seis secundarias.** En *Cuatro cañones* se elige en qué se convierte cada uno, y aparece en un pueblo que ya se conocía. Seis secretos nuevos en salas antiguas; uno está a un paso de donde empieza el juego.
+- **Inés** advierte, sale por su propio pie y contesta con nombres. **Miri** muestra la hoja del libro de Kade. **Barnaby** reconoce la tiza y no dice de dónde. Sin humo de ocho fábricas, se ve una estrella.
+- **Once temas nuevos.** La Grada tiene dos: con banda y sin banda. La Linterna conserva el suyo durante toda la fiesta.
+- **Corregido al probar:** Rook se caía de los contenedores cuando subían; las grúas temblaban al llegar; una pinza se iba volando; los marinos pegaban a través de un mamparo; el Impulso no contaba para la carrera; una orilla baja frenaba a quien corría sobre el agua.
+- **Sin validar por una persona:** la dificultad, si el envión se siente bien, el largo del capítulo, la música y si las escenas emocionan. El jugador automático usa vida infinita.
 
 ### 2026-12-25 · Capítulo 8 completo: Central Jaula de Tormentas
 

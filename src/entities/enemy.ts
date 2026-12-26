@@ -104,6 +104,8 @@ export abstract class Enemy extends Actor {
     if (this.perishes(dt) || this.stunned > 0 || this.game.player.frozen) return;
     if (Math.abs(this.game.player.x - this.x) > WAKE_RADIUS) {
       this.body.setVelocityX(0);
+      // Quien no pesa se quedaría subiendo para siempre.
+      if (!this.body.allowGravity) this.body.setVelocityY(0);
       return;
     }
     this.act(this.timed ? dt : dt * tempo(this.anims.currentAnim?.key));

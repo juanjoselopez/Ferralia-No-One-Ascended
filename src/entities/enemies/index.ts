@@ -22,6 +22,8 @@ import { Sprayer, Twin, Vial } from './verdin';
 import { Jumper, Polar, Shifter } from './current';
 import { Rodman, Spool, Toll } from './volt';
 import { Bramble, Pruner, Soot, Spore } from './woods';
+import { Captain, Marine } from './navy';
+import { Barnacle, Claw, Plated, Riveter } from './yard';
 
 type Factory = (game: GameScene, x: number, y: number) => Enemy;
 
@@ -88,6 +90,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   absent: (game, x, y) => new Absent(game, x, y),
   dropper: (game, x, y) => new Dropper(game, x, y),
   queue: (game, x, y) => new Queued(game, x, y),
+  barnacle: (game, x, y) => new Barnacle(game, x, y),
+  riveter: (game, x, y) => new Riveter(game, x, y),
+  captain: (game, x, y) => new Captain(game, x, y),
+  marine: (game, x, y) => new Marine(game, x, y),
+  plated: (game, x, y) => new Plated(game, x, y),
+  claw: (game, x, y) => new Claw(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

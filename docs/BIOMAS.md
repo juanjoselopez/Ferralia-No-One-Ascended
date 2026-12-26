@@ -60,6 +60,8 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Engranaje | Túnel de hilos, bajo el agua | Sello ácido *(capítulo 7)* |
 | Engranaje | Tuberías mayores, bajo el agua | Sello ácido *(capítulo 7)* |
 | Engranaje | Mercado en fuga, altillo con reja | Impulso de fase *(capítulo 8)* |
+| Tres engranajes | Vertedero, Patio de Crisol, Oído Nueve | Carrera límite *(capítulo 9)* |
+| Tres núcleos | La Zanja, muralla de la Represa, Oído Nueve | Riel temblor *(capítulo 9)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -625,12 +627,60 @@ La Corona        El Trueno ─ La Corona ─ Galería de los espejos (└ Lo que
 
 ### 5.8 Astillero Coraza
 
-- **Se ve y se siente:** cascos enormes, grúas en marcha y cañones sin bandera.
-- **Peligro y acertijo:** salas que se mueven con las grúas; fuego de artillería que también abre camino.
-- **Enemigos:** Remachador (clava a Rook al suelo), Escuadra (cuatro que atacan en formación hasta perder al capitán), Torreta naval (se puede usar en contra), Coracero (pierde piezas y se vuelve más rápido).
-- **Jefes:** el Casco Vacío, barco que pelea solo *(bestia)* · Remache *(supervisor)* · Almirante Harrow *(gerente)*.
-- **Carrera límite:** velocidad que rompe muros. **Riel temblor:** disparo que atraviesa la pantalla.
-- **Abre atrás:** rectas del Mercado y del Canal negro; última puerta de los Tejados.
+*Jugable. Capítulo 9.* La historia de cada jefe y las decisiones están en [CAPITULO_9.md](CAPITULO_9.md).
+
+```text
+El Varadero      Muelle seco (la Draga) ─ Donde termina el río ─ Costillas ─ Barco acostado ─ El Casco Vacío ─ La bodega
+La Grada         La bodega ─ La Grada (└ El comedor de los doscientos └ Taller de banderas └ Tanque de pruebas)
+El Dique         La Grada ─ El Dique ─ Dos cargas ─ Contenedores ─ Debajo de la lona (└ Torre de carga ─ Taller de banderas)
+Las Naves        Debajo de la lona ─ Las Naves ─ Los ventiladores ─ Lo que cuelga ─ Andamios ─ Nave ocho
+Los Cascos       Debajo de la lona (mamparo) ─ Rampa de pruebas ─ Los Cuatro cascos (└ uno └ dos └ tres └ cuatro) ─ Pasillo de entrega
+La Capitana      Pasillo de entrega ─ Del lado que no se ve ─ Bodega ─ Puente de mando ─ El camarote del Almirante ─ La Capitana
+```
+
+**La regla: el peso.** Todo es más grande que Rook. Lo que pesa se mueve con grúas, empuja, cae y aplasta. Al final Rook también pesa: corriendo no lo para una pared.
+
+**El Varadero.** La marejada entra y sale cada ocho segundos: empuja al entrar y ayuda a saltar al irse. Las torretas disparan por la línea que dibujan; un golpe en la base las da vuelta y su bala rompe mamparos oxidados.
+
+**La Grada** *(refugio).* Un pueblo sentado en una tribuna, frente al mar. Es el primer pueblo contento del viaje. Cambia tres veces: la tarde de la fiesta, la víspera y la mañana en que nadie sabe qué mirar.
+
+**El Dique.** Una palanca avisa y mueve un pedazo de barco: tapa, destapa, sirve de escalón, de ascensor y de peso para una placa. Los contenedores se hamacan, y quien salta en el momento justo se lleva el envión.
+
+**Las Naves.** Ventiladores que empujan a quien pesa poco. Los remaches enemigos pesan: tres encima dan **Lastre**, y con Lastre el viento no puede. Del techo cuelgan chapas que se sueltan a golpes y quedan de suelo.
+
+**Los Cuatro cascos.** El mismo barco cuatro veces. En el segundo falta la escalera, en el tercero sobra una torreta y en el cuarto hay alguien que espera órdenes.
+
+**La Capitana.** Rectas para la Carrera límite, suelos podridos y mamparos. Después del jefe se hunde y no se vuelve a entrar: por eso no guarda secretos.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Percebe | Se cierra, y al abrirse escupe | Golpear cuando se abre |
+| Remachador | Remaches que pegan y pesan | Cubrirse, o juntar tres a propósito |
+| Escuadra | Un capitán con escudo y tres marinos detrás | Vencer al capitán: el resto se pierde |
+| Pinza | Baja, agarra y lleva a Rook de paseo | Soltarse a golpes, o aprovechar el viaje |
+| Coracero | Pierde placas y se vuelve más rápido | Embestirlo |
+| Torreta naval | Una bala por la línea que dibuja | Darla vuelta |
+
+**Subjefe: el Casco Vacío.** El barco es la sala. Primero, ponerse entre dos torretas para que se tiren entre ellas. Después levanta la proa y todo rueda hacia un lado: hay que llegar al puente cuando abre el ojo.
+
+**Subjefe: Remache.** Corta los tirantes del techo donde está Rook, sin fijarse dónde está él. Cuando se queda sin remaches se agacha a juntar. **Da la Carrera límite.**
+
+**Subjefes: los cuatro compradores.** Cuatro barras chicas y una grande. Sus tiros también se lastiman entre ellos: al segundo, el herido cambia de enemigo.
+
+**Jefe: Almirante Harrow, tres fases.** 1: señala, y los barcos disparan ahí, también si él está al lado. 2: la Capitana baja por la rampa, los barriles ruedan y solo una embestida lo levanta del suelo. 3: a flote; el cañón mayor barre la cubierta, y el retroceso inclina el barco hacia él. **Da el Riel temblor.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(5)* | Costillas, Dos cargas, Contenedores, Los ventiladores, Andamios |
+| Núcleos *(5)* | Barco acostado, El Dique, Contenedores, Rampa de pruebas, Lo que cuelga |
+| Reliquias | Barco acostado, Torre de carga, Casco dos |
+| Botellas *(6)* | Donde termina el río, Costillas, La bodega, Contenedores, Los Cuatro cascos, Casco cuatro |
+| Dibujos *(8)* | Costillas, Barco acostado, La Grada, Dos cargas, Debajo de la lona, Los ventiladores, Los Cuatro cascos, Casco tres |
+| Rayas de tiza *(3)* | Torre de carga, Las Naves, Casco cuatro |
+
+**Abre atrás.** Con la Carrera límite, un hueco tapado a un paso de donde Rook despierta, en el Vertedero; el altillo del Patio, en Crisol; y el de la sala de bocinas, en Oído Nueve. Con el Riel temblor, puertas blindadas en la Zanja, en la muralla de la Represa y en Oído Nueve. Son tres engranajes y tres núcleos; `tests/heights.mjs` comprueba que cada uno pida su poder.
+
+**Después.** No hay botadura. La Capitana tapa la salida y los otros cuatro cascos se quedan: puestos para arriba son aljibes, y para abajo, techos.
 
 ## 6. Archivo Hundido y Cumbres Aurelia
 

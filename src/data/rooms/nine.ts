@@ -20,12 +20,13 @@ export const NINE_ROOMS: RoomDef[] = [
   {
     // Oyentes de frente, y bocinas que llevan el ruido a sus espaldas.
     ...POST, id: 'tu_hall', name: 'room.tu_hall', width: 112, height: 28, map: [24, 3, 4, 1],
-    solids: [[0, 22, 112, 6], [0, 0, 112, 5], [0, 5, 1, 13], [111, 5, 1, 13], [52, 12, 16, 1]],
+    solids: [[0, 22, 112, 6], [0, 0, 112, 5], [0, 5, 1, 13], [111, 5, 1, 13], [52, 12, 23, 1], [68, 5, 1, 3], [74, 5, 1, 7]],
+    bulkheads: [{ id: 'bulk.hall', column: 68, floor: 12 }],
     platforms: [[46, 17, 5]],
     props: [...row('listendesk', 22, 8), ...row('pillar', 22, 58, 104), ...row('listendesk', 12, 58)],
     horns: [[[24, 22], [44, 22]], [[70, 22], [94, 22]]],
     enemies: [['listener', 37, 22], ['listener', 86, 22], ['mole', 62, 22]],
-    pickups: [{ kind: 'gear', id: 'gear.hall', x: 64, y: 12 }],
+    pickups: [{ kind: 'gear', id: 'gear.hall', x: 64, y: 12 }, { kind: 'gear', id: 'gear.mezzanine', x: 71.6, y: 12 }],
     hints: [{ x: 21, range: 6, text: 'hint.horn' }],
     exits: [{ rect: [0, 18, 1, 4], to: 'tu_door', spawn: 'right' }, { rect: [111, 18, 1, 4], to: 'tu_beds', spawn: 'left' }],
     spawns: { left: [3, 22], right: [108.5, 22] },
@@ -53,12 +54,13 @@ export const NINE_ROOMS: RoomDef[] = [
   {
     // Algo cava al lado y va hacia cualquier ruido: conviene que el ruido esté en otra parte.
     ...POST, id: 'tu_hunt', name: 'room.tu_hunt', width: 132, height: 26, map: [34.5, 3, 4.5, 1],
-    solids: [[0, 19, 132, 7], [0, 0, 132, 5], [0, 5, 1, 10], [131, 5, 1, 10], [34, 13, 10, 1], [74, 12, 12, 1]],
+    solids: [[0, 19, 132, 7], [0, 0, 132, 5], [0, 5, 1, 10], [131, 5, 1, 10], [34, 13, 10, 1], [74, 12, 18, 1], [86, 5, 1, 3], [91, 5, 1, 7]],
     platforms: [[29, 16, 4], [69, 15, 4]],
     props: [...row('pillar', 19, 18, 54, 96), ...row('listendesk', 19, 62), ...row('makerbunk', 19, 108)],
     horns: [[[48, 19], [90, 19]]],
     enemies: [['mole', 58, 19], ['listener', 100, 19]],
-    pickups: [{ kind: 'gear', id: 'gear.hunt', x: 82, y: 12 }],
+    blastdoors: [{ id: 'blast.hunt', column: 86, floor: 12 }],
+    pickups: [{ kind: 'gear', id: 'gear.hunt', x: 82, y: 12 }, { kind: 'core', id: 'core.deaf', x: 89, y: 12 }],
     hints: [{ x: 26, range: 8, text: 'hint.lure' }],
     beacon: { x: 122, y: 19, spawn: 'beacon' },
     exits: [{ rect: [0, 15, 1, 4], to: 'tu_wall', spawn: 'right' }, { rect: [131, 15, 1, 4], to: 'tu_core', spawn: 'left' }],

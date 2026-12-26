@@ -6,6 +6,7 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { SAW } from '../config/arms';
 import { DEPTH } from '../config/display';
+import { PROPELLER } from '../config/hull';
 import { DISC } from '../config/physics';
 import { DYNAMO } from '../config/voltage';
 import { ATLAS } from '../core/assets';
@@ -48,6 +49,12 @@ export class SawDisc {
     return state.skill('twin') ? 2 : 1;
   }
 
+  /** «Hélice»: hay agua, lluvia o viento de mar donde agarrarse. */
+  private get damp(): boolean {
+    const { storm, surge, liquids, gale } = this.game.room.def;
+    return Boolean(this.game.water ?? storm ?? surge ?? liquids ?? gale);
+  }
+
   /** Se lanza de nuevo cuando vuelve. Devuelve true si salió. */
   throw(x: number, y: number, dx: number, dy = 0): boolean {
     if (this.rest > 0 || this.list.length >= this.most) return false;
@@ -55,7 +62,7 @@ export class SawDisc {
     this.rest = SAW.twinMs;
     this.list.push({
       sprite: this.game.add.sprite(x, y, ATLAS, 'fx/sawdisc/0').setDepth(DEPTH.fx).play('fx/sawdisc'),
-      vx: dx * DISC.speed, vy: dy * DISC.speed, course: 'out', left: DISC.outMs, bounces: DISC.bounces, angle: 0, struck: new Map(),
+      vx: dx * DISC.speed, vy: dy * DISC.speed, course: 'out', left: DISC.outMs * (this.damp && state.skill('propeller') ? PROPELLER.factor : 1), bounces: DISC.bounces, angle: 0, struck: new Map(),
     });
     audio.sfx('slash');
     return true;

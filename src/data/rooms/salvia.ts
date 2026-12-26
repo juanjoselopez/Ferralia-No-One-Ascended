@@ -11,7 +11,7 @@ const far = (frame: string, y: number, ...columns: number[]): PropDef[] => row(f
 
 const SQUARE: NpcDef[] = [
   { id: 'celia', x: 44, y: 22, talk: 'C3-celia-1', again: 'C3-celia-2', after: [{ when: ['buckets.all'], talk: 'C3-celia-3', once: true }, { when: ['C3-celia-3'], talk: 'C3-celia-5' }, { when: ['C3-13'], talk: 'C3-celia-4' }, { when: ['C4-01'], talk: 'C4-celia-1', once: true }, { when: ['C4-celia-1'], talk: 'C4-celia-2' }, { when: ['C4-celia-1', 'count.plank.3'], talk: 'C4-celia-3', once: true }, { when: ['C4-celia-3'], talk: 'C4-celia-4' },
-    { when: ['C6-04'], talk: 'C6-celia-1', once: true, unless: 'C6-12' }, { when: ['C6-celia-1'], talk: 'C6-celia-2', unless: 'C6-12' }, { when: ['C6-celia-1', 'count.hinge.3'], talk: 'C6-celia-3', once: true, unless: 'C6-12' }, { when: ['C6-12'], talk: 'C6-celia-5' }, { when: ['C6-12', 'C6-celia-3'], talk: 'C6-celia-4' }] },
+    { when: ['C6-04'], talk: 'C6-celia-1', once: true, unless: 'C6-12' }, { when: ['C6-celia-1'], talk: 'C6-celia-2', unless: 'C6-12' }, { when: ['C6-celia-1', 'count.hinge.3'], talk: 'C6-celia-3', once: true, unless: 'C6-12' }, { when: ['C6-12'], talk: 'C6-celia-5' }, { when: ['C6-12', 'C6-celia-3'], talk: 'C6-celia-4' }, { when: ['C9-18'], talk: 'C9-celia-1', once: true }] },
   { id: 'ramona', x: 62, y: 22, talk: 'C3-ramona-1', again: 'C3-ramona-2', after: [
     { when: ['C3-ramona-1', 'C3-pip-1'], talk: 'C3-ramona-nela', once: true }, { when: ['C3-ramona-1', 'kill.eel.8'], talk: 'C3-ramona-3', once: true }, { when: ['C3-ramona-3'], talk: 'C3-ramona-4' },
   ], faceLeft: true },
@@ -42,8 +42,8 @@ export const SALVIA_ROOMS: RoomDef[] = [
     enemies: [['soldier', 78, 22]],
     pickups: [{ kind: 'gear', id: 'gear.quay', x: 71, y: 11 }, { kind: 'item', id: 'mark.2', x: 63.5, y: 13 }],
     hints: [{ x: 70, range: 5, text: 'hint.lamp' }],
-    exits: [{ rect: [0, 18, 1, 4], to: 'r_dredge', spawn: 'right' }, { rect: [91, 18, 1, 4], to: 's_square', spawn: 'left' }, { rect: [33, 19, 2, 3], to: 'l_landing', spawn: 'pier', door: true, requires: 'C4-01' }, { rect: [12, 19, 2, 3], to: 'li_road', spawn: 'cart', door: true, requires: 'C7-01' }],
-    spawns: { left: [3, 22], right: [88.5, 22], pier: [34, 22], cart: [13, 22] },
+    exits: [{ rect: [0, 18, 1, 4], to: 'r_dredge', spawn: 'right' }, { rect: [91, 18, 1, 4], to: 's_square', spawn: 'left' }, { rect: [33, 19, 2, 3], to: 'l_landing', spawn: 'pier', door: true, requires: 'C4-01' }, { rect: [12, 19, 2, 3], to: 'li_road', spawn: 'cart', door: true, requires: 'C7-01' }, { rect: [36.4, 19, 2, 3], to: 'va_shore', spawn: 'draga', door: true, requires: 'C9-02' }],
+    spawns: { left: [3, 22], right: [88.5, 22], pier: [34, 22], cart: [13, 22], draga: [37.4, 22] },
   },
   {
     // El centro del capítulo: el Faro, la cocina de Ramona, la bomba, las escaleras y el camino a la represa.

@@ -12,7 +12,7 @@ const share = (value: number, [from, to]: readonly [number, number]): number => 
 export function growth(): number {
   if (settings.assist) return 0;
   const { maxHp, xp } = state.data;
-  const best = Math.max(levelOf('wrench', xp.wrench), levelOf('lance', xp.lance), levelOf('maul', xp.maul)) + Math.max(levelOf('gauntlet', xp.gauntlet), levelOf('saw', xp.saw));
+  const best = Math.max(levelOf('wrench', xp.wrench), levelOf('lance', xp.lance), levelOf('maul', xp.maul)) + Math.max(levelOf('gauntlet', xp.gauntlet), levelOf('saw', xp.saw), levelOf('rail', xp.rail));
   return (share(maxHp, MENACE.hearts) + share(best, MENACE.levels)) / 2;
 }
 

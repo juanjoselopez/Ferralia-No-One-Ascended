@@ -128,14 +128,17 @@ await section('miri', async () => {
 await section('musica', async () => {
   const past = ['prologue.done', 'P-01', 'garm.dead', 'alley.done', 'C1-06', 'miri.base', 'ch2.done', 'C3-01', 'ch3.done', 'C4-01', 'ch4.done', 'C5-01', 'ch5.done', 'C6-01', 'C6-13', 'ch6.done', 'C7-01'];
   const later = [...past, 'C7-02', 'C7-10', 'C7-11', 'C7-12', 'C7-13', 'C7-pin', 'ch7.done'];
-  for (const [name, flags, last] of [
+  const NIGHT = ['C8-01', 'C8-02', 'kade.dead', 'C8-12', 'C8-13', 'C8-14', 'C8-pin', 'ch8.done'];
+  for (const [name, flags, last, looks = 160] of [
     ['las preguntas de Lía', later.slice(0, later.indexOf('C7-12')), 'C7-12'],
     ['las ocho en punto', later, 'C8-01'],
     ['la vela', [...later, 'C8-01', 'C8-02', 'kade.dead', 'C8-12', 'C8-13'], 'C8-14'],
+    ['la salida al Astillero', [...later, ...NIGHT], 'C9-01'],
+    ['la fiesta', [...later, ...NIGHT, 'C9-01', 'C9-02', 'C9-03', 'harrow.dead', 'C9-15'], 'C9-18', 420],
   ]) {
     await g.enter('lantern', 'beacon', { flags, abilities: ALL, hp: 9 });
     const heard = [];
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < looks; i++) {
       const { theme, done, open } = await g.page.evaluate((last) => {
         const { game, state, music } = window.ferralia;
         const ui = game.scene.getScene('ui');

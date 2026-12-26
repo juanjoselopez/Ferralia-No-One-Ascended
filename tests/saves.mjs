@@ -1,9 +1,11 @@
 /**
  * Comprueba que nadie pierda su partida: un guardado hecho al final de un capítulo,
  * también con una versión anterior del juego, sigue donde corresponde.
+ * Con un número prueba solo desde ese capítulo: `node tests/saves.mjs 8`.
  */
 import { openGame } from './browser.mjs';
 
+const FROM = Number(process.argv[2] ?? 2);
 const g = await openGame();
 const failures = [];
 const check = (name, ok) => {
@@ -49,55 +51,71 @@ async function until(flag, seconds = 60) {
   return false;
 }
 
-await resume(CHAPTER_2);
-check('un guardado del capítulo 2 muestra la escena que faltaba', await until('C2-16'));
-await g.wait(4500);
-await g.skipTalk();
-const back = await g.info();
-check(`y vuelve a la Linterna con la vida y el control de siempre (${back.room})`, back.room === 'lantern' && !back.frozen && back.hp === 7);
+/** Continúa una partida y espera el hecho que le toca. */
+async function continues(chapter, name, save, flag, seconds) {
+  if (chapter < FROM) return;
+  await resume(save);
+  check(name, await until(flag, seconds));
+}
+
+await continues(2, 'un guardado del capítulo 2 muestra la escena que faltaba', CHAPTER_2, 'C2-16');
+if (FROM <= 2) {
+  await g.wait(4500);
+  await g.skipTalk();
+  const back = await g.info();
+  check(`y vuelve a la Linterna con la vida y el control de siempre (${back.room})`, back.room === 'lantern' && !back.frozen && back.hp === 7);
+}
 
 const chapter3 = { ...CHAPTER_2, flags: [...CHAPTER_2.flags, 'C2-16', 'C3-01', 'C3-beacons'] };
-await resume({ ...CHAPTER_2, checkpoint: { room: 'g_inn', spawn: 'beacon' }, flags: [...CHAPTER_2.flags, 'C2-16'] });
-await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').player.body.reset(31 * 16, 22 * 16));
-check('en el Parador empieza el capítulo 3', await until('C3-01'));
+if (FROM <= 3) {
+  await resume({ ...CHAPTER_2, checkpoint: { room: 'g_inn', spawn: 'beacon' }, flags: [...CHAPTER_2.flags, 'C2-16'] });
+  await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').player.body.reset(31 * 16, 22 * 16));
+  check('en el Parador empieza el capítulo 3', await until('C3-01'));
+}
 
 const ENDING = ['C3-lock', 'C3-siren', 'C3-quay', 'C3-ines-1', 'ines.dead', 'C3-05', 'gully.dead', 'corwen.dead', 'river.free', 'C3-11', 'C3-12', 'C3-13'];
-await resume({ ...chapter3, checkpoint: { room: 's_square', spawn: 'beacon' }, flags: [...chapter3.flags, ...ENDING] });
-check('quien cerró antes del final del capítulo 3 lo ve al volver', await until('ch3.done'));
+await continues(3, 'quien cerró antes del final del capítulo 3 lo ve al volver', { ...chapter3, checkpoint: { room: 's_square', spawn: 'beacon' }, flags: [...chapter3.flags, ...ENDING] }, 'ch3.done');
 
 const chapter4 = { ...chapter3, abilities: [...CHAPTER_2.abilities, 'rise', 'frost', 'sound', 'roll', 'mines'], flags: [...chapter3.flags, ...ENDING, 'C3-14', 'ch3.done'] };
-await resume({ ...chapter4, checkpoint: { room: 'lantern', spawn: 'beacon' } });
-check('en la Linterna empieza el capítulo 4', await until('C4-01'));
+await continues(4, 'en la Linterna empieza el capítulo 4', { ...chapter4, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C4-01');
 
 const FALL = ['C4-01', 'C4-02', 'C4-03', 'carcoma.dead', 'C4-nudo', 'hackett.dead', 'C4-mill', 'C4-edge', 'C4-cabin', 'C4-envelope', 'C4-grave', 'roots.dead', 'ines2.dead', 'cardo.dead', 'mill.fallen', 'C4-run-end'];
-await resume({ ...chapter4, checkpoint: { room: 'n_square', spawn: 'beacon' }, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL] });
-check('quien cerró tras la última corta ve el final del capítulo 4', await until('ch4.done', 90));
+await continues(4, 'quien cerró tras la última corta ve el final del capítulo 4', { ...chapter4, checkpoint: { room: 'n_square', spawn: 'beacon' }, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL] }, 'ch4.done', 90);
 
 const chapter5 = { ...chapter4, abilities: [...chapter4.abilities, 'hook', 'wind', 'disc'], flags: [...chapter4.flags, ...FALL, 'C4-after', 'C4-end', 'C4-pin', 'ch4.done'] };
-await resume({ ...chapter5, checkpoint: { room: 'lantern', spawn: 'beacon' } });
-check('en la Linterna empieza el capítulo 5', await until('C5-01'));
+await continues(5, 'en la Linterna empieza el capítulo 5', { ...chapter5, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C5-01');
 
 const NIGHT = ['C5-01', 'C5-02', 'C5-03', 'nodder.dead', 'C5-04', 'C5-05', 'C5-06', 'leak.dead', 'C5-leak-end', 'C5-09', 'mabel.dead', 'varga.dead', 'C5-exit-2'];
-await resume({ ...chapter5, checkpoint: { room: 'e_pier', spawn: 'beacon' }, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT] });
-check('quien cerró tras el Pozo ve el final del capítulo 5', await until('ch5.done', 120));
+await continues(5, 'quien cerró tras el Pozo ve el final del capítulo 5', { ...chapter5, checkpoint: { room: 'e_pier', spawn: 'beacon' }, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT] }, 'ch5.done', 120);
 
 const chapter6 = { ...chapter5, abilities: [...chapter5.abilities, 'lamp', 'drill', 'cell'], flags: [...chapter5.flags, ...NIGHT, 'pit.closed', 'C5-10', 'C5-11', 'C5-12', 'C5-pin', 'ch5.done'] };
-await resume({ ...chapter6, checkpoint: { room: 'lantern', spawn: 'beacon' } });
-check('en la Linterna empieza el capítulo 6', await until('C6-01'));
+await continues(6, 'en la Linterna empieza el capítulo 6', { ...chapter6, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C6-01');
 
 const QUARRY = ['C6-01', 'C6-02', 'C6-03', 'C6-03-fall', 'C6-gate', 'C6-04', 'heap.dead', 'grit.dead', 'C6-grit-end', 'C6-08', 'awoken.dead', 'basalto.dead', 'C6-beam', 'C6-beam-end', 'vein.out'];
-await resume({ ...chapter6, checkpoint: { room: 'u_camp', spawn: 'beacon' }, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end'] });
-check('quien cerró tras la campana ve el final del capítulo 6', await until('ch6.done', 150));
+await continues(6, 'quien cerró tras la campana ve el final del capítulo 6', { ...chapter6, checkpoint: { room: 'u_camp', spawn: 'beacon' }, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end'] }, 'ch6.done', 150);
 
 const chapter7 = { ...chapter6, abilities: [...chapter6.abilities, 'chime', 'seismic', 'hammer'], flags: [...chapter6.flags, ...QUARRY, 'C6-bell', 'C6-bell-end', 'C6-count', 'C6-count-2', 'C6-count-3', 'C6-12', 'C6-12-2', 'C6-13', 'C6-pin', 'ch6.done'] };
-await resume({ ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' } });
-check('en la Linterna empieza el capítulo 7', await until('C7-01'));
+await continues(7, 'en la Linterna empieza el capítulo 7', { ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C7-01');
 
 const LABELS = ['C7-01', 'C7-02', 'C7-03', 'C7-04', 'C7-05', 'C7-06', 'culture.dead', 'fango.dead', 'nine.dead', 'C7-08', 'C7-09', 'lucanne.dead', 'C7-10'];
-await resume({ ...chapter7, checkpoint: { room: 'pr_square', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS] });
-check('quien cerró tras la palanca ve despertar a Promedio', await until('C7-11', 90));
-await resume({ ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS, 'C7-11'] });
-check('y en la Linterna, el final del capítulo 7', await until('ch7.done', 150));
+await continues(7, 'quien cerró tras la palanca ve despertar a Promedio', { ...chapter7, checkpoint: { room: 'pr_square', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS] }, 'C7-11', 90);
+await continues(7, 'y en la Linterna, el final del capítulo 7', { ...chapter7, checkpoint: { room: 'lantern', spawn: 'beacon' }, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS, 'C7-11'] }, 'ch7.done', 150);
+
+const chapter8 = { ...chapter7, abilities: [...chapter7.abilities, 'seal', 'mirror'], flags: [...chapter7.flags, ...LABELS, 'C7-11', 'C7-12', 'C7-13', 'C7-pin', 'ch7.done'] };
+await continues(8, 'en la Linterna empieza el capítulo 8', { ...chapter8, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C8-01');
+
+const GRID = ['C8-01', 'C8-02', 'C8-03', 'C8-04', 'C8-05', 'switcher.dead', 'volta.dead', 'C8-lend', 'C8-08', 'C8-09', 'thunder.dead', 'C8-wake', 'C8-10', 'kade.dead'];
+const volts = [...chapter8.abilities, 'phase', 'storm', 'arc'];
+await continues(8, 'quien cerró tras el apagón ve el final del capítulo 8', { ...chapter8, checkpoint: { room: 'mi_square', spawn: 'beacon' }, abilities: volts, flags: [...chapter8.flags, ...GRID] }, 'ch8.done', 150);
+
+const chapter9 = { ...chapter8, abilities: volts, flags: [...chapter8.flags, ...GRID, 'C8-12', 'C8-13', 'C8-14', 'C8-pin', 'ch8.done'] };
+await continues(9, 'en la Linterna empieza el capítulo 9', { ...chapter9, checkpoint: { room: 'lantern', spawn: 'beacon' } }, 'C9-01');
+
+const YARD = ['C9-01', 'C9-02', 'C9-03', 'bulk.wreck', 'hulk.dead', 'C9-memory', 'C9-06', 'C9-ines', 'C9-ines-out', 'C9-08', 'remache.dead', 'C9-remache-end', 'C9-ask', 'C9-part-2',
+  'hull.1', 'C9-rec-1', 'hull.2', 'C9-rec-2', 'hull.3', 'C9-rec-3', 'hull.4', 'C9-rec-4', 'buyers.dead', 'C9-buyers-end', 'C9-ramp', 'harrow.1', 'harrow.2', 'harrow.dead'];
+const speed = [...chapter9.abilities, 'sprint'];
+await continues(9, 'quien cerró con Harrow vencido llega a la Grada', { ...chapter9, checkpoint: { room: 'al_sea', spawn: 'left' }, abilities: speed, flags: [...chapter9.flags, ...YARD] }, 'C9-15', 150);
+await continues(9, 'quien cerró en la Grada ve el final del capítulo 9', { ...chapter9, checkpoint: { room: 'lantern', spawn: 'beacon' }, abilities: [...speed, 'rail'], flags: [...chapter9.flags, ...YARD, 'C9-15'] }, 'ch9.done', 240);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

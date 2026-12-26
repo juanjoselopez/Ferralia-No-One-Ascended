@@ -1,6 +1,6 @@
 /** Cambios del mundo que alteran cómo se ve, o cómo es, más de una zona. */
 import { state } from './state';
-import type { EnemyKind, NpcDef, RoomDef, TileRect, WaterDef } from './types';
+import type { EnemyKind, MusicId, NpcDef, RoomDef, TileRect, WaterDef } from './types';
 
 /** Suceso tras el cual ya no hay metal líquido en Crisol. */
 export const COLD_FLAG = 'crisol.fallen';
@@ -14,10 +14,16 @@ export const MILL_FLAG = 'mill.fallen';
 
 /** Mediodía tiene noche. */
 export const NIGHT_FLAG = 'C8-12';
+/** No hubo botadura: los cascos se quedan y la Grada se queda sin cuenta regresiva. */
+export const STAY_FLAG = 'harrow.dead';
+/** Sin el humo de ocho chimeneas se ve una estrella. */
+export const STAR_FLAG = 'C9-17';
 
 /** Crisol apagada pierde su resplandor. */
 const FALLEN_TINT = 0x8088a8;
 const NIGHT_TINT = 0x7884b4;
+/** La víspera de la botadura: del atardecer solo queda un borde morado. */
+const EVE_TINT = 0x6a5ea8;
 /** Fondos que cambian tras un suceso, por capa. */
 const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
@@ -25,6 +31,8 @@ const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
   { flag: MILL_FLAG, keys: new Map([['stumps-far', 'stumpsfree-far'], ['stumps-near', 'stumpsfree-near']]) },
   { flag: NIGHT_FLAG, keys: new Map(['sky', 'far', 'near'].map((layer) => [`noon-${layer}`, `noonnight-${layer}`] as const)) },
+  { flag: STAY_FLAG, keys: new Map(['sky', 'far', 'near'].map((layer) => [`stand-${layer}`, `standafter-${layer}`] as const)) },
+  { flag: STAR_FLAG, keys: new Map([['dome-sky', 'starry-sky']]) },
   { flag: 'pit.closed', keys: new Map([['candle-sky', 'candlenight-sky'], ['candle-far', 'candlenight-far'], ['town-sky', 'townclear-sky'], ['burn-sky', 'burnout-sky'], ['burn-far', 'burnout-far'], ['tar-far', 'tarquiet-far'], ['tank-far', 'tankquiet-far']]) },
 ];
 /** La Refinería agotó lo que le quedaba en las tuberías. */
@@ -44,6 +52,8 @@ const LOOKS: readonly { flag: string; frames: ReadonlyMap<string, string> }[] = 
   { flag: 'C6-bell-end', frames: new Map([['prop/soup', 'prop/bundle']]) },
   { flag: NIGHT_FLAG, frames: new Map([['prop/noonlamp/1', 'prop/noonlamp/0'], ['prop/noonclock/0', 'prop/noonclock/1']]) },
   { flag: 'C8-13', frames: new Map([['prop/turnboard/0', 'prop/turnboard/1']]) },
+  { flag: STAY_FLAG, frames: new Map([['prop/countdown/0', 'prop/countdown/1']]) },
+  { flag: 'C9-08', frames: new Map([['prop/cannontarp/0', 'prop/cannontarp/1']]) },
   { flag: 'C7-10', frames: new Map([['prop/stillcolumn/1', 'prop/stillcolumn/0']]) },
   { flag: LIGHT_FLAG, frames: new Map([['prop/lamp/off', 'prop/lamp/on'], ...[0, 1, 2].map((i) => [`prop/salvia/${i}`, `prop/salvialit/${i}`] as const)]) },
 ];
@@ -58,6 +68,9 @@ const VISITS: readonly { from: string; until: string; rooms: RegExp }[] = [
   { from: 'C7-01', until: 'C7-04', rooms: /^(li_(?!hut)|pr_|s_quay)/ },
   { from: 'C7-09', until: 'C7-10', rooms: /^de_/ },
   { from: 'C8-lend', until: 'C8-10', rooms: /^(ja_|co_|mi_yard)/ },
+  { from: 'C9-03', until: 'C9-06', rooms: /^(va_|gr_stand)/ },
+  { from: 'C9-06', until: 'C9-ines', rooms: /^gr_(stand|mess|loft)/ },
+  { from: 'C9-part-2', until: 'C9-buyers', rooms: /^(di_slip|cu_(?!deck))/ },
 ];
 
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
@@ -65,15 +78,24 @@ export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): bool
 /** Entre la quinta fila y la Linterna, Miri lleva puesta la bata 206. */
 export const miriLook = (): 'miri' | 'gowned' => (state.has('C7-08') && !state.has('C7-12') ? 'gowned' : 'miri');
 
+/** La noche en que nadie duerme en la Grada. */
+const eve = (): boolean => state.has('C9-ines') && !state.has(STAY_FLAG);
+
 /** Con qué se dibuja una capa del fondo. */
 export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {
   const key = `${backdrop}-${layer}`;
   if (backdrop === 'forge' && state.has(COLD_FLAG)) return { key, tint: FALLEN_TINT };
-  return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? key };
+  if (backdrop === 'stand' && eve()) return { key, tint: EVE_TINT };
+  // Hasta que se apagan las ocho fábricas, en la cúpula de la Linterna solo se ve humo.
+  return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? (key === 'dome-sky' ? 'smoky-sky' : key) };
 }
 
 /** Tinte de la sala: el propio, o el de la noche si ya llegó. */
-export const ambientOf = ({ id, ambient }: RoomDef): number | undefined => ambient ?? (/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG) ? NIGHT_TINT : undefined);
+export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>
+  ambient ?? ((/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG)) || (id === 'gr_stand' && eve()) ? NIGHT_TINT : undefined);
+
+/** Música de la sala. En la Grada, después de la botadura, la misma melodía queda sin banda. */
+export const tuneOf = ({ music }: RoomDef): MusicId => (music === 'stand' && state.has(STAY_FLAG) ? 'standafter' : music);
 
 /** Con el río de vuelta no queda barro donde esconderse. */
 export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));

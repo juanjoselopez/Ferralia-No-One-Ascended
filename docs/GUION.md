@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1 a 6 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1 a 8 ya están en el juego; lo que sigue se afinará al construir cada zona. El plan del 9 está en [CAPITULO_9.md](CAPITULO_9.md).
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 7 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 9 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -29,6 +29,7 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 | Programa Retoño (C4-memory-1) | «Uno por cada persona que no contestó» | Falta el principio del registro: no se sabe qué se preguntó |
 | El medidor de la roca (C5-memory-1) | Alcanzaba para doscientos años. «Corrección: para once» | Se apuraron para irse antes |
 | Oído Nueve (C6-memory) | Dos lados que cavaban uno hacia el otro, y la orden de informar la posición | «Si se iban para arriba, ¿por qué cavaban para abajo?» Nadie contesta |
+| Los cuarenta distritos (C8-memory) | Cortes por turnos, hasta que no quedó a quién turnar | «No dice que se fueran. Dice que no contestan» |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C11-05) | Nadie ascendió | — |
 
@@ -51,7 +52,10 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 - [Capítulo 3. Bombas Anegadas](#capítulo-3-bombas-anegadas)
 - [Capítulo 4. Aserradero Caída Verde](#capítulo-4-aserradero-caída-verde)
 - [Capítulo 5. Refinería Pozo Negro](#capítulo-5-refinería-pozo-negro)
-- [Capítulos 6 a 9. Cuatro fuegos](#capítulos-6-a-9-cuatro-fuegos)
+- [Capítulo 6. Cantera Veta Hueca](#capítulo-6-cantera-veta-hueca)
+- [Capítulo 7. Química Verdín](#capítulo-7-química-verdín)
+- [Capítulo 8. Central Jaula de Tormentas](#capítulo-8-central-jaula-de-tormentas)
+- [Capítulo 9. Astillero Coraza](#capítulo-9-astillero-coraza)
 - [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
 - [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
 - [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
@@ -103,6 +107,16 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 | Basalto | Rinoceronte | Supervisora general de Veta Hueca. Lleva dos años sin oír y no se lo dijo a nadie |
 | Vera, Timo y Rocco | Zorra voladora, lémur y wombat | Viven en Susurro, el pueblo que no hace ruido: la guardiana de una campana sin badajo, un niño que traduce y agrega cosas, y un minero que le pide perdón al piso |
 | El Metal que Despertó | Zapadora Hacedora | Cava hacia cualquier sonido. Nadie le dijo que parara |
+| Remedios, Nico y el Voluntario 88 | Alpaca, ornitorrinco y perezoso | Viven en Promedio: la enfermera que anota nombres en las mangas, un niño que no entra en ninguna tabla y quien contesta la pregunta de ayer |
+| Dr. Fango | Sapo | Supervisor de Verdín. Se quitó la culpa con su propio jarabe |
+| Lucanne | Serpiente | Química jefa de Verdín. Mandó informes que nadie contestó |
+| Muestra Nueve | Gel | Copia lo que toca. Eligió su nombre |
+| Nela | Fenec | Hermana mayor de Pip. Durmió años de a dos horas para que un hospital no se apagara |
+| Casimiro, Dominga, Abel y la Dra. Salas | Koala, iguana, murciélago y cebra | Viven en Mediodía: el que no duerme, la que toma sol, el que usa tres pares de lentes y quien atiende cuarenta y una camas |
+| Disyuntor 40 | Máquina Hacedora | Corta la luz por turnos a distritos que ya no existen, y da las gracias por la paciencia |
+| Volta | Colibrí | Supervisora de las Bobinas. Once años sin parar |
+| El Trueno | Ave de tormenta | De ahí salía la luz de medio mundo. Lo tenían encadenado |
+| Ferro Kade | Pavo real | Dueño de la Central. Le teme a la oscuridad |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
@@ -9485,54 +9499,1327 @@ Voces de Mediodía
 
 ## Capítulo 9. Astillero Coraza
 
-*Borrador. El último complejo: un supervisor, una habilidad, un gerente, una pista y un sabotaje.*
+*Un pueblo entero sentado frente al mar, cuatro barcos vendidos cuatro veces y una noche de fiesta.*
 
-**C3-8A · Remache, mapache**
+### Parte 1 · Un pedazo cada uno
 
-**REMACHE:** Yo sueldo. No pregunto qué. Hoy vi los cañones y pregunté.
+*Las otras siete fábricas trabajaban, sin saberlo, para la octava.*
 
-> **Nueva habilidad: Carrera límite.**
+### C9-01 · Siete faltantes
 
-**C3-8B · Almirante Harrow, lobo**
+*La Linterna. En el piso, papeles de siete fábricas acomodados en fila. A todos les falta un pedazo en el mismo lugar.*
 
-*Detrás de él, una flota de guerra sin bandera.*
+**MIRI:** Un tercio del metal de Crisol. Un tercio de la madera. La mitad del agua que nunca llegó a Salvia.
 
-**HARROW:** Vendimos barcos a las cuatro ciudades. Cada una cree que es la única.
+**BARNABY:** El cuarenta por ciento de la luz. A las ocho en punto.
 
-**ROOK:** Van a matarse.
+**MIRI:** Todo sale sin destino. «Entregado». Y nada más.
 
-**HARROW:** Van a comprar repuestos.
+**ECO:** Puse los siete horarios uno encima del otro. Los siete convoyes van hacia el mismo lado.
 
-*Al caer:*
+**ROOK:** ¿Hacia dónde?
 
-**HARROW:** No fue Vantorre quien los encargó. La orden venía marcada con tiza.
+**ECO:** Hacia donde se termina el mapa.
 
-> **Riel temblor.**
+**ROOK:** ¿Y qué hacen ahí?
 
-**C3-8C · Celebración**
+**MIRI:** Ninguna fábrica lo sabe. Cada una manda un pedazo.
 
-*La Linterna. Por primera vez en años se ve una estrella por la cúpula rota.*
+**ECO:** Falta una hoja del libro de Kade.
 
-**LÍA:** ¡Existe! ¡Te dije que existía!
+*Miri tarda un poco en contestar.*
 
-**MIRI:** Ocho de ocho.
+**MIRI:** …Sí. Una.
 
-*Aparte, junto a la ventana.*
+**ROOK:** ¿Cómo se llega adonde se termina el mapa?
 
-**MIRI:** Tengo que decirte algo. Uno de los pagos a los de la tiza… lo firmé yo.
+**BARNABY:** Por el río. Todos los ríos terminan ahí. Yo nunca quise ir a ver.
 
-**MIRI:** Me pidieron una firma y no leí. Igual que mi padre.
+### C9-02 · Lo más hondo
 
-- ▸ «Ahora sí lees.» **[Vínculo +5]**
-  - **MIRI:** Ahora no puedo dejar de leer.
-- ▸ «¿Por qué no lo dijiste antes?» **[Vínculo −3]**
-  - **MIRI:** Porque ibas a mirarme así.
+*El Muelle de Salvia, de madrugada. La Draga espera con las palas quietas.*
 
-**[Vínculo alto]** *Miri apoya la cabeza en el hombro de Rook.*
+**MIRI:** Va y viene por el río desde que volvió el agua. Hasta la boca, y da la vuelta.
 
-**MIRI:** ¿Todavía me vas a dejar en un lugar seguro?
+**ROOK:** ¿Por qué da la vuelta?
 
-**ROOK:** Lo estoy buscando.
+**ECO:** Su misión dice «mantener hondo el río para que pasen los barcos». No dice adónde van los barcos.
+
+**ROOK:** ¿Se lo preguntaste?
+
+**ECO:** Le pregunté si quería averiguarlo.
+
+### C9-02-yes · Más adelante
+
+*La Draga levanta las palas del agua. Es la primera vez.*
+
+**ECO:** Dice que sí. Lleva setecientos años esperando que alguien le diga «más adelante».
+
+### C9-03 · Barco avistado
+
+*El Varadero. El río se abre y no hay otra orilla. Rook se queda en la baranda. Una playa gris, llena de barcos acostados.*
+
+**ROOK:** ¿Todo eso es agua?
+
+**MIRI:** Los libros decían «mar». Yo creía que era una forma de decir «mucho».
+
+**ROOK:** No se ve dónde termina.
+
+**MIRI:** No.
+
+**ECO:** Nuevo registro de la Draga: «Barco avistado».
+
+**ROOK:** ¿Cuál? Hay como veinte.
+
+**ECO:** Ella. Creo que acaba de darse cuenta.
+
+### C9-03-shot · Nadie se lo avisó
+
+*Lejos, algo dispara. La arena salta entre dos cascos.*
+
+**MIRI:** Uno de esos barcos no está vacío.
+
+**ECO:** Tripulación a bordo: cero. Sí está vacío. Lo que pasa es que nadie se lo avisó.
+
+### C9-hulk · Tripulación: cero
+
+*Dos barcos de los Hacedores, uno frente al otro, con los cañones apuntándose. Uno está muerto. El otro abre las persianas del puente.*
+
+**ECO:** «Rumbo: mantener. Guardia: mantener. Relevo: sin novedad.» Repite eso todos los días.
+
+**ROOK:** ¿Desde cuándo?
+
+**ECO:** Desde antes de que hubiera arena aquí abajo.
+
+**MIRI:** ¿A qué le tira?
+
+**ECO:** A lo que se mueva. Hoy, eso somos nosotros.
+
+**MIRI:** Mira las torretas. No se cuidan entre ellas.
+
+### C9-hulk-half · Cuesta arriba
+
+*Dos torretas quedan colgando. El barco entero cruje. La proa se levanta de la arena.*
+
+**ECO:** «Maniobra evasiva.»
+
+**ROOK:** Está encallado. ¿Qué va a esquivar?
+
+**ECO:** No creo que lo haya intentado nunca con pasajeros.
+
+**MIRI:** ¡Todo rueda para aquí! ¡El puente! ¡Cuando abre el ojo no dispara!
+
+### C9-hulk-end · Relevo
+
+*La luz del puente parpadea. Eco se acerca a la persiana rota.*
+
+**ECO:** Me pregunta si soy el relevo.
+
+**ROOK:** ¿Qué le vas a decir?
+
+**ECO:** «Guardia recibida. Sin novedad. Puede descansar.»
+
+*La luz se apaga de a poco. La compuerta de la bodega cae sola.*
+
+**ECO:** No es cierto. Pero hacía mucho que esperaba que alguien se lo dijera.
+
+### C9-memory · Contestamos
+
+*La bodega. Trescientas literas de tres pisos. En cada una entra alguien de seis años. El Recuerdo muestra dos registros, uno al lado del otro.*
+
+**VOZ GRABADA:** Barco Uno. Nos dispararon. Contestamos.
+
+**VOZ GRABADA:** Barco Dos. Nos dispararon. Contestamos.
+
+**ROOK:** ¿Quién empezó?
+
+**ECO:** Los dos dicen que el otro.
+
+**MIRI:** Uno miente.
+
+**ECO:** O ninguno.
+
+**MIRI:** ¿Quién le pone cañones a un barco con literas de niños?
+
+**ECO:** Los cañones son posteriores. Los agregaron un martes.
+
+**ROOK:** ¿Y los niños?
+
+**ECO:** El registro sigue hasta el miércoles.
+
+*Nadie dice nada. Miri dobla una manta pequeña y la deja como estaba.*
+
+**MIRI:** Fue una confusión. Tiene que haber sido una confusión.
+
+### C9-06 · Mañana
+
+*La Grada. Un pueblo entero vive en una tribuna, de frente al mar. Hay guirnaldas, olor a pescado frito y una cuenta regresiva en un pizarrón. Es el primer pueblo contento del viaje.*
+
+**YARA:** ¡Falta uno! ¡Ayer faltaban once y hoy falta uno!
+
+**ROOK:** ¿Uno qué?
+
+**YARA:** ¡Día! ¡Para el barco! ¿De dónde vienen, que no saben del barco?
+
+**OBRERO:** De donde vienen todos los que están aquí, Yara. De un lugar que cerró.
+
+**ROOK:** Obrero…
+
+**OBRERO:** ¿Te acuerdas de las piezas? Salían seis al día de Cogsend y nunca vi volver una. Las encontré. Estaban aquí.
+
+**OBRERO:** Vine a ver para qué eran. Me dieron un casco y un plato de sopa. Y me quedé.
+
+**BRAKK:** Terminamos las esclusas un viernes. El lunes nos ofrecieron esto. Pagan por turno.
+
+**ROOK:** ¿Qué están armando?
+
+**BRAKK:** Un barco que va a buscar agua. Hay islas con manantial, dicen. Mis doscientos remacharon la mitad.
+
+**BRAKK:** Es el primer trabajo del que les puedo contar a mis hijas.
+
+*Rook no abre la boca. Miri tampoco.*
+
+**BRAKK:** ¿Qué? ¿Qué cara es esa?
+
+**MIRI:** Cansancio. El viaje fue largo.
+
+**BRAKK:** Coman algo. El comedor está abierto toda la noche. Hoy no duerme nadie.
+
+### C9-ines · Hasta que se enfríe
+
+*El comedor de los doscientos, tarde. Cantan en otra mesa. Al fondo hay alguien con un plato servido y sin tiza en las manos.*
+
+**INÉS:** Siéntense. Tengo hasta que se enfríe.
+
+**MIRI:** ¿Hasta que se enfríe qué?
+
+**INÉS:** La sopa. Son puntuales.
+
+**ROOK:** Inés. ¿Quiénes?
+
+**INÉS:** Los míos. Los que eran míos. Me siguen desde Pozo Negro.
+
+**INÉS:** Escuchen, que no lo voy a repetir. No adelantaron el barco por el barco. Lo adelantaron para que ustedes vinieran corriendo.
+
+**MIRI:** ¿Es una trampa?
+
+**INÉS:** No para mañana. Mañana les van a dejar ganar. Es para después, cuando estén festejando.
+
+**ROOK:** Quédate. Te escondemos.
+
+**INÉS:** Si me escondo, cuentan casa por casa. Sé cómo lo hacen. Les enseñé a varios.
+
+*Alguien raya la puerta con tiza, del lado de afuera. Una raya. Despacio. En la otra mesa dejan de cantar.*
+
+### C9-ines-cold · Nombres
+
+**INÉS:** Ya está fría.
+
+*Inés pone una libreta sobre la mesa y la empuja con dos dedos.*
+
+**INÉS:** Treinta y uno de Pozo Negro. Cuarenta y siete de Veta Hueca. Y los que fui encontrando. No tiene una sola raya. Fíjate.
+
+**ROOK:** Son nombres.
+
+**INÉS:** Por eso te la dejo. Si me la encuentran a mí, vuelven a ser números.
+
+### C9-ines-out · Por su propio pie
+
+*Desde la ventana del comedor. Dos figuras esperan en la rampa con una lámpara. Inés sale por su propio pie, para que no entren. Una le alcanza una máscara de hueso.*
+
+**ROOK:** Miri. No se la pone.
+
+*Inés mira la máscara. La deja en el suelo, con cuidado, como quien devuelve un plato. Y camina.*
+
+**MIRI:** Podríamos salir ahora. Son dos.
+
+**ROOK:** Y mañana cuentan casa por casa.
+
+**MIRI:** …
+
+**MIRI:** Entra por los andamios. Yo voy por la puerta de proveedores. En todas las fábricas hay una, y nadie mira a quien lleva una carpeta.
+
+**ROOK:** Vamos a ver ese barco.
+
+### C9-08 · Del largo de una calle
+
+*El Dique. Cuatro cascos idénticos, uno al lado del otro. Un cartel con una gota: «Aljibe». Debajo de una lona, algo del largo de una calle.*
+
+**ROOK:** «Aljibe.»
+
+**MIRI:** Un aljibe es redondo.
+
+*Rook tira de una punta. La lona se desliza y no termina nunca de caer.*
+
+### C9-08-gun · Lo que había debajo
+
+**MIRI:** Siempre es la misma historia. Un cartel con un dibujo bonito.
+
+**ECO:** Calibre: cuatrocientos. Alcance: desde aquí hasta cualquiera de las cuatro ciudades.
+
+**ROOK:** Cuatro cascos. Más el que todos miran.
+
+**MIRI:** Brakk no sabe.
+
+**ROOK:** Brakk remachó la mitad. La otra mitad la hizo otro que tampoco sabe.
+
+**MIRI:** ¿Y quién sí?
+
+### C9-08-hammer · Alguien trabaja solo
+
+*Un golpe de martillo, lejos. Otro. Alguien trabaja solo, a esta hora, en las Naves.*
+
+**ECO:** Hay un soldador en las Naves que hoy hizo una pregunta. Consta en el libro de quejas. Es la primera en once años.
+
+### C9-remache · Yo lo armé
+
+*La nave grande. Un pelícano con la máscara levantada corta un tirante del techo. Abajo, detrás de las cortinas, la gente sigue soldando.*
+
+**REMACHE:** Once años. Once años soldé lo que me traían.
+
+**REMACHE:** Hoy pregunté qué era. ¿Sabes qué me dijeron? «Aljibes, Remache. Como siempre.» ¡Con un cañón detrás!
+
+**ROOK:** ¿Qué estás cortando?
+
+**REMACHE:** Todo.
+
+**ROOK:** ¡Hay gente abajo!
+
+**REMACHE:** ¡Abajo del cañón también va a haber gente!
+
+**REMACHE:** ¡Yo lo armé, yo lo desarmo! ¡Sal de abajo o suma!
+
+### C9-remache-fall · ¡Se cae todo!
+
+**REMACHE:** ¡Que se caiga todo!
+
+### C9-remache-half · La séptima
+
+*Una chapa cae a un metro de una cortina. Del otro lado alguien grita, y después alguien más dice que no fue nada.*
+
+**ROOK:** ¡Ya sé lo que estás haciendo! ¡Yo hice esto siete veces!
+
+**REMACHE:** ¿Y?
+
+**ROOK:** Y a la sexta empecé a mirar abajo primero.
+
+**REMACHE:** …¿Y las cinco anteriores?
+
+**ROOK:** …
+
+**REMACHE:** Eso pensé.
+
+### C9-remache-end · Hay que mirar abajo
+
+*Remache se queda sin remaches. Se quita la máscara. Corre una cortina: hay seis personas, con sopa, mirándolo.*
+
+**REMACHE:** …Ese es Tadeo. Le presté mi termo.
+
+**ROOK:** No tiene que caerse. Tiene que no salir.
+
+**REMACHE:** Son cuatro cascos. Y el quinto, que se bota al amanecer. Yo solo no lo paro.
+
+**ROOK:** Saca a tu gente. A todos. Diles que es la hora de la sopa.
+
+**REMACHE:** ¿Y ustedes?
+
+**ROOK:** Quiero saber a quién se los vendieron.
+
+*Remache se desata un arnés de cuero y resortes, con las puntas gastadas.*
+
+**REMACHE:** Con esto empujamos barcos. Una vez que arrancas no te para una pared. Y si no quieres parar, tampoco el agua.
+
+### Parte 2 · Ocho de ocho
+
+*Nadie hizo un barco de guerra. Todos hicieron un pedazo.*
+
+### C9-ask · Una sala sin ventanas
+
+*Una mesa, dos sillas, una lámpara. De un lado, Inés. Del otro, la máscara con más rayas de todas. No levanta la voz.*
+
+**AUDITOR:** Nombre.
+
+**INÉS:** Inés.
+
+**AUDITOR:** Ese se lo pusimos nosotros.
+
+**INÉS:** Entonces es mío. Me lo regalaron.
+
+**AUDITOR:** ¿Cuántas personas hay en el refugio de Cogsend?
+
+**INÉS:** No las conté.
+
+**AUDITOR:** Usted cuenta todo.
+
+**INÉS:** Contaba. Ahora pregunto cómo se llaman.
+
+*El Auditor escribe algo. Escribe más de lo que ella dijo.*
+
+**AUDITOR:** Bien. Deme un nombre.
+
+**INÉS:** Delia Ruano.
+
+**AUDITOR:** ¿Quién es?
+
+**INÉS:** Casillero uno. Pozo Negro. Ustedes escribieron «sin novedad».
+
+**AUDITOR:** No le pregunté por los que ya están.
+
+**INÉS:** No. Nunca preguntan por esos.
+
+*El Auditor deja la pluma. Le hace una seña a alguien. Desde afuera cierran la puerta.*
+
+**AUDITOR:** Tenemos toda la noche.
+
+**INÉS:** Son treinta y uno. Me alcanza.
+
+### C9-rec-1 · La única ciudad seria
+
+*Un camarote de comandante, sin estrenar. En la pared, una bandera con una espiga. El grabador arranca solo.*
+
+**HARROW:** Bienvenido a su barco, comandante. Le habla el Almirante Harrow.
+
+**HARROW:** Elegí a Espiga porque es la única ciudad lo bastante seria para tener este cañón y no usarlo.
+
+**HARROW:** Nadie más lo tiene. Por eso habrá paz.
+
+**ROOK:** Hay tres barcos más.
+
+**ECO:** La grabación no los menciona.
+
+### C9-rec-2 · La única ciudad seria
+
+*El mismo camarote. La misma cama. La bandera tiene una veleta.*
+
+**HARROW:** Elegí a Veleta porque es la única ciudad lo bastante seria para tener este cañón y no usarlo.
+
+**ECO:** Coincidencia con la anterior: noventa y nueve por ciento. Cambió una palabra.
+
+**MIRI:** Hasta respira en el mismo lugar.
+
+### C9-rec-3 · La única ciudad seria
+
+*El mismo camarote. Un vidrio de colores bordado en la tela. Rook dice la frase antes que el grabador.*
+
+**ROOK:** «Elegí a…»
+
+**HARROW:** Elegí a Alto Vitral porque es la única ciudad lo bastante seria para tener este cañón y no usarlo.
+
+**MIRI:** Alto Vitral compraba la luz de Kade. Espiga vive del agua de Corwen. Todos los que compraron le tienen miedo a otro de esta lista.
+
+### C9-rec-4 · La única ciudad seria
+
+*El mismo camarote. Rook ya tiene la mano en el grabador. En la pared, una bandera azul, con tres olas blancas.*
+
+**HARROW:** Elegí a Puerto Salvia porque es la única ciudad lo bastante seria…
+
+*Miri apaga el grabador.*
+
+**MIRI:** Celia no sabe esto.
+
+**ROOK:** Alguien de Salvia sí.
+
+**MIRI:** Les devolvimos el agua.
+
+**ROOK:** Y ahora tienen algo que les pueden quitar.
+
+### C9-buyers · Cuatro llaves
+
+*Un pasillo de cubierta. Cuatro personas llegan por cuatro lados, cada una con una llave en la mano. Rook queda en el medio.*
+
+**DELEGADO DE ESPIGA:** Disculpe, este es el barco de Espiga.
+
+**DELEGADO DE VELETA:** Es de Veleta.
+
+**DELEGADA DE ALTO VITRAL:** Tiene que haber un error. *(tose)* Yo lo pagué completo.
+
+**DELEGADO DE SALVIA:** …Yo también.
+
+*Se miran. Cada uno cuenta tres ladrones y una persona con una llave inglesa.*
+
+**ROOK:** Son cuatro barcos. Les vendió uno a cada quien.
+
+**DELEGADO DE VELETA:** ¡Mentira! ¡El Almirante me dio su palabra!
+
+**DELEGADO DE ESPIGA:** ¡A mí me la dio primero!
+
+**DELEGADA DE ALTO VITRAL:** ¿Y esa persona quién es?
+
+**DELEGADO DE SALVIA:** Alguien que ya nos vio la cara.
+
+### C9-buyers-quarrel · ¡Oiga!
+
+**DELEGADO DE VELETA:** ¡Oiga! ¡Me dio!
+
+**DELEGADO DE ESPIGA:** ¡Fue sin querer!
+
+**DELEGADO DE VELETA:** ¡Eso dicen en su ciudad siempre!
+
+### C9-buyers-end · El miedo
+
+*Los cuatro sin aire, con las armas bajas. Ninguno le ganó a nadie. Las cuatro llaves están mezcladas y son iguales.*
+
+**DELEGADO DE SALVIA:** Teníamos miedo. ¿Sabe lo que es vivir al lado de una ciudad con luz cuando uno no tiene?
+
+**DELEGADA DE ALTO VITRAL:** ¿Y sabe lo que es ser la que tiene? *(tose)* Todos miran la ventana.
+
+**DELEGADO DE ESPIGA:** Nosotros tenemos grano. No dormimos desde que se supo.
+
+**DELEGADO DE VELETA:** Yo solo quería no ser el único sin uno.
+
+**ROOK:** No hay ninguno sin uno.
+
+*Silencio. Uno por uno, entienden lo mismo al mismo tiempo.*
+
+**DELEGADO DE ESPIGA:** Tengo que avisar en Espiga.
+
+**DELEGADO DE VELETA:** Y yo en Veleta. Antes que él.
+
+*Se levantan y corren, cada uno para su lado, sin mirarse.*
+
+### C9-buyers-fear · La verdad
+
+**MIRI:** Les dijimos la verdad.
+
+**ROOK:** Sí.
+
+**MIRI:** Entonces, ¿por qué siento que empeoramos todo?
+
+### C9-ramp · La banda
+
+*Amanece. Del otro lado del casco se oye una banda. Todo un pueblo canta una canción sobre el agua.*
+
+**MIRI:** Ya empezó.
+
+**ROOK:** ¿Se puede parar una vez que baja?
+
+**ECO:** Desde afuera, no. Desde adentro hay cuatro válvulas de fondo. Una vez abiertas, se queda donde esté.
+
+**MIRI:** Yo voy por las válvulas. Tú, arriba.
+
+**ROOK:** ¿Sabes nadar?
+
+**MIRI:** Estaba aprendiendo.
+
+### C9-harrow · Equilibrio
+
+*La cubierta de la Capitana, al sol. Una morsa con dos filas de medallas mira la tribuna y saluda con la mano.*
+
+**HARROW:** ¿Los oye? Once años que nadie cantaba en esta costa.
+
+**ROOK:** Creen que va a buscar agua.
+
+**HARROW:** Va a traer algo mejor. Yo tenía un hermano. Se murió en un pozo, en una pelea de once personas. Por un balde.
+
+**HARROW:** ¿Sabe quién ganó? El que tenía el palo más largo. Entonces lo entendí.
+
+**HARROW:** Si todos tienen el mismo palo, nadie pega. Se llama equilibrio.
+
+**ROOK:** ¿Y ellos saben que los otros tres también tienen uno?
+
+**HARROW:** …Me pidieron discreción.
+
+**ROOK:** Entonces no es equilibrio. Son cuatro secretos.
+
+*Harrow deja de saludar. Golpea la cubierta dos veces con el bastón. Las torretas giran.*
+
+**HARROW:** ¡Suelten los puntales! ¡Se bota ahora!
+
+### C9-harrow-fire · ¡Ahí no!
+
+**HARROW:** ¡Ahí no! ¡Ahí estoy yo!
+
+### C9-harrow-two · Botadura
+
+*Los puntales caen uno por uno. La Capitana empieza a bajar. En la tribuna gritan de alegría.*
+
+**HARROW:** ¿Oye eso? ¡Ya no la para nadie!
+
+**ROOK:** ¡Eso lo oí siete veces!
+
+**ECO:** Pendiente: en aumento. Le sugiero correr hacia arriba.
+
+### C9-harrow-three · A flote
+
+*Un golpe de agua. Silencio. La Capitana flota, y se balancea como si lo estuviera probando. Harrow llega al cañón mayor y apoya la frente en el metal.*
+
+**HARROW:** Es hermosa. ¿No le parece? No le hizo mal a nadie.
+
+**ROOK:** Está apuntando a la tribuna.
+
+*Harrow mira. El barco giró al caer. Le tiembla la mano sobre la palanca.*
+
+**HARROW:** No… no se dispara. Es para que no se dispare.
+
+**ROOK:** Entonces suéltala.
+
+**HARROW:** ¡No sé cómo se suelta!
+
+### C9-harrow-end · Una raya de tiza
+
+*Harrow queda sentado contra el timón, con la gorra en la mano. Desde la tribuna todavía cantan. Cada vez menos.*
+
+**HARROW:** Yo se lo iba a decir. A los cuatro. El mismo día, para que fuera justo.
+
+**ROOK:** ¿Por qué no lo hizo?
+
+**HARROW:** Venía en el pedido. «No informar a las partes.» Yo pensé que era por delicadeza.
+
+**ROOK:** ¿Quién se lo pidió?
+
+**HARROW:** Vino por escrito. Sin nombre. Con una raya de tiza.
+
+*Lo dice, y se escucha decirlo. Mira las cuatro proas en el dique. Mira la tribuna.*
+
+**HARROW:** …No querían que hubiera paz. Querían que un día se enteraran.
+
+**HARROW:** Once años. Le puse el nombre de mi hermano al cañón.
+
+### C9-harrow-medal · Mi barco
+
+*Se quita una medalla. La mira por los dos lados. La deja en la cubierta.*
+
+**HARROW:** Su amiga está abajo, con las válvulas. Se traba la tercera. Hay que pegarle del lado izquierdo.
+
+**ROOK:** ¿Y usted?
+
+**HARROW:** Yo le pego. Es mi barco.
+
+*Antes de bajar, arranca una pieza del cañón mayor, del largo de un brazo, y se la da a Rook.*
+
+**HARROW:** Es lo que lo hace disparar. Sin esto es un tubo. Usted sabrá qué hacer con un tubo.
+
+### C9-15 · El día después
+
+*La Grada, sin botadura. La proa de la Capitana asoma en la boca del puerto. Los otros cuatro cascos no pueden salir. Nadie grita. Una tribuna llena de gente que mira el agua.*
+
+**YARA:** ¿Y ahora cuántos días faltan?
+
+*Nadie le contesta. Remache se sienta en el escalón de al lado. Brakk se queda de pie.*
+
+**BRAKK:** Los tuve doscientas noches remachando eso. Les dije que era para agua.
+
+**ROOK:** No sabías.
+
+**BRAKK:** Pregunté una sola vez. Me contestaron bien y no pregunté más.
+
+**BRAKK:** ¿Y mañana qué comen?
+
+*Es la misma pregunta de Crisol. Esta vez Rook no se queda en silencio.*
+
+**ROOK:** No sé. ¿Qué saben hacer?
+
+**REMACHE:** Soldar.
+
+**OBRERO:** Mover cosas pesadas de un lado a otro.
+
+**MARGA:** Un casco para arriba es un aljibe. Para abajo, es un techo. Se los digo porque lo veo de los dos lados.
+
+*Todos miran los cuatro cascos. Alguien inclina la cabeza para verlos al revés.*
+
+**BRAKK:** Esa no es la respuesta.
+
+**ROOK:** No.
+
+**BRAKK:** Pero es la primera vez que preguntas tú.
+
+### C9-16 · Ocho de ocho
+
+*La Linterna, unos días después. Ocho alfileres tachados en el mapa de Miri. Pip trajo pescado. Nela vino porque hoy no es martes. Alguien colgó las guirnaldas que sobraron.*
+
+**PIP:** ¡Ocho de ocho! ¡Me lo hice escribir en la mano!
+
+**NELA:** Yo se lo escribí. Le tiembla el pulso cuando está contento.
+
+**CELIA:** Yo vine a pedir disculpas. En nombre de la mitad de mi ciudad, porque la otra mitad todavía está discutiendo.
+
+**MIRI:** ¿Encontraron quién lo compró?
+
+**CELIA:** Volvió solo. Con una llave en la mano y sin poder mirar a nadie. Lo senté en la plaza y le hicimos preguntas hasta que se hizo de noche.
+
+**ROOK:** ¿Y qué dijo?
+
+**CELIA:** Que tenía miedo. Y media plaza dijo «yo también».
+
+*Barnaby reparte la sopa. Se sienta con cuidado, como quien no está seguro de que la silla sea para él.*
+
+**BARNABY:** Hace mucho que no se festejaba nada aquí abajo.
+
+**ROOK:** Inés dijo que era para después. Para cuando estuviéramos festejando.
+
+**MIRI:** Lo sé. Puse a dos en la puerta y a Eco en la radio.
+
+**MIRI:** Una noche, Rook. Déjales una noche.
+
+### C9-17 · Hay una
+
+*Lía está pegada al telescopio. No se movió en una hora. Sin el humo de ocho chimeneas, el cielo tiene otro color.*
+
+**LÍA:** …
+
+**LÍA:** Hay una.
+
+**BARNABY:** ¿Una qué?
+
+**LÍA:** ¡Una! ¡Existe! ¡Yo lo dije!
+
+### C9-17-star · Está
+
+*Todos corren. Se amontonan contra el vidrio. Es pequeña y blanca y no hace nada. Nadie puede dejar de mirarla.*
+
+**PIP:** ¿Y qué hace?
+
+**LÍA:** Está.
+
+*Barnaby se quita el sombrero.*
+
+**BARNABY:** A esa la conozco. La última vez que la vi, yo tenía la edad de Lía.
+
+**BARNABY:** Pensé que se había cansado de esperar.
+
+**ECO:** Tita Bruma me pidió que le avisara si aparecía otra. Dice que en Candil hay varias, pero que esta no la conocía.
+
+### C9-18 · La hoja
+
+*Más tarde. Los demás duermen donde los agarró el sueño. Miri está junto a la ventana. Saca del bolsillo un papel doblado en cuatro. Nadie se lo pidió.*
+
+**MIRI:** La hoja que faltaba del libro de Kade.
+
+*Rook la mira. No la agarra.*
+
+**MIRI:** Es mi firma. Tenía diecinueve años. Me la pusieron en la mesa con otras treinta.
+
+**MIRI:** «Autoriza el desvío del cuarenta por ciento.» Lo dice en la primera línea. Ni siquiera estaba escondido.
+
+**MIRI:** No la leí. Igual que mi padre.
+
+**ROOK:** Lo sospechaba desde la oficina de Kade.
+
+**MIRI:** ¿Y no me dijiste nada?
+
+**ROOK:** Quería que me lo contaras tú.
+
+> *«Ahora sí lees.»* — vínculo +5
+>
+> **MIRI:** Ahora no puedo dejar de leer.
+
+> *«¿Por qué tardaste tanto?»* — vínculo +2
+>
+> **MIRI:** Porque me gustaba cómo me mirabas.
+
+### C9-18-pinned · A la vista de todos
+
+*Miri desdobla la hoja y la clava en el tablero, a la vista de todos, al lado del mapa.*
+
+**MIRI:** Mañana se los digo a los demás.
+
+**ROOK:** Mañana.
+
+**ECO:** Perdón. Recibo una señal muy débil. Viene de abajo del mar.
+
+**ROOK:** ¿Qué dice?
+
+**ECO:** Nada todavía. Solo está ahí. Como la de Lía.
+
+### C9-19 · Del otro lado de la puerta
+
+*Un pasillo. El Contador espera sentado, con una bandeja que nadie tocó. La luz de abajo de la puerta parpadea. Se oye una voz, muy baja.*
+
+**INÉS:** …Nicanor Vega. Benita Soler. Hilario…
+
+*Un silencio largo. El Contador mira la bandeja.*
+
+**INÉS:** …Hilario Cruz.
+
+### C9-19-out · Tres veces
+
+*La puerta se abre. Sale el Auditor. Se está cambiando los guantes.*
+
+**CONTADOR:** ¿Dijo dónde queda el refugio?
+
+**AUDITOR:** Dijo treinta y un nombres. Tres veces.
+
+**CONTADOR:** ¿Y?
+
+**AUDITOR:** Y a la cuarta me di cuenta de que los estaba esperando.
+
+*El Contador deja la bandeja en el suelo. Se queda mirando la puerta más de lo que hace falta.*
+
+### C9-pin · Cuatro cartas
+
+*El despacho del Senescal. Los últimos alfileres salen del mapa. Sobre la mesa hay cuatro cartas, con cuatro sellos distintos.*
+
+**CONTADOR:** Las cuatro ciudades preguntan lo mismo, Senescal. Por los barcos de las otras tres.
+
+**VARRO:** Once años buscando cómo contárselo.
+
+*Varro pone las cuatro cartas en fila. Las empareja con un dedo.*
+
+**VARRO:** Y lo hicieron gratis. De corazón.
+
+**CONTADOR:** ¿Doy la orden?
+
+**VARRO:** Esperaron once años. Que terminen de festejar.
+
+*Abre una caja de tiza nueva.*
+
+**VARRO:** Traigan a las dos personas. Con cuidado. Les debemos todo.
+
+Voces de la Grada
+
+*Conversaciones y misiones secundarias del capítulo.*
+
+### C9-worker-1 · Donde iban las piezas
+
+*El Obrero de Cogsend, con casco nuevo, apoyado en una baranda.*
+
+**OBRERO:** Me pasé seis años viendo salir piezas de barco. Le pregunté a todo el mundo adónde iban. Nadie sabía y a nadie le parecía raro.
+
+**OBRERO:** Ahora sé adónde iban. Y se siente bien. ¿A ti también te pasa, cuando por fin sabes algo?
+
+**ROOK:** …No siempre.
+
+### C9-worker-2 · Mañana
+
+**OBRERO:** Mañana, cuando baje, voy a gritar. Yo nunca grito. Estuve practicando.
+
+### C9-worker-3 · Hora de la sopa
+
+**OBRERO:** Remache sacó a todos de las Naves. Dijo que era la hora de la sopa. A las cuatro de la mañana.
+
+**OBRERO:** ¿Qué está pasando, Rook?
+
+**ROOK:** Quédate de este lado de la baranda.
+
+### C9-worker-4 · Una sola respuesta
+
+**OBRERO:** No grité. Al final no grité.
+
+**OBRERO:** Llevo todo el día moviendo chapas de un barco para hacer un techo. Pesan lo mismo que cuando eran barco. Pero uno las lleva distinto.
+
+### C9-brakk-1 · Contarles a mis hijas
+
+**BRAKK:** Les escribí anoche. Dos páginas. Nunca había pasado de «estoy bien, manden calcetines».
+
+**BRAKK:** Te sigo esperando la respuesta, ¿eh? Pero hoy no. Hoy es un buen día.
+
+### C9-brakk-2 · Doscientos remaches
+
+**BRAKK:** Remache vino a despertarme. Me mostró algo debajo de una lona.
+
+**BRAKK:** No digas nada. Todavía no. Ve a hacer lo que tengas que hacer.
+
+### C9-crowd-1 · Un vaso para cada quien
+
+*Una vecina lustra un vaso. Tiene cuarenta en fila.*
+
+**VECINA:** Cuarenta vasos. Cuando vuelva el barco con agua, brindamos. Con agua.
+
+**VECINA:** Yo sé que suena tonto. Pero nunca brindamos con nada.
+
+### C9-crowd-2 · El mejor asiento
+
+**VIAJERA:** Este es mi asiento. Llegué hace tres semanas para que fuera mi asiento.
+
+**VIAJERA:** Caminé el mundo entero buscando un lugar donde estuvieran esperando algo bueno.
+
+### C9-crowd-3 · Cuarenta vasos
+
+**VECINA:** Los guardé. No los rompí ni nada. Los guardé.
+
+**VECINA:** Si el casco de la izquierda va a ser un aljibe, los vuelvo a sacar.
+
+### C9-crowd-4 · Me quedo sentada
+
+**VIAJERA:** Todos preguntan qué hago todavía sentada aquí.
+
+**VIAJERA:** Sigue siendo un buen asiento. Se ve el mar.
+
+### C9-remache-after · Techos
+
+**REMACHE:** Me pidieron un techo. Pregunté para qué. Me dijeron «para que no llueva adentro».
+
+**REMACHE:** Pregunté dos veces más, por las dudas.
+
+### C9-cook-1 · Hay para todos
+
+**VECINA:** ¿Doscientos? Ya son doscientos cuarenta. Pongo más agua y nadie se da cuenta.
+
+### C9-cook-2 · Un plato de más
+
+**VECINA:** Tu amiga dejó el plato lleno. No lo tiré. Una no sabe.
+
+### C9-cook-3 · La olla
+
+**VECINA:** Hoy vinieron todos y no habló nadie. Igual comieron. Eso ya es algo.
+
+### C9-count · Falta uno
+
+**ROOK:** Decía «once». Alguien lo tachó y dibujó un sol.
+
+### C9-count-after · En blanco
+
+**ROOK:** Lo borraron. Quedó la sombra del sol.
+
+### C9-fish · Pescado de mar
+
+**ECO:** Pescado de mar. Es igual al de río, pero salado. No tengo más datos: nunca había visto uno.
+
+### C9-plate · Un plato servido
+
+**ROOK:** Alguien se sirvió sopa y no la toca.
+
+### C9-plate-after · Un plato frío
+
+**ROOK:** Está frío. Nadie se anima a levantarlo.
+
+### C9-tarp · Debajo de la lona
+
+**ROOK:** Le hicieron la lona a medida.
+
+### C9-dropsign · Una gota
+
+**ROOK:** Un cartel con una gota. «Aljibe».
+
+**ECO:** Nivel de agua en el aljibe: ninguno. Nivel de remaches: alto.
+
+### C9-curtain · Una sombra
+
+**ROOK:** Hay alguien soldando detrás. No me oye.
+
+### C9-bunks · Talla seis
+
+**ROOK:** Las literas miden lo que mide alguien de seis años.
+
+### C9-vests · Chalecos
+
+**ECO:** Chalecos salvavidas. Trescientos. Sin usar.
+
+### C9-flags · Tres banderas
+
+**ROOK:** Una espiga, una veleta y un vidrio de colores. ¿Y la cuarta?
+
+**MARGA:** La cuarta se la llevaron ayer. Azul, con olas. Me quedó bonita.
+
+### C9-tub · Un barco de juguete
+
+**ROOK:** Un barco de prueba. Flota mejor que el que lo prueba.
+
+### C9-photo · Dos hermanos
+
+**ROOK:** Dos hermanos y un pozo. El más pequeño tiene un balde.
+
+**ECO:** Es el único cuadro del barco que no es de él.
+
+### C9-order · El pedido
+
+**ROOK:** «Cuatro unidades idénticas. Entrega simultánea. No informar a las partes.»
+
+**ROOK:** Abajo no hay firma. Hay una raya de tiza.
+
+### C9-marga-1 · Lo que se ve de arriba
+
+*El taller de Marga. Una jirafa cose con la cabeza afuera de la claraboya.*
+
+**MARGA:** Yo coso banderas para un barco. Me encargaron cuatro. Desde aquí arriba se ven cuatro barcos.
+
+**ROOK:** ¿Y le parece raro?
+
+**MARGA:** Me parece que las telas son de distinto color.
+
+**MARGA:** Nadie me pregunta qué se ve. Ven a alguien alto y le piden que cambie una lámpara.
+
+**ROOK:** ¿Qué más se ve?
+
+**MARGA:** Marinos. Van en grupos de tres, detrás de un capitán, mirándole la espalda. Dan vueltas todo el día. Si alguien les quitara al capitán, encontrarían la salida.
+
+**MARGA:** Son ocho capitanes. Los conté desde aquí.
+
+### C9-marga-2 · De espaldas
+
+**MARGA:** Hay un marino que hace dos horas camina contra una pared. Su capitán no le dijo que doblara.
+
+### C9-marga-3 · Veinticuatro casas
+
+*Con ocho capitanes menos. En la escalera del taller hay una fila de gorras blancas.*
+
+**MARGA:** Vinieron a preguntarme dónde quedaba su casa. Veinticuatro. Se las señalé con el dedo.
+
+**ROOK:** ¿Desde aquí se ven?
+
+**MARGA:** Todo se ve desde aquí. Hacía falta que alguien preguntara.
+
+### C9-marga-4 · Un hilo
+
+**MARGA:** Me dejaron las gorras. Con veinticuatro gorras se hace una cortina, o una vela pequeña.
+
+### C9-marga-5 · De los dos lados
+
+**MARGA:** Ahora vienen a preguntarme cosas todo el tiempo. Subí el precio: una pregunta, una mandarina.
+
+### C9-nilo-1 · El que prueba los cascos
+
+*El tanque de pruebas. Un hipopótamo con chaleco salvavidas, a tres metros del agua.*
+
+**NILO:** Yo pruebo los cascos. Por si hacen agua.
+
+**ROOK:** ¿Y cómo los prueba?
+
+**NILO:** Los miro muy de cerca.
+
+**ROOK:** ¿Sin meterse?
+
+**NILO:** No es necesario. Es… una cuestión de método.
+
+**ROOK:** No sabe nadar.
+
+**NILO:** ¡Baje la voz! ¡Soy un hipopótamo! ¿Sabe lo que me costó este puesto?
+
+**ROOK:** A una amiga le enseñaron hace poco. Dice que lo más difícil es no hacer nada.
+
+**NILO:** ¿No hacer nada? Eso me sale. Muéstreme cómo es. Yo miro desde aquí.
+
+### C9-nilo-2 · Desde aquí
+
+**NILO:** Métase y quédese sin hacer nada. Yo tomo nota.
+
+### C9-float · Nada
+
+*Rook flota sin moverse. Desde la orilla, Nilo se inclina un poco más de lo que pensaba.*
+
+**NILO:** …¿Y eso es todo? ¿No hay que pelear con el agua?
+
+**ROOK:** Se cansa sola.
+
+### C9-nilo-3 · Informe
+
+*Nilo se quita el chaleco. Lo dobla. Se mete un pie. Después el otro. Después ya no hay más pies.*
+
+**NILO:** …
+
+**NILO:** Floto.
+
+**ROOK:** Flota muy bien.
+
+**NILO:** Claro que floto bien, soy enorme. ¡Nadie me lo había dicho! ¡Pensé que era al revés!
+
+**NILO:** Voy a rehacer todos los informes. Once años de «se ve bien de lejos».
+
+### C9-nilo-4 · Hora del baño
+
+**NILO:** Hoy no salí en todo el día. Tengo los dedos como pasas. Es el mejor día de mi carrera.
+
+### C9-nilo-5 · El primero en bajar
+
+**NILO:** Bajé hasta la Capitana. Está entera. La gente de abajo ya se mudó: hay un pulpo en el timón.
+
+### C9-yara-1 · Una bandera para un barco
+
+*Yara, suricata, diez años. Tiene tiza en los dedos y ningún dibujo en la mano.*
+
+**YARA:** El barco no tiene bandera. Un barco sin bandera es un bote grande.
+
+**YARA:** Hicimos ocho dibujos para que eligieran uno. Los colgué yo. Y vino el viento.
+
+**ROOK:** ¿Para dónde se fueron?
+
+**YARA:** Para todos lados. Un poco para adentro del Dique, que no me dejan entrar. ¿A ti te dejan?
+
+**ROOK:** No. Pero entro igual.
+
+### C9-yara-2 · Ocho
+
+**YARA:** Son ocho. El mío tiene un pez. Si lo encuentras, no te rías, que las piernas me salieron cortas.
+
+### C9-yara-3 · Hay que elegir uno
+
+*Los ocho dibujos en el piso, sostenidos con piedras. Media docena de niños espera.*
+
+**YARA:** Los otros no se ponen de acuerdo. Dijeron que elija alguien que no sea de aquí.
+
+**YARA:** Quedaron tres. El pez con piernas. El barco que es un grifo. Y el de las manos.
+
+> *«El pez con piernas.»*
+>
+> **YARA:** ¡El mío! ¡Digo… el de una amiga! ¡Es el mejor!
+
+> *«El barco que es un grifo.»*
+>
+> **YARA:** Ese es de Milo. Dice que así se entiende para qué es.
+
+> *«El de las manos.»*
+>
+> **YARA:** Ese lo hicimos entre todos. Había una mano por persona, y no alcanzó la hoja.
+
+**YARA:** Marga la cose hoy. Ella sí nos hace caso.
+
+### C9-yara-4 · Izada
+
+**YARA:** Mira. Es la única bandera de aquí que no es de nadie.
+
+### C9-yara-5 · Los días que pasaron
+
+**YARA:** Ya no cuento los días que faltan. Ahora cuento los que pasaron. Es más fácil, porque siempre hay uno más.
+
+### C9-drawing · Un dibujo
+
+*Un papel húmedo, pegado contra la chapa.*
+
+**ROOK:** Un dibujo. Lo firmaron con una mano.
+
+### C9-bottle-1 · Botella 1
+
+*Una botella vieja, cerrada con cera. Adentro hay una carta con letra redonda.*
+
+**ROOK:** «A quien esté del otro lado: ¿tu barco también es azul? Somos trescientos y hay una sola pelota. Teo.»
+
+### C9-bottle-2 · Botella 2
+
+**ROOK:** «Teo: el mío es gris. Nosotros también somos trescientos. Te cambio una hora de pelota por una de ventana. Alma.»
+
+### C9-bottle-3 · Botella 3
+
+**ROOK:** «Alma: dicen que vamos al mismo lugar y que entramos todos. ¿Nos vemos ahí? Voy a tener una gorra roja. Teo.»
+
+### C9-bottle-4 · Botella 4
+
+**ROOK:** «Teo: el martes nos pusieron unos tubos grandes arriba. Los grandes dicen que es por si acaso. ¿Por si acaso qué? Alma.»
+
+### C9-bottle-5 · Botella 5
+
+**ROOK:** «Alma: a nosotros también. Mi papá dice que ustedes los pusieron primero. Le dije que tú no. Teo.»
+
+### C9-bottle-6 · Botella 6
+
+**ROOK:** «Teo: hoy no hay ventana, hay que quedarse en las literas. Si mañana hay, te busco. Fíjate en la gorra roja. No, esa es la tuya. Perdón. Alma.»
+
+### C9-bottles-end · Las seis
+
+*Las seis cartas, en orden, sobre una tabla.*
+
+**ROOK:** ¿Se encontraron?
+
+**ECO:** La última carta es del miércoles.
+
+**ROOK:** Eso no es lo que te pregunté.
+
+**ECO:** No tengo ese dato.
+
+**ROOK:** Se encontraron.
+
+**ECO:** …Lo anoto así.
+
+### C9-stroke · Una raya de tiza
+
+**ROOK:** Una raya de tiza. Alguien estuvo contando aquí.
+
+### C9-barnaby-1 · Una curiosidad
+
+*Barnaby acomoda tazas que ya estaban acomodadas.*
+
+**BARNABY:** Rook. Si en ese astillero ves rayas de tiza en la pared, no las borres. Cópiamelas.
+
+**ROOK:** ¿Para qué?
+
+**BARNABY:** Para nada. Una curiosidad.
+
+### C9-barnaby-2 · Sin prisa
+
+**BARNABY:** Sin prisa. Digo, si te las cruzas.
+
+### C9-barnaby-3 · La caja nueva
+
+*Tres rayas copiadas en un papel. Barnaby las mira. Pide una silla.*
+
+**BARNABY:** Las tres son de la misma mano. Empieza arriba y afloja al final.
+
+**BARNABY:** Y la tiza es nueva. De la que viene en caja, con aserrín. Se parte en diagonal.
+
+**ROOK:** ¿Cómo sabes eso?
+
+**BARNABY:** …Uno ve muchas cosas, a mi edad.
+
+*Se queda mirando el papel. Pasa un rato largo. Nadie le dice nada.*
+
+**BARNABY:** ¿Me lo puedo quedar?
+
+### C9-barnaby-4 · Doblado en cuatro
+
+*El papel ya no está sobre la mesa. Barnaby tiene la mano en el bolsillo.*
+
+**BARNABY:** ¿Qué papel?
+
+### C9-marine-1 · Sin órdenes
+
+*En el cuarto casco no hay guardias. Hay uno solo, muy derecho, mirando la espalda de nadie.*
+
+**MARINO:** ¿Usted es mi capitán?
+
+**ROOK:** No.
+
+**MARINO:** Ah. Lo espero. Me dijo «quédese aquí» hace nueve días.
+
+**ROOK:** ¿Y si no vuelve?
+
+**MARINO:** …
+
+**MARINO:** ¿Eso se puede?
+
+### C9-marine-2 · Descanso
+
+**ROOK:** Descanse.
+
+**MARINO:** ¡Gracias, mi capitán!
+
+### C9-cannon-1 · Cuatro cañones
+
+*Brakk, frente a cuatro cañones acostados en la arena.*
+
+**BRAKK:** Cuatro. Mis doscientos los pueden fundir en una semana. Lo que no sé es en qué.
+
+**ROOK:** ¿Y me lo preguntas a mí?
+
+**BRAKK:** Tú has estado en todas partes. Rompiste algo en cada uno. Sabrás qué le falta a cada lugar.
+
+### C9-cannon-2 · El primero
+
+**BRAKK:** El primero. Es el más sonoro: le pegas y se queda cantando.
+
+> *«La campana de Vera no tiene badajo.»*
+>
+> **BRAKK:** Un badajo de cuatrocientos kilos. La van a oír hasta los topos.
+
+> *«Ramona cocina para media ciudad en una sola olla.»*
+>
+> **BRAKK:** Una olla donde entro yo. Me gusta. No para entrar yo.
+
+### C9-cannon-3 · El segundo
+
+**BRAKK:** El segundo. Largo y derecho. Al que lo pulió le tiembla la barbilla.
+
+> *«Mediodía está en una loma y ahora tiene tormentas de verdad.»*
+>
+> **BRAKK:** Un pararrayos. El primer cañón que apunta para arriba por gusto.
+
+> *«En el hospital de Mediodía tienen frío de madrugada.»*
+>
+> **BRAKK:** Una estufa para la sala. Que Nela palee una sola caldera.
+
+### C9-cannon-4 · El tercero
+
+**BRAKK:** El tercero. Es hueco de punta a punta, como corresponde.
+
+> *«En el Parador sacan el agua con balde.»*
+>
+> **BRAKK:** Una bomba. Hermano, qué bien nos hubiera venido una bomba.
+
+> *«La escuela del Claro usa una fogata.»*
+>
+> **BRAKK:** Un tubo de chimenea. Los niños de Tilo con los pies calientes.
+
+### C9-cannon-5 · El cuarto
+
+**BRAKK:** Queda el último. Ese es el que remaché yo.
+
+> *«En Cogsend los niños juegan entre chatarra.»*
+>
+> **BRAKK:** Unos columpios. …Se los voy a contar a mis hijas.
+
+> *«El muelle de Candil no tiene baranda y ahí no se ve nada.»*
+>
+> **BRAKK:** Una baranda. Nadie agradece una baranda, y todos la agarran.
+
+**BRAKK:** Los cargamos hoy. Cuando pases por ahí, míralos. Yo voy a querer saber cómo quedaron.
+
+### C9-cannon-wait · Cómo quedaron
+
+**BRAKK:** ¿Ya los viste? Los cuatro. Quiero saber si sirven.
+
+### C9-cannon-end · El mismo metal
+
+**ROOK:** Los vi. Los cuatro.
+
+**BRAKK:** ¿Y?
+
+**ROOK:** Los usan.
+
+**BRAKK:** …
+
+**BRAKK:** Es el mismo metal, ¿sabes? No le cambiamos nada.
+
+**BRAKK:** Sigue sin ser la respuesta.
+
+**ROOK:** No.
+
+**BRAKK:** Pero ya es la tercera media.
+
+### C9-keep-bell · Hasta los topos
+
+**VERA:** *(la campana suena una vez; el suelo vibra)* Setecientas personas miraron para arriba al mismo tiempo. Yo también.
+
+### C9-keep-pot · Olla grande
+
+**RAMONA:** ¡Mira esta belleza! Tuve que agrandar la cuchara. Y después la puerta.
+
+### C9-keep-rod · Una sola vez
+
+**DOMINGA:** Anoche cayó un rayo ahí. Uno. Nadie se despertó.
+
+### C9-keep-stove · La sala
+
+**DRA. SALAS:** Cuarenta y una camas y ninguna cobija de más. Es la primera vez que sobra algo.
+
+### C9-keep-pump · Agua sin balde
+
+**BRUNO:** Bombeas tres veces y sale. Tres. Bombeé cincuenta, de puro gusto.
+
+### C9-keep-flue · Pies calientes
+
+**TILO:** Los niños aprendieron a leer un cuento entero. Antes llegábamos hasta donde se apagaba el fuego.
+
+### C9-keep-swing · Más alto
+
+**VECINA:** Hay fila. La puse yo, a la fila. Tengo sesenta y cuatro años y me toca después de ese niño.
+
+### C9-keep-rail · De noche
+
+**CÁNDIDA:** La gente la agarra sin mirarla. Eso es lo mejor que se puede decir de una baranda.
+
+### C9-lia-1 · Sigue ahí
+
+*Lía, en el telescopio. Con una silla, esta vez.*
+
+**LÍA:** Sigue ahí. Vengo todas las noches a ver si se movió.
+
+**ROOK:** ¿Y se mueve?
+
+**LÍA:** Un poquito. Como si tuviera algo que hacer.
+
+### C9-lia-2 · Nombre
+
+**LÍA:** No le puse nombre. Por si ya tiene.
+
+### C9-miri-1 · Por escrito
+
+*Al lado del mapa, clavada con cuatro chinches, la hoja del libro de Kade.*
+
+**MIRI:** Cinco personas ya me preguntaron por la hoja. Se las leí a las cinco. En voz alta.
+
+**ROOK:** ¿Y?
+
+**MIRI:** La tercera me trajo un té.
+
+### C9-celia-1 · Turnos para discutir
+
+**CELIA:** Votamos qué hacer con el barco. Salió empatado. Votamos otra vez y salió más empatado.
+
+**CELIA:** Está hundido a medias en otro pueblo y nosotros todavía discutimos. Es agotador. Creo que así se hace.
+
+### C9-relic · Reliquias
+
+- *Silbato de juego:* Un silbato pequeño, con marcas de dientes de leche. En el borde dice: «Devolver a la hora de cenar».
+- *Gorra roja:* Una gorra roja, de talla muy pequeña. Está seca. Eco prefirió no catalogarla.
+- *Carta de navegación:* Un mapa de papel encerado. Dos rutas de colores distintos salen de dos puertos y terminan en el mismo punto. El punto está dibujado bajo el agua.
 
 ---
 
@@ -9544,13 +10831,25 @@ Voces de Mediodía
 
 **TASADOR:** Uno de agua. Uno de grano. Uno de aire.
 
-**TASADORA:** Y un cabo suelto.
+**AUDITOR:** Y un cabo suelto.
 
 *Pelea imposible de ganar. Rook cae de rodillas.*
 
 ### C10-02 · Varro
 
-*Un barco en alta mar. Rook lleva cadenas. Una figura enmascarada juega con una tiza.*
+*Un barco en alta mar. Rook lleva cadenas. Detrás de la pared, una voz muy baja dice nombres.*
+
+**VOZ:** …Benita Soler. Hilario…
+
+*La voz se detiene. No le sale el que sigue.*
+
+**ROOK:** Cruz.
+
+*Silencio.*
+
+**VOZ:** …Hilario Cruz.
+
+*La puerta se abre. Una figura enmascarada juega con una tiza.*
 
 **ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez… y lo haces tú, gratis.
 
@@ -9747,7 +11046,13 @@ Voces de Mediodía
 
 ### C11-08 · La Linterna en ruinas
 
-*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. En la pared, la marca de tiza.*
+*Mapas en el suelo. El brote de Rook sigue en pie, en su tarro. Barnaby sangra junto a la puerta. Inés le sostiene un trapo contra la herida, con dos dedos vendados. En la pared, la marca de tiza.*
+
+**INÉS:** Llegué tarde.
+
+**ROOK:** ¿Cómo saliste?
+
+**INÉS:** Le pregunté el nombre a un guardia. Nunca se lo habían preguntado.
 
 **BARNABY:** Cumbres Aurelia. Se la llevaron a su propia casa.
 
@@ -9781,6 +11086,8 @@ Voces de Mediodía
 **PIP:** Aquí hay más agua que en todo Cogsend.
 
 **NELA:** Diecinueve veces más. La medí.
+
+**INÉS:** *(a su lado, en voz baja)* La puerta de servicio es la tercera. Los libros están detrás de la segunda.
 
 **BRAKK:** *(se suma a la línea)* Mis doscientos están en la puerta. Aún me debes una respuesta.
 
