@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown';
-export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc' | 'sprint' | 'rail';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'afloat';
+export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'strand' | 'stand' | 'standafter' | 'dry' | 'weld' | 'hull' | 'hull2' | 'hull3' | 'hull4' | 'flag' | 'foreman' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool' | 'barnacle' | 'riveter' | 'captain' | 'marine' | 'plated' | 'claw';
 
 export interface PropDef {
   frame: string;
@@ -385,6 +385,48 @@ export interface CircuitDef extends LatchDef {
   nodes: readonly (readonly [x: number, y: number])[];
 }
 
+/**
+ * Pedazo de barco que mueve una grúa. Con cada palancazo pasa al lugar siguiente, y siempre se puede volver a mover.
+ * Quieto es suelo, pared o escudo; en movimiento solo sostiene desde arriba.
+ */
+export interface CraneDef {
+  id: string;
+  /** Tamaño en baldosas; el dibujo es `prop/container/ANCHOxALTO`. */
+  size: readonly [w: number, h: number];
+  /** Esquina superior izquierda en cada lugar. */
+  spots: readonly (readonly [x: number, y: number])[];
+  /** Fila del riel por el que corre el carro. */
+  rail: number;
+  /** Palancas: columna y fila del suelo. */
+  levers: readonly (readonly [x: number, y: number])[];
+  start?: number;
+  /** Placa de peso: con la carga en este lugar, la compuerta queda abierta. */
+  plate?: { spot: number; gate: readonly [column: number, floor: number] };
+}
+
+/** Contenedor colgado que se hamaca: columna y fila de donde cuelga, largo en baldosas, grados, ciclo, desfase de 0 a 1 y tamaño. */
+export interface SwingDef {
+  x: number;
+  y: number;
+  length: number;
+  degrees: number;
+  ms: number;
+  offset?: number;
+  size?: readonly [w: number, h: number];
+}
+
+/** Torreta naval: columna, fila donde se apoya y hacia dónde apunta. Un golpe la da vuelta. */
+export interface TurretDef {
+  x: number;
+  floor: number;
+  direction: 1 | -1;
+  ms?: number;
+  /** De 0 a 1. */
+  offset?: number;
+  /** Deja de disparar tras este suceso. */
+  until?: string;
+}
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -548,6 +590,17 @@ export interface RoomDef {
   circuits?: readonly CircuitDef[];
   /** Terminales que solo une la Cadena de arco. */
   bridges?: readonly CircuitDef[];
+  cranes?: readonly CraneDef[];
+  swings?: readonly SwingDef[];
+  turrets?: readonly TurretDef[];
+  /** Mamparos oxidados: los rompe una bala de torreta, la Carrera límite o el Riel. */
+  bulkheads?: readonly LatchDef[];
+  /** Puertas blindadas: solo las cruza el Riel temblor. */
+  blastdoors?: readonly LatchDef[];
+  /** Suelo podrido: cede al primer paso, salvo a quien corre a toda velocidad. Ancho múltiplo de 3. */
+  rotten?: readonly TileStrip[];
+  /** Marejada: fila hasta donde sube, ciclo, desfase y hacia dónde queda el mar. */
+  surge?: { high: number; ms: number; offset?: number; sea: 1 | -1 };
   plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;

@@ -42,6 +42,26 @@ const ELIA_CHORDS = `
   . . D4+F#4 . . D4+F#4 | . . B3+D4 . . B3+D4 | . . C#4+E4 . . C#4+E4 | . . D4+F#4 . . . |
   . . B3+D4 . . B3+D4 | . . B3+D4 . . B3+D4 | . . B3+E4 . . B3+E4 | . . C#4+E4 . . . `;
 
+/** La Grada: la única canción contenta con motivo. Después de la botadura es la misma, sin percusión y despacio. */
+const STAND_MELODY = `
+  D5 . B4 G4 . B4 | D5 . E5 D5 . . | C5 . A4 F#4 . A4 | B4 . . . . D5 | G5 . D5 B4 . D5 | E5 . C5 A4 . C5 | B4 . D5 C5 . A4 | G4 . . . . . |
+  E5 . E5 E5 . D5 | C5 . E5 G5 . . | D5 . D5 D5 . C5 | B4 . D5 G5 . . | C5 . E5 A5 . G5 | F#5 . D5 A4 . . | B4 . G4 A4 . F#4 | G4 . . . . .`;
+const STAND_BASS = `
+  G2 . D3 G2 . D3 | G2 . D3 G2 . D3 | D2 . A2 D2 . A2 | G2 . D3 G2 . D3 | G2 . D3 G2 . D3 | C3 . G2 A2 . E2 | D2 . A2 D2 . A2 | G2 . D3 G2 . . |
+  C3 . G2 C3 . G2 | C3 . G2 C3 . G2 | G2 . D3 G2 . D3 | G2 . D3 G2 . D3 | A2 . E3 A2 . E3 | D2 . A2 D2 . A2 | G2 . G2 D2 . D2 | G2 . . . . .`;
+
+/** Los Cuatro cascos: la misma pieza, con menos pistas cada vez. */
+const hullTheme = (count: number): Theme => ({
+  stepS: 0.2,
+  tracks: [
+    { wave: 'triangle' as const, gain: 0.17, length: 0.9, notes: seq(`
+      E5 . . C5 . . B4 . | A4 . . . . . . . | F5 . . D5 . . C5 . | B4 . . . . . . . | E5 . . C5 . . A4 . | G4 . . B4 . . D5 . | C5 . . . B4 . . . | A4 . . . . . . .`) },
+    { wave: 'sine' as const, gain: 0.2, length: 0.8, notes: seq(`
+      A2 . . . E3 . . . | F2 . . . C3 . . . | D2 . . . A2 . . . | E2 . . . B2 . . . | A2 . . . E3 . . . | G2 . . . D3 . . . | F2 . . . E2 . . . | A2 . . . E3 . . .`) },
+    { wave: 'square' as const, gain: 0.03, length: 0.12, notes: seq(times('A4 . E4 . C5 . E4 .', 8)) },
+  ].slice(0, count),
+});
+
 export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
   // Portada: casi nada, y de a poco un poco más.
   title: {
@@ -686,6 +706,75 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
       { wave: 'sine', gain: 0.18, length: 1.4, notes: seq(`
         F2 . . C3 . . | D2 . . A2 . . | A#1 . . F2 . . | C2 . . G2 . . |
         A1 . . E2 . . | D2 . . A2 . . | G2 . . C2 . . | F2 . . C2 . . `) },
+    ],
+  },
+  // Astillero Coraza. Los cuatro cascos comparten partitura; cada uno toca con una pista menos.
+  strand: {
+    stepS: 0.26,
+    tracks: [
+      { wave: 'triangle', gain: 0.19, length: 1.4, attack: 0.03, notes: seq(`
+        A4 . . D5 . . | F#5 . . . E5 . | D5 . . B4 . . | A4 . . . . . | G4 . . B4 . . | E5 . . . D5 . | C#5 . . A4 . . | B4 . . . . . |
+        F#5 . . A5 . . | G#5 . . E5 . . | F#5 . . D5 . . | B4 . . . . . | G5 . . . F#5 . | E5 . . C#5 . . | D5 . . . . . | . . . . . .`) },
+      { wave: 'sine', gain: 0.18, length: 1.8, notes: seq(`
+        D2 . . A2 . . | B2 . . F#2 . . | G2 . . D2 . . | D2 . . A2 . . | G2 . . D3 . . | E2 . . B2 . . | A2 . . E2 . . | B2 . . F#2 . . |
+        D2 . . A2 . . | E2 . . B2 . . | B2 . . F#2 . . | G2 . . D2 . . | E2 . . B2 . . | A2 . . E2 . . | D2 . . A2 . . | D2 . . . . .`) },
+    ],
+  },
+  stand: {
+    stepS: 0.145,
+    tracks: [
+      { wave: 'square', gain: 0.075, length: 0.3, notes: seq(STAND_MELODY) },
+      { wave: 'triangle', gain: 0.2, length: 0.4, notes: seq(STAND_BASS) },
+    ],
+  },
+  standafter: {
+    stepS: 0.3,
+    tracks: [
+      { wave: 'triangle', gain: 0.17, length: 1.1, attack: 0.02, notes: seq(STAND_MELODY) },
+      { wave: 'sine', gain: 0.17, length: 1.5, notes: seq(`
+        E2 . . B2 . . | G2 . . D3 . . | A2 . . E3 . . | E2 . . B2 . . | C3 . . G2 . . | A2 . . E3 . . | D3 . . A2 . . | E2 . . B2 . . |
+        C3 . . G2 . . | C3 . . G2 . . | E2 . . B2 . . | E2 . . B2 . . | A2 . . E3 . . | D3 . . A2 . . | B2 . . F#2 . . | E2 . . . . .`) },
+    ],
+  },
+  dry: {
+    stepS: 0.17,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.055, length: 0.7, attack: 0.03, notes: seq(`
+        D4 . . . A4 . . . | G4 . F4 . E4 . . . | F4 . . . C5 . . . | A4 . . . . . . . | A#4 . . . A4 . G4 . | F4 . . . D4 . . . | E4 . . . G4 . A4 . | A4 . . . . . . .`) },
+      { wave: 'triangle', gain: 0.22, length: 0.4, notes: seq(`
+        D2 . . D2 F2 . G2 . | C2 . . C2 E2 . G2 . | F2 . . F2 A2 . C3 . | D2 . . D2 F2 . A2 . | G2 . . G2 A#2 . D3 . | A#1 . . A#1 D2 . F2 . | C2 . . C2 E2 . G2 . | A1 . . A1 C#2 . E2 .`) },
+    ],
+  },
+  weld: {
+    stepS: 0.13,
+    tracks: [
+      { wave: 'square', gain: 0.06, length: 0.34, notes: seq(`
+        C#5 . . G#4 . . B4 . | A4 . . E4 . . F#4 . | G#4 . . C#5 . . E5 . | D#5 . . . . . . . | E5 . . C#5 . . A4 . | B4 . . G#4 . . E4 . | F#4 . . A4 . . C#5 . | C5 . . . G#4 . . .`) },
+      { wave: 'triangle', gain: 0.22, length: 0.24, notes: seq(`
+        C#2 . C#2 . C#3 . C#2 . | A1 . A1 . A2 . A1 . | C#2 . C#2 . C#3 . C#2 . | G#1 . G#1 . G#2 . G#1 . | A1 . A1 . A2 . A1 . | E2 . E2 . E3 . E2 . | F#1 . F#1 . F#2 . F#1 . | G#1 . G#1 . G#2 . C2 .`) },
+    ],
+  },
+  hull: hullTheme(3), hull2: hullTheme(2), hull3: hullTheme(1), hull4: hullTheme(1),
+  flag: {
+    stepS: 0.16,
+    tracks: [
+      { wave: 'triangle', gain: 0.17, length: 0.5, attack: 0.02, notes: seq(`
+        C5 . F5 . A5 . G5 F5 | G5 . . E5 C5 . . . | A#4 . D5 . F5 . E5 D5 | C5 . . . . . . . | D5 . F5 . A5 . C6 A5 | G5 . . . E5 . . . | F5 . E5 . D5 . G4 . | A4 . . . . . . .`) },
+      { wave: 'sine', gain: 0.2, length: 0.6, notes: seq(`
+        F2 . . . C3 . . . | C2 . . . G2 . . . | A#1 . . . F2 . . . | F2 . . . C3 . . . | D2 . . . A2 . . . | C2 . . . G2 . . . | A#1 . . . C2 . . . | D2 . . . A2 . . .`) },
+      { wave: 'drum', gain: 0.05, length: 0.05, notes: seq(times('A5 . A5 A5 A5 . A5 .', 8)) },
+    ],
+  },
+  foreman: {
+    stepS: 0.115,
+    tracks: [
+      { wave: 'sawtooth', gain: 0.055, length: 0.36, notes: seq(`
+        E4 . . G4 . . B4 . . A4 . G4 | F#4 . . A4 . . D5 . . B4 . A4 | G4 . . C5 . . E5 . . D5 . C5 | B4 . . . . . D#5 . . . . . |
+        E5 . . B4 . . G4 . . E4 . G4 | D5 . . B4 . . G4 . . D4 . G4 | C5 . . A4 . . E4 . . A4 . C5 | B4 . . D#5 . . F#5 . . . . .`) },
+      { wave: 'triangle', gain: 0.24, length: 0.2, notes: seq(`
+        E2 . E2 E2 . E2 E2 . E2 E2 . E2 | D2 . D2 D2 . D2 D2 . D2 D2 . D2 | C2 . C2 C2 . C2 C2 . C2 C2 . C2 | B1 . B1 B1 . B1 B1 . B1 B1 . D#2 |
+        E2 . E2 E2 . E2 E2 . E2 E2 . E2 | G2 . G2 G2 . G2 G2 . G2 G2 . G2 | A1 . A1 A1 . A1 A1 . A1 A1 . A1 | B1 . B1 B1 . B1 B1 . D#2 F#2 . B2`) },
+      { wave: 'drum', gain: 0.07, length: 0.06, notes: seq(times('A4 . . A5 . . A4 . . A5 . A5', 8)) },
     ],
   },
 };

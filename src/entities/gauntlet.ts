@@ -1,11 +1,13 @@
-/** La mano de disparar: Guantelete, con su Disparo cargado, o Sierra. Con las dos se dejan minas y Cargas sísmicas. */
+/** La mano de disparar: Guantelete, con su Disparo cargado, Sierra o Riel. Con las dos se dejan minas y Cargas sísmicas. */
 import { audio } from '../audio/engine';
+import { RECOIL } from '../config/hull';
 import { NOISE, ROOK, SEISMIC } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import { Charge } from './charge';
+import { Rail } from './rail';
 import type { Player } from './player';
 
 /** Cuánto dura el brazo en alto después de disparar. */
@@ -22,9 +24,11 @@ export class Gauntlet {
   /** Está poniendo una mina o una carga: hasta soltar el botón, el Disparo cargado no se junta. */
   private laying = false;
   private readonly charge: Charge;
+  private readonly rail: Rail;
 
   constructor(private readonly game: GameScene, private readonly rook: Player) {
     this.charge = new Charge(game, rook);
+    this.rail = new Rail(game, rook);
   }
 
   get aiming(): boolean {
@@ -46,6 +50,7 @@ export class Gauntlet {
   countDown(dt: number): void {
     this.cooldown -= dt;
     this.aim -= dt;
+    this.rail.countDown(dt);
   }
 
   /** Devuelve true si disparó: eso corta el golpe de llave en curso. */
@@ -54,10 +59,11 @@ export class Gauntlet {
     if (this.press >= 0) this.hold(dt);
     if (!input.down('shoot')) this.laying = false;
     if (input.pressed('shoot') && input.down('down') && (state.can('mines') || state.can('seismic'))) this.laying = true;
-    const saw = state.ranged === 'saw';
-    if (this.laying || saw) this.charge.reset();
+    const { ranged } = state;
+    if (this.laying || ranged !== 'gauntlet') this.charge.reset();
     else if (this.charge.tick(dt)) {
       this.point();
+      if (state.skill('recoil') && !rook.grounded && !this.up) this.pushBack();
       if (this.up) combat.shots.shootCharged(rook.x + rook.facing * 2, rook.y - 40, 0, -1);
       else combat.shots.shootCharged(rook.x + rook.facing * 16, rook.y - 20, rook.facing, 0);
       audio.sfx('missile');
@@ -69,7 +75,8 @@ export class Gauntlet {
       if (state.can('mines')) mines.drop(rook.x, rook.y - 10);
       return false;
     }
-    if (saw) return this.throwSaw();
+    if (ranged === 'saw') return this.throwSaw();
+    if (ranged === 'rail') return this.fireRail();
     if (this.cooldown > 0 || !combat.shots.canShoot()) return false;
     this.cooldown = state.skill('rapid') ? ROOK.rapidCooldownMs : ROOK.shotCooldownMs;
     playlog.shot();
@@ -80,6 +87,20 @@ export class Gauntlet {
     else combat.shots.shoot(rook.x + rook.facing * 16, rook.y - 20, rook.facing, 0, heavy);
     audio.sfx('shoot');
     return true;
+  }
+
+  private fireRail(): boolean {
+    this.point();
+    if (!this.rail.fire(this.up)) return false;
+    playlog.shot();
+    return true;
+  }
+
+  /** «Retroceso»: en el aire, el Disparo cargado lo empuja hacia atrás. */
+  private pushBack(): void {
+    const { rook } = this;
+    rook.hook.flung = true;
+    rook.body.setVelocity(-rook.facing * RECOIL.x, Math.min(rook.body.velocity.y, -RECOIL.y));
   }
 
   /** La Sierra sale de frente o hacia arriba. Con los discos afuera, el botón los llama. */

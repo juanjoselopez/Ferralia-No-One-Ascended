@@ -10,6 +10,11 @@ import { CAGE_ROOMS, CROWN_ROOMS } from './rooms/cage';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
+import { DRY_ROOMS } from './rooms/drydock';
+import { FLAG_ROOMS } from './rooms/flagship';
+import { HULL_ROOMS } from './rooms/hulls';
+import { STAND_ROOMS, STRAND_ROOMS } from './rooms/strand';
+import { WELD_ROOMS } from './rooms/weldshop';
 import { GEODE_ROOMS } from './rooms/geode';
 import { GLASS_ROOMS } from './rooms/glass';
 import { HOTHOUSE_ROOMS } from './rooms/hothouse';
@@ -97,6 +102,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'coil', name: 'biome.coil', color: 0x8a5aa8, rooms: COIL_ROOMS, sheet: 'storm' },
   { id: 'cage', name: 'biome.cage', color: 0x3e4a78, rooms: CAGE_ROOMS, sheet: 'storm' },
   { id: 'crown', name: 'biome.crown', color: 0xc87a50, rooms: CROWN_ROOMS, sheet: 'storm' },
+  { id: 'strand', name: 'biome.strand', color: 0xa89a7a, rooms: STRAND_ROOMS, sheet: 'coast' },
+  { id: 'stand', name: 'biome.stand', color: 0xc87a50, rooms: STAND_ROOMS, sheet: 'coast' },
+  { id: 'dry', name: 'biome.dry', color: 0x5e6c78, rooms: DRY_ROOMS, sheet: 'coast' },
+  { id: 'weld', name: 'biome.weld', color: 0x4a5a80, rooms: WELD_ROOMS, sheet: 'weld' },
+  { id: 'hull', name: 'biome.hull', color: 0x5a8088, rooms: HULL_ROOMS, sheet: 'fleet' },
+  { id: 'flag', name: 'biome.flag', color: 0xa85a5a, rooms: FLAG_ROOMS, sheet: 'fleet' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

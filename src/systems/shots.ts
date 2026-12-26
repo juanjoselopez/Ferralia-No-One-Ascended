@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { MAUL, TRAIL } from '../config/arms';
+import { HARPOON, LEVER } from '../config/hull';
 import { REFLECT } from '../config/liquids';
 import { CHARGE, LANCE, NOISE, REPLY, ROOK } from '../config/physics';
 import { CHAIN, REBOUND } from '../config/voltage';
@@ -95,6 +96,15 @@ export class Shots {
     audio.sfx('glint');
     game.fx.shake(3, 90);
     this.list.push({ sprite, vx: Math.cos(aim) * speed, vy: Math.sin(aim) * speed, damage: REFLECT.damage, kind: 'shot', weapon: state.melee, charged: true, blow: 'mirror', pierce: 0, struck: new Set(), left: 2400, bounces: 0 });
+  }
+
+  /** «Palanca»: algo pesado, devuelto de un golpe. */
+  hurl(x: number, y: number, direction: 1 | -1): void {
+    const { game } = this;
+    const sprite = game.add.sprite(x, y, ATLAS, 'fx/shell/0').setDepth(DEPTH.fx).setFlipX(direction < 0);
+    audio.sfx('clank');
+    game.fx.shake(5, 130);
+    this.list.push({ sprite, vx: direction * LEVER.speed, vy: 0, damage: LEVER.damage, kind: 'melee', weapon: 'wrench', charged: true, blow: 'shell', pierce: 1, struck: new Set(), left: 1600, bounces: 0 });
   }
 
   /** Lanza de fuego arrojada: recta, corta y sin freno. */
@@ -219,6 +229,13 @@ export class Shots {
     this.game.volts.chain(target, { damage: CHAIN.damage, weapon: 'gauntlet', jumps: CHAIN.jumps + (again ? REBOUND.extra : 0), stunMs: CHAIN.stunMs, back: again });
   }
 
+  /** «Arpón»: la Lanza arrojada clava a quien toca y lo trae. */
+  private haul(target: Enemy): void {
+    const { player } = this.game;
+    target.drag(player.x + Math.sign(target.x - player.x) * HARPOON.gapPx, HARPOON.speed);
+    audio.sfx('grip');
+  }
+
   private shotLands(shot: Shot): boolean {
     const { sprite, vx, kind, weapon, damage, struck, charged = false, fire = false } = shot;
     const box = around(sprite.x, sprite.y, charged ? 10 : kind === 'shot' ? 5 : 11);
@@ -231,6 +248,7 @@ export class Shots {
       audio.sfx(result === 'hurt' ? 'hit' : 'clank');
       if (result === 'hurt' && weapon === 'gauntlet' && kind === 'shot') this.mark(target);
       if (result === 'hurt' && charged && kind === 'shot' && struck.size === 1 && state.can('arc')) this.arc(target);
+      if (result === 'hurt' && weapon === 'lance' && target.active && !target.scripted && state.skill('harpoon')) this.haul(target);
       return result !== 'hurt' || shot.pierce-- <= 0;
     }
     const object = this.combat.hittables.find(({ rect }) => overlaps(box, rect));

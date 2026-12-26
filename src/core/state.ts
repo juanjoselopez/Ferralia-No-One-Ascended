@@ -52,6 +52,8 @@ interface SaveData {
   tracked?: string;
   /** Vínculo con Miri, de 0 a 100. */
   bond: number;
+  /** Lugar donde quedó cada cosa que se puede mover, como las grúas. */
+  dials: Record<string, number>;
   log: PlayLog;
 }
 
@@ -65,9 +67,10 @@ function freshSave(): SaveData {
     flags: [],
     visited: [],
     pickups: [],
-    xp: { wrench: 0, lance: 0, maul: 0, gauntlet: 0, saw: 0 },
+    xp: { wrench: 0, lance: 0, maul: 0, gauntlet: 0, saw: 0, rail: 0 },
     kills: {},
     bond: 20,
+    dials: {},
     log: { rooms: {}, shots: 0, swings: 0 },
   };
 }

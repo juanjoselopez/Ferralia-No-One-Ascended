@@ -30,6 +30,10 @@ import { goodnight } from './goodnight';
 import { linetwo } from './linetwo';
 import { noonday } from './noonday';
 import { stormcage } from './stormcage';
+import { onepiece } from './onepiece';
+import { eightofeight } from './eightofeight';
+import { standfolk } from './standfolk';
+import { shipyard } from './shipyard';
 import { unlabeled } from './unlabeled';
 import { verdin } from './verdin';
 import type { TextKey } from './index';
@@ -68,6 +72,10 @@ export const en: Record<TextKey, string> = {
   ...goodnight.en,
   ...noonday.en,
   ...stormcage.en,
+  ...onepiece.en,
+  ...eightofeight.en,
+  ...standfolk.en,
+  ...shipyard.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',

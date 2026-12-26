@@ -7,7 +7,7 @@ import { state } from '../core/state';
 
 const X = 20;
 const GAP = 38;
-const TINT: Record<Ailment, number> = { burn: 0xff8a3c, poison: 0x9ad850, wet: 0x6ac8f0, fear: 0xc8a8f0, daze: 0xf0d870, cramp: 0x8ae4ff };
+const TINT: Record<Ailment, number> = { burn: 0xff8a3c, poison: 0x9ad850, wet: 0x6ac8f0, fear: 0xc8a8f0, daze: 0xf0d870, cramp: 0x8ae4ff, ballast: 0xc8d0dc };
 
 export class AilmentRow {
   private readonly g: Phaser.GameObjects.Graphics;

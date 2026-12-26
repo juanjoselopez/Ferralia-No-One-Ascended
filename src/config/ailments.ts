@@ -4,13 +4,13 @@
  */
 import type { EnemyKind } from '../core/types';
 
-export const AILMENTS = ['burn', 'poison', 'wet', 'fear', 'daze', 'cramp'] as const;
+export const AILMENTS = ['burn', 'poison', 'wet', 'fear', 'daze', 'cramp', 'ballast'] as const;
 export type Ailment = (typeof AILMENTS)[number];
 
 /** Con qué se hizo daño: decide qué estado se junta. */
-export type Element = 'fire' | 'poison' | 'water' | 'fear' | 'noise' | 'shock';
+export type Element = 'fire' | 'poison' | 'water' | 'fear' | 'noise' | 'shock' | 'rivet';
 
-export const AILMENT_OF: Record<Element, Ailment> = { fire: 'burn', poison: 'poison', water: 'wet', fear: 'fear', noise: 'daze', shock: 'cramp' };
+export const AILMENT_OF: Record<Element, Ailment> = { fire: 'burn', poison: 'poison', water: 'wet', fear: 'fear', noise: 'daze', shock: 'cramp', rivet: 'ballast' };
 
 interface AilmentRule {
   /** Cuántos hay que juntar. */
@@ -40,6 +40,8 @@ export const AILMENT_RULES: Record<Ailment, AilmentRule> = {
   daze: { stacks: 4, gapMs: 900, fadeMs: 5000, lastMs: 2400, immuneMs: 8000 },
   /** El cuerpo se traba un instante. La ropa mojada lo adelanta. */
   cramp: { stacks: 3, gapMs: 900, fadeMs: 5200, lastMs: 700, immuneMs: 6000 },
+  /** Remaches encima: Rook pesa. Salta menos y cae más rápido, pero nada lo mueve de donde está. */
+  ballast: { stacks: 3, gapMs: 260, fadeMs: 6500, lastMs: 6500, immuneMs: 5000 },
 };
 
 /** Lo que el golpe de más quita con la ropa mojada, y el envión de quien está asustado. */
@@ -58,4 +60,5 @@ export const ELEMENT_OF: Partial<Record<EnemyKind, Element>> = {
   absent: 'fear', dropper: 'fear', queue: 'fear', dangler: 'fear',
   echobat: 'noise', listener: 'noise',
   rodman: 'shock', polar: 'shock', jumper: 'shock', shifter: 'shock', spool: 'shock',
+  riveter: 'rivet', barnacle: 'water',
 };

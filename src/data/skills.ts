@@ -6,15 +6,16 @@ import type { Ability, EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
 
 export type MeleeId = 'wrench' | 'lance' | 'maul';
-export type RangedId = 'gauntlet' | 'saw';
+export type RangedId = 'gauntlet' | 'saw' | 'rail';
 export type WeaponId = MeleeId | RangedId;
 /** Las dos manos de Rook, en el orden en que se recorren. */
 export const MELEE: readonly MeleeId[] = ['wrench', 'lance', 'maul'];
-export const RANGED: readonly RangedId[] = ['gauntlet', 'saw'];
+export const RANGED: readonly RangedId[] = ['gauntlet', 'saw', 'rail'];
 export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'temper' | 'rapid' | 'pierce' | 'heavyshot' | 'quickcharge' | 'burst' | 'grain' | 'scatter' | 'blindside' | 'tracer' | 'muffle' | 'reply'
   | 'sweep' | 'stoke' | 'skewer' | 'trail' | 'contagion' | 'waves' | 'firm' | 'bell' | 'meteor' | 'epicenter' | 'hover' | 'teeth' | 'twin' | 'seeker' | 'orbit'
   | 'dose' | 'oven' | 'aftershock' | 'tag' | 'splash'
-  | 'ground' | 'fuse' | 'discharge' | 'rebound' | 'dynamo';
+  | 'ground' | 'fuse' | 'discharge' | 'rebound' | 'dynamo'
+  | 'lever' | 'harpoon' | 'anchor' | 'recoil' | 'propeller' | 'loader' | 'tremor' | 'backshot' | 'pair' | 'kick';
 
 export interface SkillDef {
   id: SkillId;
@@ -50,6 +51,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'muffle', xp: 840, name: 'skill.muffle', text: 'skill.muffle.text' },
       { id: 'dose', xp: 1060, name: 'skill.dose', text: 'skill.dose.text' },
       { id: 'ground', xp: 1300, name: 'skill.ground', text: 'skill.ground.text' },
+      { id: 'lever', xp: 1560, name: 'skill.lever', text: 'skill.lever.text' },
     ],
   },
   lance: {
@@ -62,6 +64,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'contagion', xp: 360, name: 'skill.contagion', text: 'skill.contagion.text' },
       { id: 'oven', xp: 520, name: 'skill.oven', text: 'skill.oven.text' },
       { id: 'fuse', xp: 700, name: 'skill.fuse', text: 'skill.fuse.text' },
+      { id: 'harpoon', xp: 900, name: 'skill.harpoon', text: 'skill.harpoon.text' },
     ],
   },
   maul: {
@@ -74,6 +77,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'epicenter', xp: 390, name: 'skill.epicenter', text: 'skill.epicenter.text' },
       { id: 'aftershock', xp: 560, name: 'skill.aftershock', text: 'skill.aftershock.text' },
       { id: 'discharge', xp: 750, name: 'skill.discharge', text: 'skill.discharge.text' },
+      { id: 'anchor', xp: 960, name: 'skill.anchor', text: 'skill.anchor.text' },
     ],
   },
   gauntlet: {
@@ -89,6 +93,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'reply', xp: 940, name: 'skill.reply', text: 'skill.reply.text' },
       { id: 'tag', xp: 1160, name: 'skill.tag', text: 'skill.tag.text' },
       { id: 'rebound', xp: 1400, name: 'skill.rebound', text: 'skill.rebound.text' },
+      { id: 'recoil', xp: 1660, name: 'skill.recoil', text: 'skill.recoil.text' },
     ],
   },
   saw: {
@@ -101,6 +106,17 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'orbit', xp: 360, name: 'skill.orbit', text: 'skill.orbit.text' },
       { id: 'splash', xp: 520, name: 'skill.splash', text: 'skill.splash.text' },
       { id: 'dynamo', xp: 700, name: 'skill.dynamo', text: 'skill.dynamo.text' },
+      { id: 'propeller', xp: 900, name: 'skill.propeller', text: 'skill.propeller.text' },
+    ],
+  },
+  rail: {
+    name: 'weapon.rail', text: 'weapon.rail.text', frame: 'item/rail/0', needs: 'rail', pair: 'gauntlet',
+    skills: [
+      { id: 'loader', xp: 25, name: 'skill.loader', text: 'skill.loader.text' },
+      { id: 'tremor', xp: 80, name: 'skill.tremor', text: 'skill.tremor.text' },
+      { id: 'backshot', xp: 170, name: 'skill.backshot', text: 'skill.backshot.text' },
+      { id: 'pair', xp: 290, name: 'skill.pair', text: 'skill.pair.text' },
+      { id: 'kick', xp: 440, name: 'skill.kick', text: 'skill.kick.text' },
     ],
   },
 };
@@ -114,6 +130,7 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   mole: 4, golem: 6, prospector: 5, echobat: 4, dangler: 4, listener: 6,
   vial: 3, twin: 5, sprayer: 6, vine: 4, aseptic: 6, reagent: 5,
   rodman: 5, polar: 5, jumper: 5, shifter: 7, toll: 4, spool: 5,
+  barnacle: 4, riveter: 5, captain: 8, marine: 3, plated: 8, claw: 5,
 };
 
 /** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */

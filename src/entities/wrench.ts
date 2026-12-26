@@ -6,6 +6,7 @@ import { audio } from '../audio/engine';
 import { AFTERSHOCK, type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL } from '../config/arms';
 import { COUNTER, GRAIN, NOISE, RISE, ROOK, TEMPER_DAMAGE } from '../config/physics';
 import { playlog } from '../core/playlog';
+import { ANCHOR } from '../config/hull';
 import { CHAIN, DISCHARGE, GROUND } from '../config/voltage';
 import { state } from '../core/state';
 import type { MeleeId } from '../data/skills';
@@ -147,6 +148,8 @@ export class Wrench {
     const elapsed = ms - this.left;
     if (!this.busy || elapsed < from || elapsed > to) return;
     const { rook, game, arm, move } = this;
+    // «Palanca»: el Remate devuelve lo pesado que venga encima.
+    if (arm === 'wrench' && move === 'third' && state.skill('lever')) game.combat.hazards.bat({ x: rook.facing > 0 ? rook.x - 16 : rook.x - 60, y: rook.y - 84, w: 76, h: 88 }, rook.facing);
     // «A la veta» y «Brazo firme» son cosa de la Llave.
     const grain = arm === 'wrench' && move === 'third' && state.skill('grain');
     const temper = arm === 'wrench' && state.skill('temper') ? TEMPER_DAMAGE : 0;
@@ -226,9 +229,18 @@ export class Wrench {
     else if (arm === 'maul' && state.skill('waves')) for (const side of [-1, 1] as const) game.combat.shots.quake(rook.x + side * 34, rook.y, side, 'maul');
   }
 
+  /** «Ancla»: el golpe corre por el suelo hacia los dos lados. */
+  private sink(): void {
+    const { rook, game: { combat } } = this;
+    combat.blast(rook.x, rook.y - 10, ANCHOR.radius, { damage: ANCHOR.damage, heavy: true, weapon: 'maul' });
+    for (const side of [-1, 1] as const) combat.shots.quake(rook.x + side * 26, rook.y, side, 'maul');
+  }
+
   /** Meteoro: la picada con el Martillo hunde el suelo donde cae. */
   meteor(): void {
-    if (state.melee !== 'maul' || !state.skill('meteor')) return;
+    if (state.melee !== 'maul') return;
+    if (state.skill('anchor')) this.sink();
+    if (!state.skill('meteor')) return;
     this.game.combat.blast(this.rook.x, this.rook.y - 10, MAUL.meteorPx, { damage: MAUL.meteorDamage, heavy: true, launch: true, weapon: 'maul' });
     this.game.fx.shake(7, 220);
     this.game.fx.puff(this.rook.x, this.rook.y - 6, 2);

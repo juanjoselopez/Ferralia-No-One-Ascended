@@ -10,9 +10,10 @@ import heads_river
 import heads_road
 import heads_town
 import heads_volt
+import heads_hull
 from pixel import cap, ell, poly, ramp
 
-HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS, **heads_volt.HEADS}
+HEADS = {**heads_town.HEADS, **heads_road.HEADS, **heads_river.HEADS, **heads_refinery.HEADS, **heads_quarry.HEADS, **heads_lab.HEADS, **heads_volt.HEADS, **heads_hull.HEADS}
 
 NEW = {
     # Cogsend
@@ -85,6 +86,11 @@ NEW = {
     "abel": dict(fur="#6E4A5A", belly="#C8A0A0", coat="#3E4A5E", eye="#1C1826", hair="#D8A070", tail="none", wear=(("lapel", "#5A6A82"),)),
     "dominga": dict(fur="#6AA85A", belly="#D8E09A", coat="#E0A040", hat="#D87A4A", eye="#E0902A", neck=2, tail="long", bulk=1.2, wear=(("beads", "#F4ECD8"),)),
     "salas": dict(fur="#EDE8E2", belly="#EDE8E2", coat="#F4F4EE", eye="#5A7A3A", trim="", neck=3, tail="long", tail_color="#D8D2CC", wear=(("lapel", "#4E8A8E"),)),
+    # Astillero Coraza
+    "marga": dict(fur="#E0B064", belly="#F6E6C4", coat="#5A7A8E", eye="#6A4A2A", neck=13, tail="long", tail_color="#C8945A", wear=(("shawl", "#C8584A"), ("apron", "#F0E4CC"))),
+    "nilo": dict(fur="#8A7E96", belly="#D8A8AC", coat="#D8783A", eye="#5A4A3A", tail="none", bulk=3, wear=(("stripes", "#F4EEC8"), ("overalls", "#4A6A7A"))),
+    "yara": dict(fur="#CFA878", belly="#F6E8D0", coat="#4A6A9A", hat="#F0F0E8", eye="#6A5030", grow=.76, tail="long", bulk=0, wear=(("braces", "#C8443A"),)),
+    "auditor": dict(coat="#1E1A2A", mask="#EFE6D0", trim="", tail="none", neck=1, wear=(("high", "#6E2A2C"),)),
 }
 
 

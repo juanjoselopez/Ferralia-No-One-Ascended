@@ -31,6 +31,7 @@ import { buildCrystals, type Chime } from '../story/crystals';
 import { buildQuarry, type LooseRock } from '../story/quarry';
 import { buildThickets } from '../story/thickets';
 import { buildLaboratory } from '../story/laboratory';
+import { buildShipyard } from '../story/shipyard';
 import { buildWaterworks } from '../story/waterworks';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
@@ -259,6 +260,7 @@ export class GameScene extends Phaser.Scene {
     buildThickets(this);
     buildLaboratory(this);
     buildGrid(this);
+    buildShipyard(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }

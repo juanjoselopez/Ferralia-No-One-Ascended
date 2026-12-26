@@ -33,6 +33,10 @@ import { goodnight } from './goodnight';
 import { linetwo } from './linetwo';
 import { noonday } from './noonday';
 import { stormcage } from './stormcage';
+import { onepiece } from './onepiece';
+import { eightofeight } from './eightofeight';
+import { standfolk } from './standfolk';
+import { shipyard } from './shipyard';
 import { unlabeled } from './unlabeled';
 import { verdin } from './verdin';
 export const es = {
@@ -69,6 +73,10 @@ export const es = {
   ...goodnight.es,
   ...noonday.es,
   ...stormcage.es,
+  ...onepiece.es,
+  ...eightofeight.es,
+  ...standfolk.es,
+  ...shipyard.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Ecos de los Hacedores',
   'title.continue': 'Continuar',

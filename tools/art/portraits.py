@@ -358,6 +358,55 @@ def switcher() -> Canvas:
     return c
 
 
+def bird_face(skin, beak, coat, hat, long=20, tall=0) -> Canvas:
+    """Ave de perfil para el acabado original: cuello, pico y sombrero."""
+    c = Canvas(S, S)
+    c.part([poly((6, 73), (14, 60), (36, 56), (56, 62), (62, 73))], coat, shade=4)
+    c.part([cap(32, 62, 32, 40, 8, 7)], skin, shade=3)
+    c.part([ell(33, 32 - tall, 14, 13)], skin, shade=4)
+    c.part([poly((43, 26 - tall), (43 + long, 32 - tall), (43 + long * .8, 40 - tall), (43, 42 - tall))], beak, shade=2)
+    c.dot(37, 27 - tall, "#FFFFFF", 6, 6)
+    c.dot(39, 28 - tall, "#1C1220", 3, 4)
+    c.part([cap(16, 20 - tall, 50, 19 - tall, 3), ell(33, 14 - tall, 11, 8)], hat, shade=3)
+    return c
+
+
+def big_face(skin, snout, coat, hat) -> Canvas:
+    """Cabeza grande de frente para el acabado original."""
+    c = Canvas(S, S)
+    c.part([poly((0, 73), (8, 58), (34, 53), (62, 58), (72, 73))], coat, shade=4)
+    c.part([ell(35, 36, 22, 21)], skin, shade=5)
+    c.part([ell(40, 45, 15, 10)], snout, shade=3)
+    for x in (30, 44):
+        c.dot(x, 28, "#FFFFFF", 6, 5)
+        c.dot(x + 2, 29, "#1C1220", 3, 4)
+    c.part([cap(14, 18, 58, 18, 3.4), ell(36, 12, 18, 9)], hat, shade=3)
+    return c
+
+
+def harrow() -> Canvas:
+    """Almirante Harrow: gorra, bigote y colmillos."""
+    c = big_face("#94695A", "#C89A86", "#26365E", "#EDE8DC")
+    for x in (34, 46):
+        c.part([cap(x, 50, x + 1, 64, 2.6, 1)], "#F0E8D4", shade=1)
+    c.dot(38, 39, "#1C1220", 6, 4)
+    return c
+
+
+def crab() -> Canvas:
+    """La delegada de Puerto Salvia: dos ojos en alto y las pinzas a los lados."""
+    c = Canvas(S, S)
+    c.part([ell(36, 54, 27, 18)], "#CE5A38", shade=5)
+    for x in (26, 46):
+        c.part([cap(x, 42, x, 26, 3)], "#CE5A38", shade=1)
+        c.part([ell(x, 20, 8)], "#FFF6E6", shade=2)
+        c.dot(x, 18, "#1C1220", 4, 6)
+    for x in (8, 64):
+        c.part([ell(x, 44, 8, 11)], "#E8885A", shade=3)
+    c.flat([cap(28, 56, 44, 56, .9)], "#5A1E1A")
+    return c
+
+
 def nine() -> Canvas:
     """Muestra Nueve: Rook, en gel."""
     c = rook()
@@ -378,5 +427,7 @@ def classic_portraits() -> dict:
     hackett = out["hackett"]   # Dientes de castor
     hackett.part([poly((49, 47), (55, 47), (55, 54), (49, 54))], "#F4ECD8", shade=1)
     hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
-    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine(), volta=volta(), kade=kade(), switcher=switcher())
+    out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine(), volta=volta(), kade=kade(), switcher=switcher(),
+               remache=bird_face("#E8E0D4", "#E08C36", "#7A4A34", "#343A4A", 26), ostrich=bird_face("#D8A088", "#E08C36", "#C89A38", "#E4CC86", 18, 8), toucan=bird_face("#2A2638", "#EE9E3A", "#863A66", "#8ADAEC", 28),
+               gorilla=big_face("#55525F", "#8C8896", "#38807E", "#E4DCCC"), harrow=harrow(), crab=crab())
     return {name: canvas.outline().image() for name, canvas in out.items()}

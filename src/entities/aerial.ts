@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import { ANCHOR, BALLAST } from '../config/hull';
 import { ROOK } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
@@ -62,7 +63,9 @@ export class Aerial {
     const was = this.gliding;
     this.gliding = state.can('mantle') && input.down('jump') && !rook.grounded && !this.diving && !this.grip && (rook.body.velocity.y > 0 || (was && !input.pressed('jump')));
     if (this.gliding && !was) audio.sfx('grip');
-    if (this.gliding && rook.body.velocity.y > ROOK.glideFallSpeed) rook.body.setVelocityY(ROOK.glideFallSpeed);
+    // Con remaches encima, el Manto apenas frena.
+    const slowest = ROOK.glideFallSpeed * (this.game.ailments.active('ballast') ? BALLAST.glide : 1);
+    if (this.gliding && rook.body.velocity.y > slowest) rook.body.setVelocityY(slowest);
   }
 
   private solidAt(side: number, height: number): boolean {
@@ -118,9 +121,11 @@ export class Aerial {
       this.grip = 0;
       audio.sfx('slash');
     }
+    // «Ancla»: con el Martillo en la mano cae mucho más rápido.
+    const speed = ROOK.diveSpeed * (state.melee === 'maul' && state.skill('anchor') ? ANCHOR.speed : 1);
     // Con el Taladro, el suelo agrietado cede y la caída sigue.
     if (state.can('drill') && game.combat.drill({ x: rook.x - 9, y: rook.y - 4, w: 18, h: 12 })) {
-      rook.body.setVelocityY(ROOK.diveSpeed);
+      rook.body.setVelocityY(speed);
       return false;
     }
     if (rook.grounded) {
@@ -130,7 +135,7 @@ export class Aerial {
       game.fx.shake(3, 90);
       return false;
     }
-    rook.body.setVelocityY(ROOK.diveSpeed);
+    rook.body.setVelocityY(speed);
     const onSpikes = game.room.isSpike(rook.x, rook.y + 8);
     if (!onSpikes && !game.combat.dive({ x: rook.x - 11, y: rook.y - 10, w: 22, h: 22 })) return false;
     this.diving = false;

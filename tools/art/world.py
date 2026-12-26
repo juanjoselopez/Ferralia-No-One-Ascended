@@ -52,9 +52,15 @@ THEMES = {
     "coil": ("#3E2E58", "#5C4680", "#D88A50", "#8A5A5E"),
     "cage": ("#22263E", "#363C5C", "#7A86B4", "#4A4458"),
     "crown": ("#5A2A48", "#7E3E5C", "#F0C860", "#A06A4A"),
+    "strand": ("#8A7E68", "#A89A7E", "#DCCFAC", "#7A5E48"),
+    "stand": ("#6A4A46", "#8A645A", "#DCA878", "#B8543E"),
+    "dry": ("#46525E", "#5E6C78", "#A0AEB6", "#C88A3A"),
+    "weld": ("#2C3344", "#404A60", "#7484A0", "#B8703A"),
+    "hull": ("#4A5C66", "#62767F", "#A8BCC0", "#9A7048"),
+    "flag": ("#5A3E42", "#7A565A", "#E0B078", "#E8DCC4"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "timber"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 

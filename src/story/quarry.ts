@@ -112,11 +112,14 @@ const SLAB = { speed: 380, damage: 24 } as const;
 const STRUT_PX = 64;
 
 /** Un golpe parte el puntal y la losa se viene abajo. */
+/** En las Naves de soldadura lo que cuelga es chapa, no piedra. */
+const SLAB_LOOK: Partial<Record<Theme, string>> = { weld: 'prop/container/3x1', dry: 'prop/container/3x1' };
+
 function addStrut(game: GameScene, { id, x, floor, slab: [sx, sy, w], drop }: StrutDef): void {
   const fallen = Boolean(id && state.has(id));
   const [left, top, bottom] = [sx * TILE, sy * TILE, drop * TILE];
   const pieces = Array.from({ length: Math.round(w / 3) }, (_, i) => {
-    const piece = game.physics.add.image(left + i * 3 * TILE, fallen ? bottom : top, ATLAS, 'prop/slab').setOrigin(0).setDepth(DEPTH.tiles + 1);
+    const piece = game.physics.add.image(left + i * 3 * TILE, fallen ? bottom : top, ATLAS, SLAB_LOOK[game.room.def.theme] ?? 'prop/slab').setOrigin(0).setDepth(DEPTH.tiles + 1);
     piece.body.setAllowGravity(false).setImmovable(true);
     game.addBarrier(piece);
     return piece;

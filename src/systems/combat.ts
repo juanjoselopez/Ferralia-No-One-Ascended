@@ -13,7 +13,7 @@ import { around, Hazards } from './hazards';
 import { Shots } from './shots';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror';
+export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror' | 'ram' | 'shell' | 'rail';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {
@@ -84,6 +84,8 @@ export class Combat {
     const { player, miri } = this.game;
     for (const enemy of [...this.enemies]) {
       if (!enemy.active || !enemy.touchDamage || enemy.frozen) continue;
+      // A toda carrera, quien choca es Rook.
+      if (player.sprint.full && !enemy.scripted) continue;
       if (overlaps(enemy.hitbox(), player.hitbox())) player.hurt(enemy.touchDamage * might(enemy.scripted), enemy.x, true, enemy.element);
       // Un Contragolpe pudo acabar con él en este mismo instante.
       if (enemy.active && miri?.mode === 'follow' && overlaps(enemy.hitbox(), miri.hitbox())) miri.hurt();
