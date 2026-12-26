@@ -209,8 +209,10 @@ if (only !== 'encargos') {
   };
   const aboard = await travelTexts('en_hall');
   check('a bordo, los Faros solo llevan a otros Faros del barco', aboard.length > 0 && !/Linterna|Puerto Salvia/.test(aboard), aboard.slice(0, 200));
-  const after = await travelTexts('fo_lock', { plus: ['ch10.done'] });
-  check('desde la esclusa, el Faro lleva a cualquier lugar', /Linterna|Puerto Salvia/.test(after), after.slice(0, 200));
+  const after = await travelTexts('fo_lock', { plus: ['ch10.done', 'C11-01', 'C11-eco'] });
+  check('en la esclusa todavía no se puede volver: nadie sabe que Rook está con vida', !/Linterna|Puerto Salvia/.test(after), after.slice(0, 200));
+  const back = await travelTexts('fo_lock', { plus: ['ch10.done', 'C11-01', 'C11-eco', 'ch11.done'] });
+  check('después del capítulo 11, el Faro lleva a cualquier lugar', /Linterna|Puerto Salvia/.test(back), back.slice(0, 200));
 }
 if (only === 'poderes') {
   if (g.errors.length) console.error(g.errors.slice(0, 5));

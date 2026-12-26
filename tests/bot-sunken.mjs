@@ -345,7 +345,7 @@ export function installSunken() {
       }
       // Se corre de los casilleros marcados.
       const cell = Math.floor((player.x / T - 4) / 4);
-      const bad = (c) => boss.marks_.includes(c) || boss.cells[c] === 'hole';
+      const bad = (c) => boss.marks_.includes(c) || boss.ground.cells[c] === 'hole';
       const safe = [0, 1, 2, 3, 4, 5, 6, 7].filter((c) => !bad(c)).sort((a, b) => Math.abs(a - cell) - Math.abs(b - cell))[0] ?? cell;
       const x = (4 + safe * 4 + 2) * T;
       if (Math.abs(x - player.x) > 10) {

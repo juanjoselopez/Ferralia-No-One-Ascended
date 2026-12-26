@@ -57,7 +57,7 @@ export const ASCENT_ROOMS: RoomDef[] = [
   },
   {
     // Objetos perdidos. Nadie los perdió: los dejaron para ir livianos.
-    ...ASCENT, id: 'as_tags', name: 'room.as_tags', width: 84, height: 36, map: [10.6, 7, 2.8, 1.2],
+    ...ASCENT, id: 'as_tags', name: 'room.as_tags', width: 84, height: 36, map: [10.6, 7.7, 2.8, 1.2],
     solids: [[0, 32, 84, 4], [0, 0, 1, 28], [83, 0, 1, 32], [0, 0, 84, 2], [18, 20, 16, 2], [46, 20, 16, 2], [18, 10, 2, 10], [60, 10, 2, 10], [72, 14, 11, 2]],
     globes: [{ x: 9, y: 26, r: 5.5, on: true, mode: 'fixed' }, { x: 40, y: 26, r: 5.5 }],
     casks: [{ x: 26, y: 8 }, { x: 54, y: 8 }],

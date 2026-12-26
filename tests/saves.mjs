@@ -5,6 +5,7 @@
  */
 import { openGame } from './browser.mjs';
 import { kit } from './ledger-kit.mjs';
+import { sunken } from './sunken-kit.mjs';
 
 const FROM = Number(process.argv[2] ?? 2);
 const g = await openGame();
@@ -132,6 +133,15 @@ if (FROM <= 10) check('y sigue sin sus poderes', await g.page.evaluate(() => !wi
 await continues(10, 'quien cerró con Grano en el suelo ve la noche uno', saved('st_grano', 'right', ['grain.dead']), 'C10-night', 200);
 await continues(10, 'quien cerró durante la caída ve el final del capítulo 10', saved('fo_sink', 'start'), 'ch10.done', 260);
 if (FROM <= 10) check('y vuelve con todo lo suyo', await g.page.evaluate(() => window.ferralia.state.data.seized.length === 0));
+
+/** El 11 empieza donde terminó el 10. */
+const below = (room, spawn, extra = []) => {
+  const { flags, abilities } = sunken(room);
+  return { ...CHAPTER_2, checkpoint: { room, spawn }, flags: [...flags, ...extra], abilities, seized: [] };
+};
+await continues(11, 'en la esclusa empieza el capítulo 11', below('fo_lock', 'beacon'), 'C11-01', 90);
+await continues(11, 'quien cerró durante la charla con SIBYL la vuelve a tener', below('ar_sibyl', 'left'), 'C11-call', 260);
+await continues(11, 'quien cerró al llegar arriba ve el final del capítulo 11', below('la_ruin', 'start'), 'ch11.done', 200);
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

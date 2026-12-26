@@ -40,7 +40,8 @@ const places = await g.page.evaluate(() => {
         state.data.abilities = ['dash'];
         found = route.placesOf(done, { carrying: true });
       }
-      if (!found.length) lost.push(`${quest.id}: ${done}`);
+      // Entregar algo solo tiene lugar mientras Rook lo lleva encima: lo prueban ledger.mjs y hull.mjs.
+      if (!found.length && !/^(C10-(tank|grain|air)-name|gift\.\d|C9-bottles-end)$/.test(done)) lost.push(`${quest.id}: ${done}`);
       if (!done.startsWith('kill.')) buried.push(...found.filter((place) => !standing(place)).map((place) => `${done} → ${place.room} ${place.x},${place.y}`));
     }
   }
@@ -65,6 +66,8 @@ const roads = await g.page.evaluate(() => {
       if (!quest.steps.includes(step) || state.done(step.done) || quest.start.startsWith('kill')) continue;
       // Al muro de la represa y a la última corta ni a la salida de la cantera solo se llega por la historia.
       if (['h_wall', 'm_run', 'z_exit', 'ba_run'].includes(step.room)) continue;
+      // El Saldo se recorre desde adentro, y un regalo pide llevarlo.
+      if (/^(bi|en|st|bk|dk|fo)_/.test(step.room) || step.done.startsWith('gift.')) continue;
       if (!route.seek({ room: 'plaza', x: 14, y: 19 })) cut.push(`${quest.id}: ${step.done}`);
     }
   }

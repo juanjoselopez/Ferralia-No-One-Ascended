@@ -217,7 +217,7 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C11-shaft': at('si_shaft', 8, 78),
   'C11-argument-end': arena('si_last'),
   'C11-05': at('ar_sibyl', 22, 26),
-  'C11-08': [{ room: 'ar_sibyl', x: 38, y: 26, until: 'C11-call' }, { room: 'up_run', x: 36, y: 6 }],
+  'C11-08': [{ room: 'ar_sibyl', x: 38, y: 26, until: 'C11-call' }, { room: 'up_run', x: 12, y: 22 }],
   'C11-tags-end': at('sc_class', 41),
   'C11-paint-1': at('dump', 36),
   'C11-lamps-2': Array.from({ length: 10 }, (_, i): Place => ({ room: 'av_lamps', x: 18 + i * 11, y: 26, until: `feralia.${i + 1}` })),

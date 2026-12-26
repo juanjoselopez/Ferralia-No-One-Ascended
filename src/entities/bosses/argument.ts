@@ -12,25 +12,20 @@ import type { Globe } from '../../systems/globe';
 import { approach } from '../actor';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import { CELLS, GlassFloor } from './glassFloor';
 
 const HP = [150, 160, 3] as const;
 const FLOOR = 19;
 /** Altura del cuerpo: arriba, contando; abajo, recargando. */
 const RAIL = { high: 126, low: 214, ease: 2.6 } as const;
-/** Ocho casilleros de cuatro baldosas. */
-const CELLS = { count: 8, from: 4, w: 4, most: 5, standMs: 720 } as const;
 const COUNT = { beatMs: 400, beats: 3, marks: 3, fireMs: 420, restMs: 480 } as const;
 const OPEN = { ms: 3000, late: 0.76 } as const;
 const FLASH = { chargeMs: 3300, damage: 2, restMs: 2700, sprayMs: 1150, beads: 7, speed: 118 } as const;
 const KEYS = { rounds: 3, volleyMs: 1500, marks: 3, nearPx: 30, turnMs: 1900, slip: 0.2, ecoPx: 290 } as const;
 
-type Cell = 'floor' | 'glass' | 'hole';
-
 export class Argument extends Boss {
   readonly title = 'boss.argument';
-  private readonly cells: Cell[] = Array.from({ length: CELLS.count }, () => 'floor');
-  private readonly standing: number[] = Array.from({ length: CELLS.count }, () => 0);
-  private readonly broken: number[] = [];
+  private readonly ground: GlassFloor;
   private marks_: number[] = [];
   private firing = 0;
   private goal: number = RAIL.high;
@@ -49,6 +44,7 @@ export class Argument extends Boss {
       this.hp = HP[2];
       (this as { maxHp: number }).maxHp = HP[2];
     }
+    this.ground = new GlassFloor(game, FLOOR);
     this.body.setAllowGravity(false).setImmovable(true);
     this.face(1);
     this.loop('argus/shut');
@@ -58,7 +54,7 @@ export class Argument extends Boss {
       this.art.destroy();
       this.glare.destroy();
       this.recall();
-      this.mend();
+      this.ground.mend();
     });
   }
 
@@ -76,60 +72,6 @@ export class Argument extends Boss {
     this.tally();
   }
 
-  // ---------------------------------------------------------- casilleros
-
-  private cellAt(x: number): number {
-    return Math.floor((x / TILE - CELLS.from) / CELLS.w);
-  }
-
-  private area(cell: number): readonly [x: number, y: number, w: number, h: number] {
-    return [CELLS.from + cell * CELLS.w, FLOOR, CELLS.w, 4];
-  }
-
-  private breakCell(cell: number): void {
-    if (this.cells[cell] === 'hole' || !this.game.sys.isActive()) return;
-    this.cells[cell] = 'hole';
-    this.broken.push(cell);
-    this.game.room.setSolid(this.area(cell), false);
-    audio.sfx('crack');
-    const x = (CELLS.from + (cell + 0.5) * CELLS.w) * TILE;
-    for (let i = 0; i < 6; i++) this.game.fx.spark(x + (i - 2.5) * 10, FLOOR * TILE + 4);
-    // Siempre queda dónde pararse: el casillero que se rompió primero vuelve a cerrarse.
-    if (this.broken.length > CELLS.most) this.fixCell(this.broken.shift() ?? 0);
-    this.steady();
-  }
-
-  private fixCell(cell: number): void {
-    this.cells[cell] = 'floor';
-    this.standing[cell] = 0;
-    this.game.room.setSolid(this.area(cell), true);
-  }
-
-  /** Todo vuelve a su lugar entre una fase y otra. */
-  private mend(): void {
-    if (!this.game.sys.isActive()) return;
-    this.broken.length = 0;
-    this.cells.forEach((kind, i) => kind !== 'floor' && this.fixCell(i));
-  }
-
-  /** Quien cae vuelve a donde haya suelo, no a donde lo había. */
-  private steady(): void {
-    const { safe } = this.game.player;
-    if (this.cells[this.cellAt(safe.x)] !== 'hole') return;
-    const whole = this.cells.map((kind, i) => ({ kind, x: (CELLS.from + (i + 0.5) * CELLS.w) * TILE })).filter(({ kind }) => kind === 'floor');
-    whole.push({ kind: 'floor', x: 2.5 * TILE }, { kind: 'floor', x: 37.5 * TILE });
-    whole.sort((a, b) => Math.abs(a.x - safe.x) - Math.abs(b.x - safe.x));
-    safe.x = whole[0]?.x ?? 2.5 * TILE;
-  }
-
-  private tread(dt: number): void {
-    const { player } = this.game;
-    const cell = this.cellAt(player.x);
-    if (!player.grounded || this.cells[cell] !== 'glass') return;
-    this.standing[cell] = (this.standing[cell] ?? 0) + dt;
-    if ((this.standing[cell] ?? 0) > CELLS.standMs) this.breakCell(cell);
-  }
-
   // --------------------------------------------------------------- dibujo
 
   override tick(dt: number): void {
@@ -139,7 +81,7 @@ export class Argument extends Boss {
     this.body.setVelocity(0, this.hp > 0 && !this.game.player.frozen ? (this.goal - this.y) * RAIL.ease : 0);
     this.draw();
     if (this.hp <= 0 || this.game.player.frozen) return;
-    this.tread(dt);
+    this.ground.tread(dt);
     if (this.phase === 2) this.turnKeys(dt);
   }
 
@@ -149,16 +91,9 @@ export class Argument extends Boss {
     art.clear();
     // De dónde cuelga: dos rieles hasta el techo.
     for (const d of [-70, 70]) art.fillStyle(0x3a3440, 1).fillRect(this.x + d - 5, -20, 10, this.y - 96).fillStyle(0x8a8494, 1).fillRect(this.x + d - 5, -20, 3, this.y - 96);
-    this.cells.forEach((kind, i) => {
-      if (kind !== 'glass') return;
-      const [x, , w] = this.area(i);
-      const worn = (this.standing[i] ?? 0) / CELLS.standMs;
-      art.fillStyle(0x8ae0d8, 0.55).fillRect(x * TILE, FLOOR * TILE, w * TILE, 9).fillStyle(0xf0fffa, 0.9).fillRect(x * TILE, FLOOR * TILE, w * TILE, 2);
-      art.lineStyle(1, 0x2a5a60, 0.4 + worn * 0.6);
-      for (let k = 0; k < 5; k++) art.lineBetween((x + k * 0.8 + 0.3) * TILE, FLOOR * TILE + 1, (x + k * 0.8 + 0.6 + worn) * TILE, FLOOR * TILE + 9);
-    });
+    this.ground.draw(art);
     for (const cell of this.marks_) {
-      const [x, , w] = this.area(cell);
+      const [x, , w] = this.ground.area(cell);
       if (this.firing > 0) {
         const k = this.firing / COUNT.fireMs;
         for (const [size, color, alpha] of [[1, 0xff9a50, 0.35], [0.7, 0xfff0b0, 0.8], [0.34, 0xffffff, 1]] as const) art.fillStyle(color, alpha * Math.min(1, k * 2)).fillRect((x + (w * (1 - size)) / 2) * TILE, this.y - 20, w * size * TILE, FLOOR * TILE - this.y + 20);
@@ -178,8 +113,8 @@ export class Argument extends Boss {
     this.goal = RAIL.high;
     // En la tercera fase, los extremos donde están las llaves también cuentan.
     const edge = this.phase === 2 ? 1 : 0;
-    const here = Math.max(-edge, Math.min(CELLS.count - 1 + edge, this.cellAt(this.game.player.x)));
-    const others = Array.from({ length: CELLS.count }, (_, i) => i).filter((i) => i !== here && this.cells[i] !== 'hole').sort(() => Math.random() - 0.5);
+    const here = Math.max(-edge, Math.min(CELLS.count - 1 + edge, this.ground.cellAt(this.game.player.x)));
+    const others = Array.from({ length: CELLS.count }, (_, i) => i).filter((i) => i !== here && this.ground.cells[i] !== 'hole').sort(() => Math.random() - 0.5);
     this.marks_ = [here, ...others].slice(0, this.phase === 2 ? KEYS.marks : COUNT.marks);
     let beat = 0;
     this.anims.stop();
@@ -203,15 +138,14 @@ export class Argument extends Boss {
     this.game.fx.shake(7, 260);
     if (this.phase === 0) {
       for (const cell of this.marks_) {
-        if (this.cells[cell] === 'glass') this.breakCell(cell);
-        else if (this.cells[cell] === 'floor') this.cells[cell] = 'glass';
+        this.ground.melt(cell);
       }
     }
     const struck = [...this.marks_];
     this.perform((dt) => {
       this.firing -= dt;
       if (this.firing > COUNT.fireMs * 0.35) for (const cell of struck) {
-        const [x, , w] = this.area(cell);
+        const [x, , w] = this.ground.area(cell);
         this.game.combat.hazards.strike({ x: x * TILE + 4, y: this.y - 10, w: w * TILE - 8, h: FLOOR * TILE - this.y + 10 }, (x + w / 2) * TILE);
       }
       if (this.time > 0) return;
