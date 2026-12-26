@@ -113,6 +113,8 @@ export class Buyer extends Enemy {
     this.loop(`${this.id}/hurt`);
     this.setAlpha(0.8);
     audio.sfx('kill');
+    // Queda en el suelo, no desaparece: la escena siguiente es con los cuatro.
+    this.game.combat.retire(this);
   }
 
   protected act(): void {

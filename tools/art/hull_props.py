@@ -3,6 +3,7 @@ from math import cos, pi, sin
 
 from hull import BRASS, CLOTH, DARK, FOAM, HOT, HULL, INK, NAVY, RUST, SPARK, hull_critters
 from hull_bosses import hull_bosses
+from hull_gifts import hull_gifts
 from pixel import Canvas, cap, ell, poly
 from quarry import art, box
 from voltage import tint
@@ -518,7 +519,7 @@ def scenery() -> dict:
 
 
 def hull_frames() -> dict:
-    return {**hull_critters(), **hull_bosses(), **scenery()}
+    return {**hull_critters(), **hull_bosses(), **scenery(), **hull_gifts()}
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { playlog } from '../core/playlog';
 import { state } from '../core/state';
-import { cleanWater, lingers, miriVisits } from '../core/world';
+import { cleanWater, lingers, miriVisits, tuneOf } from '../core/world';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
 import { getRoom } from '../data/rooms';
 import type { Actor } from '../entities/actor';
@@ -21,6 +21,7 @@ import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
+import { buildGifts } from '../story/gifts';
 import { buildGrid } from '../story/grid';
 import { buildMachinery } from '../story/machinery';
 import { buildAirworks } from '../story/airworks';
@@ -233,7 +234,7 @@ export class GameScene extends Phaser.Scene {
     camera.setBounds(0, 0, this.room.widthPx, this.room.heightPx).setRoundPixels(true);
     camera.startFollow(this.player, true, 0.14, 0.16, 0, 34);
 
-    audio.music(def.music);
+    audio.music(tuneOf(def));
     if (def.map[2]) state.visit(def.id);
     if (def.autosave) state.save({ room: def.id, spawn: arrival.spawn });
     this.ui.enterRoom(def);
@@ -261,6 +262,7 @@ export class GameScene extends Phaser.Scene {
     buildLaboratory(this);
     buildGrid(this);
     buildShipyard(this);
+    buildGifts(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }

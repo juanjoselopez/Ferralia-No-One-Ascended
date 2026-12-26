@@ -175,14 +175,16 @@ export const STAND_FOLK: Record<string, Step[]> = {
   'C9-keep-flue': [...say('tilo', 'C9-keep-flue.1')],
   'C9-keep-swing': [...say('neighbor', 'C9-keep-swing.1')],
   'C9-keep-rail': [...say('candida', 'C9-keep-rail.1')],
-  'C9-relic.1': [...say('eco', 'C9-relic.1.1')],
-  'C9-relic.2': [
-    ...say('rook', 'C9-relic.2.1'),
-    ...say('eco', 'C9-relic.2.2'),
+  'C9-lia-1': [
+    ...say('lia', 'C9-lia-1.1'),
+    ...say('rook', 'C9-lia-1.2'),
+    ...say('lia', 'C9-lia-1.3'),
   ],
-  'C9-relic.3': [
-    ...say('eco', 'C9-relic.3.1'),
-    ...say('rook', 'C9-relic.3.2'),
-    ...say('eco', 'C9-relic.3.3'),
+  'C9-lia-2': [...say('lia', 'C9-lia-2.1')],
+  'C9-miri-1': [
+    ...say('miri', 'C9-miri-1.1'),
+    ...say('rook', 'C9-miri-1.2'),
+    ...say('miri', 'C9-miri-1.3'),
   ],
+  'C9-celia-1': [...say('celia', 'C9-celia-1.1', 'C9-celia-1.2')],
 };

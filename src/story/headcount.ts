@@ -20,7 +20,8 @@ export function stage(game: GameScene, column: number, facing: 1 | -1, row = FLO
   ui.letterbox(true);
 }
 
-const walk = (game: GameScene, person: Phaser.GameObjects.Sprite, id: string, column: number, ms: number): Promise<void> => new Promise((resolve) => {
+/** Alguien camina hasta una columna y se detiene. */
+export const walk = (game: GameScene, person: Phaser.GameObjects.Sprite, id: string, column: number, ms: number): Promise<void> => new Promise((resolve) => {
   person.play(`${id}/run`).setFlipX(column * TILE < person.x);
   game.tweens.add({ targets: person, x: column * TILE, duration: ms, onComplete: () => {
     person.play(`${id}/idle`);

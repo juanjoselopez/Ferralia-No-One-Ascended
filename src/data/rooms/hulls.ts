@@ -66,7 +66,7 @@ export const HULL_ROOMS: RoomDef[] = [
     ...HULL, id: 'cu_deck', name: 'room.cu_deck', theme: 'flag', backdrop: 'flag', music: 'dread', width: 40, height: 23, map: [16, 2, 2, 1], autosave: true,
     solids: [[0, 19, 40, 4], [0, 0, 1, 15], [39, 0, 1, 15]],
     platforms: [[6, 14, 6], [28, 14, 6], [17, 11, 6]],
-    exits: [{ rect: [0, 15, 1, 4], to: 'cu_quay', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'al_ramp', spawn: 'left', requires: 'buyers.dead', until: 'harrow.dead' }],
+    exits: [{ rect: [0, 15, 1, 4], to: 'cu_quay', spawn: 'right' }, { rect: [39, 15, 1, 4], to: 'al_ramp', spawn: 'left', requires: 'C9-buyers-end', until: 'harrow.dead' }],
     spawns: { left: [3, 19], right: [36.5, 19] },
   },
 ];

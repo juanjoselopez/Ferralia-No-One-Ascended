@@ -99,7 +99,7 @@ export const STAND_ROOMS: RoomDef[] = [
     pickups: [{ kind: 'item', id: 'drawing.8', x: 95, y: 12, talk: 'C9-drawing' }],
     examine: [{ x: 30, y: 21, talk: 'C9-count', after: [{ when: ['C9-15'], talk: 'C9-count-after' }] }, { x: 41.4, y: 21, talk: 'C9-fish' }],
     exits: [
-      { rect: [0, 17, 1, 4], to: 'va_bunks', spawn: 'right' }, { rect: [107, 17, 1, 4], to: 'di_gate', spawn: 'left', requires: 'C9-06' },
+      { rect: [0, 17, 1, 4], to: 'va_bunks', spawn: 'right' }, { rect: [107, 17, 1, 4], to: 'di_gate', spawn: 'left', requires: 'C9-ines' },
       { rect: [35.6, 18, 2, 3], to: 'gr_mess', spawn: 'door', door: true, requires: 'C9-06' }, { rect: [61, 18, 2, 3], to: 'gr_loft', spawn: 'door', door: true, requires: 'C9-06' }, { rect: [87, 18, 2, 3], to: 'gr_pool', spawn: 'door', door: true, requires: 'C9-06' },
     ],
     spawns: { left: [3, 21], beacon: [49.4, 21], mess: [36.6, 21], loft: [62, 21], pool: [88, 21], right: [104.5, 21] },
@@ -132,7 +132,10 @@ export const STAND_ROOMS: RoomDef[] = [
     solids: [[0, 19, 64, 7], [0, 0, 64, 5], [0, 5, 1, 14], [63, 5, 1, 14]], carve: [[22, 19, 28, 5]],
     water: [{ x: 22, w: 28, level: 19.8 }],
     props: [...row('door', 19, 5), ...row('toyship', 20.2, 41), ...row('vests', 13.4, 11), ...row('barrel', 19, 58), ...row('noswim', 19, 19.4)],
-    npcs: [{ id: 'nilo', x: 15, y: 19, talk: 'C9-nilo-1', again: 'C9-nilo-2', after: [{ when: ['C9-float', 'C9-nilo-1'], talk: 'C9-nilo-3', once: true }, { when: ['C9-nilo-3'], talk: 'C9-nilo-4' }, { when: ['C9-15', 'C9-nilo-3'], talk: 'C9-nilo-5' }] }],
+    npcs: [
+      { id: 'nilo', x: 15, y: 19, talk: 'C9-nilo-1', again: 'C9-nilo-2', after: [{ when: ['C9-float', 'C9-nilo-1'], talk: 'C9-nilo-3', once: true }, { when: ['C9-nilo-3'], talk: 'C9-nilo-4' }], until: 'C9-nilo-3' },
+      { id: 'nilo', x: 21, y: 19, talk: 'C9-nilo-4', after: [{ when: ['C9-15'], talk: 'C9-nilo-5' }], requires: 'C9-nilo-3' },
+    ],
     examine: [{ x: 58, y: 19, talk: 'C9-tub' }],
     exits: [{ rect: [4, 16, 2, 3], to: 'gr_stand', spawn: 'pool', door: true }],
     spawns: { door: [5, 19] },

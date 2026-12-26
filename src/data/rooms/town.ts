@@ -58,14 +58,14 @@ export const TOWN_ROOMS: RoomDef[] = [
     lanterns: [[1, 20, 9, 7], [20, 42, 8, 8], [42, 64, 7, 8], [80, 99, 8, 7]],
     npcs: [
       { id: 'neighbor', x: 39.5, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }, { when: ['C2-bread-2'], talk: 'C2-bread-3', once: true }] },
-      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }], faceLeft: true },
+      { id: 'worker', x: 42, y: 19, talk: 'P-03-queue', after: [{ when: ['prologue.done'], talk: 'C1-plaza-queue' }, { when: ['C2-15'], talk: 'C2-plaza-queue' }, { when: ['C3-12'], talk: 'C3-plaza-queue' }], faceLeft: true, until: 'C9-01' },
       { id: 'traveler', x: 49, y: 19, talk: 'P-03-traveler', after: [{ when: ['prologue.done'], talk: 'C1-plaza-traveler' }, { when: ['C2-15'], talk: 'C2-plaza-traveler' }], faceLeft: true },
       { id: 'olmo', x: 62, y: 17.5, talk: 'P-03-olmo', after: [
         { when: ['prologue.done'], talk: 'C1-plaza-olmo' }, { when: ['C1-memory-2', 'prologue.done'], talk: 'C1-olmo-doubt', once: true }, { when: ['C1-olmo-lamp'], talk: 'C1-olmo-3' }, { when: ['C2-15'], talk: 'C2-plaza-olmo' }, { when: ['C3-12'], talk: 'C3-plaza-olmo' }, { when: ['C4-lia'], talk: 'C4-olmo' },
       ], faceLeft: true },
       { id: 'lia', x: 68, y: 19, talk: 'P-03-lia', after: [
         { when: ['prologue.done'], talk: 'C1-plaza-lia' }, { when: ['C1-tula-water'], talk: 'C1-lia-water', once: true }, { when: ['C1-lia-water'], talk: 'C1-lia-2' }, { when: ['C2-15'], talk: 'C2-plaza-lia' }, { when: ['C3-12'], talk: 'C3-plaza-lia' }, { when: ['C4-end'], talk: 'C4-lia' }, { when: ['ch7.done'], talk: 'C7-lia-2' }, { when: ['C8-14'], talk: 'C8-lia-1' },
-      ], away: [['C7-01', 'ch7.done']] },
+      ], away: [['C7-01', 'ch7.done'], ['C9-18', 'ch10.done']] },
     ],
     beacon: { x: 14, y: 19, spawn: 'beacon' },
     hints: [{ x: 14, range: 5, text: 'hint.beacon' }],

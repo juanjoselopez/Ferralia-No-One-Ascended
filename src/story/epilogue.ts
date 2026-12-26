@@ -55,7 +55,9 @@ const PINS = [
   { talk: 'C6-pin', after: 'C6-13', left: 3, back: 'lantern', end: { flag: 'ch6.done', title: 'chapter.6.end', caption: 'chapter.6.end.sub' } },
   { talk: 'C7-pin', after: 'C7-13', left: 3, back: 'lantern', end: { flag: 'ch7.done', title: 'chapter.7.end', caption: 'chapter.7.end.sub' } },
   { talk: 'C8-pin', after: 'C8-14', left: 2, back: 'lantern', end: { flag: 'ch8.done', title: 'chapter.8.end', caption: 'chapter.8.end.sub' } },
-] as const satisfies readonly { talk: string; after: string; until?: string; left: number; back: string; hidden?: boolean; end?: { flag: string; title: TextKey; caption: TextKey } }[];
+  // Los últimos salen juntos: ya no hace falta el mapa.
+  { talk: 'C9-pin', after: 'C9-19', from: 2, left: 0, back: 'lantern', letters: 4, end: { flag: 'ch9.done', title: 'chapter.9.end', caption: 'chapter.9.end.sub' } },
+] as const satisfies readonly { talk: string; after: string; until?: string; left: number; from?: number; letters?: number; back: string; hidden?: boolean; end?: { flag: string; title: TextKey; caption: TextKey } }[];
 
 type PinScene = (typeof PINS)[number];
 
@@ -75,7 +77,8 @@ export function returnToPins(game: GameScene): boolean {
 export function pins(game: GameScene): boolean {
   const item = pending();
   if (!item) return false;
-  drawPins(game, item.left + 1);
+  drawPins(game, 'from' in item ? item.from : item.left + 1);
+  if ('letters' in item) drawLetters(game, item.letters);
   const varro = game.things.addPerson('varro', 22, 19);
   const tallyman = game.things.addPerson('tallyman', 13, 19);
   if ('hidden' in item) [varro, tallyman].forEach((person) => person.setTint(0x120c1e));
@@ -94,6 +97,17 @@ export function pins(game: GameScene): boolean {
     game.travel({ room: item.back, spawn: 'beacon', by: 'fade' });
   });
   return true;
+}
+
+/** Cuatro cartas en fila, cada una con el sello de otra ciudad. */
+function drawLetters(game: GameScene, count: number): void {
+  const g = game.add.graphics().setDepth(DEPTH.npc + 1);
+  const seals = [0xd8a83c, 0x3e8a8e, 0x8a3a6a, 0x3a7a9a];
+  for (let i = 0; i < count; i++) {
+    const [x, y] = [(15.6 + i * 1.5) * TILE, 16.7 * TILE];
+    g.fillStyle(0x1a1428).fillRect(x - 1, y - 1, 20, 14).fillStyle(0xf0e8d4).fillRect(x, y, 18, 12).lineStyle(1, 0xb8a888).lineBetween(x, y, x + 9, y + 6).lineBetween(x + 18, y, x + 9, y + 6);
+    g.fillStyle(seals[i % seals.length] ?? 0xffffff).fillCircle(x + 9, y + 7, 3);
+  }
 }
 
 function drawPins(game: GameScene, count: number): void {
