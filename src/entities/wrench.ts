@@ -7,6 +7,7 @@ import { AFTERSHOCK, type ArmDef, ARMS, MAUL, type MoveDef, type MoveId, TRAIL }
 import { COUNTER, GRAIN, NOISE, RISE, ROOK, TEMPER_DAMAGE } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { ANCHOR } from '../config/hull';
+import { CHAIN_FIST } from '../config/ledger';
 import { CHAIN, DISCHARGE, GROUND } from '../config/voltage';
 import { state } from '../core/state';
 import type { MeleeId } from '../data/skills';
@@ -41,6 +42,11 @@ export class Wrench {
     return this.def.moves[this.move];
   }
 
+  /** Sin la Llave, los mismos golpes con la cadena de las muñecas. */
+  private get chained(): boolean {
+    return this.arm === 'wrench' && state.isSeized('wrench');
+  }
+
   get busy(): boolean {
     return this.left > 0;
   }
@@ -57,12 +63,14 @@ export class Wrench {
 
   /** Cuadro que toca ahora: la pose se reparte en lo que dura el golpe, así el arma llega justo cuando hiere. */
   get frame(): string {
-    const { pose, ms } = this.blow;
+    const { pose: usual, ms } = this.blow;
+    const pose = this.chained ? usual.replace('rook/', 'chained/') : usual;
     const count = this.game.anims.get(pose)?.frames.length ?? 1;
     return `${pose}/${Math.min(count - 1, Math.floor(((ms - this.left) / ms) * count))}`;
   }
 
   get divePose(): string {
+    if (state.isSeized('wrench') && state.melee === 'wrench') return 'chained/dive';
     return ARMS[state.melee].dive;
   }
 
@@ -141,6 +149,7 @@ export class Wrench {
     if (late) return audio.sfx('grip');
     this.game.fx.slash(rook, arc, dx, dy);
     audio.sfx(HEAVY_SOUND.has(move) ? 'slashHeavy' : 'slash');
+    if (this.chained) audio.sfx('chain');
   }
 
   private strike(): void {
@@ -158,7 +167,7 @@ export class Wrench {
     // El golpe hacia abajo es del Martillo, lleve lo que lleve en la mano.
     const weapon = move === 'hammer' ? 'maul' : arm;
     game.combat.melee({ x, y: rook.y + box.y, w, h: box.h }, {
-      damage: damage + rook.roll.bonus + temper + (grain ? GRAIN.damage : 0), heavy, launch: move === 'rise', weapon,
+      damage: (damage + rook.roll.bonus + temper + (grain ? GRAIN.damage : 0)) * (this.chained ? CHAIN_FIST : 1), heavy, launch: move === 'rise', weapon,
       fire: Boolean(this.def.fire) && move !== 'hammer', stun: arm === 'maul' && state.skill('bell') ? MAUL.bellMs : 0, ...(move === 'hammer' && { blow: 'hammer' as const }),
     }, this.swing);
     if (this.landed) return;

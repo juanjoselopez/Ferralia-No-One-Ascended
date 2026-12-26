@@ -41,6 +41,7 @@ class Look:
     cane: bool = False
     spear: bool = False                        # la Lanza de fuego, encendida
     maul: bool = False                         # el Martillo sísmico
+    chain: bool = False                        # la cadena de las muñecas
     bulk: float = 0
     # Solo en el acabado nuevo: cabeza de su especie, prendas y proporciones propias.
     species: str = ""
@@ -242,7 +243,16 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
     ex, ey = sx + sin(angle) * 5.4, sy + cos(angle) * 5.4
     low = angle + elbow
     hx, hy = ex + sin(low) * 5.6, ey + cos(low) * 5.6
-    if front and pose.tool is not None:
+    if front and look.chain:
+        # Del grillete de la muñeca cuelga la cadena; al golpear, se estira.
+        t = pose.tool if pose.tool is not None else .1
+        long = 17 if pose.tool is not None else 7
+        for k in range(1, long // 2):
+            u, sag = k / (long / 2), sin(k / (long / 2) * pi) * (2.4 if pose.tool is None else 1.4)
+            c.part([ell(hx + sin(t) * long * u - cos(t) * sag, hy + cos(t) * long * u + sin(t) * sag, 1.9 if k % 2 else 1.4, 1.4 if k % 2 else 1.9)], "#9AA4B4", shade=0)
+        if pose.tool is not None:
+            c.part([ell(hx + sin(t) * (long + 1.6), hy + cos(t) * (long + 1.6), 3)], "#6A7484", shade=1)
+    elif front and pose.tool is not None:
         t = pose.tool
         bx, by = hx + sin(t) * 13, hy + cos(t) * 13
         c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
@@ -506,12 +516,19 @@ LOOKS |= {
     "yara": Look("#CFA878", "#F6E8D0", "#4A6A9A", ears="round", muzzle=4, eye="#6A5030", coat_len=6, hat="#F0F0E8"),
     "auditor": Look("#4A4250", "#8A7C6C", "#1E1A2A", ears="none", muzzle=4, mask="#EFE6D0", coat_len=13, pants="#14101E", boots="#14101E"),
 }
+LOOKS |= {
+    "ofelia": Look("#8E8898", "#C8C0CC", "#7A5A48", ears="round", muzzle=7, eye="#6A4A3A", coat_len=12, bulk=3),
+    "nemesio": Look("#8A6A4A", "#E0C4A0", "#5A6474", ears="none", muzzle=6, eye="#4A3A2A", coat_len=9),
+    "baltasar": Look("#E8B0A4", "#F8D8CC", "#6A7A5A", ears="pointy", muzzle=4, eye="#5A6A8A", coat_len=8, bulk=2),
+    "girl": Look("#34405A", "#F6F2EA", "#C8783E", ears="none", muzzle=3, eye="#4A7AA8", coat_len=7, hat="#B8483E"),
+    "masked": Look("#7A5E48", "#BFA684", "#2C2638", ears="long", muzzle=5, mask="#F6F0E2", coat_len=13, pants="#1A1626", boots="#1A1626"),
+}
 # Miri con la bata de Promedio: la misma, sin nada de lo suyo.
 LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11)
 
 
 # Quienes son más grandes que el resto.
-SIZES = {"marga": 1.12, "nilo": 1.3, "auditor": 1.14, "brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42, "fango": 1.12}
+SIZES = {"ofelia": 1.36, "baltasar": 1.08, "masked": 1.08, "marga": 1.12, "nilo": 1.3, "auditor": 1.14, "brakk": 1.34, "hackett": 1.24, "cardo": 1.3, "mabel": 1.16, "varga": 1.14, "grit": 1.12, "basalto": 1.42, "fango": 1.12}
 
 
 def rolled(fur: str, scarf: str, light: str, i: int):
@@ -567,6 +584,22 @@ def hull_sets() -> dict:
     }
 
 
+def ledger_sets() -> dict:
+    """Capítulo 10: la gente del Entrepuente, la máscara sin rayas y lo que hace el Auditor cuando deja de preguntar."""
+    seat = dict(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), back_arm=.7)
+    sit = [Pose(**seat, arm=.8, elbow=.5, bob=b) for b in (0, .4)]
+    lunge = dict(bob=2, lean=1.5, legs=((1.1, .6), (-1.2, .3)), back_arm=-1.4, flare=4)
+    return {
+        "ofelia": {"idle": idle(), "sit": sit, "call": [Pose(arm=2.5, elbow=.4, back_arm=.6, bob=b) for b in (0, -.5)]},
+        "nemesio": {"idle": idle(), "run": run(), "work": [Pose(crouch=3, lean=.7, arm=1.2 + d, elbow=.8, back_arm=1.1 - d) for d in (0, .3)], "cuffed": [Pose(arm=.7, elbow=1.1, back_arm=.7, bob=b) for b in (0, .3)]},
+        "baltasar": {"idle": idle(), "sit": sit}, "girl": {"idle": idle(), "run": run(), "sit": sit, "point": [Pose(arm=2.3, elbow=.1, back_arm=-.3, bob=b) for b in (0, -.6)]},
+        "masked": {"idle": [Pose(arm=.15, bob=b) for b in (0, .2, .4, .2)], "run": run(), "chalk": [Pose(arm=1.4 + d, elbow=.6, back_arm=.3) for d in (0, .2)], "lever": [Pose(arm=1.9, elbow=.2, back_arm=.2, bob=b) for b in (0, .2)]},
+        "auditor": {"point": [Pose(lean=.5, legs=((.5, .3), (-.5, .2)), arm=1.57, elbow=0, back_arm=.2)], "trace": [Pose(crouch=4, lean=1.1, arm=.6, elbow=.1, back_arm=-.6), Pose(crouch=5, lean=1.2, arm=1, elbow=0, back_arm=-.7)],
+                    "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, glow=True)], "dash": [Pose(**lunge, arm=1.55, elbow=0)], "raise": [Pose(lean=-.5, legs=((.5, .3), (-.5, .2)), arm=3, elbow=.2, back_arm=2.8, flare=1)],
+                    "slam": [Pose(bob=4, lean=1.3, legs=((1.2, 1.1), (-1, .4)), arm=.8, elbow=0, back_arm=.8, flare=3)], "kneel": [Pose(crouch=7, lean=.9, legs=((1.4, 1.5), (-.2, 1.5)), arm=.5, elbow=.3, bob=b) for b in (0, .6)]},
+    }
+
+
 def patient_sets() -> dict:
     """Capítulo 7: gente sentada, gente que espera y un supervisor que tira frascos."""
     seat = dict(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), back_arm=.7)
@@ -593,6 +626,9 @@ def armed_frames() -> dict:
     sets = {
         "spear": (replace(look, spear=True), {"stab": stab, "sweep": SLASH2, "up": UPSLASH, "spin": SPIN, "dash": THRUST, "dive": DIVE,
                                                "wind": [replace(stab[0], bob=b) for b in (0, .6)]}),
+        # Con la cadena de las muñecas: los golpes de la Llave, sin la Llave.
+        "chained": (replace(look, chain=True, gauntlet=True), {"slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "up": UPSLASH, "upslash": UPSLASH, "spin": SPIN, "dive": DIVE, "thrust": THRUST, "rise": UPSLASH,
+                                                "idle": idle(), "sit": patient_sets()["gowned"]["sit"], "kneel": KNEEL}),
         "maul": (replace(look, maul=True), {"swing": slow, "back": [SLASH2[0], *SLASH2], "up": UPSLASH, "spin": SPIN, "dive": DIVE}),
     }
     out = {f"{name}/{anim}/{i}": framed(person, pose, 1) for name, (person, moves) in sets.items() for anim, poses in moves.items() for i, pose in enumerate(poses)}
@@ -637,6 +673,8 @@ def people_frames() -> dict:
     sets |= patients
     sets |= noon_sets()
     sets |= hull_sets()
+    for name, moves in ledger_sets().items():
+        sets[name] = {**sets.get(name, {}), **moves}
     sets["ines"]["sit"] = patients["gowned"]["sit"]
     sets["tallyman"]["sit"] = patients["gowned"]["sit"]
     sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}

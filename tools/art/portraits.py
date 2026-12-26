@@ -415,6 +415,11 @@ def nine() -> Canvas:
     return c
 
 
+def keeper(fur: str, belly: str, mask=True) -> Look:
+    """Los tres guardianes en el acabado clásico: el mismo molde, con máscara y sin ella."""
+    return Look(fur, belly, "#262232", ears="round", muzzle=5, mask="#EAE0CA" if mask else "", eye="#5A3A24")
+
+
 def classic_portraits() -> dict:
     out = {name: generic(look) for name, look in LOOKS.items()}
     crown = out["rattigan"]
@@ -429,5 +434,7 @@ def classic_portraits() -> dict:
     hackett.flat([cap(52, 47, 52, 53, .4)], "#A89878")
     out.update(rook=rook(), miri=miri(), drone=drone(), garm=garm(), voice=voice(), eco=eco(), corwen=corwen(), elia=elia(), rootmother=rootmother(), lucanne=lucanne(), nine=nine(), volta=volta(), kade=kade(), switcher=switcher(),
                remache=bird_face("#E8E0D4", "#E08C36", "#7A4A34", "#343A4A", 26), ostrich=bird_face("#D8A088", "#E08C36", "#C89A38", "#E4CC86", 18, 8), toucan=bird_face("#2A2638", "#EE9E3A", "#863A66", "#8ADAEC", 28),
+               tinta=big_face("#8E4A6A", "#D898A8", "#F0E8D4", "#8E4A6A"), agua=generic(keeper("#4E7A56", "#C8D09A")), simon=generic(keeper("#4E7A56", "#C8D09A", False)),
+               grano=generic(keeper("#C88E54", "#F4E2C0")), rosalba=generic(keeper("#C88E54", "#F4E2C0", False)), aire=generic(keeper("#3E4A66", "#C8CCD8")), julian=generic(keeper("#3E4A66", "#C8CCD8", False)),
                gorilla=big_face("#55525F", "#8C8896", "#38807E", "#E4DCCC"), harrow=harrow(), crab=crab())
     return {name: canvas.outline().image() for name, canvas in out.items()}

@@ -1,16 +1,16 @@
 import type { TextKey } from '../i18n';
 
-export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc' | 'sprint' | 'rail';
-export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag';
-export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'afloat';
-export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'strand' | 'stand' | 'standafter' | 'dry' | 'weld' | 'hull' | 'hull2' | 'hull3' | 'hull4' | 'flag' | 'foreman' | 'none';
+export type Ability = 'dash' | 'spark' | 'dive' | 'grip' | 'mantle' | 'charge' | 'recall' | 'counter' | 'ricochet' | 'ember' | 'boots' | 'lance' | 'rise' | 'frost' | 'sound' | 'roll' | 'mines' | 'hook' | 'wind' | 'disc' | 'lamp' | 'drill' | 'cell' | 'chime' | 'seismic' | 'hammer' | 'seal' | 'mirror' | 'phase' | 'storm' | 'arc' | 'sprint' | 'rail' | 'shackle' | 'swap';
+export type Theme = 'scrap' | 'town' | 'dock' | 'sewer' | 'maker' | 'glass' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'timber' | 'woods' | 'kiln' | 'manor' | 'tar' | 'stilt' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'deckhouse' | 'abyssal';
+export type Backdrop = 'dump' | 'town' | 'roofs' | 'dock' | 'chamber' | 'abyss' | 'sewer' | 'dome' | 'glass' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'lake' | 'stumps' | 'mill' | 'woods' | 'kiln' | 'manor' | 'deck' | 'cabin' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'rock' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'strand' | 'stand' | 'dry' | 'weld' | 'hull' | 'flag' | 'afloat' | 'posts' | 'bilge' | 'tween' | 'store' | 'silo' | 'books' | 'storm' | 'cabin10' | 'deepsea';
+export type MusicId = 'title' | 'dump' | 'festival' | 'chase' | 'boss' | 'rival' | 'dread' | 'miri' | 'chamber' | 'sewer' | 'glass' | 'inn' | 'mirrors' | 'trench' | 'forge' | 'office' | 'river' | 'harbor' | 'gallery' | 'drowned' | 'sluice' | 'stumps' | 'knot' | 'song' | 'mill' | 'woods' | 'kiln' | 'manor' | 'tar' | 'candle' | 'tank' | 'ward' | 'burn' | 'pit' | 'quarry' | 'felt' | 'shaft' | 'geode' | 'listen' | 'vein' | 'marsh' | 'mean' | 'hothouse' | 'lab' | 'calm' | 'still' | 'line' | 'noon' | 'grid' | 'coil' | 'cage' | 'crown' | 'shift' | 'strand' | 'stand' | 'standafter' | 'dry' | 'weld' | 'hull' | 'hull2' | 'hull3' | 'hull4' | 'flag' | 'foreman' | 'posts' | 'bilge' | 'tween' | 'store' | 'books' | 'weather' | 'mask' | 'audit' | 'sinking' | 'none';
 
 /** Rectángulo en baldosas: x, y, ancho, alto. */
 export type TileRect = readonly [x: number, y: number, w: number, h: number];
 /** Tira horizontal en baldosas: x, y, ancho. */
 export type TileStrip = readonly [x: number, y: number, w: number];
 
-export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool' | 'barnacle' | 'riveter' | 'captain' | 'marine' | 'plated' | 'claw';
+export type EnemyKind = 'rat' | 'bat' | 'scout' | 'shield' | 'tallyman' | 'blob' | 'crawler' | 'meter' | 'collector' | 'scorpion' | 'roller' | 'vulture' | 'mirrorer' | 'moth' | 'helio' | 'sapper' | 'sentry' | 'broken' | 'slag' | 'bellows' | 'anvil' | 'welder' | 'lamprey' | 'net' | 'soldier' | 'eel' | 'jelly' | 'turtle' | 'suit' | 'saw' | 'feller' | 'logworm' | 'spore' | 'bramble' | 'soot' | 'pruner' | 'tar' | 'burner' | 'lamper' | 'walker' | 'torch' | 'absent' | 'dropper' | 'queue' | 'mole' | 'golem' | 'echobat' | 'prospector' | 'dangler' | 'listener' | 'vial' | 'twin' | 'sprayer' | 'vine' | 'aseptic' | 'reagent' | 'rodman' | 'polar' | 'jumper' | 'shifter' | 'toll' | 'spool' | 'barnacle' | 'riveter' | 'captain' | 'marine' | 'plated' | 'claw' | 'marker' | 'taker' | 'abacus' | 'stamper' | 'weevil' | 'folder';
 
 export interface PropDef {
   frame: string;
@@ -427,6 +427,38 @@ export interface TurretDef {
   until?: string;
 }
 
+/**
+ * Reja: frena a Rook y a los bultos, pero deja pasar la cadena, la tiza y los disparos.
+ * Con argolla se abre para siempre al tirar de ella; sin argolla, solo se cruza con el Canje.
+ */
+export interface GrateDef {
+  id?: string;
+  column: number;
+  floor: number;
+  /** Alto en baldosas. */
+  h?: number;
+  tug?: readonly [x: number, y: number];
+}
+
+/** Balanza: se abre cuando los dos platos pesan lo mismo. Bultos y Rook pesan uno cada uno. */
+export interface ScaleDef extends LatchDef {
+  /** Centro y fila de cada plato en equilibrio. */
+  a: readonly [x: number, y: number];
+  b: readonly [x: number, y: number];
+  /** Lo que ya viene cargado en cada plato. */
+  load?: readonly [a: number, b: number];
+  /** Cuánto sube o baja cada plato, en baldosas. */
+  travel?: number;
+}
+
+/** Sello en la pared: mientras esté, en la sala no funcionan esos poderes. Se rompe a golpes o tirando de él. */
+export interface BanDef {
+  id: string;
+  powers: readonly Ability[];
+  x: number;
+  y: number;
+}
+
 /** Lugar donde el Recuerdo de Eco muestra algo que comentar. */
 export interface RecallDef {
   x: number;
@@ -601,6 +633,17 @@ export interface RoomDef {
   rotten?: readonly TileStrip[];
   /** Marejada: fila hasta donde sube, ciclo, desfase y hacia dónde queda el mar. */
   surge?: { high: number; ms: number; offset?: number; sea: 1 | -1 };
+  /** Bultos de dos por dos: columna del centro y fila donde se apoyan. Vuelven a su lugar al salir de la sala. */
+  parcels?: readonly (readonly [x: number, floor: number])[];
+  grates?: readonly GrateDef[];
+  scales?: readonly ScaleDef[];
+  ban?: BanDef;
+  /** Puertas tapiadas con una marca de tiza: las borra el agua o el Viento. */
+  chalks?: readonly LatchDef[];
+  /** Lo que hay en `mud` es grano. */
+  grain?: boolean;
+  /** Llueve: la tiza no dura. */
+  rain?: boolean;
   plates?: readonly PlateDef[];
   /** Miri acompaña aquí mientras dura su visita al Yermo. */
   escort?: boolean;

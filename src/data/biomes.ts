@@ -10,12 +10,16 @@ import { CAGE_ROOMS, CROWN_ROOMS } from './rooms/cage';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
+import { BILGE_ROOMS, TWEEN_ROOMS } from './rooms/bilge';
+import { BOOK_ROOMS, DECK_ROOMS } from './rooms/books';
 import { DRY_ROOMS } from './rooms/drydock';
 import { FLAG_ROOMS } from './rooms/flagship';
 import { HULL_ROOMS } from './rooms/hulls';
 import { STAND_ROOMS, STRAND_ROOMS } from './rooms/strand';
 import { WELD_ROOMS } from './rooms/weldshop';
 import { GEODE_ROOMS } from './rooms/geode';
+import { POST_ROOMS } from './rooms/posts';
+import { STORE_ROOMS } from './rooms/store';
 import { GLASS_ROOMS } from './rooms/glass';
 import { HOTHOUSE_ROOMS } from './rooms/hothouse';
 import { KILN_ROOMS, MANOR_ROOMS } from './rooms/kilns';
@@ -108,6 +112,12 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'weld', name: 'biome.weld', color: 0x4a5a80, rooms: WELD_ROOMS, sheet: 'weld' },
   { id: 'hull', name: 'biome.hull', color: 0x5a8088, rooms: HULL_ROOMS, sheet: 'fleet' },
   { id: 'flag', name: 'biome.flag', color: 0xa85a5a, rooms: FLAG_ROOMS, sheet: 'fleet' },
+  { id: 'posts', name: 'biome.posts', color: 0x5a6a8a, rooms: POST_ROOMS },
+  { id: 'bilge', name: 'biome.bilge', color: 0x4a7a78, rooms: BILGE_ROOMS, sheet: 'hold' },
+  { id: 'tween', name: 'biome.tween', color: 0xc08a50, rooms: TWEEN_ROOMS, sheet: 'hold' },
+  { id: 'store', name: 'biome.store', color: 0x8a6a90, rooms: STORE_ROOMS, sheet: 'stock' },
+  { id: 'books', name: 'biome.books', color: 0x6a9070, rooms: BOOK_ROOMS, sheet: 'ledger' },
+  { id: 'deck', name: 'biome.deck', color: 0x6a7a9a, rooms: DECK_ROOMS, sheet: 'ledger' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

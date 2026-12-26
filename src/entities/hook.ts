@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
+import { SHACKLE } from '../config/ledger';
 import { HOOK, ROOK } from '../config/physics';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
@@ -77,9 +78,9 @@ export class Hook {
    */
   asked(dashing: boolean): boolean {
     if (input.pressed('dash')) [this.since, this.spent] = [0, false];
-    if (!state.can('hook') || this.active || this.spent || this.since > HOOK.orderMs || !input.down('up') || !input.down('dash')) return false;
+    if (!(state.can('hook') || state.can('shackle')) || this.active || this.spent || this.since > HOOK.orderMs || !input.down('up') || !input.down('dash')) return false;
     // Un Impulso en marcha solo se corta si de verdad hay de dónde colgarse.
-    if (dashing && !this.nearestAnchor()) return false;
+    if (dashing && !(state.can('hook') && this.nearestAnchor())) return false;
     if (this.rest > 0) return true;
     this.spent = true;
     this.launch();
@@ -90,15 +91,18 @@ export class Hook {
   private launch(): void {
     const { rook } = this;
     this.rest = HOOK.restMs;
-    const ring = this.nearestAnchor();
+    const ring = state.can('hook') ? this.nearestAnchor() : undefined;
+    // La cadena agarra lo que tenga delante; las argollas de arriba siguen siendo del Garfio.
+    if (!ring && rook.shackle.launch()) return;
     if (ring?.pull) {
       this.reach(ring);
       return ring.pull();
     }
     if (ring) return this.hang(ring);
-    const foe = this.nearestFoe();
-    if (foe) this.catch(foe);
-    else this.reach({ x: rook.x + rook.facing * 70, y: rook.y - HAND_PX - 90 });
+    const foe = state.can('hook') ? this.nearestFoe() : undefined;
+    if (foe) this.haul(foe);
+    else if (state.can('hook')) this.reach({ x: rook.x + rook.facing * 70, y: rook.y - HAND_PX - 90 });
+    else this.reach({ x: rook.x + rook.facing * SHACKLE.reachPx * 0.6, y: rook.y - HAND_PX });
   }
 
   private hang({ x, y }: Anchor): void {
@@ -203,7 +207,8 @@ export class Hook {
     });
   }
 
-  private catch(foe: Enemy): void {
+  /** Trae a los livianos y lleva a Rook hasta los pesados. */
+  haul(foe: Enemy): void {
     const { rook } = this;
     audio.sfx('grip');
     this.game.fx.spark(foe.x, foe.middle.y);
@@ -233,7 +238,7 @@ export class Hook {
   }
 
   /** La soga sale, no encuentra dónde y vuelve. */
-  private reach(to: { x: number; y: number }): void {
+  reach(to: { x: number; y: number }): void {
     this.anchor = { x: to.x, y: to.y };
     this.mode = 'miss';
     this.left = HOOK.missMs;
@@ -242,8 +247,9 @@ export class Hook {
 
   private draw(): void {
     this.rope.clear();
-    if (this.mode === 'idle') return;
-    const { rook, anchor } = this;
+    const { rook } = this;
+    const anchor = rook.shackle.tip ?? (this.mode === 'idle' ? undefined : this.anchor);
+    if (!anchor) return;
     const [x, y] = [Math.round(rook.x + rook.facing * 4), Math.round(rook.y - HAND_PX)];
     this.rope.lineStyle(3, 0x1a1228).lineBetween(x, y, anchor.x, anchor.y).lineStyle(1, 0xf2d7b0).lineBetween(x, y, anchor.x, anchor.y);
     this.rope.fillStyle(0x1a1228).fillCircle(anchor.x, anchor.y, 4).fillStyle(0xd8a03c).fillCircle(anchor.x, anchor.y, 2.5);

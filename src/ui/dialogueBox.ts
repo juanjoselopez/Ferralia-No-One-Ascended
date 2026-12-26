@@ -16,7 +16,7 @@ const FRAME = { x: BOX.x + 4, y: BOX.y + 4, inset: 4 } as const;
 const TEXT_X = BOX.x + 106;
 const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
-const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice' };
+export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
 /** Lo que se dice en voz baja se ve más apagado. */

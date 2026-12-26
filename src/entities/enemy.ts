@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import type { Element } from '../config/ailments';
+import { SWAP } from '../config/ledger';
 import { BLAZE, DROWN, FROST, GALE, RISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import type { EnemyKind } from '../core/types';
@@ -65,6 +66,23 @@ export abstract class Enemy extends Actor {
   readonly aquatic: boolean = false;
   /** Su reloj es parte de un acertijo: no se apura con el ritmo de las peleas. */
   protected readonly timed: boolean = false;
+  /** La cadena lo alcanza. A un jefe, solo si su pelea lo permite. */
+  get graspable(): boolean {
+    return !this.scripted;
+  }
+
+  /** La cadena tira de lo que lo cubre: escudo o máscara. Devuelve true si le quitó algo. */
+  disarm(): boolean {
+    return false;
+  }
+
+  /** Quedó donde estaba Rook, y tarda en entenderlo. */
+  swapTo(x: number, feet: number): void {
+    this.body.reset(x, feet);
+    this.stunned = SWAP.stunMs;
+    this.flash(160);
+  }
+
   readonly burning: Burning;
   readonly venom: Venom;
   protected stunned = 0;

@@ -34,6 +34,10 @@ import { onepiece } from './onepiece';
 import { eightofeight } from './eightofeight';
 import { standfolk } from './standfolk';
 import { shipyard } from './shipyard';
+import { onaccount } from './onaccount';
+import { settled } from './settled';
+import { tallyship } from './tallyship';
+import { whatsleft } from './whatsleft';
 import { unlabeled } from './unlabeled';
 import { verdin } from './verdin';
 import type { TextKey } from './index';
@@ -76,6 +80,10 @@ export const en: Record<TextKey, string> = {
   ...eightofeight.en,
   ...standfolk.en,
   ...shipyard.en,
+  ...whatsleft.en,
+  ...settled.en,
+  ...onaccount.en,
+  ...tallyship.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',

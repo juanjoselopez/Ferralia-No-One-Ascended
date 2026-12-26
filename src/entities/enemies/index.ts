@@ -22,6 +22,7 @@ import { Sprayer, Twin, Vial } from './verdin';
 import { Jumper, Polar, Shifter } from './current';
 import { Rodman, Spool, Toll } from './volt';
 import { Bramble, Pruner, Soot, Spore } from './woods';
+import { Abacus, Folder, Marker, Stamper, Taker, Weevil } from './ledger';
 import { Captain, Marine } from './navy';
 import { Barnacle, Claw, Plated, Riveter } from './yard';
 
@@ -96,6 +97,12 @@ const FACTORIES: Record<EnemyKind, Factory> = {
   marine: (game, x, y) => new Marine(game, x, y),
   plated: (game, x, y) => new Plated(game, x, y),
   claw: (game, x, y) => new Claw(game, x, y),
+  marker: (game, x, y) => new Marker(game, x, y),
+  taker: (game, x, y) => new Taker(game, x, y),
+  abacus: (game, x, y) => new Abacus(game, x, y),
+  stamper: (game, x, y) => new Stamper(game, x, y),
+  weevil: (game, x, y) => new Weevil(game, x, y),
+  folder: (game, x, y) => new Folder(game, x, y),
 };
 
 export function spawnEnemy(game: GameScene, kind: EnemyKind, x: number, y: number): Enemy {

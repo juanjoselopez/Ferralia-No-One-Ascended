@@ -23,6 +23,8 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'boots', group: 'move', frame: 'item/boots/0', keys: { keyboard: 'Z Z', gamepad: 'A A', touch: 'Z Z' } },
   { ability: 'roll', group: 'move', frame: 'item/roll/0', keys: { keyboard: '▾Shift', gamepad: '▾RB', touch: '▾»' } },
   { ability: 'hook', group: 'move', frame: 'item/hook/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
+  { ability: 'shackle', group: 'move', frame: 'item/shackle/0', keys: { keyboard: '▴Shift', gamepad: '▴RB', touch: '▴»' } },
+  { ability: 'swap', group: 'move', frame: 'item/swap/0', keys: { keyboard: '▴Shift…', gamepad: '▴RB…', touch: '▴»…' } },
   { ability: 'phase', group: 'move', frame: 'item/phase/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
   { ability: 'sprint', group: 'move', frame: 'item/sprint/0', keys: { keyboard: 'Shift…', gamepad: 'RB…', touch: '»…' } },
   { ability: 'dive', group: 'fight', frame: 'item/dive/0', keys: same('▾X') },
@@ -59,7 +61,7 @@ export const HINT_NEEDS: Partial<Record<TextKey, Ability>> = {
   'hint.focus': 'lamp', 'hint.glint': 'lamp', 'hint.burst': 'lamp', 'hint.drill': 'drill',
   'hint.seal': 'seal', 'hint.relay': 'mirror',
   'hint.fence': 'phase', 'hint.circuit': 'storm', 'hint.bridge': 'arc',
-  'hint.sprint': 'sprint', 'hint.bulkhead': 'sprint', 'hint.skim': 'sprint', 'hint.blastdoor': 'rail',
+  'hint.sprint': 'sprint', 'hint.bulkhead': 'sprint', 'hint.skim': 'sprint', 'hint.blastdoor': 'rail', 'hint.tug': 'shackle', 'hint.parcel': 'shackle', 'hint.swap': 'swap',
   'hint.chime': 'chime', 'hint.seismic': 'seismic', 'hint.hammer': 'hammer',
 };
 
@@ -97,4 +99,6 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   arc: { name: 'ability.arc', text: 'ability.arc.text', heading: 'ui.ability' },
   sprint: { name: 'ability.sprint', text: 'ability.sprint.text', heading: 'ui.ability' },
   rail: { name: 'ability.rail', text: 'ability.rail.text', heading: 'ui.ability' },
+  shackle: { name: 'ability.shackle', text: 'ability.shackle.text', heading: 'ui.ability' },
+  swap: { name: 'ability.swap', text: 'ability.swap.text', heading: 'ui.ability' },
 };

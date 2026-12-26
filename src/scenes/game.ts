@@ -32,11 +32,14 @@ import { buildCrystals, type Chime } from '../story/crystals';
 import { buildQuarry, type LooseRock } from '../story/quarry';
 import { buildThickets } from '../story/thickets';
 import { buildLaboratory } from '../story/laboratory';
+import { buildLedger } from '../story/ledger';
 import { buildShipyard } from '../story/shipyard';
 import { buildWaterworks } from '../story/waterworks';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
 import { Combat } from '../systems/combat';
+import { Embargo } from '../systems/embargo';
+import type { Catch } from '../systems/parcels';
 import { Compass } from '../systems/compass';
 import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
@@ -132,6 +135,14 @@ export class GameScene extends Phaser.Scene {
   readonly lamps: WallLamp[] = [];
   /** Argollas, ramas y cosas de las que se puede tirar. */
   readonly anchors: Anchor[] = [];
+  /** Bultos y argollas de palanca que alcanza la cadena. */
+  readonly catches: Catch[] = [];
+  /** A quién le interesa que Rook haya cambiado de lugar. */
+  readonly onSwap: (() => void)[] = [];
+  /** Lo que borra una ráfaga: cada uno mira si el lugar es el suyo. */
+  readonly wipes: ((area: Rect) => boolean)[] = [];
+  /** Marcas de tiza sobre Rook. */
+  embargo!: Embargo;
   /** Ritmo de la corriente; sin él, todo está siempre encendido. */
   pulse!: Pulse;
   volts!: Volts;
@@ -173,6 +184,9 @@ export class GameScene extends Phaser.Scene {
     this.chimes.length = 0;
     this.rocks.length = 0;
     this.rubble.length = 0;
+    this.catches.length = 0;
+    this.onSwap.length = 0;
+    this.wipes.length = 0;
     this.zones = [];
     this.heals = [];
     this.watchers = [];
@@ -192,7 +206,9 @@ export class GameScene extends Phaser.Scene {
     delete this.storm;
     delete this.polarity;
 
+    state.banned = def.ban && !state.has(def.ban.id) ? def.ban.powers : [];
     this.fx = new Effects(this);
+    this.embargo = new Embargo(this);
     this.volts = new Volts(this);
     this.combat = new Combat(this);
     this.mines = new Mines(this);
@@ -262,6 +278,7 @@ export class GameScene extends Phaser.Scene {
     buildLaboratory(this);
     buildGrid(this);
     buildShipyard(this);
+    buildLedger(this);
     buildGifts(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
@@ -278,6 +295,7 @@ export class GameScene extends Phaser.Scene {
     this.eco?.tick(dt);
     this.lamp.tick(dt);
     this.ailments.tick(dt);
+    this.embargo.tick(dt);
     this.combat.tick(dt);
     this.gas.tick(dt);
     this.noise.tick(dt);

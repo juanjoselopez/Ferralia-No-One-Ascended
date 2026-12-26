@@ -8,6 +8,7 @@ import faces_grove as grove
 import faces_harbor as harbor
 import faces_hull as hull
 import faces_lab as lab
+import faces_ledger as ledger
 import faces_lead as lead
 import faces_machines as machines
 import faces_quarry as quarry
@@ -33,6 +34,7 @@ CAST = {
     lab: ("remedios", "nico", "sloth", "volunteer", "fango", "lucanne", "nine"),
     volt: ("nela", "casimiro", "abel", "dominga", "salas", "volta", "kade", "switcher"),
     hull: ("remache", "harrow", "marga", "nilo", "yara", "auditor", "ostrich", "gorilla", "toucan", "crab"),
+    ledger: ("ofelia", "nemesio", "baltasar", "girl", "tinta", "masked", "agua", "simon", "grano", "rosalba", "aire", "julian"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 
@@ -56,12 +58,13 @@ def cast_sheet() -> Image.Image:
     """Cada retrato junto a su sprite: la forma rápida de ver si alguien no se parece a sí mismo."""
     from creatures import creature_frames
     from hull_bosses import hull_bosses
+    from ledger_bosses import ledger_bosses
     from people import people_frames
     from tide import tide_frames
     from timber import timber_frames
 
-    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames(), **hull_bosses()}
-    alias = {"drone": "scout/fly/0"}
+    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames(), **hull_bosses(), **ledger_bosses()}
+    alias = {"drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
     frames = {name.split("/")[1]: image for name, image in portrait_frames().items()}
     sheet = Image.new("RGB", (columns * wide * zoom, -(-len(frames) // columns) * tall * zoom), (44, 33, 70))
