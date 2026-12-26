@@ -221,7 +221,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Poderes:** Impulso de fase, Chip de Tormenta y Cadena de arco. **Técnicas:** Toma a tierra, Fusible, Descarga, Rebote y Dinamo. **Estado nuevo:** Calambre.
 - **Dos misiones principales y seis secundarias.** *El turno* vuelve a visitar gente de cinco capítulos. Cuatro secretos nuevos en salas antiguas.
 - **Siete temas nuevos.**
-- **Corregido al probar:** dos misiones compartían identificador; el Impulso de fase no hería a quien llevaba escudo; las llaves subían y bajaban con la misma serie de golpes; el cielo de Mediodía seguía celeste cuando hablaban de las estrellas.
+- **Corregido al probar:** dos misiones compartían identificador; el Impulso de fase no hería a quien llevaba escudo; las llaves subían y bajaban con la misma serie de golpes; el cielo de Mediodía seguía celeste cuando hablaban de las estrellas; Miri rebotaba sin parar sobre un Topo quieto (capítulo 6).
 - **Sin validar por una persona:** la dificultad, si la Jaula a oscuras da tensión o cansa, la música y si las escenas emocionan. El jugador automático usa vida infinita.
 
 ### 2026-12-25 · Música propia para la portada
