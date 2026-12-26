@@ -107,7 +107,7 @@ async function lookBelow(game: GameScene): Promise<void> {
   stage(game, 14, 1);
   things.addPerson('remache', 18.6, FLOOR, true).play('remache/talk');
   const curtain = game.add.image(28 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/weldcurtain/0').setOrigin(0.5, 1).setDepth(DEPTH.npc + 1);
-  const crew = (['worker', 'neighbor', 'traveler', 'neighbor'] as const).map((id, i) => things.addPerson(id, 25.4 + i * 1.9, FLOOR, true).setAlpha(0));
+  (['worker', 'neighbor', 'traveler', 'neighbor'] as const).map((id, i) => things.addPerson(id, 25.4 + i * 1.9, FLOOR, true));
   await game.wait(700);
   ui.openCurtain('fade');
   await game.wait(1100);
@@ -115,7 +115,6 @@ async function lookBelow(game: GameScene): Promise<void> {
   // La cortina se corre hacia un lado: detrás había gente.
   curtain.setFrame('prop/weldcurtain/1').setOrigin(0, 1).setX(curtain.x - curtain.width / 2);
   game.tweens.add({ targets: curtain, scaleX: 0.16, duration: 520, ease: 'Sine.inOut' });
-  game.tweens.add({ targets: crew, alpha: 1, duration: 300 });
   await game.wait(1000);
   await ui.talk('C9-remache-end');
   ui.letterbox(false);

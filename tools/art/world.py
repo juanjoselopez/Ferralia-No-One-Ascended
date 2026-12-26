@@ -1,10 +1,11 @@
 """Baldosas, objetos de escenario y fondos con profundidad."""
-from math import cos, pi, sin
+from math import cos, sin
 
 import numpy as np
 from PIL import Image
 
 from pixel import Canvas, cap, ell, mix, poly, rgb, tones
+from supports import PARTS, supports
 
 T = 16
 # Cada tema: relleno, detalle, superficie superior y plataforma.
@@ -69,7 +70,7 @@ THEMES = {
 # Temas que comparten la trama de otro, con sus propios colores.
 PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
-COLUMNS = 24
+COLUMNS = 24 + len(PARTS)
 
 
 def fill_tile(theme, rng):
@@ -253,7 +254,10 @@ def tileset() -> Image.Image:
     sheet = np.zeros((T * len(THEMES), T * COLUMNS, 4), np.uint8)
     for row, (theme, colors) in enumerate(THEMES.items()):
         _, detail, top, board = (rgb(v) for v in colors)
-        for col in range(COLUMNS):
+        # Aparte, para que los apoyos no cambien el azar de las baldosas.
+        for col, px in enumerate(supports(theme, colors, np.random.default_rng(row + 900))):
+            sheet[row * T:(row + 1) * T, (24 + col) * T:(25 + col) * T] = px
+        for col in range(SPIKE + 1):
             px = np.zeros((T, T, 4), np.uint8)
             if col < PLATFORM:
                 px[..., :3], px[..., 3] = fill_tile(theme, rng), 255
@@ -531,179 +535,3 @@ def prop_frames() -> dict:
     hole.flat([cap(5, 1, 67, 1, .8)], "#4FC7B4")
     p["hole"] = hole
     return {f"prop/{name}": canvas.image() for name, canvas in p.items()}
-
-
-# ---------------------------------------------------------------- fondos
-
-BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
-BW, BH = 640, 360
-
-
-def sky(stops):
-    """Degradado con tramado ordenado: pocas tintas, transición suave."""
-    colors = np.array([rgb(s) for s in stops], float)
-    t = np.linspace(0, len(colors) - 1.001, BH)[:, None] + (np.tile(BAYER, (BH // 4, BW // 4)) - .5) * .9
-    index = np.clip(np.round(t), 0, len(colors) - 1).astype(int)
-    out = np.zeros((BH, BW, 4), np.uint8)
-    out[..., :3], out[..., 3] = colors[index], 255
-    return out
-
-
-def disc(px, cx, cy, r, color, halo):
-    y, x = np.mgrid[0:BH, 0:BW]
-    d = np.hypot(x - cx, y - cy)
-    for k, t in ((3.2, .18), (2.2, .3), (1.5, .5)):
-        ring = (d < r * k) & (np.tile(BAYER, (BH // 4, BW // 4)) < t * 1.6)
-        px[ring, :3] = (px[ring, :3] * .55 + np.array(rgb(halo)) * .45).astype(np.uint8)
-    px[d < r, :3] = rgb(color)
-
-
-def skyline(seed, color, base, kind, light=None):
-    """Silueta que se repite cada 640 px. `kind` elige qué se ve en el horizonte."""
-    rng, c = np.random.default_rng(seed), Canvas(BW, BH)
-    shapes, lights = [], []
-
-    def add(*items):
-        for item in items:   # Copia a ambos lados para que el borde calce.
-            for dx in (-BW, 0, BW):
-                if item[0] == "poly":
-                    shapes.append(("poly", tuple((x + dx, y) for x, y in item[1])))
-                elif item[0] == "ell":
-                    shapes.append(("ell", item[1] + dx, *item[2:]))
-                else:
-                    shapes.append(("cap", item[1] + dx, item[2], item[3] + dx, *item[4:]))
-
-    x = 0
-    while x < BW:
-        w, h = rng.uniform(30, 90), rng.uniform(15, 70)
-        if kind == "factory":
-            add(poly((x, BH), (x, base - h * .5), (x + w, base - h * .5), (x + w, BH)))
-            for k in range(rng.integers(1, 4)):
-                sx, sh = x + 8 + k * 16, h + rng.uniform(20, 80)
-                add(poly((sx - 5, base), (sx - 3, base - sh), (sx + 4, base - sh), (sx + 6, base)))
-                lights.append((sx - 1, base - sh - 2, "#E8505A"))
-        elif kind == "dunes":
-            add(ell(x + w / 2, base + 30, w, 30 + h * .7))
-            if rng.random() < .5:
-                add(cap(x + w / 2, base, x + w / 2 + rng.uniform(-24, 24), base - h - 14, 2.4, 1.4))
-        elif kind == "roofs":
-            top = base - h * .8
-            add(poly((x, BH), (x, top), (x + w * .5, top - 18), (x + w, top), (x + w, BH)), poly((x + w * .7, top), (x + w * .7, top - 24), (x + w * .8, top - 24), (x + w * .8, top)))
-            for k in range(int(w // 18)):
-                if rng.random() < .6:
-                    lights.append((x + 8 + k * 16, top + 14 + 14 * rng.integers(0, 3), light))
-        elif kind == "cranes":
-            add(poly((x, BH), (x, base - h * .4), (x + w, base - h * .4), (x + w, BH)))
-            if rng.random() < .6:
-                m = x + w / 2
-                add(cap(m, base, m, base - 130, 2.6), cap(m - 26, base - 118, m + 74, base - 124, 1.8), cap(m, base - 142, m + 70, base - 124, .8), cap(m + 60, base - 122, m + 60, base - 86, .7))
-        elif kind == "pipes":
-            add(cap(x, base - h, x + w * 1.3, base - h, 7), cap(x + w * .4, base - h, x + w * .4, BH, 5), poly((x + w * .4 - 9, base - h + 24), (x + w * .4 + 9, base - h + 24), (x + w * .4 + 9, base - h + 32), (x + w * .4 - 9, base - h + 32)))
-            if rng.random() < .5:
-                add(ell(x + w * .8, base - h * .3, 15))
-        else:   # Bóveda humana
-            add(poly((x + 6, BH), (x + 6, 0), (x + 22, 0), (x + 22, BH)), poly((x, base), (x + w, base), (x + w, base + 6), (x, base + 6)))
-        x += w * (.8 if kind != "maker" else 1.1)
-    if kind == "factory":
-        add(poly((0, base - 8), (BW, base - 8), (BW, BH), (0, BH)))
-    c.flat(shapes, color)
-    edge = mix(rgb(color), (255, 214, 170), .16)
-    solid = c.px[..., 3] > 0
-    top = solid & ~np.roll(solid, 1, axis=0)
-    c.px[top, :3] = edge
-    for lx, ly, tint in lights:
-        if tint and 0 <= lx < BW - 4:
-            c.dot(lx, ly, tint, 2 if tint == "#E8505A" else 4, 2 if tint == "#E8505A" else 5)
-    # Bruma: la base se funde con el fondo.
-    return c.px
-
-
-def haze(px, color, start):
-    t = np.clip((np.arange(BH) - start) / (BH - start), 0, 1)[:, None] * .8
-    hit = (np.tile(BAYER, (BH // 4, BW // 4)) < t) & (px[..., 3] > 0)
-    px[hit, :3] = rgb(color)
-    return px
-
-
-def smoke(px, xs, base, color):
-    rng = np.random.default_rng(2)
-    c = Canvas(BW, BH)
-    c.px = px
-    for x in xs:
-        for k in range(26):
-            cx, cy, r = x + k * 2.6 + rng.uniform(-3, 3), base - k * 7, 3 + k * .75
-            c.flat([ell(cx + dx, cy, r) for dx in (-BW, 0, BW)], color)
-    return c.px
-
-
-def backdrops() -> dict:
-    dump = sky(["#4A2E5C", "#7A3E62", "#B2525A", "#E07A4C", "#F5A85A", "#FFD48A"])
-    disc(dump, 450, 236, 34, "#FFF0C0", "#FFD080")
-    town = sky(["#2A1E48", "#48306A", "#7A4478", "#B8606E", "#E88E68", "#F8B878"])
-    roofs = sky(["#1A1638", "#2C2356", "#4A3478", "#744A8A", "#A0608A", "#C87C84"])
-    disc(roofs, 150, 84, 20, "#F4E8D8", "#A890C8")
-    dock = sky(["#0E0E24", "#171836", "#25254E", "#3A305E", "#5A3A62", "#7A4458"])
-    chamber = sky(["#16343C", "#1E444C", "#28565C", "#32686C", "#3E7A7A", "#4A8A88"])
-    abyss = sky(["#0C1030", "#1C1C4A", "#3C2C66", "#744274", "#C0626C", "#F09A68"])
-    far = smoke(skyline(31, "#3A2850", 268, "dunes"), [40 + i * 80 for i in range(8)], 214, "#4A3258")
-    c = Canvas(BW, BH)
-    c.px = far
-    for i in range(8):   # Los ocho complejos, visibles desde el abismo.
-        x = 40 + i * 80
-        c.flat([poly((x - 16, 268), (x - 13, 236), (x + 14, 236), (x + 17, 268)), poly((x - 5, 240), (x - 3, 212), (x + 4, 212), (x + 6, 240))], "#241A3C")
-        c.dot(x - 1, 214, "#FF6A4A", 3, 2)
-        for k in range(3):
-            c.dot(x - 9 + k * 8, 250, "#FFB45A", 2, 3)
-    sewer = sky(["#0E1618", "#121E20", "#182A2A", "#1E3632", "#26443A", "#304E3C"])
-    dome = sky(["#0C1030", "#121640", "#1A1E50", "#262860", "#34326C", "#443C74"])
-    rng = np.random.default_rng(9)   # Estrellas tras la cúpula.
-    for _ in range(90):
-        x, y = rng.integers(0, BW), rng.integers(0, 230)
-        dome[y, x, :3] = rgb(("#8890C8", "#D8DCF8", "#FFF4D0")[rng.integers(0, 3)])
-    ribs = Canvas(BW, BH)
-    ribs.flat([cap(x, 0, x, BH, 3) for x in range(0, BW + 1, 160)] + [cap(0, y, BW, y, 2) for y in (70, 170, 270)], "#2A2848")
-    glass = sky(["#5FAEBC", "#84C6C6", "#ACDACC", "#D2E8CC", "#F2ECC8", "#FBE2B0"])
-    disc(glass, 470, 70, 30, "#FFFFF4", "#FFF6D8")
-    far = smoke(skyline(61, "#8AB8B8", 286, "dunes"), [186, 214], 168, "#9CBCB8")   # En el horizonte, solo Crisol.
-    crisol = Canvas(BW, BH)
-    crisol.px = far
-    crisol.flat([poly((140, 290), (146, 226), (250, 226), (258, 290)), poly((178, 230), (181, 172), (191, 172), (194, 230)), poly((206, 230), (209, 172), (219, 172), (222, 230)), poly((150, 228), (170, 208), (174, 228))], "#6E9EA4")
-    for x in (158, 176, 200, 224, 240):
-        crisol.dot(x, 246, "#F0A060", 3, 4)
-    # Tras la caída: sin humo ni luces, y una chimenea partida.
-    ruin = Canvas(BW, BH)
-    ruin.px = skyline(61, "#8AB8B8", 286, "dunes")
-    ruin.flat([poly((140, 290), (148, 250), (166, 236), (182, 246), (204, 230), (222, 252), (246, 240), (258, 290)), poly((178, 246), (181, 206), (187, 212), (191, 200), (194, 246)), poly((206, 246), (209, 232), (220, 226), (222, 246))], "#6E9EA4")
-    # Campo de Espejos: hileras de paneles y la torre que recibe su luz.
-    rows = Canvas(BW, BH)
-    rows.px = haze(skyline(65, "#7AAAB0", 296, "dunes"), "#D8E4C8", 270)
-    rows.flat([poly((400, 300), (412, 90), (428, 90), (440, 300)), poly((404, 92), (408, 66), (432, 66), (436, 92))], "#6A98A4")
-    rows.flat([ell(420, 78, 9)], "#FFF6D0")
-    panels = Canvas(BW, BH)
-    for x in range(20, BW, 80):
-        panels.flat([cap(x, 300, x, 336, 2), poly((x - 26, 306), (x + 18, 282), (x + 28, 292), (x - 16, 317))], "#5C8C98")
-        panels.flat([poly((x - 20, 305), (x + 15, 286), (x + 19, 290), (x - 16, 309))], "#A8DCE0")
-    panels.flat([poly((0, 336), (BW, 336), (BW, BH), (0, BH))], "#5C949C")
-    trench = sky(["#141E1C", "#1A2826", "#203330", "#28403A", "#2E4A42", "#34544A"])
-    beams = Canvas(BW, BH)
-    beams.flat([poly((x, 0), (x + 8, 0), (x + 8, BH), (x, BH)) for x in range(30, BW, 107)] + [poly((0, y), (BW, y), (BW, y + 6), (0, y + 6)) for y in (90, 210)], "#24302C")
-    forge = sky(["#1E1018", "#38161E", "#5C2224", "#8A3428", "#B8502C", "#E0783A"])
-    office = sky(["#2A1630", "#4A2238", "#7A3440", "#B0523E", "#E08048", "#F8B060"])
-    disc(office, 200, 210, 26, "#FFE0A0", "#F8A858")
-    window = Canvas(BW, BH)
-    window.flat([poly((x, 0), (x + 10, 0), (x + 10, BH), (x, BH)) for x in range(0, BW, 128)] + [poly((0, 120), (BW, 120), (BW, 126), (0, 126)), poly((0, 270), (BW, 270), (BW, BH), (0, BH))], "#3A1E2E")
-    return {
-        "mirrors/sky": glass, "mirrors/far": rows.px, "mirrors/near": panels.px,
-        "trench/sky": trench, "trench/far": beams.px, "trench/near": skyline(67, "#18221E", 320, "dunes"),
-        "forge/sky": forge, "forge/far": haze(skyline(71, "#5A2428", 232, "factory"), "#A8462C", 226), "forge/near": skyline(73, "#2A141C", 296, "pipes"),
-        "office/sky": office, "office/far": haze(skyline(75, "#6A2E3C", 290, "factory"), "#B0523E", 262), "office/near": window.px,
-        "glass/sky": glass, "glass/far": haze(crisol.px, "#D8E4C8", 262), "glassfallen/far": haze(ruin.px, "#D8E4C8", 262), "glass/near": haze(skyline(63, "#5C949C", 312, "dunes"), "#A8CCC0", 300),
-        "sewer/sky": sewer, "sewer/far": haze(skyline(51, "#1E3432", 230, "pipes"), "#26443A", 220), "sewer/near": skyline(53, "#142422", 300, "pipes"),
-        "dome/sky": dome, "dome/far": ribs.px, "dome/near": skyline(57, "#1E1C38", 352, "dunes"),
-        "dump/sky": dump, "dump/far": haze(skyline(4, "#8A4258", 262, "factory"), "#C8684E", 240), "dump/near": skyline(8, "#5A2E48", 304, "dunes"),
-        "town/sky": town, "town/far": haze(skyline(5, "#5E3A68", 252, "factory"), "#9A5470", 230), "town/near": skyline(6, "#3C2850", 268, "roofs", "#FFC86A"),
-        "roofs/sky": roofs, "roofs/far": haze(skyline(12, "#3E2C62", 262, "factory"), "#6A4680", 240), "roofs/near": skyline(14, "#281E46", 300, "roofs", "#F0A85A"),
-        "dock/sky": dock, "dock/far": haze(skyline(21, "#241F42", 258, "factory"), "#4A3254", 240), "dock/near": skyline(22, "#15142C", 296, "cranes"),
-        "chamber/sky": chamber, "chamber/far": skyline(41, "#23505A", 120, "maker"), "chamber/near": skyline(43, "#1A3E48", 210, "maker"),
-        "abyss/sky": abyss, "abyss/far": c.px, "abyss/near": skyline(33, "#1A1430", 330, "dunes"),
-    }

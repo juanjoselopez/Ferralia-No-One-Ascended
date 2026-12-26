@@ -1,4 +1,5 @@
 /** Un barco que se inclina: la cámara acompaña apenas, y todo lo que está de pie resbala hacia el lado bajo. */
+import type * as Phaser from 'phaser';
 import { settings } from '../core/state';
 import type { GameScene } from '../scenes/game';
 
@@ -20,14 +21,20 @@ export class Tilt {
   tick(dt: number): void {
     const { player, cameras: { main } } = this.game;
     this.now += (this.goal - this.now) * Math.min(1, dt / TILT.easeMs);
-    if (!settings.calm) main.setAngle(-this.now * TILT.shown).setZoom(1 + Math.abs(this.now) * TILT.zoomPerDegree);
+    this.lean(main);
     if (player.frozen || !player.grounded) return;
     player.wind += this.push;
     player.carry(this.push);
   }
 
+  private lean(main: Phaser.Cameras.Scene2D.Camera): void {
+    if (!settings.calm) main.setAngle(-this.now * TILT.shown).setZoom(1 + Math.abs(this.now) * TILT.zoomPerDegree);
+  }
+
+  /** Se endereza de a poco: de golpe, se siente como un corte. */
   reset(): void {
-    this.now = this.goal = 0;
-    this.game.cameras.main.setAngle(0).setZoom(1);
+    this.goal = 0;
+    const { main } = this.game.cameras;
+    this.game.tweens.add({ targets: this, now: 0, duration: TILT.easeMs, ease: 'Sine.inOut', onUpdate: () => this.lean(main) });
   }
 }

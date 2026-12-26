@@ -5,6 +5,8 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
+import { walk } from './headcount';
+import { goIn } from './passing';
 
 /** La Linterna: se decide tomar el tren. Devuelve true si la escena ocurre ahora. */
 export function nightPlan(game: GameScene): boolean {
@@ -57,8 +59,8 @@ function addDeparture(game: GameScene): void {
     game.locked = true;
     ui.letterbox(true);
     audio.sfx('train');
-    game.tweens.add({ targets: player, alpha: 0, duration: 400 });
-    await game.wait(1100);
+    await goIn(game, [player], player.x / TILE, true);
+    await game.wait(700);
     await ui.titleCard('chapter.5', 'chapter.5a.sub', 3);
     ui.letterbox(false);
     game.travel({ room: 'p_halt', spawn: 'train', by: 'fade' });
@@ -73,14 +75,13 @@ export function idleFountain(game: GameScene): boolean {
   player.face(1);
   cameras.main.centerOn(44 * TILE, 12 * TILE);
   game.things.addPerson('worker', 41.4, 19, true);
-  const brakk = game.things.addPerson('brakk', 50, 19, true);
-  brakk.setAlpha(0);
+  const brakk = game.things.addPerson('brakk', 66, 19, true);
   player.frozen = true;
   game.locked = true;
   ui.letterbox(true);
   audio.music('none');
   void game.wait(1400).then(async () => {
-    game.tweens.add({ targets: brakk, alpha: 1, x: 46 * TILE, duration: 1600, delay: 6000 });
+    void game.wait(4600).then(() => walk(game, brakk, 'brakk', 46, 3000));
     await ui.talk('C5-11');
     await game.wait(900);
     state.set('C5-11');

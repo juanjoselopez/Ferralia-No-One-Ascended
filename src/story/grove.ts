@@ -135,7 +135,7 @@ const heart: Story = (game) => {
   boss.onHalf = () => {
     if (game.once('C4-mother-half')) void game.talk('C4-mother-half');
   };
-  void bossFight(game, { boss, flag: 'roots.dead', subtitle: 'boss.mother.sub', intro: 'C4-mother', hint: 'hint.mother', xp: BOSS_XP.minor, quiet: true, after: 'chamber' }).then(async () => {
+  void bossFight(game, { boss, flag: 'roots.dead', subtitle: 'boss.mother.sub', intro: 'C4-mother', hint: 'hint.mother', xp: BOSS_XP.minor, quiet: true, stays: (still) => still.destroy(), after: 'chamber' }).then(async () => {
     const mother = calm();
     const { player } = game;
     player.frozen = true;

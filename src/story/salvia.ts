@@ -10,8 +10,10 @@ import { BOSS_XP } from '../data/skills';
 import { Ines } from '../entities/bosses/ines';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { reveal } from './endings';
 import { afterRiver, returnToPins } from './epilogue';
 import { loudPier } from './headcount';
+import { walk } from './headcount';
 import { furtherOn } from './launch';
 import { darkCart } from './marsh';
 import type { Story } from './index';
@@ -106,10 +108,11 @@ async function photo(game: GameScene): Promise<void> {
   game.locked = true;
   ui.letterbox(true);
   audio.music('miri');
-  await game.wait(700);
-  const miri = game.things.addPerson('miri', player.x / TILE + 3, 22, true);
+  const miri = game.things.addPerson('miri', player.x / TILE + 22, 22, true);
   player.face(1);
   await game.wait(500);
+  await walk(game, miri, 'miri', player.x / TILE + 3, 2300);
+  await game.wait(300);
   await ui.talk('C3-05');
   state.collect('item.photo', 'item');
   state.set('C3-05');
@@ -166,16 +169,23 @@ const tower: Story = (game) => {
   boss.onHalf = () => {
     if (game.once('C3-04-half')) void game.talk('C3-04-half');
   };
-  void bossFight(game, { boss, flag: 'ines.dead', subtitle: 'boss.ines.sub', intro: 'C3-04', hint: 'hint.ines', xp: BOSS_XP.major, after: 'harbor' }).then(async () => {
+  void bossFight(game, { boss, flag: 'ines.dead', subtitle: 'boss.ines.sub', intro: 'C3-04', hint: 'hint.ines', xp: BOSS_XP.major, quiet: true, after: 'harbor' }).then(async () => {
     const { player } = game;
     const at = player.x > 20 * TILE ? player.x / TILE - 4 : player.x / TILE + 4;
     const ines: Phaser.GameObjects.Sprite = game.things.addPerson('ines', at, 19, at * TILE > player.x);
     ines.play('ines/tired');
+    player.frozen = true;
     player.face(ines.x - player.x);
+    await reveal(game);
     await game.talk('C3-04-end');
-    for (let i = 0; i < 4; i++) game.fx.boom(ines.x + (i - 1.5) * 14, ines.y - 14 - (i % 2) * 18, 1.1);
+    player.frozen = true;
+    // Tira una de humo. Cuando el humo la tapa, ya no está.
     audio.sfx('boom');
+    for (let i = 0; i < 9; i++) game.fx.puff(ines.x + ((i % 3) - 1) * 13, ines.y - 8 - Math.floor(i / 3) * 16, 2.2);
+    await game.wait(110);
     ines.destroy();
+    await game.wait(700);
+    player.frozen = false;
     state.collect('item.ledger', 'item');
     state.keep();
     game.ui.notice('ui.found', 'item.ledger');

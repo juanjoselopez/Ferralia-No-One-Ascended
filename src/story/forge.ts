@@ -11,7 +11,10 @@ import { Colada } from '../entities/bosses/colada';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addShutter } from './devices';
+import { reveal } from './endings';
+import { walk } from './headcount';
 import type { Story } from './index';
+import { descend, goDown } from './passing';
 import { talkOnce, teach } from './undercity';
 
 /** Brasas en el aire; con la fábrica caída, solo ceniza y otra música. */
@@ -39,11 +42,8 @@ export function ambush(game: GameScene, { flag, between: [left, right], floor, f
     doors.forEach((door) => door.set(false));
     audio.sfx('warn');
     game.fx.shake(4, 220);
-    const spawned = foes.map(([kind, x, y]) => {
-      const foe = game.spawn(kind, x, y);
-      game.fx.puff(foe.x, foe.y - 16, 1.3);
-      return foe;
-    });
+    const spawned = foes.map(([kind, x, y]) => game.spawn(kind, x, y));
+    descend(game, spawned);
     // Un yunque es parte del lugar: no cuenta como guardia.
     await game.until(() => spawned.every((foe) => !foe.active || foe.kind === 'anvil'));
     state.set(flag);
@@ -129,6 +129,9 @@ const lift: Story = (game) => {
   talkOnce(game, 7, 'C2-lift');
 };
 
+/** La escotilla que baja a los Dormitorios. */
+const HATCH_AT = 34;
+
 const bridge: Story = (game) => {
   embers(game);
   if (state.has('brakk.dead')) return audio.music(state.has(COLD_FLAG) ? 'chamber' : 'forge');
@@ -139,21 +142,23 @@ const bridge: Story = (game) => {
   void run();
 
   async function run(): Promise<void> {
-    if (!state.has('brakk.beaten')) await bossFight(game, { boss, flag: 'brakk.beaten', subtitle: 'boss.brakk.sub', intro: 'C2-09', hint: 'hint.brakk', xp: BOSS_XP.major, after: 'forge' });
+    if (!state.has('brakk.beaten')) await bossFight(game, { boss, flag: 'brakk.beaten', subtitle: 'boss.brakk.sub', intro: 'C2-09', hint: 'hint.brakk', xp: BOSS_XP.major, quiet: true, after: 'forge' });
     else boss.destroy();
     const { player } = game;
     const brakk = game.things.addPerson('brakk', 24, 19, player.x < 24 * TILE);
+    player.frozen = true;
+    brakk.play('brakk/tired');
     player.face(brakk.x - player.x);
-    await game.wait(400);
+    await reveal(game);
     await game.talk('C2-09-end');
     await teach(game, 'boots');
     state.set('brakk.dead');
     state.keep();
     game.ui.hint('hint.boots', 8000);
-    game.fx.puff(brakk.x, brakk.y - 20, 1.5);
-    brakk.destroy();
+    // Baja a buscar a los suyos.
+    void walk(game, brakk, 'brakk', HATCH_AT, 2600).then(() => goDown(game, brakk)).then(() => brakk.destroy());
     // Con la puerta abierta, la escotilla que baja a los Dormitorios se puede usar.
-    game.things.add({ x: 34 * TILE, y: 19 * TILE, range: 16, label: 'ui.descend', run: () => undefined });
+    game.things.add({ x: HATCH_AT * TILE, y: 19 * TILE, range: 16, label: 'ui.descend', run: () => undefined });
   }
 };
 

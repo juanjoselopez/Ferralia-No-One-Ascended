@@ -8,6 +8,7 @@ import { Nine } from '../entities/bosses/nine';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
+import { reveal } from './endings';
 import type { Story } from './index';
 import { forceMemory } from './station';
 import { talkOnce } from './undercity';
@@ -77,7 +78,8 @@ async function asks(game: GameScene): Promise<void> {
   const side = player.x < 20 * TILE ? 1 : -1;
   const nine = game.add.sprite(player.x + side * 74, 19 * TILE, ATLAS, 'nine/melt/0').setOrigin(0.5, 62 / 64).setDepth(DEPTH.npc).setAlpha(0.86).setFlipX(side > 0).play('nine/melt');
   player.face(side);
-  await game.wait(1300);
+  await reveal(game);
+  await game.wait(500);
   // Se vuelve a armar, más chico.
   audio.sfx('form');
   game.fx.puff(nine.x, nine.y - 16, 1.1);
@@ -88,8 +90,9 @@ async function asks(game: GameScene): Promise<void> {
   ui.letterbox(false);
   nine.play('nine/melt');
   audio.sfx('dissolve');
-  game.tweens.add({ targets: nine, scaleY: 0.1, alpha: 0, duration: 900, onComplete: () => nine.destroy() });
-  await game.wait(900);
+  // Se aplasta, queda un charco, y el charco se va por la rejilla.
+  game.tweens.chain({ targets: nine, tweens: [{ scaleY: 0.1, scaleX: 1.3, duration: 700, ease: 'Sine.in' }, { scaleX: 0.05, scaleY: 0.05, duration: 800, ease: 'Quad.in' }], onComplete: () => nine.destroy() });
+  await game.wait(1500);
   state.set('nine.dead');
   state.healFully();
   state.save({ room: 'ca_mirror', spawn: 'left' });

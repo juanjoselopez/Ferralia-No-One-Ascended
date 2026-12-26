@@ -32,6 +32,8 @@ const SNARED = 0.25;
 const STRUGGLE_MS = 260;
 /** Paso tranquilo de las cinemáticas, y cuánto puede durar como mucho. */
 const WALK_TO = { speed: 118, longestMs: 2400 } as const;
+/** Al caer: lo que tarda en volver la imagen, y dónde espera Eco. */
+const RETURN = { fadeMs: 380, ecoPx: 34 } as const;
 
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
@@ -630,8 +632,11 @@ export class Player extends Actor {
     return 1;
   }
 
-  /** Vuelve al último lugar firme tras caer. */
+  /** Vuelve al último lugar firme tras caer. En negro, y con la cámara y Eco ya en su sitio cuando vuelve la imagen. */
   returnToSafety(): void {
+    const { main } = this.game.cameras;
+    main.fadeIn(RETURN.fadeMs, 13, 10, 24).centerOn(this.safe.x, this.safe.y - main.followOffset.y);
+    this.game.eco?.setPosition(this.safe.x - RETURN.ecoPx, this.safe.y - RETURN.ecoPx);
     this.body.reset(this.safe.x, this.safe.y);
     this.body.setAllowGravity(true);
     this.dashTime = 0;

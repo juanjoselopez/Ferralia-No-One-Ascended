@@ -4,9 +4,10 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
-import { NIGHT_FLAG } from '../core/world';
+import { ambientOf, NIGHT_FLAG } from '../core/world';
 import type { GameScene } from '../scenes/game';
 import { stage } from './headcount';
+import { comeOut, setDown } from './passing';
 
 const FLOOR = 19;
 
@@ -43,13 +44,18 @@ export function eightSharp(game: GameScene): boolean {
   return true;
 }
 
-/** Cambia el fondo de Mediodía por el de noche, sin salir de la sala. */
+/** Lo que tarda en aparecer el cielo una vez que los ojos se acostumbran. */
+const STARS_MS = 2600;
+
+/** Mediodía de noche, sin salir de la sala: el cielo, la luz de las paredes y los focos. */
 function nightSky(game: GameScene): void {
+  state.set(NIGHT_FLAG);
+  void game.room.backdrop.turn('noon', STARS_MS * 0.6);
+  const ambient = ambientOf(game.room.def);
+  if (ambient) game.room.dye(ambient, STARS_MS);
   for (const child of game.children.list) {
     const picture = child as Phaser.GameObjects.Image;
-    const key = picture.texture?.key ?? '';
-    if (key.startsWith('noon-')) picture.setTexture(key.replace('noon-', 'noonnight-'));
-    else if (picture.frame?.name === 'prop/noonlamp/1') picture.setFrame('prop/noonlamp/0');
+    if (picture.frame?.name === 'prop/noonlamp/1') picture.setFrame('prop/noonlamp/0');
   }
 }
 
@@ -85,7 +91,7 @@ export function powerless(game: GameScene): boolean {
     await game.wait(1100);
     nightSky(game);
     audio.music('chamber');
-    game.tweens.add({ targets: veil, alpha: 0.18, duration: 2600, ease: 'Sine.out' });
+    game.tweens.add({ targets: veil, alpha: 0.12, duration: STARS_MS, ease: 'Sine.out' });
     await game.wait(3000);
     await ui.talk('C8-12-stars');
     await game.wait(700);
@@ -97,7 +103,6 @@ export function powerless(game: GameScene): boolean {
     }
     audio.sfx('snore');
     await ui.talk('C8-12-snore');
-    state.set(NIGHT_FLAG);
     state.save({ room: 'mi_square', spawn: 'beacon' });
     ui.letterbox(false);
     game.travel({ room: 'mi_boiler', spawn: 'door', by: 'fade' });
@@ -118,8 +123,8 @@ export function takingTurns(game: GameScene, boiler: { set(lit: boolean): void }
   audio.music('shift');
   void game.wait(1500).then(async () => {
     nela.play('nela/idle').setFlipX(true);
-    const salas = things.addPerson('salas', 6, FLOOR).setAlpha(0);
-    game.tweens.add({ targets: salas, alpha: 1, delay: 1500, duration: 500 });
+    const salas = things.addPerson('salas', 6, FLOOR).setVisible(false);
+    void game.wait(1400).then(() => comeOut(game, [salas], 4.6));
     await ui.talk('C8-13');
     await ui.closeCurtain('fade');
     // Rook palea. Nela, en el catre, y Pip a su lado con las cartas.
@@ -156,7 +161,7 @@ export function candle(game: GameScene): boolean {
   void game.wait(2300).then(async () => {
     await ui.talk('C8-14');
     game.fx.glow(51 * TILE, 15.4 * TILE, 1.1);
-    game.add.image(51 * TILE, 16 * TILE, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4).setScale(0.7);
+    setDown(game, game.add.image(51 * TILE, 16 * TILE, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4).setScale(0.7));
     audio.sfx('lampOn');
     await game.wait(2000);
     state.set('C8-14');

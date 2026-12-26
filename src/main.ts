@@ -14,6 +14,7 @@ import { GameScene } from './scenes/game';
 import { CreditsScene, TitleScene } from './scenes/title';
 import { UiScene } from './scenes/ui';
 import { input } from './systems/input';
+import { supportGrid } from './systems/supports';
 import { mountDevMode } from './dev';
 import { mountTouchControls } from './ui/touch';
 
@@ -68,4 +69,4 @@ mountTouchControls();
 if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
+if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

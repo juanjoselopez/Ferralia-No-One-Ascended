@@ -4,6 +4,7 @@ import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
+import { fromShadow } from './passing';
 
 const HOLE = 44;
 const FLOOR = 19;
@@ -42,9 +43,9 @@ export function headcount(game: GameScene): boolean {
   // Pasan corriendo hacia el oeste mientras Inés cuenta.
   const crowd = ['neighbor', 'traveler', 'rocco', 'neighbor', 'timo', 'traveler', 'vera'] as const;
   crowd.forEach((id, i) => void game.wait(i * 520).then(() => {
-    const person = things.addPerson(id, HOLE, FLOOR, true).play(`${id}/run`).setAlpha(0);
-    if (id === 'neighbor' || id === 'traveler') person.setTint(CLOTH[i % CLOTH.length] ?? 0xffffff);
-    game.tweens.add({ targets: person, alpha: 1, duration: 200 });
+    const person = things.addPerson(id, HOLE, FLOOR, true).play(`${id}/run`);
+    const cloth = id === 'neighbor' || id === 'traveler' ? CLOTH[i % CLOTH.length] : undefined;
+    void fromShadow(game, person, 420).then(() => cloth && person.active && person.setTint(cloth));
     game.tweens.add({ targets: person, x: 12 * TILE, duration: 5200, onComplete: () => person.destroy() });
   }));
   void game.wait(3300).then(async () => {
@@ -53,6 +54,7 @@ export function headcount(game: GameScene): boolean {
     await game.wait(1500);
     const boss = things.addPerson('basalto', HOLE, FLOOR, true);
     const grit = things.addPerson('grit', HOLE - 0.6, FLOOR, true);
+    for (const figure of [boss, grit]) void fromShadow(game, figure);
     await Promise.all([walk(game, grit, 'grit', 41, 1500), walk(game, boss, 'basalto', 43.6, 1500)]);
     await game.wait(300);
     await ui.talk('C6-count-2');

@@ -1,5 +1,6 @@
-"""Genera todo el arte del juego en src/assets. Uso: npm run art"""
+"""Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos` y `-- baldosas` para rehacer solo eso."""
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -14,28 +15,21 @@ from glass import glass_frames
 from grove import grove_frames
 from harbor import harbor_frames
 from hull_props import hull_frames
-from hullland import hull_backdrops
 from interface import interface_frames
 from ledger_props import ledger_frames
-from ledgerland import ledger_backdrops
 from mirrors import mirror_frames
-from oilland import oil_backdrops
 from people import people_frames
 from pixel import Canvas
 from quarry_props import quarry_frames
-from quarryland import quarry_backdrops
 from refinery_props import refinery_frames
+from scenery import ORDER, backdrops, tone
 from stations import station_frames
 from tide import tide_frames
 from timber import timber_frames
 from verdin_props import verdin_frames
-from verdinland import verdin_backdrops
 from volt_props import voltage_frames
-from voltland import voltage_backdrops
 from undercity import undercity_frames
-from waterland import water_backdrops
-from woodland import wood_backdrops
-from world import backdrops, prop_frames, tileset
+from world import prop_frames, tileset
 
 HERE = Path(__file__).parent
 OUT = HERE.parent.parent / "src" / "assets"
@@ -91,15 +85,32 @@ def save(image: Image.Image, name: str, colors=0):
         image.save(OUT / name, optimize=True)
 
 
+def scenery():
+    """Los fondos, y el tono medio de cada uno: con eso el juego sabe cuánto tiene que acostumbrarse el ojo al cambiar de lugar."""
+    folder = OUT / "bg"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.iterdir():
+        old.unlink()
+    layers = backdrops()
+    for key, px in layers.items():
+        Image.fromarray(px, "RGBA").save(folder / f"{key}.webp", lossless=True, quality=90, method=4)
+    names = sorted({key.rsplit("-", 1)[0] for key in layers})
+    tones = {name: tone([layers[f"{name}-{part}"] for part in ORDER if f"{name}-{part}" in layers]) for name in names if f"{name}-sky" in layers}
+    (OUT / "tones.json").write_text(json.dumps(tones, separators=(",", ":")))
+    print("fondos", len(names), "lugares,", len(layers), "capas,", sum(f.stat().st_size for f in folder.iterdir()) // 1024, "KB")
+
+
 def main():
-    (OUT / "bg").mkdir(parents=True, exist_ok=True)
+    if "baldosas" in sys.argv:
+        return save(tileset(), "tiles.png")
+    scenery()
+    if "fondos" in sys.argv:
+        return
     (sheet, classic), data = pack([all_frames("fine"), all_frames("classic")])
     save(sheet, "atlas.webp")
     save(classic, "atlas-classic.webp")
     (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
     save(tileset(), "tiles.png")
-    for name, px in {**backdrops(), **water_backdrops(), **wood_backdrops(), **oil_backdrops(), **quarry_backdrops(), **verdin_backdrops(), **voltage_backdrops(), **hull_backdrops(), **ledger_backdrops()}.items():
-        save(Image.fromarray(px, "RGBA"), f"bg/{name.replace('/', '-')}.png", 64)
     image, metrics = build_font(HERE / "jersey-10.ttf")
     save(image, "font.png")
     (OUT / "font.json").write_text(json.dumps(metrics, separators=(",", ":")))

@@ -76,6 +76,11 @@ export abstract class Enemy extends Actor {
     return false;
   }
 
+  /** No hace nada por un rato: recién llega. */
+  lands(ms: number): void {
+    this.stunned = Math.max(this.stunned, ms);
+  }
+
   /** Quedó donde estaba Rook, y tarda en entenderlo. */
   swapTo(x: number, feet: number): void {
     this.body.reset(x, feet);

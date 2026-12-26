@@ -97,7 +97,8 @@ function addRope(game: GameScene, { id, x, y, gate: [column, floor] }: TriggerDe
     state.keep();
     game.fx.spark(rope.x, rope.y);
     audio.sfx('slashHeavy');
-    game.tweens.add({ targets: rope, y: rope.y + 60, alpha: 0, angle: 20, duration: 420, onComplete: () => rope.destroy() });
+    // Cae y se queda en el suelo.
+    game.tweens.add({ targets: rope, y: floor * TILE - 6, angle: 84, duration: 460, ease: 'Bounce.out' });
     gate.open();
   } };
   game.combat.hittables.push(target);

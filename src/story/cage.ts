@@ -14,6 +14,7 @@ import { addRod, type Lure } from '../systems/storm';
 import { addBoss, bossFight } from './bosses';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { setDown } from './passing';
 import { weather } from './tendido';
 import { talkOnce, teach } from './undercity';
 
@@ -181,10 +182,10 @@ const office: Story = (game) => {
     player.frozen = true;
     game.locked = true;
     ui.letterbox(true);
+    const from = miri ? miri.x / TILE : -1;
     miri?.destroy();
     delete game.miri;
-    const friend = things.addPerson('miri', 22, FLOOR).play('miri/run').setAlpha(0);
-    game.tweens.add({ targets: friend, alpha: 1, duration: 180 });
+    const friend = things.addPerson('miri', from, FLOOR).play('miri/run');
     game.tweens.add({ targets: friend, x: 33.4 * TILE, duration: 1900, onComplete: () => friend.play('miri/idle') });
     await player.walkTo(27 * TILE);
     player.face(1);
@@ -300,7 +301,7 @@ async function lends(game: GameScene): Promise<void> {
   ui.openCurtain('fade');
   await game.wait(1200);
   await ui.talk('C8-kade-end');
-  game.add.image(20.6 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.npc);
+  setDown(game, game.add.image(20.6 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/paperlamp').setOrigin(0.5, 1).setDepth(DEPTH.npc));
   gloom?.lights.push({ x: 20.6 * TILE, y: FLOOR * TILE - 18, r: 110, on: true });
   audio.sfx('lampOn');
   audio.music('chamber');

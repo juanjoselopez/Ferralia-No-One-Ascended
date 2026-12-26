@@ -1,6 +1,6 @@
 /** Cambios del mundo que alteran cómo se ve, o cómo es, más de una zona. */
 import { state } from './state';
-import type { EnemyKind, MusicId, NpcDef, RoomDef, TileRect, WaterDef } from './types';
+import type { Backdrop, EnemyKind, MusicId, NpcDef, RoomDef, TileRect, WaterDef } from './types';
 
 /** Suceso tras el cual ya no hay metal líquido en Crisol. */
 export const COLD_FLAG = 'crisol.fallen';
@@ -19,22 +19,38 @@ export const STAY_FLAG = 'harrow.dead';
 /** Sin el humo de ocho chimeneas se ve una estrella. */
 export const STAR_FLAG = 'C9-17';
 
-/** Crisol apagada pierde su resplandor. */
-const FALLEN_TINT = 0x8088a8;
 const NIGHT_TINT = 0x7884b4;
-/** La víspera de la botadura: del atardecer solo queda un borde morado. */
-const EVE_TINT = 0x6a5ea8;
-/** Fondos que cambian tras un suceso, por capa. */
-const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
-  { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
-  { flag: RIVER_FLAG, keys: new Map([['river-far', 'riverfree-far'], ['harbor-far', 'harborfree-far']]) },
-  { flag: LIGHT_FLAG, keys: new Map([['harbor-near', 'harborlit-near']]) },
-  { flag: MILL_FLAG, keys: new Map([['stumps-far', 'stumpsfree-far'], ['stumps-near', 'stumpsfree-near']]) },
-  { flag: NIGHT_FLAG, keys: new Map(['sky', 'far', 'near'].map((layer) => [`noon-${layer}`, `noonnight-${layer}`] as const)) },
-  { flag: STAY_FLAG, keys: new Map(['sky', 'far', 'near'].map((layer) => [`stand-${layer}`, `standafter-${layer}`] as const)) },
-  { flag: STAR_FLAG, keys: new Map([['dome-sky', 'starry-sky']]) },
-  { flag: 'pit.closed', keys: new Map([['candle-sky', 'candlenight-sky'], ['candle-far', 'candlenight-far'], ['town-sky', 'townclear-sky'], ['burn-sky', 'burnout-sky'], ['burn-far', 'burnout-far'], ['tar-far', 'tarquiet-far'], ['tank-far', 'tankquiet-far']]) },
+
+/** La noche en que nadie duerme en la Grada. */
+const eve = (): boolean => state.has('C9-ines') && !state.has(STAY_FLAG);
+
+/** Cómo quedó cada lugar después de algo. Si dos cosas cambiaron el mismo, cada una pone sus capas. */
+const FACES: readonly { when: string | (() => boolean); of: Backdrop; now: string }[] = [
+  { when: COLD_FLAG, of: 'glass', now: 'glassfallen' },
+  { when: COLD_FLAG, of: 'forge', now: 'forgecold' },
+  { when: RIVER_FLAG, of: 'river', now: 'riverfree' },
+  { when: RIVER_FLAG, of: 'harbor', now: 'harborfree' },
+  { when: LIGHT_FLAG, of: 'harbor', now: 'harborlit' },
+  { when: MILL_FLAG, of: 'stumps', now: 'stumpsfree' },
+  { when: 'pit.closed', of: 'candle', now: 'candlenight' },
+  { when: 'pit.closed', of: 'town', now: 'townclear' },
+  { when: 'pit.closed', of: 'burn', now: 'burnout' },
+  { when: 'pit.closed', of: 'tar', now: 'tarquiet' },
+  { when: 'pit.closed', of: 'tank', now: 'tankquiet' },
+  { when: NIGHT_FLAG, of: 'noon', now: 'noonnight' },
+  { when: eve, of: 'stand', now: 'standeve' },
+  { when: STAY_FLAG, of: 'stand', now: 'standafter' },
+  // Hasta que se apagan las ocho fábricas, en la cúpula de la Linterna solo se ve humo.
+  { when: () => !state.has(STAR_FLAG), of: 'dome', now: 'smoky' },
+  { when: STAR_FLAG, of: 'dome', now: 'starry' },
 ];
+
+/** Lugares que son otro con algo distinto: la misma cubierta, pero ya en el agua. */
+const SAME: Partial<Record<Backdrop, Backdrop>> = { afloat: 'flag' };
+
+/** El lugar y, después, lo que la historia le cambió. */
+export const facesOf = (backdrop: Backdrop): string[] => [...(SAME[backdrop] ? [SAME[backdrop]] : []), backdrop, ...FACES.filter(({ when, of }) => of === backdrop && (typeof when === 'string' ? state.has(when) : when())).map(({ now }) => now)];
+
 /** La Refinería agotó lo que le quedaba en las tuberías. */
 export const PIT_FLAG = 'pit.closed';
 
@@ -84,18 +100,6 @@ export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): bool
 
 /** Entre la quinta fila y la Linterna, Miri lleva puesta la bata 206. */
 export const miriLook = (): 'miri' | 'gowned' => (state.has('C7-08') && !state.has('C7-12') ? 'gowned' : 'miri');
-
-/** La noche en que nadie duerme en la Grada. */
-const eve = (): boolean => state.has('C9-ines') && !state.has(STAY_FLAG);
-
-/** Con qué se dibuja una capa del fondo. */
-export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {
-  const key = `${backdrop}-${layer}`;
-  if (backdrop === 'forge' && state.has(COLD_FLAG)) return { key, tint: FALLEN_TINT };
-  if (backdrop === 'stand' && eve()) return { key, tint: EVE_TINT };
-  // Hasta que se apagan las ocho fábricas, en la cúpula de la Linterna solo se ve humo.
-  return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? (key === 'dome-sky' ? 'smoky-sky' : key) };
-}
 
 /** Tinte de la sala: el propio, o el de la noche si ya llegó. */
 export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>

@@ -1,19 +1,27 @@
 /** Convierte la definición de una sala en baldosas, objetos y fondos. */
 import * as Phaser from 'phaser';
-import { DEPTH, TILE, VIEW_H, VIEW_W } from '../config/display';
+import { DEPTH, TILE, VIEW_H } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
 import type { RoomDef, Theme, TileRect } from '../core/types';
-import { ambientOf, foulWater, layerLook, propLook } from '../core/world';
+import { ambientOf, foulWater, propLook } from '../core/world';
+import { Backdrop } from './backdrop';
 import type { Effects } from './effects';
+import { distant, rig } from './rigging';
+import { moored, supportGrid } from './supports';
 
 const THEME_ROW: Record<Theme, number> = { scrap: 0, town: 1, dock: 2, sewer: 3, maker: 4, glass: 5, trench: 6, forge: 7, office: 8, river: 9, harbor: 10, gallery: 11, drowned: 12, sluice: 13, stumps: 14, timber: 15, woods: 16, kiln: 17, manor: 18, tar: 19, stilt: 20, tank: 21, ward: 22, burn: 23, pit: 24, quarry: 25, felt: 26, shaft: 27, geode: 28, listen: 29, vein: 30, marsh: 31, mean: 32, hothouse: 33, lab: 34, calm: 35, still: 36, line: 37, noon: 38, grid: 39, coil: 40, cage: 41, crown: 42, strand: 43, stand: 44, dry: 45, weld: 46, hull: 47, flag: 48, posts: 49, bilge: 50, tween: 51, store: 52, books: 53, deckhouse: 54, abyssal: 55 };
 /** Disposición de tiles.png: ver tools/art/world.py. */
-const SHEET_COLUMNS = 24;
+const SHEET_COLUMNS = 41;
 const FILL_START = 16;
 const FILL_COUNT = 4;
 const PLATFORM_START = 20;
 const SPIKE_TILE = 23;
+const SUPPORT_START = 24;
+/** En cuántos pasos cambia la luz de una sala. */
+const DYE_STEPS = 28;
+/** Detrás de todo lo que se usa, delante del fondo. */
+const SUPPORT_DEPTH = DEPTH.prop - 2;
 /** La superficie queda un poco bajo el borde del suelo. */
 const LIQUID_DROP_PX = 5;
 /** El agua mala de la ciudad se ve mala. La de La Linde se ve preciosa. */
@@ -35,6 +43,9 @@ export class Room {
   readonly solidLayer: Phaser.Tilemaps.TilemapLayer;
   readonly platformLayer: Phaser.Tilemaps.TilemapLayer;
   readonly lanterns: Lantern[] = [];
+  readonly backdrop: Backdrop;
+  private readonly layers: Phaser.Tilemaps.TilemapLayer[] = [];
+  private readonly decor: Phaser.GameObjects.Image[] = [];
   private readonly solid: boolean[][];
   private readonly platform = new Set<string>();
   private readonly spikes = new Set<string>();
@@ -44,7 +55,8 @@ export class Room {
     this.widthPx = def.width * TILE;
     this.heightPx = def.height * TILE;
     this.solid = this.buildSolid();
-    this.drawBackdrop();
+    this.backdrop = new Backdrop(scene, def.backdrop, Math.max(0, this.heightPx - VIEW_H));
+    this.layer(this.supportTiles()).setDepth(SUPPORT_DEPTH);
     this.solidLayer = this.layer(this.solidTiles());
     this.solidLayer.setCollisionByExclusion([-1]);
     this.platformLayer = this.layer(this.platformTiles());
@@ -53,9 +65,11 @@ export class Room {
       const strip = (tile.index % SHEET_COLUMNS) - PLATFORM_START;
       if (strip >= 0 && strip < 3) tile.setCollision(false, false, true, false);
     });
+    rig(scene, this, THEME_ROW[def.theme]);
     this.drawProps();
     this.drawLiquids();
     this.drawLanterns(fx);
+    this.drawLight();
   }
 
   private buildSolid(): boolean[][] {
@@ -90,6 +104,11 @@ export class Room {
     );
   }
 
+  private supportTiles(): number[][] {
+    const base = THEME_ROW[this.def.theme] * SHEET_COLUMNS + SUPPORT_START;
+    return supportGrid(this.def, (column, row) => this.cell(column, row)).map((line) => line.map((part) => (part < 0 ? -1 : base + part)));
+  }
+
   private platformTiles(): number[][] {
     const { width, height, platforms = [], spikes = [], theme } = this.def;
     const base = THEME_ROW[theme] * SHEET_COLUMNS;
@@ -117,43 +136,42 @@ export class Room {
     const layer = tileset && map.createLayer(0, tileset, 0, 0);
     if (!layer) throw new Error(`No se pudo dibujar la sala ${this.def.id}`);
     layer.setDepth(DEPTH.tiles);
-    const ambient = ambientOf(this.def);
-    if (ambient) layer.forEachTile((tile) => { tile.tint = ambient; });
+    this.layers.push(layer as Phaser.Tilemaps.TilemapLayer);
     return layer as Phaser.Tilemaps.TilemapLayer;
   }
 
-  /** Tres capas que se mueven a distinta velocidad. */
-  private drawBackdrop(): void {
-    const { backdrop } = this.def;
-    const travelY = Math.max(0, this.heightPx - VIEW_H);
-    const sky = layerLook(backdrop, 'sky');
-    this.scene.add.image(0, 0, sky.key).setTint(sky.tint ?? 0xffffff).setOrigin(0).setScrollFactor(0).setDepth(DEPTH.backdrop);
-    [['far', 0.18], ['near', 0.42]].forEach(([name, factor], i) => {
-      const look = layerLook(backdrop, String(name));
-      const strip = this.scene.add
-        .tileSprite(0, 0, VIEW_W, VIEW_H, look.key)
-        .setTint(look.tint ?? 0xffffff)
-        .setOrigin(0)
-        .setScrollFactor(0)
-        .setDepth(DEPTH.backdrop + 1 + i);
-      listen(this.scene, Phaser.Scenes.Events.PRE_RENDER, () => {
-        const camera = this.scene.cameras.main;
-        strip.tilePositionX = Math.round(camera.scrollX * Number(factor));
-        strip.y = Math.round((travelY - camera.scrollY) * Number(factor) * 0.3);
-      });
-    });
+  /** La luz del lugar. Si el cielo está cambiando, las paredes y los objetos cambian con él. */
+  private drawLight(): void {
+    const ambient = ambientOf(this.def);
+    if (!ambient) return;
+    if (!this.backdrop.aging || this.def.ambient) this.dye(ambient);
+    else this.scene.time.delayedCall(this.backdrop.agingWait, () => this.dye(ambient, this.backdrop.aging));
+  }
+
+  /** Tiñe la sala entera; con `ms`, de a poco. */
+  dye(color: number, ms = 0): void {
+    const goal = Phaser.Display.Color.ValueToColor(color);
+    const white = Phaser.Display.Color.ValueToColor(0xffffff);
+    const paint = (part: number): void => {
+      const { r, g, b } = Phaser.Display.Color.Interpolate.ColorWithColor(white, goal, DYE_STEPS, part);
+      const tint = Phaser.Display.Color.GetColor(r, g, b);
+      this.layers.forEach((layer) => layer.forEachTile((tile) => { tile.tint = tint; }));
+      this.decor.forEach((image) => image.setTint(tint));
+    };
+    if (!ms) return paint(DYE_STEPS);
+    for (let part = 1; part <= DYE_STEPS; part++) this.scene.time.delayedCall((ms * part) / DYE_STEPS, () => paint(part));
   }
 
   private drawProps(): void {
-    const ambient = ambientOf(this.def);
     for (const prop of this.def.props ?? []) {
+      const far = (prop.alpha ?? 1) < 1 && !prop.front;
       const image = this.scene.add
         .image(Math.round(prop.x * TILE), Math.round(prop.y * TILE) + 1, ATLAS, propLook(prop.frame))
         .setOrigin(0.5, 1)
         .setFlipX(prop.flip ?? false)
-        .setAlpha(prop.alpha ?? 1)
-        .setDepth(prop.front ? DEPTH.front : DEPTH.prop);
-      if (ambient) image.setTint(ambient);
+        .setDepth(prop.front ? DEPTH.front : DEPTH.prop - (far ? 1 : 0));
+      if (far) image.setTint(distant(prop.alpha ?? 1));
+      else this.decor.push(image);
     }
   }
 
@@ -186,7 +204,9 @@ export class Room {
   /** Cuelga los faroles de un cable con comba. */
   private drawLanterns(fx: Effects): void {
     for (const [x1, x2, y, count] of this.def.lanterns ?? []) {
-      const point = (k: number) => ({ x: (x1 + (x2 - x1) * k) * TILE, y: y * TILE + Math.sin(k * Math.PI) * 20 });
+      // Atada a un poste, la punta va al medio de su baldosa.
+      const [from, to] = [x1, x2].map((x) => (moored((column, row) => this.cell(column, row), x, y) ? x : Math.floor(x) + 0.5)) as [number, number];
+      const point = (k: number) => ({ x: (from + (to - from) * k) * TILE, y: y * TILE + Math.sin(k * Math.PI) * 20 });
       const cable = this.scene.add.graphics().setDepth(DEPTH.prop + 1).lineStyle(1, 0x2a1e38);
       cable.beginPath();
       for (let i = 0; i <= 24; i++) {

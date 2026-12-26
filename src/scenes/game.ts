@@ -7,6 +7,7 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { playlog } from '../core/playlog';
+import { neededFor, stock, toneOf } from '../core/scenery';
 import { state } from '../core/state';
 import { cleanWater, lingers, miriVisits, tuneOf } from '../core/world';
 import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
@@ -47,6 +48,7 @@ import { Effects } from '../systems/effects';
 import { Embers } from '../systems/embers';
 import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
+import { adjust } from '../systems/gaze';
 import { Gloom, shadeOf } from '../systems/gloom';
 import { Interactions } from '../systems/interactions';
 import { Lamp } from '../systems/lamp';
@@ -71,7 +73,7 @@ import { Water } from '../systems/water';
 import type { UiScene } from './ui';
 
 /** Cómo se cruza de una sala a otra. */
-export type Passage = 'left' | 'right' | 'up' | 'down' | 'door' | 'fade';
+export type Passage = 'left' | 'right' | 'up' | 'down' | 'door' | 'fade' | 'wave';
 
 export interface Arrival {
   room: string;
@@ -256,10 +258,11 @@ export class GameScene extends Phaser.Scene {
     audio.music(tuneOf(def));
     if (def.map[2]) state.visit(def.id);
     if (def.autosave) state.save({ room: def.id, spawn: arrival.spawn });
-    this.ui.enterRoom(def);
+    this.ui.enterRoom(def, arrival.by);
     this.ui.openCurtain(arrival.by ?? 'fade');
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
+    if (!def.cutscene) adjust(this, toneOf(def.backdrop));
     if ((state.withMiri || miriVisits(def)) && !def.cutscene) this.bringMiri();
     if (def.molten) this.molten = new Molten(this, def.molten);
     const water = cleanWater(def);
@@ -419,7 +422,6 @@ export class GameScene extends Phaser.Scene {
     if (!spiked && !soaked && !burnt && player.y < this.room.heightPx + 50) return;
     player.hurt(1, player.x + 1, false, burnt ? 'fire' : soaked ? 'poison' : undefined);
     if (state.data.hp <= 0) return;
-    this.cameras.main.fadeIn(260, 13, 10, 24);
     player.returnToSafety();
   }
 
@@ -453,7 +455,9 @@ export class GameScene extends Phaser.Scene {
       audio.sfx('door');
       this.tweens.add({ targets: this.player, alpha: 0, duration: 220 });
     }
-    void this.ui.closeCurtain(by).then(() => this.scene.restart({ ...arrival, by }));
+    // El fondo de la próxima sala se lee mientras se cierra el telón.
+    const ready = stock(this.textures, neededFor(getRoom(arrival.room).backdrop));
+    void Promise.all([this.ui.closeCurtain(by), ready]).then(() => this.scene.restart({ ...arrival, by }));
   }
 
   onDeath(): void {

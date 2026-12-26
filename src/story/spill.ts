@@ -8,6 +8,7 @@ import { BOSS_XP } from '../data/skills';
 import { Nodder } from '../entities/bosses/nodder';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { walk } from './headcount';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
 
@@ -22,8 +23,8 @@ const halt: Story = (game) => {
   state.save({ room: 'p_halt', spawn: 'train' });
   [['neighbor', 17, 34], ['worker', 19, 40], ['traveler', 21, 46]].forEach(([id, from, delay]) => {
     const person = game.things.addPerson(String(id), Number(from), 19);
-    person.play(`${String(id)}/idle`);
-    game.tweens.add({ targets: person, x: 58 * TILE, alpha: { from: 1, to: 0 }, delay: Number(delay) * 20, duration: 5200, onComplete: () => person.destroy() });
+    // Caminan hasta la salida de la derecha y siguen de largo.
+    void game.wait(Number(delay) * 20).then(() => walk(game, person, String(id), 64, 6400)).then(() => person.destroy());
   });
   void game.wait(2600).then(async () => {
     state.set('C5-03');

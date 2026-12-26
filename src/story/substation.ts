@@ -9,6 +9,7 @@ import { Volta } from '../entities/bosses/volta';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
+import { reveal } from './endings';
 import type { Story } from './index';
 import { forceMemory } from './station';
 import { talkOnce, teach } from './undercity';
@@ -57,7 +58,7 @@ async function lastDistrict(game: GameScene): Promise<void> {
   const x = player.x < 20 * TILE ? 27 * TILE : 13 * TILE;
   const machine = game.add.image(x, FLOOR * TILE + 1, ATLAS, 'switcher/open/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).setFlipX(player.x < x);
   player.face(x - player.x);
-  await game.wait(900);
+  await reveal(game);
   ui.letterbox(true);
   await ui.talk('C8-switcher-end');
   machine.setFrame('switcher/off/0');
@@ -107,7 +108,7 @@ async function falls(game: GameScene): Promise<void> {
   const x = Math.max(8, Math.min(32, player.x / TILE + (player.x < 20 * TILE ? 5 : -5))) * TILE;
   const volta = game.add.sprite(x, FLOOR * TILE + 1, ATLAS, 'volta/stun/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).play('volta/stun');
   player.face(x - player.x);
-  await game.wait(900);
+  await reveal(game);
   ui.letterbox(true);
   await ui.talk('C8-volta-end');
   volta.stop().setFrame('volta/asleep/0');

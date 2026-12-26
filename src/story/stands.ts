@@ -8,6 +8,7 @@ import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { comeOut } from './passing';
 import { spray } from './shore';
 
 const GROUND = 21;
@@ -62,9 +63,10 @@ async function byHerself(game: GameScene): Promise<void> {
   fx.glow(16.4 * TILE, (GROUND - 3) * TILE, 1.2);
   audio.music('none');
   main.stopFollow().centerOn(27 * TILE, 13 * TILE);
-  const ines = things.addPerson('ines', 36.4, GROUND, true).setAlpha(0);
-  game.tweens.add({ targets: ines, alpha: 1, duration: 260 });
+  const ines = things.addPerson('ines', 35, GROUND, true).setVisible(false);
   await game.wait(900);
+  await comeOut(game, [ines], 36.4);
+  await game.wait(300);
   await walk(game, ines, 'ines', 20.4, 4200);
   await game.wait(700);
   // La máscara queda en el suelo, como quien devuelve un plato.

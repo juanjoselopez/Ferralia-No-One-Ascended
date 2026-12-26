@@ -206,16 +206,21 @@ const bottom: Story = (game) => {
       game.ui.hint('hint.leak2', 9000);
       boss.resume();
     })();
-    await bossFight(game, { boss, flag: 'leak.dead', music: 'dread', subtitle: 'boss.leak.sub', intro: 'C5-leak', hint: 'hint.leak', xp: BOSS_XP.minor, quiet: true, after: 'none' });
+    let at = 20 * TILE;
+    await bossFight(game, { boss, flag: 'leak.dead', music: 'dread', subtitle: 'boss.leak.sub', intro: 'C5-leak', hint: 'hint.leak', xp: BOSS_XP.minor, quiet: true, stays: (still) => {
+      // Se escurre: baja y se ensancha hasta ser el charco.
+      at = still.x;
+      game.tweens.add({ targets: still, scaleY: 0.06, scaleX: still.scaleX * 1.3, duration: 760, ease: 'Quad.in', onComplete: () => still.destroy() });
+    }, after: 'none' });
     const { player, gloom, lamp } = game;
     player.frozen = true;
     lamp.covered = false;
-    const puddle = game.add.sprite(20 * TILE, 19 * TILE + 1, ATLAS, 'leak/puddle/0').setOrigin(0.5, 1).setDepth(DEPTH.npc - 1).play('leak/puddle');
-    game.tweens.add({ targets: puddle, scaleX: 1.6, alpha: 0.5, duration: 3000 });
+    const puddle = game.add.sprite(at, 19 * TILE + 1, ATLAS, 'leak/puddle/0').setOrigin(0.5, 1).setDepth(DEPTH.npc - 1).setScale(0.2, 1).play('leak/puddle');
+    game.tweens.add({ targets: puddle, scaleX: 1.6, alpha: 0.5, duration: 3000, ease: 'Quad.out' });
     await game.wait(900);
     audio.sfx('gate');
     // Las lámparas vuelven a dar algo de luz; el ala, no.
-    gloom?.lights.push({ x: 20 * TILE, y: 17 * TILE, r: 90, on: true, strength: 0.7 });
+    gloom?.lights.push({ x: at, y: 17 * TILE, r: 90, on: true, strength: 0.7 });
     audio.music('chamber');
     await game.wait(1500);
     await game.talk('C5-leak-end');

@@ -25,7 +25,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-26 |
 | Etapa | Prólogo y capítulos 1 a 10 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Recibir las notas del autor sobre los capítulos 7 a 10, y planear el 11 (*Nadie ascendió*): el fondo del mar. Confirmar las decisiones de los capítulos 4 y 6 |
+| Próximo paso | Que el autor conteste las [cuatro preguntas del capítulo 11](CAPITULO_11.md#14-para-decidir) y pase sus notas de los capítulos 7 a 10. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -156,7 +156,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
-- [ ] Capítulo 11: cómo llega Eco al Archivo Hundido, para que Rook tenga el Foco. *Punto de partida, en el plan del 9: Eco oye una señal que viene de abajo del mar.*
+- [ ] Capítulo 11: cómo despierta Eco, quién es el Buzo Sin Nombre, dónde se completa la seña de Rook y qué se hace con el Cañón Hacedor. *Opciones en [CAPITULO_11.md](CAPITULO_11.md#14-para-decidir).*
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
 - [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
 - [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.
@@ -218,6 +218,24 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
 - **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
 - **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
+
+### 2026-12-26 · Transiciones, apoyo y fondos
+
+- **Pedido del autor:** que el mundo no cambie de golpe, que nada flote y que los fondos se vean mejor y se entiendan. Antes de tocar nada se estudió percepción, continuidad y arte de escenarios. La teoría, las reglas y las fuentes están en [PERCEPCION_Y_ARTE.md](PERCEPCION_Y_ARTE.md).
+- **Fondos nuevos en los 83 lugares del juego,** con cuatro planos cada uno. Pesan 3,3 MB y se leen solo cuando hacen falta.
+- **Telón nuevo:** con borde difuminado y un ritmo para cada tipo de paso. El ojo se adapta entre un lugar claro y uno oscuro.
+- **El día y la noche se funden.** Un lugar recuerda cómo lo dejó Rook; si cambió, se lo ve cambiar.
+- **La botadura de *La Capitana* ya no salta al mar:** la costa se va corriendo por atrás, una ola barre la cubierta y del otro lado están la misma torre y el mismo cielo. Harrow baja por una escotilla.
+- **Nadie se vuelve transparente.** Entradas y salidas de veinte escenas pasan por puertas, sombras, escotillas o botes.
+- **Los jefes que explotan se rompen en pedazos;** los que se rinden se quedan quietos antes del corte. Las oleadas caen del techo y las compuertas, desde arriba.
+- **721 plataformas y 146 bloques sueltos** tienen ahora postes, cadenas, escuadras o ramas. Lámparas, hamacas y caños vienen de algún lado.
+- **Pruebas nuevas:** `tests/afloat.mjs`, y las opciones `--saltos` y `--pelicula` de `tests/run.mjs`.
+- **Corrección:** los troncos de la última corta (capítulo 4) quedaban quietos en el aire en vez de caer.
+- **Sin validar por una persona:** si los tiempos se sienten bien y si algún fondo compite con lo que se juega.
+
+### 2026-12-26 · Plan del capítulo 11: Nadie ascendió
+
+- Escrito y a la espera de cuatro respuestas. No se construyó nada.
 
 ### 2026-12-26 · Nota del autor: la música de La Linterna
 

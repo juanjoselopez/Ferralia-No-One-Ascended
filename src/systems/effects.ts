@@ -80,9 +80,10 @@ export class Effects {
     if (!settings.calm) this.scene.cameras.main.shake(ms, pixels / 1000);
   }
 
+  /** Tapa un cambio grande con un destello. En modo tranquilo, con un parpadeo oscuro. */
   whiteout(ms: number): void {
-    if (settings.calm) return;
-    this.scene.cameras.main.flash(ms, 255, 244, 220);
+    if (settings.calm) this.scene.cameras.main.fadeIn(ms, 13, 10, 24);
+    else this.scene.cameras.main.flash(ms, 255, 244, 220);
   }
 
   glow(x: number, y: number, scale: number, cool = false): Phaser.GameObjects.Image {

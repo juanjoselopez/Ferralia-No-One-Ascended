@@ -370,7 +370,7 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 - **Nadie es primo de nadie.** Cada personaje tiene especie, silueta, ropa y mirada propias. Si dos se confunden en sombra, uno se rediseña.
 - **Expresión:** a Ferralia le falta agua, comida y sueño, y se nota. La boca va recta o caída (`mouth` en `anatomy.py`). Una sonrisa se dibuja a mano y necesita un motivo de personaje.
 - **El retrato manda.** Lo que se ve en el retrato (sombrero, manchas, cuernos, bufanda) se tiene que ver en el sprite.
-- Tres capas de fondo como mínimo.
+- **Cuatro planos de fondo:** cielo, lejos, medio y cerca, cada uno con más aire que el anterior. Todo lo que se ve se apoya o cuelga de algo. Reglas y motivos en [PERCEPCION_Y_ARTE.md](PERCEPCION_Y_ARTE.md).
 - El color cuenta la historia: naranja y crema al inicio, violeta en la huida, fuego en el jefe.
 
 | Personaje | Paleta |
@@ -418,7 +418,8 @@ src/
                      luz: lamp y gloom; gas: gas; de dónde viene un sonido: hearing;
                      ruido: noise; onda de las Cargas: seismic; disparos: shots;
                      estados: ailments; llamas de la Lanza: embers; petróleo: tarfire;
-                     camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding)
+                     camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding;
+                     fondos: backdrop y gaze; apoyos: supports y rigging)
   story/             Qué ocurre en cada sala
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
@@ -455,6 +456,10 @@ docs/                Esta documentación
 - **Con qué se hace daño:** `strike` y `hurt` aceptan un elemento (`fire`, `poison`, `water`, `fear`, `noise`), que decide qué estado se junta. Los enemigos lo declaran en `ELEMENT_OF`; los jefes, en su clase.
 - **Oscuridad:** `dark: true` es penumbra; `dark: 'dim'`, una cueva donde casi no se ve; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
 - **Quién está y quién no:** un vecino aparece con `requires`, se va con `until` y pasa un tiempo en otro lado con `away`. Lo decide `isPresent`, en `src/core/world.ts`.
+- **Entrar y salir de una escena:** con `src/story/passing.ts` (puerta, escotilla, sombra, bote) o caminando. Nadie se vuelve transparente ni aparece en su sitio.
+- **El final de una pelea:** `src/story/endings.ts`. Con `quiet`, la pantalla corta a negro y la escena que sigue empieza con `reveal(game)`. Con `stays`, sigue en el mismo lugar y sin corte.
+- **Un fondo nuevo:** se pinta en `tools/art/scenery/` y se genera con `npm run art -- fondos`. Si la historia lo cambia, la variante se declara en `FACES` (`src/core/world.ts`) y solo trae los planos distintos.
+- **Un objeto que cuelga** se declara en `HUNG` (`src/systems/rigging.ts`); uno que va clavado a la pared, en `HELD` (`tests/afloat.mjs`).
 - **Saltos de lugar o de tiempo:** `ui.interlude(lugar, momento)` deja la pantalla en negro con dos líneas. Sin eso, un cambio de sala después de una escena se siente como un corte.
 - **Una pista:** si enseña una habilidad, se anota en `HINT_NEEDS` (`src/data/abilities.ts`). Quien todavía no la tiene lee que le falta, en vez de una combinación que no va a funcionar.
 - **Crecidas:** `flood` en la sala. `high` es la fila que alcanza: todo lo que esté más arriba es refugio.
@@ -532,7 +537,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 ## 9. Pruebas
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
-- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 10; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello, Guardia, Impulso de fase, Tormenta, Cadena, Carrera o Riel, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde (con un número prueba desde ese capítulo), `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/volt.mjs` el pulso, las llaves, los poderes, las técnicas y los encargos del 8, `tests/hull.mjs` las grúas, el envión, las torretas, la marejada, los poderes y los encargos del 9, `tests/ledger.mjs` lo que se quita y vuelve, la cadena, el Canje, las balanzas, la tiza y los encargos del 10, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 10; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, con `--saltos=archivo` anota lo que aparece o desaparece de golpe, con `--pelicula=carpeta` guarda cuadros de las escenas, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello, Guardia, Impulso de fase, Tormenta, Cadena, Carrera o Riel, `tests/afloat.mjs` comprueba que ninguna plataforma ni objeto quede en el aire, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde (con un número prueba desde ese capítulo), `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/volt.mjs` el pulso, las llaves, los poderes, las técnicas y los encargos del 8, `tests/hull.mjs` las grúas, el envión, las torretas, la marejada, los poderes y los encargos del 9, `tests/ledger.mjs` lo que se quita y vuelve, la cadena, el Canje, las balanzas, la tiza y los encargos del 10, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` repite lo que el autor anotó jugando, y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
@@ -564,6 +569,8 @@ Cada uno tiene una prueba que falla si vuelve.
 | La grúa temblaba para siempre al llegar | `setPosition` movía el dibujo, pero el motor le sumaba lo que había avanzado en ese cuadro | Lo que se detiene en un punto exacto usa `body.reset` |
 | Una pinza se iba volando de la sala | Al alejarse, los enemigos se duermen y solo se frenaba su velocidad horizontal | Quien no tiene gravedad también frena la vertical |
 | Los marinos pegaban a través de un mamparo | El golpe es un rectángulo y no miraba qué había en el medio | `strike` pregunta si hay una compuerta entre quien pega y Rook |
+| En la cubierta a flote no había cielo | La variante solo traía el plano que cambia, y nadie buscaba los otros en el lugar de origen | Un lugar que es otro con algo distinto se declara en `SAME` (`src/core/world.ts`) |
+| Los troncos del acopio quedaban quietos en el aire | Eran troncos de juego, que se detienen cuando Rook no se puede mover | Lo que se mueve en una escena usa animaciones propias, no objetos de la pelea |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
 
 ### Modo desarrollador: notas de prueba

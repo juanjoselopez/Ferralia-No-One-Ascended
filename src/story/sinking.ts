@@ -9,6 +9,7 @@ import type { GameScene } from '../scenes/game';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
 import { launchStories } from './launch';
+import { comeOut, intoShadow } from './passing';
 import { blankWall, unseen } from './welders';
 
 const FLOOR = 19;
@@ -102,23 +103,22 @@ function lastTray(game: GameScene): void {
   const { things, ui } = game;
   const ines = things.addPerson('ines', 14, FLOOR).play('ines/sit');
   const tray = game.add.image(0, 0, ATLAS, 'prop/fulltray').setOrigin(0.5, 1).setDepth(DEPTH.npc + 1);
-  const counter = things.addPerson('tallyman', 29, FLOOR, true).setAlpha(0);
+  const counter = things.addPerson('tallyman', 27.6, FLOOR, true).setVisible(false);
   let held: Phaser.GameObjects.Sprite | undefined = counter;
-  listen(game, 'postupdate', () => held?.active && tray.setPosition(held.x - 12, held.y - 14).setAlpha(held.alpha));
+  listen(game, 'postupdate', () => held?.active && tray.setPosition(held.x - 12, held.y - 14).setVisible(held.visible).setTint(held.tintTopLeft));
   void game.wait(1900).then(async () => {
-    audio.sfx('door');
-    game.tweens.add({ targets: counter, alpha: 1, duration: 300 });
+    await comeOut(game, [counter], 29, true);
     await walk(game, counter, 'tallyman', 20, 1900);
     await game.wait(500);
     await ui.talk('C10-hall');
     held = undefined;
-    tray.setPosition(17.4 * TILE, FLOOR * TILE + 1);
+    tray.clearTint().setPosition(17.4 * TILE, FLOOR * TILE + 1);
     audio.sfx('step');
     await game.wait(900);
     await walk(game, counter, 'tallyman', 29, 2300);
     // No cierra la puerta.
-    game.tweens.add({ targets: counter, alpha: 0, duration: 400 });
-    await game.wait(1100);
+    await intoShadow(game, counter);
+    await game.wait(700);
     const key = game.add.image(17.4 * TILE, FLOOR * TILE - 4, ATLAS, 'item/celkey/0').setDepth(DEPTH.npc + 2).setAlpha(0);
     game.tweens.add({ targets: tray, x: tray.x + 13, y: tray.y - 3, angle: 12, duration: 380 });
     game.tweens.add({ targets: key, alpha: 1, duration: 380 });

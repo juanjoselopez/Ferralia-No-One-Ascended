@@ -9,9 +9,9 @@ import fineUrl from '../assets/atlas.webp?inline';
 import fontData from '../assets/font.json';
 import fontUrl from '../assets/font.png?inline';
 import tilesUrl from '../assets/tiles.png?inline';
+import { loadImage } from './image';
+import { looksOf, stock } from './scenery';
 import { settings } from './state';
-
-const BACKDROPS = import.meta.glob<string>('../assets/bg/*.png', { query: '?inline', import: 'default', eager: true });
 
 export const ATLAS = 'atlas';
 export const TILES = 'tiles';
@@ -69,15 +69,6 @@ const ANIMATION: Record<string, { fps: number; loop?: boolean }> = {
   pierce: { fps: 14, loop: false },
   pound: { fps: 8, loop: false },
 };
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('No se pudo leer una imagen del juego'));
-    image.src = url;
-  });
-}
 
 type FrameBox = [x: number, y: number, w: number, h: number, trimX: number, trimY: number, fullW: number, fullH: number];
 
@@ -143,17 +134,11 @@ function addAnimations(anims: Phaser.Animations.AnimationManager): void {
 }
 
 export async function loadAssets(scene: Phaser.Scene): Promise<void> {
-  const [fine, classic, tiles, font, ...backdrops] = await Promise.all(
-    [fineUrl, classicUrl, tilesUrl, fontUrl, ...Object.values(BACKDROPS)].map(loadImage),
-  );
+  const [fine, classic, tiles, font] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl].map(loadImage));
+  await stock(scene.textures, looksOf('abyss'));
   if (!fine || !classic || !tiles || !font) throw new Error('Faltan recursos gráficos');
   addAtlas(scene.textures, fine, classic);
   scene.textures.addImage(TILES, tiles);
   addFont(scene, font);
-  Object.keys(BACKDROPS).forEach((path, i) => {
-    const key = path.split('/').pop()?.replace('.png', '');
-    const image = backdrops[i];
-    if (key && image) scene.textures.addImage(key, image);
-  });
   addAnimations(scene.anims);
 }

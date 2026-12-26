@@ -7,6 +7,7 @@ import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
+import { comeOut } from './passing';
 import { clear } from './stands';
 import { blankWall, unseen } from './welders';
 
@@ -94,13 +95,8 @@ export function garlands(game: GameScene): void {
   }
 }
 
-/** El cielo deja de tener humo, sin salir de la sala. */
-function clearSky(game: GameScene): void {
-  for (const child of game.children.list) {
-    const picture = child as Phaser.GameObjects.Image;
-    if (picture.texture?.key === 'smoky-sky') picture.setTexture('starry-sky');
-  }
-}
+/** Lo que tarda en abrirse el humo: da tiempo a que alguien lo note antes que los demás. */
+const CLEAR_MS = 5200;
 
 /** Ocho de ocho, una estrella y una hoja doblada en cuatro. Devuelve true si la escena ocurre ahora. */
 export function party(game: GameScene): boolean {
@@ -159,7 +155,8 @@ async function star(game: GameScene): Promise<void> {
   await game.wait(2000);
   await ui.talk('C9-17');
   lia.setFlipX(false);
-  clearSky(game);
+  state.set('C9-17');
+  void game.room.backdrop.turn('dome', CLEAR_MS);
   audio.sfx('glint');
   // Se amontonan contra el vidrio: suben a la tarima uno detrás de otro.
   await Promise.all(crowd.map(async ({ id, sprite }, i) => {
@@ -172,7 +169,6 @@ async function star(game: GameScene): Promise<void> {
   await game.wait(500);
   await ui.talk('C9-17-star');
   await game.wait(1500);
-  state.set('C9-17');
   state.save({ room: 'lantern', spawn: 'beacon' });
   await ui.closeCurtain('fade');
   clear(game, 'miri', 'barnaby', 'pip', 'nela', 'celia', 'lia');
@@ -230,9 +226,8 @@ const hall: Story = (game) => {
   void game.wait(2100).then(async () => {
     await ui.talk('C9-19');
     await game.wait(700);
-    audio.sfx('door');
-    const auditor = things.addPerson('auditor', 24, FLOOR, true).setAlpha(0);
-    game.tweens.add({ targets: auditor, alpha: 1, duration: 300 });
+    const auditor = things.addPerson('auditor', 23, FLOOR, true);
+    await comeOut(game, [auditor], 24);
     await walk(game, auditor, 'auditor', 20.4, 900);
     auditor.play('auditor/gloves');
     tallyman.play('tallyman/idle').setPosition(14.4 * TILE, FLOOR * TILE);

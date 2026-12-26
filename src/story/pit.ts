@@ -14,6 +14,7 @@ import type { GameScene } from '../scenes/game';
 import { Gloom } from '../systems/gloom';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
+import { reveal } from './endings';
 import type { Story } from './index';
 import { addDrillFloor } from './refinery';
 import { forceMemory } from './station';
@@ -69,9 +70,8 @@ const office: Story = (game) => {
     const { player } = game;
     player.frozen = true;
     const mabel = game.things.addPerson('mabel', 13, 19, player.x < 13 * TILE);
-    game.fx.puff(mabel.x, mabel.y - 14, 1.4);
     player.face(mabel.x - player.x);
-    await game.wait(700);
+    await reveal(game);
     await game.talk('C5-mabel-end');
     await teach(game, 'drill');
     state.set('mabel.dead');
@@ -238,7 +238,7 @@ async function mercy(game: GameScene): Promise<void> {
   const ring = MERCY.ring.map((dx) => game.add.sprite(x + dx * 1.5, y + 1, ATLAS, 'absent/shade/0').setOrigin(0.5, 1).setDepth(DEPTH.front + 2).play('absent/shade').setFlipX(dx > 0).setAlpha(0.7));
   if (Math.abs(player.x - x) < 90) player.body.reset(x - 128, y);
   player.face(x - player.x);
-  await game.wait(900);
+  await reveal(game);
   await game.talk('C5-varga-fall');
   lamp.set(true);
   game.ui.hint('hint.varga4', 12_000);

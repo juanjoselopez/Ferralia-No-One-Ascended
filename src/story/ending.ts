@@ -57,7 +57,7 @@ const study: Story = (game) => {
   async function play(): Promise<void> {
     await game.wait(1400);
     await game.ui.talk('P-13');
-    const aldric = game.things.addPerson('aldric', 41, 19, true);
+    const aldric = game.things.addPerson('aldric', 43, 19, true);
     varro.setFlipX(false);
     await walk(aldric, 24, 2400);
     await game.ui.talk('P-13-father');

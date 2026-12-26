@@ -6,6 +6,7 @@ import { BOSS_XP } from '../data/skills';
 import { Ines } from '../entities/bosses/ines';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { reveal } from './endings';
 import type { Story } from './index';
 import { sawdust } from './stumps';
 import { talkOnce } from './undercity';
@@ -40,6 +41,7 @@ const roof: Story = (game) => {
     ines.play('ines/tired');
     player.face(ines.x - player.x);
     audio.music('none');
+    await reveal(game);
     await game.talk('C4-ines-end');
     player.frozen = true;
     // Se va caminando. No corre.

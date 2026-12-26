@@ -8,6 +8,7 @@ import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { comeOut, goIn } from './passing';
 import { talkOnce } from './undercity';
 
 // ------------------------------------------------- antes de salir
@@ -71,7 +72,7 @@ const DOORS = [['nico', 33], ['volunteer', 50], ['sloth', 54.4]] as const;
 const square: Story = (game) => {
   if (wakes(game) || state.has('C7-03')) return;
   const def = game.room.def.npcs ?? [];
-  const people = [...DOORS.map(([id, x]) => game.things.addPerson(id, x, 19, x > 44).setAlpha(0)), game.things.addPerson('remedios', 46, 19, true)];
+  const people = [...DOORS.map(([id, x]) => game.things.addPerson(id, x, 19, x > 44).setVisible(false)), game.things.addPerson('remedios', 46, 19, true)];
   game.when(39, () => void (async () => {
     const { player, miri, ui } = game;
     player.frozen = true;
@@ -83,21 +84,21 @@ const square: Story = (game) => {
     }
     audio.sfx('chime2');
     await game.wait(500);
-    audio.sfx('door');
-    people.forEach((person) => game.tweens.add({ targets: person, alpha: 1, duration: 420 }));
-    await game.wait(1000);
+    await Promise.all(DOORS.map(async ([, x], i) => {
+      await game.wait(i * 120);
+      await comeOut(game, people.slice(i, i + 1), x);
+    }));
+    await game.wait(300);
     await ui.talk('C7-03');
     state.set('C7-03');
     state.healFully();
     state.save({ room: 'pr_square', spawn: 'beacon' });
     // Vuelven adentro, y quedan los que se quedan afuera.
-    audio.sfx('door');
-    people.forEach((person) => game.tweens.add({ targets: person, alpha: 0, duration: 500, onComplete: () => person.destroy() }));
-    await game.wait(620);
+    await Promise.all(people.map((person) => goIn(game, [person], person.x / TILE)));
     def.filter(({ requires }) => requires === 'C7-03').forEach((npc) => {
       game.things.addNpc(npc);
       const person = game.things.npcs.get(npc.id);
-      if (person) game.tweens.add({ targets: person, alpha: { from: 0, to: 1 }, duration: 500 });
+      if (person) void comeOut(game, [person], person.x / TILE);
     });
     ui.letterbox(false);
     game.locked = false;
@@ -184,10 +185,8 @@ const ward: Story = (game) => {
     state.keep();
     if (miri) {
       await miri.runTo(6 * TILE);
-      audio.sfx('door');
-      game.tweens.add({ targets: miri, alpha: 0, duration: 260 });
-      await game.wait(320);
-      miri.destroy();
+      miri.body.setEnable(false);
+      await goIn(game, [miri], 6);
       delete game.miri;
     }
     nurse.destroy();

@@ -8,7 +8,9 @@ import { BOSS_XP } from '../data/skills';
 import { type Decks, Hackett } from '../entities/bosses/hackett';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { walk } from './headcount';
 import type { Story } from './index';
+import { intoShadow } from './passing';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
 
@@ -41,9 +43,7 @@ const gate: Story = (game) => {
     miri.setDepth(DEPTH.tiles + 3).anims.play('miri/idle', true);
     await game.wait(650);
     miri.face(1);
-    await new Promise<void>((resolve) => {
-      game.tweens.add({ targets: miri, alpha: 0, scale: 0.82, duration: 380, onComplete: () => resolve() });
-    });
+    await intoShadow(game, miri);
     miri.destroy();
     delete game.miri;
     game.tweens.add({ targets: glow, alpha: 0.7, duration: 160, yoyo: true });
@@ -153,7 +153,7 @@ const cutting: Story = (game) => {
   if (state.has('hackett.dead')) return audio.music('mill');
   const boss = addBoss(game, new Hackett(game, 30 * TILE, DECK.row * TILE, decks));
   void (async () => {
-    await bossFight(game, { boss, flag: 'hackett.dead', subtitle: 'boss.hackett.sub', intro: 'C4-hackett', hint: 'hint.hackett', xp: BOSS_XP.minor, after: 'mill' });
+    await bossFight(game, { boss, flag: 'hackett.dead', subtitle: 'boss.hackett.sub', intro: 'C4-hackett', hint: 'hint.hackett', xp: BOSS_XP.minor, quiet: true, stays: (still) => still.destroy(), after: 'mill' });
     const { player } = game;
     player.frozen = true;
     game.locked = true;
@@ -163,7 +163,7 @@ const cutting: Story = (game) => {
     const side = player.x < at * TILE ? -1 : 1;
     const hackett = game.things.addPerson('hackett', at, DECK.row, side < 0);
     hackett.play('hackett/tired');
-    game.fx.puff(hackett.x, hackett.y - 6, 1.4);
+    game.fx.puff(hackett.x, hackett.y - 2, 0.9);
     await game.wait(1100);
     await player.walkTo((at + side * 3.6) * TILE);
     player.face(-side);
@@ -176,7 +176,12 @@ const cutting: Story = (game) => {
     state.keep();
     game.locked = false;
     game.ui.hint('hint.hook', 12_000);
-    game.tweens.add({ targets: [hackett, miri], alpha: 0, delay: 4000, duration: 900, onComplete: () => [hackett, miri].forEach((person) => person.destroy()) });
+    // Se va cada uno por su lado, caminando.
+    void game.wait(3600).then(async () => {
+      const out = side < 0 ? -3 : 43;
+      await Promise.all([walk(game, miri, 'miri', out, 2600), walk(game, hackett, 'hackett', 40 - out, 4800)]);
+      [hackett, miri].forEach((person) => person.destroy());
+    });
   })();
 };
 
