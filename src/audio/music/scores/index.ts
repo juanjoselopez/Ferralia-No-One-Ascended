@@ -7,10 +7,11 @@ import { felt, geode, listen, quarry, shaft, vein } from './quarry';
 import { calm, hothouse, lab, marsh, mean, still } from './verdin';
 import { burn, candle, pit, tank, tar, ward } from './refinery';
 import { boss, chamber, chase, dump, festival, miri } from './town';
+import { title } from './title';
 import { drowned, gallery, harbor, river, sluice } from './water';
 import { kiln, knot, manor, mill, song, stumps, woods } from './woods';
 
 export const SCORES: Record<Exclude<MusicId, 'none'>, Score> = {
-  dump, festival, chase, boss, rival, dread, miri, chamber, sewer, glass, mirrors, trench, forge, office, inn, river, harbor, gallery, drowned, sluice,
+  title, dump, festival, chase, boss, rival, dread, miri, chamber, sewer, glass, mirrors, trench, forge, office, inn, river, harbor, gallery, drowned, sluice,
   stumps, knot, song, mill, woods, kiln, manor, tar, candle, tank, ward, burn, pit, quarry, felt, shaft, geode, listen, vein, marsh, mean, hothouse, lab, calm, still,
 };

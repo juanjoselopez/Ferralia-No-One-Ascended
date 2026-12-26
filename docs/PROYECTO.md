@@ -109,6 +109,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | La seña de Rook se insinúa en el capítulo 7, con información parcial y medias verdades, y se revela completa en el 11 | Decisión del autor |
 | 2026-12-25 | Cada entrega son dos archivos: uno con las herramientas de notas, para el autor, y otro sin ellas, para itch.io (`npm run build:itch`). Al terminar la última misión, un aviso dice que es una prueba de concepto | Pedido del autor |
 | 2026-12-25 | Mientras se construye un capítulo, el jugador automático recorre solo ese capítulo. La partida completa, del prólogo al final, se corre cuando todo el juego esté hecho | Pedido del autor: tanta espera no rendía |
+| 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -208,6 +209,12 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
 - **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
 - **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
+
+### 2026-12-25 · Música propia para la portada
+
+- **Tema nuevo, «title»,** pedido del autor: el de antes, compartido con Miri, le parecía muy alegre y movido. Un piano solo que empieza casi en silencio, suma chelo, cuerdas y coro durante dos minutos, y se vuelve a apagar.
+- El tema de Miri sigue igual en el resto del juego.
+- **Página de itch.io:** portada de 630 × 500 y ocho capturas.
 
 ### 2026-12-25 · Capítulo 7 completo: Química Verdín
 

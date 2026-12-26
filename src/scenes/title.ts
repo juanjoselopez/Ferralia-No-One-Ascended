@@ -43,7 +43,7 @@ export class TitleScene extends Phaser.Scene {
     centered(this, VIEW_W / 2, 336, t('title.version'), COLOR.grey).setDepth(DEPTH.light);
     this.menu = new Menu(this, VIEW_W / 2, 190, () => this.items());
     this.menu.setDepth(DEPTH.light);
-    audio.music('miri');
+    audio.music('title');
   }
 
   private items(): MenuItem[] {
@@ -86,7 +86,7 @@ export class CreditsScene extends Phaser.Scene {
   create(): void {
     drawHorizon(this).setTint(0x8080a0);
     this.add.graphics().fillStyle(0x0c0a1c, 0.6).fillRect(110, 54, 420, 250);
-    audio.music('miri');
+    audio.music('title');
     this.cameras.main.fadeIn(800, 13, 10, 24);
     centered(this, VIEW_W / 2, 66, t('title.name'), COLOR.gold);
     centered(this, VIEW_W / 2, 94, t('title.sub'));

@@ -43,6 +43,18 @@ const ELIA_CHORDS = `
   . . B3+D4 . . B3+D4 | . . B3+D4 . . B3+D4 | . . B3+E4 . . B3+E4 | . . C#4+E4 . . . `;
 
 export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
+  // Portada: casi nada, y de a poco un poco más.
+  title: {
+    stepS: 0.34,
+    tracks: [
+      { wave: 'sine', gain: 0.2, length: 2.2, attack: 0.01, notes: seq(`
+        A4 . . . . . . . | D5 . . . E5 . . . | A4 . . . . . . . | . . . . F4 . . . | A#4 . . . . . . . | D5 . . . C5 . . . | A4 . . . . . . . | . . . . . . . . |
+        A4 . . D5 . . E5 . | . . F5 . E5 . D5 . | A4 . . . A#4 . D5 . | C#5 . . . A4 . . . | A4 . . D5 . . E5 . | . . G5 . F5 . C5 . | D5 . . . A#4 . G4 . | A4 . . . . . . .`) },
+      { wave: 'triangle', gain: 0.15, length: 2.4, attack: 0.02, notes: seq(`
+        D2 . . . . . . . | . . . . . . . . | A#1 . . . . . . . | . . . . . . . . | G2 . . . . . . . | . . . . . . . . | D2 . . . . . . . | . . . . . . . . |
+        D2 . A2 . F3 . . . | A#1 . F2 . D3 . . . | G1 . D2 . A#2 . . . | A1 . E2 . C#3 . . . | D2 . A2 . F3 . . . | F2 . C3 . A3 . . . | G1 . D2 . A#2 . . . | A1 . E2 . D3 . . .`) },
+    ],
+  },
   dump: {
     stepS: 0.21,
     tracks: [
