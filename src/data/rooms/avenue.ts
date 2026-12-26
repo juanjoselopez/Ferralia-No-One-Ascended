@@ -70,8 +70,8 @@ export const AVENUE_ROOMS: RoomDef[] = [
     // Un edificio de oficinas por dentro. Se sube de luz en luz.
     ...AVENUE, id: 'av_tower', name: 'room.av_tower', width: 44, height: 84, map: [2.6, 2.6, 1.6, 2.4],
     solids: [[0, 0, 1, 84], [43, 0, 1, 84], [0, 82, 18, 2], [26, 82, 18, 2], [1, 64, 28, 2], [15, 46, 28, 2], [1, 28, 28, 2], [0, 0, 44, 2]],
-    platforms: [[32, 72, 6], [34, 55, 6], [6, 55, 5], [6, 37, 6], [33, 37, 5]],
-    globes: [{ x: 35, y: 66, r: 6, mode: 'timer', ms: 8000 }, { x: 8, y: 50, r: 6, mode: 'timer', ms: 8000 }, { x: 36, y: 32, r: 6, mode: 'timer', ms: 7000 }, { id: 'lit.tower', x: 14, y: 14, r: 7 }],
+    platforms: [[32, 72, 6], [33, 62, 6], [34, 55, 6], [6, 55, 5], [6, 44, 6], [6, 37, 6], [33, 37, 5], [33, 26, 6]],
+    globes: [{ x: 36, y: 59.6, r: 6.5, mode: 'timer', ms: 8000 }, { x: 8, y: 42, r: 6.5, mode: 'timer', ms: 8000 }, { x: 36, y: 24, r: 6.5, mode: 'timer', ms: 8000 }, { id: 'lit.tower', x: 14, y: 14, r: 7 }],
     currents: [[[29, 58, 14, 6], 0, 150], [[1, 40, 14, 6], 0, 150], [[29, 22, 14, 6], 0, 150]],
     props: [...row('desk11', 64, 8, 18), ...row('desk11', 46, 24, 34), ...row('desk11', 28, 8, 20), ...row('watercooler', 64, 25), ...row('watercooler', 46, 18), ...row('kelp', 82, 6, 38), ],
     enemies: [['wire', 14, 72], ['angler', 22, 56], ['diver', 26, 46], ['wire', 20, 36], ['signal', 24, 14]],

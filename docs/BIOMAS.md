@@ -787,12 +787,12 @@ El Archivo       Dos llaves ─ Una lista ─ SIBYL ─ Cuatro minutos ─ (La L
 
 | Enemigo | Ataque | Respuesta |
 | --- | --- | --- |
-| Cable suelto | Una anguila de cobre que recorre un tramo y da corriente | Encender: en seco, se enrosca |
-| Traje vacío | Camina por el fondo y golpea con lo que tiene en la mano | Darle la vuelta |
-| Rape | Muestra una farolita. No es una farola | No golpear luces que se mueven |
-| Celador | Un escudo con foco. Cuida lo que ya nadie quiere | Llegar por detrás o con las aletas |
-| Señal | Una medusa de vidrio que se hincha y descarga | Alejarse cuando crece |
-| Cargador | Un cangrejo que baja del techo a llevarse algo | Pasar cuando sube |
+| Cable con hambre | Se lanza y da corriente | Encender: en el suelo solo colea |
+| Traje vacío | Camina por el fondo y golpea con lo que lleva | En la luz se le va el agua y se desarma |
+| Rape | Trae su propia luz, se pone encima de Rook y le saca el agua | Un golpe lo apaga por un rato |
+| Celador | En la luz empuja con el escudo | Llevarlo al agua: ahí no alcanza a nadie |
+| Señal | Sube, baja y descarga alrededor | En la luz no queda nada de ella |
+| Cargador | Camina por el techo y suelta bultos | En el agua bajan despacio; en la luz pesan |
 
 **Subjefe: Centinela de Ración.** Apaga las farolas para quedarse con el agua. En seco casi no se mueve: hay que volver a encenderlas. **Da las Aletas de rescate.**
 

@@ -20,7 +20,7 @@ export const marsh: Score = {
 
 /** Promedio: la misma nota, cinco veces por compás. Alguien, atrás, casi canta otra cosa. */
 export const mean: Score = {
-  stepS: 0.2, bar: 10, room: { size: 1.6, bright: 0.25 }, level: 0.78,
+  stepS: 0.2, bar: 10, room: { size: 1.6, bright: 0.25 }, level: 0.86,
   sections: { A: 'C C Am C F F C C', B: 'Am Am F F Dm G C C' }, form: "A A' B",
   parts: [
     { inst: 'marimba', vol: 0.95, pan: -0.1, room: 0.2, play: { '*': tune(old('mean', 0), { hold: 2, vel: 0.66 }), B: tune('E4 . E4 . E4 . E4 . E4 . | E4 . E4 . E4 . E4 . E4 . | F4 . F4 . F4 . F4 . F4 . | F4 . F4 . F4 . F4 . F4 . | D4 . D4 . D4 . D4 . D4 . | D4 . D4 . D4 . D4 . B3 . | C4 . C4 . C4 . C4 . C4 . | C4 . C4 . C4 . C4 . C4 .', { hold: 2, vel: 0.64 }) } },

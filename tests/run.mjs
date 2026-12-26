@@ -7,11 +7,13 @@ import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
 import { installStorm } from './bot-storm.mjs';
+import { installSunken } from './bot-sunken.mjs';
 import { installVerdin } from './bot-verdin.mjs';
 import { openGame } from './browser.mjs';
 import { kit, LEDGER_ORDER } from './ledger-kit.mjs';
 import { installPops } from './pops.mjs';
 import { ROUTES } from './routes.mjs';
+import { sunken, SUNKEN_ORDER } from './sunken-kit.mjs';
 
 const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'dock', 'chamber', 'shaft', 'dockfire', 'abyss', 'study',
   'u_gate', 'u_canal', 'u_lock', 'u_camp', 'u_sump', 'u_junction', 'u_station', 'u_archive', 'u_webs', 'u_nest', 'u_pipes', 'u_shrine', 'u_works',
@@ -37,13 +39,13 @@ const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'do
   's_quay', 'va_shore', 'va_ribs', 'va_wreck', 'va_hull', 'va_bunks', 'gr_stand', 'gr_mess', 'di_gate', 'di_crane', 'di_yard', 'di_tarp', 'so_door', 'so_fans', 'so_plates', 'so_tower', 'so_remache', 'ask_room',
   'di_tarp', 'di_slip', 'cu_quay', 'cu_1', 'cu_2', 'cu_3', 'cu_4', 'cu_deck', 'al_ramp', 'al_hold', 'al_tower', 'al_bridge', 'al_deck', 'al_sea', 'gr_stand', 'lantern', 'ask_hall', 'study', 'lantern',
   'po_first', 'po_slope', 'po_bridge', 'po_last', 'bi_cell', 'bi_row', 'bi_sump', 'bi_tanks', 'bi_shelf', 'bi_tank', 'en_door', 'en_hall', 'st_gate', 'st_doors', 'st_beds', 'st_shelf', 'st_silo', 'st_weigh', 'st_grano', 'lantern', 'st_grano', 'st_lift',
-  'bk_desks', 'bk_stairs', 'bk_ink', 'bk_tinta', 'bk_vault', 'bk_aire', 'dk_hatch', 'dk_mast', 'dk_boats', 'dk_bow', 'fo_sink', 'fo_lock', 'ask_hall', 'study', 'fo_lock'];
+  'bk_desks', 'bk_stairs', 'bk_ink', 'bk_tinta', 'bk_vault', 'bk_aire', 'dk_hatch', 'dk_mast', 'dk_boats', 'dk_bow', 'fo_sink', 'fo_lock', 'ask_hall', 'study', ...SUNKEN_ORDER];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = Number(process.env.STUCK_MS ?? 60_000);
 const BOSS_ROOMS = ['dock', 'dockfire', 'u_sump', 'u_nest', 'u_vault', 'u_throne', 'u_archive', 'g_pass', 'g_lens', 'g_command', 'g_well', 'g_relay', 'f_pit', 'f_press', 'f_bridge', 't_hall', 't_office', 'f_hooks', 'f_reverse', 'f_lift', 't_facade',
   'r_shoal', 'r_boats', 'r_nets', 'r_silt', 'r_dredge', 's_tower', 'w_drain', 'c_basin', 'h_hall', 'h_wall', 'l_camp', 'l_den', 'm_deck', 'b_heart', 'k_roof', 'v_dome', 'm_run', 'p_nod', 'o_valves', 'a_showers', 'a_leak', 'q_office', 'z_lift', 'z_exit', 'x_heap', 'i_post', 'tu_core', 'ba_office', 'ba_beam', 'ba_run', 'y_bell', 'i_choir', 'i_song',
-  'in_vat', 'me_lab', 'ca_mirror', 'de_top', 'pr_square', 'de_control', 'su_breaker', 'bo_volta', 'ja_thunder', 'co_kade', 'mi_boiler', 'mi_square', 'lantern', 'va_shore', 'va_hull', 'gr_stand', 'gr_mess', 'di_tarp', 'so_remache', 'cu_deck', 'al_deck', 'al_sea', 'po_last', 'bi_cell', 'bi_tank', 'en_hall', 'st_grano', 'bk_tinta', 'bk_aire', 'dk_boats', 'dk_bow'];
+  'in_vat', 'me_lab', 'ca_mirror', 'de_top', 'pr_square', 'de_control', 'su_breaker', 'bo_volta', 'ja_thunder', 'co_kade', 'mi_boiler', 'mi_square', 'lantern', 'va_shore', 'va_hull', 'gr_stand', 'gr_mess', 'di_tarp', 'so_remache', 'cu_deck', 'al_deck', 'al_sea', 'po_last', 'bi_cell', 'bi_tank', 'en_hall', 'st_grano', 'bk_tinta', 'bk_aire', 'dk_boats', 'dk_bow', 'rf_sentinel', 'pz_choir', 'as_diver', 're_cerberus', 'si_last', 'ar_sibyl', 'up_run'];
 
 mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
@@ -118,6 +120,8 @@ if (NINTH) {
     ...[1, 2, 3, 4].flatMap((n) => (past(`cu_${n}`) ? [`hull.${n}`, `C9-rec-${n}`] : [])), ...(past('cu_deck') ? ['buyers.dead', 'C9-buyers-end'] : []), ...(past('al_ramp') ? ['C9-ramp'] : []));
 }
 if (TENTH) Object.assign(DONE, kit(from));
+/** El capítulo 11 empieza en la esclusa, con todo de vuelta. */
+if (SUNKEN_ORDER.includes(from) && from !== 'lantern') Object.assign(DONE, sunken(from));
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
 if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
@@ -129,6 +133,7 @@ await g.page.evaluate(installVerdin);
 await g.page.evaluate(installStorm);
 await g.page.evaluate(installHull);
 await g.page.evaluate(installLedger);
+await g.page.evaluate(installSunken);
 /** Con --saltos=archivo se anota todo lo que aparece o desaparece de golpe. */
 const pops = process.argv.find((arg) => arg.startsWith('--saltos='))?.slice(9);
 if (pops) await g.page.evaluate(installPops);
@@ -171,7 +176,10 @@ const astray = [];
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch10.done')) break;
+  if (info.flags.includes('ch11.done') && info.room === 'lantern') {
+    seen.push(info.room);
+    break;
+  }
   if (until && info.room === until) break;
   if (guided && seen.at(-1) !== info.room && advice?.next) {
     if (advice.next === info.room) advised++;

@@ -203,7 +203,9 @@ for (const item of CASES) {
     await g.shot(`alto-${id}`);
   }
   if (!power) continue;
-  const early = await reaches(item, powers.filter((ability) => ability !== power));
+  // El Grillete y el Canje llegan mucho después y se cuelgan de las mismas argollas: sin Garfio, tampoco cuentan.
+  const stands = power === 'hook' ? ['hook', 'shackle', 'swap'] : [power];
+  const early = await reaches(item, powers.filter((ability) => !stands.includes(ability)));
   console.log(`${early ? 'FALLA' : 'bien '} · ${id} no se alcanza sin su poder`);
   if (early) failures.push(`${id} sin ${power}`);
 }

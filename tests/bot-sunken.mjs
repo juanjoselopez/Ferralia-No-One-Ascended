@@ -78,7 +78,7 @@ export function installSunken() {
         const next = ny * w + nx;
         const flow = scene.deep?.flow(nx * T + 8, ny * T + 8) ?? { x: 0, y: 0 };
         const against = flow.x * dx < 0 || flow.y * dy < 0;
-        const step = cost + (dx && dy ? 3 : 2) + (dry[next] && dy < 0 ? 9 : 0) + (dry[next] ? (open(nx - 1, ny) && open(nx + 1, ny) ? 1 : 6) : 0) + (against ? (state.can('fins') ? 6 : 60) : 0);
+        const step = cost + (dx && dy ? 3 : 2) + (dry[next] && dy < 0 ? 9 : 0) + (dry[next] ? (open(nx - 1, ny) && open(nx + 1, ny) ? 1 : 6) : 0) + (against ? (state.can('fins') ? 6 : 16) : 0);
         if (step >= best[next]) continue;
         best[next] = step;
         back[next] = at;
@@ -130,7 +130,7 @@ export function installSunken() {
       press('up', dy < -4);
       press('down', dy > 4);
       const flow = scene.deep?.flow(player.x, player.y - 20) ?? { x: 0, y: 0 };
-      if (state.can('fins') && (flow.x * dx < 0 || flow.y * dy < 0)) pulse('dash', 20);
+      if (flow.x * dx < 0 || flow.y * dy < 0) pulse(state.can('fins') ? 'dash' : 'jump', 20);
       return;
     }
     const ahead = room.isSolid(player.x + Math.sign(dx) * 14, player.y - 6);
@@ -307,12 +307,15 @@ export function installSunken() {
       const gap = Math.abs(player.x - boss.x);
       if (gap > 78) return void swimTo(scene, boss.x + side * 70, player.y);
       face(player, boss.x);
-      if (frame % 150 < 40) pulse('attack', 18);
+      if (frame % 120 < 52) pulse('attack', 18);
     },
     'boss.argument'(scene, boss) {
       const { player, deep } = scene;
       if (boss.phase === 2) {
-        const key = boss.keys[boss.round.at % 2 === 0 ? 0 : 1];
+        const home = boss.round.at % 2 === 0 ? 0 : 1;
+        // Se corre cuando la mira le toca a esa punta.
+        const edge = home ? 8 : -1;
+        const key = boss.keys[home] + (boss.marks_.includes(edge) ? (home ? -96 : 96) : 0);
         if (Math.abs(key - player.x) > 12) {
           press(key > player.x ? 'right' : 'left', true);
           const [x] = [player.x + Math.sign(key - player.x) * 14];

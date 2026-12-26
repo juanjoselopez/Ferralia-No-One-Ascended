@@ -22,7 +22,7 @@ const CELLS = { count: 8, from: 4, w: 4, most: 5, standMs: 720 } as const;
 const COUNT = { beatMs: 400, beats: 3, marks: 3, fireMs: 420, restMs: 480 } as const;
 const OPEN = { ms: 3000, late: 0.76 } as const;
 const FLASH = { chargeMs: 3300, damage: 2, restMs: 2700, sprayMs: 1150, beads: 7, speed: 118 } as const;
-const KEYS = { rounds: 3, volleyMs: 1500, marks: 3, nearPx: 30, turnMs: 2100, ecoPx: 250 } as const;
+const KEYS = { rounds: 3, volleyMs: 1500, marks: 3, nearPx: 30, turnMs: 1900, slip: 0.2, ecoPx: 290 } as const;
 
 type Cell = 'floor' | 'glass' | 'hole';
 
@@ -282,22 +282,23 @@ export class Argument extends Boss {
 
   private readonly round = { at: 0 };
 
-  /** Rook en una punta; Eco vuela a la otra. Solo giran si están los dos. */
+  /** Rook en una punta; Eco vuela a la otra y la espera ahí, aunque haya que esquivar. Solo giran si están los dos. */
   private turnKeys(dt: number): void {
     const { player, eco } = this.game;
     const side = this.keys.findIndex((key) => Math.abs(player.x - key) < KEYS.nearPx && player.grounded);
-    const other = this.keys[1 - side];
-    if (side < 0 || other === undefined || (this.round.at > 0 && side === this.used)) {
-      this.recall();
-      this.turned = Math.max(0, this.turned - dt * 0.4);
+    const ready = side >= 0 && !(this.round.at > 0 && side === this.used);
+    const other = ready ? this.keys[1 - side] : undefined;
+    if (other !== undefined) this.escort = { x: this.escort?.x ?? eco?.x ?? player.x, goal: other };
+    const { escort } = this;
+    if (escort) {
+      if (eco) eco.led = true;
+      escort.x = approach(escort.x, escort.goal, (KEYS.ecoPx * dt) / 1000);
+      eco?.setPosition(escort.x, FLOOR * TILE - 44 + Math.sin(this.game.time.now / 200) * 2);
+    }
+    if (!ready || !escort || Math.abs(escort.x - escort.goal) > 4) {
+      this.turned = Math.max(0, this.turned - dt * KEYS.slip);
       return;
     }
-    // Eco va hasta la otra punta y espera ahí.
-    this.escort ??= { x: eco?.x ?? player.x };
-    if (eco) eco.led = true;
-    this.escort.x = approach(this.escort.x, other, (KEYS.ecoPx * dt) / 1000);
-    eco?.setPosition(this.escort.x, FLOOR * TILE - 44 + Math.sin(this.game.time.now / 200) * 2);
-    if (Math.abs(this.escort.x - other) > 4) return;
     if (Math.floor(this.turned / 260) !== Math.floor((this.turned + dt) / 260)) audio.sfx('tick');
     this.turned += dt;
     if (this.turned < KEYS.turnMs) return;
@@ -320,7 +321,7 @@ export class Argument extends Boss {
   }
 
   private used = -1;
-  private escort?: { x: number } | undefined;
+  private escort?: { x: number; goal: number } | undefined;
 
   private drawKeys(): void {
     const { art } = this;

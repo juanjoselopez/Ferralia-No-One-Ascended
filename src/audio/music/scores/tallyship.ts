@@ -4,7 +4,7 @@ import { old } from './old';
 
 /** El camino de los postes. Una caja de música para volver a casa, y algo debajo que no camina al mismo paso. */
 export const posts: Score = {
-  stepS: 0.28, bar: 6, room: { size: 4.2, bright: 0.4 }, echoSteps: 3, level: 0.95,
+  stepS: 0.28, bar: 6, room: { size: 4.2, bright: 0.4 }, echoSteps: 3, level: 1.06,
   sections: { A: 'Am F C G Am Dm E Am', B: 'F C Dm Am F Dm E E7' },
   form: "A A' B A''",
   parts: [
@@ -141,7 +141,7 @@ export const audit: Score = {
 
 /** La caída. Tres instrumentos, y cada vez más lugar entre ellos. */
 export const sinking: Score = {
-  stepS: 0.42, bar: 8, room: { size: 6, bright: 0.3 }, echoSteps: 3, level: 0.92,
+  stepS: 0.42, bar: 8, room: { size: 6, bright: 0.3 }, echoSteps: 3, level: 1.26,
   sections: { A: 'Am Em F C Dm Am E Am', B: 'F G Am Em F Dm E A' },
   form: 'A B',
   parts: [

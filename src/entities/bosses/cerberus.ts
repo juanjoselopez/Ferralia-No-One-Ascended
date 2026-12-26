@@ -12,10 +12,12 @@ import { approach } from '../actor';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = [170, 230] as const;
+const HP = [142, 230] as const;
 /** Qué despierta a cada cabeza, y cuánto tarda en olvidarlo. */
 const SENSE = { movePx: 70, forgetMs: 1300, guard: [1, 0.62, 0.3, 0] } as const;
 const HEADS = [{ x: 34, y: 60 }, { x: 44, y: 78 }, { x: 18, y: 96 }] as const;
+/** Contra la pared no hay pelea: si arrinconó a alguien, da unos pasos atrás. */
+const YIELD = { edgePx: 7 * TILE, nearPx: 130, speed: 92, ms: 950 } as const;
 const PROWL = { speed: 52, ms: 1300, calmMs: 1700, nearPx: 90 } as const;
 const POUNCE = { warnMs: 520, vx: 300, vy: -330, ms: 780, restMs: 560 } as const;
 const BEAM = { warnMs: 700, ms: 620, reachPx: 330, halfPx: 11 } as const;
@@ -116,6 +118,19 @@ export class Cerberus extends Boss {
     }, calm ? PROWL.calmMs : PROWL.ms);
   }
 
+  /** Después de cada ataque vuelve a caminar, o deja salir a quien quedó contra la pared. */
+  private settle(): void {
+    const { player, room } = this.game;
+    const cornered = Math.min(player.x, room.widthPx - player.x) < YIELD.edgePx && Math.abs(player.x - this.x) < YIELD.nearPx;
+    if (!cornered) return this.prowl();
+    const away = Math.sign(this.x - player.x) || -this.facing;
+    this.face(-away);
+    this.perform(() => {
+      this.body.setVelocityX(away * YIELD.speed);
+      if (this.time <= 0) this.prowl();
+    }, YIELD.ms, 'hound/walk');
+  }
+
   private pounce(): void {
     audio.sfx('warn');
     this.perform(() => {
@@ -130,7 +145,7 @@ export class Cerberus extends Boss {
         this.game.fx.shake(6, 200);
         this.game.fx.puff(this.x + this.facing * 50, this.floor - 4, 1.4);
         audio.sfx('quake');
-        this.perform(() => this.time <= 0 && this.prowl(), POUNCE.restMs, 'hound/crouch');
+        this.perform(() => this.time <= 0 && this.settle(), POUNCE.restMs, 'hound/crouch');
       }, POUNCE.ms, 'hound/leap');
     }, POUNCE.warnMs, 'hound/crouch');
   }
@@ -149,7 +164,7 @@ export class Cerberus extends Boss {
         const k = Math.max(0, this.time / BEAM.ms);
         for (const [size, color, alpha] of [[1.5, 0xffc060, 0.35], [1, 0xfff0b0, 0.8], [0.45, 0xffffff, 1]] as const) this.rings.fillStyle(color, alpha).fillRect(side > 0 ? x : x - BEAM.reachPx, y - BEAM.halfPx * size * k, BEAM.reachPx, BEAM.halfPx * 2 * size * k);
         if (k > 0.3) this.game.combat.hazards.strike({ x: side > 0 ? x : x - BEAM.reachPx, y: y - BEAM.halfPx, w: BEAM.reachPx, h: BEAM.halfPx * 2 }, this.x);
-        if (this.time <= 0) this.prowl();
+        if (this.time <= 0) this.settle();
       }, BEAM.ms, 'hound/idle');
     }, BEAM.warnMs, 'hound/idle');
   }
@@ -175,7 +190,7 @@ export class Cerberus extends Boss {
         if (this.time > 0) return;
         this.bark = false;
         if (this.phase) this.paddle();
-        else this.prowl();
+        else this.settle();
       }, BARK.restMs, this.phase ? 'hound/paddle' : 'hound/idle');
     }, BARK.warnMs, this.phase ? 'hound/paddle' : 'hound/crouch');
   }
