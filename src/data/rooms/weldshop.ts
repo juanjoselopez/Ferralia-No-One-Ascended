@@ -41,7 +41,7 @@ export const WELD_ROOMS: RoomDef[] = [
     props: [...row('weldcurtain/0', 24, 12, 98), ...row('rivetpile', 24, 22, 74), ...row('barrel', 24, 92)],
     enemies: [['riveter', 26, 24], ['plated', 65, 24], ['claw', 94, 14]],
     pickups: [{ kind: 'core', id: 'core.plates', x: 89, y: 12 }],
-    hints: [{ x: 28, range: 6, text: 'hint.strut', until: 'strut.bridge' }],
+    hints: [{ x: 28, range: 6, text: 'hint.hanging', until: 'strut.bridge' }],
     exits: [{ rect: [0, 20, 1, 4], to: 'so_fans', spawn: 'right' }, { rect: [107, 20, 1, 4], to: 'so_tower', spawn: 'left' }],
     spawns: { left: [3, 24], right: [104.5, 24] },
   },

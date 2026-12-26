@@ -52,6 +52,11 @@ export class Interactions {
     return interaction;
   }
 
+  /** Lo nuevo va antes que lo que ya había en el mismo lugar. */
+  prefer(interaction: Interaction): void {
+    this.list.unshift(interaction);
+  }
+
   remove(interaction: Interaction): void {
     const index = this.list.indexOf(interaction);
     if (index >= 0) this.list.splice(index, 1);

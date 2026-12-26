@@ -89,10 +89,10 @@ export function installHull() {
         // Para caer en otro contenedor, espera a que los dos se acerquen.
         const meets = !other || Math.abs(other.x + other.body.velocity.x * 0.5 - (deck.x + side * 330 * 0.5)) < 60;
         const { x: pivot, length, degrees, ms } = scene.room.def.swings[goal[3]];
-        // Para subir conviene saltar cerca de la punta; para llegar lejos, en el medio.
+        // Para subir conviene saltar cerca de la punta; para llegar lejos, apenas pasado el medio: antes, el contenedor lo alcanza.
         const high = player.y - goal[1] * T > 70;
         const top = ((length * T * degrees * Math.PI) / 180) * ((Math.PI * 2000) / ms);
-        const go = other ? close && meets : high ? deck.body.velocity.x * side > top * 0.3 && (deck.x - pivot * T) * side > 3 * T : deck.body.velocity.x * side > top * 0.8;
+        const go = other ? close && meets : high ? deck.body.velocity.x * side > top * 0.3 && (deck.x - pivot * T) * side > 3 * T : deck.body.velocity.x * side > top * 0.8 && (deck.x - pivot * T) * side > 0;
         if (go) walk(side), (follow.flung = true);
         return press('jump', go);
       }

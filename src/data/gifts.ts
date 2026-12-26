@@ -20,5 +20,5 @@ export const GIFTS: readonly GiftDef[] = [
   { cannon: 3, flag: 'cannon.pump', room: 'g_inn', x: 59.4, y: 22, frame: 'prop/gift/pump', talk: 'C9-keep-pump' },
   { cannon: 3, flag: 'cannon.flue', room: 'n_square', x: 37.6, y: 22, frame: 'prop/gift/flue', talk: 'C9-keep-flue' },
   { cannon: 4, flag: 'cannon.swing', room: 'plaza', x: 72, y: 19, frame: 'prop/gift/swing', talk: 'C9-keep-swing' },
-  { cannon: 4, flag: 'cannon.rail', room: 'e_pier', x: 71.4, y: 19, frame: 'prop/gift/rail', talk: 'C9-keep-rail' },
+  { cannon: 4, flag: 'cannon.rail', room: 'e_pier', x: 69.6, y: 19, frame: 'prop/gift/rail', talk: 'C9-keep-rail' },
 ];

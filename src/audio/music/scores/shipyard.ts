@@ -36,7 +36,7 @@ export const stand: Score = {
 
 /** La Grada después: la misma canción. Falta la percusión, y sobra lugar entre las notas. */
 export const standafter: Score = {
-  stepS: 0.3, bar: 6, room: { size: 3.4, bright: 0.35 }, echoSteps: 3, level: 0.9,
+  stepS: 0.3, bar: 6, room: { size: 3.4, bright: 0.35 }, echoSteps: 3, level: 1.12,
   sections: { A: 'Em G Am Em C Am D Em', B: 'C C Em Em Am D Bm Em' },
   form: 'A B',
   parts: [

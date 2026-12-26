@@ -14,7 +14,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 6, construido: [CAPITULO_6.md](CAPITULO_6.md)
 - Plan del capítulo 7, construido: [CAPITULO_7.md](CAPITULO_7.md)
 - Plan del capítulo 8, construido: [CAPITULO_8.md](CAPITULO_8.md)
-- Plan del capítulo 9, en propuesta: [CAPITULO_9.md](CAPITULO_9.md)
+- Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -23,8 +23,8 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | | |
 | --- | --- |
 | Última actualización | 2026-12-26 |
-| Etapa | Prólogo y capítulos 1 a 8 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Construir el [capítulo 9](CAPITULO_9.md), con la historia ya decidida. Siguen por confirmar las decisiones de los capítulos 4 y 6 |
+| Etapa | Prólogo y capítulos 1 a 9 jugables de principio a fin, con mundo reexplorable |
+| Próximo paso | Recibir las notas del autor sobre los capítulos 7, 8 y 9, y planear el 10 (*La cuenta*): la emboscada en la fiesta y la captura. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -148,7 +148,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2f: capítulo 6 (Cantera Veta Hueca). *Falta la opinión del autor.*
 - [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
 - [x] Meta 2h: capítulo 8 (Central Jaula de Tormentas). *Falta la opinión del autor.*
-- [ ] Meta 3: capítulo 9 (Astillero Coraza), el último complejo.
+- [x] Meta 3: capítulo 9 (Astillero Coraza), el último complejo. *Falta la opinión del autor.*
 - [ ] Meta 4: captura, Archivo Hundido y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
@@ -224,6 +224,17 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Los temas entran de a poco** cuando relevan a otro. Los de pelea y huida siguen entrando de golpe.
 - **Prueba nueva** en `tests/notes.mjs`: las escenas de La Linterna no cambian su tema por otro; a lo sumo se callan.
 - **Para mirar:** en la partida del autor, Lucanne lo venció diez veces y Muestra Nueve, cuatro. El resto de los subjefes y jefes, entre ninguna y dos.
+
+### 2026-12-26 · Capítulo 9 completo: Astillero Coraza
+
+- **Treinta y cuatro salas** en seis zonas: el Varadero, la Grada, el Dique, las Naves, los Cuatro cascos y la Capitana. Tres subjefes (el Casco Vacío, Remache y los cuatro compradores) y el Almirante Harrow, que se pelea en tres fases.
+- **El peso es la regla del capítulo.** Grúas que sirven de escalón y de ascensor, contenedores que regalan su envión, torretas que se dan vuelta, una marejada, chapas que cuelgan y un barco que se inclina.
+- **Poderes:** Carrera límite y Riel temblor, que es un arma con niveles. **Técnicas:** Palanca, Arpón, Ancla, Retroceso y Hélice. **Estado nuevo:** Lastre.
+- **Dos misiones principales y seis secundarias.** En *Cuatro cañones* se elige en qué se convierte cada uno, y aparece en un pueblo que ya se conocía. Seis secretos nuevos en salas antiguas; uno está a un paso de donde empieza el juego.
+- **Inés** advierte, sale por su propio pie y contesta con nombres. **Miri** muestra la hoja del libro de Kade. **Barnaby** reconoce la tiza y no dice de dónde. Sin humo de ocho fábricas, se ve una estrella.
+- **Once temas nuevos.** La Grada tiene dos: con banda y sin banda. La Linterna conserva el suyo durante toda la fiesta.
+- **Corregido al probar:** Rook se caía de los contenedores cuando subían; las grúas temblaban al llegar; una pinza se iba volando; los marinos pegaban a través de un mamparo; el Impulso no contaba para la carrera; una orilla baja frenaba a quien corría sobre el agua.
+- **Sin validar por una persona:** la dificultad, si el envión se siente bien, el largo del capítulo, la música y si las escenas emocionan. El jugador automático usa vida infinita.
 
 ### 2026-12-25 · Capítulo 8 completo: Central Jaula de Tormentas
 

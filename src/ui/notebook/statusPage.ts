@@ -18,6 +18,9 @@ const BAR_W = 200;
 /** Tuercas de vida: grandes mientras quepan en una fila antes de «Lugar». */
 const PIPS = { big: { size: 10, step: 14, perRow: 10 }, small: { size: 6, step: 8, perRow: 17 } } as const;
 
+/** Renglones de las armas: con seis hay que juntarlos para no pisar los totales. */
+const ROOMY = { most: 5, wide: { top: 164, step: 21 }, tight: { top: 159, step: 18 } } as const;
+
 export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObjects.GameObject[] {
   const { hp, maxHp, kills } = state.data;
   const g = scene.add.graphics();
@@ -34,7 +37,8 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
   pips(RIGHT + 110, 133, state.gears % GEARS_PER_LIFE, GEARS_PER_LIFE, COLOR.gold);
   const owned = state.weapons;
   // Con dos hay lugar de sobra; con más, una línea para cada una.
-  const weapons = owned.length > 2 ? owned.flatMap((id, i) => drawWeaponLine(scene, g, id, 164 + i * 21)) : owned.flatMap((id, i) => drawWeapon(scene, g, id, 168 + i * 50));
+  const line = owned.length > ROOMY.most ? ROOMY.tight : ROOMY.wide;
+  const weapons = owned.length > 2 ? owned.flatMap((id, i) => drawWeaponLine(scene, g, id, line.top + i * line.step)) : owned.flatMap((id, i) => drawWeapon(scene, g, id, 168 + i * 50));
   const secrets = BIOMES.map((biome) => secretsOf(biome, state.data.pickups)).reduce((sum, item) => ({ found: sum.found + item.found, total: sum.total + item.total }), { found: 0, total: 0 });
   const known = QUESTS.filter((quest) => questStatus(quest) !== 'hidden');
   const rows: [string, string][] = [

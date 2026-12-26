@@ -82,7 +82,7 @@ export const en: Record<TextKey, string> = {
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 8 · test version',
+  'title.version': 'Prologue to Chapter 9 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

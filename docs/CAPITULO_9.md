@@ -1,6 +1,6 @@
 # Capítulo 9. Astillero Coraza
 
-> **Estado: historia decidida, sin construir.** Lo que eligió el autor está en la [sección 13](#13-decisiones). Los diálogos son una muestra del tono.
+> **Estado: construido y jugable.** Los diálogos definitivos están en [GUION.md](GUION.md); los de aquí muestran la intención. Lo que eligió el autor está en la [sección 13](#13-decisiones).
 
 **Revela la trama del capítulo.**
 
@@ -44,7 +44,7 @@ Nadie hizo un barco de guerra. Todos hicieron un pedazo.
 > **ECO:** Falta una hoja del libro de Kade.
 > **MIRI:** …Sí. Una.
 
-**El viaje.** El mar queda a dos semanas a pie. En Puerto Salvia hay alguien que lleva siglos cavando un río para que pase un barco: **la Draga**. Rook y Miri se suben. Nadie la había usado nunca.
+**El viaje.** El mar queda a dos semanas a pie. En Puerto Salvia hay alguien que lleva siglos cavando un río para que pase un barco: **la Draga**. Rook y Miri se suben. Nunca había salido del río.
 
 > **ECO:** Nuevo registro de la Draga: «Barco avistado».
 > **ROOK:** ¿Cuál?
@@ -259,7 +259,7 @@ El Riel es la tercera arma a distancia, con niveles propios, junto al Guantelete
 
 **Técnicas.** *Palanca* (llave): el tercer golpe devuelve lo pesado que cae. *Arpón* (lanza): la carga clava y arrastra. *Ancla* (martillo): en el aire, Rook cae el doble de rápido y hunde el suelo. *Retroceso* (guantelete): el Disparo cargado en el aire empuja hacia atrás. *Hélice* (sierra): bajo la lluvia o en el agua, el disco va más lejos.
 
-**Estado nuevo: Lastre.** Tres remaches encima y Rook pesa: salta la mitad y cae más rápido. Dura unos segundos. A veces conviene, porque el viento no lo mueve y las balanzas lo sienten.
+**Estado nuevo: Lastre.** Tres remaches encima y Rook pesa: salta la mitad y cae más rápido. Dura unos segundos. A veces conviene, porque el viento no lo mueve.
 
 ## 6. Las tres reglas
 

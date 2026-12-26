@@ -355,7 +355,8 @@ export class Player extends Actor {
       }
       if (this.dashTime <= 0) {
         this.body.setAllowGravity(true);
-        if (this.grounded) this.sprint.credit();
+        // Durante el Impulso no hay gravedad y nadie «pisa»: se mira si hay suelo justo debajo.
+        if (this.grounded || this.game.isFirmGround(this.x, this.y + 3)) this.sprint.credit();
         this.body.setVelocityX(this.facing * this.sprint.speed);
       }
     }
