@@ -68,7 +68,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     lids: [{ id: 'lid.pump', strip: [42, 10, 3] }],
     // Capítulo 10: la argolla está del otro lado de los barrotes.
     grates: [{ id: 'grate.pumproom', column: 15, floor: 12, tug: [20, 9] }],
-    platforms: [[11, 12, 4], [38, 15, 5]],
+    platforms: [[11, 12, 4], [7, 16, 3], [38, 15, 5]],
     props: [...row('door', 19, 7), ...row('files', 19, 13), ...row('desk', 19, 19.5), ...row('barrel', 19, 45), ...row('crate', 19, 34.6)],
     npcs: [{ id: 'mateo', x: 22.5, y: 19, talk: 'C3-mateo-1', again: 'C3-mateo-2', after: [{ when: ['C3-mateo-1', 'count.part.3'], talk: 'C3-mateo-3', once: true }, { when: ['C3-mateo-3'], talk: 'C3-mateo-4' }] }],
     pickups: [{ kind: 'core', id: 'core.pumproom', x: 21.6, y: 12 }, { kind: 'gear', id: 'gear.pump', x: 35, y: 10 }],

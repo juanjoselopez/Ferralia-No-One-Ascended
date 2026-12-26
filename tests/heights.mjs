@@ -156,12 +156,12 @@ const CASES = [
   ['core.deaf', 'tu_hunt', 'left', [80, 12], [[80, 12], [80, 12, 'riel', 'blast.hunt', 1], [89, 12]], 'rail'],
   ['core.sapper', 'g_sap', 'right', [88, 11], [[88, 11], [88, 11, 'riel', 'blast.sap', 1], [96, 11]], 'rail'],
   ['core.rampart', 'h_walk', 'right', [102, 18], [[102, 18], [106, 13, 'sube'], [110, 8, 'sube'], [110, 8, 'riel', 'blast.walk', 1], [118, 8]], 'rail'],
-  ['gear.turnstile', 'u_station', 'left', [96.6, 12], [[96.6, 12], [96.6, 12, 'tira', 'grate.turnstile', 1], [105.6, 12]], 'shackle'],
-  ['core.cabinet', 't_archive', 'left', [9.6, 12], [[9.6, 12], [9.6, 12, 'tira', 'grate.cabinet', 1], [18.6, 12]], 'shackle'],
-  ['core.pumproom', 's_pump', 'door', [12.6, 12], [[12.6, 12], [12.6, 12, 'tira', 'grate.pumproom', 1], [21.6, 12]], 'shackle'],
-  ['gear.margin', 'h_ledger', 'left', [28.6, 12], [[28.6, 12], [28.6, 12, 'canje', 0, 1], [37.6, 12]], 'swap'],
-  ['core.bunk', 'f_dorm', 'left', [66.6, 14], [[66.6, 14], [66.6, 14, 'canje', 0, 1], [75.6, 14]], 'swap'],
-  ['core.stock', 'me_store', 'left', [4.6, 12], [[4.6, 12], [4.6, 12, 'canje', 0, 1], [13.6, 12]], 'swap'],
+  ['gear.turnstile', 'u_station', 'left', [92.4, 19], [[92.4, 16, 'sube'], [96.6, 12, 'sube'], [96.6, 12, 'tira', 'grate.turnstile', 1], [105.6, 12]], 'shackle'],
+  ['core.cabinet', 't_archive', 'left', [5.4, 19], [[5.4, 16, 'sube'], [9.6, 12, 'sube'], [9.6, 12, 'tira', 'grate.cabinet', 1], [18.6, 12]], 'shackle'],
+  ['core.pumproom', 's_pump', 'door', [8.4, 19], [[8.4, 16, 'sube'], [12.6, 12, 'sube'], [12.6, 12, 'tira', 'grate.pumproom', 1], [21.6, 12]], 'shackle'],
+  ['gear.margin', 'h_ledger', 'left', [24.4, 19], [[24.4, 16, 'sube'], [28.6, 12, 'sube'], [28.6, 12, 'canje', 0, 1], [37.6, 12]], 'swap'],
+  ['core.bunk', 'f_dorm', 'left', [67.5, 21], [[62.4, 18, 'sube'], [66.6, 14, 'sube'], [66.6, 14, 'canje', 0, 1], [75.6, 14]], 'swap'],
+  ['core.stock', 'me_store', 'left', [3, 19], [[2, 16, 'sube'], [4.6, 12, 'sube'], [4.6, 12, 'canje', 0, 1], [13.6, 12]], 'swap'],
 ];
 
 const g = await openGame();

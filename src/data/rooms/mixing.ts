@@ -57,7 +57,7 @@ export const LAB_ROOMS: RoomDef[] = [
     // Capítulo 10: una reja sin argolla, y un bulto adentro.
     grates: [{ column: 7, floor: 12 }],
     parcels: [[11, 12]],
-    platforms: [[3, 12, 4], [34, 15, 5]],
+    platforms: [[3, 12, 4], [1, 16, 2], [34, 15, 5]],
     props: [...row('door', 19, 6), ...row('vialcrate', 19, 13, 30), ...row('chart', 17, 22), ...row('files', 19, 37), ...row('vialcrate', 12, 46), ...row('jars', 19, 50)],
     enemies: [['vial', 42, 19], ['vial', 48, 19]],
     pickups: [{ kind: 'core', id: 'core.stock', x: 13.6, y: 12 }, { kind: 'item', id: 'item.order', x: 53, y: 12, talk: 'C7-order' }],

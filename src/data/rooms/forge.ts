@@ -36,7 +36,7 @@ const ENTRANCE: RoomDef[] = [
     // Capítulo 10: una reja sin argolla, y un bulto adentro.
     grates: [{ column: 69, floor: 14 }],
     parcels: [[73, 14]],
-    platforms: [[65, 14, 4]],
+    platforms: [[65, 14, 4], [61, 18, 3]],
     pickups: [{ kind: 'core', id: 'core.bunk', x: 75.6, y: 14 }],
     solids: [[69, 14, 9, 1], [69, 9, 9, 1], [77, 10, 1, 4], [0, 28, 84, 4], [0, 0, 84, 6], [0, 6, 1, 18], [83, 6, 1, 11], [83, 21, 1, 3], [66, 21, 17, 2]],
     props: [

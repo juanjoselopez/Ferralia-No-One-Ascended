@@ -65,7 +65,7 @@ export const STATION_ROOMS: RoomDef[] = [
     carve: [[0, 15, 1, 4], [121, 15, 1, 4], [80, 19, 9, 4], [18, 19, 11, 4], [58, 1, 4, 5], [62, 1, 10, 4]],
     // Capítulo 10: la argolla está del otro lado de los barrotes.
     grates: [{ id: 'grate.turnstile', column: 99, floor: 12, tug: [104, 9] }],
-    platforms: [[95, 12, 4], [62, 15, 4]],
+    platforms: [[95, 12, 4], [91, 16, 3], [62, 15, 4]],
     // El desván del andén: la compuerta pide un arco que salte de terminal en terminal.
     bridges: [{ id: 'station.bridge', column: 64, floor: 5, nodes: [[61.8, 17.4], [60.6, 9.6], [63.4, 2.4]] }],
     spikes: [[80, 22, 9], [18, 22, 11]],

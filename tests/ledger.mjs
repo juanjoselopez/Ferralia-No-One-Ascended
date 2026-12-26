@@ -38,9 +38,9 @@ await g.page.evaluate(() => {
 });
 
 /** Entra a una sala del capítulo, sin enemigos, y se para donde haga falta. */
-async function bench(room, x, y, { beyond = true, minus = [], spawn = 'left' } = {}) {
+async function bench(room, x, y, { beyond = true, minus = [], plus = [], spawn = 'left' } = {}) {
   const state = kit(room, beyond);
-  await g.enter(room, spawn, { ...state, flags: state.flags.filter((flag) => !minus.includes(flag)), hp: 9 });
+  await g.enter(room, spawn, { ...state, flags: [...state.flags.filter((flag) => !minus.includes(flag)), ...plus], hp: 9 });
   await g.wait(700);
   await g.skipTalk();
   await run((s, [x, y]) => {
@@ -195,18 +195,22 @@ if (only !== 'encargos') {
   check('el sello prohíbe las botas hasta que se rompe', !ban.before && ban.after, ban);
 
   // -------------------------------------------------- Faros a bordo
-  await bench('en_hall', 24, 23, { spawn: 'beacon' });
-  const net = await run((s, _, { state }) => {
-    state.data.visited.push('lantern', 's_square', 'bi_shelf', 'st_shelf');
-    s.ui.openTravel();
-    return true;
-  });
-  await g.wait(300);
-  const rooms = await g.page.evaluate(() => {
-    const ui = window.ferralia.game.scene.getScene('ui');
-    return ui.children.list.flatMap((child) => (child.list ?? [child]).map((item) => item.text ?? '')).join(' ');
-  });
-  check('a bordo, los Faros solo llevan a otros Faros del barco', net && !/Linterna|Puerto Salvia/.test(rooms), rooms.slice(0, 200));
+  const travelTexts = async (room, extra) => {
+    await bench(room, 24, room === 'fo_lock' ? 19 : 23, { spawn: 'beacon', ...extra });
+    await run((s, _, { state }) => {
+      state.data.visited.push('lantern', 's_square', 'bi_shelf', 'st_shelf');
+      s.ui.openTravel();
+    });
+    await g.wait(300);
+    return g.page.evaluate(() => {
+      const ui = window.ferralia.game.scene.getScene('ui');
+      return ui.children.list.flatMap((child) => (child.list ?? [child]).map((item) => item.text ?? '')).join(' ');
+    });
+  };
+  const aboard = await travelTexts('en_hall');
+  check('a bordo, los Faros solo llevan a otros Faros del barco', aboard.length > 0 && !/Linterna|Puerto Salvia/.test(aboard), aboard.slice(0, 200));
+  const after = await travelTexts('fo_lock', { plus: ['ch10.done'] });
+  check('desde la esclusa, el Faro lleva a cualquier lugar', /Linterna|Puerto Salvia/.test(after), after.slice(0, 200));
 }
 if (only === 'poderes') {
   if (g.errors.length) console.error(g.errors.slice(0, 5));

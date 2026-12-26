@@ -142,7 +142,7 @@ export const CREST_ROOMS: RoomDef[] = [
     // Capítulo 10: una reja sin argolla, y un bulto adentro.
     grates: [{ column: 31, floor: 12 }],
     parcels: [[35, 12]],
-    platforms: [[27, 12, 4]],
+    platforms: [[27, 12, 4], [23, 16, 3]],
     solids: [...hall(66, 23, 19, 3), [31, 12, 9, 1], [31, 7, 9, 1], [39, 8, 1, 4]],
     props: [...row('bigledger', 19, 34), ...row('files', 19, 24, 44, 48), ...row('bench', 19, 54), ...row('lamp/on', 19, 9, 58)],
     examine: [{ x: 34, y: 19, talk: 'C3-ledger' }],
