@@ -38,6 +38,14 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Quién escucha](#quién-escucha) | Principal | El puesto de Grit | La Linterna | Ambas armas +50, vínculo +8 |
 | [Sin etiqueta](#sin-etiqueta) | Principal | La Linterna | Laboratorio central | Ambas armas +45, vínculo +4 |
 | [Del uno al diez](#del-uno-al-diez) | Principal | Laboratorio central | La Linterna | Ambas armas +55, vínculo +9 |
+| [Dos horas](#dos-horas) | Principal | La Linterna | Bobina cuarenta y ocho | Ambas armas +50, vínculo +5 |
+| [Buenas noches](#buenas-noches) | Principal | La Jaula | La Linterna | Ambas armas +60, vínculo +9 |
+| [Un pedazo cada uno](#un-pedazo-cada-uno) | Principal | La Linterna | Nave ocho | Ambas armas +55, vínculo +5 |
+| [Ocho de ocho](#ocho-de-ocho) | Principal | Casco uno | La Linterna | Ambas armas +65, vínculo +10 |
+| [Lo que queda](#lo-que-queda) | Principal | La Linterna | Para cuando falte | Ambas armas +60 |
+| [Saldado](#saldado) | Principal | La escribana mayor | La proa | Ambas armas +80, vínculo +10 |
+| [Buenos días](#buenos-días) | Principal | Treinta cunas | Cinco altavoces | Ambas armas +50 |
+| [Nadie ascendió](#nadie-ascendió) | Principal | Puerta A | Cuatro minutos | Ambas armas +60, vínculo +5 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -86,6 +94,29 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Línea dos](#línea-dos) | Secundaria | La Linterna | La Linterna | Ambas armas +35, vínculo +4. La pista más clara de Nela |
 | [Un nombre para Nueve](#un-nombre-para-nueve) | Secundaria | Promedio | Promedio | Ambas armas +25, vínculo +3 |
 | [Cuatro informes](#cuatro-informes) | Secundaria | La palanca | La palanca | Ambas armas +50, vínculo +4 |
+| [Un nombre para cada máscara](#un-nombre-para-cada-máscara) | Secundaria | El tanque | Ventanas abiertas | Ambas armas +50 |
+| [La nacida a bordo](#la-nacida-a-bordo) | Secundaria | Dos años de pan | El Entrepuente | Ambas armas +40 |
+| [Las manos de Nemesio](#las-manos-de-nemesio) | Secundaria | Prohibido correr entre los muebles | La cocina | Llave +50, guantelete +20 |
+| [Un sombrero](#un-sombrero) | Secundaria | Lo que no se debe leer | La cocina | Llave +20, guantelete +45 |
+| [Correo retenido](#correo-retenido) | Secundaria | Agua negra | La Linterna | Ambas armas +40, vínculo +4 |
+| [A cada quien lo suyo](#a-cada-quien-lo-suyo) | Secundaria | Las puertas de una calle | Plaza del muelle | Ambas armas +60, vínculo +6 |
+| [Cuatro cañones](#cuatro-cañones) | Secundaria | La Grada | La Grada | Ambas armas +90, vínculo +8 |
+| [Botellas al mar](#botellas-al-mar) | Secundaria | Donde termina el río | Donde termina el río | Ambas armas +50, vínculo +6 |
+| [Una bandera para un barco](#una-bandera-para-un-barco) | Secundaria | Dos cargas | La Grada | Ambas armas +55, vínculo +4 |
+| [El que prueba los cascos](#el-que-prueba-los-cascos) | Secundaria | Tanque de pruebas | Tanque de pruebas | Ambas armas +40 |
+| [Sin capitán](#sin-capitán) | Secundaria | Los Cuatro cascos | Taller de banderas | Llave +60, guantelete +40 |
+| [Un cabo suelto](#un-cabo-suelto) | Secundaria | Torre de carga | La Linterna | Ambas armas +45, vínculo +5 |
+| [Cartas al viento](#cartas-al-viento) | Secundaria | De torre en torre | La línea dos | Ambas armas +45, vínculo +5 |
+| [Una siesta](#una-siesta) | Secundaria | Patios de atrás | Mediodía | Ambas armas +40 |
+| [La cuenta de la luz](#la-cuenta-de-la-luz) | Secundaria | Patios de atrás | Mediodía | Guantelete +55 |
+| [Tres pares de lentes](#tres-pares-de-lentes) | Secundaria | La Jaula | Mediodía | Llave +45, guantelete +35 |
+| [Las doce](#las-doce) | Secundaria | Pozo de tableros | Hospital de Mediodía | Ambas armas +45 |
+| [El turno](#el-turno) | Secundaria | La Linterna | La línea dos | Ambas armas +70, vínculo +8 |
+| [Catorce noches](#catorce-noches) | Secundaria | Recreo | Recreo | Ambas armas +30, vínculo +6 |
+| [Pasar lista](#pasar-lista) | Secundaria | Recreo | Treinta cunas | Ambas armas +40 |
+| [Volvía por alguien más](#volvía-por-alguien-más) | Secundaria | Salida de emergencia | Salida de emergencia | Llave +30, guantelete +40 |
+| [Una luz por cada uno](#una-luz-por-cada-uno) | Secundaria | Una luz por cada uno | Una luz por cada uno | Ambas armas +25 |
+| [Qué había arriba](#qué-había-arriba) | Secundaria | Upper Scrapyard | Upper Scrapyard | Ambas armas +20, vínculo +3 |
 
 ## 3. Misiones principales
 

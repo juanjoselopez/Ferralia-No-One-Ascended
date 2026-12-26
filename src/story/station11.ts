@@ -9,7 +9,7 @@ import { Cerberus } from '../entities/bosses/cerberus';
 import { Tomas } from '../entities/bosses/tomas';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
-import { dropGate } from './devices';
+import { dropGate, type Gate } from './devices';
 import { reveal } from './endings';
 import { stage } from './headcount';
 import type { Story } from './index';
@@ -171,19 +171,29 @@ const cerberus: Story = (game) => {
   game.add.image(33.5 * TILE, YARD.floor * TILE + 1, ATLAS, 'prop/sluicegate').setOrigin(0.5, 1).setDepth(DEPTH.prop + 1);
   if (state.has('C11-cerberus-end')) return offDuty(game);
   audio.music('none');
-  const boss = addBoss(game, new Cerberus(game, 28 * TILE, YARD.floor * TILE, 0));
-  boss.face(-1);
+  void onDuty(game);
+};
+
+/** En seco y después inundado. Quien ya le ganó en seco reintenta desde el agua. */
+async function onDuty(game: GameScene): Promise<void> {
+  const { deep, ui, player } = game;
   let at = 28 * TILE;
-  void bossFight(game, {
-    boss, flag: 'cerberus.dry', subtitle: 'boss.cerberus.sub', intro: 'C11-cerberus', hint: 'hint.cerberus', xp: 0, music: 'cerberus', more: true, quiet: true,
-    stays: (still) => {
-      at = still.x;
-      still.destroy();
-    },
-  }).then(async (gates) => {
-    const { deep, ui, player } = game;
-    const second = addBoss(game, new Cerberus(game, at, YARD.floor * TILE, 1));
-    second.loop('hound/crouch');
+  let gates: readonly Gate[] | undefined;
+  const burst = state.has('cerberus.dry');
+  if (!burst) {
+    const boss = addBoss(game, new Cerberus(game, at, YARD.floor * TILE, 0));
+    boss.face(-1);
+    gates = await bossFight(game, {
+      boss, flag: 'cerberus.dry', subtitle: 'boss.cerberus.sub', intro: 'C11-cerberus', hint: 'hint.cerberus', xp: 0, music: 'cerberus', more: true, quiet: true,
+      stays: (still) => {
+        at = still.x;
+        still.destroy();
+      },
+    });
+  }
+  const second = addBoss(game, new Cerberus(game, at, YARD.floor * TILE, 1));
+  second.loop('hound/crouch');
+  if (!burst) {
     player.frozen = true;
     game.fx.shake(6, 900);
     audio.sfx('quake');
@@ -194,12 +204,12 @@ const cerberus: Story = (game) => {
     if (deep) {
       deep.surface = YARD.floor * TILE;
       await Promise.all([glide(game, deep, { surface: 1.5 * TILE }, 3200), ui.talk('C11-cerberus-two')]);
-      deep.surface = -1e6;
     }
-    await bossFight(game, { boss: second, flag: 'cerberus.dead', subtitle: 'boss.cerberus.two', hint: 'hint.cerberus2', xp: BOSS_XP.major, gates, music: 'cerberus', after: 'none', quiet: true });
-    await shiftOver(game);
-  });
-};
+  }
+  if (deep) deep.surface = -1e6;
+  await bossFight(game, { boss: second, flag: 'cerberus.dead', subtitle: 'boss.cerberus.two', hint: 'hint.cerberus2', xp: BOSS_XP.major, ...(gates && { gates }), music: 'cerberus', after: 'none', quiet: true });
+  await shiftOver(game);
+}
 
 /** El agua baja. Alguien le sirve el último vaso. */
 async function shiftOver(game: GameScene): Promise<void> {

@@ -66,7 +66,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | 6. Química Verdín | Sello ácido | Guardia reflectora |
 | 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
 | 8. Astillero Coraza | Carrera límite | Riel temblor |
-| Archivo Hundido | Equipo de buceo, Salto espiral | Cañón Hacedor |
+| Archivo Hundido | Traje de buceo (traje de Tomás), Aletas de rescate, Foco de fondo | Salto espiral, Cañón Hacedor |
 
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 

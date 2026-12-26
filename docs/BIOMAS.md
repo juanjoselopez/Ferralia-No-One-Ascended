@@ -64,6 +64,9 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Tres núcleos | La Zanja, muralla de la Represa, Oído Nueve | Riel temblor *(capítulo 9)* |
 | Un engranaje y dos núcleos | Estación de reparto, Archivo de cifras, Bomba del gremio | Grillete *(capítulo 10)* |
 | Un engranaje y dos núcleos | El registro, Dormitorios de Crisol, depósito de Química Verdín | Canje *(capítulo 10)* |
+| Dos engranajes y tres núcleos | Canal negro, Esclusas internas, Galería de vidrio, Canal de troncos, Rampa de pruebas | Traje de buceo *(capítulo 11)* |
+| Un engranaje y dos núcleos | Portón del Aserradero, Techo bajo, Puerta de fieltro | Salto espiral *(capítulo 11)* |
+| Dos núcleos y una foto | Conducto alto, Fachada de la Torre, Cámara Hacedora | Cañón Hacedor *(capítulo 11)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 

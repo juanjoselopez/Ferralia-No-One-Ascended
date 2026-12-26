@@ -42,27 +42,33 @@ const last: Story = (game) => {
   void war(game);
 };
 
-/** Tres fases seguidas. Al reintentar se empieza de nuevo por la primera, sin las escenas. */
+/** Tres fases seguidas. Al reintentar se vuelve a la última que se alcanzó. */
 async function war(game: GameScene): Promise<void> {
   const { deep, ui, player } = game;
-  const gone = { more: true, quiet: true, stays: (still: { destroy: () => void }): void => still.destroy(), music: 'argument' } as const;
-  let gates: readonly Gate[] = await bossFight(game, { ...gone, boss: addBoss(game, new Argument(game, HANG.x, 0)), flag: 'argument.counted', subtitle: 'boss.argument.sub', intro: 'C11-argument', hint: 'hint.argument', xp: 0 });
-  // Mide a quién le queda agua.
-  const second = addBoss(game, new Argument(game, HANG.x, 1));
-  player.frozen = true;
-  game.fx.whiteout(300);
-  await game.wait(600);
-  if (game.once('C11-argument-two')) await game.talk('C11-argument-two');
-  gates = await bossFight(game, { ...gone, boss: second, flag: 'argument.won', subtitle: 'boss.argument.two', hint: 'hint.argument2', xp: 0, gates });
+  const gone = { more: true, quiet: true, stays: (still: { destroy: () => void }): void => still.destroy(), music: 'argument', xp: 0 } as const;
+  let gates: readonly Gate[] | undefined;
+  const held = (): { gates?: readonly Gate[] } => (gates ? { gates } : {});
+  if (!state.has('argument.counted')) {
+    gates = await bossFight(game, { ...gone, boss: addBoss(game, new Argument(game, HANG.x, 0)), flag: 'argument.counted', subtitle: 'boss.argument.sub', intro: 'C11-argument', hint: 'hint.argument' });
+  }
+  if (!state.has('argument.won')) {
+    // Mide a quién le queda agua.
+    const boss = addBoss(game, new Argument(game, HANG.x, 1));
+    player.frozen = true;
+    game.fx.whiteout(300);
+    await game.wait(600);
+    if (game.once('C11-argument-two')) await game.talk('C11-argument-two');
+    gates = await bossFight(game, { ...gone, boss, flag: 'argument.won', subtitle: 'boss.argument.two', hint: 'hint.argument2', ...held() });
+  }
   deep?.globes.forEach((globe) => {
     globe.set(true);
     globe.held = true;
   });
-  const third = addBoss(game, new Argument(game, HANG.x, 2, KEYS));
+  const boss = addBoss(game, new Argument(game, HANG.x, 2, KEYS));
   player.frozen = true;
   await game.wait(700);
   if (game.once('C11-argument-three')) await game.talk('C11-argument-three');
-  await bossFight(game, { boss: third, flag: 'argument.dead', subtitle: 'boss.argument.three', hint: 'hint.argument3', xp: BOSS_XP.major, gates, music: 'argument', after: 'none', quiet: true });
+  await bossFight(game, { boss, flag: 'argument.dead', subtitle: 'boss.argument.three', hint: 'hint.argument3', xp: BOSS_XP.major, ...held(), music: 'argument', after: 'none', quiet: true });
   await noInventory(game);
   ui.letterbox(false);
 }
