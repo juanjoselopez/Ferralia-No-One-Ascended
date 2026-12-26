@@ -12,6 +12,9 @@ const TICK_MS = 60;
 /** Lo que tarda un tema en irse: menos cuando entra otro, más cuando queda el silencio. */
 const CHANGE_FADE_S = 0.9;
 const SILENCE_FADE_S = 1.4;
+/** Un tema que releva a otro entra de a poco. Los de pelea y huida, de golpe: es parte del susto. */
+const ENTER_FADE_S = 1.6;
+const SUDDEN: ReadonlySet<MusicId> = new Set(['boss', 'rival', 'chase']);
 
 class AudioEngine {
   private ctx?: AudioContext;
@@ -134,7 +137,7 @@ class AudioEngine {
     void song.load().then(() => {
       // Mientras cargaba pudo cambiar el tema.
       if (this.song !== song) return;
-      song.begin(Math.max(starts, ctx.currentTime + 0.08));
+      song.begin(Math.max(starts, ctx.currentTime + 0.08), before && !SUDDEN.has(id) ? ENTER_FADE_S : 0);
       song.tick();
       this.timer = window.setInterval(() => ctx.state === 'running' && song.tick(), TICK_MS);
     });

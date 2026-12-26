@@ -178,7 +178,7 @@ export function fortyQuestions(game: GameScene): boolean {
   void game.wait(1300).then(async () => {
     if (!state.has('C7-12')) {
       const cast = [things.addPerson('lia', 47.4, 19, true), things.addPerson('barnaby', 50.6, 19, true)];
-      audio.music('festival');
+      // Sigue el tema de siempre: el alivio lo ponen las preguntas, no la música.
       await ui.talk('C7-12');
       state.set('C7-12');
       state.save({ room: 'lantern', spawn: 'beacon' });
@@ -188,7 +188,6 @@ export function fortyQuestions(game: GameScene): boolean {
     } else await ui.closeCurtain('fade');
     things.addPerson('miri', 47, 19, true);
     game.add.image(45.6 * TILE, 19 * TILE, ATLAS, 'prop/vialcrate').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3);
-    audio.music('miri');
     ui.openCurtain('fade');
     ui.letterbox(true);
     await game.wait(1500);

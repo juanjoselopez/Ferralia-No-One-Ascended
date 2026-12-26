@@ -161,10 +161,14 @@ export class Song {
     this.ready = true;
   }
 
-  begin(time: number): void {
+  begin(time: number, fadeS = 0): void {
     this.origin = time;
     this.lapStart = 0;
     this.players.forEach((player) => (player.next = 0));
+    if (!fadeS) return;
+    const { gain } = this.out;
+    const level = gain.value;
+    gain.setValueAtTime(0.0001, this.ctx.currentTime).setValueAtTime(0.0001, time).linearRampToValueAtTime(level, time + fadeS);
   }
 
   /** Programa lo que falta hasta un poco más allá de ahora. */
@@ -272,7 +276,10 @@ export class Song {
   leave(seconds: number): void {
     const { ctx, out } = this;
     this.ready = false;
-    out.gain.setValueAtTime(out.gain.value, ctx.currentTime);
+    // Si todavía estaba entrando, se olvida de seguir subiendo.
+    const level = out.gain.value;
+    out.gain.cancelScheduledValues(ctx.currentTime);
+    out.gain.setValueAtTime(level, ctx.currentTime);
     out.gain.linearRampToValueAtTime(0, ctx.currentTime + seconds);
     setTimeout(() => {
       this.gone = true;

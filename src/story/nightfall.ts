@@ -24,7 +24,7 @@ export function eightSharp(game: GameScene): boolean {
   for (const id of ['miri', 'barnaby']) things.npcs.get(id)?.destroy();
   things.addPerson('miri', 41.4, FLOOR);
   things.addPerson('barnaby', 48.6, FLOOR, true);
-  audio.music('chamber');
+  // El tema de siempre, hasta que se corta junto con la luz.
   const veil = dusk(game, 0);
   void game.wait(1700).then(async () => {
     audio.sfx('pulseOff');
@@ -153,7 +153,6 @@ export function candle(game: GameScene): boolean {
   for (const id of ['miri', 'barnaby']) things.npcs.get(id)?.destroy();
   things.addPerson('miri', 41.4, FLOOR);
   things.addPerson('barnaby', 48.6, FLOOR, true);
-  audio.music('chamber');
   void game.wait(2300).then(async () => {
     await ui.talk('C8-14');
     game.fx.glow(51 * TILE, 15.4 * TILE, 1.1);

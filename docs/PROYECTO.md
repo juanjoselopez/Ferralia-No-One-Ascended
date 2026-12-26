@@ -21,7 +21,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 | | |
 | --- | --- |
-| Última actualización | 2026-12-25 |
+| Última actualización | 2026-12-26 |
 | Etapa | Prólogo y capítulos 1 a 8 jugables de principio a fin, con mundo reexplorable |
 | Próximo paso | Recibir las notas del autor sobre los capítulos 7 y 8, y planear el 9 (Astillero Coraza), la última fábrica. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
@@ -212,6 +212,13 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Página para escucharla sin jugar:** `npm run listen`, con botón para comparar antes y ahora.
 - **Corrección:** en la portada, los últimos renglones de Opciones quedaban fuera de la pantalla.
 - **Falta** la opinión del autor: las pruebas miden volumen y choques de notas, no si un tema emociona.
+
+### 2026-12-26 · Nota del autor: la música de La Linterna
+
+- **Corregido:** en *Cuarenta preguntas* (capítulo 7) sonaba la música de la fiesta en lugar de la de La Linterna. Ahora sigue el tema del lugar. Lo mismo en las dos escenas del capítulo 8 que pasan ahí.
+- **Los temas entran de a poco** cuando relevan a otro. Los de pelea y huida siguen entrando de golpe.
+- **Prueba nueva** en `tests/notes.mjs`: las escenas de La Linterna no cambian su tema por otro; a lo sumo se callan.
+- **Para mirar:** en la partida del autor, Lucanne lo venció diez veces y Muestra Nueve, cuatro. El resto de los subjefes y jefes, entre ninguna y dos.
 
 ### 2026-12-25 · Capítulo 8 completo: Central Jaula de Tormentas
 

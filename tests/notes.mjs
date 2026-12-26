@@ -124,6 +124,33 @@ await section('miri', async () => {
   check(`Miri llega a donde esté Rook (${tried} lugares)`, !lost.length, `\n${lost.join('\n')}`);
 });
 
+// Las escenas de La Linterna no cambian el tema del lugar por otro: a lo sumo se callan.
+await section('musica', async () => {
+  const past = ['prologue.done', 'P-01', 'garm.dead', 'alley.done', 'C1-06', 'miri.base', 'ch2.done', 'C3-01', 'ch3.done', 'C4-01', 'ch4.done', 'C5-01', 'ch5.done', 'C6-01', 'C6-13', 'ch6.done', 'C7-01'];
+  const later = [...past, 'C7-02', 'C7-10', 'C7-11', 'C7-12', 'C7-13', 'C7-pin', 'ch7.done'];
+  for (const [name, flags, last] of [
+    ['las preguntas de Lía', later.slice(0, later.indexOf('C7-12')), 'C7-12'],
+    ['las ocho en punto', later, 'C8-01'],
+    ['la vela', [...later, 'C8-01', 'C8-02', 'kade.dead', 'C8-12', 'C8-13'], 'C8-14'],
+  ]) {
+    await g.enter('lantern', 'beacon', { flags, abilities: ALL, hp: 9 });
+    const heard = [];
+    for (let i = 0; i < 160; i++) {
+      const { theme, done, open } = await g.page.evaluate((last) => {
+        const { game, state, music } = window.ferralia;
+        const ui = game.scene.getScene('ui');
+        return { theme: music.audio.current, done: state.has(last), open: ui.dialogue?.open || Boolean(ui.card) };
+      }, last);
+      if (done) break;
+      if (heard.at(-1) !== theme) heard.push(theme);
+      if (open) await g.tap('Enter', 30);
+      await g.wait(110);
+    }
+    const themes = new Set(heard.filter((theme) => theme !== 'none'));
+    check(`en ${name} suena el tema de La Linterna`, themes.size === 1 && themes.has('miri'), heard.join(' → '));
+  }
+});
+
 if (g.errors.length) console.error(g.errors);
 await g.browser.close();
 console.log(failures.length ? `Fallan ${failures.length}` : 'Notas en orden');

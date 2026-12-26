@@ -335,6 +335,7 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 ## 5. Sonido
 
 - **Música:** 53 temas propios, tocados en vivo por el juego con instrumentos grabados, como en las consolas de 32 bits. No son canciones ya grabadas: el juego lee una partitura y hace sonar cada nota.
+- **Cambios de tema:** el que se va se apaga y el que llega entra de a poco, salvo los de pelea y huida. Una escena no cambia el tema del lugar por otro más alegre: a lo sumo lo calla.
 - **Efectos:** sintetizados con Web Audio.
 - **Referencias de estilo, sin copiar melodías:** *Solatorobo* (acordeón, cuerdas y pueblos cálidos), *Mega Man X* y *Zero* (guitarra, bajo y batería en la acción), *Hollow Knight* (piano, cuerdas y coro con mucho aire).
 - **Las melodías no cambiaron** respecto de la primera versión. Lo nuevo es quién las toca, los acordes, las segundas voces, los bajos y la percusión. Cada tema tiene varias secciones antes de repetirse.
