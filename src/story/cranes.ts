@@ -20,6 +20,8 @@ export function buildCranes(game: GameScene, defs: readonly CraneDef[]): void {
 class Crane {
   private spot: number;
   private legs: Leg[] = [];
+  /** Lo que falta para que arranque. */
+  private wait = 0;
   private readonly piece: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
   private readonly head: Phaser.GameObjects.Image;
   private readonly rope: Phaser.GameObjects.Graphics;
@@ -94,24 +96,32 @@ class Crane {
     const high = Math.min(piece.y, y, (def.rail + 2) * TILE);
     this.legs = [[piece.x, high, CRANE.lift], [x, high, CRANE.travel], [x, y, CRANE.lift]];
     this.handles.forEach((handle) => handle.setFrame(`prop/cranelever/${this.spot % 2}`));
+    this.wait = CRANE.warnMs;
     // En marcha solo sostiene desde arriba: no puede aplastar a nadie contra una pared.
     const { checkCollision } = piece.body;
     checkCollision.down = checkCollision.left = checkCollision.right = false;
     audio.sfx('grip');
-    audio.sfx('train');
+    audio.sfx('horn');
     game.fx.shake(3, 200);
   }
 
   private tick(): void {
     const { piece, game, legs: [leg] } = this;
     const { player } = game;
-    if (leg && !player.frozen) {
+    if (this.wait > 0) {
+      piece.setVelocity(0, 0);
+      if (!player.frozen) this.wait -= game.game.loop.delta;
+      // Tiembla antes de arrancar.
+      this.head.setY(this.def.rail * TILE + (Math.floor(this.wait / 40) % 2));
+      if (this.wait <= 0) audio.sfx('train');
+    } else if (leg && !player.frozen) {
       const [gx, gy, speed] = leg;
       const step = (speed * Math.min(40, game.game.loop.delta)) / 1000;
       const [dx, dy] = [gx - piece.x, gy - piece.y];
       if (Math.abs(dx) + Math.abs(dy) <= step + 0.5) {
         this.legs.shift();
-        piece.setVelocity(0, 0).setPosition(gx, gy);
+        // `reset` y no `setPosition`: el motor todavía le suma lo que avanzó en este cuadro.
+        piece.body.reset(gx, gy);
         if (!this.moving) this.land();
       } else piece.setVelocity(Math.sign(dx) * speed, Math.abs(dx) > 0.5 ? 0 : Math.sign(dy) * speed);
     } else piece.setVelocity(0, 0);

@@ -15,13 +15,15 @@ export const MILL_FLAG = 'mill.fallen';
 /** Mediodía tiene noche. */
 export const NIGHT_FLAG = 'C8-12';
 /** No hubo botadura: los cascos se quedan y la Grada se queda sin cuenta regresiva. */
-export const STAY_FLAG = 'C9-15';
+export const STAY_FLAG = 'harrow.dead';
 /** Sin el humo de ocho chimeneas se ve una estrella. */
 export const STAR_FLAG = 'C9-17';
 
 /** Crisol apagada pierde su resplandor. */
 const FALLEN_TINT = 0x8088a8;
 const NIGHT_TINT = 0x7884b4;
+/** La víspera de la botadura: del atardecer solo queda un borde morado. */
+const EVE_TINT = 0x6a5ea8;
 /** Fondos que cambian tras un suceso, por capa. */
 const LAYERS: readonly { flag: string; keys: ReadonlyMap<string, string> }[] = [
   { flag: COLD_FLAG, keys: new Map([['glass-far', 'glassfallen-far']]) },
@@ -76,20 +78,24 @@ export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): bool
 /** Entre la quinta fila y la Linterna, Miri lleva puesta la bata 206. */
 export const miriLook = (): 'miri' | 'gowned' => (state.has('C7-08') && !state.has('C7-12') ? 'gowned' : 'miri');
 
+/** La noche en que nadie duerme en la Grada. */
+const eve = (): boolean => state.has('C9-ines') && !state.has(STAY_FLAG);
+
 /** Con qué se dibuja una capa del fondo. */
 export function layerLook(backdrop: string, layer: string): { key: string; tint?: number } {
   const key = `${backdrop}-${layer}`;
   if (backdrop === 'forge' && state.has(COLD_FLAG)) return { key, tint: FALLEN_TINT };
+  if (backdrop === 'stand' && eve()) return { key, tint: EVE_TINT };
   // Hasta que se apagan las ocho fábricas, en la cúpula de la Linterna solo se ve humo.
   return { key: LAYERS.find(({ flag, keys }) => keys.has(key) && state.has(flag))?.keys.get(key) ?? (key === 'dome-sky' ? 'smoky-sky' : key) };
 }
 
 /** Tinte de la sala: el propio, o el de la noche si ya llegó. */
 export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>
-  ambient ?? ((/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG)) || (id === 'gr_stand' && state.has('C9-ines') && !state.has('harrow.dead')) ? NIGHT_TINT : undefined);
+  ambient ?? ((/^mi_(square|yard)$/.test(id) && state.has(NIGHT_FLAG)) || (id === 'gr_stand' && eve()) ? NIGHT_TINT : undefined);
 
 /** Música de la sala. En la Grada, después de la botadura, la misma melodía queda sin banda. */
-export const tuneOf = ({ music }: RoomDef): MusicId => (music === 'stand' && state.has('harrow.dead') ? 'standafter' : music);
+export const tuneOf = ({ music }: RoomDef): MusicId => (music === 'stand' && state.has(STAY_FLAG) ? 'standafter' : music);
 
 /** Con el río de vuelta no queda barro donde esconderse. */
 export const lingers = (kind: EnemyKind): boolean => !(MUD_DWELLERS.includes(kind) && state.has(RIVER_FLAG));

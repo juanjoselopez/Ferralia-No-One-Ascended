@@ -19,12 +19,14 @@ const ENTRANCE: RoomDef[] = [
   {
     // La repisa del engranaje queda a dos saltos: se ve ahora y se alcanza con las Botas.
     ...FORGE, id: 'f_yard', name: 'room.f_yard', width: 96, height: 28, map: [2, 5, 3.5, 1],
-    solids: [[0, 24, 96, 4], [0, 0, 96, 3], [0, 3, 1, 17], [95, 3, 1, 17], [28, 21, 8, 3], [48, 21, 10, 3], [62, 8, 9, 2]],
+    solids: [[0, 24, 96, 4], [0, 0, 96, 3], [0, 3, 1, 17], [95, 3, 1, 17], [28, 21, 8, 3], [48, 21, 10, 3], [62, 8, 24, 2], [80, 3, 1, 1], [85, 3, 1, 5]],
+    // Un hueco en el altillo: diecisiete baldosas para tomar carrera.
+    bulkheads: [{ id: 'bulk.yard', column: 80, floor: 8 }],
     platforms: [[53, 16, 6], [46, 18, 4]],
     props: [...row('hull', 24, 19), ...row('mold', 24, 40, 74, 80), ...row('crate', 21, 31), ...row('mold', 21, 54), ...row('barrel', 24, 88)],
     npcs: [{ id: 'worker', x: 12, y: 24, talk: 'C2-ship', again: 'C2-ship-2', until: 'crisol.fallen' }],
     enemies: [['slag', 42, 24], ['tallyman', 66, 24], ['slag', 84, 24]],
-    pickups: [{ kind: 'gear', id: 'gear.yard', x: 68, y: 8 }],
+    pickups: [{ kind: 'gear', id: 'gear.yard', x: 68, y: 8 }, { kind: 'gear', id: 'gear.freight', x: 83, y: 8 }],
     exits: [{ rect: [0, 20, 1, 4], to: 'f_gate', spawn: 'right' }, { rect: [95, 20, 1, 4], to: 'f_dorm', spawn: 'left' }],
     spawns: { left: [3, 24], right: [92.5, 24] },
   },

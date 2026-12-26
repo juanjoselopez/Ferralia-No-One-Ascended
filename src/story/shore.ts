@@ -9,6 +9,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { forceMemory } from './station';
 
 /** Espuma en el aire. */
 export const spray = (game: GameScene): void => game.fx.motes(0xe8f4f4, true, 6);
@@ -93,4 +94,7 @@ const hull: Story = (game) => {
   })();
 };
 
-export const shoreStories: Record<string, Story> = { va_shore: shore, va_ribs: spray, va_wreck: spray, va_hull: hull };
+/** Trescientas literas. La grabación se escucha al pasar, aunque nadie la busque. */
+const bunks: Story = (game) => forceMemory(game, 29, 'C9-memory');
+
+export const shoreStories: Record<string, Story> = { va_shore: shore, va_ribs: spray, va_wreck: spray, va_hull: hull, va_bunks: bunks };

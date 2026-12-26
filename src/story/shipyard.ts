@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { LOOSE } from '../config/hull';
+import { LOOSE, SWAY } from '../config/hull';
 import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
@@ -90,16 +90,17 @@ function addSwing(game: GameScene, { x, y, length, degrees, ms, offset = 0, size
   deck.body.setAllowGravity(false).setImmovable(true).setSize(w * TILE - 2, 10).setOffset(1, 0);
   deck.body.checkCollision.down = deck.body.checkCollision.left = deck.body.checkCollision.right = false;
   game.rafts.push(deck);
-  game.physics.add.collider(game.player, deck, undefined, () => !game.player.dropping && game.player.body.velocity.y >= -1);
+  game.physics.add.collider(game.player, deck, undefined, () => !game.player.dropping && game.player.body.velocity.y >= Math.min(0, deck.body.velocity.y) - 1);
   const riding = new Riding(game, deck, (w * TILE) / 2 + 4);
   const rope = game.add.graphics().setDepth(DEPTH.prop + 2);
   listen(game, 'update', () => {
     const dt = Math.min(40, game.game.loop.delta);
     if (!game.player.frozen) clock += dt;
-    const [nx, ny] = at(clock);
-    // Se mueve por velocidad: así arrastra a quien esté de pie.
-    deck.setVelocity(((nx - deck.x) * 1000) / dt, ((ny - deck.y) * 1000) / dt);
-    if (riding.tick()) game.player.carry(deck.body.velocity.x);
+    // Se mueve por velocidad, así arrastra a quien esté de pie. Es la del péndulo y no la medida entre cuadros, que tiembla.
+    const [[nx, ny], [ox, oy]] = [at(clock), at(clock - SWAY.probeMs)];
+    const [vx, vy] = game.player.frozen ? [0, 0] : [((nx - ox) * 1000) / SWAY.probeMs, ((ny - oy) * 1000) / SWAY.probeMs];
+    deck.setVelocity(vx + (nx - deck.x) * SWAY.pull, vy + (ny - deck.y) * SWAY.pull);
+    if (riding.tick()) game.player.carry(vx);
     rope.clear();
     for (const [width, color] of [[3, 0x1a1828], [1, 0xa8b0bc]] as const) {
       rope.lineStyle(width, color);

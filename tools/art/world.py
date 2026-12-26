@@ -60,7 +60,7 @@ THEMES = {
     "flag": ("#5A3E42", "#7A565A", "#E0B078", "#E8DCC4"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "timber"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24
 

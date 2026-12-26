@@ -506,7 +506,7 @@ def ballast():
 
 def scenery() -> dict:
     out = {"cranehead": cranehead(), "bulkhead": bulkhead(), "blastdoor": blastdoor(), "loose": loose(), "hullstrut": strut(), "shiprib": rib(), "bigship": lyingship(), "anchor": anchor(), "smallbunks": bunks(), "vests": vests(), "bleachers": bleachers(), "fishstall": fishstall(), "sewing": sewing(), "testtub": testtub(),
-           "toyship": toyship(), "dropsign": tapcistern(), "rivetpile": rivetpile(), "captainbed": captainbed(), "brotherphoto": shipphoto(), "maingun": maingun(), "brassband": brassband(), "asktable": asktable(), "fulltray": fulltray()}
+           "toyship": toyship(), "dropsign": tapcistern(), "rivetpile": rivetpile(), "captainbed": captainbed(), "brotherphoto": shipphoto(), "maingun": maingun(), "deckgun": maingun().crop((0, 0, 260, 69)), "brassband": brassband(), "asktable": asktable(), "fulltray": fulltray()}
     for w, h, color in ((3, 2, RUST), (3, 3, "#5E7E8A"), (4, 2, "#8A6A8A"), (5, 2, "#5E7E8A"), (6, 2, RUST), (6, 4, HULL), (2, 5, "#5E7E8A"), (8, 1, HULL), (3, 1, HULL), (6, 1, HULL), (4, 1, HULL), (2, 4, RUST), (4, 4, "#8A6A8A")):
         out[f"container/{w}x{h}"] = container(w, h, color)
     for i in range(2):

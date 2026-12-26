@@ -79,8 +79,10 @@ export function pins(game: GameScene): boolean {
   if (!item) return false;
   drawPins(game, 'from' in item ? item.from : item.left + 1);
   if ('letters' in item) drawLetters(game, item.letters);
-  const varro = game.things.addPerson('varro', 22, 19);
-  const tallyman = game.things.addPerson('tallyman', 13, 19);
+  // Con cartas sobre la mesa, cada quien queda a un lado para que se vean.
+  const apart = 'letters' in item;
+  const varro = game.things.addPerson('varro', apart ? 18.4 : 22, 19, apart);
+  const tallyman = game.things.addPerson('tallyman', apart ? 8.6 : 13, 19);
   if ('hidden' in item) [varro, tallyman].forEach((person) => person.setTint(0x120c1e));
   void scene(game, item.talk, 1300).then(async () => {
     drawPins(game, item.left);
@@ -101,10 +103,10 @@ export function pins(game: GameScene): boolean {
 
 /** Cuatro cartas en fila, cada una con el sello de otra ciudad. */
 function drawLetters(game: GameScene, count: number): void {
-  const g = game.add.graphics().setDepth(DEPTH.npc + 1);
+  const g = game.add.graphics().setDepth(DEPTH.prop + 6);
   const seals = [0xd8a83c, 0x3e8a8e, 0x8a3a6a, 0x3a7a9a];
   for (let i = 0; i < count; i++) {
-    const [x, y] = [(15.6 + i * 1.5) * TILE, 16.7 * TILE];
+    const [x, y] = [(11 + i * 1.42) * TILE, 16.7 * TILE];
     g.fillStyle(0x1a1428).fillRect(x - 1, y - 1, 20, 14).fillStyle(0xf0e8d4).fillRect(x, y, 18, 12).lineStyle(1, 0xb8a888).lineBetween(x, y, x + 9, y + 6).lineBetween(x + 18, y, x + 9, y + 6);
     g.fillStyle(seals[i % seals.length] ?? 0xffffff).fillCircle(x + 9, y + 7, 3);
   }

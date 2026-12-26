@@ -4,6 +4,7 @@
  * El jugador automático sigue una ruta corta hasta cada uno; sin el poder, la misma ruta no debe alcanzar.
  * Para repetir solo algunos: node tests/heights.mjs gear.nets,core.
  */
+import { installHull } from './bot-hull.mjs';
 import { installMill } from './bot-mill.mjs';
 import { installQuarry } from './bot-quarry.mjs';
 import { installRefinery } from './bot-refinery.mjs';
@@ -20,8 +21,11 @@ const FLAGS = ['prologue.done', 'C1-06', 'miri.base', 'garm.dead', 'garm.fell', 
 const VERDIN = ['C5-03', 'ch5.done', 'C6-pin', 'ch6.done', 'C7-01', 'C7-02', 'C7-wash', 'C7-stump', 'C7-03', 'C7-04', 'C7-05', 'C7-06', 'C7-07', 'C7-radio-1', 'C7-radio-2', 'C7-aseptic', 'C7-doubt', 'C7-memory-1', 'C7-memory-2', 'C7-memory-3', 'C7-08', 'C7-09', 'C7-climb-1', 'C7-climb-2', 'C7-climb-3'];
 /** Y en la Central, todo menos el final: Eco ya despertó. */
 const CENTRAL = ['C7-10', 'C7-11', 'C7-12', 'C7-13', 'ch7.done', 'C8-01', 'C8-02', 'C8-storm', 'C8-03', 'C8-04', 'C8-05', 'C8-fence', 'C8-pulse', 'C8-06', 'C8-overload', 'C8-switcher', 'switcher.dead', 'C8-post', 'C8-volta', 'volta.dead', 'C8-lend', 'C8-08', 'C8-09', 'C8-thunder', 'thunder.dead', 'C8-wake', 'C8-lobby', 'C8-stray', 'C8-toll'];
-const STORM = /^(te|mi|su|bo|ja|co)_/;
-const LATE = /^(li|pr|in|me|ca|de|te|mi|su|bo|ja|co)_/;
+/** El Astillero, con sus escenas ya vistas. */
+const HARBOR = ['C8-12', 'C8-13', 'C8-14', 'ch8.done', 'C9-01', 'C9-02', 'C9-03', 'hulk.dead', 'C9-memory', 'C9-06', 'C9-ines', 'C9-ines-out', 'C9-08', 'remache.dead', 'C9-remache-end', 'C9-ask', 'C9-part-2', 'C9-rec-1', 'C9-rec-2', 'C9-rec-3', 'C9-rec-4', 'buyers.dead', 'C9-buyers-end', 'C9-15'];
+const HULL = /^(va|gr|di|so|cu|al)_/;
+const STORM = /^(te|mi|su|bo|ja|co|va|gr|di|so|cu|al)_/;
+const LATE = /^(li|pr|in|me|ca|de|te|mi|su|bo|ja|co|va|gr|di|so|cu|al)_/;
 const LIMIT_MS = 16_000;
 
 /** [premio, sala, entrada, dónde empieza, ruta, poder sin el que no se llega] */
@@ -118,6 +122,39 @@ const CASES = [
   ['gear.crown', 'co_hall', 'left', [50, 19], [[50, 19], [44.4, 18, 'sube'], [47, 14, 'sube'], [48.5, 14]]],
   ['relic.27', 'co_attic', 'door', [28, 18], [[28, 18], [35, 15, 'sube'], [42, 14, 'sube'], [54, 14]]],
   ['core.attic', 'co_attic', 'door', [28, 22], [[28, 22], [55, 22]]],
+  // Astillero Coraza.
+  ['bottle.1', 'va_shore', 'beacon', [48, 21], [[48, 21], [52, 17, 'sube'], [58, 15, 'sube'], [65, 15]]],
+  ['drawing.1', 'va_ribs', 'right', [81, 26], [[81, 26], [86.4, 20, 'sube']]],
+  ['bottle.2', 'va_ribs', 'right', [88, 20], [[88, 20], [93.4, 15, 'sube']]],
+  ['gear.ribs', 'va_ribs', 'left', [38, 13], [[38, 13], [63, 13, 'corre']], 'sprint'],
+  ['drawing.2', 'va_wreck', 'left', [17, 34], [[17, 34], [7, 30, 'sube'], [3.4, 30]]],
+  ['core.lyingship', 'va_wreck', 'left', [36, 24], [[36, 24], [44, 21, 'sube'], [52.4, 16, 'sube']]],
+  ['relic.28', 'va_wreck', 'left', [51, 16], [[51, 16], [42, 11, 'sube'], [30, 11, 'sube'], [28.6, 11]]],
+  ['drawing.8', 'gr_stand', 'right', [89, 21], [[89, 21], [95, 17, 'sube'], [95, 12, 'sube']]],
+  ['core.drydock', 'di_gate', 'left', [21, 24], [[21, 24], [18, 13, 'monta', 'crane.gate', 22], [17, 13]]],
+  ['drawing.3', 'di_crane', 'left', [24, 30], [[24, 30], [39.5, 14, 'monta', 'crane.a', 24], [40, 14]]],
+  ['gear.twocranes', 'di_crane', 'left', [54, 30], [[54, 30], [67, 14, 'monta', 'crane.b', 55], [78.4, 11, 'sube']]],
+  ['core.containers', 'di_yard', 'left', [64, 27], [[64, 27], [61, 17, 'hamaca', 2, 64.6]]],
+  ['gear.swing', 'di_yard', 'right', [100, 20], [[100, 20], [111, 17, 'sube']]],
+  ['drawing.4', 'di_tarp', 'left', [42, 24], [[42, 24], [46.4, 18, 'sube'], [54, 12, 'sube'], [60, 12]]],
+  ['stroke.1', 'di_stack', 'door', [16, 31], [[16, 31], [8, 40, 'cae'], [5, 40]]],
+  ['relic.29', 'di_stack', 'door', [21, 56], [[21, 56], [7, 21, 'monta', 'crane.stack', 23], [4, 21]]],
+  ['core.slip', 'di_slip', 'left', [40, 20], [[40, 20], [55, 12, 'gancho', [0]]], 'hook'],
+  ['stroke.2', 'so_door', 'lift', [26, 22], [[26, 22], [31.5, 17, 'sube'], [38, 12, 'sube'], [43, 12]]],
+  ['gear.extractors', 'so_fans', 'left', [34, 13], [[34, 13], [53, 13]]],
+  ['drawing.5', 'so_fans', 'left', [54, 13], [[54, 13], [62, 17, 'sube'], [74, 12, 'sube'], [76, 12]]],
+  ['core.plates', 'so_plates', 'right', [76, 24], [[76, 24], [78, 24, 'losa', 'strut.step'], [86.6, 24], [82.4, 18, 'sube'], [89, 12, 'sube']]],
+  ['gear.scaffold', 'so_tower', 'left', [12, 23], [[12, 23], [5, 18, 'sube']]],
+  ['bottle.6', 'cu_quay', 'beacon', [54, 24], [[54, 24], [57, 18, 'sube'], [64, 14, 'sube'], [67, 14]]],
+  ['drawing.6', 'cu_quay', 'beacon', [87, 24], [[87, 24], [91, 18, 'sube'], [99, 13, 'sube']]],
+  ['relic.30', 'cu_2', 'door', [14, 22], [[14, 22], [25, 13, 'gancho', [0]]]],
+  // Donde ya se había estado: la Carrera límite rompe mamparos; el Riel, puertas blindadas.
+  ['gear.buried', 'dump', 'start', [19, 19], [[19, 19], [2.4, 19, 'corre']], 'sprint'],
+  ['gear.freight', 'f_yard', 'left', [63.5, 8], [[63.5, 8], [83, 8, 'corre']], 'sprint'],
+  ['gear.mezzanine', 'tu_hall', 'left', [53, 12], [[53, 12], [71.6, 12, 'corre']], 'sprint'],
+  ['core.deaf', 'tu_hunt', 'left', [80, 12], [[80, 12], [80, 12, 'riel', 'blast.hunt', 1], [89, 12]], 'rail'],
+  ['core.sapper', 'g_sap', 'right', [88, 11], [[88, 11], [88, 11, 'riel', 'blast.sap', 1], [96, 11]], 'rail'],
+  ['core.rampart', 'h_walk', 'right', [102, 18], [[102, 18], [106, 13, 'sube'], [110, 8, 'sube'], [110, 8, 'riel', 'blast.walk', 1], [118, 8]], 'rail'],
 ];
 
 const g = await openGame();
@@ -126,7 +163,7 @@ const only = process.argv[2]?.split(',');
 
 async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(() => window.bot?.stop());
-  await g.enter(room, spawn, { abilities, flags: [...FLAGS, ...(LATE.test(room) ? VERDIN : []), ...(STORM.test(room) ? CENTRAL : [])] });
+  await g.enter(room, spawn, { abilities, flags: [...FLAGS, ...(LATE.test(room) ? VERDIN : []), ...(STORM.test(room) ? CENTRAL : []), ...(HULL.test(room) ? HARBOR : [])] });
   await g.wait(500);
   await g.page.evaluate(([x, y]) => {
     const scene = window.ferralia.game.scene.getScene('game');
@@ -140,6 +177,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
   await g.page.evaluate(installQuarry);
   await g.page.evaluate(installVerdin);
   await g.page.evaluate(installStorm);
+  await g.page.evaluate(installHull);
   await g.page.evaluate(() => (window.botErrand = undefined));
   await g.page.evaluate(installBot, { immortal: true, routes: { [room]: route } });
   const found = g.page.waitForFunction((id) => window.ferralia.state.data.pickups.includes(id), id, { timeout: LIMIT_MS });
@@ -149,7 +187,7 @@ async function reaches([id, room, spawn, start, route], abilities) {
 for (const item of CASES) {
   const [id, , , , , power] = item;
   if (only && !only.some((name) => id.startsWith(name))) continue;
-  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc'];
+  const powers = [...BASE, 'hook', 'wind', 'disc', 'lamp', 'drill', 'cell', 'chime', 'seismic', 'hammer', 'seal', 'mirror', 'phase', 'storm', 'arc', 'sprint', 'rail'];
   const ok = (await reaches(item, powers)) || (await reaches(item, powers));
   console.log(`${ok ? 'bien ' : 'FALLA'} · ${id}`);
   if (!ok) {

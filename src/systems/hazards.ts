@@ -57,7 +57,14 @@ export class Hazards {
     const { player, miri } = this.game;
     const { element, might } = typeof by === 'string' ? { element: by, might: 1 } : by;
     if (miri?.mode === 'follow' && overlaps(rect, miri.hitbox())) miri.hurt();
-    return overlaps(rect, player.hitbox()) && player.hurt(might, fromX, true, element);
+    return overlaps(rect, player.hitbox()) && !this.walled(fromX) && player.hurt(might, fromX, true, element);
+  }
+
+  /** Una compuerta, un mamparo o una carga entre quien pega y Rook detienen el golpe. */
+  private walled(fromX: number): boolean {
+    const { player, barriers } = this.game;
+    const [left, right] = [Math.min(fromX, player.x), Math.max(fromX, player.x)];
+    return barriers.some(({ active, body }) => active && body?.enable === true && body.left > left && body.right < right && body.top < player.y - 26 && body.bottom > player.y - 8);
   }
 
   /** Guardia reflectora: lo que llegó justo cuando Rook golpeaba vuelve por donde vino. Devuelve true si se dio vuelta. */

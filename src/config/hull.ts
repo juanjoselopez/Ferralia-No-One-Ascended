@@ -4,7 +4,7 @@
  * Carrera límite: cuánto tarda en llegar al tope, cuánto de eso regala un Impulso, la velocidad final y cada cuánto deja estela.
  * La embestida hiere más cuanto más larga fue la carrera.
  */
-export const SPRINT = { fullMs: 850, dashMs: 420, speed: 268, ghostMs: 55, skimPx: 9, coyoteMs: 90 } as const;
+export const SPRINT = { fullMs: 850, dashMs: 420, speed: 268, ghostMs: 55, skimPx: 9, vaultPx: 14 } as const;
 export const RAM = { damage: 4, most: 12, perSecond: 4, reachPx: 26, high: 36, hopX: 130, hopY: 170, graceMs: 320, stopMs: 40 } as const;
 
 /** Riel temblor: recarga, daño, alto del rayo, cuánto muro atraviesa, y el empujón de vuelta en el suelo y en el aire. */
@@ -24,11 +24,14 @@ export const PROPELLER = { factor: 1.7 } as const;
 /** Lastre: parte del salto que queda, y cuánto más tira el suelo. */
 export const BALLAST = { jump: 0.72, fall: 1.45, glide: 2.2 } as const;
 
-/** Lo que Rook conserva de la velocidad de lo que pisaba al saltar. */
-export const CARRY = { factor: 1.15, graceMs: 130 } as const;
+/** Lo que Rook conserva de la velocidad de lo que pisaba al saltar, y hasta cuánto suma con la suya. */
+export const CARRY = { factor: 1.15, graceMs: 130, most: 330 } as const;
 
-/** Grúas: velocidad del carro, cuánto se levanta la carga antes de viajar y pausa de la palanca. */
-export const CRANE = { lift: 150, travel: 170, restMs: 260 } as const;
+/** Contenedor que se hamaca: en cuánto se mide su velocidad y con cuánta fuerza vuelve a su recorrido. */
+export const SWAY = { probeMs: 8, pull: 9 } as const;
+
+/** Grúas: velocidad de subida y de viaje, y lo que tarda en arrancar: alcanza para correr y subirse a la carga. */
+export const CRANE = { lift: 150, travel: 170, warnMs: 800 } as const;
 
 /** Torretas: aviso, velocidad de la bala, daño a los demás y cuánto queda trabada la que recibe un tiro. */
 export const TURRET = { ms: 3600, warnMs: 850, speed: 440, damage: 9, jamMs: 5200, muzzlePx: 27, reachPx: 720, spinMs: 220, holdMs: 260 } as const;

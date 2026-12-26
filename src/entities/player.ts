@@ -421,7 +421,8 @@ export class Player extends Actor {
   private launch(): void {
     const { x, left } = this.carried;
     if (left <= 0 || Math.abs(x) < 20) return;
-    this.body.setVelocityX(this.body.velocity.x + x * CARRY.factor);
+    const speed = this.body.velocity.x + x * CARRY.factor;
+    this.body.setVelocityX(Math.max(-CARRY.most, Math.min(CARRY.most, speed)));
     this.hook.flung = true;
   }
 

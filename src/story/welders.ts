@@ -112,7 +112,9 @@ async function lookBelow(game: GameScene): Promise<void> {
   ui.openCurtain('fade');
   await game.wait(1100);
   audio.sfx('zip');
-  curtain.setFrame('prop/weldcurtain/1');
+  // La cortina se corre hacia un lado: detrás había gente.
+  curtain.setFrame('prop/weldcurtain/1').setOrigin(0, 1).setX(curtain.x - curtain.width / 2);
+  game.tweens.add({ targets: curtain, scaleX: 0.16, duration: 520, ease: 'Sine.inOut' });
   game.tweens.add({ targets: crew, alpha: 1, duration: 300 });
   await game.wait(1000);
   await ui.talk('C9-remache-end');
@@ -138,9 +140,17 @@ export function unseen(game: GameScene): void {
   main.stopFollow().setScroll(0, 8);
 }
 
+/** Pared lisa: en esas habitaciones no hay ventanas ni nada que diga dónde quedan. */
+export function blankWall(game: GameScene, from: number, to: number): void {
+  const [x, y, w, h] = [from * TILE, 5 * TILE, (to - from) * TILE, 14 * TILE];
+  const wall = game.add.graphics().setDepth(DEPTH.prop - 2).fillStyle(0x1e2432).fillRect(x, y, w, h).fillStyle(0x262e40).fillRect(x, y + h * 0.62, w, h * 0.38).fillStyle(0x12161f).fillRect(x, y + h * 0.62, w, 2);
+  for (let i = 0; i < 5; i++) wall.fillStyle(0x171c28, 0.7).fillRect(x + 30 + i * 74, y, 2, h * 0.62);
+}
+
 const ask: Story = (game) => {
   unseen(game);
   const { things, ui } = game;
+  blankWall(game, 8, 32);
   // La única lámpara, sobre la mesa.
   game.fx.glow(20 * TILE, 13.6 * TILE, 1.9);
   things.addPerson('ines', 16.8, FLOOR).play('ines/sit');

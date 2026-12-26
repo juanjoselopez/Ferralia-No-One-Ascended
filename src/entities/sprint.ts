@@ -64,6 +64,7 @@ export class Sprint {
     const { blocked } = rook.body;
     const wall = rook.facing > 0 ? blocked.right : blocked.left;
     if (!input.down('dash') || !wish || (this.running && wish !== rook.facing) || rook.wade.medium !== 'air') return this.stop();
+    if (this.skimming && this.vault()) return;
     if (wall && this.running) return this.crash();
     this.skim();
     if (!rook.grounded && !this.skimming) return;
@@ -136,6 +137,17 @@ export class Sprint {
     if (basin && Math.abs(basin.surface - y) <= SPRINT.skimPx) return basin.surface;
     const foul = foulWater(room.def).find(([left, top, w]) => x > left * TILE && x < (left + w) * TILE && Math.abs(top * TILE + FOUL_DROP_PX - y) <= SPRINT.skimPx + 4);
     return foul ? foul[1] * TILE + FOUL_DROP_PX - 1 : undefined;
+  }
+
+  /** Una orilla de hasta una baldosa no frena a quien viene corriendo sobre el agua: la sube sin perder velocidad. */
+  private vault(): boolean {
+    const { rook, game: { room } } = this;
+    const ahead = rook.x + rook.facing * SPRINT.vaultPx;
+    if (!room.isSolid(ahead, rook.y - 3) || room.isSolid(ahead, rook.y - 3 - TILE)) return false;
+    this.skimming = false;
+    rook.body.reset(rook.x + rook.facing * 4, Math.floor((rook.y - 3) / TILE) * TILE - 1);
+    rook.body.setAllowGravity(true).setVelocityX(rook.facing * this.speed);
+    return true;
   }
 
   private skim(): void {

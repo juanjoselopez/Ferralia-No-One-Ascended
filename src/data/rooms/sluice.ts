@@ -126,13 +126,14 @@ export const CREST_ROOMS: RoomDef[] = [
   {
     // La cima: huecos, ráfagas y el lago entero a un costado.
     ...CREST, id: 'h_walk', name: 'room.h_walk', width: 122, height: 30, map: [44.5, 0, 4, 1],
-    solids: [[0, 20, 26, 10], [36, 20, 12, 10], [58, 18, 14, 12], [84, 20, 10, 10], [104, 18, 18, 12], [0, 0, 1, 16], [121, 0, 1, 14]],
+    solids: [[0, 20, 26, 10], [36, 20, 12, 10], [58, 18, 14, 12], [84, 20, 10, 10], [104, 18, 18, 12], [0, 0, 1, 16], [121, 0, 1, 14], [113, 8, 8, 1], [113, 3, 8, 1]],
     rings: [[83, 8]],
-    platforms: [[89, 6, 5], [29, 17, 4], [50, 15, 4], [76, 15, 4], [97, 15, 4], [62, 11, 6]],
+    blastdoors: [{ id: 'blast.walk', column: 113, floor: 8 }],
+    platforms: [[104, 13, 5], [108, 8, 5], [89, 6, 5], [29, 17, 4], [50, 15, 4], [76, 15, 4], [97, 15, 4], [62, 11, 6]],
     gale: -92,
     props: [...row('lamp/off', 20, 14, 42, 89), ...row('lamp/off', 18, 65, 112), ...row('crate', 18, 69), ...row('sluicewheel', 14, 117)],
     enemies: [['net', 32, 9], ['soldier', 44, 20], ['net', 56, 8], ['soldier', 68, 18], ['scout', 80, 8], ['net', 100, 8]],
-    pickups: [{ kind: 'gear', id: 'gear.crest', x: 65, y: 11 }, { kind: 'core', id: 'core.walk', x: 91.5, y: 6 }],
+    pickups: [{ kind: 'gear', id: 'gear.crest', x: 65, y: 11 }, { kind: 'core', id: 'core.walk', x: 91.5, y: 6 }, { kind: 'core', id: 'core.rampart', x: 118, y: 8 }],
     exits: [{ rect: [0, 16, 1, 4], to: 'h_stair', spawn: 'right' }, { rect: [121, 14, 1, 4], to: 'h_ledger', spawn: 'left' }],
     spawns: { left: [3, 20], right: [118.5, 18] },
   },

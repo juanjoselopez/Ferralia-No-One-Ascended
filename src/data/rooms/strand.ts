@@ -38,14 +38,14 @@ export const STRAND_ROOMS: RoomDef[] = [
   },
   {
     // Un barco acostado: las paredes eran pisos. La torreta de adentro sigue de guardia.
-    ...STRAND, id: 'va_wreck', name: 'room.va_wreck', width: 58, height: 50, map: [8.5, 1.5, 2.5, 2.5],
+    ...STRAND, id: 'va_wreck', name: 'room.va_wreck', theme: 'hull', backdrop: 'hull', width: 58, height: 50, map: [8.5, 1.5, 2.5, 2.5],
     solids: [[0, 46, 58, 4], [0, 0, 1, 42], [57, 0, 1, 42], [0, 0, 58, 2], [46, 40, 11, 2], [1, 30, 7, 1], [30, 24, 9, 1]],
     platforms: [[16, 42, 5], [24, 38, 5], [15, 34, 5], [9, 29, 4], [18, 25, 6], [42, 21, 6], [50, 16, 5], [40, 11, 5], [26, 11, 6]],
     turrets: [{ x: 33, floor: 46, direction: -1 }],
     bulkheads: [{ id: 'bulk.wreck', column: 46, floor: 46 }],
     props: [...row('smallbunks', 46, 52), ...row('barrel', 46, 8, 38), ...row('lamp/off', 46, 27)],
     enemies: [['barnacle', 20, 46], ['bat', 30, 32], ['bat', 40, 18]],
-    pickups: [{ kind: 'core', id: 'core.wreck', x: 52.6, y: 16 }, { kind: 'relic', id: 'relic.28', x: 28.6, y: 11 }, { kind: 'item', id: 'drawing.2', x: 3.4, y: 30, talk: 'C9-drawing' }],
+    pickups: [{ kind: 'core', id: 'core.lyingship', x: 52.6, y: 16 }, { kind: 'relic', id: 'relic.28', x: 28.6, y: 11 }, { kind: 'item', id: 'drawing.2', x: 3.4, y: 30, talk: 'C9-drawing' }],
     hints: [{ x: 28, range: 7, text: 'hint.turret', until: 'bulk.wreck' }],
     exits: [{ rect: [0, 42, 1, 4], to: 'va_ribs', spawn: 'right' }, { rect: [57, 42, 1, 4], to: 'va_hull', spawn: 'left' }],
     spawns: { left: [3, 46], right: [54.5, 46] },
@@ -108,7 +108,7 @@ export const STAND_ROOMS: RoomDef[] = [
     // El comedor de los doscientos.
     ...STAND, id: 'gr_mess', name: 'room.gr_mess', width: 56, height: 23, map: [15.3, 4, 1.6, 1],
     solids: [[0, 19, 56, 4], [0, 0, 56, 7], [0, 7, 1, 12], [55, 7, 1, 12]],
-    props: [...row('door', 19, 5), ...row('longtable/0', 19, 15, 26, 48), ...row('longtable/1', 19, 37), ...row('bigpot/1', 19, 9.4), ...row('bench', 19, 20.6, 31.6, 43)],
+    props: [...row('door', 19, 5), ...row('longtable/0', 19, 15, 26, 48), ...row('longtable/1', 19, 37), ...row('cookpot', 19, 11.4), ...row('bench', 19, 20.6, 31.6, 43)],
     lanterns: [[2, 54, 8, 9]],
     npcs: [{ id: 'neighbor', x: 9.4, y: 19, talk: 'C9-cook-1', after: [{ when: ['C9-ines'], talk: 'C9-cook-2' }, { when: ['C9-15'], talk: 'C9-cook-3' }] }],
     examine: [{ x: 38, y: 19, talk: 'C9-plate', after: [{ when: ['C9-ines'], talk: 'C9-plate-after' }] }],

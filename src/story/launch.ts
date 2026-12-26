@@ -8,7 +8,7 @@ import type { GameScene } from '../scenes/game';
 import { stage, walk } from './headcount';
 import type { Story } from './index';
 import { clear } from './stands';
-import { unseen } from './welders';
+import { blankWall, unseen } from './welders';
 
 const FLOOR = 19;
 
@@ -123,7 +123,7 @@ async function eight(game: GameScene): Promise<void> {
   things.addPerson('barnaby', 47.4, FLOOR, true);
   things.addPerson('pip', 50.4, FLOOR, true);
   things.addPerson('nela', 52.8, FLOOR, true);
-  things.addPerson('celia', 38, FLOOR);
+  things.addPerson('celia', 37.6, 17);
   things.addPerson('lia', 33.6, 17, true);
   await game.wait(2400);
   await ui.talk('C9-16');
@@ -134,13 +134,25 @@ async function eight(game: GameScene): Promise<void> {
   clear(game, 'miri', 'barnaby', 'pip', 'nela', 'celia', 'lia');
 }
 
+/** Sube de un salto a la tarima del telescopio. */
+const hop = (game: GameScene, sprite: Phaser.GameObjects.Sprite, column: number, row: number): Promise<void> => new Promise((resolve) => {
+  const [x0, y0, x1, y1] = [sprite.x, sprite.y, column * TILE, sprite.y - (FLOOR - row) * TILE];
+  game.tweens.addCounter({ from: 0, to: 1, duration: 320, onUpdate: (tween) => {
+    const t = tween.getValue() ?? 1;
+    sprite.setPosition(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 15);
+  }, onComplete: () => {
+    sprite.setPosition(x1, y1);
+    resolve();
+  } });
+});
+
 /** Todos corren al telescopio. Es chica y blanca y no hace nada. */
 async function star(game: GameScene): Promise<void> {
-  stage(game, 40.6, -1);
+  stage(game, 41.6, -1);
   if (state.has('C9-16') && !game.children.list.some((child) => (child as Phaser.GameObjects.Image).name === 'garland')) garlands(game);
   const { things, ui, player } = game;
   const lia = things.addPerson('lia', 33.4, 17, true);
-  const crowd = (['miri', 'barnaby', 'pip', 'nela', 'celia'] as const).map((id, i) => ({ id, sprite: things.addPerson(id, 43 + i * 2.2, FLOOR, true) }));
+  const crowd = (['miri', 'barnaby', 'pip', 'nela', 'celia'] as const).map((id, i) => ({ id, sprite: things.addPerson(id, 44 + i * 2.2, FLOOR, true) }));
   game.cameras.main.centerOn(player.x, player.y);
   await game.wait(500);
   ui.openCurtain('fade');
@@ -152,8 +164,8 @@ async function star(game: GameScene): Promise<void> {
   // Se amontonan contra el vidrio: suben a la tarima uno detrás de otro.
   await Promise.all(crowd.map(async ({ id, sprite }, i) => {
     await game.wait(i * 240);
-    await walk(game, sprite, id, 40.4, 420 + i * 260);
-    sprite.setY(sprite.y - 2 * TILE);
+    await walk(game, sprite, id, 41.2, 420 + i * 260);
+    await hop(game, sprite, 39.3, 17);
     await walk(game, sprite, id, [31, 35.2, 29.4, 36.9, 38.6][i] ?? 36, 1300);
     sprite.setFlipX((sprite.x / TILE) > 33);
   }));
@@ -171,7 +183,7 @@ async function page(game: GameScene): Promise<void> {
   stage(game, 46.4, 1);
   const { things, ui, player } = game;
   things.addPerson('nela', 36.6, 17).play('nela/doze');
-  things.addPerson('pip', 39.4, FLOOR);
+  things.addPerson('pip', 38.9, 17).play('pip/read');
   things.addPerson('lia', 33.6, 17, true);
   const miri = things.addPerson('miri', 49, FLOOR, true);
   const { width, height } = game.cameras.main;
@@ -211,6 +223,7 @@ export function otherSide(game: GameScene): boolean {
 
 const hall: Story = (game) => {
   unseen(game);
+  blankWall(game, 4, 36);
   const { things, ui } = game;
   const tallyman = things.addPerson('tallyman', 13.4, FLOOR).play('tallyman/sit');
   const tray = game.add.image(17 * TILE, FLOOR * TILE + 1, ATLAS, 'prop/fulltray').setOrigin(0.5, 1).setDepth(DEPTH.npc + 1);

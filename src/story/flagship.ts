@@ -106,7 +106,7 @@ async function hisShip(game: GameScene): Promise<void> {
   const medal = game.add.image(harrow.x - 30, FLOOR * TILE - 40, ATLAS, 'item/medal/0').setDepth(DEPTH.npc + 1);
   audio.sfx('glint');
   await game.wait(900);
-  game.tweens.add({ targets: medal, y: FLOOR * TILE - 5, duration: 500, ease: 'Bounce.out' });
+  game.tweens.add({ targets: medal, y: FLOOR * TILE - 11, duration: 500, ease: 'Bounce.out' });
   await game.wait(900);
   state.collect('item.medal', 'item');
   await ui.talk('C9-harrow-medal');

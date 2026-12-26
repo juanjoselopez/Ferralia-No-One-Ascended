@@ -273,7 +273,7 @@ def effects():
 def hull_critters() -> dict:
     out = {f"barnacle/{m}/{i}": barnacle(m, i) for m, n in (("shut", 1), ("warn", 2), ("open", 2)) for i in range(n)}
     out |= {f"riveter/{m}/{i}": riveter(m, i) for m, n in (("run", 4), ("aim", 1), ("shoot", 1)) for i in range(n)}
-    out |= {f"marine/{m}/{i}": marine(m, i) for m, n in (("run", 4), ("stab", 1), ("lost", 2)) for i in range(n)}
+    out |= {f"marine/{m}/{i}": marine(m, i) for m, n in (("run", 4), ("stab", 1), ("lost", 2), ("idle", 2)) for i in range(n)}
     out |= {f"captain/{m}/{i}": captain(m, i) for m, n in (("run", 4), ("order", 2), ("bash", 1)) for i in range(n)}
     out |= {f"plated/{m}{k}/{i}": plated(k, m, i) for k in range(4) for m, n in (("run", 4), ("raise", 1), ("slam", 1)) for i in range(n)}
     out |= {f"claw/{m}/{i}": claw(m, i) for m, n in (("open", 4), ("warn", 1), ("hold", 1)) for i in range(n)}
