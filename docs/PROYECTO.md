@@ -151,7 +151,7 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
 - [x] Meta 2h: capítulo 8 (Central Jaula de Tormentas). *Falta la opinión del autor.*
 - [x] Meta 3: capítulo 9 (Astillero Coraza), el último complejo. *Falta la opinión del autor.*
-- [ ] Meta 4: captura *(capítulo 10, jugable)*, Archivo Hundido y regreso.
+- [ ] Meta 4: captura *(capítulo 10, jugable)*, Archivo Hundido *(capítulo 11, jugable)* y regreso.
 - [ ] Meta 5: Cumbres Aurelia y los dos finales.
 
 ## Preguntas abiertas

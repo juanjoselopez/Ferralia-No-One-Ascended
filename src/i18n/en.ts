@@ -98,7 +98,7 @@ export const en: Record<TextKey, string> = {
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 10 · test version',
+  'title.version': 'Prologue to Chapter 11 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

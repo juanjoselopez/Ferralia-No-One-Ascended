@@ -99,7 +99,7 @@ export const es = {
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo a capítulo 10 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 11 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',
