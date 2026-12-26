@@ -39,6 +39,10 @@ import { standfolk } from './standfolk';
 import { shipyard } from './shipyard';
 import { onaccount } from './onaccount';
 import { settled } from './settled';
+import { goodMorning } from './goodmorning';
+import { nights } from './nights';
+import { noneAscended } from './noneascended';
+import { sunken } from './sunken';
 import { tallyship } from './tallyship';
 import { whatsleft } from './whatsleft';
 import { unlabeled } from './unlabeled';
@@ -85,6 +89,10 @@ export const es = {
   ...settled.es,
   ...onaccount.es,
   ...tallyship.es,
+  ...sunken.es,
+  ...goodMorning.es,
+  ...noneAscended.es,
+  ...nights.es,
   'title.name': 'FERRALIA',
   'title.sub': 'Ecos de los Hacedores',
   'title.continue': 'Continuar',

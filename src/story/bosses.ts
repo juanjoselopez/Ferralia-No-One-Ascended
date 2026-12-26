@@ -78,7 +78,8 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
   if (!fight.quiet) await bursts(game, boss);
   const still = fight.quiet && linger(game, boss);
   game.combat.retire(boss);
-  game.dropHeal(Math.min(37 * TILE, Math.max(3 * TILE, boss.x)), boss.y - 40);
+  // Después de una rendición se cura igual, y un corazón en el suelo distrae de la escena.
+  if (!fight.quiet || more) game.dropHeal(Math.min(37 * TILE, Math.max(3 * TILE, boss.x)), boss.y - 40);
   boss.destroy();
   state.set(flag);
   for (const weapon of state.weapons) gainXp(game, weapon, xp);

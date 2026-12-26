@@ -11,6 +11,9 @@ export const MILL_ROOMS: RoomDef[] = [
   {
     ...MILL, id: 'm_gate', name: 'room.m_gate', backdrop: 'stumps', width: 66, height: 23, map: [26, 4, 2.5, 1],
     solids: [[0, 19, 66, 4], [0, 0, 1, 15], [65, 0, 1, 15], [44, 0, 22, 9]],
+    carve: [[48, 3, 4, 6], [52, 3, 5, 4]],
+    nets: [{ id: 'net.gate', strip: [48, 8, 4] }],
+    pickups: [{ kind: 'gear', id: 'gear.millgate', x: 55, y: 7 }],
     props: [...row('logpile', 19, 14, 24), ...row('sign', 19, 6), ...row('sawbench', 19, 36), ...row('oillamp', 10.9, 46, 58), ...row('stump/1', 19, 19), ...row('crate', 19, 42)],
     enemies: [['saw', 50, 9]],
     exits: [{ rect: [0, 15, 1, 4], to: 'n_square', spawn: 'right' }, { rect: [65, 15, 1, 4], to: 'm_belts', spawn: 'left' }],

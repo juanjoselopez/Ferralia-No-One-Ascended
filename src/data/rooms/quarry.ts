@@ -79,6 +79,9 @@ export const PIT_EDGE_ROOMS: RoomDef[] = [
   {
     ...PIT, id: 'j_gate', name: 'room.j_gate', width: 64, height: 23, map: [18, 4, 2.5, 1],
     solids: [[0, 19, 64, 4], [0, 0, 1, 15], [63, 0, 1, 15], [44, 0, 20, 9]],
+    carve: [[56, 3, 4, 6], [51, 3, 5, 4]],
+    nets: [{ id: 'net.quarry', strip: [56, 8, 4] }],
+    pickups: [{ kind: 'core', id: 'core.quarrygate', x: 53, y: 7 }],
     props: [...row('sign/silence', 19, 9), ...row('cart', 19, 25), ...row('feltlamp', 19, 32, 49), ...row('washline', 13, 53), ...row('feltdoor', 19, 58)],
     npcs: [{ id: 'rocco', x: 40, y: 19, talk: 'C6-rocco-1', again: 'C6-rocco-2', after: [{ when: ['kill.echobat.8', 'C6-rocco-1'], talk: 'C6-rocco-3', once: true }, { when: ['C6-rocco-3'], talk: 'C6-rocco-5' }], requires: 'C6-gate', until: 'C6-bell-end', faceLeft: true }],
     beacon: { x: 16, y: 19, spawn: 'beacon' },

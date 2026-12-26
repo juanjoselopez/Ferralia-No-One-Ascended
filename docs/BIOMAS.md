@@ -64,6 +64,9 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Tres núcleos | La Zanja, muralla de la Represa, Oído Nueve | Riel temblor *(capítulo 9)* |
 | Un engranaje y dos núcleos | Estación de reparto, Archivo de cifras, Bomba del gremio | Grillete *(capítulo 10)* |
 | Un engranaje y dos núcleos | El registro, Dormitorios de Crisol, depósito de Química Verdín | Canje *(capítulo 10)* |
+| Dos engranajes y tres núcleos | Canal negro, Esclusas internas, Galería de vidrio, Canal de troncos, Rampa de pruebas | Traje de buceo *(capítulo 11)* |
+| Un engranaje y dos núcleos | Portón del Aserradero, Techo bajo, Puerta de fieltro | Salto espiral *(capítulo 11)* |
+| Dos núcleos y una foto | Conducto alto, Fachada de la Torre, Cámara Hacedora | Cañón Hacedor *(capítulo 11)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -741,12 +744,91 @@ La Cubierta      Ventanas abiertas ─ Afuera (└ El camarote └ atajo al Entr
 
 **Después.** Rook cae al mar. Mientras no exista el capítulo 11, el Faro de la esclusa deja volver a cualquier lugar, como si fuera la víspera: así ninguna misión del barco se pierde.
 
-## 6. Archivo Hundido y Cumbres Aurelia
+### 5.10 El Archivo Hundido
 
-- **Archivo Hundido:** ruinas humanas bajo el mar, con la gravedad del agua como mecánica. Tres subjefes y dos jefes, según la idea original. Da buceo, Salto espiral y Cañón Hacedor. Su salida lateral es el túnel inundado de la Encrucijada.
-  - **Vuelve el Foco** *(pedido del autor; se profundiza al planear el capítulo 11)*. Ideas para empezar: bajo el agua alumbra menos, revela lo que las grabaciones no dicen y sirve para encender la sala de SIBYL, que tiene miles de luces apagadas.
-  - **Por resolver:** en el borrador, Rook despierta ahí sin Eco. Hay que decidir cómo llega, o de dónde sale esa luz.
-- **Cumbres Aurelia:** la mansión combina las mecánicas de los ocho complejos, una por ala.
+*Jugable. Capítulo 11.* Una ciudad humana entera bajo el mar. La historia y las decisiones están en [CAPITULO_11.md](CAPITULO_11.md).
+
+```text
+La Escuela       La esclusa ─ En fila y sin correr ─ Treinta cunas ─ Recreo ─ Salida de emergencia
+La Avenida       Salida de emergencia ─ Avenida Central (└ Piso catorce) ─ Liquidación total (└ Próximo tren: demorado) ─ Puente del Sur (└ Una luz por cada uno)
+El Refugio       Puente del Sur ─ Nueve vueltas a la manzana ─ Enfermería ─ Cupos 001 a 212 ─ Lo que pintó una mamá ─ Ventanilla única
+La Plaza         Ventanilla única ─ Escuche las instrucciones ─ La fuente ─ Cinco altavoces
+La Estación      Cinco altavoces ─ Puerta A ─ Doscientas doce butacas ─ Las nueve y diez (└ Objetos perdidos) ─ El andén de los que faltan
+El Reparto       El andén ─ Presión normal ─ Cuarenta litros por día ─ Un vaso por persona (└ atajo al subterráneo) ─ La última llave
+El Silo          La última llave ─ Personal autorizado ─ Inventario ─ Dos llaves
+El Archivo       Dos llaves ─ Una lista ─ SIBYL ─ Cuatro minutos ─ (La Linterna)
+```
+
+**La regla: encender.** Todo está bajo el agua, salvo donde hay luz. En el agua se nada hacia cualquier lado; en la luz hay suelo, peso y salto. Lo que Rook enciende y abre una puerta no se vuelve a apagar, y `tests/airpockets.mjs` comprueba que con todo encendido se pueda pasar igual.
+
+| Farola | Qué hace |
+| --- | --- |
+| Común | Un golpe la enciende. Si un mamparo pide su luz, queda encendida |
+| Se cansa | Dura unos segundos. A veces abre una puerta mientras dura |
+| Por turnos | Se enciende una y se apaga la otra |
+| Boya | Se corre de un golpe. De pie arriba, Rook rema con X: el aire va con ella y la corriente no entra |
+
+**Lo que cambia sin agua.** Un tambor hueco flota hasta el techo; en la luz cae con todo su peso, aprieta placas y rompe trampillas. Lo que nada, cae y casi no se mueve. Con el **Foco de fondo**, Eco lleva esa luz a donde haga falta.
+
+**La Escuela.** Seca, a oscuras y sin enemigos. Rook lleva a Eco en brazos y enciende las lámparas a mano. No da miedo: `calm` hace que ahí no se acumule.
+
+**La Avenida.** Tiendas, semáforos y autos. Enseña a nadar, a encender y a caerse. En las Galerías, un tambor rompe la trampilla del subterráneo.
+
+**El Refugio.** La fila sigue pintada en el piso. En una pared está el mural del Vertedero, sin borrar: la luz de arriba es una lámpara.
+
+**La Plaza de las sirenas.** Torres de altavoces que empujan con cada onda. En la burbuja de una farola no llegan.
+
+**La Estación Ascenso.** De aquí salieron los que «ascendieron». Las butacas están usadas y los cinturones, abrochados.
+
+**El Reparto.** Tuberías del tamaño de una calle y prensas. Un vaso por persona, y uno que nadie vino a buscar.
+
+**El Silo.** Un pozo con cohetes en las paredes y un lugar vacío. Las redes de arriba las rompe el Salto espiral.
+
+**El Archivo.** Un pasillo con nombres y una sala redonda con miles de luces apagadas. No hay enemigos.
+
+**La subida.** Una torre hacia la superficie. El agua sube detrás; alcanza, golpea y tira hacia arriba. Adelante, las ventanas se encienden solas y Eco las cuenta. No hay reloj.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Cable con hambre | Se lanza y da corriente | Encender: en el suelo solo colea |
+| Traje vacío | Camina por el fondo y golpea con lo que lleva | En la luz se le va el agua y se desarma |
+| Rape | Trae su propia luz, se pone encima de Rook y le saca el agua | Un golpe lo apaga por un rato |
+| Celador | En la luz empuja con el escudo | Llevarlo al agua: ahí no alcanza a nadie |
+| Señal | Sube, baja y descarga alrededor | En la luz no queda nada de ella |
+| Cargador | Camina por el techo y suelta bultos | En el agua bajan despacio; en la luz pesan |
+
+**Subjefe: Centinela de Ración.** Apaga las farolas para quedarse con el agua. En seco casi no se mueve: hay que volver a encenderlas. **Da las Aletas de rescate.**
+
+**Subjefe: Coro de Alarmas.** Cinco torres y cinco órdenes. Se callan de a una. La del medio no ataca nunca: lee una lista, y la dejan terminar. **Da el Foco de fondo.**
+
+**Subjefe: Buzo Sin Nombre.** El traje de Tomás, que sigue rescatando solo. No se le hace daño. Agarra a Rook y lo saca a donde está el peligro; se escapa forcejeando con X. Le faltan cinco nombres: se buscan las chapas en el fondo y se le entregan.
+
+**Jefe: Cancerbero-1, dos fases.** 1: una cabeza mira lo que se mueve, otra busca luz y otra oye. Cada una que esté atenta le quita fuerza al golpe. 2: se parte el caño que cuidó toda su vida, y nadie le enseñó a nadar. **Da el Salto espiral.**
+
+**Jefe: El Último Argumento, tres fases.** 1: donde pega, el suelo se hace vidrio; al segundo golpe, o si Rook se queda parado, se rompe. 2: hay tanta luz que no queda agua, y quema: se rompe una farola y uno se esconde en el agua. 3: dos llaves, una en cada punta. Rook va a una y Eco a la otra, tres veces. **Da el Cañón Hacedor.**
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(5)* | Recreo, Cupos 001 a 212, Una luz por cada uno, Objetos perdidos, Personal autorizado |
+| Núcleos *(4)* | Puente del Sur, Piso catorce, Escuche las instrucciones, Cuarenta litros por día |
+| Reliquias | Recreo, Próximo tren: demorado, Objetos perdidos |
+| Antenas *(12)* | Una por noche, de la dos a la trece. Ver [MISIONES.md](MISIONES.md) |
+| Chapas *(30)* | Todas las salas con agua, y algunas secas |
+| Partes de rescate *(5)* | Salida de emergencia, Cupos 001 a 212, La fuente, Objetos perdidos, Inventario |
+
+**Abre atrás.** Once lugares del mundo de arriba, a la vista desde la primera vez.
+
+| Con qué | Dónde |
+| --- | --- |
+| Traje | El fondo del Canal negro, de las Esclusas internas, de la Galería de vidrio, del Canal de troncos y de la Rampa de pruebas |
+| Salto espiral | Una red en el Portón del Aserradero, en Techo bajo y en la Puerta de fieltro |
+| Cañón Hacedor | Un mamparo en el Conducto alto, en la Fachada de la Torre y en la Cámara Hacedora, que es el secreto más viejo del juego |
+
+**Después.** El túnel inundado de la Encrucijada une el Subsuelo con el subterráneo. Mientras Rook está abajo, los Faros solo llevan a otros Faros de abajo: nadie sabe todavía que está con vida.
+
+## 6. Cumbres Aurelia
+
+La mansión combina las mecánicas de los ocho complejos, una por ala. Es el capítulo 12.
 
 ## 7. Cómo sumar un bioma al código
 

@@ -13,7 +13,7 @@ import { around, Hazards } from './hazards';
 import { Shots } from './shots';
 import { gainXp } from './progress';
 
-export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror' | 'ram' | 'shell' | 'rail';
+export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror' | 'ram' | 'shell' | 'rail' | 'spin' | 'cannon' | 'cask';
 
 /** Objetos que reaccionan a un golpe sin ser enemigos, como los interruptores. */
 export interface Hittable {

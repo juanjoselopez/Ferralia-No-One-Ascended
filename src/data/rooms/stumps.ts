@@ -92,7 +92,7 @@ export const STUMP_ROOMS: RoomDef[] = [
     blades: [{ path: [[38, 12], [38, 19]], speed: 90 }, { path: [[76, 19], [76, 11], [86, 11], [86, 19]], speed: 105 }],
     props: [...row('sawbench', 19, 12), ...row('logpile', 19, 106), ...row('stump/1', 19, 60), ...row('ribbon/0', 19, 114)],
     enemies: [['feller', 60, 19], ['saw', 59, 8]],
-    pickups: [{ kind: 'item', id: 'card.2', x: 61, y: 8 }],
+    pickups: [{ kind: 'item', id: 'card.2', x: 61, y: 8 }, { kind: 'core', id: 'core.flume', x: 82, y: 27 }],
     exits: [{ rect: [0, 15, 1, 4], to: 'l_rings', spawn: 'right' }, { rect: [117, 15, 1, 4], to: 'l_camp', spawn: 'left' }],
     spawns: { left: [3, 19], right: [114.5, 19] },
   },

@@ -18,6 +18,9 @@ const HUNG: readonly { frame: RegExp; ends: readonly number[]; slack: number }[]
   { frame: /^prop\/vests$/, ends: [-39, 39], slack: 5 },
   { frame: /^prop\/dropsign$/, ends: [-20, 20], slack: 5 },
   { frame: /^prop\/tubes$/, ends: [-74, 74], slack: 4 },
+  { frame: /^prop\/bigclock$/, ends: [-40, 40], slack: 14 },
+  { frame: /^prop\/greenlamp$/, ends: [0], slack: 1 },
+  { frame: /^prop\/salesign$/, ends: [-26, 26], slack: 4 },
 ];
 /** Columnas de la hoja de baldosas, contando desde la primera de apoyos: ver tools/art/supports.py. */
 const SHEET = { start: 24, post: 0, foot: 2, hang: 3, anchor: 4, tip: 16 } as const;

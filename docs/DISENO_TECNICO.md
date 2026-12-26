@@ -66,7 +66,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | 6. Química Verdín | Sello ácido | Guardia reflectora |
 | 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
 | 8. Astillero Coraza | Carrera límite | Riel temblor |
-| Archivo Hundido | Equipo de buceo, Salto espiral | Cañón Hacedor |
+| Archivo Hundido | Traje de buceo (traje de Tomás), Aletas de rescate, Foco de fondo | Salto espiral, Cañón Hacedor |
 
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
@@ -238,6 +238,27 @@ El Riel es un arma con niveles: *Carga rápida*, *Temblor*, *Ida y vuelta*, *Dos
 | Canje | ▴ y Shift sostenido | Cambia a Rook de lugar con un bulto, aunque haya una reja en medio | El enemigo queda donde estaba Rook, y aturdido |
 
 Comparten botón con el Garfio: la cadena sale solo si hay algo que agarrar.
+
+### Movimientos del capítulo 11
+
+| Movimiento | Cómo | Para qué |
+| --- | --- | --- |
+| **Nadar** | Flechas, con el Traje | Moverse hacia cualquier lado bajo el agua. Quieto, baja apenas |
+| **Brazada** | Z bajo el agua | Un empujón hacia donde se apunta |
+| **Bucear** | ▾ flotando en un agua vieja | Bajar al fondo de los estanques de arriba |
+| **Embestida** | Shift bajo el agua, con las Aletas | Hiere, protege un instante y vence cualquier corriente |
+| **Foco de fondo** | El Foco, bajo el agua | Un túnel de aire. Con la luz de Tomás llega más lejos |
+| **Salto espiral** | ▴ y Z, en tierra, aire o agua | Sube girando, golpea varias veces y rompe redes. En el aire gasta el segundo salto |
+| **Cañón Hacedor** | X y C a la vez, sin soltar | Una carga por Faro. Abre los mamparos de los Hacedores. El juego se termina sin usarlo, y queda registrado si se usó (`maker.fired`) |
+| **Remar** | X, de pie en una boya | Lleva el aire a través de la corriente |
+
+### La luz que aparta el agua
+
+- `src/systems/deep.ts` responde una sola pregunta: si un punto está mojado. Rook, los enemigos, los tambores y los jefes se la hacen al mismo lugar.
+- Hay aire donde llega una farola (`globe.ts`), una bolsa que alguien lleva encima (`pockets`) o el Foco de fondo. A Rook no lo deja en seco su propio Foco.
+- El velo de agua se pinta a media resolución y se vacía donde hay luz: un solo dibujo por cuadro, sin importar cuántas farolas haya.
+- La superficie se puede mover: así se inunda la sala de Cancerbero-1.
+- **Una farola que queda encendida no puede encerrar a nadie.** Lo comprueba `tests/airpockets.mjs`, que nada en el agua y en el aire sube solo hasta dos saltos.
 
 ### Lo que se pierde
 
@@ -571,6 +592,11 @@ Cada uno tiene una prueba que falla si vuelve.
 | Los marinos pegaban a través de un mamparo | El golpe es un rectángulo y no miraba qué había en el medio | `strike` pregunta si hay una compuerta entre quien pega y Rook |
 | En la cubierta a flote no había cielo | La variante solo traía el plano que cambia, y nadie buscaba los otros en el lugar de origen | Un lugar que es otro con algo distinto se declara en `SAME` (`src/core/world.ts`) |
 | Los troncos del acopio quedaban quietos en el aire | Eran troncos de juego, que se detienen cuando Rook no se puede mover | Lo que se mueve en una escena usa animaciones propias, no objetos de la pelea |
+| El juego se cerraba, a veces, al entrar donde había un marino de pie | Empezaba a respirar en un cuadro al azar de cuatro, y ese dibujo tiene dos | El azar mira cuántos cuadros hay |
+| Los tambores huecos se hundían | El motor les sumaba su gravedad a la propia | Lo que calcula su peso apaga la del motor (`setAllowGravity(false)`) |
+| Una farola en un pozo angosto dejaba a Rook sin salida | El aire iba de pared a pared, y desde adentro no se podía nadar | `tests/airpockets.mjs` prueba cada sala con todo encendido |
+| Al bucear en un estanque viejo, Rook salía por abajo del mapa | Esos estanques nunca habían tenido fondo: antes se flotaba | El fondo de la sala es el fondo del agua (`swim.ts`) |
+| Un objeto tapaba a otro que estaba más cerca | Se elegía el primero de la lista | Se elige el más cercano (`interactions.ts`) |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
 
 ### Modo desarrollador: notas de prueba

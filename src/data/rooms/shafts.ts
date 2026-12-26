@@ -63,9 +63,11 @@ export const SHAFT_ROOMS: RoomDef[] = [
     // Techo bajo y colgantes: quien pasa callado, pasa.
     ...MINE, id: 'x_low', name: 'room.x_low', width: 96, height: 23, map: [36.5, 2, 3.5, 1],
     solids: [[0, 19, 96, 4], [0, 0, 96, 11], [0, 11, 1, 4], [95, 11, 1, 4]],
+    carve: [[30, 4, 4, 7], [34, 4, 5, 4]],
+    nets: [{ id: 'net.low', strip: [30, 10, 4] }],
     props: [...row('timberframe', 19, 8, 36, 66, 88), ...row('wallhole', 19, 54), ...row('sign/silence', 19, 14)],
     enemies: [['dangler', 20, 13.8], ['dangler', 28, 13.8], ['mole', 41, 19], ['dangler', 46, 13.8], ['dangler', 62, 13.8], ['mole', 72, 19], ['dangler', 78, 13.8]],
-    pickups: [{ kind: 'item', id: 'telltale.4', x: 58, y: 19, needs: 'C6-grit-1' }],
+    pickups: [{ kind: 'item', id: 'telltale.4', x: 58, y: 19, needs: 'C6-grit-1' }, { kind: 'core', id: 'core.low', x: 37, y: 8 }],
     exits: [{ rect: [0, 15, 1, 4], to: 'x_drop', spawn: 'right' }, { rect: [95, 15, 1, 4], to: 'x_heap', spawn: 'left' }, { rect: [53, 16, 2, 3], to: 'x_old', spawn: 'door', door: true }],
     spawns: { left: [3, 19], right: [92.5, 19], old: [54, 19] },
   },

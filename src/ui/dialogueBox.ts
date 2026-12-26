@@ -51,12 +51,15 @@ export class DialogueBox {
     return this.layer.visible;
   }
 
-  async play(id: string): Promise<void> {
+  /** `onLine` se entera del renglón que empieza, contando desde uno: así una escena puede moverse al compás de lo que se dice. */
+  async play(id: string, onLine?: (line: number) => void): Promise<void> {
     const steps = DIALOGUES[id];
     if (!steps) throw new Error(`No existe el diálogo «${id}»`);
     this.layer.setVisible(true);
+    let line = 0;
     for (const step of steps) {
       if (!('choices' in step)) {
+        onLine?.(++line);
         await this.say(step);
         continue;
       }

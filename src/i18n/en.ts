@@ -36,6 +36,10 @@ import { standfolk } from './standfolk';
 import { shipyard } from './shipyard';
 import { onaccount } from './onaccount';
 import { settled } from './settled';
+import { goodMorning } from './goodmorning';
+import { nights } from './nights';
+import { noneAscended } from './noneascended';
+import { sunken } from './sunken';
 import { tallyship } from './tallyship';
 import { whatsleft } from './whatsleft';
 import { unlabeled } from './unlabeled';
@@ -84,6 +88,10 @@ export const en: Record<TextKey, string> = {
   ...settled.en,
   ...onaccount.en,
   ...tallyship.en,
+  ...sunken.en,
+  ...goodMorning.en,
+  ...noneAscended.en,
+  ...nights.en,
   'title.name': 'FERRALIA',
   'title.sub': 'Echoes of the Makers',
   'title.continue': 'Continue',

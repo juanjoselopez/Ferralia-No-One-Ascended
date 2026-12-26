@@ -6,7 +6,10 @@ import { CHAPTER_1 } from './chapter1';
 import { CRISOL } from './crisol';
 import { DAM } from './dam';
 import { GLASS } from './glass';
+import { GOOD_MORNING } from './goodmorning';
 import { GOOD_NIGHT } from './goodnight';
+import { NIGHTS } from './nights';
+import { NONE_ASCENDED } from './noneascended';
 import { GROVE } from './grove';
 import { EIGHT_OF_EIGHT } from './eightofeight';
 import { ONE_PIECE } from './onepiece';
@@ -31,4 +34,4 @@ import type { Step } from './types';
 
 export type { Choice, Line, Speaker } from './types';
 
-export const DIALOGUES: Record<string, Step[]> = { ...PROLOGUE, ...CHAPTER_1, ...UNDERCITY, ...GLASS, ...WASTE, ...CRISOL, ...LINKS, ...RIVER, ...DAM, ...SAWMILL, ...GROVE, ...NIGHTSHIFT, ...ABSENT, ...CANDLE, ...HUSH_TALK, ...VEIN, ...WHISPER, ...AVERAGE, ...CALM_TALK, ...UNLABELED, ...LINE_TWO, ...GOOD_NIGHT, ...NOONDAY, ...ONE_PIECE, ...EIGHT_OF_EIGHT, ...STAND_FOLK, ...WHATS_LEFT, ...SETTLED, ...ON_ACCOUNT };
+export const DIALOGUES: Record<string, Step[]> = { ...PROLOGUE, ...CHAPTER_1, ...UNDERCITY, ...GLASS, ...WASTE, ...CRISOL, ...LINKS, ...RIVER, ...DAM, ...SAWMILL, ...GROVE, ...NIGHTSHIFT, ...ABSENT, ...CANDLE, ...HUSH_TALK, ...VEIN, ...WHISPER, ...AVERAGE, ...CALM_TALK, ...UNLABELED, ...LINE_TWO, ...GOOD_NIGHT, ...NOONDAY, ...ONE_PIECE, ...EIGHT_OF_EIGHT, ...STAND_FOLK, ...WHATS_LEFT, ...SETTLED, ...ON_ACCOUNT, ...GOOD_MORNING, ...NONE_ASCENDED, ...NIGHTS };

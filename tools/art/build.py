@@ -1,4 +1,4 @@
-"""Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos` y `-- baldosas` para rehacer solo eso."""
+"""Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos`, `-- baldosas` y `-- dibujos` para rehacer solo eso."""
 import json
 import sys
 from pathlib import Path
@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from arsenal import arsenal_frames
+from cache import cached
 from creatures import creature_frames
 from emotes import emote_frames
 from faces import portrait_frames
@@ -24,6 +25,7 @@ from quarry_props import quarry_frames
 from refinery_props import refinery_frames
 from scenery import ORDER, backdrops, tone
 from stations import station_frames
+from sunken_props import sunken_frames
 from tide import tide_frames
 from timber import timber_frames
 from verdin_props import verdin_frames
@@ -33,15 +35,18 @@ from world import prop_frames, tileset
 
 HERE = Path(__file__).parent
 OUT = HERE.parent.parent / "src" / "assets"
-ATLAS = 3072
+ATLAS = 4096
+DRAWN = (people_frames, creature_frames, emote_frames, undercity_frames, station_frames, glass_frames, mirror_frames, forge_frames, tide_frames, harbor_frames, prop_frames, portrait_frames,
+         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, arsenal_frames)
 
 
 def all_frames(style: str) -> dict:
     """Todos los dibujos en un acabado."""
     Canvas.style = style
-    return {**people_frames(), **creature_frames(), **emote_frames(), **undercity_frames(), **station_frames(), **glass_frames(),
-            **mirror_frames(), **forge_frames(), **tide_frames(), **harbor_frames(), **prop_frames(), **portrait_frames(),
-            **interface_frames(), **timber_frames(), **grove_frames(), **refinery_frames(), **quarry_frames(), **verdin_frames(), **voltage_frames(), **hull_frames(), **ledger_frames(), **arsenal_frames()}
+    frames = {}
+    for draw in DRAWN:
+        frames |= cached(draw, style)
+    return frames
 
 
 def union(a: tuple, b: tuple) -> tuple:
@@ -103,7 +108,8 @@ def scenery():
 def main():
     if "baldosas" in sys.argv:
         return save(tileset(), "tiles.png")
-    scenery()
+    if "dibujos" not in sys.argv:
+        scenery()
     if "fondos" in sys.argv:
         return
     (sheet, classic), data = pack([all_frames("fine"), all_frames("classic")])

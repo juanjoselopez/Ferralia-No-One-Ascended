@@ -23,7 +23,7 @@ def main() -> int:
             owners.setdefault(key, []).append(name)
     clashes = [f"Clave repetida · {key}: {', '.join(names)}" for key, names in owners.items() if len(names) > 1]
     every = {key: value for name in files for key, value in texts(name).items()}
-    missing = clashes + [f"GUION.md · {key}: {value}" for key, value in every.items() if re.match(r"(P|C\d)-", key) and value.strip("«».") not in script]
+    missing = clashes + [f"GUION.md · {key}: {value}" for key, value in every.items() if re.match(r"(P|C\d+)-", key) and value.strip("«».") not in script]
     missing += [f"MISIONES.md · {key}: {value}" for key, value in every.items() if re.match(r"quest\.\w+(\.\d+)?$", key) and value not in quests
                 and key not in ("quest.main", "quest.side", "quest.done", "quest.where", "quest.new", "quest.newside", "quest.next", "quest.complete")]
     print("\n".join(missing) or "La documentación coincide con el juego")

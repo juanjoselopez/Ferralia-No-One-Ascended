@@ -91,6 +91,19 @@ const SOUNDS = {
   paper: [{ wave: 'noise', from: 4200, to: 6400, time: 0.1, gain: 0.24 }],
   swap: [{ wave: 'sine', from: 420, to: 1260, time: 0.14, gain: 0.26 }, { wave: 'sine', from: 1260, to: 420, time: 0.14, gain: 0.26, delay: 0.09 }],
   chalk: [{ wave: 'noise', from: 3800, to: 2600, time: 0.09, gain: 0.35 }],
+  /** Los altavoces de la Plaza: una orden que ya no se entiende. */
+  hail: [
+    { wave: 'square', from: 392, to: 370, time: 0.34, gain: 0.09 },
+    { wave: 'triangle', from: 196, to: 185, time: 0.5, gain: 0.3 },
+    { wave: 'noise', from: 1500, to: 700, time: 0.22, gain: 0.1 },
+  ],
+  /** El Cañón Hacedor: primero junta aire, después no se oye otra cosa. */
+  hum: [{ wave: 'sine', from: 60, to: 320, time: 0.85, gain: 0.4 }, { wave: 'triangle', from: 480, to: 1900, time: 0.85, gain: 0.08 }],
+  maker: [
+    { wave: 'noise', from: 7200, to: 60, time: 1.1, gain: 1 },
+    { wave: 'sine', from: 210, to: 28, time: 1.5, gain: 0.8 },
+    { wave: 'triangle', from: 1760, to: 1740, time: 1.8, gain: 0.12, delay: 0.12 },
+  ],
   /** Aviso de ataque: el mismo timbre para todos los jefes. */
   warn: [{ wave: 'square', from: 760, to: 1140, time: 0.2, gain: 0.2 }],
   roar: [

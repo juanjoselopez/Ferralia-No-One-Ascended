@@ -132,6 +132,7 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   rodman: 5, polar: 5, jumper: 5, shifter: 7, toll: 4, spool: 5,
   barnacle: 4, riveter: 5, captain: 8, marine: 3, plated: 8, claw: 5,
   marker: 6, taker: 6, abacus: 7, stamper: 7, weevil: 4, folder: 4,
+  wire: 5, diver: 7, angler: 6, warder: 8, signal: 4, porter: 6,
 };
 
 /** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */

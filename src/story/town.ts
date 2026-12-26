@@ -4,6 +4,7 @@ import { ATLAS } from '../core/assets';
 import { audio } from '../audio/engine';
 import { state } from '../core/state';
 import { RIVER_FLAG } from '../core/world';
+import { paintTop } from './brokendoor';
 import { idleFountain } from './nightshift';
 import { fountainWakes } from './epilogue';
 import type { Story } from './index';
@@ -12,6 +13,7 @@ import { addGate, addSwitch } from './devices';
 
 const dump: Story = (game) => {
   game.fx.motes(0xffc890, false, 9);
+  paintTop(game);
   // El mural explica qué es «ascender»: sin eso, la historia no se entiende.
   if (!state.has('P-01-mural')) {
     game.when(35, () => {

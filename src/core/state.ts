@@ -26,7 +26,9 @@ export const CHIPS = ['ember', 'frost', 'wind', 'storm'] as const;
 export type Chip = (typeof CHIPS)[number];
 
 /** Entre qué sucesos Eco está apagado. */
-const ECO_OFF = { from: 'C8-lend', until: 'C8-wake' } as const;
+const ECO_OFF = [{ from: 'C8-lend', until: 'C8-wake' }, { from: 'C10-lock', until: 'C11-eco' }] as const;
+/** Dónde se guarda si el Cañón Hacedor tiene su carga. */
+const SHELL = 'shell';
 
 /** Lo que se puede embargar: cualquier poder y las dos armas de siempre. */
 export type Seizable = Ability | 'wrench' | 'gauntlet';
@@ -225,7 +227,7 @@ class GameState {
 
   /** Eco prestó su carga: está apagado y no acompaña. */
   get ecoSleeps(): boolean {
-    return (this.has(ECO_OFF.from) && !this.has(ECO_OFF.until)) || this.isSeized('spark');
+    return ECO_OFF.some(({ from, until }) => this.has(from) && !this.has(until)) || this.isSeized('spark');
   }
 
   /** Chip activo de Eco, o nada si aún no tiene ninguno. */
@@ -293,7 +295,17 @@ class GameState {
     return this.data.pickups.filter((id) => id.startsWith('gear.')).length;
   }
 
+  /** El Cañón lleva una sola carga, y la repone cada Faro. */
+  get loaded(): boolean {
+    return this.can('cannon') && (this.data.dials[SHELL] ?? 1) > 0;
+  }
+
+  fireShell(): void {
+    this.data.dials[SHELL] = 0;
+  }
+
   healFully(): void {
+    this.data.dials[SHELL] = 1;
     this.data.hp = this.data.maxHp;
     this.fuseBlown = false;
     this.ailments = healthy();

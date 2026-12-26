@@ -436,5 +436,5 @@ def classic_portraits() -> dict:
                remache=bird_face("#E8E0D4", "#E08C36", "#7A4A34", "#343A4A", 26), ostrich=bird_face("#D8A088", "#E08C36", "#C89A38", "#E4CC86", 18, 8), toucan=bird_face("#2A2638", "#EE9E3A", "#863A66", "#8ADAEC", 28),
                tinta=big_face("#8E4A6A", "#D898A8", "#F0E8D4", "#8E4A6A"), agua=generic(keeper("#4E7A56", "#C8D09A")), simon=generic(keeper("#4E7A56", "#C8D09A", False)),
                grano=generic(keeper("#C88E54", "#F4E2C0")), rosalba=generic(keeper("#C88E54", "#F4E2C0", False)), aire=generic(keeper("#3E4A66", "#C8CCD8")), julian=generic(keeper("#3E4A66", "#C8CCD8", False)),
-               gorilla=big_face("#55525F", "#8C8896", "#38807E", "#E4DCCC"), harrow=harrow(), crab=crab())
+               gorilla=big_face("#55525F", "#8C8896", "#38807E", "#E4DCCC"), harrow=harrow(), crab=crab(), cerberus=garm(), **{name: voice() for name in ("sibyl", "argument", "sentinel", "siren", "operator", "child", "radio", "tomas")})
     return {name: canvas.outline().image() for name, canvas in out.items()}

@@ -66,9 +66,16 @@ THEMES = {
     "books": ("#2E403E", "#445A54", "#B8C08A", "#7A5A44"),
     "deckhouse": ("#3E3A48", "#565162", "#A89A8C", "#8A6A50"),
     "abyssal": ("#22404C", "#365A64", "#8AC0BC", "#5A7880"),
+    "school": ("#5E4C58", "#7E6670", "#E0B45A", "#A07850"),
+    "avenue": ("#2E4254", "#445C70", "#8AB0B8", "#5E7080"),
+    "shelter": ("#4A4248", "#665A60", "#BCA488", "#7A6A5E"),
+    "ascent": ("#30405E", "#4A5E82", "#A8C0E0", "#6A80A4"),
+    "supply": ("#2E4C4E", "#466A6A", "#90C0B0", "#5E8280"),
+    "silo11": ("#4A3238", "#6A4A4E", "#D08A5A", "#7E5E5E"),
+    "archive": ("#4E4838", "#6E664E", "#E8D8A0", "#A09468"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker", "school": "ward", "avenue": "town", "shelter": "sluice", "ascent": "maker", "supply": "dock", "silo11": "dock", "archive": "maker"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24 + len(PARTS)
 

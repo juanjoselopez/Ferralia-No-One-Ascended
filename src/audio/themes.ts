@@ -4,6 +4,7 @@
  * más adelante se descubre que era un canto fúnebre.
  */
 import type { MusicId } from '../core/types';
+import { sunkenThemes } from './sunkenThemes';
 
 export interface Track {
   wave: OscillatorType | 'drum';
@@ -876,4 +877,5 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
         F3 . . . . . . . | G3 . . . . . . . | A2 . . . . . . . | E3 . . . . . . . | F3 . . . . . . . | D3 . . . . . . . | E3 . . . . . . . | A2 . . . . . . .`) },
     ],
   },
+  ...sunkenThemes,
 };

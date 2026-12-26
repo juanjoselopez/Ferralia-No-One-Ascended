@@ -10,11 +10,15 @@ import { CAGE_ROOMS, CROWN_ROOMS } from './rooms/cage';
 import { CHASE_ROOMS } from './rooms/chase';
 import { CHAIN_ROOMS, FURNACE_ROOMS } from './rooms/forge';
 import { DROWNED_ROOMS, GALLERY_ROOMS } from './rooms/gallery';
+import { ASCENT_ROOMS, SUPPLY_ROOMS } from './rooms/ascent';
+import { AVENUE_ROOMS, PLAZA_ROOMS } from './rooms/avenue';
 import { BILGE_ROOMS, TWEEN_ROOMS } from './rooms/bilge';
 import { BOOK_ROOMS, DECK_ROOMS } from './rooms/books';
 import { DRY_ROOMS } from './rooms/drydock';
 import { FLAG_ROOMS } from './rooms/flagship';
 import { HULL_ROOMS } from './rooms/hulls';
+import { SCHOOL_ROOMS, SHELTER_ROOMS } from './rooms/school';
+import { ARCHIVE_ROOMS, LAST_ROOMS, SILO_ROOMS } from './rooms/silo';
 import { STAND_ROOMS, STRAND_ROOMS } from './rooms/strand';
 import { WELD_ROOMS } from './rooms/weldshop';
 import { GEODE_ROOMS } from './rooms/geode';
@@ -118,6 +122,14 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'store', name: 'biome.store', color: 0x8a6a90, rooms: STORE_ROOMS, sheet: 'stock' },
   { id: 'books', name: 'biome.books', color: 0x6a9070, rooms: BOOK_ROOMS, sheet: 'ledger' },
   { id: 'deck', name: 'biome.deck', color: 0x6a7a9a, rooms: DECK_ROOMS, sheet: 'ledger' },
+  { id: 'school', name: 'biome.school', color: 0xc89a5a, rooms: SCHOOL_ROOMS, sheet: 'sunken' },
+  { id: 'avenue', name: 'biome.avenue', color: 0x3e7a94, rooms: AVENUE_ROOMS, sheet: 'sunken' },
+  { id: 'shelter', name: 'biome.shelter', color: 0x8a6a5a, rooms: SHELTER_ROOMS, sheet: 'sunken' },
+  { id: 'plaza', name: 'biome.plaza', color: 0x7a5a9a, rooms: PLAZA_ROOMS, sheet: 'sunken' },
+  { id: 'ascent', name: 'biome.ascent', color: 0x4a6ab0, rooms: ASCENT_ROOMS, sheet: 'ascent' },
+  { id: 'supply', name: 'biome.supply', color: 0x4a9088, rooms: SUPPLY_ROOMS, sheet: 'ascent' },
+  { id: 'silo11', name: 'biome.silo', color: 0xa85040, rooms: SILO_ROOMS, sheet: 'ascent' },
+  { id: 'archive', name: 'biome.archive', color: 0xc8b878, rooms: [...ARCHIVE_ROOMS, ...LAST_ROOMS], sheet: 'ascent' },
 ];
 
 export function biomeOf(roomId: string): BiomeDef | undefined {

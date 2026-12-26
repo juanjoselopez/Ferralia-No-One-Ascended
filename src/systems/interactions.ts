@@ -87,7 +87,9 @@ export class Interactions {
     const sprite = this.game.add.sprite(x * TILE, y * TILE, ATLAS, `${id}/idle/0`).setDepth(DEPTH.npc).setFlipX(faceLeft);
     // La proporción vale también para quienes son más grandes.
     sprite.setOrigin(0.5, PERSON_FEET / PERSON_HEIGHT);
-    sprite.play({ key: `${id}/idle`, startFrame: Math.floor(Math.random() * 4) });
+    // Cada quien respira a su tiempo. No todos tienen la misma cantidad de cuadros.
+    const key = `${id}/idle`;
+    sprite.play({ key, startFrame: Math.floor(Math.random() * (this.game.anims.get(key)?.frames.length ?? 1)) });
     this.npcs.set(id, sprite);
     return sprite;
   }
@@ -119,8 +121,10 @@ export class Interactions {
 
   tick(): void {
     const { player } = this.game;
+    // Si hay dos cosas a mano, vale la que está más cerca.
+    const far = (item: Interaction): number => Math.abs(item.x - player.x);
     const near = player.frozen || !player.grounded ? undefined
-      : this.list.find((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40 && (item.ready?.() ?? true));
+      : this.list.filter((item) => Math.abs(item.x - player.x) < item.range && Math.abs(item.y - player.y) < 40 && (item.ready?.() ?? true)).sort((a, b) => far(a) - far(b))[0];
     this.prompt.setVisible(Boolean(near));
     if (!near) return;
     this.prompt.setText(t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));

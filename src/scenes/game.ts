@@ -20,6 +20,7 @@ import type { Enemy } from '../entities/enemy';
 import { spawnEnemy } from '../entities/enemies';
 import { Miri } from '../entities/miri';
 import { Player } from '../entities/player';
+import { addVisor } from '../entities/visor';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildGifts } from '../story/gifts';
@@ -36,6 +37,7 @@ import { buildThickets } from '../story/thickets';
 import { buildLaboratory } from '../story/laboratory';
 import { buildLedger } from '../story/ledger';
 import { buildShipyard } from '../story/shipyard';
+import { buildSunken } from '../story/sunken';
 import { buildWaterworks } from '../story/waterworks';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
@@ -70,6 +72,7 @@ import { Sun } from '../systems/sun';
 import { Tarfire } from '../systems/tarfire';
 import { Volts } from '../systems/volts';
 import { Water } from '../systems/water';
+import { Deep } from '../systems/deep';
 import type { UiScene } from './ui';
 
 /** Cómo se cruza de una sala a otra. */
@@ -110,6 +113,8 @@ export class GameScene extends Phaser.Scene {
   molten?: Molten;
   /** Solo donde hay agua limpia o cascadas. */
   water?: Water;
+  /** Solo en el Archivo Hundido: todo es agua, salvo donde hay luz. */
+  deep?: Deep;
   /** Solo en el Cauce. */
   flood?: Flood;
   /** Llamas que deja la Lanza. */
@@ -204,6 +209,7 @@ export class GameScene extends Phaser.Scene {
     delete this.optics;
     delete this.molten;
     delete this.water;
+    delete this.deep;
     delete this.flood;
     delete this.air;
     delete this.gloom;
@@ -226,6 +232,7 @@ export class GameScene extends Phaser.Scene {
     this.phase = new PhaseDash(this);
     const [x, y] = def.spawns[arrival.spawn] ?? Object.values(def.spawns)[0] ?? [2, 2];
     this.player = new Player(this, x * TILE, y * TILE);
+    addVisor(this, this.player);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
@@ -267,6 +274,7 @@ export class GameScene extends Phaser.Scene {
     if (def.molten) this.molten = new Molten(this, def.molten);
     const water = cleanWater(def);
     if (water.length || def.falls) this.water = new Water(this, water, def.falls);
+    if (def.sea !== undefined) this.deep = new Deep(this, def.sea, def.globes ?? [], def.currents ?? []);
     const flood = addFlood(this);
     if (flood) this.flood = flood;
     drawMud(this);
@@ -285,6 +293,7 @@ export class GameScene extends Phaser.Scene {
     buildGrid(this);
     buildShipyard(this);
     buildLedger(this);
+    buildSunken(this);
     buildGifts(this);
     buildReturns(this);
     this.compass = new Compass(this);
@@ -312,6 +321,7 @@ export class GameScene extends Phaser.Scene {
     this.optics?.tick(dt);
     this.molten?.tick(dt);
     this.water?.tick(dt);
+    this.deep?.tick(dt);
     this.flood?.tick(dt);
     this.storm?.tick(dt);
     this.air?.tick(dt);

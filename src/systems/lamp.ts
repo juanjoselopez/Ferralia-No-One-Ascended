@@ -38,7 +38,7 @@ export class Lamp {
   }
 
   get on(): boolean {
-    return carried.on && state.can('lamp');
+    return carried.on && state.can('lamp') && !state.ecoSleeps;
   }
 
   /** Da luz en este momento. */
@@ -68,7 +68,7 @@ export class Lamp {
   }
 
   toggle(): void {
-    if (!state.can('lamp')) return;
+    if (!state.can('lamp') || state.ecoSleeps) return;
     carried.on = !carried.on;
     audio.sfx(carried.on ? 'lampOn' : 'lampOff');
   }

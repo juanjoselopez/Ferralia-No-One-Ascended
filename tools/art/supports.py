@@ -8,9 +8,9 @@ T = 16
 PARTS = ("post", "head", "foot", "hang", "anchor", "clasp", "wallLeftHigh", "wallLeftLow", "wallRightHigh", "wallRightLow",
          "pillarLeft", "pillarRight", "capLeft", "capRight", "baseLeft", "baseRight", "tip")
 FAMILIES = {
-    "wood": "town glass trench office river harbor stumps timber manor stilt quarry felt shaft noon strand stand dry posts bilge tween store books deckhouse",
-    "stone": "drowned geode crown",
-    "maker": "maker calm abyssal",
+    "wood": "town glass trench office river harbor stumps timber manor stilt quarry felt shaft noon strand stand dry posts bilge tween store books deckhouse school",
+    "stone": "drowned geode crown avenue shelter",
+    "maker": "maker calm abyssal ascent archive",
     "root": "woods marsh",
 }
 INK = (18, 12, 28)
