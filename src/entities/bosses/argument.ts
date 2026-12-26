@@ -14,7 +14,7 @@ import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 import { CELLS, GlassFloor } from './glassFloor';
 
-const HP = [150, 160, 3] as const;
+const HP = [126, 136, 3] as const;
 const FLOOR = 19;
 /** Altura del cuerpo: arriba, contando; abajo, recargando. */
 const RAIL = { high: 126, low: 214, ease: 2.6 } as const;

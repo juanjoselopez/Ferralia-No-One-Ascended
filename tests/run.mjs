@@ -209,7 +209,7 @@ filming = false;
 await keepPops();
 if (!failure) await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
-const missing = ORDER.slice(from ? ORDER.indexOf(from) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
+const missing = ORDER.slice(from ? (SUNKEN_ORDER.includes(from) ? ORDER.lastIndexOf(from) : ORDER.indexOf(from)) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();
 if (guided) console.log(`Brújula: ${advised} aciertos, ${astray.length} diferencias`);
 if (failure) console.error(failure);
