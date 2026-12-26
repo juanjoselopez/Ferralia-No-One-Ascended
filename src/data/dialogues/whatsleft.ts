@@ -8,8 +8,10 @@ export const WHATS_LEFT: Record<string, Step[]> = {
     ...say('lia', 'C10-01.3'),
     ...say('miri', 'C10-01.4'),
     ...say('eco', 'C10-01.5'),
-    ...say('rook', 'C10-01.6'),
-    ...say('barnaby', 'C10-01.7'),
+  ],
+  'C10-01-nothing': [
+    ...say('rook', 'C10-01-nothing.1'),
+    ...say('barnaby', 'C10-01-nothing.2'),
   ],
   'C10-ready': [
     ...say('lia', 'C10-ready.1'),
@@ -96,8 +98,9 @@ export const WHATS_LEFT: Record<string, Step[]> = {
   'C10-07': [
     ...say('ines', 'C10-07.1'),
     ...say('rook', 'C10-07.2'),
-    ...say('ines', 'C10-07.3', 'C10-07.4'),
+    ...say('ines', 'C10-07.3'),
   ],
+  'C10-07-pull': [...say('ines', 'C10-07-pull.1')],
   'C10-07-door': [
     ...say('rook', 'C10-07-door.1'),
     ...say('ines', 'C10-07-door.2', 'C10-07-door.3', 'C10-07-door.4'),
@@ -119,10 +122,10 @@ export const WHATS_LEFT: Record<string, Step[]> = {
     ...say('agua', 'C10-tank-end.1'),
     ...say('rook', 'C10-tank-end.2'),
   ],
-  'C10-tank-name': [
-    ...say('rook', 'C10-tank-name.1'),
-    ...say('simon', 'C10-tank-name.2', 'C10-tank-name.3'),
-    ...say('rook', 'C10-tank-name.4'),
+  'C10-tank-name': [...say('rook', 'C10-tank-name.1')],
+  'C10-tank-bare': [
+    ...say('simon', 'C10-tank-bare.1', 'C10-tank-bare.2'),
+    ...say('rook', 'C10-tank-bare.3'),
   ],
   'C10-08': [
     ...say('ofelia', 'C10-08.1', 'C10-08.2', 'C10-08.3'),
@@ -142,10 +145,9 @@ export const WHATS_LEFT: Record<string, Step[]> = {
     ...say('rook', 'C10-08-plan.5'),
     ...say('girl', 'C10-08-plan.6'),
   ],
-  'C10-count': [
-    ...say('ofelia', 'C10-count.1'),
-    ...say('counter', 'C10-count.2', 'C10-count.3', 'C10-count.4'),
-  ],
+  'C10-count': [...say('ofelia', 'C10-count.1')],
+  'C10-count-walk': [...say('counter', 'C10-count-walk.1')],
+  'C10-count-tail': [...say('counter', 'C10-count-tail.1', 'C10-count-tail.2')],
   'C10-count-after': [
     ...say('ofelia', 'C10-count-after.1'),
     ...say('rook', 'C10-count-after.2'),
@@ -155,9 +157,12 @@ export const WHATS_LEFT: Record<string, Step[]> = {
   'C10-eco': [
     ...say('eco', 'C10-eco.1'),
     ...say('rook', 'C10-eco.2'),
-    ...say('eco', 'C10-eco.3', 'C10-eco.4', 'C10-eco.5'),
-    ...say('rook', 'C10-eco.6'),
-    ...say('eco', 'C10-eco.7'),
+    ...say('eco', 'C10-eco.3'),
+  ],
+  'C10-eco-bag': [
+    ...say('eco', 'C10-eco-bag.1', 'C10-eco-bag.2'),
+    ...say('rook', 'C10-eco-bag.3'),
+    ...say('eco', 'C10-eco-bag.4'),
   ],
   'C10-eco-after': [
     ...say('eco', 'C10-eco-after.1'),
@@ -185,10 +190,13 @@ export const WHATS_LEFT: Record<string, Step[]> = {
   ],
   'C10-grain-name': [
     ...say('rook', 'C10-grain-name.1'),
-    ...say('rosalba', 'C10-grain-name.2', 'C10-grain-name.3'),
-    ...say('rook', 'C10-grain-name.4'),
-    ...say('rosalba', 'C10-grain-name.5'),
-    ...say('rook', 'C10-grain-name.6'),
+    ...say('grano', 'C10-grain-name.2'),
+  ],
+  'C10-grain-bare': [
+    ...say('rosalba', 'C10-grain-bare.1'),
+    ...say('rook', 'C10-grain-bare.2'),
+    ...say('rosalba', 'C10-grain-bare.3'),
+    ...say('rook', 'C10-grain-bare.4'),
   ],
   'C10-night': [
     ...say('barnaby', 'C10-night.1'),
@@ -196,6 +204,6 @@ export const WHATS_LEFT: Record<string, Step[]> = {
     ...say('barnaby', 'C10-night.3'),
     ...say('miri', 'C10-night.4'),
     ...say('barnaby', 'C10-night.5'),
-    ...say('miri', 'C10-night.6', 'C10-night.7', 'C10-night.8'),
   ],
+  'C10-night-radio': [...say('miri', 'C10-night-radio.1', 'C10-night-radio.2', 'C10-night-radio.3')],
 };

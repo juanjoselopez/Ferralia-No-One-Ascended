@@ -102,8 +102,8 @@ function addScale(game: GameScene, { id, a, b, load = [0, 0], travel = 1.6, colu
       let total = load[side] ?? 0;
       for (const parcel of cargo) {
         if (Math.abs(parcel.x - x) > half || Math.abs(parcel.feet - plate.y) > 14) continue;
-        parcel.settle(plate.y);
-        total++;
+        // Con una punta afuera todavía no pesa: si bajara, se trabaría con el borde.
+        if (parcel.settle(plate.y, x, half)) total += parcel.ridden ? 2 : 1;
       }
       return total;
     });
@@ -114,7 +114,9 @@ function addScale(game: GameScene, { id, a, b, load = [0, 0], travel = 1.6, colu
     plates.forEach(({ plate, home }, side) => {
       const goal = home + tilt * (side ? -1 : 1) * travel * TILE;
       const gap = goal - plate.y;
-      plate.setVelocityY(Math.abs(gap) < 1.5 ? 0 : Math.sign(gap) * Math.min(SCALE.speed, Math.abs(gap) * 8));
+      // Al ras del piso tiene que quedar justo: un píxel de menos es un escalón.
+      if (Math.abs(gap) < 1.5) plate.setVelocityY(0).setY(goal);
+      else plate.setVelocityY(Math.sign(gap) * Math.max(14, Math.min(SCALE.speed, Math.abs(gap) * 8)));
     });
     needle.setAngle(needle.angle + (tilt * -32 - needle.angle) * Math.min(1, dt / 140));
     ropes.clear();

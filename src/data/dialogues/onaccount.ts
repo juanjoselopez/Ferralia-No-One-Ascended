@@ -109,8 +109,9 @@ export const ON_ACCOUNT: Record<string, Step[]> = {
   'C10-lockdoor': [...say('rook', 'C10-lockdoor.1')],
   'C10-back-1': [...say('neighbor', 'C10-back-1.1', 'C10-back-1.2')],
   'C10-back-2': [
-    ...say('fermin', 'C10-back-2.1'),
-    ...say('amparo', 'C10-back-2.2', 'C10-back-2.3'),
+    ...say('amparo', 'C10-back-2.1', 'C10-back-2.2'),
+    ...say('rook', 'C10-back-2.3'),
+    ...say('amparo', 'C10-back-2.4'),
   ],
   'C10-back-3': [...say('dunia', 'C10-back-3.1')],
   'C10-back-4': [...say('tilo', 'C10-back-4.1', 'C10-back-4.2')],

@@ -22,6 +22,7 @@ import { Player } from '../entities/player';
 import { STORIES } from '../story';
 import { buildFixtures } from '../story/fixtures';
 import { buildGifts } from '../story/gifts';
+import { buildReturns } from '../story/returns';
 import { buildGrid } from '../story/grid';
 import { buildMachinery } from '../story/machinery';
 import { buildAirworks } from '../story/airworks';
@@ -158,6 +159,8 @@ export class GameScene extends Phaser.Scene {
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
   /** Impide salir de la sala durante peleas y escenas. */
   locked = false;
+  /** Lo que ocurre no puede terminar con Rook: hay que aguantar, no ganar. */
+  spare = false;
   private zones: Zone[] = [];
   private heals: Phaser.GameObjects.Image[] = [];
   private watchers: { done: () => boolean; resolve: () => void }[] = [];
@@ -191,7 +194,7 @@ export class GameScene extends Phaser.Scene {
     this.heals = [];
     this.watchers = [];
     this.leaving = false;
-    this.locked = false;
+    this.locked = this.spare = false;
     this.look = 0;
     delete this.miri;
     delete this.eco;
@@ -280,6 +283,7 @@ export class GameScene extends Phaser.Scene {
     buildShipyard(this);
     buildLedger(this);
     buildGifts(this);
+    buildReturns(this);
     this.compass = new Compass(this);
     STORIES[def.id]?.(this);
   }
@@ -468,6 +472,11 @@ export class GameScene extends Phaser.Scene {
   }
 
   // ---------------------------------------------- herramientas de historia
+
+  /** Eco vuelve sin cambiar de sala. */
+  wakeEco(x: number, y: number): void {
+    this.eco ??= new Eco(this, x, y);
+  }
 
   /** Reproduce una conversación con Rook detenido. */
   async talk(id: string): Promise<void> {

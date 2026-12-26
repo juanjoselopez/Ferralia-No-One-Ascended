@@ -502,6 +502,87 @@ export const QUESTS: readonly QuestDef[] = [
     ],
     reward: { xp: { wrench: 65, gauntlet: 65 }, bond: 10 },
   },
+  // Capítulo 10
+  {
+    id: 'whatsleft', kind: 'main', trunk: true, name: 'quest.whatsleft', start: 'ch9.done',
+    steps: [
+      { done: 'C10-01', text: 'quest.whatsleft.0', room: 'lantern' },
+      { done: 'C10-taken', text: 'quest.whatsleft.1', room: 'po_last' },
+      { done: 'C10-07-door', text: 'quest.whatsleft.2', room: 'bi_cell' },
+      { done: 'C10-wash', text: 'quest.whatsleft.3', room: 'bi_sump' },
+      { done: 'C10-shelf-1', text: 'quest.whatsleft.4', room: 'bi_shelf' },
+      { done: 'C10-water-end', text: 'quest.whatsleft.5', room: 'bi_tank' },
+      { done: 'C10-count', text: 'quest.whatsleft.6', room: 'en_hall' },
+      { done: 'C10-eco', text: 'quest.whatsleft.7', room: 'st_shelf' },
+      { done: 'C10-grain-end', text: 'quest.whatsleft.8', room: 'st_grano' },
+    ],
+    reward: { xp: { wrench: 60, gauntlet: 60 } },
+  },
+  {
+    id: 'settled', kind: 'main', trunk: true, name: 'quest.settled', start: 'C10-grain-end',
+    steps: [
+      { done: 'C10-letters-end', text: 'quest.settled.1', room: 'bk_tinta' },
+      { done: 'C10-air-end', text: 'quest.settled.2', room: 'bk_aire' },
+      { done: 'C10-aboard', text: 'quest.settled.3', room: 'dk_boats' },
+      { done: 'auditor.dead', text: 'quest.settled.4', room: 'dk_bow' },
+      { done: 'C10-settled', text: 'quest.settled.5', room: 'dk_bow' },
+    ],
+    reward: { xp: { wrench: 80, gauntlet: 80 }, bond: 10 },
+  },
+  {
+    id: 'masks', kind: 'side', name: 'quest.masks', start: 'count.token.1',
+    steps: [
+      { done: 'C10-tank-name', text: 'quest.masks.1', room: 'bi_tank' },
+      { done: 'C10-grain-name', text: 'quest.masks.2', room: 'st_grano' },
+      { done: 'C10-air-name', text: 'quest.masks.3', room: 'bk_aire' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 50 } },
+  },
+  {
+    id: 'aboard', kind: 'side', name: 'quest.aboard', start: 'C10-girl-1',
+    steps: [
+      { done: 'count.wonder.3', text: 'quest.aboard.1', room: 'st_silo' },
+      { done: 'C10-girl-5', text: 'quest.aboard.2', room: 'en_hall' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 } },
+  },
+  {
+    id: 'picks', kind: 'side', name: 'quest.picks', start: 'C10-nemesio-1',
+    steps: [
+      { done: 'count.pick.3', text: 'quest.picks.1', room: 'st_beds' },
+      { done: 'C10-nemesio-3', text: 'quest.picks.2', room: 'en_galley' },
+    ],
+    reward: { xp: { wrench: 50, gauntlet: 20 } },
+  },
+  {
+    id: 'hat', kind: 'side', name: 'quest.hat', start: 'C10-baltasar-1',
+    steps: [
+      { done: 'item.oldhat', text: 'quest.hat.1', room: 'bk_vault' },
+      { done: 'C10-baltasar-3', text: 'quest.hat.2', room: 'en_galley' },
+    ],
+    reward: { xp: { wrench: 20, gauntlet: 45 } },
+  },
+  {
+    id: 'latemail', kind: 'side', name: 'quest.latemail', start: 'count.late.1',
+    steps: [
+      { done: 'count.late.6', text: 'quest.latemail.1', room: 'bi_sump' },
+      { done: 'C10-pip-mail', text: 'quest.latemail.2', room: 'lantern' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 }, bond: 4 },
+  },
+  {
+    id: 'owners', kind: 'side', name: 'quest.owners', start: 'count.back.1',
+    steps: [
+      { done: 'count.back.6', text: 'quest.owners.0', room: 'st_gate' },
+      { done: 'C10-back-1', text: 'quest.owners.1', room: 'plaza' },
+      { done: 'C10-back-2', text: 'quest.owners.2', room: 's_stairs' },
+      { done: 'C10-back-3', text: 'quest.owners.3', room: 'g_inn' },
+      { done: 'C10-back-4', text: 'quest.owners.4', room: 'n_square' },
+      { done: 'C10-back-5', text: 'quest.owners.5', room: 'e_pier' },
+      { done: 'C10-back-6', text: 'quest.owners.6', room: 's_square' },
+    ],
+    reward: { xp: { wrench: 60, gauntlet: 60 }, bond: 6 },
+  },
   {
     id: 'cannons', kind: 'side', name: 'quest.cannons', start: 'C9-cannon-1',
     steps: [

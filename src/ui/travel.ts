@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { COLOR, VIEW_H, VIEW_W } from '../config/display';
 import { state } from '../core/state';
+import { withinReach } from '../core/world';
 import type { RoomDef } from '../core/types';
 import { BIOMES, type BiomeDef } from '../data/biomes';
 import { t } from '../i18n';
@@ -19,7 +20,7 @@ interface Region {
 /** Faros conocidos, por región. */
 export function reachable(current: string): Region[] {
   return BIOMES
-    .map((biome) => ({ biome, rooms: biome.rooms.filter((room) => room.beacon && room.id !== current && state.data.visited.includes(room.id)) }))
+    .map((biome) => ({ biome, rooms: biome.rooms.filter((room) => room.beacon && room.id !== current && state.data.visited.includes(room.id) && withinReach(room.id)) }))
     .filter(({ rooms }) => rooms.length > 0);
 }
 

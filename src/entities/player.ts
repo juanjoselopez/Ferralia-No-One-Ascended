@@ -589,7 +589,7 @@ export class Player extends Actor {
     // En modo asistido, uno de cada dos golpes no quita vida.
     if (settings.assist) this.assistShield = !this.assistShield;
     const { extra, fling } = this.game.ailments.impact(element);
-    if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(0, state.data.hp - damage - (damage ? extra : 0)));
+    if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(this.game.spare ? 1 : 0, state.data.hp - damage - (damage ? extra : 0)));
     playlog.hit(this.game.room.def.id);
     this.hook.cut();
     this.cable.drop();

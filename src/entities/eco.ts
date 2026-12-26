@@ -41,6 +41,8 @@ export class Eco extends Phaser.GameObjects.Sprite {
   private cooldown = 0;
   private clock = 0;
   private tension = 0;
+  /** Una escena lo mueve: no sigue a Rook. */
+  led = false;
   private hp = state.data.hp;
   private foes = 0;
   private dimmed = false;
@@ -53,6 +55,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
   }
 
   tick(dt: number): void {
+    if (this.led) return;
     this.cooldown -= dt;
     this.clock += dt;
     const { player } = this.game;

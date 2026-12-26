@@ -67,7 +67,7 @@ const GROUP_TINT: Record<ToolGroup, number> = { move: COLOR.teal, fight: COLOR.g
 
 /** Todo lo aprendido, por uso: moverse, pelear y lo que hace Eco. Al final, los estados conocidos. */
 export function toolEntries(): Entry[] {
-  const tools = TOOLS.filter(({ ability }) => state.can(ability)).map(({ ability, group, frame, keys }): Entry => {
+  const tools = TOOLS.filter(({ ability }) => state.knows(ability) && !state.isSeized(ability)).map(({ ability, group, frame, keys }): Entry => {
     const { name, text } = ABILITY_TEXT[ability];
     const chip = CHIPS.find((item) => item === ability);
     const key = keys?.[input.device];

@@ -268,6 +268,21 @@ def kelp(color):
     return c.px
 
 
+def drapes(color, fold):
+    """Cortinas recogidas, muy cerca de la cámara: el camarote de alguien que no quiere que miren."""
+    c = Canvas(BW, BH)
+    c.flat([box(0, 0, BW, 16)], color)
+    for k in range(16):
+        c.flat([ell(k * 40 + 20, 16, 20, 9)], color)
+        c.flat([cap(k * 40 + 20, 4, k * 40 + 20, 21, .8)], fold)
+    for x in (30, 610):
+        c.flat([poly((x - 34, 0), (x + 34, 0), (x + 16, 150), (x + 5, 210), (x + 20, BH), (x - 24, BH), (x - 7, 210), (x - 18, 150))], color)
+        for d in (-14, 0, 14):
+            c.flat([cap(x + d, 12, x + d * .3, 206, .9), cap(x + d * .3, 214, x + d, BH, .9)], fold)
+        c.flat([box(x - 9, 205, x + 8, 213)], fold)
+    return c.px
+
+
 def ledger_backdrops() -> dict:
     night = sky(["#0E1230", "#141838", "#1C2046", "#262A54", "#343660", "#464468"])
     rng = np.random.default_rng(1000)
@@ -284,7 +299,7 @@ def ledger_backdrops() -> dict:
         "silo/sky": sky(["#4A4038", "#54483C", "#5E5040", "#685844", "#726048", "#7C684C"]), "silo/far": haze(granary("#6A5C4C", "#544638", "#D8AC58", "#F8DC90", "#3A3028"), "#B08A4C", 300), "silo/near": trolley("#1E1610"),
         "books/sky": sky(["#1E2A2A", "#222E2E", "#263432", "#2A3A36", "#2E403A", "#32463E"]), "books/far": haze(offices("#2E3E3A", "#1E2826", "#4E8A6A", "#D8E0A0", "#D8CCAC", "#141A1A"), "#243230", 296), "books/near": papers("#0C1210", "#3A443E"),
         "storm/sky": gale, "storm/far": haze(rigging("#1A2030", "#4A5266", "#7A3A40", "#F0C070"), "#36465A", 292), "storm/near": swell(None, 372),
-        "cabin10/sky": sky(["#2A1E2A", "#30222E", "#362632", "#3C2A36", "#422E3A", "#48323E"]), "cabin10/far": quarters("#4A2E3A", "#3A222E", "#24161E", "#5A7488", ("#8A4A4A", "#4A5E6E", "#8A7A4A", "#5E4A66")),
+        "cabin10/sky": sky(["#2A1E2A", "#30222E", "#362632", "#3C2A36", "#422E3A", "#48323E"]), "cabin10/far": quarters("#4A2E3A", "#3A222E", "#24161E", "#5A7488", ("#8A4A4A", "#4A5E6E", "#8A7A4A", "#5E4A66")), "cabin10/near": drapes("#160C14", "#2C1824"),
         "deepsea/sky": deep, "deepsea/far": haze(abyssal("#0C2434", "#081C2A", "#2E6A78"), "#04101A", 250), "deepsea/near": kelp("#02080E"),
     }
 

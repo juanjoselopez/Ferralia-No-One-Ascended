@@ -590,9 +590,9 @@ def ledger_sets() -> dict:
     sit = [Pose(**seat, arm=.8, elbow=.5, bob=b) for b in (0, .4)]
     lunge = dict(bob=2, lean=1.5, legs=((1.1, .6), (-1.2, .3)), back_arm=-1.4, flare=4)
     return {
-        "ofelia": {"idle": idle(), "sit": sit, "call": [Pose(arm=2.5, elbow=.4, back_arm=.6, bob=b) for b in (0, -.5)]},
+        "lia": {"run": run()}, "barnaby": {"sit": sit}, "worker": {"run": run(), "sit": sit}, "neighbor": {"run": run(), "sit": sit}, "traveler": {"run": run(), "sit": sit}, "ofelia": {"idle": idle(), "run": run(), "sit": sit, "call": [Pose(arm=2.5, elbow=.4, back_arm=.6, bob=b) for b in (0, -.5)]},
         "nemesio": {"idle": idle(), "run": run(), "work": [Pose(crouch=3, lean=.7, arm=1.2 + d, elbow=.8, back_arm=1.1 - d) for d in (0, .3)], "cuffed": [Pose(arm=.7, elbow=1.1, back_arm=.7, bob=b) for b in (0, .3)]},
-        "baltasar": {"idle": idle(), "sit": sit}, "girl": {"idle": idle(), "run": run(), "sit": sit, "point": [Pose(arm=2.3, elbow=.1, back_arm=-.3, bob=b) for b in (0, -.6)]},
+        "baltasar": {"idle": idle(), "run": run(), "sit": sit}, "girl": {"idle": idle(), "run": run(), "sit": sit, "point": [Pose(arm=2.3, elbow=.1, back_arm=-.3, bob=b) for b in (0, -.6)]},
         "masked": {"idle": [Pose(arm=.15, bob=b) for b in (0, .2, .4, .2)], "run": run(), "chalk": [Pose(arm=1.4 + d, elbow=.6, back_arm=.3) for d in (0, .2)], "lever": [Pose(arm=1.9, elbow=.2, back_arm=.2, bob=b) for b in (0, .2)]},
         "auditor": {"point": [Pose(lean=.5, legs=((.5, .3), (-.5, .2)), arm=1.57, elbow=0, back_arm=.2)], "trace": [Pose(crouch=4, lean=1.1, arm=.6, elbow=.1, back_arm=-.6), Pose(crouch=5, lean=1.2, arm=1, elbow=0, back_arm=-.7)],
                     "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, glow=True)], "dash": [Pose(**lunge, arm=1.55, elbow=0)], "raise": [Pose(lean=-.5, legs=((.5, .3), (-.5, .2)), arm=3, elbow=.2, back_arm=2.8, flare=1)],
@@ -674,7 +674,7 @@ def people_frames() -> dict:
     sets |= noon_sets()
     sets |= hull_sets()
     for name, moves in ledger_sets().items():
-        sets[name] = {**sets.get(name, {}), **moves}
+        sets[name] = {"idle": idle(), **sets.get(name, {}), **moves}
     sets["ines"]["sit"] = patients["gowned"]["sit"]
     sets["tallyman"]["sit"] = patients["gowned"]["sit"]
     sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}

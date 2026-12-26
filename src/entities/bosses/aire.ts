@@ -10,7 +10,7 @@ import { bead } from '../../systems/beads';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 158;
+const HP = 176;
 const HOVER = { ms: 1250, speed: 120, row: 7.4 } as const;
 const DIVE = { warnMs: 640, speed: 430, upMs: 520 } as const;
 const STORM = { warnMs: 520, waves: 3, everyMs: 720, speed: 205, rows: [18.2, 16.4, 14.4, 12.2, 10] } as const;

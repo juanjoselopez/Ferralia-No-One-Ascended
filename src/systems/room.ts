@@ -20,6 +20,8 @@ const LIQUID_DROP_PX = 5;
 const FOUL_LOOK = {
   sewer: { body: 0x4a7a34, alpha: 0.78, foam: 0xa8d05a, under: 0x6ea040 },
   marsh: { body: 0xd87aa8, alpha: 0.62, foam: 0xffe0f0, under: 0xf0a8c8 },
+  /** Los Libros: tinteros del tamaño de un estanque. */
+  books: { body: 0x141a3a, alpha: 0.92, foam: 0x5a6ab8, under: 0x2a3468 },
 } as const;
 
 export interface Lantern {
@@ -157,7 +159,8 @@ export class Room {
 
   /** Agua contaminada: un cuerpo translúcido con una superficie que ondula. */
   private drawLiquids(): void {
-    const look = this.def.theme === 'marsh' ? FOUL_LOOK.marsh : FOUL_LOOK.sewer;
+    const { theme } = this.def;
+    const look = theme === 'marsh' || theme === 'books' ? FOUL_LOOK[theme] : FOUL_LOOK.sewer;
     for (const [x, y, w, h] of foulWater(this.def)) {
       for (let col = x; col < x + w; col++) for (let row = y; row < y + h; row++) this.liquid.add(`${col},${row}`);
       const g = this.scene.add.graphics().setDepth(DEPTH.front - 1);

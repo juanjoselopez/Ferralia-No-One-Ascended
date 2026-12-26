@@ -4,6 +4,9 @@ import type { PropDef, RoomDef } from '../../core/types';
 const BILGE = { theme: 'bilge', backdrop: 'bilge', music: 'bilge' } as const;
 const TWEEN = { theme: 'tween', backdrop: 'tween', music: 'tween' } as const;
 
+/** Entre los botes y el fin del capítulo, el Entrepuente está vacío. */
+const ABOARD = [['C10-aboard', 'ch10.done']] as const;
+
 const row = (frame: string, y: number, ...columns: number[]): PropDef[] => columns.map((x) => ({ frame: `prop/${frame}`, x, y }));
 
 export const BILGE_ROOMS: RoomDef[] = [
@@ -28,7 +31,7 @@ export const BILGE_ROOMS: RoomDef[] = [
     platforms: [[92, 14, 6]],
     props: [...row('irondoor/1', 20, 9, 56), ...row('bucket', 20, 28), ...row('cot', 20, 62), ...row('barrel', 14, 42), ...row('chalkmark', 17, 30)],
     enemies: [['marker', 58, 20], ['marker', 90, 20]],
-    pickups: [{ kind: 'core', id: 'core.row', x: 95, y: 14 }, { kind: 'item', id: 'item.pail', x: 100, y: 20, talk: 'C10-pail' }],
+    pickups: [{ kind: 'core', id: 'core.row', x: 95, y: 14 }, { kind: 'item', id: 'token.pail', x: 100, y: 20, talk: 'C10-pail' }],
     hints: [{ x: 31, range: 6, text: 'hint.parcel', until: 'water.dead' }],
     exits: [{ rect: [0, 16, 1, 4], to: 'bi_cell', spawn: 'right' }, { rect: [103, 16, 1, 4], to: 'bi_sump', spawn: 'left' }],
     spawns: { left: [3, 20], right: [100.5, 20] },
@@ -38,7 +41,7 @@ export const BILGE_ROOMS: RoomDef[] = [
     ...BILGE, id: 'bi_sump', name: 'room.bi_sump', width: 100, height: 34, map: [6, 6, 3, 1],
     solids: [[0, 18, 18, 16], [84, 12, 16, 22], [18, 31, 66, 3], [0, 0, 1, 14], [99, 0, 1, 8], [0, 0, 100, 2]],
     platforms: [[46, 19, 8], [47, 6, 6], [66, 8, 5]],
-    water: [{ x: 18, w: 66, level: 22, other: 13, wheels: [[50, 10]] }],
+    water: [{ x: 18, w: 66, level: 22, other: 13, wheels: [[50, 10]], foulUntil: 'C10-water-end' }],
     props: [...row('barrel', 18, 6), ...row('chalkmark', 15, 12), ...row('crate', 12, 90)],
     enemies: [['lamprey', 32, 28], ['lamprey', 70, 28]],
     pickups: [{ kind: 'gear', id: 'gear.sump', x: 50, y: 6 }, { kind: 'item', id: 'late.2', x: 68, y: 8, talk: 'C10-late' }],
@@ -100,8 +103,8 @@ export const TWEEN_ROOMS: RoomDef[] = [
     beacon: { x: 24, y: 23, spawn: 'beacon' },
     pickups: [{ kind: 'core', id: 'core.tween', x: 86, y: 13 }],
     npcs: [
-      { id: 'ofelia', x: 50, y: 23, talk: 'C10-ofelia-1', again: 'C10-ofelia-2', requires: 'C10-08', until: 'C10-aboard', faceLeft: true, after: [{ when: ['grain.dead'], talk: 'C10-ofelia-3', once: true }, { when: ['air.dead'], talk: 'C10-ofelia-4' }] },
-      { id: 'girl', x: 57, y: 23, talk: 'C10-girl-1', again: 'C10-girl-2', requires: 'C10-08', until: 'C10-aboard', after: [
+      { id: 'ofelia', x: 50, y: 23, talk: 'C10-ofelia-1', again: 'C10-ofelia-2', requires: 'C10-08', away: ABOARD, faceLeft: true, after: [{ when: ['grain.dead'], talk: 'C10-ofelia-3', once: true }, { when: ['air.dead'], talk: 'C10-ofelia-4' }] },
+      { id: 'girl', x: 57, y: 23, talk: 'C10-girl-1', again: 'C10-girl-2', requires: 'C10-08', away: ABOARD, after: [
         { when: ['count.wonder.1'], talk: 'C10-girl-3', once: true }, { when: ['count.wonder.2'], talk: 'C10-girl-4', once: true }, { when: ['C10-girl-1', 'count.wonder.3'], talk: 'C10-girl-5', once: true }, { when: ['C10-girl-5'], talk: 'C10-girl-6' },
       ] },
     ],
@@ -109,7 +112,7 @@ export const TWEEN_ROOMS: RoomDef[] = [
       { rect: [0, 19, 1, 4], to: 'en_door', spawn: 'right' }, { rect: [103, 19, 1, 4], to: 'st_gate', spawn: 'left', requires: 'C10-count' },
       { rect: [77, 20, 2, 3], to: 'en_galley', spawn: 'left', door: true, by: 'down', requires: 'C10-08' }, { rect: [40, 10, 2, 3], to: 'dk_hatch', spawn: 'hold', door: true, by: 'up', requires: 'hold.open' },
     ],
-    spawns: { left: [3, 23], beacon: [24, 23], galley: [78, 23], top: [41, 13], right: [100.5, 23] },
+    spawns: { left: [3, 23], beacon: [24, 23], after: [70, 23], galley: [78, 23], top: [41, 13], right: [100.5, 23] },
   },
   {
     // La cocina, que también es taller. Aquí todo sirve para dos cosas.
@@ -118,8 +121,8 @@ export const TWEEN_ROOMS: RoomDef[] = [
     platforms: [[33, 16, 5]],
     props: [...row('cookpot', 19, 18), ...row('workbench', 19, 36), ...row('lantern10', 9, 12, 28, 44), ...row('sacks', 19, 24), ...row('barrel', 13, 48), ...row('door', 19, 4)],
     npcs: [
-      { id: 'baltasar', x: 14, y: 19, talk: 'C10-baltasar-1', again: 'C10-baltasar-2', until: 'C10-aboard', after: [{ when: ['C10-baltasar-1', 'item.oldhat'], talk: 'C10-baltasar-3', once: true }, { when: ['C10-baltasar-3'], talk: 'C10-baltasar-4' }] },
-      { id: 'nemesio', x: 39, y: 19, talk: 'C10-nemesio-1', again: 'C10-nemesio-2', until: 'C10-aboard', faceLeft: true, after: [{ when: ['C10-nemesio-1', 'count.pick.3'], talk: 'C10-nemesio-3', once: true }, { when: ['C10-nemesio-3'], talk: 'C10-nemesio-4' }] },
+      { id: 'baltasar', x: 14, y: 19, talk: 'C10-baltasar-1', again: 'C10-baltasar-2', away: ABOARD, after: [{ when: ['C10-baltasar-1', 'item.oldhat'], talk: 'C10-baltasar-3', once: true }, { when: ['C10-baltasar-3'], talk: 'C10-baltasar-4' }] },
+      { id: 'nemesio', x: 39, y: 19, talk: 'C10-nemesio-1', again: 'C10-nemesio-2', away: ABOARD, faceLeft: true, after: [{ when: ['C10-nemesio-1', 'count.pick.3'], talk: 'C10-nemesio-3', once: true }, { when: ['C10-nemesio-3'], talk: 'C10-nemesio-4' }] },
     ],
     // Lo que cerró Nemesio lo abre Nemesio.
     pickups: [{ kind: 'gear', id: 'gear.lockbox', x: 45, y: 13, needs: 'C10-nemesio-3' }],

@@ -209,6 +209,8 @@ export interface WaterDef {
   flow?: number;
   /** Solo hay agua después de este suceso. */
   needs?: string;
+  /** Agua de sentina: es negra hasta que ocurre este suceso. */
+  foulUntil?: string;
   /** Tapón del fondo que abre una mina: el agua baja a `other` para siempre. */
   plug?: { id: string; x: number };
 }

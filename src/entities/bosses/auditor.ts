@@ -11,7 +11,7 @@ import { bead } from '../../systems/beads';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 268;
+const HP = 380;
 const WALK = { speed: 50, ms: 940, nearPx: 70 } as const;
 const LINES = { warnMs: 300, everyMs: 150, waitMs: 560, stepMs: 210, reach: 74, w: 26, tall: 92 } as const;
 const TOUCH = { warnMs: 520, ms: 360, reachPx: 92 } as const;

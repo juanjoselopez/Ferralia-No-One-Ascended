@@ -89,7 +89,7 @@ function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>): voi
 }
 
 /** Series que se cierran solas con la última pieza, sin volver a hablar con nadie. */
-const SERIES = [{ prefix: 'bottle.', fact: 'count.bottle.6', talk: 'C9-bottles-end' }] as const;
+const SERIES = [{ prefix: 'bottle.', fact: 'count.bottle.6', talk: 'C9-bottles-end' }, { prefix: 'late.', fact: 'count.late.6', talk: 'C10-late-all' }] as const;
 
 function addPickup(game: GameScene, def: PickupDef): void {
   const x = def.x * TILE;

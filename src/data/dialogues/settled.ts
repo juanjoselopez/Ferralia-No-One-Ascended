@@ -62,8 +62,9 @@ export const SETTLED: Record<string, Step[]> = {
   ],
   'C10-air-name': [
     ...say('rook', 'C10-air-name.1'),
-    ...say('julian', 'C10-air-name.2', 'C10-air-name.3', 'C10-air-name.4'),
+    ...say('aire', 'C10-air-name.2', 'C10-air-name.3'),
   ],
+  'C10-air-bare': [...say('julian', 'C10-air-bare.1')],
   'C10-deck': [
     ...say('eco', 'C10-deck.1'),
     ...say('rook', 'C10-deck.2'),
@@ -85,10 +86,10 @@ export const SETTLED: Record<string, Step[]> = {
   ],
   'C10-audit-two': [...say('auditor', 'C10-audit-two.1', 'C10-audit-two.2')],
   'C10-audit-three': [...say('auditor', 'C10-audit-three.1')],
-  'C10-audit-end': [
-    ...say('rook', 'C10-audit-end.1'),
-    ...say('auditor', 'C10-audit-end.2', 'C10-audit-end.3'),
-    ...say('rook', 'C10-audit-end.4'),
+  'C10-audit-end': [...say('rook', 'C10-audit-end.1')],
+  'C10-audit-pages': [
+    ...say('auditor', 'C10-audit-pages.1', 'C10-audit-pages.2'),
+    ...say('rook', 'C10-audit-pages.3'),
   ],
   'C10-lever': [
     ...say('masked', 'C10-lever.1', 'C10-lever.2', 'C10-lever.3'),
@@ -102,8 +103,8 @@ export const SETTLED: Record<string, Step[]> = {
   'C10-settled': [
     ...say('masked', 'C10-settled.1'),
     ...say('rook', 'C10-settled.2'),
-    ...say('masked', 'C10-settled.3'),
   ],
+  'C10-settled-mark': [...say('masked', 'C10-settled-mark.1')],
   'C10-jump': [...say('eco', 'C10-jump.1', 'C10-jump.2')],
   'C10-22': [...say('voice', 'C10-22.1', 'C10-22.2', 'C10-22.3')],
   'C10-lock': [...say('rook', 'C10-lock.1', 'C10-lock.2')],
@@ -111,6 +112,7 @@ export const SETTLED: Record<string, Step[]> = {
     ...say('ines', 'C10-hall.1', 'C10-hall.2'),
     ...say('counter', 'C10-hall.3'),
   ],
+  'C10-hall-key': [...say('ines', 'C10-hall-key.1', 'C10-hall-key.2')],
   'C10-pin': [
     ...say('tallyman', 'C10-pin.1'),
     ...say('varro', 'C10-pin.2'),

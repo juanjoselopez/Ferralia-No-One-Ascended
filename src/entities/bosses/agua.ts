@@ -9,10 +9,10 @@ import { bead } from '../../systems/beads';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
-const HP = 150;
+const HP = 214;
 const SWIM = { speed: 92, ms: 1500, depthPx: 16 } as const;
 const LUNGE = { warnMs: 620, up: 452, bitePx: 34 } as const;
-const BEACH = { ms: 2100, factor: 1.6 } as const;
+const BEACH = { ms: 2100, factor: 1.3 } as const;
 const SPOUT = { warnMs: 460, count: 5, up: 330, spread: 62 } as const;
 const RUN = { warnMs: 560, speed: 262, ms: 1500, stunMs: 1500 } as const;
 const SNAP = { warnMs: 340, ms: 320, reachPx: 82 } as const;
@@ -73,7 +73,7 @@ export class Agua extends Boss {
     this.body.setAllowGravity(false).setVelocity(0, 0);
     this.perform(() => {
       const { player } = this.game;
-      const [from, to] = [this.shores[0] * TILE + 40, this.shores[1] * TILE - 40];
+      const [from, to] = [this.shores[0] * TILE + 76, this.shores[1] * TILE - 76];
       const goal = Math.max(from, Math.min(to, player.x));
       const gap = goal - this.x;
       this.face(gap);

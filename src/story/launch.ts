@@ -79,7 +79,7 @@ export function furtherOn(game: GameScene): void {
 // ------------------------------------------------------------- la fiesta
 
 /** Las guirnaldas que sobraron de la Grada. */
-function garlands(game: GameScene): void {
+export function garlands(game: GameScene): void {
   const g = game.add.graphics().setDepth(DEPTH.prop + 1);
   const colors = [0xe8a03a, 0x3e8a9e, 0xc4523a, 0xf0e8d4];
   for (let k = 0; k < 6; k++) {

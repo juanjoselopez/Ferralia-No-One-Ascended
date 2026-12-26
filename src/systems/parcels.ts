@@ -27,6 +27,8 @@ export class Parcel implements Catch {
   private left = 0;
   private direction = 0;
   private readonly riding: Riding;
+  /** Rook está parado encima: en una balanza, pesan los dos. */
+  ridden = false;
   /** Plato de balanza que lo lleva. */
   carried = false;
 
@@ -72,11 +74,19 @@ export class Parcel implements Catch {
     this.body.body.reset(x, feet - PARCEL.size / 2);
   }
 
-  /** Un plato lo sostiene: su altura la manda la balanza. */
-  settle(top: number): void {
+  /** Un plato lo sostiene: su altura la manda la balanza. Si quedó con una punta afuera, se acomoda, y mientras tanto devuelve false. */
+  settle(top: number, middle: number, half: number): boolean {
+    const spare = half - PARCEL.size / 2 - 1;
+    const off = this.x - middle;
+    if (Math.abs(off) > spare + 0.5) {
+      // Todavía lo sostiene el piso: se corre a la altura del piso, no a la del plato.
+      this.body.setX(this.x - Math.sign(off) * Math.min(1.6, Math.abs(off) - spare));
+      return false;
+    }
     this.carried = true;
     this.body.body.setAllowGravity(false).setVelocityY(0);
     this.body.setY(top - PARCEL.size / 2);
+    return true;
   }
 
   tick(dt: number): void {
@@ -93,7 +103,7 @@ export class Parcel implements Catch {
       body.body.setAllowGravity(false);
       body.setVelocityY(Phaser.Math.Clamp((goal - this.y) * 5, -90, 110));
     }
-    this.riding.tick();
+    this.ridden = this.riding.tick();
     this.carried = false;
   }
 }

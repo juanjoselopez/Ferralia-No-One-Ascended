@@ -105,6 +105,8 @@ export class Wrench {
   }
 
   tick(): void {
+    // Le quitaron la Llave y todavía no tiene la cadena: no hay con qué pegar.
+    if (this.chained && !state.knows('shackle')) return;
     if (input.pressed('attack')) {
       if (this.busy) this.buffered = true;
       else this.begin(this.choose());
