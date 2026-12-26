@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1 a 6 ya están en el juego; lo que sigue se afinará al construir cada zona.
+Primera versión completa: el prólogo y los capítulos 1 a 8 ya están en el juego; lo que sigue se afinará al construir cada zona. El plan del 9 está en [CAPITULO_9.md](CAPITULO_9.md).
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 7 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 9 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
 
 ### La escalera de la duda
 
@@ -29,6 +29,7 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 | Programa Retoño (C4-memory-1) | «Uno por cada persona que no contestó» | Falta el principio del registro: no se sabe qué se preguntó |
 | El medidor de la roca (C5-memory-1) | Alcanzaba para doscientos años. «Corrección: para once» | Se apuraron para irse antes |
 | Oído Nueve (C6-memory) | Dos lados que cavaban uno hacia el otro, y la orden de informar la posición | «Si se iban para arriba, ¿por qué cavaban para abajo?» Nadie contesta |
+| Los cuarenta distritos (C8-memory) | Cortes por turnos, hasta que no quedó a quién turnar | «No dice que se fueran. Dice que no contestan» |
 | Capítulos 2 a 10 | El vidrio del Yermo, los cañones del Astillero | Fueron otros |
 | SIBYL (C11-05) | Nadie ascendió | — |
 
@@ -51,7 +52,10 @@ Nadie ascendió, pero nadie en la historia puede saberlo hasta el capítulo 11, 
 - [Capítulo 3. Bombas Anegadas](#capítulo-3-bombas-anegadas)
 - [Capítulo 4. Aserradero Caída Verde](#capítulo-4-aserradero-caída-verde)
 - [Capítulo 5. Refinería Pozo Negro](#capítulo-5-refinería-pozo-negro)
-- [Capítulos 6 a 9. Cuatro fuegos](#capítulos-6-a-9-cuatro-fuegos)
+- [Capítulo 6. Cantera Veta Hueca](#capítulo-6-cantera-veta-hueca)
+- [Capítulo 7. Química Verdín](#capítulo-7-química-verdín)
+- [Capítulo 8. Central Jaula de Tormentas](#capítulo-8-central-jaula-de-tormentas)
+- [Capítulo 9. Astillero Coraza](#capítulo-9-astillero-coraza)
 - [Capítulo 10. La cuenta](#capítulo-10-la-cuenta)
 - [Capítulo 11. Nadie ascendió](#capítulo-11-nadie-ascendió)
 - [Capítulo 12. Cumbres Aurelia](#capítulo-12-cumbres-aurelia)
@@ -103,6 +107,16 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 | Basalto | Rinoceronte | Supervisora general de Veta Hueca. Lleva dos años sin oír y no se lo dijo a nadie |
 | Vera, Timo y Rocco | Zorra voladora, lémur y wombat | Viven en Susurro, el pueblo que no hace ruido: la guardiana de una campana sin badajo, un niño que traduce y agrega cosas, y un minero que le pide perdón al piso |
 | El Metal que Despertó | Zapadora Hacedora | Cava hacia cualquier sonido. Nadie le dijo que parara |
+| Remedios, Nico y el Voluntario 88 | Alpaca, ornitorrinco y perezoso | Viven en Promedio: la enfermera que anota nombres en las mangas, un niño que no entra en ninguna tabla y quien contesta la pregunta de ayer |
+| Dr. Fango | Sapo | Supervisor de Verdín. Se quitó la culpa con su propio jarabe |
+| Lucanne | Serpiente | Química jefa de Verdín. Mandó informes que nadie contestó |
+| Muestra Nueve | Gel | Copia lo que toca. Eligió su nombre |
+| Nela | Fenec | Hermana mayor de Pip. Durmió años de a dos horas para que un hospital no se apagara |
+| Casimiro, Dominga, Abel y la Dra. Salas | Koala, iguana, murciélago y cebra | Viven en Mediodía: el que no duerme, la que toma sol, el que usa tres pares de lentes y quien atiende cuarenta y una camas |
+| Disyuntor 40 | Máquina Hacedora | Corta la luz por turnos a distritos que ya no existen, y da las gracias por la paciencia |
+| Volta | Colibrí | Supervisora de las Bobinas. Once años sin parar |
+| El Trueno | Ave de tormenta | De ahí salía la luz de medio mundo. Lo tenían encadenado |
+| Ferro Kade | Pavo real | Dueño de la Central. Le teme a la oscuridad |
 | SIBYL | IA humana | Advirtió del fin y nadie la escuchó |
 | MERIDIAN | IA de Vantorre | Solo conoce el presente |
 
