@@ -20,7 +20,7 @@ POSES = {
     "slash3": ["preparacion", "golpe_fuerte", "golpe_fuerte", "00"],
     "spin": ["preparacion", "giro", "barrido", "00"],
     "thrust": ["estocada"], "upslash": ["preparacion", "golpe_arriba", "15"],
-    "shoot": ["12", "13"], "airshoot": ["13"], "shootup": ["15", "15"],
+    "shoot": ["12", "13"], "airshoot": ["13"], "shootup": ["up", "up"],
     "kneel": ["kneel"], "brace": ["kneel"], "swing": ["balanceo", "08"],
     "glide": ["planear"], "wall": ["climb"], "dive": ["picada"],
     "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "kneel"],
@@ -45,7 +45,7 @@ ANCHOR = {
     "06": (1, 45, HEAD + 1, 64), "07": (1, 44, HEAD + 1, 64),
     "08": (1, 42, HEAD, 64), "09": (1, 44, HEAD, 64), "10": (0.92, 47, HEAD + 3, 64),
     "12": (1, 38, HEAD, 64), "13": (1, 32.5, HEAD - 1, 64), "15": (1, 34, HEAD - 7, 64),
-    "kneel": (1.2, 42, HEAD, 62), "climb": (1.2, 40, HEAD, 62),
+    "up": (1.2, 40, HEAD - 3, 62), "kneel": (1.2, 42, HEAD, 62), "climb": (1.2, 40, HEAD, 62),
     "preparacion": (0.95, 46, HEAD, 64), "golpe": (1, 42, HEAD + 2, 64),
     "barrido": (1.09, 42, HEAD + 2, 63), "golpe_fuerte": (1.13, 38, HEAD + 2, 63),
     "giro": (1.18, 48, HEAD, 64), "estocada": (1.27, 36, HEAD + 2, 63),
@@ -107,6 +107,8 @@ def main():
     layout = json.loads((OUT / "bronya.json").read_text())
     cache, boxes = {}, {}
     for key in layout:
+        if key != "portrait/bronya" and (len(key.split("/")) != 3 or key.split("/")[1] not in POSES):
+            continue
         if key == "portrait/bronya":
             w, h = layout[key][2:4]
             cell = (Image.open(HERE / "bronya-portrait.png").convert("RGBA").resize((w, h), Image.Resampling.LANCZOS), None)
@@ -123,6 +125,44 @@ def main():
                 im = breathe(im)
             box = im.getbbox()
             cache[name, rest] = (im.crop(box), (box[0] - PAD, box[1] - PAD))
+    # Variantes de armas y cadenas con los mismos cuadros y puntos de apoyo.
+    from bronya_arms import layers
+    base_actions = {
+        "stab": ("thrust",), "sweep": ("slash2", "slash2", "slash2", "slash2"),
+        "up": ("upslash",), "spin": ("spin",), "dash": ("dash",),
+        "dive": ("dive",), "wind": ("slash",),
+        "swing": ("slash3",), "back": ("slash2",),
+    }
+    for weapon, action, index, layer in layers():
+        key = f"bronya/{weapon}/{action}/{index}"
+        choices = base_actions[action]
+        base = choices[index % len(choices)]
+        candidates = sorted(k for k in boxes if k.startswith(f"bronya/{base}/"))
+        base_key = candidates[index % len(candidates)]
+        base_name = boxes[base_key]
+        # Recupera el dibujo recortado y su posición en el cuadro con margen.
+        body, at = cache[base_name]
+        canvas = Image.new("RGBA", (FULL_W + PAD*2, FULL_H + PAD*2))
+        canvas.paste(body, (at[0]+PAD, at[1]+PAD))
+        canvas.alpha_composite(layer, (PAD, PAD))
+        box = canvas.getbbox()
+        cache[key] = (canvas.crop(box), (box[0]-PAD, box[1]-PAD))
+        boxes[key] = key
+
+    # Las cadenas comparten poses de cuerpo cuando no hay un arma en la mano.
+    import os
+    atlas = json.loads((OUT / "atlas.json").read_text())
+    for original in atlas:
+        if not original.startswith("chained/"):
+            continue
+        suffix = original.split("/", 1)[1]
+        key = "bronya/chained/" + suffix
+        action, index = suffix.split("/")
+        alias = {"up": "upslash", "rise": "rise", "dive": "dive"}.get(action, action)
+        candidates = sorted(k for k in boxes if k.startswith(f"bronya/{alias}/"))
+        if candidates:
+            boxes[key] = boxes[candidates[int(index) % len(candidates)]]
+
     # Cada dibujo se guarda una sola vez, recortado; varias poses pueden apuntar al mismo.
     places, x, y, row, width = {}, 1, 1, 0, 720
     for name, (im, _) in sorted(cache.items(), key=lambda cell: -cell[1][0].height):

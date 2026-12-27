@@ -44,7 +44,7 @@ const RETURN = { fadeMs: 380, ecoPx: 34 } as const;
 
 /** Boca del cañón al apuntar hacia arriba: cuánto adelante del cuerpo y a qué altura. */
 const ROOK_MUZZLE = [2, 40] as const;
-const BRONYA_MUZZLE = [28, 46] as const;
+const BRONYA_MUZZLE = [14, 49] as const;
 
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
@@ -742,7 +742,9 @@ export class Player extends Actor {
   private dressed(key: string): string {
     const skin = state.guest ? 'miri' : state.data.bronya ? 'bronya' : undefined;
     if (!skin) return key;
-    const twin = key.replace(/^(rook|chained)\//, `${skin}/`);
+    const twin = state.data.bronya && !state.guest && /^(spear|maul|chained)\//.test(key)
+      ? `bronya/${key}`
+      : key.replace(/^(rook|chained)\//, `${skin}/`);
     const known = (name: string): boolean => this.scene.anims.exists(name) || this.texture.has(name);
     return [twin, twin.replace(/\d+$/, '0')].find(known) ?? key;
   }
