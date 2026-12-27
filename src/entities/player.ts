@@ -110,7 +110,7 @@ export class Player extends Actor {
   private sparkHeld = 0;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
-    super(game, x, y, 'rook/idle/0', { w: BODY_W, h: BODY_H, feet: PERSON_FEET });
+    super(game, x, y, state.data.bronya ? 'bronya/idle/0' : 'rook/idle/0', { w: BODY_W, h: BODY_H, feet: PERSON_FEET });
     this.setDepth(DEPTH.player);
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
@@ -722,14 +722,18 @@ export class Player extends Actor {
     this.hurtTime = 120;
   }
 
+  override loop(key: string): void {
+    super.loop(state.data.bronya ? key.replace(/^rook\//, 'bronya/') : key);
+  }
+
   private still(frame: string): void {
     this.anims.stop();
-    this.setFrame(frame);
+    this.setFrame(state.data.bronya ? frame.replace(/^rook\//, 'bronya/') : frame);
   }
 
   /** Pose fija para cinemáticas. */
   pose(key: string): void {
     this.posed = key;
-    this.anims.play(key, true);
+    this.loop(key);
   }
 }

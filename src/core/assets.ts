@@ -4,6 +4,8 @@
  */
 import * as Phaser from 'phaser';
 import atlasData from '../assets/atlas.json';
+import bronyaData from '../assets/bronya.json';
+import bronyaUrl from '../assets/bronya.webp?inline';
 import classicUrl from '../assets/atlas-classic.webp?inline';
 import fineUrl from '../assets/atlas.webp?inline';
 import fontData from '../assets/font.json';
@@ -84,18 +86,23 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
   const source = texture.source[index];
   if (!source) return;
   for (const name of texture.getFrameNames(true)) {
+    if (name.startsWith('bronya/') || name === 'portrait/bronya') continue;
     const frame = texture.get(name);
     frame.source = source;
     frame.sourceIndex = index;
   }
 }
 
-function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement): void {
-  const texture = textures.create(ATLAS, [fine, classic] as unknown as HTMLImageElement[], fine.width, fine.height);
+function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement, bronya: HTMLImageElement): void {
+  const texture = textures.create(ATLAS, [fine, classic, bronya] as unknown as HTMLImageElement[], fine.width, fine.height);
   if (!texture) return;
   for (const [name, box] of Object.entries(atlasData as unknown as Record<string, FrameBox>)) {
     const [x, y, w, h, trimX, trimY, fullW, fullH] = box;
     texture.add(name, FINE, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
+  }
+  for (const [name, box] of Object.entries(bronyaData)) {
+    const [x, y, w, h] = box;
+    if (x !== undefined && y !== undefined && w !== undefined && h !== undefined) texture.add(name, 2, x, y, w, h);
   }
   applyArt(textures);
 }
@@ -119,7 +126,7 @@ function addFont(scene: Phaser.Scene, image: HTMLImageElement): void {
 /** Crea una animación por cada grupo «personaje/acción/n» del atlas. */
 function addAnimations(anims: Phaser.Animations.AnimationManager): void {
   const groups = new Map<string, string[]>();
-  for (const name of Object.keys(atlasData)) {
+  for (const name of [...Object.keys(atlasData), ...Object.keys(bronyaData)]) {
     const match = /^(.+\/(.+))\/(\d+)$/.exec(name);
     if (match?.[1]) groups.set(match[1], [...(groups.get(match[1]) ?? []), name]);
   }
@@ -135,10 +142,10 @@ function addAnimations(anims: Phaser.Animations.AnimationManager): void {
 }
 
 export async function loadAssets(scene: Phaser.Scene): Promise<void> {
-  const [fine, classic, tiles, font] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl].map(loadImage));
+  const [fine, classic, tiles, font, bronya] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl, bronyaUrl].map(loadImage));
   await stock(scene.textures, looksOf('abyss'));
-  if (!fine || !classic || !tiles || !font) throw new Error('Faltan recursos gráficos');
-  addAtlas(scene.textures, fine, classic);
+  if (!fine || !classic || !tiles || !font || !bronya) throw new Error('Faltan recursos gráficos');
+  addAtlas(scene.textures, fine, classic, bronya);
   scene.textures.addImage(TILES, tiles);
   addFont(scene, font);
   addAnimations(scene.anims);

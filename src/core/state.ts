@@ -34,6 +34,7 @@ const SHELL = 'shell';
 export type Seizable = Ability | 'wrench' | 'gauntlet';
 
 interface SaveData {
+  bronya?: boolean,
   version: number;
   checkpoint: Checkpoint;
   hp: number;

@@ -74,7 +74,7 @@ export class DialogueBox {
 
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
-    this.portrait.setFrame(`portrait/${PORTRAIT[line.who] ?? line.who}`);
+    this.portrait.setFrame(state.data.bronya && line.who === 'rook' ? 'portrait/bronya' : `portrait/${PORTRAIT[line.who] ?? line.who}`);
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : 0xffffff);
     const words = t(line.text);
     this.mute = words.startsWith('(') || line.who === 'vera';

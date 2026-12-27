@@ -500,3 +500,12 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 ### Revisión de diálogos en español latinoamericano
 
 Se ajustaron las claves españolas del prólogo y los capítulos 1 a 11 junto con el guion. Se preservan las decisiones, los vínculos y las mecánicas. El capítulo 12 permanece en borrador. Se aclararon la exclusividad prometida a las ciudades, la producción parcial de Verdín y la identidad del interlocutor en la pista de Varro. Las decisiones creativas del capítulo 12 siguen abiertas.
+
+### Apariencia secreta Bronya
+
+En la pantalla de título, pulsar arriba dos veces y abajo nueve veces.
+Al iniciar una partida nueva se usa la apariencia Bronya. La selección
+se conserva en el guardado. Las partidas normales mantienen a Rook.
+Los nombres y diálogos de la historia se conservan. Los cuadros alternativos
+se generan con `python3 tools/art/bronya.py` y se guardan en
+`src/assets/bronya.webp` y `src/assets/bronya.json`.

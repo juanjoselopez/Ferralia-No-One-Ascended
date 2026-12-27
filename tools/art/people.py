@@ -50,6 +50,7 @@ class Look:
     lid: str = ""
     tail_color: str = ""
     neck: float = 0                            # pixeles de cuello a la vista
+    bronya: bool = False
     grow: float = 1.0                          # tamaño del cuerpo dentro del mismo cuadro
 
 
@@ -169,7 +170,31 @@ def fine_eye(c, look, ex, ey, blink):
         dot(-1, 0, dark)
 
 
+def bronya_head(c, look, x, y, pose):
+    silver, light, dark = "#B9BBD1", "#E6E5F3", "#606078"
+    for side in (-1, 1):
+        bx, by = x - 6 + side * 2, y - 5 + side * 2
+        c.part([ell(bx, by, 3.4, 3)], "#343857")
+        for i in range(4):
+            xx = bx - 3 - i * 1.5 + (i % 2) * 1.4 - pose.flare * i * .12
+            yy = by + 3 + i * 3.1
+            c.part([ell(xx, yy, 3.3 - i * .55, 2.8 - i * .38)], silver, shade=1)
+            c.flat([cap(xx - 1.6, yy - 1, xx + 1, yy - 1.5, .55)], light)
+    c.part([ell(x, y, 8.2, 8.6)], "#F1C9B3")
+    c.part([poly((x-9,y+3),(x-9,y-4),(x-5,y-9),(x+3,y-10),(x+8,y-6),(x+9,y-3),(x+4,y-5),(x+1,y-1),(x-1,y-5),(x-4,y+3),(x-5,y-2))], silver)
+    c.flat([cap(x-6,y-5,x,y-8,.8), cap(x-4,y-4,x-6,y,.6)], light)
+    if pose.blink:
+        c.dot(x+3,y, dark, 4, 1)
+    else:
+        c.dot(x+3,y-1,"#333049",4,2)
+        c.dot(x+4,y,"#778FAF",2,2)
+        c.dot(x+4,y-1,"#FFFFFF",1,1)
+    c.dot(x+5,y+5,"#8B5E65",2,1)
+
+
 def draw_head(c, look, x, y, pose):
+    if look.bronya:
+        return bronya_head(c, look, x, y, pose)
     """Cabeza en tres cuartos mirando a la derecha; (x, y) es su centro."""
     draw_ear(c, look, x + 4.5, y - 7, 1, pose.ears)
     if look.hair:
@@ -637,7 +662,7 @@ def armed_frames() -> dict:
     return out
 
 
-def people_frames() -> dict:
+def people_frames(bronya_only=False) -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
@@ -671,6 +696,19 @@ def people_frames() -> dict:
         "varga": {"idle": idle({"tool": .15}), "run": run(), "raise": [Pose(lean=-.5, legs=((.4, .3), (-.5, .2)), arm=2.8, elbow=.3, back_arm=-1, tool=3.2)], "swing": [Pose(bob=1, lean=1, legs=((.8, .5), (-.9, .2)), arm=1.5, elbow=0, back_arm=-1.2, tool=1.7, flare=3)],
                   "flick": [Pose(arm=1.7, elbow=.9, back_arm=-.6, tool=.4, bob=b) for b in (0, .5)], "shoot": [Pose(lean=-.3, legs=((.4, .3), (-.4, .2)), arm=1.57, elbow=0, tool=1.6, bob=b) for b in (0, .6)], "tired": [Pose(crouch=4, lean=.5, arm=.4, tool=.3, blink=b) for b in (False, True)], "fallen": [Pose(crouch=8, lean=.7, arm=1.1, elbow=.6, back_arm=1.4, blink=b, bob=1) for b in (False, False, True)]},
     }
+    if bronya_only:
+        look = Look("#F1C9B3", "#F1C9B3", "#344678", pants="#34334F",
+                    boots="#30334E", eye="#778FAF", ears="none", muzzle=0,
+                    tail="none", trim="#D5DCEF", coat_len=5, bronya=True)
+        sets["rook"]["sit"] = patient_sets()["gowned"]["sit"]
+        out = {}
+        for anim, poses in sets["rook"].items():
+            for i, pose in enumerate(poses):
+                outfit = replace(look, maul=True) if anim == "hammer" else look
+                out[f"bronya/{anim}/{i}"] = framed(outfit, pose, 1)
+        for i in range(4):
+            out[f"bronya/roll/{i}"] = rolled("#B9BBD1", "#344678", "#D5DCEF", i)
+        return out
     patients = patient_sets()
     sets |= patients
     sets |= noon_sets()

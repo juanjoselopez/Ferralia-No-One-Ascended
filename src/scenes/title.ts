@@ -27,6 +27,8 @@ function person(scene: Phaser.Scene, id: string, x: number, y: number): void {
 
 export class TitleScene extends Phaser.Scene {
   private menu?: Menu | undefined;
+  private secret = false;
+  private progress = 0;
 
   constructor() {
     super('title');
@@ -34,6 +36,10 @@ export class TitleScene extends Phaser.Scene {
 
   create(): void {
     this.menu = undefined;
+    this.secret = false;
+    this.progress = 0;
+    this.input.keyboard?.on('keydown', this.secretKey, this);
+    this.events.once('shutdown', () => this.input.keyboard?.off('keydown', this.secretKey, this));
     drawHorizon(this);
     this.add.graphics().fillStyle(0x0c0a1c).fillRect(0, 332, VIEW_W, 28).fillStyle(0x3a2c50).fillRect(0, 332, VIEW_W, 1);
     person(this, 'rook', 92, 333);
@@ -49,6 +55,18 @@ export class TitleScene extends Phaser.Scene {
     audio.music('title');
   }
 
+  private secretKey(event: KeyboardEvent): void {
+    if (event.repeat || !this.menu || this.secret) return;
+    const sequence = ['ArrowUp', 'ArrowUp', ...Array<string>(9).fill('ArrowDown')];
+    if (event.key === sequence[this.progress]) this.progress++;
+    else this.progress = event.key === 'ArrowUp' ? 1 : 0;
+    if (this.progress === sequence.length) {
+      this.secret = true;
+      audio.sfx('chime0');
+      this.add.text(VIEW_W / 2, 310, 'BRONYA', { color: '#b9caff', fontSize: '12px' }).setOrigin(0.5).setDepth(DEPTH.light);
+    }
+  }
+
   private items(): MenuItem[] {
     const items: MenuItem[] = [
       { text: () => t('title.new'), select: () => this.begin(true) },
@@ -61,7 +79,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private begin(fresh: boolean): void {
-    if (fresh) state.newGame();
+    if (fresh) { state.newGame(); state.data.bronya = this.secret; }
     else state.load();
     const { menu } = this;
     this.menu = undefined;
