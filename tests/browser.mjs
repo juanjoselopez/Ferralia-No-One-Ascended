@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const GAME = process.env.FERRALIA_GAME ? pathToFileURL(process.env.FERRALIA_GAME) : new URL('../dist/index.html', import.meta.url);
 
 export async function openGame() {
-  const executablePath = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
+  const executablePath = process.env.FERRALIA_BROWSER ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
   const browser = await chromium.launch({ ...(executablePath && { executablePath }), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
   const errors = [];

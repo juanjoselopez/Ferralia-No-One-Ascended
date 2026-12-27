@@ -3,6 +3,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from atelier import ALTERNATES, originals
 import faces_cogsend as cogsend
 import faces_grove as grove
 import faces_harbor as harbor
@@ -51,30 +52,35 @@ def padded(image: Image.Image) -> Image.Image:
 def portrait_frames() -> dict:
     names = [(module, name) for module, group in CAST.items() for name in group]
     if Canvas.style == "fine":
-        return {f"portrait/{name}": getattr(module, name)().image() for module, name in names}
+        art = originals()
+        if set(art) != {name for _, name in names} | set(ALTERNATES):
+            raise ValueError("Revisar el índice de retratos de atelier")
+        return {f"portrait/{name}": image for name, image in art.items()}
     old = classic_portraits()
-    return {f"portrait/{name}": padded(old[name]) for _, name in names}
+    frames = {f"portrait/{name}": padded(old[name]) for _, name in names}
+    for name, source in ALTERNATES.items():
+        frames[f"portrait/{name}"] = frames[f"portrait/{source}"] if source else originals()[name]
+    return frames
 
 
 def cast_sheet() -> Image.Image:
     """Cada retrato junto a su sprite: la forma rápida de ver si alguien no se parece a sí mismo."""
-    from creatures import creature_frames
-    from hull_bosses import hull_bosses
-    from ledger_bosses import ledger_bosses
-    from people import people_frames
-    from tide import tide_frames
-    from timber import timber_frames
+    import json
 
-    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames(), **hull_bosses(), **ledger_bosses()}
+    assets = Path(__file__).parents[2] / "src" / "assets"
+    sheet = Image.open(assets / "atlas.webp")
+    index = json.loads((assets / "atlas.json").read_text())
+    sprites = {key: sheet.crop((x, y, x+w, y+h)) for key, (x, y, w, h, *_) in index.items() if key.endswith("/0")}
     alias = {"drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
-    frames = {name.split("/")[1]: image for name, image in portrait_frames().items()}
+    frames = originals()
     sheet = Image.new("RGB", (columns * wide * zoom, -(-len(frames) // columns) * tall * zoom), (44, 33, 70))
     for i, (name, face) in enumerate(frames.items()):
         x, y = i % columns * wide * zoom, i // columns * tall * zoom
         big = face.resize((SIZE * zoom, SIZE * zoom), 0)
         sheet.paste(big, (x, y + 4 * zoom), big)
-        body = sprites.get(alias.get(name, f"{name}/idle/0"))
+        base = ALTERNATES.get(name) or name
+        body = sprites.get(f"{name}/idle/0") or sprites.get(alias.get(base, f"{base}/idle/0"))
         if not body:
             continue
         body = body.crop(body.getbbox())

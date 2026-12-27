@@ -84,6 +84,7 @@ export class Interactions {
     const id = later?.talk ?? (again && state.has(talk) ? again : talk);
     await this.game.talk(id);
     state.set(id);
+    if (id === 'C10-baltasar-3') this.npcs.get('baltasar')?.play('baltasar-hat/idle');
   }
 
   /** Coloca a un personaje que solo está de pie. */
@@ -92,7 +93,7 @@ export class Interactions {
     // La proporción vale también para quienes son más grandes.
     sprite.setOrigin(0.5, PERSON_FEET / PERSON_HEIGHT);
     // Cada quien respira a su tiempo. No todos tienen la misma cantidad de cuadros.
-    const key = `${id}/idle`;
+    const key = `${standingLook(id)}/idle`;
     sprite.play({ key, startFrame: Math.floor(Math.random() * (this.game.anims.get(key)?.frames.length ?? 1)) });
     this.npcs.set(id, sprite);
     return sprite;
@@ -134,4 +135,26 @@ export class Interactions {
     this.prompt.setText(t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));
     if (input.pressed('interact')) void near.run();
   }
+}
+
+/** El identificador de interacción sigue siendo el mismo al cambiar de ropa. */
+function standingLook(id: string): string {
+  switch (id) {
+    case 'barnaby':
+      if (state.has('C2-north-go') && !state.has('mirrors.done')) return 'barnaby-bare';
+      break;
+    case 'ines':
+      if (state.has('C10-07')) return 'ines-wrap';
+      if (state.has('C5-08')) return 'ines-free';
+      break;
+    case 'brakk':
+      if (state.has('brakk.dead')) return 'brakk-free';
+      break;
+    case 'baltasar':
+      if (state.has('C10-baltasar-3')) return 'baltasar-hat';
+      break;
+    case 'nela':
+      if (state.has('ch8.done')) return 'nela-rest';
+  }
+  return id;
 }

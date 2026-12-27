@@ -137,7 +137,7 @@ const mess: Story = (game) => {
   if (state.has('C9-ines')) return;
   const { things, player, ui } = game;
   const table = (['traveler', 'neighbor', 'worker'] as const).map((id, i) => things.addPerson(id, [23, 28.6, 20.2][i] ?? 20, FLOOR, i === 1));
-  const ines = things.addPerson('ines', 40.4, FLOOR, true).play('ines/sit');
+  const ines = things.addPerson('ines', 40.4, FLOOR, true).play('ines-free/sit');
   game.when(29, () => void (async () => {
     player.frozen = true;
     game.locked = true;
@@ -160,7 +160,7 @@ const mess: Story = (game) => {
     await ui.talk('C9-ines-cold');
     state.collect('item.names', 'item');
     audio.sfx('pickup');
-    ines.play('ines/idle');
+    ines.play('ines-free/idle');
     await walk(game, ines, 'ines', 24, 2600);
     state.set('C9-ines');
     state.keep();
@@ -191,7 +191,7 @@ const pool: Story = (game) => {
 
 /** Nilo, en el agua, cerca del borde para poder conversar. */
 function afloat(game: GameScene, nilo?: Phaser.GameObjects.Sprite): void {
-  nilo?.setPosition(24.6 * TILE, 21.2 * TILE).play('nilo/sit').setDepth(DEPTH.prop + 1);
+  nilo?.setPosition(24.6 * TILE, 21.2 * TILE).play('nilo-swim/sit').setDepth(DEPTH.prop + 1);
   if (nilo) game.tweens.add({ targets: nilo, y: nilo.y + 3, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 }
 

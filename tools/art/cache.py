@@ -15,6 +15,9 @@ def sources(module: str, seen: dict) -> dict:
     if module in seen or not path.exists():
         return seen
     seen[module] = path.read_bytes()
+    if module == "atelier":
+        for asset in ("portraits.png", "portraits.txt"):
+            seen[asset] = (HERE / "atelier" / asset).read_bytes()
     for name in IMPORT.findall(seen[module].decode()):
         sources(name, seen)
     return seen

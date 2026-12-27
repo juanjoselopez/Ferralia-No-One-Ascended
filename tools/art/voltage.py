@@ -172,6 +172,11 @@ def switcher(mode="idle", i=0):
     c.flat([ell(66, 59 + s + lift, 11, 8)], "#FFD86A" if lit else "#4A5260")
     if lit:
         c.flat([ell(66, 59 + s + lift, 6, 4.4)], "#FFFFFF")
+    if c.fine and not lit and mode != "off":
+        for ex in (59, 73):
+            c.flat([ell(ex, 59+s+lift, 4.4, 5)], "#FFCF76")
+            c.part([cap(ex-4, 57+s+lift, ex+4, 58+s+lift, 2.8)], "#78828C", shade=1)
+        c.dot(83, 38+s+lift, "#FFAE3E", 3, 3)
     for k in range(8):   # Una fila de distritos en la frente.
         c.dot(30 + k * 9, 26 + s + lift, "#8AF08A" if (k + i) % 8 < 3 else "#4A5260", 4, 4)
         c.dot(30 + k * 9, 34 + s + lift, "#F0C848" if (k * 3 + i) % 8 < 2 else "#4A5260", 4, 4)
@@ -193,6 +198,11 @@ def volta(mode="hover", i=0):
     up = i % 2
     lean = {"dash": 10, "warn": -6, "zap": 2, "stun": 0, "asleep": 0}.get(mode, 0)
     cx, cy = 34 + lean * .4, 34
+    if c.fine and mode not in ("stun", "asleep"):
+        for j in range(2):
+            x, y = 4 + 8*j, 9 + (i%2)*13 + 12*j
+            c.part([cap(cx-5, cy-3, x, y, 4.6, 1.7)], ("#74C3BF", "#419C9E")[j])
+            c.flat([cap(cx-6, cy-5, x, y, .8)], "#D4EBDE")
     if mode in ("stun", "asleep"):
         c.part([ell(36, 50, 15, 9)], green, shade=3)
         c.part([ell(38, 53, 10, 5)], coat, shade=2)
@@ -274,6 +284,11 @@ def kade(mode="idle", i=0):
         c.part([ell(66, 104, 26, 12)], coat, shade=4)
         c.part([cap(86, 98, 96, 84, 7, 5.6)], blue, shade=2)
         c.part([ell(98, 80 + s * .4, 8.6, 7.8)], blue, shade=2)
+        if c.fine:
+            for j in range(3):
+                c.part([cap(94, 75, 78+j*4, 70-j*4, 1.2)], TEAL)
+                c.part([ell(78+j*4, 70-j*4, 3.4, 2.6)], GOLD)
+                c.dot(77+j*4, 69-j*4, "#399CC5", 3, 2)
         c.flat([cap(97, 79, 102, 79, .8)], INK)
         c.part([poly((105, 80), (113, 84), (104, 85))], BRASS, shade=0)
         for k in range(5):

@@ -37,7 +37,7 @@ export function headcount(game: GameScene): boolean {
   const things = game.things;
   things.npcs.get('tula')?.setPosition(53 * TILE, FLOOR * TILE).setFlipX(true);
   const moss = things.npcs.get('moss')?.setPosition(33 * TILE, FLOOR * TILE).setFlipX(false) ?? things.addPerson('moss', 33, FLOOR);
-  things.addPerson('ines', 47.6, FLOOR, true).play('ines/write');
+  things.addPerson('ines', 47.6, FLOOR, true).play('ines-free/write');
   things.addPerson('miri', 36.4, FLOOR);
   audio.music('song');
   // Pasan corriendo hacia el oeste mientras Inés cuenta.

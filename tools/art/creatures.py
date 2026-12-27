@@ -236,6 +236,14 @@ def eco(i, spark=False):
     c.part([cap(14, 6 + bob, 15, 2 + bob, .9)], "#A8BCBA", shade=0)
     c.flat([ell(15, 2 + bob, 1.6)], "#FFD24A" if spark else "#4FC7B4")
     c.dot(9, 17 + bob, "#8A9A98", 3, 1)
+    if c.fine:
+        c.flat([ell(16, 14 + bob, 3.9, 4.1)], "#FFD887" if spark else "#47DDC8")
+        c.flat([ell(16, 14 + bob, 1.35, 3.7)], "#122538")
+        c.dot(17, 11 + bob, "#FFF9CF", 2, 2)
+        if not spark:
+            eyelid = (9, 10, 12, 10)[i] + bob
+            c.part([cap(11, eyelid + 1, 19, eyelid - 1, 1.2)], "#829EAA", shade=1)
+        c.flat([cap(7, 14+bob, 9, 16+bob, .55), cap(9, 16+bob, 8, 18+bob, .5)], "#54566A")
     return c.outline().image()
 
 

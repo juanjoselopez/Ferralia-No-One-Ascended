@@ -104,7 +104,10 @@ export const withinReach = (room: string): boolean => {
 export const miriVisits = ({ id, escort = !id.startsWith('g_') }: RoomDef): boolean => escort && VISITS.some(({ from, until, rooms }) => rooms.test(id) && state.has(from) && !state.has(until));
 
 /** Entre la quinta fila y la Linterna, Miri lleva puesta la bata 206. */
-export const miriLook = (): 'miri' | 'gowned' => (state.has('C7-08') && !state.has('C7-12') ? 'gowned' : 'miri');
+export function miriLook(): 'miri' | 'gowned' | 'miri-hat' {
+  if (state.has('C7-08') && !state.has('C7-12')) return 'gowned';
+  return state.has('C2-north-go') && !state.has('mirrors.done') ? 'miri-hat' : 'miri';
+}
 
 /** Tinte de la sala: el propio, o el de la noche si ya llegó. */
 export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>

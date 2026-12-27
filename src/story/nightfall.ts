@@ -93,6 +93,7 @@ export function powerless(game: GameScene): boolean {
     audio.music('chamber');
     game.tweens.add({ targets: veil, alpha: 0.12, duration: STARS_MS, ease: 'Sine.out' });
     await game.wait(3000);
+    cast[2]?.play('abel-stars/idle');
     await ui.talk('C8-12-stars');
     await game.wait(700);
     // A los diez minutos no queda nadie de pie.

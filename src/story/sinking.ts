@@ -149,7 +149,7 @@ function lastTray(game: GameScene): void {
   unseen(game);
   blankWall(game, 4, 36);
   const { things, ui } = game;
-  const ines = things.addPerson('ines', 14, FLOOR).play('ines/sit');
+  const ines = things.addPerson('ines', 14, FLOOR).play('ines-wrap/sit');
   const tray = game.add.image(0, 0, ATLAS, 'prop/fulltray').setOrigin(0.5, 1).setDepth(DEPTH.npc + 1);
   const counter = things.addPerson('tallyman', 27.6, FLOOR, true).setVisible(false);
   let held: Phaser.GameObjects.Sprite | undefined = counter;
@@ -173,7 +173,7 @@ function lastTray(game: GameScene): void {
     audio.sfx('glint');
     await game.wait(1200);
     await ui.talk('C10-hall-key');
-    ines.play('ines/idle');
+    ines.play('ines-wrap/idle');
     await game.wait(1600);
     state.set('C10-hall');
     state.keep();

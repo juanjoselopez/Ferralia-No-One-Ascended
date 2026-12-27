@@ -215,6 +215,13 @@ def lucanne(mode="idle", i=0):
             x = 20 + k * 11
             c.part([cap(x, 100 - abs(sin(k * .9)) * 8, x + 12, 100 - abs(sin((k + 1) * .9)) * 8, 7 - k * .3)], scale, shade=2)
         hx, hy, lean = 122, 84 + s * .6, .5
+        if c.fine:
+            c.part([cap(55, 94, 100, 91, 11, 13), cap(98, 92, 118, 85, 12, 6)], scale, shade=3)
+            c.part([poly((63, 81), (107, 78), (111, 101), (60, 106))], coat)
+            c.part([cap(99, 91, 77, 100, 5, 4)], coat)
+            c.flat([cap(109, 83, 95, 88, 2.1)], "#733E60")
+            c.flat([poly((68, 89), (82, 92), (80, 103), (66, 100))], "#FFEFB9")
+            c.crease([cap(69, 92, 79, 94, .7)], "#685062")
     else:
         coils = ((62, 98, 44, 9), (60, 84, 36, 9), (64, 71, 27, 8.4))
         for k, (x, y, rx, r) in enumerate(coils):

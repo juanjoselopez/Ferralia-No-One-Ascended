@@ -38,7 +38,7 @@ async function ofOurs(game: GameScene): Promise<void> {
   const ofelia = things.addPerson('ofelia', 17.6, FLOOR, true);
   things.addPerson('girl', 21.4, FLOOR, true).play('girl/sit');
   things.addPerson('nemesio', 25, FLOOR, true).play('nemesio/cuffed');
-  things.addPerson('baltasar', 28.4, FLOOR, true).play('baltasar/sit');
+  things.addPerson('baltasar', 28.4, FLOOR, true).play(state.has('C10-baltasar-3') ? 'baltasar-hat/sit' : 'baltasar/sit');
   audio.music('none');
   await game.wait(1500);
   await ui.talk('C10-08');

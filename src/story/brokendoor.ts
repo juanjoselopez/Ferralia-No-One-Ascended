@@ -34,7 +34,7 @@ const ruin: Story = (game) => {
   stage(game, 68, -1);
   player.setVisible(false);
   const barnaby = things.addPerson('barnaby', 41.2, FLOOR).play('barnaby/sit');
-  const ines = things.addPerson('ines', 42.7, FLOOR, true).play('ines/sit');
+  const ines = things.addPerson('ines', 42.7, FLOOR, true).play('ines-wrap/sit');
   const mic = game.add.image(RADIO * TILE + 13, FLOOR * TILE - 22, ATLAS, 'prop/handmic').setOrigin(0.5, 0).setDepth(DEPTH.prop + 7);
   game.tweens.add({ targets: mic, angle: { from: -7, to: 7 }, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   main.stopFollow().centerOn(46 * TILE, 12 * TILE);
@@ -47,7 +47,7 @@ const ruin: Story = (game) => {
     await game.wait(900);
     main.pan(46 * TILE, main.midPoint.y, 2400, 'Sine.easeInOut');
     await game.wait(2700);
-    ines.play('ines/idle');
+    ines.play('ines-wrap/idle');
     await ui.talk('C11-08', (line) => {
       if (line === 5) ines.setFlipX(true);
       if (line === 7) player.face(1);
@@ -56,7 +56,7 @@ const ruin: Story = (game) => {
     state.set('C11-08');
     await game.wait(900);
     await walk(game, ines, 'ines', 42.5, 400);
-    ines.setFlipX(true).play('ines/sit');
+    ines.setFlipX(true).play('ines-wrap/sit');
     await player.walkTo((RADIO + 1.6) * TILE);
     player.face(-1);
     await game.wait(700);

@@ -152,7 +152,7 @@ const ask: Story = (game) => {
   blankWall(game, 8, 32);
   // La única lámpara, sobre la mesa.
   game.fx.glow(20 * TILE, 13.6 * TILE, 1.9);
-  things.addPerson('ines', 16.8, FLOOR).play('ines/sit');
+  things.addPerson('ines', 16.8, FLOOR).play('ines-free/sit');
   const auditor = things.addPerson('auditor', 23.4, FLOOR, true).play('auditor/sit');
   void game.wait(1700).then(async () => {
     await ui.talk('C9-ask');

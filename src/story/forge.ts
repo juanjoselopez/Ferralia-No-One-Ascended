@@ -156,7 +156,7 @@ const bridge: Story = (game) => {
     state.keep();
     game.ui.hint('hint.boots', 8000);
     // Baja a buscar a los suyos.
-    void walk(game, brakk, 'brakk', HATCH_AT, 2600).then(() => goDown(game, brakk)).then(() => brakk.destroy());
+    void walk(game, brakk, 'brakk-free', HATCH_AT, 2600).then(() => goDown(game, brakk)).then(() => brakk.destroy());
     // Con la puerta abierta, la escotilla que baja a los Dormitorios se puede usar.
     game.things.add({ x: HATCH_AT * TILE, y: 19 * TILE, range: 16, label: 'ui.descend', run: () => undefined });
   }

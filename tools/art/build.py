@@ -5,6 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import atelier
 from arsenal import arsenal_frames
 from cache import cached
 from creatures import creature_frames
@@ -46,6 +47,8 @@ def all_frames(style: str) -> dict:
     frames = {}
     for draw in DRAWN:
         frames |= cached(draw, style)
+    if style == "fine":
+        atelier.finish(frames)
     return frames
 
 
@@ -75,6 +78,8 @@ def pack(styles: list):
             x, y, shelf = 0, y + shelf + 2, 0
         for sheet, drawing in zip(sheets, images):
             sheet.paste(drawing, (x, y))
+        if y + image.height > ATLAS:
+            raise ValueError(f"Desbordamiento del atlas en {name}")
         data[name] = [x, y, image.width, image.height, box[0], box[1], *size]
         x += image.width + 2
         shelf = max(shelf, image.height)
