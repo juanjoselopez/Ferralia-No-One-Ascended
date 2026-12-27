@@ -11,7 +11,7 @@ OUT = HERE.parents[1] / "src/assets"
 
 # Cuadros de la hoja ilustrada y poses adicionales.
 POSES = {
-    "idle": ["00", "01", "02", "03", "02", "01"],
+    "idle": ["quiet", "quiet", "quiet", "quiet", "quiet", "quiet"],
     "run": ["04", "05", "06", "07"],
     "runshoot": ["04", "05", "06", "07"],
     "jump": ["08"], "fall": ["09"], "dash": ["10"],
@@ -20,17 +20,17 @@ POSES = {
     "slash3": ["preparacion", "golpe_fuerte", "golpe_fuerte", "00"],
     "spin": ["preparacion", "giro", "barrido", "00"],
     "thrust": ["estocada"], "upslash": ["preparacion", "golpe_arriba", "15"],
-    "shoot": ["12", "13"], "airshoot": ["13"], "shootup": ["15", "15"],
-    "kneel": ["11"], "brace": ["11"], "swing": ["balanceo", "08"],
-    "glide": ["planear"], "wall": ["muro"], "dive": ["picada"],
-    "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "11"],
-    "hold": ["11"], "rise": ["11", "08"], "sit": ["arrodillarse"],
-    "roll": ["10", "giro", "10", "11"],
+    "shoot": ["12", "13"], "airshoot": ["13"], "shootup": ["up", "up"],
+    "kneel": ["kneel"], "brace": ["kneel"], "swing": ["balanceo", "08"],
+    "glide": ["planear"], "wall": ["climb"], "dive": ["picada"],
+    "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "kneel"],
+    "hold": ["kneel"], "rise": ["kneel", "08"], "sit": ["kneel"],
+    "roll": ["10", "giro", "10", "kneel"],
 }
 
 
 def source_image(name):
-    folder = "frames" if name.isdigit() else "acciones"
+    folder = "frames" if name.isdigit() or name in {"quiet", "kneel", "climb", "up"} else "acciones"
     with ZipFile(SOURCE) as archive:
         return Image.open(BytesIO(archive.read(f"{folder}/{name}.png"))).convert("RGBA")
 
@@ -46,9 +46,18 @@ def main():
         else:
             _, action, index = key.split("/")
             poses = POSES[action]
-            im = source_image(poses[int(index) % len(poses)])
+            name = poses[int(index) % len(poses)]
+            im = source_image(name)
             # Mantiene la ilustración y alinea los pies con la fila 62 de Rook.
             box = im.getbbox()
+            if name in {"quiet", "kneel", "climb", "up"}:
+                if action == "idle" and int(index) in (2, 3):
+                    breathing = Image.new("RGBA", (w,h))
+                    breathing.paste(im.crop((0,0,w,46)), (0,1))
+                    breathing.paste(im.crop((0,47,w,h)), (0,47))
+                    im = breathing
+                sheet.paste(im, (x,y))
+                continue
             if box:
                 im = im.crop(box)
                 scale = min(.87, 68 / im.width, 58 / im.height)
