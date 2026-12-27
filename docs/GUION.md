@@ -14214,6 +14214,38 @@ Voces de El Saldo
 
 **ROOK:** La llama era el incendio.
 
+### C12-05-cold · Ocho chimeneas
+
+*Aldric mira por el ventanal. Las ocho chimeneas, sin humo.*
+
+**ALDRIC VANTORRE:** Las fui contando desde aquí, a medida que se apagaban.
+
+**ALDRIC VANTORRE:** Con cada una esperé que alguien subiera a decirme que abajo hacía frío.
+
+**ROOK:** ¿Subió alguien?
+
+**ALDRIC VANTORRE:** Varro. Con cifras.
+
+**MIRI:** Te alcanzaba con bajar una vez.
+
+**ALDRIC VANTORRE:** Me daba miedo lo que iba a ver. Así que cada año pregunté un poco menos.
+
+### C12-05-mother · La de los once
+
+**MIRI:** De mamá también me mentiste. Me dijiste que murió aquí, en su cama.
+
+**ALDRIC VANTORRE:** Se fue a plantar un bosque, y no la seguí. Me dio vergüenza decirte que se podía ir.
+
+**ALDRIC VANTORRE:** Hace un tiempo llegó una carta sin remitente. La de tus once años.
+
+*Miri deja de respirar un momento.*
+
+**MIRI:** ¿La leíste?
+
+**ALDRIC VANTORRE:** Entera. Es lo primero que leo hasta el final en muchos años.
+
+**ALDRIC VANTORRE:** La tengo aquí. En el bolsillo, para que Varro no la archivara.
+
 ### C12-05-letter · A.
 
 *Rook deja sobre la mesa la carta de Elia. Aldric la lee de pie. No dice qué dice. La dobla por los mismos pliegues.*
@@ -14244,9 +14276,67 @@ Voces de El Saldo
 
 **ALDRIC VANTORRE:** Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor.
 
-*Miri no habla. Mira a Rook.*
+### C12-05-shield · En el medio
 
-> **LA DECISIÓN** · *Disparar o bajar el arma, con los botones de siempre*
+*Miri cruza el despacho y se pone entre el arma y su padre.*
+
+**MIRI:** No.
+
+**ALDRIC VANTORRE:** Miri, hazte a un lado.
+
+**MIRI:** Ya me hiciste a un lado una vez, papá. Con llave.
+
+*Le habla a Rook. No levanta la voz.*
+
+**MIRI:** Sé lo que hizo. Vi los pozos. Vi a Lía toser.
+
+**MIRI:** No te pido que lo perdones. Yo todavía no sé si puedo.
+
+**MIRI:** Te pido que no seas tú.
+
+> **LA DECISIÓN** · *Disparar o bajar el arma. En pantalla se ve qué tecla hace cada cosa*
+
+### C12-05-quiet · Sin apuro
+
+*Nadie se mueve. Por la ventana entra aire frío.*
+
+**ALDRIC VANTORRE:** Piénsalo todo lo que haga falta. Yo nunca lo hice.
+
+### C12-05-hold-1 · Si insiste
+
+*El dedo en el gatillo. Miri no se mueve.*
+
+**MIRI:** Cuando yo tenía diez años me enseñó a leer mapas. En esta mesa.
+
+**MIRI:** Me hacía buscar el camino de vuelta a casa, y no se levantaba hasta que yo lo encontraba.
+
+**ALDRIC VANTORRE:** Siempre elegías el más largo.
+
+**MIRI:** Para que no te fueras a trabajar.
+
+### C12-05-hold-lid · La seña
+
+*Las manos de Miri hacen la seña solas. «Ruido.» «Casa.»*
+
+**MIRI:** De noche se te caía la tapa de la olla.
+
+**ALDRIC VANTORRE:** Lo siento. ¿Te despertaba?
+
+**MIRI:** Me dormía. Así sabía que había alguien en casa.
+
+*Aldric no contesta. Se sostiene de la mesa.*
+
+### C12-05-hold-2 · Alguien tiene que mirar
+
+**ALDRIC VANTORRE:** Ya está, hija. Ven aquí.
+
+**ALDRIC VANTORRE:** Quien sostiene eso bajó a ver cada pozo. Yo no bajé a ninguno.
+
+*Miri rodea la mesa y le toma la mano a su padre.*
+
+**ALDRIC VANTORRE:** Cierra los ojos.
+
+**MIRI:** No. Alguien de esta casa tiene que mirar.
 
 ## Finales
 

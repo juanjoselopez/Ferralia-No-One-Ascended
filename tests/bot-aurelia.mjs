@@ -240,7 +240,7 @@ export function installAurelia({ choice = 'dawn' } = {}) {
       return true;
     };
     if (id === 'ds_office' && state.has('C12-05') && player.frozen) {
-      input.touch(choice === 'dawn' ? 'down' : 'shoot', choice === 'dawn' ? beat % 60 < 6 : true);
+      input.touch(choice === 'dawn' ? 'down' : 'shoot', choice === 'dawn' ? beat % 60 < 6 : beat % 130 < 100);
       return true;
     }
     if (player.frozen) return tick?.(it);

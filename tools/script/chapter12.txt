@@ -386,6 +386,22 @@ miri: Yo te aseguré que no. || I assured you it wasn't.
 * SIBYL proyecta el fin de los Hacedores sobre los muros. Aldric lo mira completo. Envejece mientras lo mira.
 aldric: Cuarenta años mantuve encendida la llama. || For forty years I kept the flame burning.
 rook: La llama era el incendio. || The flame was the fire.
+## C12-05-cold | Ocho chimeneas
+* Aldric mira por el ventanal. Las ocho chimeneas, sin humo.
+aldric: Las fui contando desde aquí, a medida que se apagaban. || I counted them from here, as they went out.
+aldric: Con cada una esperé que alguien subiera a decirme que abajo hacía frío. || With each one I waited for someone to come up and tell me it was cold down there.
+rook: ¿Subió alguien? || Did anyone come?
+aldric: Varro. Con cifras. || Varro. With figures.
+miri: Te alcanzaba con bajar una vez. || All you had to do was go down once.
+aldric: Me daba miedo lo que iba a ver. Así que cada año pregunté un poco menos. || I was afraid of what I'd see. So every year I asked a little less.
+## C12-05-mother | La de los once
+miri: De mamá también me mentiste. Me dijiste que murió aquí, en su cama. || You lied to me about Mom too. You said she died here, in her bed.
+aldric: Se fue a plantar un bosque, y no la seguí. Me dio vergüenza decirte que se podía ir. || She left to plant a forest, and I didn't follow her. I was ashamed to tell you a person could leave.
+aldric: Hace un tiempo llegó una carta sin remitente. La de tus once años. || A while ago a letter came with no sender. The one for when you turned eleven.
+* Miri deja de respirar un momento.
+miri: ¿La leíste? || You read it?
+aldric: Entera. Es lo primero que leo hasta el final en muchos años. || All of it. It's the first thing I've read to the end in many years.
+aldric: La tengo aquí. En el bolsillo, para que Varro no la archivara. || I have it here. In my pocket, so Varro wouldn't file it away.
 ## C12-05-letter | A.
 * Rook deja sobre la mesa la carta de Elia. Aldric la lee de pie. No dice qué dice. La dobla por los mismos pliegues.
 aldric: Siempre escribió mejor que yo. || She always wrote better than I did.
@@ -401,8 +417,37 @@ miri: Nada, papá. || Nothing, Dad.
 ## C12-05-gun | La decisión
 * Aldric abre un cajón, saca un arma antigua y la deja sobre la mesa, del lado de Rook. Rook toma el arma y apunta hacia Aldric.
 aldric: Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor. || I signed every page. I didn't read them. I don't know if that makes me better or worse.
-* Miri no habla. Mira a Rook.
-! LA DECISIÓN · Disparar o bajar el arma, con los botones de siempre
+## C12-05-shield | En el medio
+* Miri cruza el despacho y se pone entre el arma y su padre.
+miri: No. || No.
+aldric: Miri, hazte a un lado. || Miri, step aside.
+miri: Ya me hiciste a un lado una vez, papá. Con llave. || You already set me aside once, Dad. With a lock.
+* Le habla a Rook. No levanta la voz.
+miri: Sé lo que hizo. Vi los pozos. Vi a Lía toser. || I know what he did. I saw the wells. I saw Lía coughing.
+miri: No te pido que lo perdones. Yo todavía no sé si puedo. || I'm not asking you to forgive him. I don't know yet if I can.
+miri: Te pido que no seas tú. || I'm asking you not to be the one.
+! LA DECISIÓN · Disparar o bajar el arma. En pantalla se ve qué tecla hace cada cosa
+## C12-05-quiet | Sin apuro
+* Nadie se mueve. Por la ventana entra aire frío.
+aldric: Piénsalo todo lo que haga falta. Yo nunca lo hice. || Take all the time you need to think. I never did.
+## C12-05-hold-1 | Si insiste
+* El dedo en el gatillo. Miri no se mueve.
+miri: Cuando yo tenía diez años me enseñó a leer mapas. En esta mesa. || When I was ten he taught me to read maps. At this desk.
+miri: Me hacía buscar el camino de vuelta a casa, y no se levantaba hasta que yo lo encontraba. || He'd have me look for the way back home, and he wouldn't get up until I found it.
+aldric: Siempre elegías el más largo. || You always picked the longest one.
+miri: Para que no te fueras a trabajar. || So you wouldn't go back to work.
+## C12-05-hold-lid | La seña
+* Las manos de Miri hacen la seña solas. «Ruido.» «Casa.»
+miri: De noche se te caía la tapa de la olla. || At night you used to drop the pot lid.
+aldric: Lo siento. ¿Te despertaba? || I'm sorry. Did it wake you?
+miri: Me dormía. Así sabía que había alguien en casa. || It put me to sleep. It was how I knew somebody was home.
+* Aldric no contesta. Se sostiene de la mesa.
+## C12-05-hold-2 | Alguien tiene que mirar
+aldric: Ya está, hija. Ven aquí. || That's enough, Miri. Come here.
+aldric: Quien sostiene eso bajó a ver cada pozo. Yo no bajé a ninguno. || Whoever is holding that went down to see every well. I never went to one.
+* Miri rodea la mesa y le toma la mano a su padre.
+aldric: Cierra los ojos. || Close your eyes.
+miri: No. Alguien de esta casa tiene que mirar. || No. Somebody in this house has to look.
 # Finales
 # Final A · Óxido *(Rook dispara)*
 ## C12-fa-1 | FA-01 · El despacho

@@ -255,11 +255,14 @@ La mochila **se le devuelve a Miri** en su cuarto. Si se sigue explorando despu�
 
 ## 11. La decisión
 
-*Rook toma el arma y apunta hacia Aldric.* Desde ahí, propongo que **no aparezca un menú** *(ver [decisión 4](#16-lo-que-se-decidió))*:
+*Rook toma el arma y apunta hacia Aldric. Miri se pone en el medio.*
 
-- El arma está en la mano, y los botones son los de todo el juego: **disparar** o **bajar**.
-- No hay reloj, ni música, ni nadie que insista. Miri no habla.
-- Una línea chica abajo dice qué hace cada botón, para que nadie decida por accidente. Disparar pide mantener apretado.
+- **La pregunta se ve en pantalla,** con las dos respuestas y su tecla: **sí**, mantener apretado el disparo; **no**, pulsar abajo. La tecla cambia si se juega con control.
+- **Bajar el arma alcanza con una vez.** Para disparar hay que insistir tres veces.
+  - A la primera, Miri cuenta los mapas que Aldric le enseñó a leer. Si Rook sabe lo de la tapa, también eso.
+  - A la segunda, Aldric le pide que se aparte. Ella le toma la mano y no cierra los ojos.
+- **No hay reloj ni música.** Si nadie elige por un rato, Aldric dice una sola línea.
+- Antes de la decisión, Aldric habla de las ocho chimeneas, de Elia y de la carta de los once años. **Lo explica; no lo justifica.**
 - Después de la decisión no se puede cargar hasta terminar el final.
 
 ## 12. Los finales
@@ -343,7 +346,7 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 1. **La tapa la dejaba caer Aldric.** El hombre al que Rook puede matar es el origen del nombre que Miri le puso a Rook. No lo perdona ni lo justifica, pero pesa.
 2. **Se juega un tramo con Miri:** cuatro salas sin armas. Empieza al abrir la segunda ala.
 3. **Varro queda vivo,** sentado frente a una suma que no le da. En *Amanecer* pide ver la lista de turnos del hospital. En *Óxido* nadie sabe dónde está, y hay una raya de tiza nueva en Cogsend.
-4. **La decisión se toma con los botones del juego,** sin menú: sostener el disparo o bajar el arma.
+4. **La decisión se toma con los botones del juego:** sostener el disparo o bajar el arma. El autor pidió después que las dos opciones se vieran en pantalla, y que Miri se interpusiera.
 
 **Se dieron por buenas**
 

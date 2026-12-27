@@ -423,6 +423,22 @@ export const AURELIA: Record<string, Step[]> = {
     ...say('aldric', 'C12-05-b.1'),
     ...say('rook', 'C12-05-b.2'),
   ],
+  'C12-05-cold': [
+    ...say('aldric', 'C12-05-cold.1'),
+    ...say('aldric', 'C12-05-cold.2'),
+    ...say('rook', 'C12-05-cold.3'),
+    ...say('aldric', 'C12-05-cold.4'),
+    ...say('miri', 'C12-05-cold.5'),
+    ...say('aldric', 'C12-05-cold.6'),
+  ],
+  'C12-05-mother': [
+    ...say('miri', 'C12-05-mother.1'),
+    ...say('aldric', 'C12-05-mother.2'),
+    ...say('aldric', 'C12-05-mother.3'),
+    ...say('miri', 'C12-05-mother.4'),
+    ...say('aldric', 'C12-05-mother.5'),
+    ...say('aldric', 'C12-05-mother.6'),
+  ],
   'C12-05-letter': [
     ...say('aldric', 'C12-05-letter.1'),
   ],
@@ -437,6 +453,34 @@ export const AURELIA: Record<string, Step[]> = {
   ],
   'C12-05-gun': [
     ...say('aldric', 'C12-05-gun.1'),
+  ],
+  'C12-05-shield': [
+    ...say('miri', 'C12-05-shield.1'),
+    ...say('aldric', 'C12-05-shield.2'),
+    ...say('miri', 'C12-05-shield.3'),
+    ...say('miri', 'C12-05-shield.4'),
+    ...say('miri', 'C12-05-shield.5'),
+    ...say('miri', 'C12-05-shield.6'),
+  ],
+  'C12-05-quiet': [
+    ...say('aldric', 'C12-05-quiet.1'),
+  ],
+  'C12-05-hold-1': [
+    ...say('miri', 'C12-05-hold-1.1'),
+    ...say('miri', 'C12-05-hold-1.2'),
+    ...say('aldric', 'C12-05-hold-1.3'),
+    ...say('miri', 'C12-05-hold-1.4'),
+  ],
+  'C12-05-hold-lid': [
+    ...say('miri', 'C12-05-hold-lid.1'),
+    ...say('aldric', 'C12-05-hold-lid.2'),
+    ...say('miri', 'C12-05-hold-lid.3'),
+  ],
+  'C12-05-hold-2': [
+    ...say('aldric', 'C12-05-hold-2.1'),
+    ...say('aldric', 'C12-05-hold-2.2'),
+    ...say('aldric', 'C12-05-hold-2.3'),
+    ...say('miri', 'C12-05-hold-2.4'),
   ],
   'C12-fa-1': [
     ...say('miri', 'C12-fa-1.1'),

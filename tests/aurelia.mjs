@@ -173,14 +173,21 @@ if (only !== 'poderes') {
     // Nada ocurre si nadie elige.
     await g.wait(3000);
     const waits = await run((s, _, { state }) => s.room.def.id === 'ds_office' && !state.has('C12-dawn') && !state.has('C12-rust'));
-    await run(async (s, key) => window.held(key === 'down' ? 6 : 90, key), key);
-    for (let i = 0; i < 60; i++) {
+    const asked = () => g.page.evaluate(() => window.ferralia.game.scene.getScene('ui').children.list.some((item) => item.list?.some(({ text }) => /Dispararle|Disparar igual/.test(text ?? ''))));
+    const shown = await asked();
+    // Bajar el arma alcanza con una vez. Para disparar hay que insistir tres veces.
+    let holds = 0;
+    for (let i = 0; i < 90; i++) {
       if ((await g.info()).room === room) break;
+      if (await asked()) {
+        holds++;
+        await run(async (s, key) => window.held(key === 'down' ? 6 : 90, key), key);
+      }
       await g.skipTalk(4);
       await g.wait(400);
     }
     const info = await g.info();
-    check(`sin reloj ni menú, el botón decide (${flag})`, waits && info.room === room && info.flags.includes(flag), { waits, room: info.room });
+    check(`la pregunta y sus teclas se ven, y sin reloj el botón decide (${flag})`, waits && shown && holds === (key === 'down' ? 1 : 3) && info.room === room && info.flags.includes(flag), { waits, shown, holds, room: info.room });
   }
 
   // ------------------------------------------------------------ otra vuelta

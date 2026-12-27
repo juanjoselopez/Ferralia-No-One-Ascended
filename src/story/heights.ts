@@ -9,10 +9,12 @@ import { state } from '../core/state';
 import { BOSS_XP } from '../data/skills';
 import { Meridian } from '../entities/bosses/meridian';
 import { Varro } from '../entities/bosses/varro';
+import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import type { Hittable } from '../systems/combat';
 import { input } from '../systems/input';
 import type { Socket } from '../systems/shares';
+import { Verdict } from '../ui/verdict';
 import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
 import { reveal } from './endings';
@@ -367,36 +369,69 @@ const found: Story = (game) => {
 // --------------------------------------------------------- la decisión
 
 const HOLD_MS = 1100;
+/** Sin nadie que apure: después de un rato, Aldric dice algo, una sola vez. */
+const QUIET_MS = 12000;
 
-/** El arma está en la mano y los botones son los de siempre. No hay reloj, ni música, ni nadie que insista. */
-function decide(game: GameScene): Promise<'rust' | 'dawn'> {
-  const { player, ui } = game;
-  const gauge = game.add.graphics().setDepth(DEPTH.light + 1);
-  let [held, shown] = [0, 0];
+/** El arma está en la mano. La pregunta y las dos teclas quedan en pantalla hasta que alguien elige. No hay reloj ni música. */
+function ask(game: GameScene, question: TextKey, quiet = false): Promise<'shoot' | 'lower' | 'quiet'> {
+  const verdict = new Verdict(game.ui, question);
+  let held = 0;
+  let still = 0;
   // Quien venía apretando el botón para pasar el diálogo no decide sin querer.
   let ready = false;
   return new Promise((resolve) => {
+    const close = (): void => {
+      game.events.off('update', step);
+      game.events.off('shutdown', close);
+      verdict.destroy();
+    };
     const step = (): void => {
       const dt = Math.min(40, game.game.loop.delta);
       ready ||= !input.down('shoot') && !input.down('down');
-      shown -= dt;
-      if (shown <= 0) {
-        ui.hint('hint.decide', 5200);
-        shown = 5000;
-      }
       held = ready && input.down('shoot') ? held + dt : Math.max(0, held - dt * 3);
-      gauge.clear();
-      if (held > 0) gauge.fillStyle(0x1a1420, 0.8).fillRect(player.x - 21, player.y - 66, 42, 5).fillStyle(0xe05a48, 1).fillRect(player.x - 20, player.y - 65, 40 * Math.min(1, held / HOLD_MS), 3);
-      const lowered = ready && input.pressed('down');
-      if (held < HOLD_MS && !lowered) return;
-      game.events.off('update', step);
-      gauge.destroy();
-      ui.hint('hint.decide', 1);
-      resolve(lowered ? 'dawn' : 'rust');
+      still = held > 0 ? 0 : still + dt;
+      verdict.held(held / HOLD_MS);
+      const answer = ready && input.pressed('down') ? 'lower' : held >= HOLD_MS ? 'shoot' : quiet && still >= QUIET_MS ? 'quiet' : undefined;
+      if (!answer) return;
+      close();
+      resolve(answer);
     };
     game.events.on('update', step);
-    game.events.once('shutdown', () => game.events.off('update', step));
+    game.events.once('shutdown', close);
   });
+}
+
+/** Bajar el arma alcanza con una vez. Para disparar hay que insistir: Miri está en el medio, y no se corre sola. */
+async function decide(game: GameScene, miri: Phaser.GameObjects.Sprite): Promise<'rust' | 'dawn'> {
+  const { player, ui } = game;
+  const pleas = [
+    async (): Promise<void> => {
+      await ui.talk('C12-05-hold-1');
+      if (!state.has('C12-lid')) return;
+      miri.play('miri/sign');
+      await ui.talk('C12-05-hold-lid');
+      miri.play('miri/idle');
+    },
+    () => ui.talk('C12-05-hold-2', (line) => {
+      if (line === 2) void walk(game, miri, 'miri', 29.2, 1500).then(() => miri.setFlipX(true));
+    }),
+  ];
+  let quiet = true;
+  for (let told = 0; ; ) {
+    const answer = await ask(game, told ? 'verdict.still' : 'verdict.shoot', quiet);
+    if (answer === 'lower') return 'dawn';
+    if (answer === 'quiet') {
+      quiet = false;
+      await ui.talk('C12-05-quiet');
+    } else {
+      const plea = pleas[told++];
+      if (!plea) return 'rust';
+      quiet = false;
+      await plea();
+    }
+    player.pose('rook/shoot');
+    await game.wait(300);
+  }
 }
 
 const last: Story = (game) => {
@@ -416,6 +451,8 @@ const last: Story = (game) => {
     const wall = new Shadowplay(game);
     await wall.play();
     await ui.talk('C12-05-b');
+    await ui.talk('C12-05-cold');
+    await ui.talk('C12-05-mother');
     if (state.data.pickups.includes('item.elia')) {
       await ui.talk('C12-05-letter');
       state.set('C12-05-letter');
@@ -423,17 +460,24 @@ const last: Story = (game) => {
     if (state.done('count.envelope.4')) await ui.talk('C12-05-reports');
     if (state.has('C12-lid')) await ui.talk('C12-05-lid');
     wall.end();
-    await player.walkTo(20 * TILE);
+    await player.walkTo(18.4 * TILE);
     aldric.setFlipX(true);
     audio.sfx('clank');
     const gun = put(game, 'oldgun', 24.4, 16.6, 8);
     await game.wait(900);
-    gun.destroy();
+    // Del escritorio a la mano: se ve en todo momento.
+    gun.setFlipX(true).setPosition(player.x + 22, player.y - 15).setDepth(DEPTH.player + 1);
     player.pose('rook/shoot');
     await ui.talk('C12-05-gun');
+    player.pose('rook/shoot');
+    // Miri se mete en el medio.
+    await walk(game, miri, 'miri', 23, 900);
+    miri.setFlipX(true);
+    await ui.talk('C12-05-shield');
     state.set('C12-05');
     player.pose('rook/shoot');
-    const choice = await decide(game);
+    const choice = await decide(game, miri);
+    gun.destroy();
     await ending(game, choice, miri, aldric);
   });
 };

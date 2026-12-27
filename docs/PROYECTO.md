@@ -198,6 +198,12 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · La decisión del Despacho
+
+- **Las opciones no se veían:** el aviso se escondía durante las escenas. Ahora la pregunta está en pantalla, con la tecla para sí y la tecla para no (`src/ui/verdict.ts`).
+- **Miri se pone en el medio.** Bajar el arma alcanza con una vez; para disparar hay que insistir tres.
+- **Más de Aldric antes de decidir:** las ocho chimeneas, Elia y la carta que Miri le mandó sin remitente en el capítulo 4.
+
 ### 2026-12-27 · Diecinueve notas del autor sobre el capítulo 12
 
 - **El Reparto no deja encerrado a nadie.** Se usa con E, no ataca y no se pierde. Un cable muestra qué mueve cada toma. La cuenta nueva `tests/shares.mjs` encontró cuatro salas con trampa además de las anotadas: se les agregó por dónde volver.
@@ -216,7 +222,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **La regla es repartir.** Las cargas se sacan de un lugar y se ponen en otro; nunca hay más.
 - **Poderes:** Reparto, la mochila MK-12 de Miri y el último nivel de cuatro armas.
 - **Se juega con Miri** cuatro salas, sin armas.
-- **Decisiones del autor:** la tapa la dejaba caer Aldric; Varro queda vivo; la decisión se toma con los botones, sin menú.
+- **Decisiones del autor:** la tapa la dejaba caer Aldric; Varro queda vivo; la decisión se toma con los botones.
 - **Dos finales que se caminan,** *Óxido* y *Amanecer*, con créditos. Después vuelve la víspera y la portada cambia según lo visto.
 - **Tres misiones principales y cinco secundarias.** Tres personajes nuevos: Hipólito, Eusebio y Perpetua.
 - **Catorce temas nuevos** y trece fondos, con la plaza de día.
