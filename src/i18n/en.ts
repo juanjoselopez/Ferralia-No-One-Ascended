@@ -105,6 +105,7 @@ export const en: Record<TextKey, string> = {
   'title.version': 'Prologue to Chapter 12 · test version',
 
   'menu.resume': 'Resume',
+  'menu.again': 'Restart this room',
   'menu.retry': 'Return to last Beacon',
   'menu.options': 'Options',
   'menu.controls': 'Controls',
@@ -173,6 +174,9 @@ export const en: Record<TextKey, string> = {
   'ui.saved': 'Game saved',
   'ui.unsaved': 'This browser does not allow saving',
   'ui.talk': 'Talk',
+  'ui.pull': 'Take charge',
+  'ui.put': 'Place charge',
+  'ui.radio': 'on the radio',
   'ui.look': 'Examine',
   'ui.enter': 'Enter',
   'ui.rest': 'Rest',

@@ -33,6 +33,8 @@ export function eveOfHeights(game: GameScene): boolean {
   stage(game, 41, -1);
   const barnaby = things.npcs.get('barnaby')?.setPosition(36.4 * TILE, 17 * TILE);
   barnaby?.play('barnaby/sit').setFlipX(false);
+  // Pip entra por la derecha: por la izquierda está la tarima.
+  const pip = things.npcs.get('pip')?.setPosition(62 * TILE, 19 * TILE).setFlipX(true);
   const ines = things.npcs.get('ines')?.setPosition(39.2 * TILE, 17 * TILE).setFlipX(true);
   void game.wait(1200).then(async () => {
     await ui.interlude('room.lantern', 'time.night2');
@@ -41,7 +43,6 @@ export function eveOfHeights(game: GameScene): boolean {
     await ui.talk('C12-eve-1', (line) => line === 4 && ines?.play('ines/idle'));
     state.set('C12-eve-1');
     await game.wait(500);
-    const pip = things.npcs.get('pip');
     if (pip) await walk(game, pip, 'pip', 43.6, 2300);
     pip?.setFlipX(true);
     player.face(1);

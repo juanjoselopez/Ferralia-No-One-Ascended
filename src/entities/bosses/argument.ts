@@ -25,6 +25,9 @@ const KEYS = { rounds: 3, volleyMs: 1500, marks: 3, nearPx: 30, turnMs: 1900, sl
 
 export class Argument extends Boss {
   readonly title = 'boss.argument';
+  get rounds(): readonly [number, number] {
+    return [this.phase, 3];
+  }
   private readonly ground: GlassFloor;
   private marks_: number[] = [];
   private firing = 0;

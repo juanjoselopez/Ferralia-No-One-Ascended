@@ -924,8 +924,9 @@ export const QUESTS: readonly QuestDef[] = [
     reward: { xp: { wrench: 15, gauntlet: 25 } },
   },
   {
-    id: 'fourdoors', kind: 'main', trunk: true, name: 'quest.fourdoors', start: 'C12-eve-2',
+    id: 'fourdoors', kind: 'main', trunk: true, name: 'quest.fourdoors', start: 'ch11.done',
     steps: [
+      { done: 'C12-eve-2', text: 'quest.fourdoors.0', room: 'lantern' },
       { done: 'C12-ride', text: 'quest.fourdoors.1', room: 'fu_base' }, { done: 'C12-share', text: 'quest.fourdoors.2', room: 've_hall' },
       { done: 'hedge.dead', text: 'quest.fourdoors.3', room: 'hu_hedge' }, { done: 'index.dead', text: 'quest.fourdoors.4', room: 'lb_index' },
       { done: 'china.dead', text: 'quest.fourdoors.5', room: 'ck_china' }, { done: 'board.dead', text: 'quest.fourdoors.6', room: 'sn_board' },

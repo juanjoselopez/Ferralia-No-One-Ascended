@@ -23,7 +23,7 @@ export const RIDE_ROOMS: RoomDef[] = [
     // Una estación que nadie de Cogsend usó nunca.
     ...RIDE, id: 'fu_base', name: 'room.fu_base', width: 64, height: 26, map: [1, 8, 2, 1],
     solids: shell(64, 26, 22),
-    props: [...row('flowercrate', 22, 14, 17, 40, 43), ...row('cablecar', 22, 30), ...row('lamppost12', 22, 10, 24, 48), ...row('sign12/0', 22, 20)],
+    props: [...row('flowercrate', 22, 14, 17, 40, 43), ...row('cablecar', 22, 30), ...row('lamppost12', 22, 10, 36, 48), ...row('sign12/0', 22, 20)],
     npcs: [{ id: 'hipolito', x: 24, y: 22, talk: 'C12-hipolito-1', again: 'C12-hipolito-2', after: [{ when: ['C12-04'], talk: 'C12-hipolito-3' }] }],
     exits: [{ rect: [4, 19, 2, 3], to: 'plaza', spawn: 'beacon', door: true }, east(64, 22, 'fu_rise', 'C12-ride')],
     spawns: { left: [5, 22], right: [60, 22] },
@@ -54,7 +54,7 @@ export const HALL_ROOMS: RoomDef[] = [
     ],
     beacon: { x: 60, y: 32, spawn: 'beacon' },
     props: [...row('manager/0', 17, 15), ...row('manager/1', 17, 21), ...row('manager/2', 17, 27), ...row('manager/3', 17, 33), ...row('manager/4', 17, 70), ...row('manager/5', 17, 76), ...row('manager/6', 17, 82), ...row('manager/7', 17, 88),
-      ...row('bigclock12', 25, 52), ...row('door12/0', 32, 11), ...row('door12/1', 32, 29), ...row('door12/2', 32, 73), ...row('door12/3', 32, 93), ...row('armor', 32, 18, 36, 66, 84)],
+      ...row('bigclock12', 25, 52), ...row('door12/0', 32, 11), ...row('door12/1', 32, 29), ...row('door12/2', 32, 73), ...row('door12/3', 32, 93), ...row('armor', 32, 18, 36, 69, 84)],
     npcs: [{ id: 'perpetua', x: 66, y: 32, talk: 'C12-perpetua-1', again: 'C12-perpetua-2', requires: 'C12-share', faceLeft: true, until: 'C12-perpetua-3', after: [{ when: ['wings.two'], talk: 'C12-perpetua-3', once: true }] }],
     pickups: [{ kind: 'gear', id: 'gear.portraits', x: 98, y: 20 }],
     hints: [{ x: 20, range: 5, text: 'hint.share', until: 'C12-door-any' }, { x: 34, range: 4, text: 'hint.nobody', until: 'gear.portraits', needs: 'C12-share' }],
@@ -86,6 +86,7 @@ export const GARDEN_ROOMS: RoomDef[] = [
     // Un estanque para cuatro cisnes.
     ...GARDEN, id: 'hu_swans', name: 'room.hu_swans', width: 104, height: 34, map: [4, 1, 3.4, 1.2],
     solids: [...shell(104, 34, 30), [100, 2, 1, 24], [34, 14, 30, 2], [66, 20, 12, 2]],
+    platforms: [[79, 25, 4]],
     carve: [[14, 30, 10, 2], [54, 30, 14, 2]],
     water: [{ x: 14, w: 10, level: 30.4 }, { x: 54, w: 14, level: 30.4 }],
     sockets: [{ x: 9, y: 30, on: true }, { x: 40, y: 30, on: true, look: 'fountain', jet: [48, 16, 30] }, { x: 26, y: 30, look: 'fan', lift: [30, 30, 13] }, { x: 90, y: 30, look: 'door' }],
@@ -140,7 +141,7 @@ export const LIBRARY_ROOMS: RoomDef[] = [
     // Todo lo que mandaron las fábricas, encuadernado.
     ...LIBRARY, id: 'lb_stacks', name: 'room.lb_stacks', width: 92, height: 34, map: [1, 4.4, 3, 1.2],
     solids: [...shell(92, 34, 30), [88, 2, 1, 24], [24, 20, 3, 10], [44, 2, 3, 16], [44, 22, 3, 8], [64, 12, 3, 18], [30, 12, 12, 2], [72, 16, 14, 2]],
-    platforms: [[18, 25, 6], [28, 24, 6], [36, 18, 6], [48, 24, 6], [56, 18, 7]],
+    platforms: [[18, 25, 6], [28, 24, 6], [36, 18, 6], [48, 24, 6], [56, 18, 7], [67, 25, 4], [67, 20, 4]],
     sockets: [{ x: 10, y: 30, on: true }, { x: 38, y: 30, steps: [[40, 26, 3]] }, { x: 52, y: 30, on: true }, { x: 80, y: 30, look: 'door' }],
     locks: [{ id: 'lock.stacks', column: 88, floor: 30, needs: [3] }],
     props: [...row('bookwall/0', 30, 14, 34, 58, 76), ...row('bookwall/1', 30, 20, 41, 70), ...row('ladder12', 30, 16, 60), ...row('greenlamp', 16, 76)],
@@ -176,7 +177,7 @@ export const LIBRARY_ROOMS: RoomDef[] = [
   {
     ...LIBRARY, id: 'lb_rafters', name: 'room.lb_rafters', width: 64, height: 58, map: [4, 5.4, 2.4, 2],
     solids: [...shell(64, 58, 54, 54, 12), [58, 2, 1, 6], [40, 12, 23, 2], [2, 40, 16, 2], [28, 34, 16, 2], [44, 44, 14, 2], [6, 24, 14, 2], [28, 18, 8, 2]],
-    platforms: [[20, 48, 5], [22, 29, 4], [46, 26, 5]],
+    platforms: [[20, 48, 5], [22, 29, 4], [46, 26, 5], [59, 49, 4]],
     sockets: [{ x: 14, y: 54, on: true }, { x: 30, y: 54, look: 'fan', lift: [26.4, 54, 32] }, { x: 50, y: 44, on: true }, { x: 32, y: 34, look: 'fan', lift: [21.5, 44, 17] }, { x: 48, y: 12, look: 'door' }],
     locks: [{ id: 'lock.rafters', column: 58, floor: 12, needs: [4] }],
     rings: [[38, 27], [40, 20]],
@@ -212,7 +213,7 @@ export const KITCHEN_ROOMS: RoomDef[] = [
     solids: [...shell(96, 32, 28), [54, 2, 2, 22], [18, 16, 14, 2]],
     carve: [[34, 28, 9, 3], [66, 28, 12, 3]],
     molten: [{ x: 34, w: 9, low: 28.6, hot: true }, { x: 66, w: 12, low: 28.6, hot: true }],
-    sockets: [{ x: 14, y: 28, on: true, look: 'stove' }, { x: 28, y: 28, look: 'fan', steps: [[34, 25, 3], [40, 25, 3]] }, { x: 48, y: 28, look: 'door', gates: [[54, 28], [55, 28]] }, { x: 60, y: 28, on: true, look: 'stove', steps: [[69, 24, 6]] }],
+    sockets: [{ x: 14, y: 28, on: true, look: 'stove' }, { x: 28, y: 28, steps: [[34, 25, 3], [40, 25, 3]] }, { x: 48, y: 28, look: 'door', gates: [[54, 28], [55, 28]] }, { x: 60, y: 28, on: true, steps: [[69, 24, 6]] }],
     flares: [[22, 28, 21, 2600, 0], [88, 28, 21, 2600, 0.5]],
     props: [...row('oven12', 28, 8, 51, 84), ...row('platestack', 28, 18, 92), ...row('potrack', 6, 26, 46, 64, 86)],
     enemies: [['cooker', 24, 28], ['footman', 46, 28], ['cooker', 62, 28], ['cooker', 84, 28], ['duster', 74, 14]],
@@ -297,6 +298,7 @@ export const SALON_ROOMS: RoomDef[] = [
     // Un barco de hielo, para que se vea lindo hasta la medianoche.
     ...SALON, id: 'sn_ice', name: 'room.sn_ice', width: 96, height: 46, map: [18, 7, 3.2, 1.8],
     solids: [[0, 14, 14, 32], [14, 42, 82, 4], [0, 0, 1, 10], [95, 0, 1, 38], [0, 0, 96, 2], [91, 2, 1, 36], [34, 28, 12, 2], [58, 18, 14, 2], [78, 30, 10, 2]],
+    platforms: [[19, 28, 4]],
     swings: [{ x: 24, y: 6, length: 14, degrees: 24, ms: 3600, size: [6, 2] }, { x: 52, y: 8, length: 12, degrees: 26, ms: 3400, offset: 0.4, size: [6, 2] }],
     sockets: [{ x: 8, y: 14, on: true }, { x: 38, y: 28, on: true }, { x: 64, y: 18, look: 'door' }, { x: 84, y: 42, look: 'door' }],
     locks: [{ id: 'lock.ice', column: 91, floor: 42, needs: [2, 3] }],

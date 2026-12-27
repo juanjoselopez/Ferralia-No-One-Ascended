@@ -43,7 +43,7 @@ export const NURSERY_ROOMS: RoomDef[] = [
   {
     // Entre las paredes se oye la casa.
     ...NURSERY, id: 'mr_walls', name: 'room.mr_walls', width: 84, height: 26, map: [0, 0, 0, 0],
-    solids: [...shell(84, 26, 22), [24, 2, 1, 16], [54, 2, 1, 16], [32, 19, 8, 3], [40, 16, 6, 6], [62, 19, 7, 3], [69, 16, 6, 6]],
+    solids: [...shell(84, 26, 22), [24, 2, 1, 16], [54, 2, 1, 16], [32, 19, 8, 3], [40, 16, 6, 6], [46, 19, 2, 3], [62, 19, 7, 3], [69, 16, 6, 6]],
     sockets: [{ x: 19, y: 22, look: 'door', gates: [[24, 22]], lingerMs: 3200 }, { x: 49, y: 22, look: 'door', gates: [[54, 22]], lingerMs: 3200 }],
     hints: [{ x: 18, range: 6, text: 'hint.slowdoor', until: 'C12-mr-4' }],
     props: [...row('pipe12', 22, 10, 36, 78), ...row('laundry', 22, 50)],

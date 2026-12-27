@@ -20,6 +20,13 @@ export interface MenuItem {
   adjust?: (direction: number) => void;
 }
 
+/** El renglón que sigue. Con la flecha sostenida se detiene en la punta; una pulsación nueva da la vuelta. */
+export function step(index: number, move: number, size: number): number {
+  const next = index + move;
+  if (next >= 0 && next < size) return next;
+  return input.pressed('up') || input.pressed('down') ? (next + size) % size : index;
+}
+
 export class Menu {
   private items: MenuItem[] = [];
   private index = 0;
@@ -128,11 +135,13 @@ export class Menu {
   }
 
   tick(): void {
-    const move = Number(input.pressed('down')) - Number(input.pressed('up'));
+    const move = Number(input.nudged('down')) - Number(input.nudged('up'));
     const side = Number(input.pressed('right')) - Number(input.pressed('left'));
     const item = this.items[this.index];
     if (move) {
-      this.index = (this.index + move + this.items.length) % this.items.length;
+      const next = step(this.index, move, this.items.length);
+      if (next === this.index) return;
+      this.index = next;
       audio.sfx('select');
       this.draw();
     } else if (side && item?.adjust) {

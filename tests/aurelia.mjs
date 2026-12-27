@@ -52,11 +52,11 @@ if (only !== 'cierre') {
     const [from, , , door] = shares.sockets;
     const count = () => shares.sockets.filter(({ on }) => on).length + (shares.held ? 1 : 0);
     const before = count();
-    await window.held(3, 'down', 'spark');
+    await window.held(3, 'interact');
     const took = { held: shares.held, off: !from.on };
     player.body.reset(door.x, 24 * 16);
     await window.frames(8);
-    await window.held(3, 'down', 'spark');
+    await window.held(3, 'interact');
     await window.frames(30);
     const shut = s.barriers.filter((item) => item.body?.enable && Math.abs(item.x - 58.5 * 16) < 20).length;
     return { ...took, on: door.on, empty: !shares.held, same: before === count(), shut };
@@ -64,34 +64,22 @@ if (only !== 'cierre') {
   check('la carga sale de un lugar, entra en otro y nunca hay más', share.held && share.off && share.on && share.empty && share.same && share.shut === 0, share);
 
   await bench('sn_carriage', 16, 24);
-  const slam = await run(async (s) => {
+  const kept = await run(async (s) => {
     const { shares, player } = s;
-    await window.held(3, 'down', 'spark');
+    await window.held(3, 'interact');
     player.body.reset(22 * 16, 24 * 16);
-    const foe = s.spawn('footman', 24, 24);
-    foe.think = foe.act = () => undefined;
+    s.spawn('footman', 24, 24);
     await window.frames(10);
-    const hp = foe.hp;
-    foe.charged = false;
     await window.held(3, 'down', 'spark');
-    await window.frames(80);
-    return { hurt: hp - foe.hp, held: shares.held, home: shares.sockets[0].on };
+    await window.held(3, 'attack');
+    player.hurt(1, player.x + 10);
+    await window.frames(60);
+    return { held: shares.held, home: shares.sockets[0].on };
   });
-  check('soltarla contra el suelo golpea, y la carga vuelve sola', slam.hurt > 0 && !slam.held && slam.home, slam);
+  check('ni pegar, ni cambiar de chip, ni recibir un golpe hacen perder la carga', kept.held && !kept.home, kept);
 
-  const kinds = ['footman', 'swan', 'gilded'];
-  for (const kind of kinds) {
-    await bench('sn_carriage', 26, 24);
-    const theft = await run(async (s, kind) => {
-      const foe = s.spawn(kind, 28.8, 24);
-      foe.think = foe.act = () => undefined;
-      await window.frames(6);
-      const had = foe.charged === true;
-      await window.held(3, 'down', 'spark');
-      return { had, held: s.shares.held, left: foe.charged };
-    }, kind);
-    check(`a un enemigo con carga se la puede quitar (${kind})`, theft.had && theft.held && !theft.left, theft);
-  }
+  await bench('sn_carriage', 80, 24, { spawn: 'right' });
+  check('al volver por la salida, el paso está libre', await run((s) => s.barriers.filter((item) => item.body?.enable && Math.abs(item.x - 58.5 * 16) < 20).length === 0));
 
   // ------------------------------------------------------------ la mochila
   const height = async (abilities, minus) => {
@@ -120,14 +108,34 @@ if (only !== 'cierre') {
     const { player, shares } = s;
     const skin = player.frame.name.startsWith('miri/');
     const hp = state.data.hp;
-    await window.held(3, 'down', 'spark');
+    await window.held(3, 'interact');
     await window.frames(20);
     const open = shares.sockets[0].on;
     player.hurt(3, player.x + 10);
     await window.held(8, 'attack');
-    return { guest: state.guest, skin, open, unhurt: state.data.hp === hp, swings: /slash|shoot/.test(player.anims.currentAnim?.key ?? '') };
+    // Se prueba cada botón de Rook, en el suelo y en el aire: nunca se ve como Rook.
+    const wrong = new Set();
+    const watch = () => !player.frame.name.startsWith('miri/') && wrong.add(player.frame.name);
+    for (const keys of [['attack'], ['shoot'], ['spark'], ['dash'], ['up', 'attack'], ['down', 'attack'], ['jump'], ['jump', 'attack'], ['jump', 'shoot'], ['jump', 'dash'], ['down', 'dash'], ['tools'].slice(1)]) {
+      await window.frames(16, () => (keys.forEach((key) => window.ferralia.input.touch(key, true)), watch()));
+      keys.forEach((key) => window.ferralia.input.touch(key, false));
+      await window.frames(14, watch);
+    }
+    return { guest: state.guest, skin, open, unhurt: state.data.hp === hp, wrong: [...wrong] };
   });
-  check('Miri lleva una carga, no pelea y nada la hiere', miri.guest && miri.skin && miri.open && miri.unhurt && !miri.swings, miri);
+  check('Miri lleva una carga, no pelea, nada la hiere y nunca se ve como Rook', miri.guest && miri.skin && miri.open && miri.unhurt && !miri.wrong.length, miri);
+  // Desde el rincón donde quedaba encerrada, vuelve.
+  await bench('mr_walls', 50.6, 22);
+  check('Miri puede volver desde el otro lado de los bloques', await run(async (s) => {
+    const { player } = s;
+    for (let i = 0; i < 700 && player.x > 30 * 16; i++) {
+      window.ferralia.input.touch('left', true);
+      window.ferralia.input.touch('jump', player.grounded ? i % 8 < 6 : player.body.velocity.y < 0);
+      await window.frame();
+    }
+    ['left', 'jump'].forEach((key) => window.ferralia.input.touch(key, false));
+    return player.x <= 30 * 16;
+  }));
   await bench('ve_hall', 60, 32, { spawn: 'beacon' });
   check('al volver, Rook tiene todo lo suyo', await run((s, _, { state }) => !state.guest && s.player.frame.name.startsWith('rook/')));
 

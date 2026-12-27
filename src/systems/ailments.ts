@@ -162,6 +162,8 @@ export class Ailments {
   /** Lo que el lugar provoca sin que nadie golpee: agua y oscuridad. */
   private surroundings(dt: number): void {
     const { player, gloom, lamp } = this.game;
+    // Miri creció en esa oscuridad: no le da miedo.
+    if (state.guest) return;
     if (player.wade.medium === 'water') {
       this.quench();
       this.heal();

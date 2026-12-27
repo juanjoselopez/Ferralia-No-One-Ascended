@@ -5,6 +5,7 @@ import { COLOR, VIEW_H, VIEW_W } from '../../config/display';
 import { t, type TextKey } from '../../i18n';
 import { input } from '../../systems/input';
 import { drawMap } from '../mapView';
+import { step } from '../menu';
 import { centered, label, panel } from '../widgets';
 import { collectionEntries, type Entry, questEntries, skillEntries, toolEntries } from './entries';
 import { drawList } from './listPage';
@@ -40,14 +41,16 @@ export class Notebook {
 
   tick(): void {
     const turn = Number(input.pressed('right')) - Number(input.pressed('left'));
-    const move = Number(input.pressed('down')) - Number(input.pressed('up'));
+    const move = Number(input.nudged('down')) - Number(input.nudged('up'));
     if (turn) {
       this.page = (this.page + turn + PAGES.length) % PAGES.length;
       this.index = 0;
     } else if (move) {
       const size = PAGES[this.page]?.entries?.().length ?? 0;
       if (!size) return;
-      this.index = (this.index + move + size) % size;
+      const next = step(this.index, move, size);
+      if (next === this.index) return;
+      this.index = next;
     } else if (input.pressed('interact') || input.pressed('jump') || input.pressed('attack')) {
       const pick = PAGES[this.page]?.entries?.()[this.index]?.pick;
       if (!pick) return;

@@ -19,7 +19,9 @@ export function installAurelia({ choice = 'dawn' } = {}) {
       walk(Math.abs(dx) > 4 ? Math.sign(dx) : 0);
       const wall = room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6);
       const edge = player.grounded && !firm(it, player.x + Math.sign(dx) * 10);
-      press('jump', player.grounded ? (wall || edge) && frame % 8 < 6 : player.body.velocity.y < 0);
+      // Sobre el metal caliente usa también el segundo salto.
+      const over = room.def.id === 'ck_ovens' && !player.grounded && player.body.velocity.y > 60 && !player.airJumpUsed && ![0, 1, 2, 3].some((k) => room.isSolid(player.x, player.y + 4 + k * 16));
+      press('jump', player.grounded ? (wall || edge) && frame % 8 < 6 : player.body.velocity.y < 0 || (over && frame % 4 < 2));
       return false;
     }
     press('jump', false);
@@ -40,11 +42,8 @@ export function installAurelia({ choice = 'dawn' } = {}) {
     return true;
   }
 
-  /** Abajo y Chispa, una vez cada tanto. */
-  const hand = ({ press, frame }) => {
-    press('down', true);
-    press('spark', frame % 24 > 10 && frame % 24 < 16);
-  };
+  /** El botón de usar, una vez cada tanto. */
+  const hand = ({ frame }) => input.touch('interact', frame % 24 > 10 && frame % 24 < 16);
   /** Lo que busca está más abajo y pisa una repisa que se atraviesa: se deja caer. */
   const sink = ({ player, room, walk, press, frame, up }) => {
     if (up > -24 || !player.grounded || room.isSolid(player.x, player.y + 4) || !room.isPlatform(player.x, player.y + 4)) return false;
@@ -53,7 +52,7 @@ export function installAurelia({ choice = 'dawn' } = {}) {
     press('jump', frame % 10 < 5);
     return true;
   };
-  const rest = ({ press }) => (press('down', false), press('spark', false));
+  const rest = () => input.touch('interact', false);
 
   Object.assign(window.botModes, {
     /** Saca la carga de una toma: [columna, fila, 'toma', cuál]. */
@@ -167,6 +166,8 @@ export function installAurelia({ choice = 'dawn' } = {}) {
       }
       if (held) return carry(it, undefined, sockets.filter(({ on }) => !on).sort((a, b) => Math.abs(a.x - it.player.x) - Math.abs(b.x - it.player.x))[0]);
       const chair = sockets[boss.seat];
+      const later = sockets[boss.upNext];
+      if (later?.on && boss.wait > 900) return carry(it, later, undefined);
       if (chair?.on) return carry(it, chair, undefined);
       if (approach(it, boss.x)) it.pulse('attack', 16);
     },
@@ -195,12 +196,14 @@ export function installAurelia({ choice = 'dawn' } = {}) {
       }
       if (boss.phase === 0 && boss.exposed <= 0) {
         if (shares.held) return carry(it, undefined, dark);
-        // Debajo de él, cuando baja, le saca una.
-        if (boss.y > 19 * T - 100 && Math.abs(player.x - boss.x) < 60) return hand(it);
         rest(it);
+        const drop = nearest(boss.drops);
+        if (drop) return void stand(it, drop.x, 8);
+        // Le tira desde un tramo con luz.
         const lit = nearest(cells.filter(({ on }) => on));
-        if (lit) stand(it, lit.x + 14, 10);
-        return;
+        if (lit && !stand(it, lit.x + 14, 26)) return;
+        if (Math.sign(boss.x - player.x) !== player.facing) return void it.walk(Math.sign(boss.x - player.x));
+        return void pulse(Math.abs(boss.x - player.x) < 60 ? 'attack' : 'shoot', 12);
       }
       if (Math.abs(boss.x - player.x) > 26) it.walk(Math.sign(boss.x - player.x));
       const high = player.y - boss.y;

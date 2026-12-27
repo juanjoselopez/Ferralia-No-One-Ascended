@@ -244,16 +244,25 @@ Comparten botón con el Garfio: la cadena sale solo si hay algo que agarrar.
 
 | Movimiento | Cómo | Para qué |
 | --- | --- | --- |
-| **Reparto** | ▾ y V junto a una carga | Sacarla, ponerla en otra toma o quitársela a un enemigo. Lejos de todo, la estrella contra el suelo |
+| **Reparto** | E junto a una toma | Sacar la carga, o poner la que se lleva. No sirve para atacar y no se pierde |
 | **MK-12, prestada** | Z sostenido al empezar a caer | Un segundo de empuje hacia arriba. Se recarga al pisar |
 | **Decidir** | Sostener C, o apretar ▾ | Solo una vez en el juego |
 
 ### El Reparto
 
-- `src/systems/shares.ts` guarda las tomas de la sala y la carga que Rook lleva. El total nunca cambia: lo que se suelta contra el suelo vuelve a donde estaba.
+- `src/systems/shares.ts` guarda las tomas de la sala y la carga que Rook lleva. El total nunca cambia: una carga está en una toma o en la mano. Se usa con el botón de hablar, por `things`.
+- Un cable dibujado une cada toma con lo que mueve. Lo que se ve es lo que hace: ventilador sopla, fuente cierra el paso, llave abre una puerta y lámpara alumbra o enciende peldaños.
+- Al entrar por el lado de la salida, los portones y los chorros de la sala no cierran el paso.
+- `tests/shares.mjs` recorre todas las reparticiones posibles de cada sala y falla si alguna deja a alguien sin salida.
 - Una sala lo declara con `sockets`; los portones que quedan abiertos para siempre, con `locks`. Los jefes suman tomas con `shares.add`.
-- `▾` y `V` siguen cambiando de chip cuando no hay ninguna carga cerca ni en la mano.
-- En las salas `mr_` quien juega es Miri (`state.guest`): sin armas ni poderes, y sin recibir daño. Al salir, todo lo de Rook está como estaba.
+- En las salas `mr_` quien juega es Miri (`state.guest`): sin armas ni poderes, sin miedo y sin recibir daño. `dressed()` nunca vuelve a los cuadros de Rook: si falta una pose, usa la de estar de pie. Al salir, todo lo de Rook está como estaba.
+
+### Fases, menús y radio
+
+- La vida de un jefe muestra una bolita por fase. Las que comparten barra salen de `marks`; las de barra propia, de `rounds`.
+- `input.nudged` repite una dirección mientras se sostiene, cada vez más rápido. Lo usan todos los menús.
+- El menú de pausa puede reiniciar la sala: `GameScene.again()`. No aparece durante una escena.
+- Quien habla por radio lleva «por radio» junto al nombre, el retrato teñido y ondas. Lo decide `byRadio` en `dialogueBox.ts`.
 
 ### Movimientos del capítulo 11
 

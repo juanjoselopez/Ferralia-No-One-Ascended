@@ -345,6 +345,7 @@ export class Player extends Actor {
       if (this.wade.medium === 'mud') this.aerial.reset();
       else if (this.aerial.tickGrip()) this.airDashUsed = this.airJumpUsed = false;
       if (!this.spiral.tick(dt)) this.handleJump();
+      if (state.guest) return;
       this.handleDive();
       if (this.wade.medium === 'air') this.aerial.tickGlide();
       if (!this.aerial.diving) this.wrench.tick();
@@ -564,7 +565,6 @@ export class Player extends Actor {
   /** Tocar: Chispa, o Destello con el Foco encendido. Sostener: Recuerdo. Con abajo: cambiar de chip. Con arriba: Foco. */
   private handleEco(dt: number): void {
     const { eco, lamp } = this.game;
-    if (input.pressed('spark') && input.down('down') && this.game.shares?.use()) return;
     if (input.pressed('spark')) {
       if (input.down('up') && state.can('lamp')) lamp.toggle();
       else if (!(input.down('down') && eco?.swapChip())) {
@@ -750,7 +750,8 @@ export class Player extends Actor {
       ? `bronya/${key}`
       : key.replace(/^(rook|chained)\//, `${skin}/`);
     const known = (name: string): boolean => this.scene.anims.exists(name) || this.texture.has(name);
-    return [twin, twin.replace(/\d+$/, '0')].find(known) ?? key;
+    // Quien no es Rook nunca se ve como Rook: si le falta una pose, se queda de pie.
+    return [twin, twin.replace(/\d+$/, '0')].find(known) ?? (/\/\d+$/.test(key) ? `${skin}/idle/0` : `${skin}/idle`);
   }
 
   override loop(key: string): void {

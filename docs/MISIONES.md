@@ -516,7 +516,8 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 
 | Objetivo | Lugar | Cómo se cumple |
 | --- | --- | --- |
-| **Inicio** | La Linterna | Al terminar la víspera |
+| **Inicio** | La subida | Al terminar el capítulo 11 |
+| Vuelve a la Linterna y prepárate con los demás | La Linterna | Ver la víspera |
 | 1. Toma el funicular en Cogsend | Detrás de la plaza | Hablar con Hipólito |
 | 2. Entra en la casa Vantorre | El Vestíbulo | Subir por afuera. Eco aprende el **Reparto** |
 | 3. Abre los Jardines | El Seto | **Guardián:** se cura con las fuentes. Último nivel de la Llave |

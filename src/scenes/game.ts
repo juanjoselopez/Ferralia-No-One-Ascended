@@ -307,7 +307,7 @@ export class GameScene extends Phaser.Scene {
     buildShipyard(this);
     buildLedger(this);
     buildSunken(this);
-    if (def.sockets || state.can('share')) this.shares = new Shares(this, def.sockets ?? [], def.locks ?? [], def.handed);
+    if (def.sockets || state.can('share')) this.shares = new Shares(this, def.sockets ?? [], def.locks ?? [], def.handed, arrival.spawn === 'right');
     buildAurelia(this);
     buildGifts(this);
     buildReturns(this);
@@ -497,6 +497,16 @@ export class GameScene extends Phaser.Scene {
     this.fx.boom(this.player.x, this.player.y - 20, 1.4);
     this.player.setVisible(false);
     this.time.delayedCall(900, () => this.ui.showDeath());
+  }
+
+  /** Vuelve a entrar a esta misma sala, por donde se entró. Es la salida si algo dejó a alguien sin camino. */
+  again(): void {
+    this.travel({ ...this.arrival, by: 'fade' });
+  }
+
+  /** Mientras manda una escena, no se puede reiniciar la sala. */
+  get busy(): boolean {
+    return this.player.frozen || this.locked || this.fallen || this.leaving;
   }
 
   respawn(): void {

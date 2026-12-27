@@ -161,7 +161,7 @@ Con el **Reparto**, Rook saca una carga de un lugar y la pone en otro: un montac
 
 - **A primera vista nunca alcanza.** Hay tres cargas y cuatro cosas por encender.
 - **Siempre alcanza.** Ningún acertijo se resuelve encontrando más. Se resuelven viendo qué está encendido para nadie.
-- **También sirve para pelear.** Se le puede sacar la carga al escudo de un enemigo y dársela al suelo donde se va a saltar.
+- **No sirve para atacar.** Una carga nunca se tira ni se pierde, y ninguna repartición deja sin salida.
 - **Miri usa la misma regla** con una sola carga.
 
 *No repite otros capítulos.* En el 8 importaba por dónde pasaba el cable. En el 10, cuánto pesaba cada plato. Aquí no hay camino ni peso: hay una cantidad, y hay que elegir.
@@ -236,7 +236,7 @@ Es el último capítulo. No hacen falta cuatro habilidades nuevas, sino que las 
 
 | Poder | De dónde sale | Botones | Para explorar | Para pelear |
 | --- | --- | --- | --- | --- |
-| **Reparto** | El Vestíbulo: el guantelete y el cristal | ▾V junto a una carga | Mover energía de un lugar a otro | Quitarle el escudo a uno y dárselo al suelo |
+| **Reparto** | El Vestíbulo: el guantelete y el cristal | E junto a una toma | Mover energía de un lugar a otro | Solo contra los guardianes y MERIDIAN |
 | **El último nivel de cada arma** | Uno por guardián: Llave, Lanza, Martillo y Sierra | Los de siempre | — | Un remate nuevo para cada una |
 | **MK-12, prestada** | El guardarropa del Salón: es la mochila de Miri | Z sostenido en el aire | Vuelo corto. Hace falta para llegar al Núcleo | Caer desde más arriba |
 
@@ -359,8 +359,11 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 
 - **La casa tiene dos engranajes más** que en el plan, para que todos los del mundo sumen vidas enteras: son 128.
 - **El Índice no lee la ficha de Rook:** cuenta los ruidos. Dos golpes y silencio; al tercero saca los cajones, y mientras los guarda queda abierto.
-- **El Directorio no se pelea entre sí.** Se le saca la carga a la silla de quien habla, y a los demás les toca discutir a oscuras.
-- **La carga que Rook suelta contra el suelo vuelve sola** a donde estaba. Así no se puede perder una ni quedar sin salida.
+- **El Directorio no se pelea entre sí.** Se le saca la carga a la silla de quien habla o de quien sigue, y a los demás les toca discutir a oscuras.
+- **La carga ya no se tira ni se le quita a un enemigo.** Se usa con el botón de hablar, al lado de una toma. Antes se podía soltar sin querer y quedar encerrado.
+- **El Directorio avisa quién sigue,** con una flecha y una barra que se llena. Si se le saca la carga antes, nadie toma la palabra.
+- **Varro siempre recibe daño.** En la primera fase se ve con qué arma lleva la cuenta: al quinto golpe igual le entra la mitad y lo devuelve. En la segunda tarda más en volver a etiquetar.
+- **MERIDIAN siempre recibe daño.** A golpes suelta las cargas que lleva, y se levantan del suelo. No persigue a Rook, avisa antes de tirar, y con los ocho tramos encendidos queda sin cubrirse.
 - **Los hornos siguen calientes** aunque Crisol se haya enfriado.
 - **La plaza de *Amanecer* se ve de día** por primera vez en el juego.
 - **Cuatro salas de Miri,** y en la última podría irse por el correo. Vuelve a la puerta y golpea.

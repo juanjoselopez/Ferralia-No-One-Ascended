@@ -1,6 +1,6 @@
 /**
  * MERIDIAN: la certeza. No quiere hacer daño; le da la cuenta.
- * 1. Tiene cinco cargas para ocho tramos de suelo, y las mueve. Las tres que faltan las lleva puestas. 2. Tira donde ya pasó una vez: SIBYL lo muestra un segundo antes.
+ * 1. Tiene cinco cargas para ocho tramos de suelo, y las mueve. Las tres que faltan las lleva puestas: a golpes, las suelta. 2. Tira donde ya pasó una vez: SIBYL lo muestra un segundo antes.
  * 3. Duda. Eco pasa lista, y por cada pueblo que contesta cae una carga. Hay ocho puertas.
  */
 import type * as Phaser from 'phaser';
@@ -17,12 +17,20 @@ const FLOOR = 19 * TILE;
 const CELL = { count: 8, from: 2 * TILE, w: 4.5 * TILE } as const;
 const HP = [120, 150, 8] as const;
 const HIGH = FLOOR - 128;
-const LOW = FLOOR - 58;
+/** Abajo se le llega de pie, sin saltar. */
+const LOW = FLOOR - 6;
 const SPARE = 3;
-const MOVE = { everyMs: 4300, warnMs: 1050, graceMs: 420 } as const;
-const OPEN_MS = 6800;
-const BEAM = { warnMs: 1000, liveMs: 380, halfPx: 26 } as const;
-const ROLL = { everyMs: 3000, reachPx: 26 } as const;
+const MOVE = { everyMs: 6200, warnMs: 1500 } as const;
+/** El suelo sin carga: cuánto aguanta parado ahí antes de quemar, y cada cuánto vuelve a quemar. */
+const TREAD = { graceMs: 1000, everyMs: 1100 } as const;
+/** Qué parte de su vida hay que quitarle para que suelte una carga, y cuánto le entra mientras se cubre o cuando ya no puede. */
+const GUARD = { shed: 0.075, covered: 0.55, open: 1.6 } as const;
+/** Va y viene por su cuenta, sin seguir a Rook. */
+const ROAM = { ms: 2300, wide: 215, nearPx: 104, lowMs: 5200, highMs: 2600 } as const;
+const VOLLEY = { everyMs: 3300, warnMs: 520, count: 3, speed: 135 } as const;
+const OPEN_MS = 7600;
+const BEAM = { warnMs: 1200, liveMs: 380, halfPx: 26 } as const;
+const ROLL = { everyMs: 2600, reachPx: 26 } as const;
 
 interface Beam {
   x: number;
@@ -33,6 +41,9 @@ interface Beam {
 
 export class Meridian extends Boss {
   readonly title = 'boss.meridian';
+  get rounds(): readonly [number, number] {
+    return [this.phase, 3];
+  }
   private goal = { x: 320, y: HIGH };
   private beams: Beam[] = [];
   /** Cargas que lleva puestas. */
@@ -43,7 +54,11 @@ export class Meridian extends Boss {
   private burnt = 0;
   private beat = 0;
   private wave = 0;
-  /** Tercera fase: las que ya cayeron y nadie levantó. */
+  /** Daño que lleva recibido desde la última carga que soltó. */
+  private worn = 0;
+  private cycle = 0;
+  private aim = 0;
+  /** Las que ya cayeron y nadie levantó. */
   private drops: Phaser.GameObjects.Image[] = [];
   private roll = 0;
   private called = 0;
@@ -59,12 +74,10 @@ export class Meridian extends Boss {
     this.body.setAllowGravity(false);
     this.touchDamage = 0;
     this.art = game.add.graphics().setDepth(DEPTH.fx - 1);
-    if (game.shares && phase === 0) game.shares.taker = () => this.yieldOne();
     this.once('destroy', () => {
       this.art.destroy();
       this.beams.forEach(({ ghost }) => ghost?.destroy());
       this.drops.forEach((drop) => drop.destroy());
-      if (game.shares) delete game.shares.taker;
     });
   }
 
@@ -101,16 +114,22 @@ export class Meridian extends Boss {
   // ---------------------------------------------------------- la certeza
 
   private certainty(dt: number): void {
-    const { player, combat } = this.game;
+    const { player } = this.game;
     if (this.exposed > 0) {
       this.exposed -= dt;
       this.goal = { x: 320, y: LOW };
       if (this.exposed <= 0) this.recount();
       return;
     }
-    // Baja cada tanto a mirar de cerca: ahí se le puede sacar una de las que lleva.
-    const down = Math.floor(this.game.time.now / 3600) % 2 === 0;
-    this.goal = { x: player.x, y: down ? LOW - 6 : HIGH };
+    this.gather();
+    // Pasa abajo la mayor parte del tiempo: ahí se le llega con cualquier arma. Arriba, tira.
+    this.cycle = (this.cycle + dt) % (ROAM.lowMs + ROAM.highMs);
+    const low = this.cycle < ROAM.lowMs;
+    let x = 320 + Math.sin(this.game.time.now / ROAM.ms) * ROAM.wide;
+    // Abajo no lo esquiva: se le puede pegar. Arriba se aparta, para no tirar desde encima.
+    if (!low && Math.abs(x - player.x) < ROAM.nearPx) x = player.x + (x < player.x ? -1 : 1) * ROAM.nearPx;
+    if (x < 70 || x > 570) x = player.x + (player.x < 320 ? 1 : -1) * ROAM.nearPx;
+    this.goal = { x, y: low ? LOW : HIGH };
     this.tread(dt);
     this.shift -= dt;
     if (this.next) {
@@ -125,39 +144,65 @@ export class Meridian extends Boss {
         }
       }
     } else if (this.shift <= 0) {
-      this.shift = MOVE.everyMs * (0.6 + 0.4 * this.vigor);
-      const here = this.cellOf(player.x);
+      this.shift = MOVE.everyMs * (0.75 + 0.25 * this.vigor);
       const lit = this.cells.flatMap(({ on }, i) => (on ? [i] : []));
       const dark = this.cells.flatMap(({ on }, i) => (on ? [] : [i]));
-      const from = lit.includes(here) ? here : lit[Math.floor(Math.random() * lit.length)];
+      const from = lit[Math.floor(Math.random() * lit.length)];
       const to = dark[Math.floor(Math.random() * dark.length)];
-      if (from !== undefined && to !== undefined) this.next = { from, to, left: MOVE.warnMs };
-      audio.sfx('tick');
+      if (from !== undefined && to !== undefined) {
+        this.next = { from, to, left: MOVE.warnMs };
+        audio.sfx('tick');
+      }
+    }
+    // Avisa antes de tirar, y solo tira desde arriba.
+    if (this.aim > 0) {
+      this.aim -= dt;
+      if (this.aim <= 0) this.volley(VOLLEY.count, VOLLEY.speed);
+      return;
     }
     this.beat -= dt;
-    if (this.beat > 0) return;
-    this.beat = 2300 * (0.65 + 0.35 * this.vigor);
-    this.volley(combat.enemies.length ? 5 : 5, 150);
+    if (this.beat > 0 || low) return;
+    this.beat = VOLLEY.everyMs * (0.75 + 0.25 * this.vigor);
+    this.aim = VOLLEY.warnMs;
+    audio.sfx('warn');
   }
 
   /** El suelo sin carga no sostiene: quema a quien se queda. */
   private tread(dt: number): void {
-    const { player } = this.game;
+    const { player, ui } = this.game;
     const dark = player.grounded && !this.cells[this.cellOf(player.x)]?.on;
-    this.burnt = dark ? this.burnt + dt : 0;
-    if (this.burnt < MOVE.graceMs) return;
-    this.burnt = -500;
+    this.burnt = dark ? this.burnt + dt : Math.max(0, this.burnt - dt * 2);
+    if (this.burnt < TREAD.graceMs) return;
+    this.burnt = TREAD.graceMs - TREAD.everyMs;
     player.hurt(1, player.x + 1, false, 'shock');
+    if (this.game.once('meridian.floor')) ui.hint('hint.dark12', 6000);
   }
 
-  /** Le sacan una de las que lleva. */
-  private yieldOne(): boolean {
-    const { player } = this.game;
-    if (this.ring <= 0 || this.exposed > 0 || this.hp <= 0 || Math.abs(player.x - this.x) > 74 || this.y < HIGH + 26) return false;
+  /** Suelta una de las que lleva: cae cerca, y queda en el suelo hasta que alguien la levante. */
+  private shed(): void {
+    if (this.ring <= 0) return;
     this.ring--;
-    this.game.fx.spark(this.x, this.y - 30);
     audio.sfx('eco');
-    return true;
+    this.game.fx.spark(this.x, this.y - 30);
+    this.fall(Math.max(48, Math.min(592, this.x + (this.game.player.x < this.x ? -46 : 46))), this.y - 20);
+  }
+
+  private fall(x: number, y: number): void {
+    const drop = this.game.add.image(x, y, ATLAS, 'fx/share/0').setDepth(DEPTH.fx);
+    this.game.tweens.add({ targets: drop, y: FLOOR - 16, duration: 800, ease: 'Bounce.out' });
+    this.drops.push(drop);
+  }
+
+  /** Se levantan pasando por encima, de a una. */
+  private gather(): void {
+    const { player, shares } = this.game;
+    this.drops = this.drops.filter((drop) => {
+      if (!shares || shares.held || Math.abs(drop.x - player.x) > ROLL.reachPx || Math.abs(drop.y - player.y + 18) > 46) return true;
+      shares.held = true;
+      audio.sfx('pickup');
+      drop.destroy();
+      return false;
+    });
   }
 
   /** Los ocho tramos con luz: no le queda con qué cubrirse. */
@@ -165,7 +210,8 @@ export class Meridian extends Boss {
     if (this.phase !== 0 || this.exposed > 0 || !this.cells.every(({ on }) => on)) return;
     this.exposed = OPEN_MS;
     this.next = undefined;
-    this.ring = 0;
+    this.aim = this.worn = 0;
+    if (this.game.once('meridian.open')) this.game.ui.hint('hint.open12', 4000);
     audio.sfx('maker');
     this.game.fx.shake(5, 300);
     this.loop('meridian/doubt');
@@ -173,6 +219,7 @@ export class Meridian extends Boss {
 
   private recount(): void {
     this.ring = SPARE;
+    this.shift = MOVE.everyMs;
     this.loop('meridian/calm');
     audio.sfx('hum');
     [...this.cells].sort(() => Math.random() - 0.5).slice(0, SPARE).forEach((cell) => cell.set(false));
@@ -196,7 +243,7 @@ export class Meridian extends Boss {
     if (this.beat > 0) return;
     this.wave++;
     const quick = this.vigor < 0.5;
-    this.beat = quick ? 2700 : 3400;
+    this.beat = quick ? 3300 : 4100;
     // Tres formas de caer: uno de cada dos, un barrido, o todos menos dos.
     const all = Array.from({ length: CELL.count }, (_, i) => i);
     const kind = this.wave % 3;
@@ -234,33 +281,24 @@ export class Meridian extends Boss {
   // ------------------------------------------------------------- la duda
 
   private doubt(dt: number): void {
-    const { player, shares } = this.game;
+    const { player } = this.game;
     this.goal = { x: 320 + Math.sin(this.game.time.now / 700) * 220, y: HIGH - 8 + Math.sin(this.game.time.now / 460) * 18 };
     this.roll -= dt;
     // Siempre hay una más en camino, pero nunca más de dos en el suelo.
     if (this.roll <= 0 && this.called < CELL.count && this.drops.length < 2) {
       this.roll = ROLL.everyMs;
       this.onCall?.(this.called++);
-      const x = 64 + Math.random() * 512;
-      const drop = this.game.add.image(x, 40, ATLAS, 'fx/share/0').setDepth(DEPTH.fx);
-      this.game.tweens.add({ targets: drop, y: FLOOR - 16, duration: 900, ease: 'Bounce.out' });
-      this.drops.push(drop);
+      this.fall(64 + Math.random() * 512, 40);
     }
-    this.drops = this.drops.filter((drop) => {
-      if (!shares || shares.held || Math.abs(drop.x - player.x) > ROLL.reachPx || Math.abs(drop.y - player.y + 18) > 46) return true;
-      shares.held = true;
-      audio.sfx('pickup');
-      drop.destroy();
-      return false;
-    });
+    this.gather();
     this.beat -= dt;
     if (this.beat > 0) return;
-    this.beat = 1250;
+    this.beat = 1700;
     this.wave++;
     // Sin orden: a veces donde está Rook, a veces en cualquier lado.
-    if (this.wave % 2) this.volley(3 + (this.wave % 3), 185);
+    if (this.wave % 2) this.volley(3, 160);
     else for (const cell of new Set([this.cellOf(player.x), Math.floor(Math.random() * CELL.count)])) {
-      this.beams.push({ x: Meridian.center(cell), left: 760, live: BEAM.liveMs });
+      this.beams.push({ x: Meridian.center(cell), left: 950, live: BEAM.liveMs });
     }
   }
 
@@ -273,8 +311,18 @@ export class Meridian extends Boss {
   }
 
   override takeHit(hit: Hit): HitResult {
-    if (this.phase === 2 || (this.phase === 0 && this.exposed <= 0)) return 'blocked';
-    return super.takeHit(hit);
+    if (this.phase === 2) return 'blocked';
+    if (this.phase === 1) return super.takeHit(hit);
+    if (this.exposed > 0) return super.takeHit({ ...hit, damage: hit.damage * GUARD.open });
+    // Cubierto le entra menos, pero cada tanto golpe se le cae una de las cargas que lleva.
+    const before = this.hp;
+    const result = super.takeHit({ ...hit, damage: hit.damage * GUARD.covered });
+    this.worn += before - this.hp;
+    if (this.worn >= this.maxHp * GUARD.shed && this.hp > 0 && this.ring > 0) {
+      this.worn = 0;
+      this.shed();
+    }
+    return result;
   }
 
   // -------------------------------------------------------------- dibujo
@@ -283,16 +331,16 @@ export class Meridian extends Boss {
     const { art } = this;
     const { now } = this.game.time;
     art.clear();
-    if (this.phase === 0) this.cells.forEach(({ on }, i) => {
-      const x = CELL.from + i * CELL.w;
-      const leaving = this.next?.from === i && Math.floor(now / 90) % 2 === 0;
-      art.fillStyle(on && !leaving ? 0xffe8a8 : 0x3a1440, on ? 0.9 : 0.95).fillRect(x + 1, FLOOR - 1, CELL.w - 2, 5);
-      if (!on) for (let k = 0; k < 4; k++) art.fillStyle(0xc85a9a, 0.4).fillRect(x + 8 + k * 17 + Math.sin(now / 200 + k) * 3, FLOOR - 6 - ((now / 24 + k * 9) % 18), 2, 5);
-    });
+    if (this.phase === 0) this.floor(now);
     for (let i = 0; i < this.ring && this.phase === 0; i++) {
       const angle = now / 640 + (i * Math.PI * 2) / SPARE;
       art.fillStyle(0xffd060, 0.35).fillCircle(this.x + Math.cos(angle) * 52, this.y - 26 + Math.sin(angle) * 17, 11).fillStyle(0xfff6d8, 1).fillCircle(this.x + Math.cos(angle) * 52, this.y - 26 + Math.sin(angle) * 17, 5);
     }
+    // Va a tirar: se le cierra un aro.
+    if (this.aim > 0) art.lineStyle(3, 0xff8a5a, 0.9).strokeCircle(this.x, this.y - 28, 30 + (this.aim / VOLLEY.warnMs) * 34);
+    // Sin nada que lo cubra, late.
+    if (this.exposed > 0) art.lineStyle(2, 0xfff0c0, 0.5 + 0.4 * Math.sin(now / 70)).strokeCircle(this.x, this.y - 28, 44 + Math.sin(now / 110) * 4);
+    for (const drop of this.drops) art.fillStyle(0xffe08a, 0.16 + 0.08 * Math.sin(now / 120)).fillRect(drop.x - 7, 32, 14, FLOOR - 32);
     for (const { x, left, live, ghost } of this.beams) {
       if (left > 0) {
         if (!ghost || left < 420) art.fillStyle(0xffd070, 0.16 + 0.12 * Math.sin(now / 40)).fillRect(x - BEAM.halfPx, 32, BEAM.halfPx * 2, FLOOR - 32);
@@ -301,5 +349,31 @@ export class Meridian extends Boss {
       const k = live / BEAM.liveMs;
       art.fillStyle(0xffe090, 0.4 * k).fillRect(x - BEAM.halfPx, 32, BEAM.halfPx * 2, FLOOR - 32).fillStyle(0xffffff, 0.95 * k).fillRect(x - BEAM.halfPx * 0.5, 32, BEAM.halfPx, FLOOR - 32);
     }
+  }
+
+  /** Los ocho tramos: el que no tiene carga echa chispas, más altas cuanto más tiempo lleva Rook parado ahí. */
+  private floor(now: number): void {
+    const { art } = this;
+    const { player } = this.game;
+    const here = this.cellOf(player.x);
+    this.cells.forEach(({ on }, i) => {
+      const x = CELL.from + i * CELL.w;
+      const leaving = this.next?.from === i && Math.floor(now / 110) % 2 === 0;
+      art.fillStyle(on && !leaving ? 0xffe8a8 : 0x3a1440, 0.95).fillRect(x + 1, FLOOR - 1, CELL.w - 2, 6);
+      if (on) return;
+      const heat = i === here ? Math.max(0, this.burnt) / TREAD.graceMs : 0;
+      art.fillStyle(0xd8408a, 0.12 + heat * 0.3).fillRect(x + 1, FLOOR - 14 - heat * 26, CELL.w - 2, 14 + heat * 26);
+      for (let k = 0; k < 5; k++) {
+        const [at, tall] = [x + 7 + k * 14, 7 + ((now / 30 + k * 11) % 13) + heat * 22];
+        art.lineStyle(1.5, k % 2 ? 0xff7ac0 : 0xffc0e8, 0.75).beginPath().moveTo(at, FLOOR).lineTo(at + Math.sin(now / 50 + k) * 5, FLOOR - tall * 0.5).lineTo(at + Math.sin(now / 70 + k * 2) * 3, FLOOR - tall).strokePath();
+      }
+    });
+    // La que está por mudarse se ve viajar.
+    const { next } = this;
+    if (!next) return;
+    const k = 1 - Math.max(0, next.left) / MOVE.warnMs;
+    const [from, to] = [Meridian.center(next.from), Meridian.center(next.to)];
+    const [x, y] = [from + (to - from) * k, FLOOR - 52 - Math.sin(k * Math.PI) * 34];
+    art.lineStyle(1.5, 0xffd070, 0.5).lineBetween(x, y, to, FLOOR - 40).fillStyle(0xffd070, 0.4).fillCircle(x, y, 9).fillStyle(0xfff6d8, 1).fillCircle(x, y, 4);
   }
 }

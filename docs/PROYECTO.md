@@ -198,10 +198,22 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · Diecinueve notas del autor sobre el capítulo 12
+
+- **El Reparto no deja encerrado a nadie.** Se usa con E, no ataca y no se pierde. Un cable muestra qué mueve cada toma. La cuenta nueva `tests/shares.mjs` encontró cuatro salas con trampa además de las anotadas: se les agregó por dónde volver.
+- **MERIDIAN, rehecho en la primera fase:** flotaba más alto de lo que llegan los golpes; ahora baja hasta el suelo. Siempre recibe daño, suelta sus cargas a golpes, no se pega a Rook y avisa antes de tirar.
+- **El Directorio** aparece con más pausa y avisa quién sigue. **Varro** ataca menos seguido, siempre recibe daño y tarda más en volver a etiquetar.
+- **Bolitas de fase** sobre la vida de todos los jefes que tienen más de una.
+- **Brújula:** «Cuatro puertas» empieza al terminar el capítulo 11 y manda a la Linterna.
+- **Menús:** sostener una flecha avanza cada vez más rápido. En la pausa se puede reiniciar la sala.
+- **Radio:** se ve quién habla desde lejos.
+- **Miri** nunca se ve como Rook, y no usa sus armas. La mochila muestra cuánto le queda.
+- **Escenas:** Pip ya no atraviesa la tarima, y Perpetua no queda delante de una armadura.
+
 ### 2026-12-27 · Capítulo 12 completo: Cumbres Aurelia
 
 - **Treinta y cinco salas y siete lugares viejos cambiados** para los finales. Cuatro alas en cualquier orden, seis enemigos, cuatro guardianes y dos jefes de tres fases: Varro y MERIDIAN.
-- **La regla es repartir.** Las cargas se sacan de un lugar y se ponen en otro; nunca hay más. También se le sacan a un enemigo.
+- **La regla es repartir.** Las cargas se sacan de un lugar y se ponen en otro; nunca hay más.
 - **Poderes:** Reparto, la mochila MK-12 de Miri y el último nivel de cuatro armas.
 - **Se juega con Miri** cuatro salas, sin armas.
 - **Decisiones del autor:** la tapa la dejaba caer Aldric; Varro queda vivo; la decisión se toma con los botones, sin menú.

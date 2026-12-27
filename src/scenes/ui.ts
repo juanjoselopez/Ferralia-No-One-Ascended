@@ -124,6 +124,7 @@ export class UiScene extends Phaser.Scene {
       { text: () => t('menu.options'), select: () => menu.openOptions() },
       { text: () => t('menu.log'), select: () => menu.openLog() },
       ...(__NOTES__ ? [{ text: () => t('menu.dev'), select: () => dispatchEvent(new Event(DEV_EVENT)) }] : []),
+      ...(this.game_.busy ? [] : [{ text: () => t('menu.again'), select: () => (this.closeMenu(), this.game_.again()) }]),
       { text: () => t('menu.retry'), select: () => this.retry() },
       { text: () => t('menu.quit'), select: () => this.quit() },
     ]);

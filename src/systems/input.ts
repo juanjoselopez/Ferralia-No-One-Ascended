@@ -25,6 +25,8 @@ const PAD: Record<number, Action> = {
   12: 'up', 13: 'down', 14: 'left', 15: 'right',
 };
 const STICK_DEADZONE = 0.4;
+/** Flecha sostenida: cuánto espera antes de repetir, y entre qué ritmos acelera. */
+const REPEAT = { waitMs: 300, fromMs: 120, toMs: 42, quicker: 0.88 } as const;
 
 export type Device = 'keyboard' | 'gamepad' | 'touch';
 
@@ -38,6 +40,8 @@ class Input {
   private now = new Set<Action>();
   private before = new Set<Action>();
   private listening = false;
+  /** Flechas sostenidas en un menú: cuándo toca el próximo paso. */
+  private readonly runs = new Map<Action, { next: number; gap: number }>();
 
   start(): void {
     if (this.listening) return;
@@ -96,6 +100,25 @@ class Input {
   pressed(action: Action): boolean {
     const real = this.seen(action);
     return this.now.has(real) && !this.before.has(real);
+  }
+
+  /**
+   * Para recorrer listas: responde al pulsar y, si se sostiene, sigue avanzando cada vez más rápido.
+   * En las puntas conviene mirar `pressed`: solo una pulsación nueva da la vuelta.
+   */
+  nudged(action: Action): boolean {
+    const now = performance.now();
+    if (this.pressed(action)) {
+      this.runs.set(action, { next: now + REPEAT.waitMs, gap: REPEAT.fromMs });
+      return true;
+    }
+    const run = this.runs.get(action);
+    if (!run) return false;
+    if (!this.down(action)) return !this.runs.delete(action);
+    if (now < run.next) return false;
+    run.gap = Math.max(REPEAT.toMs, run.gap * REPEAT.quicker);
+    run.next = now + run.gap;
+    return true;
   }
 
   private seen(action: Action): Action {

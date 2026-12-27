@@ -50,9 +50,9 @@ export abstract class Enemy extends Actor {
   lastHit?: Hit['kind'];
   lastWeapon?: WeaponId | undefined;
   touchDamage = 1;
-  /** Lleva una carga de la casa: con el Reparto se la puede quitar. */
+  /** Lleva encendida una carga de la casa: su bandeja, su chorro o su escudo. */
   charged = false;
-  /** Le acaban de sacar la carga. */
+  /** Se le acaba de apagar. */
   drained(): void {
     this.shock(1100);
   }

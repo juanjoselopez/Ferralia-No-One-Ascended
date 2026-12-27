@@ -407,25 +407,35 @@ export class China extends Boss {
 
 // --------------------------------------------------------- El Directorio
 
-const BOARD = { hp: 196, sitMs: 900, castMs: 1150, restMs: 520, offMs: 3100 } as const;
+const BOARD = { hp: 196, sitMs: 1350, castMs: 1250, restMs: 950, offMs: 3600, pairAt: 0.38 } as const;
 /** Los ocho gerentes, en el orden de las sillas. El dibujo es el de cada uno, hecho de luz. */
 const CHAIRS = ['ossia', 'corwen', 'hackett', 'varga', 'basalto', 'lucanne', 'kade', 'harrow'] as const;
 const LIGHT = 0x8af0ff;
 
-/** Ocho sillas y cinco cargas. MERIDIAN proyecta cómo peleaba cada uno; sin carga en la silla, se quedan discutiendo a oscuras. */
+/**
+ * Ocho sillas y cinco cargas. MERIDIAN proyecta cómo peleaba cada uno; sin carga en la silla, se quedan discutiendo a oscuras.
+ * Una flecha marca quién habla después y cuánto falta: si se le saca la carga antes, nadie toma la palabra.
+ */
 export class Board extends Boss {
   readonly title = 'boss.board';
   private seat = 0;
   private second?: Phaser.GameObjects.Sprite | undefined;
   private secondSeat = -1;
   private unlit = 0;
+  /** Quién sigue, cuánto falta y cuánto era en total. */
+  private upNext = -1;
+  private wait = 0;
+  private whole = 1;
+  private readonly art: Phaser.GameObjects.Graphics;
 
   constructor(game: GameScene, private readonly chairs: readonly Socket[]) {
     super(game, chairs[0]?.x ?? 0, FLOOR, `${CHAIRS[0]}/idle/0`, { w: 30, h: 46, feet: 62 }, BOARD.hp);
     this.body.setAllowGravity(false);
     this.setTint(LIGHT).setAlpha(0.8);
-    chairs.forEach((chair, i) => (chair.onChange = (on) => !on && (i === this.seat || i === this.secondSeat) && this.cut(i)));
+    this.art = game.add.graphics().setDepth(DEPTH.fx);
+    chairs.forEach((chair, i) => (chair.onChange = (on) => !on && (i === this.upNext ? this.miss() : (i === this.seat || i === this.secondSeat) && this.cut(i))));
     this.once('destroy', () => {
+      this.art.destroy();
       this.second?.destroy();
       chairs.forEach((chair) => delete chair.onChange);
     });
@@ -444,6 +454,30 @@ export class Board extends Boss {
     return this.chairs.flatMap(({ on }, i) => (on ? [i] : []));
   }
 
+  override tick(dt: number): void {
+    super.tick(dt);
+    if (!this.active) return;
+    this.art.clear();
+    const chair = this.chairs[this.upNext];
+    if (this.hp <= 0 || !chair || this.unlit > 0 || this.game.player.frozen) return;
+    this.wait = Math.max(0, this.wait - dt);
+    const { art, game: { time } } = this;
+    const full = 1 - this.wait / this.whole;
+    const [x, y] = [chair.x, chair.y - 74 + Math.sin(time.now / 130) * 3];
+    const color = full > 0.7 ? 0xff7a5a : 0xffd060;
+    art.fillStyle(0x120c1e, 0.9).fillTriangle(x - 11, y - 2, x + 11, y - 2, x, y + 13).fillStyle(color, 1).fillTriangle(x - 8, y, x + 8, y, x, y + 10);
+    art.fillStyle(0x120c1e, 0.9).fillRect(x - 17, y - 14, 34, 8).fillStyle(color, 1).fillRect(x - 15, y - 12, Math.round(30 * full), 4);
+  }
+
+  /** Al que seguía le sacaron la carga: le toca, y no hay nadie. */
+  private miss(): void {
+    this.upNext = -1;
+    audio.sfx('dissolve');
+    const chair = this.chairs.find((_, i) => i === this.seat);
+    if (chair) this.game.fx.spark(chair.x, chair.y - 40);
+    this.cut(this.seat);
+  }
+
   /** Le sacaron la silla en medio de lo que estaba diciendo. */
   private cut(seat: number): void {
     if (this.hp <= 0) return;
@@ -454,6 +488,7 @@ export class Board extends Boss {
       return;
     }
     this.unlit = BOARD.offMs;
+    this.upNext = -1;
     audio.sfx('dissolve');
     this.game.fx.spark(this.x, this.y - 30);
     this.perform((dt) => {
@@ -475,7 +510,8 @@ export class Board extends Boss {
   /** Toma la palabra otro. */
   private convene(): void {
     const free = this.powered.filter((i) => i !== this.seat);
-    const seat = free[Math.floor(Math.random() * free.length)] ?? this.powered[0];
+    const seat = this.powered.includes(this.upNext) ? this.upNext : free[Math.floor(Math.random() * free.length)] ?? this.powered[0];
+    this.upNext = -1;
     if (seat === undefined) {
       // Con todo apagado se oyen las voces, y nadie sabe quién interrumpe a quién.
       this.perform(() => this.time <= 0 && this.convene(), 700);
@@ -490,11 +526,15 @@ export class Board extends Boss {
     this.setAlpha(0.8);
     audio.sfx('form');
     const others = this.powered.filter((i) => i !== seat);
+    const sit = BOARD.sitMs * (0.75 + 0.25 * this.vigor);
+    this.upNext = others[Math.floor(Math.random() * others.length)] ?? -1;
+    this.whole = this.wait = sit + BOARD.castMs + BOARD.restMs;
     this.second?.destroy();
     this.second = undefined;
     this.secondSeat = -1;
-    if (this.vigor < 0.55 && others.length) {
-      this.secondSeat = others[Math.floor(Math.random() * others.length)] ?? -1;
+    const spare = others.filter((i) => i !== this.upNext);
+    if (this.vigor < BOARD.pairAt && spare.length) {
+      this.secondSeat = spare[Math.floor(Math.random() * spare.length)] ?? -1;
       const other = this.chairs[this.secondSeat];
       if (other) {
         this.second = this.game.add.sprite(other.x, FLOOR, ATLAS, 'ossia/idle/0').setDepth(DEPTH.enemy).setTint(0xffb0e0).setAlpha(0.7);
@@ -507,7 +547,7 @@ export class Board extends Boss {
       this.cast(this.seat, this.x);
       if (this.second) this.cast(this.secondSeat, this.second.x);
       this.perform(() => this.time <= 0 && this.convene(), BOARD.castMs + BOARD.restMs);
-    }, BOARD.sitMs * (0.65 + 0.35 * this.vigor));
+    }, sit);
   }
 
   /** Cada quien muestra un solo ataque: el que lo hizo gerente. */

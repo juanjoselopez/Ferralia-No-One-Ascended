@@ -106,6 +106,7 @@ export const es = {
   'title.version': 'Prólogo a capítulo 12 · versión de prueba',
 
   'menu.resume': 'Seguir',
+  'menu.again': 'Reiniciar esta sala',
   'menu.retry': 'Volver al último Faro',
   'menu.options': 'Opciones',
   'menu.controls': 'Controles',
@@ -174,6 +175,9 @@ export const es = {
   'ui.saved': 'Partida guardada',
   'ui.unsaved': 'Este navegador no permite guardar',
   'ui.talk': 'Hablar',
+  'ui.pull': 'Sacar carga',
+  'ui.put': 'Poner carga',
+  'ui.radio': 'por radio',
   'ui.look': 'Examinar',
   'ui.enter': 'Entrar',
   'ui.rest': 'Descansar',

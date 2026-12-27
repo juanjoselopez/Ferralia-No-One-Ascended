@@ -30,6 +30,9 @@ type Sense = 0 | 1 | 2;
 
 export class Cerberus extends Boss {
   readonly title = 'boss.cerberus';
+  get rounds(): readonly [number, number] {
+    return [this.phase, 2];
+  }
   private readonly heads: Phaser.GameObjects.Image[];
   private readonly alert = [0, 0, 0];
   private waves: Wave[] = [];

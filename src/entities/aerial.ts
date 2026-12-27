@@ -32,12 +32,30 @@ export class Aerial {
   /** Cuánto le queda a la mochila de Miri antes de volver a pisar suelo. */
   private fuel: number = PACK.ms;
   flying = false;
+  private readonly gauge: Phaser.GameObjects.Graphics;
   private lock = 0;
   private grace = 0;
 
   constructor(private readonly game: GameScene, private readonly rook: Player) {
     this.canopy = game.add.image(0, 0, ATLAS, 'fx/canopy/0').setOrigin(0.5, 1).setDepth(DEPTH.player - 1).setVisible(false);
-    listen(game, 'postupdate', () => this.canopy.setVisible(this.gliding).setPosition(rook.x, rook.y - 40));
+    this.gauge = game.add.graphics().setDepth(DEPTH.light + 1);
+    listen(game, 'postupdate', () => {
+      this.canopy.setVisible(this.gliding).setPosition(rook.x, rook.y - 40);
+      this.drawFuel();
+    });
+  }
+
+  /** Junto a la espalda, cuánto le queda a la mochila. Solo se ve cuando ya se usó algo. */
+  private drawFuel(): void {
+    const { gauge, rook } = this;
+    gauge.clear();
+    const left = Math.max(0, this.fuel / PACK.ms);
+    if (left >= 1 || !state.can('pack') || rook.frozen) return;
+    const [x, y, h] = [Math.round(rook.x - rook.facing * 21) - 3, Math.round(rook.y - 44), 30];
+    const low = left < 0.3;
+    gauge.fillStyle(0x120c1e, 0.9).fillRect(x - 1, y - 1, 8, h + 2).fillStyle(0x4a3a54).fillRect(x + 1, y + 1, 4, h - 2);
+    const tall = Math.round((h - 2) * left);
+    gauge.fillStyle(low ? (Math.floor(this.game.time.now / 80) % 2 ? 0xfff0e0 : 0xff6a5a) : 0xffb84a).fillRect(x + 1, y + h - 1 - tall, 4, tall);
   }
 
   /** Breve protección tras rebotar sobre un enemigo. */

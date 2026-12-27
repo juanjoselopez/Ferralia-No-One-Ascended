@@ -15,6 +15,8 @@ export interface BossView {
   readonly title: TextKey;
   /** Puntos de la barra, de 0 a 1, donde cambia de fase. */
   readonly marks?: readonly number[];
+  /** Si cada fase es una barra entera: en cuál va, desde cero, y cuántas son. */
+  readonly rounds?: readonly [now: number, all: number];
 }
 
 type Move = (dt: number) => void;

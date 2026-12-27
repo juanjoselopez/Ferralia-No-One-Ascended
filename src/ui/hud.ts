@@ -91,7 +91,7 @@ export class Hud {
     // Bajo la barra de calor, si la hay.
     this.ailments.draw(hidden, heat === undefined ? ROW.y + 24 : ROW.y + 40);
     if (!hidden) {
-      this.drawHealth();
+      if (!state.guest) this.drawHealth();
       if (heat !== undefined) this.drawHeat(heat);
       this.drawBoss(dt);
     }
@@ -106,7 +106,7 @@ export class Hud {
   /** Solo lo que cambia mientras se juega. Las habilidades tienen su página en el cuaderno. */
   private drawRow(dt: number, hidden: boolean): void {
     const { chip } = state;
-    const choice = !hidden && state.chips.length > 1 && chip !== undefined;
+    const choice = !hidden && !state.guest && state.chips.length > 1 && chip !== undefined;
     this.chip.setVisible(choice);
     if (choice) this.chip.setFrame(`item/${chip}/0`);
     let x: number = ROW.x + (choice ? ROW.gap : 0);
@@ -116,7 +116,7 @@ export class Hud {
       const xp = state.data.xp[weapon.id];
       if (xp !== weapon.xp) Object.assign(weapon, { xp, left: xp > weapon.xp ? ROW.xpMs : 0 });
       if (!hidden) weapon.left -= dt;
-      const visible = !hidden && (weapon.left > 0 || picks.includes(weapon.id));
+      const visible = !hidden && !state.guest && (weapon.left > 0 || picks.includes(weapon.id));
       weapon.icon.setVisible(visible).setX(x);
       if (!visible) continue;
       if (weapon.left > 0) this.drawXp(weapon.id, x);
@@ -183,7 +183,18 @@ export class Hud {
     this.bars.fillStyle(0xffe8c8).fillRect(x, 36, Math.round(BOSS_W * this.bossTrail), 6);
     this.bars.fillStyle(COLOR.red).fillRect(x, 36, Math.round(BOSS_W * ratio), 6);
     // Muescas donde cambia de fase.
-    for (const mark of this.boss.marks ?? []) this.bars.fillStyle(COLOR.cream).fillRect(x + Math.round(BOSS_W * mark), 34, 2, 10);
+    const { marks = [] } = this.boss;
+    for (const mark of marks) this.bars.fillStyle(COLOR.cream).fillRect(x + Math.round(BOSS_W * mark), 34, 2, 10);
+    // Bolitas: una por fase. Llenas las que faltan, y late la de ahora.
+    const [now, all] = this.boss.rounds ?? [marks.filter((mark) => ratio <= mark).length, marks.length + 1];
+    if (all < 2) return;
+    const beat = 0.6 + 0.4 * Math.sin(this.scene.time.now / 170);
+    for (let i = 0; i < all; i++) {
+      const [cx, cy] = [x + BOSS_W - 6 - (all - 1 - i) * 13, 25];
+      this.bars.fillStyle(COLOR.ink).fillCircle(cx, cy, 6);
+      if (i < now) this.bars.lineStyle(1.5, 0x7a5a64).strokeCircle(cx, cy, 3.6);
+      else this.bars.fillStyle(i === now ? 0xffe8c8 : COLOR.red, i === now ? beat : 1).fillCircle(cx, cy, 4);
+    }
   }
 
   private showHint(key: TextKey | undefined): void {

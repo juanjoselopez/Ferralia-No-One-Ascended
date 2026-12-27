@@ -8,6 +8,7 @@ import { type Choice, DIALOGUES, type Line } from '../data/dialogues';
 import { LINE_SOUNDS } from '../data/dialogues/sounds';
 import { t } from '../i18n';
 import { input } from '../systems/input';
+import { step } from './menu';
 import { label, LINE_HEIGHT, panel, wrap } from './widgets';
 
 const BOX = { x: 24, y: 10, w: VIEW_W - 48, h: 100 } as const;
@@ -26,15 +27,37 @@ const SHADOW = 0x120c1e;
 /** Lo que se dice en voz baja se ve más apagado. */
 const WHISPER = 0xb8b0cc;
 
+/** Quienes van con Rook: a ellos no se los oye por radio. */
+const HERE: ReadonlySet<Line['who']> = new Set(['rook', 'eco', 'sibyl']);
+const RADIO_TINT = 0x9fe0e8;
+/** Conversaciones en las que los demás no están en la sala. */
+const REMOTE = /^(C12-01$|C12-ans-|C12-plus-|C12-roll-|C7-radio-|C10-night-radio)/;
+export const byRadio = (id: string): boolean => REMOTE.test(id);
+/** Se oye desde lejos: no va con Rook, y la conversación llega por radio. */
+export const isFar = (id: string, who: Line['who']): boolean => byRadio(id) && !HERE.has(who);
+
+/** Las rayas de una señal que va y viene. */
+export function signal(g: Phaser.GameObjects.Graphics, x: number, y: number, size: number): Phaser.GameObjects.Graphics {
+  g.fillStyle(0x0c1a2c, 0.34);
+  for (let row = 0; row < size; row += 3) g.fillRect(x, y + row, size, 1);
+  // Tres arcos de antena en la esquina.
+  for (let i = 0; i < 3; i++) g.lineStyle(1.5, 0x5ce0d0, 1 - i * 0.22).beginPath().arc(x + size - 5, y + 5 + size * 0.1, 3 + i * 3.4, Math.PI * 0.75, Math.PI * 1.25).strokePath();
+  return g;
+}
+
 export class DialogueBox {
   private readonly layer: Phaser.GameObjects.Container;
   private readonly portrait: Phaser.GameObjects.Image;
+  /** Rayas de señal sobre el retrato de quien habla desde lejos. */
+  private readonly waves: Phaser.GameObjects.Graphics;
   private readonly name: Phaser.GameObjects.BitmapText;
   private readonly text: Phaser.GameObjects.BitmapText;
   private readonly arrow: Phaser.GameObjects.BitmapText;
   private options?: Phaser.GameObjects.Container;
   private full = '';
   private shown = 0;
+  /** Esta conversación llega por radio. */
+  private remote = false;
   /** En voz baja, o con las manos: no se oye al escribirse. */
   private mute = false;
   private advance?: () => void;
@@ -45,10 +68,11 @@ export class DialogueBox {
     panel(g, BOX.x, BOX.y, BOX.w, BOX.h);
     const frame = scene.add.image(FRAME.x, FRAME.y, ATLAS, 'ui/portrait').setOrigin(0);
     this.portrait = scene.add.image(FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, ATLAS, 'portrait/rook').setOrigin(0);
+    this.waves = signal(scene.add.graphics(), FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, 84).setVisible(false);
     this.name = label(scene, TEXT_X, BOX.y + 7, '', COLOR.gold);
     this.text = label(scene, TEXT_X, BOX.y + 29, '');
     this.arrow = label(scene, BOX.x + BOX.w - 18, BOX.y + BOX.h - 24, '▸', COLOR.gold);
-    this.layer = scene.add.container(0, 0, [g, frame, this.portrait, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
+    this.layer = scene.add.container(0, 0, [g, frame, this.portrait, this.waves, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
   }
 
   get open(): boolean {
@@ -60,6 +84,8 @@ export class DialogueBox {
     const steps = DIALOGUES[id];
     if (!steps) throw new Error(`No existe el diálogo «${id}»`);
     this.layer.setVisible(true);
+    this.remote = byRadio(id);
+    if (this.remote) audio.sfx('hum');
     let line = 0;
     for (const step of steps) {
       if (!('choices' in step)) {
@@ -79,11 +105,13 @@ export class DialogueBox {
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
     this.portrait.setFrame(faceOf(line.who));
-    this.portrait.setTint(line.who === 'shadow' ? SHADOW : 0xffffff);
+    const far = this.remote && !HERE.has(line.who);
+    this.portrait.setTint(line.who === 'shadow' ? SHADOW : far ? RADIO_TINT : 0xffffff);
+    this.waves.setVisible(far);
     const words = state.data.bronya && line.text === 'P-08.4' ? 'Rook Bronya.' : t(line.text);
     this.mute = words.startsWith('(') || line.who === 'vera';
     this.text.setTint(line.who === 'record' ? COLOR.teal : words.startsWith('(') ? WHISPER : COLOR.cream);
-    this.name.setText(t(`who.${line.who}`));
+    this.name.setText(t(`who.${line.who}`) + (far ? ` · ${t('ui.radio')}` : ''));
     this.full = wrap(this.scene, words, TEXT_W);
     this.shown = 0;
     const sound = LINE_SOUNDS[line.text];
@@ -141,9 +169,10 @@ export class DialogueBox {
   private tickChoice(confirm: boolean): void {
     const { choose } = this;
     if (!choose) return;
-    const move = Number(input.pressed('down')) - Number(input.pressed('up'));
-    if (move) {
-      choose.index = (choose.index + move + choose.list.length) % choose.list.length;
+    const move = Number(input.nudged('down')) - Number(input.nudged('up'));
+    const at = move ? step(choose.index, move, choose.list.length) : choose.index;
+    if (at !== choose.index) {
+      choose.index = at;
       audio.sfx('select');
       this.drawOptions();
     }

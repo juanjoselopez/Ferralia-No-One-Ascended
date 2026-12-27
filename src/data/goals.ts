@@ -222,6 +222,7 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C11-paint-1': at('dump', 36),
   'C11-lamps-2': Array.from({ length: 10 }, (_, i): Place => ({ room: 'av_lamps', x: 18 + i * 11, y: 26, until: `feralia.${i + 1}` })),
   // Capítulo 12
+  'C12-eve-2': at('lantern', 41, 19),
   'C12-ride': at('fu_base', 24, 22),
   'C12-share': at('ve_hall', 22, 32),
   'hedge.dead': arena('hu_hedge'),

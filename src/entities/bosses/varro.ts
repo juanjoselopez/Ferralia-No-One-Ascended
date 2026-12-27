@@ -11,6 +11,7 @@ import { state } from '../../core/state';
 import type { Ability } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
 import { bead } from '../../systems/beads';
+import { WEAPONS } from '../../data/skills';
 import { around } from '../../systems/hazards';
 import type { Hittable } from '../../systems/combat';
 import { Boss } from '../boss';
@@ -19,22 +20,29 @@ import type { Hit, HitResult } from '../enemy';
 const FLOOR = 19 * TILE;
 const [WEST, EAST] = [2.4 * TILE, 37.6 * TILE];
 const HP = [150, 150, 140] as const;
-const PACE = { rest: 780, walk: 96, warn: 430 } as const;
-const COUNT = { most: 4, returnSpeed: 260 } as const;
+const PACE = { rest: 1080, walk: 92, warn: 520 } as const;
+const COUNT = { most: 5, returnSpeed: 230, gone: 0.5 } as const;
 const CANE = { dash: 420, ms: 330, reach: 44 } as const;
-const SEIZE = { waitMs: 1500, liftPx: 44 } as const;
+/** Rota una etiqueta, cuánto tarda en escribir otra. */
+const SEIZE = { againMs: 11000, liftPx: 44 } as const;
 /** Lo que embarga, y cómo lo usa él. */
 const TAKEN = [{ power: 'dash', how: 'dash' }, { power: 'charge', how: 'shot' }, { power: 'boots', how: 'stomp' }] as const satisfies readonly { power: Ability; how: string }[];
 const SLIP_MS = 2300;
 
 export class Varro extends Boss {
   readonly title = 'boss.varro';
+  get rounds(): readonly [number, number] {
+    return [this.phase, 3];
+  }
   private marks_ = 0;
   private lastArm = '';
   private turn = 0;
   private seized = -1;
   private label?: { image: Phaser.GameObjects.Image; target: Hittable } | undefined;
   private slipped = false;
+  /** Hasta cuándo no vuelve a etiquetar. */
+  private calm = 0;
+  private readonly icon: Phaser.GameObjects.Image;
   private readonly art: Phaser.GameObjects.Graphics;
   /** Suma en voz alta: a cada golpe, un renglón. */
   onSum?: (n: number) => void;
@@ -42,8 +50,10 @@ export class Varro extends Boss {
   constructor(game: GameScene, x: number, readonly phase: 0 | 1 | 2) {
     super(game, x, FLOOR, 'varro12/idle/0', { w: 20, h: 46, feet: 74 }, HP[phase]);
     this.art = game.add.graphics().setDepth(DEPTH.fx);
+    this.icon = game.add.image(x, 0, ATLAS, WEAPONS.wrench.frame).setDepth(DEPTH.fx).setVisible(false);
     this.once('destroy', () => {
       this.art.destroy();
+      this.icon.destroy();
       this.giveBack();
     });
   }
@@ -57,9 +67,17 @@ export class Varro extends Boss {
     if (!this.active) return;
     const { art } = this;
     art.clear();
+    this.calm -= dt;
+    const counting = this.phase === 0 && this.hp > 0 && this.marks_ > 0;
+    this.icon.setVisible(counting && this.icon.frame.name !== '__BASE').setPosition(this.x - 26, this.y - 68);
     if (this.hp <= 0) return;
-    // Las rayas de la cuenta, de a cinco: cuántas veces seguidas el mismo golpe.
-    if (this.phase === 0) for (let i = 0; i < this.marks_; i++) art.lineStyle(2.4, i >= COUNT.most - 1 ? 0xff7a5a : 0xf8f0dc, 1).lineBetween(this.x - 13 + i * 7, this.y - 72, this.x - 11 + i * 7, this.y - 60);
+    // La cuenta: con qué arma, y cuántas veces seguidas. Con cinco, tacha el grupo y ya no le cae de sorpresa.
+    if (counting) {
+      const full = this.marks_ >= COUNT.most;
+      art.fillStyle(0x120c1e, 0.82).fillRect(this.x - 38, this.y - 80, 76, 24);
+      for (let i = 0; i < Math.min(4, this.marks_); i++) art.lineStyle(2.4, full ? 0xff7a5a : 0xf8f0dc, 1).lineBetween(this.x - 8 + i * 9, this.y - 75, this.x - 7 + i * 9, this.y - 61);
+      if (full) art.lineStyle(2.4, 0xff7a5a, 1).lineBetween(this.x - 13, this.y - 63, this.x + 26, this.y - 74);
+    }
     const { label } = this;
     if (label) {
       label.image.setAngle(Math.sin(this.game.time.now / 300) * 9);
@@ -69,13 +87,13 @@ export class Varro extends Boss {
   }
 
   private get pace(): number {
-    return this.phase === 2 ? 0.72 : 0.8 + 0.2 * this.vigor;
+    return this.phase === 2 ? 0.84 : 0.86 + 0.14 * this.vigor;
   }
 
   private think(): void {
     this.body.setVelocityX(0);
     this.slipped = false;
-    if (this.phase === 1 && !this.label && this.turn > 0) return this.impound();
+    if (this.phase === 1 && !this.label && this.calm <= 0 && this.turn > 0) return this.impound();
     this.perform(() => {
       const { player } = this.game;
       const far = player.x - this.x;
@@ -181,6 +199,7 @@ export class Varro extends Boss {
         this.giveBack();
         this.seized = this.seized < 0 ? 0 : this.seized;
         this.turn = 0;
+        this.calm = SEIZE.againMs;
       } };
       game.combat.hittables.push(target);
       this.label = { image, target };
@@ -258,22 +277,22 @@ export class Varro extends Boss {
   }
 
   override takeHit(hit: Hit): HitResult {
-    if (this.phase === 2) return super.takeHit({ ...hit, damage: hit.damage * (this.slipped ? 1.8 : 0.35) });
-    if (this.phase === 1) return super.takeHit({ ...hit, damage: hit.damage * (this.label ? 0.7 : 1.15) });
+    if (this.phase === 2) return super.takeHit({ ...hit, damage: hit.damage * (this.slipped ? 1.8 : 0.5) });
+    if (this.phase === 1) return super.takeHit({ ...hit, damage: hit.damage * (this.label ? 0.75 : 1.3) });
     const arm = hit.weapon ?? hit.kind;
     if (arm !== this.lastArm) {
       this.lastArm = arm;
       this.marks_ = 0;
+      const frame = hit.weapon && WEAPONS[hit.weapon].frame;
+      if (frame) this.icon.setFrame(frame).setScale(0.8);
     }
-    if (this.marks_ >= COUNT.most) {
-      // Ya lo tenía anotado.
-      const { player } = this.game;
-      const far = Math.hypot(player.x - this.x, player.y - this.y) || 1;
-      audio.sfx('chalk');
-      bead(this.game, this.x, this.y - 34, ((player.x - this.x) / far) * COUNT.returnSpeed, ((player.y - this.y) / far) * COUNT.returnSpeed, { frame: 'fx/chalk/0', radius: 7 });
-      return 'blocked';
-    }
-    this.marks_++;
-    return super.takeHit({ ...hit, damage: hit.damage * 1.1 });
+    this.marks_ = Math.min(COUNT.most, this.marks_ + 1);
+    if (this.marks_ < COUNT.most) return super.takeHit({ ...hit, damage: hit.damage * 1.1 });
+    // Ya lo tenía anotado: entra la mitad, y vuelve una tiza por cada uno. Con otra arma empieza de nuevo.
+    const { player } = this.game;
+    const far = Math.hypot(player.x - this.x, player.y - this.y) || 1;
+    audio.sfx('chalk');
+    bead(this.game, this.x, this.y - 34, ((player.x - this.x) / far) * COUNT.returnSpeed, ((player.y - this.y) / far) * COUNT.returnSpeed, { frame: 'fx/chalk/0', radius: 7 });
+    return super.takeHit({ ...hit, damage: hit.damage * COUNT.gone });
   }
 }
