@@ -35,6 +35,32 @@ def source_image(name):
         return Image.open(BytesIO(archive.read(f"{folder}/{name}.png"))).convert("RGBA")
 
 
+# Anchos en píxeles de una zona continua del cabello de cada ilustración.
+# La escala se calcula sobre el personaje, independiente de los efectos.
+HAIR_WIDTH = {
+    "00":19, "01":19, "02":18, "03":19, "04":22, "05":24,
+    "06":20, "07":20, "08":22, "09":19, "10":22, "11":27,
+    "12":23, "13":20, "14":22, "15":20, "quiet":16, "kneel":16,
+    "climb":16, "up":16, "nadar":16, "martillazo":15, "giro":18,
+    "golpe_fuerte":20, "barrido":20, "arrodillarse":23, "golpe":20,
+    "preparacion":24, "planear":22, "dano":23, "estocada":17,
+    "golpe_arriba":14, "balanceo":16, "picada":19,
+}
+
+
+def normalize(im, name):
+    # Todas las poses comparten el origen en los pies de Rook.
+    scale = 18 / HAIR_WIDTH[name]
+    # Escalar alrededor del punto de apoyo, sin ajustar al contorno de los efectos.
+    pivot_x, pivot_y = 34, 62
+    return im.transform(
+        (72, 64), Image.Transform.AFFINE,
+        (1 / scale, 0, pivot_x * (1 - 1 / scale),
+         0, 1 / scale, pivot_y * (1 - 1 / scale)),
+        resample=Image.Resampling.NEAREST,
+    )
+
+
 def main():
     layout = json.loads((OUT / "bronya.json").read_text())
     width = max(x+w for x,y,w,h in layout.values())
@@ -48,23 +74,12 @@ def main():
             poses = POSES[action]
             name = poses[int(index) % len(poses)]
             im = source_image(name)
-            # Mantiene la ilustración y alinea los pies con la fila 62 de Rook.
-            box = im.getbbox()
-            if name in {"quiet", "kneel", "climb", "up"}:
-                if action == "idle" and int(index) in (2, 3):
-                    breathing = Image.new("RGBA", (w,h))
-                    breathing.paste(im.crop((0,0,w,46)), (0,1))
-                    breathing.paste(im.crop((0,47,w,h)), (0,47))
-                    im = breathing
-                sheet.paste(im, (x,y))
-                continue
-            if box:
-                im = im.crop(box)
-                scale = min(.87, 68 / im.width, 58 / im.height)
-                im = im.resize((max(1, round(im.width*scale)), max(1, round(im.height*scale))), Image.Resampling.NEAREST)
-            canvas = Image.new("RGBA", (w,h))
-            canvas.paste(im, (round((w-im.width)/2), 62-im.height))
-            im = canvas
+            im = normalize(im, name)
+            if action == "idle" and int(index) in (2, 3):
+                breathing = Image.new("RGBA", (w,h))
+                breathing.paste(im.crop((0,0,w,46)), (0,1))
+                breathing.paste(im.crop((0,47,w,h)), (0,47))
+                im = breathing
         sheet.paste(im, (x,y))
     sheet.save(OUT / "bronya.webp", lossless=True)
 
