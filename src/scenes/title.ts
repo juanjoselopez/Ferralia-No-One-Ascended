@@ -17,12 +17,10 @@ import type { Arrival } from './game';
 /** Arriba dos veces y abajo nueve: la partida nueva empieza con la apariencia secreta. */
 const SECRET: readonly Action[] = ['up', 'up', ...Array<Action>(9).fill('down')];
 
-/** Fondo del abismo con los ocho complejos humeando. */
+/** Fondo del abismo con los ocho complejos humeando. Siempre el cuadro entero: jugando, a estas mismas imágenes se les agrega un recorte. */
 function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
-  scene.add.image(0, 0, 'abyss-sky').setOrigin(0);
-  scene.add.image(0, 0, 'abyss-far').setOrigin(0);
-  scene.add.image(0, 0, 'abyss-mid').setOrigin(0);
-  return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near').setOrigin(0);
+  for (const layer of ['sky', 'far', 'mid']) scene.add.image(0, 0, `abyss-${layer}`, '__BASE').setOrigin(0);
+  return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near', '__BASE').setOrigin(0);
 }
 
 /** El cielo que se ve cuando ya no hay humo. */
