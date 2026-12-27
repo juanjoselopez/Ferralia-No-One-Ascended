@@ -1,29 +1,63 @@
-"""Genera los cuadros alternativos con las poses originales de Rook."""
+"""Empaqueta los sprites ilustrados de Bronya sin redibujarlos."""
 import json
+from io import BytesIO
+from zipfile import ZipFile
 from pathlib import Path
 from PIL import Image
-from people import people_frames
-from pixel import Canvas
 
-OUT = Path(__file__).resolve().parents[2] / "src/assets"
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "bronya-sprites.zip"
+OUT = HERE.parents[1] / "src/assets"
+
+# Cuadros de la hoja ilustrada y poses adicionales.
+POSES = {
+    "idle": ["00", "01", "02", "03", "02", "01"],
+    "run": ["04", "05", "06", "07"],
+    "runshoot": ["04", "05", "06", "07"],
+    "jump": ["08"], "fall": ["09"], "dash": ["10"],
+    "hurt": ["dano"], "slash": ["preparacion", "golpe", "barrido", "00"],
+    "slash2": ["preparacion", "barrido", "golpe", "01"],
+    "slash3": ["preparacion", "golpe_fuerte", "golpe_fuerte", "00"],
+    "spin": ["preparacion", "giro", "barrido", "00"],
+    "thrust": ["estocada"], "upslash": ["preparacion", "golpe_arriba", "15"],
+    "shoot": ["12", "13"], "airshoot": ["13"], "shootup": ["15", "15"],
+    "kneel": ["11"], "brace": ["11"], "swing": ["balanceo", "08"],
+    "glide": ["planear"], "wall": ["muro"], "dive": ["picada"],
+    "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "11"],
+    "hold": ["11"], "rise": ["11", "08"], "sit": ["arrodillarse"],
+    "roll": ["10", "giro", "10", "11"],
+}
+
+
+def source_image(name):
+    folder = "frames" if name.isdigit() else "acciones"
+    with ZipFile(SOURCE) as archive:
+        return Image.open(BytesIO(archive.read(f"{folder}/{name}.png"))).convert("RGBA")
 
 
 def main():
-    Canvas.style = "fine"
-    frames = people_frames(bronya_only=True)
-    portrait = Image.open(Path(__file__).parent / "bronya-portrait.png").convert("RGBA").resize((84,84), Image.Resampling.LANCZOS)
-    frames["portrait/bronya"] = portrait
-    sheet = Image.new("RGBA", (72 * 10, 64 * ((len(frames)+9)//10) + 84))
-    data = {}
-    for i, (key, im) in enumerate(frames.items()):
+    layout = json.loads((OUT / "bronya.json").read_text())
+    width = max(x+w for x,y,w,h in layout.values())
+    height = max(y+h for x,y,w,h in layout.values())
+    sheet = Image.new("RGBA", (width, height))
+    for key, (x,y,w,h) in layout.items():
         if key == "portrait/bronya":
-            x, y = 0, sheet.height - 84
+            im = Image.open(HERE / "bronya-portrait.png").convert("RGBA").resize((w,h), Image.Resampling.LANCZOS)
         else:
-            x, y = (i % 10)*72, (i//10)*64
+            _, action, index = key.split("/")
+            poses = POSES[action]
+            im = source_image(poses[int(index) % len(poses)])
+            # Mantiene la ilustración y alinea los pies con la fila 62 de Rook.
+            box = im.getbbox()
+            if box:
+                im = im.crop(box)
+                scale = min(.87, 68 / im.width, 58 / im.height)
+                im = im.resize((max(1, round(im.width*scale)), max(1, round(im.height*scale))), Image.Resampling.NEAREST)
+            canvas = Image.new("RGBA", (w,h))
+            canvas.paste(im, (round((w-im.width)/2), 62-im.height))
+            im = canvas
         sheet.paste(im, (x,y))
-        data[key] = [x,y,im.width,im.height]
     sheet.save(OUT / "bronya.webp", lossless=True)
-    (OUT / "bronya.json").write_text(json.dumps(data,separators=(",",":")))
 
 
 if __name__ == "__main__":
