@@ -17,6 +17,10 @@ const TEXT_X = BOX.x + 106;
 const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
 export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
+/** Retrato de quien habla, con la apariencia elegida para Rook. */
+export function faceOf(who: Line['who']): string {
+  return who === 'rook' && state.data.bronya ? 'portrait/bronya' : `portrait/${PORTRAIT[who] ?? who}`;
+}
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
 /** Lo que se dice en voz baja se ve más apagado. */
@@ -74,7 +78,7 @@ export class DialogueBox {
 
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
-    this.portrait.setFrame(state.data.bronya && line.who === 'rook' ? 'portrait/bronya' : `portrait/${PORTRAIT[line.who] ?? line.who}`);
+    this.portrait.setFrame(faceOf(line.who));
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : 0xffffff);
     const words = t(line.text);
     this.mute = words.startsWith('(') || line.who === 'vera';

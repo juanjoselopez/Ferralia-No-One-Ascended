@@ -94,7 +94,8 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
 }
 
 function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement, bronya: HTMLImageElement): void {
-  const texture = textures.create(ATLAS, [fine, classic, bronya] as unknown as HTMLImageElement[], fine.width, fine.height);
+  // Sin medida común: la lámina de Bronya es más chica, y con la de Rook se recortaría en el lugar equivocado.
+  const texture = textures.create(ATLAS, [fine, classic, bronya] as unknown as HTMLImageElement[]);
   if (!texture) return;
   for (const [name, box] of Object.entries(atlasData as unknown as Record<string, FrameBox>)) {
     const [x, y, w, h, trimX, trimY, fullW, fullH] = box;

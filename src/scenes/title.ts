@@ -9,9 +9,13 @@ import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
 import { Effects } from '../systems/effects';
+import { type Action, input } from '../systems/input';
 import { Menu, type MenuItem } from '../ui/menu';
 import { bigTitle, centered } from '../ui/widgets';
 import type { Arrival } from './game';
+
+/** Arriba dos veces y abajo nueve: la partida nueva empieza con la apariencia secreta. */
+const SECRET: readonly Action[] = ['up', 'up', ...Array<Action>(9).fill('down')];
 
 /** Fondo del abismo con los ocho complejos humeando. */
 function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
@@ -38,8 +42,6 @@ export class TitleScene extends Phaser.Scene {
     this.menu = undefined;
     this.secret = false;
     this.progress = 0;
-    this.input.keyboard?.on('keydown', this.secretKey, this);
-    this.events.once('shutdown', () => this.input.keyboard?.off('keydown', this.secretKey, this));
     drawHorizon(this);
     this.add.graphics().fillStyle(0x0c0a1c).fillRect(0, 332, VIEW_W, 28).fillStyle(0x3a2c50).fillRect(0, 332, VIEW_W, 1);
     person(this, 'rook', 92, 333);
@@ -55,16 +57,17 @@ export class TitleScene extends Phaser.Scene {
     audio.music('title');
   }
 
-  private secretKey(event: KeyboardEvent): void {
-    if (event.repeat || !this.menu || this.secret) return;
-    const sequence = ['ArrowUp', 'ArrowUp', ...Array<string>(9).fill('ArrowDown')];
-    if (event.key === sequence[this.progress]) this.progress++;
-    else this.progress = event.key === 'ArrowUp' ? 1 : 0;
-    if (this.progress === sequence.length) {
-      this.secret = true;
-      audio.sfx('chime0');
-      this.add.text(VIEW_W / 2, 310, 'BRONYA', { color: '#b9caff', fontSize: '12px' }).setOrigin(0.5).setDepth(DEPTH.light);
-    }
+  /** El código se lee de las acciones del juego: sirve con teclado, con control y con los botones táctiles. */
+  private readSecret(): void {
+    if (!this.menu || this.secret) return;
+    const step = input.active().find((action) => input.pressed(action));
+    if (!step) return;
+    if (step === SECRET[this.progress]) this.progress++;
+    else this.progress = step === 'up' ? (this.progress === 2 ? 2 : 1) : 0;
+    if (this.progress < SECRET.length) return;
+    this.secret = true;
+    audio.sfx('chime0');
+    centered(this, VIEW_W / 2, 302, 'BRONYA', 0xb9caff).setDepth(DEPTH.light);
   }
 
   private items(): MenuItem[] {
@@ -94,6 +97,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   override update(): void {
+    this.readSecret();
     this.menu?.tick();
   }
 }

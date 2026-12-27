@@ -509,3 +509,9 @@ se conserva en el guardado. Las partidas normales mantienen a Rook.
 Los nombres y diálogos de la historia se conservan. Los cuadros alternativos
 se generan con `python3 tools/art/bronya.py` y se guardan en
 `src/assets/bronya.webp` y `src/assets/bronya.json`.
+
+**Correcciones al integrarla (2026-12-26).** El código no respondía, porque el juego
+lee los controles por `src/systems/input.ts` y no por el teclado de Phaser. Ahora
+funciona también con control y con botones táctiles. El personaje salía invisible:
+la lámina se recortaba con la medida de la de Rook. En el capítulo 10, las poses con
+cadenas usan la misma pose sin cadenas. Lo comprueba `tests/skin.mjs`.

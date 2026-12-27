@@ -10,6 +10,7 @@ import { getRoom } from '../../data/rooms';
 import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
 import { t } from '../../i18n';
 import { questStatus } from '../../systems/progress';
+import { faceOf } from '../dialogueBox';
 import { bigTitle, label } from '../widgets';
 
 const LEFT = 34;
@@ -48,7 +49,7 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
     [t('status.time'), playlog.clock()],
   ];
   return [
-    g, scene.add.image(LEFT, 52, ATLAS, 'ui/portrait').setOrigin(0), scene.add.image(LEFT + 4, 56, ATLAS, state.data.bronya ? 'portrait/bronya' : 'portrait/rook').setOrigin(0), name,
+    g, scene.add.image(LEFT, 52, ATLAS, 'ui/portrait').setOrigin(0), scene.add.image(LEFT + 4, 56, ATLAS, faceOf('rook')).setOrigin(0), name,
     label(scene, RIGHT, 84, t('status.sub'), COLOR.grey),
     label(scene, RIGHT, 106, t('status.health'), COLOR.teal), label(scene, RIGHT, 128, t('ui.gears'), COLOR.teal),
     label(scene, RIGHT + 260, 106, t('status.place'), COLOR.teal), label(scene, RIGHT + 260, 128, t(getRoom(room).name)),

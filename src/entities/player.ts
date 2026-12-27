@@ -722,13 +722,21 @@ export class Player extends Actor {
     this.hurtTime = 120;
   }
 
+  /** Con la apariencia secreta, cada pose tiene su par. Las de cadenas usan la misma pose, sin cadenas. */
+  private dressed(key: string): string {
+    if (!state.data.bronya) return key;
+    const twin = key.replace(/^(rook|chained)\//, 'bronya/');
+    const known = (name: string): boolean => this.scene.anims.exists(name) || this.texture.has(name);
+    return [twin, twin.replace(/\d+$/, '0')].find(known) ?? key;
+  }
+
   override loop(key: string): void {
-    super.loop(state.data.bronya ? key.replace(/^rook\//, 'bronya/') : key);
+    super.loop(this.dressed(key));
   }
 
   private still(frame: string): void {
     this.anims.stop();
-    this.setFrame(state.data.bronya ? frame.replace(/^rook\//, 'bronya/') : frame);
+    this.setFrame(this.dressed(frame));
   }
 
   /** Pose fija para cinemáticas. */
