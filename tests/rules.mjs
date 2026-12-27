@@ -408,7 +408,7 @@ const art = await g.page.evaluate(() => {
   const [fine, original] = textures.get('atlas').source;
   return { seen, same: fine.width === original.width && fine.height === original.height };
 });
-check('los dibujos cambian de acabado y vuelven', art.same && art.seen.join() === '0,1,0');
+check('los dibujos cambian de acabado y vuelven', art.same && art.seen.join() === '2,1,2');
 
 await g.browser.close();
 if (g.errors.length) console.error(g.errors);

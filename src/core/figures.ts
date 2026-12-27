@@ -1,5 +1,7 @@
 import type * as Phaser from 'phaser';
 import figures from '../assets/figures.json';
+import poses from '../assets/poses.json';
+import rig from '../assets/rig.json';
 
 const art: Record<string, number[]> = figures;
 const sequence: Record<string, Record<string, string>> = {
@@ -72,5 +74,26 @@ export function bindFigure(frame: Phaser.Textures.Frame, source: Phaser.Textures
   frame.sourceIndex = FIGURES;
   frame.setSize(w * DENSITY, h * DENSITY, x, y);
   frame.setTrim(width, height, Math.round(width / 2) - pivot, feet - h - lift - bob, w, h);
+  return true;
+}
+
+/** Cada pose conserva la caja lógica y el origen del atlas común aunque cambie el recorte. */
+export const POSES = 3;
+const drawings: Record<string, number[]> = poses;
+const moving: Record<string, number[]> = rig;
+const firstRig = 1 + Math.max(...Object.values(drawings).map(rect => rect[4]));
+
+export function bindPose(frame: Phaser.Textures.Frame, texture: Phaser.Textures.Texture, box: number[]): boolean {
+  const drawing = drawings[frame.name];
+  const rect = drawing ?? moving[frame.name];
+  if (!rect) return false;
+  const [x, y, w, h, page, dx, dy] = rect;
+  const index = POSES + page + (drawing ? 0 : firstRig);
+  const source = texture.source[index];
+  if (!source) throw new Error(`Falta la hoja de ${frame.name}`);
+  frame.source = source;
+  frame.sourceIndex = index;
+  frame.setSize(w * source.resolution, h * source.resolution, x, y);
+  frame.setTrim(box[6], box[7], dx, dy, w, h);
   return true;
 }

@@ -5,7 +5,8 @@
 import * as Phaser from 'phaser';
 import atlasData from '../assets/atlas.json';
 import bodiesUrl from '../assets/figures.webp?inline';
-import { bindFigure, FIGURES, DENSITY } from './figures';
+
+import { bindFigure, bindPose, FIGURES, POSES, DENSITY } from './figures';
 import classicUrl from '../assets/atlas-classic.webp?inline';
 import fineUrl from '../assets/atlas.webp?inline';
 import fontData from '../assets/font.json';
@@ -14,6 +15,10 @@ import tilesUrl from '../assets/tiles.png?inline';
 import { loadImage } from './image';
 import { looksOf, stock } from './scenery';
 import { settings } from './state';
+
+const plates = import.meta.glob<string>('../assets/cast/plates-*.webp', { eager: true, query: '?inline', import: 'default' });
+const rigs = import.meta.glob<string>('../assets/cast/rig-*.webp', { eager: true, query: '?inline', import: 'default' });
+const plateUrls = [plates, rigs].flatMap(group => Object.keys(group).sort().map(key => group[key]));
 
 export const ATLAS = 'atlas';
 export const TILES = 'tiles';
@@ -89,6 +94,7 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
     const frame = texture.get(name);
     const box = (atlasData as unknown as Record<string, FrameBox>)[name];
     if (!box) continue;
+    if (index === FINE && bindPose(frame, texture, box)) continue;
     if (index === FINE && bindFigure(frame, texture.source[FIGURES], box)) continue;
     frame.source = source;
     frame.sourceIndex = index;
@@ -97,10 +103,12 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
   }
 }
 
-function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement, bodies: HTMLImageElement): void {
-  const texture = textures.create(ATLAS, [fine, classic, bodies] as unknown as HTMLImageElement[]);
+function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement, bodies: HTMLImageElement, poses: HTMLImageElement[]): void {
+  const texture = textures.create(ATLAS, [fine, classic, bodies, ...poses] as unknown as HTMLImageElement[]);
   if (!texture) return;
   texture.source[FIGURES].resolution = DENSITY;
+  const count = Object.keys(plates).length;
+  for (const [i, source] of texture.source.slice(POSES).entries()) source.resolution = i < count ? DENSITY : 2;
   for (const [name, box] of Object.entries(atlasData as unknown as Record<string, FrameBox>)) {
     const [x, y, w, h, trimX, trimY, fullW, fullH] = box;
     texture.add(name, FINE, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
@@ -143,10 +151,10 @@ function addAnimations(anims: Phaser.Animations.AnimationManager): void {
 }
 
 export async function loadAssets(scene: Phaser.Scene): Promise<void> {
-  const [fine, classic, tiles, font, bodies] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl, bodiesUrl].map(loadImage));
+  const [fine, classic, tiles, font, bodies, ...poses] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl, bodiesUrl, ...plateUrls].map(loadImage));
   await stock(scene.textures, looksOf('abyss'));
-  if (!fine || !classic || !tiles || !font || !bodies) throw new Error('Faltan recursos gráficos');
-  addAtlas(scene.textures, fine, classic, bodies);
+  if (!fine || !classic || !tiles || !font || !bodies || !poses.length || poses.some(image => !image)) throw new Error('Faltan recursos gráficos');
+  addAtlas(scene.textures, fine, classic, bodies, poses as HTMLImageElement[]);
   scene.textures.addImage(TILES, tiles);
   addFont(scene, font);
   addAnimations(scene.anims);

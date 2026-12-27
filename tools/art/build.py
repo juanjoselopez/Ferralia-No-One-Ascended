@@ -1,5 +1,6 @@
 """Genera todo el arte del juego en src/assets. Uso: npm run art, o `npm run art -- fondos`, `-- baldosas` y `-- dibujos` para rehacer solo eso."""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -118,9 +119,13 @@ def main():
     if "fondos" in sys.argv:
         return
     (sheet, classic), data = pack([all_frames("fine"), all_frames("classic")])
+    # La pasada de materiales lee las mismas cajas que Phaser. El clásico queda intacto.
+    (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
+    ink = subprocess.run(["node", str(HERE / "engrave.cjs"), str(OUT / "atlas.json"), str(sheet.width)],
+                         input=sheet.tobytes(), stdout=subprocess.PIPE, check=True)
+    sheet = Image.frombytes("RGBA", sheet.size, ink.stdout)
     save(sheet, "atlas.webp")
     save(classic, "atlas-classic.webp")
-    (OUT / "atlas.json").write_text(json.dumps(data, separators=(",", ":")))
     save(tileset(), "tiles.png")
     image, metrics = build_font(HERE / "jersey-10.ttf")
     save(image, "font.png")
