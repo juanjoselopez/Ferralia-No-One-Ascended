@@ -82,8 +82,6 @@ async function nightOne(game: GameScene): Promise<void> {
   state.healFully();
   state.save({ room: 'lantern', spawn: 'beacon' });
   await ui.titleCard('chapter.11.end', 'chapter.11.end.sub', 3);
-  // Mientras no exista el capítulo siguiente, la última escena avisa que la historia sigue.
-  await ui.unfinished();
   ui.letterbox(false);
   game.travel({ room: 'lantern', spawn: 'beacon', by: 'fade' });
 }

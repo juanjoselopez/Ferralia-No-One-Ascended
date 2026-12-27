@@ -72,6 +72,7 @@ export const TOWN_ROOMS: RoomDef[] = [
     beacon: { x: 14, y: 19, spawn: 'beacon' },
     hints: [{ x: 14, range: 5, text: 'hint.beacon' }],
     exits: [
+      { rect: [17.6, 16, 2, 3], to: 'fu_base', spawn: 'left', door: true, requires: 'C12-eve-2' },
       { rect: [0, 0, 1, 19], to: 'sink', spawn: 'right' },
       { rect: [23, 16, 2, 3], to: 'well', spawn: 'left', door: true },
       { rect: [99, 0, 1, 17], to: 'roofs', spawn: 'left' },

@@ -29,6 +29,8 @@ export type Chip = (typeof CHIPS)[number];
 const ECO_OFF = [{ from: 'C8-lend', until: 'C8-wake' }, { from: 'C10-lock', until: 'C11-eco' }] as const;
 /** Dónde se guarda si el Cañón Hacedor tiene su carga. */
 const SHELL = 'shell';
+/** Cuántas veces se disparó. Quien ya tenía el Cañón antes de que se contara no lleva la cuenta. */
+const SHOTS = 'shells.fired';
 
 /** Lo que se puede embargar: cualquier poder y las dos armas de siempre. */
 export type Seizable = Ability | 'wrench' | 'gauntlet';
@@ -101,6 +103,8 @@ export interface Settings {
   classicMusic: boolean;
   /** Terror suave: más claro, más lento y sin sonidos bruscos. */
   soft: boolean;
+  /** Finales vistos, en orden. La portada cambia con el último. */
+  seen: readonly ('rust' | 'dawn')[];
   /** Brújula de misiones: una flecha hacia el objetivo. */
   compass: boolean;
 }
@@ -136,6 +140,8 @@ class GameState {
   banned: readonly Ability[] = [];
   /** Repetición de una nota de prueba: se juega, pero no se guarda. */
   sandbox = false;
+  /** Se juega con Miri: no pelea, y nada de lo que sabe Rook le sirve. */
+  guest = false;
   /** «Fusible» ya se quemó desde el último descanso. */
   fuseBlown = false;
 
@@ -191,11 +197,16 @@ class GameState {
   }
 
   skill(id: SkillId): boolean {
-    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => this.owns(weapon) && WEAPONS[weapon].skills.some((skill) => skill.id === id && this.data.xp[weapon] >= skill.xp));
+    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => this.owns(weapon) && WEAPONS[weapon].skills.some((skill) => skill.id === id && (skill.gift ? this.has(skill.gift) : this.data.xp[weapon] >= skill.xp)));
   }
 
   set(flag: string): void {
     if (!this.has(flag)) this.data.flags.push(flag);
+  }
+
+  /** Vuelve atrás: esto todavía no pasó. */
+  forget(...flags: string[]): void {
+    this.data.flags = this.data.flags.filter((flag) => !flags.includes(flag));
   }
 
   /** Miri camina con Rook: desde el callejón, salvo mientras están en lugares distintos. */
@@ -214,7 +225,7 @@ class GameState {
   }
 
   isSeized(thing: Seizable): boolean {
-    return this.data.seized.includes(thing);
+    return this.guest || this.data.seized.includes(thing);
   }
 
   /** Quita cosas hasta que alguien las devuelva. */
@@ -244,6 +255,7 @@ class GameState {
   learn(ability: Ability): void {
     if (this.knows(ability)) return;
     this.data.abilities.push(ability);
+    if (ability === 'cannon') this.data.dials[SHOTS] = 0;
     for (const weapon of this.weapons) if (WEAPONS[weapon].needs === ability) this.inherit(weapon);
   }
 
@@ -301,8 +313,14 @@ class GameState {
     return this.can('cannon') && (this.data.dials[SHELL] ?? 1) > 0;
   }
 
+  /** Disparos del Cañón, o nada si no se sabe. */
+  get shells(): number | undefined {
+    return this.data.dials[SHOTS];
+  }
+
   fireShell(): void {
     this.data.dials[SHELL] = 0;
+    this.data.dials[SHOTS] = (this.data.dials[SHOTS] ?? 0) + 1;
   }
 
   healFully(): void {
@@ -325,6 +343,7 @@ export const settings: Settings = {
   classicMusic: false,
   soft: false,
   compass: false,
+  seen: [],
   ...read<Partial<Settings>>(SETTINGS_KEY),
 };
 

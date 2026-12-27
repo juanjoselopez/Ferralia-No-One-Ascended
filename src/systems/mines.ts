@@ -40,6 +40,16 @@ export class Mines {
     if (mine) this.remove(mine);
   }
 
+  /** Alguien limpió: las que estén cerca se van sin estallar. */
+  wipe(x: number, y: number, radius: number): void {
+    this.list = this.list.filter((mine) => {
+      if (Math.hypot(mine.image.x - x, mine.image.y - y) > radius) return true;
+      this.game.fx.puff(mine.image.x, mine.image.y, 0.7);
+      this.remove(mine);
+      return false;
+    });
+  }
+
   private remove({ image, target }: Mine): void {
     const { hittables } = this.game.combat;
     hittables.splice(hittables.indexOf(target), 1);

@@ -114,7 +114,7 @@ export class Player extends Actor {
   private sparkHeld = 0;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
-    super(game, x, y, state.data.bronya ? 'bronya/idle/0' : 'rook/idle/0', { w: BODY_W, h: BODY_H, feet: PERSON_FEET });
+    super(game, x, y, state.guest ? 'miri/idle/0' : state.data.bronya ? 'bronya/idle/0' : 'rook/idle/0', { w: BODY_W, h: BODY_H, feet: PERSON_FEET });
     this.setDepth(DEPTH.player);
     this.safe = { x, y };
     this.aerial = new Aerial(game, this);
@@ -564,6 +564,7 @@ export class Player extends Actor {
   /** Tocar: Chispa, o Destello con el Foco encendido. Sostener: Recuerdo. Con abajo: cambiar de chip. Con arriba: Foco. */
   private handleEco(dt: number): void {
     const { eco, lamp } = this.game;
+    if (input.pressed('spark') && input.down('down') && this.game.shares?.use()) return;
     if (input.pressed('spark')) {
       if (input.down('up') && state.can('lamp')) lamp.toggle();
       else if (!(input.down('down') && eco?.swapChip())) {
@@ -654,6 +655,8 @@ export class Player extends Actor {
   /** Devuelve true si el golpe entró. `fromX` indica de dónde vino; `element`, qué estado puede dejar. */
   hurt(damage: number, fromX: number, parry = true, element?: Element): boolean {
     if (!this.vulnerable || state.data.hp <= 0) return false;
+    // A Miri nadie la lastima en su propia casa: solo se asusta.
+    if (state.guest) damage = 0;
     if (parry && state.can('counter') && this.wrench.fresh) {
       this.invulnerable = ROOK.invulnerableMs / 2;
       this.parried = this.game.time.now;
@@ -737,8 +740,9 @@ export class Player extends Actor {
 
   /** Con la apariencia secreta, cada pose tiene su par. Las de cadenas usan la misma pose, sin cadenas. */
   private dressed(key: string): string {
-    if (!state.data.bronya) return key;
-    const twin = key.replace(/^(rook|chained)\//, 'bronya/');
+    const skin = state.guest ? 'miri' : state.data.bronya ? 'bronya' : undefined;
+    if (!skin) return key;
+    const twin = key.replace(/^(rook|chained)\//, `${skin}/`);
     const known = (name: string): boolean => this.scene.anims.exists(name) || this.texture.has(name);
     return [twin, twin.replace(/\d+$/, '0')].find(known) ?? key;
   }

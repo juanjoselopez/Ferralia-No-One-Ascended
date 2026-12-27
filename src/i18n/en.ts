@@ -40,6 +40,8 @@ import { goodMorning } from './goodmorning';
 import { nights } from './nights';
 import { noneAscended } from './noneascended';
 import { sunken } from './sunken';
+import { aurelia } from './aurelia';
+import { heights } from './heights';
 import { tallyship } from './tallyship';
 import { whatsleft } from './whatsleft';
 import { unlabeled } from './unlabeled';
@@ -89,6 +91,8 @@ export const en: Record<TextKey, string> = {
   ...onaccount.en,
   ...tallyship.en,
   ...sunken.en,
+  ...aurelia.en,
+  ...heights.en,
   ...goodMorning.en,
   ...noneAscended.en,
   ...nights.en,
@@ -98,7 +102,7 @@ export const en: Record<TextKey, string> = {
   'title.new': 'New game',
   'title.options': 'Options',
   'title.start': 'Press any button',
-  'title.version': 'Prologue to Chapter 11 · test version',
+  'title.version': 'Prologue to Chapter 12 · test version',
 
   'menu.resume': 'Resume',
   'menu.retry': 'Return to last Beacon',

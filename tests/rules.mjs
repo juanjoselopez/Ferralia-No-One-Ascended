@@ -168,7 +168,7 @@ check('cada situación usa solo su grupo', faces.happy.every((name) => name.incl
 const world = await g.page.evaluate(() => {
   const rooms = [...window.ferralia.rooms.values()];
   const broken = rooms.flatMap((room) => room.exits.filter(({ to, spawn }) => !window.ferralia.rooms.get(to)?.spawns[spawn]).map(({ to }) => `${room.id} → ${to}`));
-  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && !['h_wall', 'm_run', 'ba_run', 'al_sea', 'fo_lock'].includes(room.id)).map((room) => room.id);
+  const shut = rooms.filter((room) => !room.cutscene && !room.exits.length && !['h_wall', 'm_run', 'ba_run', 'al_sea', 'fo_lock', 'mr_post', 'os_room', 'ds_office', 'fa_radio', 'fb_plaza', 'fb_yard', 'fb_lantern'].includes(room.id)).map((room) => room.id);
   const oneWay = rooms.flatMap((room) => room.exits.filter(({ to }) => !window.ferralia.rooms.get(to).exits.some((back) => back.to === room.id)).map(({ to }) => `${room.id} → ${to}`));
   return { broken, shut, oneWay };
 });
@@ -177,8 +177,9 @@ check(`sin callejones ${world.shut}`, !world.shut.length);
 // Solo bajar por el boquete y volver por el pozo son de un sentido; el Condensador cae de vuelta al Parador; el Pasillo de carga sale por la entrada.
 // El mirador de Inés baja a la plaza, y la trampilla de los Conductos cae a ella.
 // Del Archivo se sube con el agua detrás, y se vuelve por el túnel de la Encrucijada.
+// De cada guardián se vuelve al vestíbulo; el tramo de Miri, el pasillo a oscuras y los finales van hacia adelante.
 // En el Ala Cerrada se baja al Fondo y se sale por la escalera del Patio; del Pozo se sube por La salida.
-check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape|s_tower|c_ducts|a_back|a_leak|z_exit|up_run/.test(path)));
+check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape|s_tower|c_ducts|a_back|a_leak|z_exit|up_run|^fu_base|^ve_hall|^hu_hedge|^lb_index|^ck_china|^sn_board|^mr_|^f[ab]_|^nu_core|^os_hall/.test(path)));
 
 // La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
 const chain = async (xp) => {

@@ -50,6 +50,12 @@ export abstract class Enemy extends Actor {
   lastHit?: Hit['kind'];
   lastWeapon?: WeaponId | undefined;
   touchDamage = 1;
+  /** Lleva una carga de la casa: con el Reparto se la puede quitar. */
+  charged = false;
+  /** Le acaban de sacar la carga. */
+  drained(): void {
+    this.shock(1100);
+  }
   /** Qué estado puede dejar en Rook lo que hace. */
   element?: Element | undefined;
   /** Los jefes participan en cinemáticas y no se congelan con ellas. */

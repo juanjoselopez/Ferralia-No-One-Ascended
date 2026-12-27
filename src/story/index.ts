@@ -56,8 +56,11 @@ import { ascentStories } from './station11';
 import { uprunStories } from './uprun';
 import { storeStories } from './store';
 import { tweenStories } from './tween';
+import { afterStories } from './after';
+import { aureliaStories } from './aurelia';
+import { heightStories } from './heights';
 
 /** Sucesos de cada sala. Reciben la escena ya armada. */
 export type Story = (game: GameScene) => void;
 
-export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories, ...tendidoStories, ...substationStories, ...cageStories, ...shoreStories, ...standStories, ...welderStories, ...hullStories, ...flagshipStories, ...launchStories, ...postStories, ...bilgeStories, ...tweenStories, ...storeStories, ...bookStories, ...deckStories, ...sinkingStories, ...morningStories, ...shelterStories, ...ascentStories, ...argusStories, ...sibylStories, ...uprunStories, ...doorStories };
+export const STORIES: Partial<Record<string, Story>> = { ...townStories, ...chaseStories, ...garmStories, ...depthStories, ...endingStories, ...undercityStories, ...stationStories, ...glassStories, ...wasteStories, ...forgeStories, ...towerStories, ...riverStories, ...salviaStories, ...galleryStories, ...sluiceStories, ...crestStories, ...stumpStories, ...millStories, ...groveStories, ...kilnStories, ...manorStories, ...spillStories, ...yardStories, ...wardStories, ...pitStories, ...cutStories, ...shaftStories, ...nineStories, ...caveinStories, ...veinStories, ...marshStories, ...hothouseStories, ...calmStories, ...stillStories, ...tendidoStories, ...substationStories, ...cageStories, ...shoreStories, ...standStories, ...welderStories, ...hullStories, ...flagshipStories, ...launchStories, ...postStories, ...bilgeStories, ...tweenStories, ...storeStories, ...bookStories, ...deckStories, ...sinkingStories, ...morningStories, ...shelterStories, ...ascentStories, ...argusStories, ...sibylStories, ...uprunStories, ...doorStories, ...aureliaStories, ...heightStories, ...afterStories };

@@ -923,4 +923,51 @@ export const QUESTS: readonly QuestDef[] = [
     steps: [{ done: 'C4-tomas', text: 'quest.row.1', room: 'b_names' }],
     reward: { xp: { wrench: 15, gauntlet: 25 } },
   },
+  {
+    id: 'fourdoors', kind: 'main', trunk: true, name: 'quest.fourdoors', start: 'C12-eve-2',
+    steps: [
+      { done: 'C12-ride', text: 'quest.fourdoors.1', room: 'fu_base' }, { done: 'C12-share', text: 'quest.fourdoors.2', room: 've_hall' },
+      { done: 'hedge.dead', text: 'quest.fourdoors.3', room: 'hu_hedge' }, { done: 'index.dead', text: 'quest.fourdoors.4', room: 'lb_index' },
+      { done: 'china.dead', text: 'quest.fourdoors.5', room: 'ck_china' }, { done: 'board.dead', text: 'quest.fourdoors.6', room: 'sn_board' },
+    ],
+    reward: { xp: { wrench: 40, gauntlet: 40 } },
+  },
+  {
+    id: 'enough', kind: 'main', trunk: true, name: 'quest.enough', start: 'C12-open',
+    steps: [
+      { done: 'varro.dead', text: 'quest.enough.1', room: 'sv_office' }, { done: 'meridian.dead', text: 'quest.enough.2', room: 'nu_core' },
+      { done: 'C12-04', text: 'quest.enough.3', room: 'os_hall' }, { done: 'C12-05', text: 'quest.enough.4', room: 'ds_office' },
+    ],
+    reward: { bond: 6 },
+  },
+  {
+    id: 'spare', kind: 'main', name: 'quest.spare', start: 'C12-share',
+    steps: [{ done: 'spare.all', text: 'quest.spare.1', room: 've_hall' }],
+    reward: { xp: { wrench: 25, gauntlet: 25 } },
+  },
+  {
+    id: 'envelopes', kind: 'side', name: 'quest.envelopes', start: 'count.envelope.1',
+    steps: [{ done: 'count.envelope.4', text: 'quest.envelopes.1', room: 'hu_maze' }],
+    reward: { xp: { wrench: 30, gauntlet: 30 } },
+  },
+  {
+    id: 'soup', kind: 'side', name: 'quest.soup', start: 'C12-lid',
+    steps: [{ done: 'count.euse.4', text: 'quest.soup.1', room: 'hu_dome' }, { done: 'C12-eusebio-4', text: 'quest.soup.2', room: 'ck_service' }],
+    reward: { xp: { wrench: 30, gauntlet: 30 }, bond: 4 },
+  },
+  {
+    id: 'perpetua', kind: 'side', name: 'quest.perpetua', start: 'C12-perpetua-1',
+    steps: [{ done: 'C12-perpetua-3', text: 'quest.perpetua.1', room: 've_hall' }],
+    reward: { bond: 4 },
+  },
+  {
+    id: 'letterA', kind: 'side', name: 'quest.letterA', start: 'item.elia',
+    steps: [{ done: 'C12-05-letter', text: 'quest.letterA.1', room: 'ds_office' }],
+    reward: { bond: 4 },
+  },
+  {
+    id: 'lastround', kind: 'side', name: 'quest.lastround', start: 'C12-again',
+    steps: [{ done: 'last.all', text: 'quest.lastround.1', room: 'plaza' }],
+    reward: { xp: { wrench: 60, gauntlet: 60 } },
+  },
 ];

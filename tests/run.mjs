@@ -1,6 +1,8 @@
 /** Juega todo lo construido, de principio a fin, y falla si algo lo impide. Uso: npm test */
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { aurelia, AURELIA_ORDER } from './aurelia-kit.mjs';
 import { installBot } from './bot.mjs';
+import { installAurelia } from './bot-aurelia.mjs';
 import { installHull } from './bot-hull.mjs';
 import { installLedger } from './bot-ledger.mjs';
 import { installMill } from './bot-mill.mjs';
@@ -39,7 +41,7 @@ const ORDER = ['dump', 'sink', 'plaza', 'roofs', 'alley', 'market', 'watch', 'do
   's_quay', 'va_shore', 'va_ribs', 'va_wreck', 'va_hull', 'va_bunks', 'gr_stand', 'gr_mess', 'di_gate', 'di_crane', 'di_yard', 'di_tarp', 'so_door', 'so_fans', 'so_plates', 'so_tower', 'so_remache', 'ask_room',
   'di_tarp', 'di_slip', 'cu_quay', 'cu_1', 'cu_2', 'cu_3', 'cu_4', 'cu_deck', 'al_ramp', 'al_hold', 'al_tower', 'al_bridge', 'al_deck', 'al_sea', 'gr_stand', 'lantern', 'ask_hall', 'study', 'lantern',
   'po_first', 'po_slope', 'po_bridge', 'po_last', 'bi_cell', 'bi_row', 'bi_sump', 'bi_tanks', 'bi_shelf', 'bi_tank', 'en_door', 'en_hall', 'st_gate', 'st_doors', 'st_beds', 'st_shelf', 'st_silo', 'st_weigh', 'st_grano', 'lantern', 'st_grano', 'st_lift',
-  'bk_desks', 'bk_stairs', 'bk_ink', 'bk_tinta', 'bk_vault', 'bk_aire', 'dk_hatch', 'dk_mast', 'dk_boats', 'dk_bow', 'fo_sink', 'fo_lock', 'ask_hall', 'study', ...SUNKEN_ORDER];
+  'bk_desks', 'bk_stairs', 'bk_ink', 'bk_tinta', 'bk_vault', 'bk_aire', 'dk_hatch', 'dk_mast', 'dk_boats', 'dk_bow', 'fo_sink', 'fo_lock', 'ask_hall', 'study', ...SUNKEN_ORDER, ...AURELIA_ORDER];
 /** Estado de quien ya terminó el prólogo, para probar solo el capítulo 1 con --desde=sala. */
 const DONE = { abilities: ['dash', 'spark'], flags: ['prologue.done', 'garm.fell', 'garm.dead', 'alley.done', 'sink.gate', 'roofs.gate', 'market.hacked', 'P-07', 'P-08'] };
 const STUCK_MS = Number(process.env.STUCK_MS ?? 60_000);
@@ -122,9 +124,11 @@ if (NINTH) {
 if (TENTH) Object.assign(DONE, kit(from));
 /** El capítulo 11 empieza en la esclusa, con todo de vuelta. */
 if (SUNKEN_ORDER.includes(from) && from !== 'lantern') Object.assign(DONE, sunken(from));
+/** El capítulo 12 empieza en la estación del funicular. */
+if (AURELIA_ORDER.includes(from)) Object.assign(DONE, aurelia(from));
 DONE.abilities.push(...(process.argv.find((arg) => arg.startsWith('--poderes='))?.slice(10).split(',') ?? []));
 const spawn = process.argv.find((arg) => arg.startsWith('--entrada='))?.slice(10);
-if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
+if (from) await g.enter(from, spawn ?? (from === 'u_gate' ? 'top' : AURELIA_ORDER.includes(from) ? await g.page.evaluate((id) => Object.keys(window.ferralia.rooms.get(id).spawns)[0], from) : 'right'), { ...DONE, flags: [...DONE.flags, ...(process.argv.find((arg) => arg.startsWith('--hechos='))?.slice(9).split(',') ?? [])] });
 else await g.enter('dump', 'start');
 await g.page.evaluate(installMill);
 await g.page.evaluate(installRefinery);
@@ -134,6 +138,8 @@ await g.page.evaluate(installStorm);
 await g.page.evaluate(installHull);
 await g.page.evaluate(installLedger);
 await g.page.evaluate(installSunken);
+/** --final=rust elige el otro final. */
+await g.page.evaluate(installAurelia, { choice: process.argv.find((arg) => arg.startsWith('--final='))?.slice(8) ?? 'dawn' });
 /** Con --saltos=archivo se anota todo lo que aparece o desaparece de golpe. */
 const pops = process.argv.find((arg) => arg.startsWith('--saltos='))?.slice(9);
 if (pops) await g.page.evaluate(installPops);
@@ -176,7 +182,7 @@ const astray = [];
 while (!failure) {
   await g.wait(400);
   const info = await g.info();
-  if (info.flags.includes('ch11.done') && info.room === 'lantern') {
+  if (info.flags.includes('ch12.done') && info.room === 've_hall') {
     seen.push(info.room);
     break;
   }
@@ -196,7 +202,7 @@ while (!failure) {
     console.log(`${Math.round((Date.now() - begun) / 1000)} s · ${info.room} · daño acumulado ${await g.page.evaluate(() => window.bot.log.hurts)}`);
   }
   if (seen.filter((room) => room === info.room).length > MAX_VISITS) failure = `Da vueltas entre salas: ${seen.slice(-4).join(', ')}`;
-  if (Date.now() - since > (BOSS_ROOMS.includes(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify(info)}`;
+  if (Date.now() - since > (BOSS_ROOMS.includes(info.room) || AURELIA_ORDER.includes(info.room) || /^f[abz]_/.test(info.room) ? STUCK_MS * 3 : STUCK_MS)) failure = `Atascado: ${JSON.stringify({ ...info, flags: info.flags.slice(-6) })}`;
 }
 if (failure) {
   await g.shot(`atasco-${from ?? 'todo'}`);
@@ -209,7 +215,7 @@ filming = false;
 await keepPops();
 if (!failure) await g.shot('credits');
 console.log('Armas:', JSON.stringify(await g.page.evaluate(() => window.ferralia.state.data.xp)), 'misiones cumplidas:', await g.page.evaluate(() => window.ferralia.state.data.flags.filter((flag) => /^quest\.\w+$/.test(flag)).join(', ')));
-const missing = ORDER.slice(from ? (SUNKEN_ORDER.includes(from) ? ORDER.lastIndexOf(from) : ORDER.indexOf(from)) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
+const missing = ORDER.slice(from ? ([...SUNKEN_ORDER, ...AURELIA_ORDER].includes(from) ? ORDER.lastIndexOf(from) : ORDER.indexOf(from)) : 0, until ? ORDER.indexOf(until) : undefined).filter((room) => !seen.includes(room));
 await g.browser.close();
 if (guided) console.log(`Brújula: ${advised} aciertos, ${astray.length} diferencias`);
 if (failure) console.error(failure);

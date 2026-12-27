@@ -14,6 +14,7 @@ import { Weaver } from '../entities/bosses/weaver';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { afterDoor } from './brokendoor';
+import { eveOfHeights } from './heights';
 import { breach } from './cut';
 import type { Gate } from './devices';
 import { reveal } from './endings';
@@ -181,6 +182,7 @@ const lantern: Story = (game) => {
   afterDoor(game);
   sproutOnTable(game);
   game.fx.motes(0xffe0a0, true, 5);
+  if (eveOfHeights(game)) return;
   if (nightOne(game) || lastNight(game) || readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || breach(game) || nameSign(game) || quietGirl(game) || fortyQuestions(game) || eightSharp(game) || candle(game) || sevenGaps(game) || party(game) || otherSide(game) || state.has('C1-06')) return;
   game.locked = true;
   const barnaby = game.things.addPerson('barnaby', 57, 19);

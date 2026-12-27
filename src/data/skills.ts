@@ -15,7 +15,8 @@ export type SkillId = 'combo2' | 'spin' | 'finisher' | 'thrust' | 'quake' | 'tem
   | 'sweep' | 'stoke' | 'skewer' | 'trail' | 'contagion' | 'waves' | 'firm' | 'bell' | 'meteor' | 'epicenter' | 'hover' | 'teeth' | 'twin' | 'seeker' | 'orbit'
   | 'dose' | 'oven' | 'aftershock' | 'tag' | 'splash'
   | 'ground' | 'fuse' | 'discharge' | 'rebound' | 'dynamo'
-  | 'lever' | 'harpoon' | 'anchor' | 'recoil' | 'propeller' | 'loader' | 'tremor' | 'backshot' | 'pair' | 'kick';
+  | 'lever' | 'harpoon' | 'anchor' | 'recoil' | 'propeller' | 'loader' | 'tremor' | 'backshot' | 'pair' | 'kick'
+  | 'bloom' | 'comma' | 'service' | 'quorum';
 
 export interface SkillDef {
   id: SkillId;
@@ -23,6 +24,8 @@ export interface SkillDef {
   xp: number;
   name: TextKey;
   text: TextKey;
+  /** No se aprende peleando: la deja un guardián de la casa Vantorre. */
+  gift?: string;
 }
 
 export interface WeaponDef {
@@ -52,6 +55,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'dose', xp: 1060, name: 'skill.dose', text: 'skill.dose.text' },
       { id: 'ground', xp: 1300, name: 'skill.ground', text: 'skill.ground.text' },
       { id: 'lever', xp: 1560, name: 'skill.lever', text: 'skill.lever.text' },
+      { id: 'bloom', xp: Infinity, gift: 'hedge.dead', name: 'skill.bloom', text: 'skill.bloom.text' },
     ],
   },
   lance: {
@@ -65,6 +69,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'oven', xp: 520, name: 'skill.oven', text: 'skill.oven.text' },
       { id: 'fuse', xp: 700, name: 'skill.fuse', text: 'skill.fuse.text' },
       { id: 'harpoon', xp: 900, name: 'skill.harpoon', text: 'skill.harpoon.text' },
+      { id: 'comma', xp: Infinity, gift: 'index.dead', name: 'skill.comma', text: 'skill.comma.text' },
     ],
   },
   maul: {
@@ -78,6 +83,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'aftershock', xp: 560, name: 'skill.aftershock', text: 'skill.aftershock.text' },
       { id: 'discharge', xp: 750, name: 'skill.discharge', text: 'skill.discharge.text' },
       { id: 'anchor', xp: 960, name: 'skill.anchor', text: 'skill.anchor.text' },
+      { id: 'service', xp: Infinity, gift: 'china.dead', name: 'skill.service', text: 'skill.service.text' },
     ],
   },
   gauntlet: {
@@ -107,6 +113,7 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
       { id: 'splash', xp: 520, name: 'skill.splash', text: 'skill.splash.text' },
       { id: 'dynamo', xp: 700, name: 'skill.dynamo', text: 'skill.dynamo.text' },
       { id: 'propeller', xp: 900, name: 'skill.propeller', text: 'skill.propeller.text' },
+      { id: 'quorum', xp: Infinity, gift: 'board.dead', name: 'skill.quorum', text: 'skill.quorum.text' },
     ],
   },
   rail: {
@@ -133,10 +140,14 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
   barnacle: 4, riveter: 5, captain: 8, marine: 3, plated: 8, claw: 5,
   marker: 6, taker: 6, abacus: 7, stamper: 7, weevil: 4, folder: 4,
   wire: 5, diver: 7, angler: 6, warder: 8, signal: 4, porter: 6,
+  footman: 8, duster: 7, swan: 6, sitter: 8, cooker: 7, gilded: 11,
 };
 
 /** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */
 export const BOSS_XP = { minor: 10, major: 18 } as const;
+
+/** Niveles que se ganan peleando; el último de cada arma lo deja un guardián y va aparte. */
+export const earned = (weapon: WeaponId): readonly SkillDef[] => WEAPONS[weapon].skills.filter(({ gift }) => !gift);
 
 export function levelOf(weapon: WeaponId, xp: number): number {
   return 1 + WEAPONS[weapon].skills.filter((skill) => xp >= skill.xp).length;

@@ -5,7 +5,7 @@ import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
-import { MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
+import { earned, MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
@@ -127,7 +127,7 @@ export class Hud {
   /** Línea fina bajo el arma: cuánto falta para el siguiente nivel. */
   private drawXp(weapon: WeaponId, x: number): void {
     const xp = state.data.xp[weapon];
-    const { skills } = WEAPONS[weapon];
+    const skills = earned(weapon);
     const at = skills.findIndex((skill) => xp < skill.xp);
     const from = skills[at - 1]?.xp ?? 0;
     const to = skills[at]?.xp;

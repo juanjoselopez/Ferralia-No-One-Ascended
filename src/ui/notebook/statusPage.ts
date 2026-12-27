@@ -7,7 +7,7 @@ import { GEARS_PER_LIFE, state } from '../../core/state';
 import { BIOMES, secretsOf } from '../../data/biomes';
 import { QUESTS } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
-import { levelOf, WEAPONS, type WeaponId } from '../../data/skills';
+import { earned, levelOf, WEAPONS, type WeaponId } from '../../data/skills';
 import { t } from '../../i18n';
 import { questStatus } from '../../systems/progress';
 import { faceOf } from '../dialogueBox';
@@ -66,13 +66,13 @@ function drawWeapon(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: Wea
   const weapon = WEAPONS[id];
   const xp = state.data.xp[id];
   const { level, ratio } = progressOf(id);
-  const next = weapon.skills[level - 1];
+  const next = earned(id)[level - 1];
   const x = LEFT + 250;
   g.fillStyle(COLOR.ink).fillRect(x - 2, y + 5, BAR_W + 4, 12).fillStyle(0x4a3a54).fillRect(x, y + 7, BAR_W, 8).fillStyle(COLOR.gold).fillRect(x, y + 7, Math.round(BAR_W * ratio), 8);
   return [
     scene.add.image(LEFT + 12, y + 14, ATLAS, weapon.frame).setScale(1.5),
     label(scene, LEFT + 32, y, t(weapon.name)),
-    label(scene, LEFT + 32, y + 20, `${t('status.level')} ${level}/${weapon.skills.length + 1}`, COLOR.gold),
+    label(scene, LEFT + 32, y + 20, `${t('status.level')} ${level}/${earned(id).length + 1}`, COLOR.gold),
     label(scene, x + BAR_W + 12, y, next ? `${xp}/${next.xp}` : String(xp)),
     label(scene, x, y + 20, next ? `${t('status.next')}: ${t(next.name)}` : t('status.max'), COLOR.grey),
   ];

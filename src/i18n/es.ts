@@ -43,6 +43,8 @@ import { goodMorning } from './goodmorning';
 import { nights } from './nights';
 import { noneAscended } from './noneascended';
 import { sunken } from './sunken';
+import { aurelia } from './aurelia';
+import { heights } from './heights';
 import { tallyship } from './tallyship';
 import { whatsleft } from './whatsleft';
 import { unlabeled } from './unlabeled';
@@ -90,6 +92,8 @@ export const es = {
   ...onaccount.es,
   ...tallyship.es,
   ...sunken.es,
+  ...aurelia.es,
+  ...heights.es,
   ...goodMorning.es,
   ...noneAscended.es,
   ...nights.es,
@@ -99,7 +103,7 @@ export const es = {
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
-  'title.version': 'Prólogo a capítulo 11 · versión de prueba',
+  'title.version': 'Prólogo a capítulo 12 · versión de prueba',
 
   'menu.resume': 'Seguir',
   'menu.retry': 'Volver al último Faro',

@@ -29,7 +29,7 @@ export function buildFixtures(game: GameScene): void {
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
 }
 
-type Plank = Phaser.Types.Physics.Arcade.ImageWithStaticBody;
+export type Plank = Phaser.Types.Physics.Arcade.ImageWithStaticBody;
 
 /** Tramos de tres baldosas que solo sostienen desde arriba. */
 export function platformStrip(game: GameScene, frame: string, [x, y, w]: TileStrip): Plank[] {

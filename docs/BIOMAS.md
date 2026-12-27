@@ -67,6 +67,7 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Dos engranajes y tres núcleos | Canal negro, Esclusas internas, Galería de vidrio, Canal de troncos, Rampa de pruebas | Traje de buceo *(capítulo 11)* |
 | Un engranaje y dos núcleos | Portón del Aserradero, Techo bajo, Puerta de fieltro | Salto espiral *(capítulo 11)* |
 | Dos núcleos y una foto | Conducto alto, Fachada de la Torre, Cámara Hacedora | Cañón Hacedor *(capítulo 11)* |
+| Dos engranajes y cuatro núcleos | Los lugares donde una luz quedó encendida para nadie | Reparto *(capítulo 12)* |
 
 Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
 
@@ -828,7 +829,65 @@ El Archivo       Dos llaves ─ Una lista ─ SIBYL ─ Cuatro minutos ─ (La L
 
 ## 6. Cumbres Aurelia
 
-La mansión combina las mecánicas de los ocho complejos, dos por ala. Es el capítulo 12. El plan está en [CAPITULO_12.md](CAPITULO_12.md).
+*Jugable. Capítulo 12.* La casa que vivía de las ocho fábricas. Cada ala junta las mecánicas de dos de ellas. La historia y las decisiones están en [CAPITULO_12.md](CAPITULO_12.md).
+
+```text
+El Funicular     (Plaza de Cogsend) ─ El funicular ─ El resto es a pie ─ El Vestíbulo
+Los Jardines     El Vestíbulo ─ Diecinueve veces más ─ El estanque de los cisnes ─ Tres cargas, cuatro cosas ─ La glorieta ─ El Seto ─ (El Vestíbulo)
+La Biblioteca    El Vestíbulo ─ Todo lo que mandaron ─ Silencio, por favor ─ Una mesa con dos lados ─ Estantería alta ─ El Índice ─ (El Vestíbulo)
+Las Cocinas      El Vestíbulo ─ La puerta de servicio ─ Doscientos platos ─ La despensa ─ El fregadero ─ La Vajilla ─ (El Vestíbulo)
+El Salón         El Vestíbulo ─ La puerta de los carruajes ─ Un baile para trescientos ─ El guardarropa ─ El barco de hielo ─ El Directorio ─ (El Vestíbulo)
+Con Miri         El cuarto de Miri ─ El conducto de la ropa ─ Entre las paredes ─ El correo de la casa
+Arriba           El Vestíbulo ─ El ala del Senescal ─ Cuatro mapas ─ El que lleva la cuenta ─ No hay escalera ─ El Núcleo ─ Treinta habitaciones ─ El cuarto de Miri ─ El Despacho
+```
+
+**La regla: repartir.** Cada sala tiene una cantidad fija de cargas, y todas están ocupadas en algo. Con ▾ y V se saca una de donde está y se pone en otro lado. Rook lleva una por vez, y arriba se ve la fila: cuántas hay y cuál va en la mano.
+
+| Toma | Con carga |
+| --- | --- |
+| Lámpara | Alumbra, y a veces sostiene un puente de luz |
+| Fuente | Tira un chorro que no se cruza. **Sin carga, deja pasar** |
+| Ventilador | Levanta a quien se pare encima |
+| Horno | Calienta. Con La Vajilla, la ablanda |
+| Nicho junto a una puerta | Abre esa puerta mientras la tenga. Los portones del final de cada sala se abren para siempre |
+
+**Lo que un enemigo lleva encendido también se puede sacar.** Al Lacayo se le va la bandeja, al Cisne la fuente y al Guardia dorado el escudo. Soltada contra el suelo, una carga estalla, y después vuelve sola a su lugar.
+
+| Enemigo | Ataque | Respuesta |
+| --- | --- | --- |
+| Lacayo | Su bandeja devuelve disparos | Sacarle la carga, o pegar por detrás |
+| Plumero | Barre minas, discos y marcas de Rook | Golpearlo primero |
+| Cisne de fuente | Se desliza y corta el paso con agua | Sacarle la carga |
+| Retrato | Sale del marco y agarra a quien le da la espalda | Mirarlo de frente |
+| Olla de presión | Corre silbando y estalla | Alejarse, o llevarla contra otro |
+| Guardia dorado | Escudo que va y viene | Sacarle la carga, o contar el pulso |
+
+**Guardián: El Seto.** Toma agua de dos fuentes y se cura. Hay que llevar esas cargas a las lámparas. Cada tanto manda una raíz a abrir una otra vez. **Último nivel de la Llave.**
+
+**Guardián: El Índice.** Anota cada ruido. Al tercero salen los cajones de las paredes y dejan una sola altura libre. **Último nivel de la Lanza.**
+
+**Guardián: La Vajilla.** Un carruaje, una mano y un perro. Primero el horno y después el frío: recién ahí se quiebra. Hay una sola carga para las dos cosas. **Último nivel del Martillo.**
+
+**Guardián: El Directorio.** Ocho sillas y cinco cargas. MERIDIAN proyecta a los ocho gerentes, cada uno con un ataque. Se le saca la carga a la silla de quien habla. **Último nivel de la Sierra.**
+
+**Con Miri.** Se empieza al abrir la segunda ala. No pelea ni recibe daño, y tiene una sola carga por sala.
+
+**Jefe: Senescal Varro, tres fases.** 1: raya cada golpe y devuelve el que se repite cinco veces. 2: le pone una etiqueta a un poder de Rook y lo usa él, hasta que se rompe la etiqueta. 3: suma en voz alta y se equivoca; ahí queda abierto.
+
+**Jefe final: MERIDIAN, tres fases.** 1: cinco cargas para ocho tramos de suelo, y las mueve. Las tres que faltan las lleva puestas: se le sacan cuando baja. 2: donde aparece una silueta, va a caer la luz. 3: Eco pasa lista. Cada pueblo que contesta es una carga, y hay ocho puertas.
+
+**Treinta habitaciones.** Sin Foco y sin enemigos. Rook golpea jarrones, armaduras y tapas, y desde el fondo contestan.
+
+| Secretos | Dónde |
+| --- | --- |
+| Engranajes *(8)* | El resto es a pie, El Vestíbulo, El estanque, Todo lo que mandaron, La despensa, Un baile para trescientos, El barco de hielo, No hay escalera |
+| Núcleos *(6)* | Tres cargas, La glorieta, Silencio, Doscientos platos, El barco de hielo, Cuatro mapas |
+| Reliquias | La glorieta, Estantería alta, El ala del Senescal |
+| Sobres *(4)* | Uno por ala. Ver [MISIONES.md](MISIONES.md) |
+
+**Abre atrás.** Con el Reparto se ven las cargas que alumbraban un rincón vacío: Plaza de Cogsend, El Parador, Puerto Salvia, Mediodía, La Grada y Susurro. Son dos engranajes y cuatro núcleos.
+
+**Después.** Los dos finales se caminan en lugares conocidos, un año más tarde. Tras los créditos vuelve la víspera, con todo lo juntado y la decisión sin tomar.
 
 ## 7. Cómo sumar un bioma al código
 

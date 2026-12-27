@@ -11,6 +11,8 @@ import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
 import type { Player } from './player';
 
+/** La mochila de Miri: cuánto dura, a qué velocidad sube y con qué fuerza empuja. */
+const PACK = { ms: 950, rise: 205, push: 1900 } as const;
 /** Altura de las manos sobre los pies. */
 const HANDS_PX = 26;
 
@@ -27,6 +29,9 @@ export class Aerial {
   /** La picada llegó al suelo. */
   onDiveEnd?: () => void;
   private readonly canopy: Phaser.GameObjects.Image;
+  /** Cuánto le queda a la mochila de Miri antes de volver a pisar suelo. */
+  private fuel: number = PACK.ms;
+  flying = false;
   private lock = 0;
   private grace = 0;
 
@@ -60,12 +65,32 @@ export class Aerial {
   /** Mantener el salto al caer abre el Manto. */
   tickGlide(): void {
     const { rook } = this;
+    if (this.tickPack()) return;
     const was = this.gliding;
     this.gliding = state.can('mantle') && input.down('jump') && !rook.grounded && !this.diving && !this.grip && (rook.body.velocity.y > 0 || (was && !input.pressed('jump')));
     if (this.gliding && !was) audio.sfx('grip');
     // Con remaches encima, el Manto apenas frena.
     const slowest = ROOK.glideFallSpeed * (this.game.ailments.active('ballast') ? BALLAST.glide : 1);
     if (this.gliding && rook.body.velocity.y > slowest) rook.body.setVelocityY(slowest);
+  }
+
+  /** La MK-12: al empezar a caer, sostener el salto empuja hacia arriba mientras dure la carga. */
+  private tickPack(): boolean {
+    const { rook, game } = this;
+    if (rook.grounded || this.grip) this.fuel = PACK.ms;
+    const wants = state.can('pack') && input.down('jump') && !rook.grounded && !this.diving && !this.grip && this.fuel > 0 && (this.flying || rook.body.velocity.y > -40);
+    if (!wants) {
+      this.flying = false;
+      return false;
+    }
+    if (!this.flying) audio.sfx('missile');
+    this.flying = true;
+    this.gliding = false;
+    const dt = Math.min(40, game.game.loop.delta);
+    this.fuel -= dt;
+    rook.body.setVelocityY(Math.max(-PACK.rise, rook.body.velocity.y - (PACK.push * dt) / 1000));
+    if (Math.random() < 0.6) game.fx.puff(rook.x - rook.facing * 9, rook.y - 14, 0.45);
+    return true;
   }
 
   private solidAt(side: number, height: number): boolean {

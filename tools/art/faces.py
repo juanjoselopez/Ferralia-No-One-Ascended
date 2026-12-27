@@ -8,6 +8,7 @@ import faces_grove as grove
 import faces_harbor as harbor
 import faces_hull as hull
 import faces_lab as lab
+import faces_house as house
 import faces_ledger as ledger
 import faces_lead as lead
 import faces_machines as machines
@@ -37,6 +38,7 @@ CAST = {
     hull: ("remache", "harrow", "marga", "nilo", "yara", "auditor", "ostrich", "gorilla", "toucan", "crab"),
     ledger: ("ofelia", "nemesio", "baltasar", "girl", "tinta", "masked", "agua", "simon", "grano", "rosalba", "aire", "julian"),
     sunken: ("sibyl", "cerberus", "argument", "sentinel", "siren", "operator", "child", "radio", "tomas"),
+    house: ("hipolito", "eusebio", "perpetua", "meridian"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
 

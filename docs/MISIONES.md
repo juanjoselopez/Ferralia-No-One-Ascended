@@ -46,6 +46,9 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Saldado](#saldado) | Principal | La escribana mayor | La proa | Ambas armas +80, vínculo +10 |
 | [Buenos días](#buenos-días) | Principal | Treinta cunas | Cinco altavoces | Ambas armas +50 |
 | [Nadie ascendió](#nadie-ascendió) | Principal | Puerta A | Cuatro minutos | Ambas armas +60, vínculo +5 |
+| [Cuatro puertas](#cuatro-puertas) | Principal | La Linterna | El Directorio | Ambas armas +40 |
+| [Alcanza](#alcanza) | Principal | El Vestíbulo | El Despacho | Vínculo +6 |
+| [Lo que sobra](#lo-que-sobra) | Principal | El Vestíbulo | Toda la casa | Ambas armas +25 |
 | [Tictac](#tictac) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +15 |
 | [Plaga en las tuberías](#plaga-en-las-tuberías) | Secundaria | Campamento de la fila | Campamento de la fila | Llave +8, guantelete +12 |
 | [Correo atrasado](#correo-atrasado) | Secundaria | Nido de cables | La Linterna | Llave +10, guantelete +15 |
@@ -117,6 +120,11 @@ Todas las misiones, principales y secundarias: qué piden, dónde empiezan, por 
 | [Volvía por alguien más](#volvía-por-alguien-más) | Secundaria | Salida de emergencia | Salida de emergencia | Llave +30, guantelete +40 |
 | [Una luz por cada uno](#una-luz-por-cada-uno) | Secundaria | Una luz por cada uno | Una luz por cada uno | Ambas armas +25 |
 | [Qué había arriba](#qué-había-arriba) | Secundaria | Upper Scrapyard | Upper Scrapyard | Ambas armas +20, vínculo +3 |
+| [Cuatro sobres cerrados](#cuatro-sobres-cerrados) | Secundaria | Donde se encuentre el primero | Las cuatro alas | Ambas armas +30 |
+| [La sopa no aparece sola](#la-sopa-no-aparece-sola) | Secundaria | La puerta de servicio | La puerta de servicio | Ambas armas +30, vínculo +4 |
+| [La llave de Perpetua](#la-llave-de-perpetua) | Secundaria | El Vestíbulo | El Vestíbulo | Vínculo +4 |
+| [A.](#a) | Secundaria | El que lleva la cuenta | El Despacho | Vínculo +4 |
+| [Última vuelta](#última-vuelta) | Secundaria | El Vestíbulo, después de los créditos | Los nueve lugares | Ambas armas +60 |
 
 ## 3. Misiones principales
 
@@ -501,6 +509,41 @@ Los objetivos 6 y 7 se pueden hacer en cualquier orden.
 | 5. Apagar el Último Argumento | Dos llaves | **Jefe:** tres fases. Da el **Cañón Hacedor** |
 | 6. Llegar a la luz que quedó encendida | SIBYL | Escuchar |
 | 7. Volver a la Linterna | La Linterna | Subir con el agua detrás y ver el cierre |
+
+### Cuatro puertas
+
+*Capítulo 12, parte 1.* Las ocho fábricas están apagadas, y la casa que vivía de ellas sigue encendida. Tiene cuatro alas y se abren en cualquier orden.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La Linterna | Al terminar la víspera |
+| 1. Toma el funicular en Cogsend | Detrás de la plaza | Hablar con Hipólito |
+| 2. Entra en la casa Vantorre | El Vestíbulo | Subir por afuera. Eco aprende el **Reparto** |
+| 3. Abre los Jardines | El Seto | **Guardián:** se cura con las fuentes. Último nivel de la Llave |
+| 4. Abre la Biblioteca | El Índice | **Guardián:** contesta al tercer ruido. Último nivel de la Lanza |
+| 5. Abre las Cocinas | La Vajilla | **Guardián:** primero el horno, después el frío. Último nivel del Martillo |
+| 6. Abre el Salón | El Directorio | **Guardián:** ocho sillas y cinco cargas. Último nivel de la Sierra |
+
+### Alcanza
+
+*Capítulo 12, parte 2.* Detrás de la puerta con tres vueltas de tiza están los tres que decidieron por todos.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Vestíbulo | Al abrir las cuatro alas |
+| 1. Sube al despacho de Varro | El que lleva la cuenta | **Jefe:** tres fases. Queda con vida, frente a una suma que no le da |
+| 2. Llega al Núcleo | El Núcleo | **Jefe final:** MERIDIAN, tres fases. Hace falta la mochila de Miri |
+| 3. Encuentra a Miri. Haz ruido | Treinta habitaciones | Golpear lo que suene hasta que contesten tres veces |
+| 4. Sube al Despacho | El Despacho | Escuchar a Aldric. Después se decide |
+
+### Lo que sobra
+
+*Capítulo 12.* Pip les escribió a todos. Las respuestas llegan por radio, una por sala, en el orden en que se recorra la casa.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Vestíbulo | Al aprender el Reparto |
+| 1. Oye qué les sobra a los nueve lugares | Dos salas de cada ala y El ala del Senescal | Pasar por ellas. Donde Rook ayudó, contestan dos |
 
 ### Cintas azules
 
@@ -1243,15 +1286,53 @@ Al terminar, Nudo vuelve a tener música. Pico menciona a alguien que cortaba ca
 | **Inicio** | — | Al terminar el capítulo 11 |
 | 1. Volver al mural del Vertedero | Vertedero alto | Elegir qué se pinta: una lámpara, el cielo o una puerta con gente que saluda. **Queda así para siempre** |
 
-## 5. Lo que viene *(propuesta)*
+### Cuatro sobres cerrados
 
-Todavía no está en el juego. Se ajusta al construir cada capítulo.
+*Capítulo 12.* Lucanne mandó informes durante años. Llegaron todos, y nadie los abrió.
 
-| Capítulo | Principales | Secundarias posibles |
+| Objetivo | Lugar | Cómo se cumple |
 | --- | --- | --- |
-| 12. Cumbres Aurelia | Cuatro puertas; Alcanza; Lo que sobra | Cuatro sobres cerrados; La sopa no aparece sola; La llave de Perpetua; A.; Última vuelta. *Detalle en [CAPITULO_12.md](CAPITULO_12.md#13-qué-se-encuentra)* |
+| **Inicio** | — | Recoger el primero |
+| 1. Encuentra los informes que Lucanne mandó | Tres cargas, cuatro cosas; Estantería alta; El fregadero; El barco de hielo | Recogerlos. Con los cuatro, Aldric tiene que oírlo |
 
-## 6. Cómo sumar una misión
+### La sopa no aparece sola
+
+*Capítulo 12.* Eusebio sirve la mesa hace treinta años, y en la casa creen que la sopa aparece sola. Es un camaleón: tiene el color de lo que haya detrás.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | La puerta de servicio | Hablar con él |
+| 1. Encuentra a Eusebio cuatro veces | La glorieta, Todo lo que mandaron, El fregadero, El guardarropa | Fijarse bien y usar «Mirar» |
+| 2. Vuelve a verlo en la puerta de servicio | La puerta de servicio | Hablar con él |
+
+### La llave de Perpetua
+
+*Capítulo 12.* La ama de llaves cerró una puerta «por su bien». Todavía no está segura de por el bien de quién.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Vestíbulo | Hablar con Perpetua |
+| 1. Vuelve a hablar con ella después de abrir dos alas | El Vestíbulo | Hablar otra vez. Cambia un momento del cuarto de Miri |
+
+### A.
+
+*Capítulo 12.* En el cajón de Varro hay cartas con cinta azul. Una tiene otro nombre.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El que lleva la cuenta | Mirar el cajón después de vencer a Varro |
+| 1. Lleva una carta a quien nunca la recibió | El Despacho | Llegar con ella. Nadie dice en voz alta qué decía |
+
+### Última vuelta
+
+*Capítulo 12, después de los créditos.* Es otra vez la víspera y la decisión queda por tomarse. En cada pueblo hay alguien despierto.
+
+| Objetivo | Lugar | Cómo se cumple |
+| --- | --- | --- |
+| **Inicio** | El Vestíbulo | Volver después de ver un final |
+| 1. Pasa por los nueve lugares antes de subir | Cogsend, El Parador, Puerto Salvia, Nudo, Candil, Susurro, Promedio, Mediodía, La Grada | Hablar con quien no duerme |
+
+## 5. Cómo sumar una misión
 
 1. Se describe en `src/data/quests.ts`: qué hecho la inicia y qué hecho cumple cada paso.
 2. Los hechos posibles son un suceso (`C1-camp`), un objeto (`item.clock`), enemigos vencidos (`kill.blob.8`) u objetos de una serie (`count.letter.3`).

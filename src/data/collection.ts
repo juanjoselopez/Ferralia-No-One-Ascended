@@ -56,6 +56,9 @@ export const COLLECTION: readonly CollectionDef[] = [
   relic('relic.34', 'relic.34', 'C11-relic.1'),
   relic('relic.35', 'relic.35', 'C11-relic.2'),
   relic('relic.36', 'relic.36', 'C11-relic.3'),
+  relic('relic.37', 'relic.37', 'C12-relic.1'),
+  relic('relic.38', 'relic.38', 'C12-relic.2'),
+  relic('relic.39', 'relic.39', 'C12-relic.3'),
   record('P-10-memory-1', 'record.1', 'P-10.30'),
   record('P-10-memory-2', 'record.2', 'P-10.32'),
   record('P-10-memory-3', 'record.3', 'P-10.35'),
@@ -150,6 +153,10 @@ export const COLLECTION: readonly CollectionDef[] = [
   { id: 'item.classphoto', kind: 'item', frame: 'item/photo/0', name: 'item.classphoto', text: 'item.classphoto.text' },
   { id: 'nights.all', kind: 'item', frame: 'item/tone/0', name: 'item.nights', text: 'item.nights.text' },
   { id: 'C11-diver-end', kind: 'item', frame: 'item/focus/0', name: 'item.rescuelight', text: 'item.rescuelight.text' },
+  { id: 'item.elia', kind: 'item', frame: 'item/oldletter/0', name: 'item.elia', text: 'item.elia.text' },
+  { id: 'C12-counter', kind: 'item', frame: 'item/ledger/0', name: 'item.books12', text: 'item.books12.text' },
+  { id: 'C12-perpetua-3', kind: 'item', frame: 'item/celkey/0', name: 'item.key12', text: 'item.key12.text' },
+  ...(['envelope.1', 'envelope.2', 'envelope.3', 'envelope.4'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/oldletter/0', name: id, text: `C12-${id.replace('.', '-') as 'envelope-1' | 'envelope-2' | 'envelope-3' | 'envelope-4'}.${id === 'envelope.1' ? 2 : 1}` as TextKey })),
   { id: 'C11-07', kind: 'item', frame: 'item/crystal/0', name: 'item.crystal', text: 'item.crystal.text' },
 ];
 

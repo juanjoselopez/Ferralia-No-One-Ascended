@@ -6,7 +6,7 @@ import { ABILITY_TEXT, TOOLS, type ToolGroup } from '../../data/abilities';
 import { COLLECTION } from '../../data/collection';
 import { QUESTS, type QuestDef, type QuestStep } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
-import { levelOf, MELEE, RANGED, WEAPONS, type WeaponId } from '../../data/skills';
+import { earned, levelOf, MELEE, RANGED, WEAPONS, type WeaponId } from '../../data/skills';
 import { t, type TextKey } from '../../i18n';
 import { input } from '../../systems/input';
 import { questStatus, questStep } from '../../systems/progress';
@@ -36,12 +36,12 @@ export function skillEntries(): Entry[] {
     const xp = state.data.xp[id];
     const level = levelOf(id, xp);
     return [
-      { frame: weapon.frame, title: t(weapon.name), heading: `${t('status.level')} ${level}/${weapon.skills.length + 1}`, body: `${t(weapon.text)}\n\n${t('skills.xp')}: ${xp}`, tint: COLOR.gold, ...(inHand(id) && { marked: 'item/spark/0' }), ...(!inHand(id) && { pick: { text: 'tools.use' as const, run: () => hold(id) } }) },
+      { frame: weapon.frame, title: t(weapon.name), heading: `${t('status.level')} ${level}/${earned(id).length + 1}`, body: `${t(weapon.text)}\n\n${t('skills.xp')}: ${xp}`, tint: COLOR.gold, ...(inHand(id) && { marked: 'item/spark/0' }), ...(!inHand(id) && { pick: { text: 'tools.use' as const, run: () => hold(id) } }) },
       ...weapon.skills.map((skill, i): Entry => {
-        const known = xp >= skill.xp;
+        const known = skill.gift ? state.has(skill.gift) : xp >= skill.xp;
         return {
           frame: known ? weapon.frame : 'item/lock/0', title: `  ${t(skill.name)}`, dim: !known,
-          heading: `${t('skills.level')} ${i + 2}`, body: known ? t(skill.text) : `${t(skill.text)}\n\n${t('skills.xp')}: ${xp}/${skill.xp}`,
+          heading: `${t('skills.level')} ${i + 2}`, body: known ? t(skill.text) : `${t(skill.text)}\n\n${skill.gift ? t('skills.gift') : `${t('skills.xp')}: ${xp}/${skill.xp}`}`,
         };
       }),
     ];

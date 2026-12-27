@@ -4,7 +4,7 @@ import { audio } from '../audio/engine';
 import { COLOR, DEPTH, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { neededFor, stock } from '../core/scenery';
-import { state } from '../core/state';
+import { settings, state } from '../core/state';
 import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
@@ -23,6 +23,15 @@ function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
   scene.add.image(0, 0, 'abyss-far').setOrigin(0);
   scene.add.image(0, 0, 'abyss-mid').setOrigin(0);
   return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near').setOrigin(0);
+}
+
+/** El cielo que se ve cuando ya no hay humo. */
+function starlight(scene: Phaser.Scene): void {
+  const g = scene.add.graphics();
+  for (let i = 0; i < 120; i++) {
+    const [x, y] = [(i * 151 + 37) % VIEW_W, (i * i * 7 + i * 29) % 170];
+    g.fillStyle(i % 5 ? 0xfff0d0 : 0xbfe0ff, 0.5 + (i % 4) * 0.14).fillRect(x, y, i % 11 ? 1 : 2, i % 11 ? 1 : 2);
+  }
 }
 
 function person(scene: Phaser.Scene, id: string, x: number, y: number): void {
@@ -44,8 +53,12 @@ export class TitleScene extends Phaser.Scene {
     this.progress = 0;
     drawHorizon(this);
     this.add.graphics().fillStyle(0x0c0a1c).fillRect(0, 332, VIEW_W, 28).fillStyle(0x3a2c50).fillRect(0, 332, VIEW_W, 1);
+    const last = settings.seen.at(-1);
+    if (last === 'dawn') starlight(this);
     person(this, 'rook', 92, 333);
-    person(this, 'miri', 128, 333);
+    // Con «Óxido» queda una sola figura, y un farol.
+    if (last === 'rust') this.add.image(122, 333, ATLAS, 'prop/lamppost12').setOrigin(0.5, 1).setScale(0.6);
+    else person(this, 'miri', 128, 333);
     new Effects(this).motes(0xffc0a0, true, 9);
     bigTitle(this, 38, t('title.name'), 4).setDropShadow(1, 1, COLOR.rust, 1).setDepth(DEPTH.light);
     // Sombra detrás del menú para que se lea sobre las chimeneas.

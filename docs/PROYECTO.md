@@ -17,7 +17,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
 - Plan del capítulo 10, construido: [CAPITULO_10.md](CAPITULO_10.md)
 - Plan del capítulo 11, construido: [CAPITULO_11.md](CAPITULO_11.md)
-- Plan del capítulo 12, propuesta: [CAPITULO_12.md](CAPITULO_12.md)
+- Plan del capítulo 12, construido: [CAPITULO_12.md](CAPITULO_12.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -25,9 +25,9 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 | | |
 | --- | --- |
-| Última actualización | 2026-12-26 |
-| Etapa | Prólogo y capítulos 1 a 11 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor decida los cuatro puntos del plan del capítulo 12 y pase sus notas del 11. Confirmar las decisiones de los capítulos 4 y 6 |
+| Última actualización | 2026-12-27 |
+| Etapa | **La historia está completa:** prólogo, doce capítulos y dos finales, con mundo reexplorable |
+| Próximo paso | Que el autor juegue el capítulo 12 y pase sus notas. Después, la partida completa del prólogo al final. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -152,14 +152,15 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 - [x] Meta 2g: capítulo 7 (Química Verdín). *Falta la opinión del autor.*
 - [x] Meta 2h: capítulo 8 (Central Jaula de Tormentas). *Falta la opinión del autor.*
 - [x] Meta 3: capítulo 9 (Astillero Coraza), el último complejo. *Falta la opinión del autor.*
-- [ ] Meta 4: captura *(capítulo 10, jugable)*, Archivo Hundido *(capítulo 11, jugable)* y regreso.
-- [ ] Meta 5: Cumbres Aurelia y los dos finales.
+- [x] Meta 4: captura (capítulo 10), Archivo Hundido (capítulo 11) y regreso. *Falta la opinión del autor.*
+- [x] Meta 5: Cumbres Aurelia y los dos finales (capítulo 12). *Falta la opinión del autor.*
+- [ ] Meta 6: la partida completa, de corrido, del prólogo a los dos finales.
 
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
 - [x] Capítulo 11: cómo despierta Eco, quién es el Buzo Sin Nombre, dónde se completa la seña de Rook y qué se hace con el Cañón Hacedor. *Respuestas en [CAPITULO_11.md](CAPITULO_11.md#14-lo-que-se-decidio).*
-- [ ] Capítulo 12: quién dejaba caer la tapa, si se juega con Miri, qué pasa con Varro y cómo se toma la decisión. *Opciones en [CAPITULO_12.md](CAPITULO_12.md#16-para-decidir).*
+- [x] Capítulo 12: quién dejaba caer la tapa, si se juega con Miri, qué pasa con Varro y cómo se toma la decisión. *Respuestas en [CAPITULO_12.md](CAPITULO_12.md#16-lo-que-se-decidió).*
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
 - [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
 - [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.
@@ -196,6 +197,19 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-27 · Capítulo 12 completo: Cumbres Aurelia
+
+- **Treinta y cinco salas y siete lugares viejos cambiados** para los finales. Cuatro alas en cualquier orden, seis enemigos, cuatro guardianes y dos jefes de tres fases: Varro y MERIDIAN.
+- **La regla es repartir.** Las cargas se sacan de un lugar y se ponen en otro; nunca hay más. También se le sacan a un enemigo.
+- **Poderes:** Reparto, la mochila MK-12 de Miri y el último nivel de cuatro armas.
+- **Se juega con Miri** cuatro salas, sin armas.
+- **Decisiones del autor:** la tapa la dejaba caer Aldric; Varro queda vivo; la decisión se toma con los botones, sin menú.
+- **Dos finales que se caminan,** *Óxido* y *Amanecer*, con créditos. Después vuelve la víspera y la portada cambia según lo visto.
+- **Tres misiones principales y cinco secundarias.** Tres personajes nuevos: Hipólito, Eusebio y Perpetua.
+- **Catorce temas nuevos** y trece fondos, con la plaza de día.
+- **Prueba nueva:** `tests/aurelia.mjs`. El jugador automático recorre el capítulo entero y los dos finales.
+- **Sin validar por una persona:** la dificultad de los guardianes y de MERIDIAN, si el Reparto se entiende sin ayuda, si el pasillo a oscuras se hace largo, el ritmo de los finales y la música. El jugador automático usa vida infinita. Tampoco se jugó todavía el juego de corrido desde el prólogo.
 
 ### 2026-12-25 · Treinta y ocho notas del autor sobre los capítulos 4, 5 y 6
 

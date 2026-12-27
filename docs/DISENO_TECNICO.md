@@ -67,6 +67,7 @@ Pantalla de 640 × 360 con baldosas de 16 px. Son el punto de partida y se ajust
 | 7. Central Jaula de Tormentas | Impulso de fase (atraviesa barreras) | Cadena de arco |
 | 8. Astillero Coraza | Carrera límite | Riel temblor |
 | Archivo Hundido | Traje de buceo (traje de Tomás), Aletas de rescate, Foco de fondo | Salto espiral, Cañón Hacedor |
+| Cumbres Aurelia | Reparto, MK-12 prestada | El último nivel de Llave, Lanza, Martillo y Sierra |
 
 **Regla de diseño:** cada habilidad se presenta en una sala segura, se combina con un enemigo y la exige el siguiente jefe.
 
@@ -238,6 +239,21 @@ El Riel es un arma con niveles: *Carga rápida*, *Temblor*, *Ida y vuelta*, *Dos
 | Canje | ▴ y Shift sostenido | Cambia a Rook de lugar con un bulto, aunque haya una reja en medio | El enemigo queda donde estaba Rook, y aturdido |
 
 Comparten botón con el Garfio: la cadena sale solo si hay algo que agarrar.
+
+### Movimientos del capítulo 12
+
+| Movimiento | Cómo | Para qué |
+| --- | --- | --- |
+| **Reparto** | ▾ y V junto a una carga | Sacarla, ponerla en otra toma o quitársela a un enemigo. Lejos de todo, la estrella contra el suelo |
+| **MK-12, prestada** | Z sostenido al empezar a caer | Un segundo de empuje hacia arriba. Se recarga al pisar |
+| **Decidir** | Sostener C, o apretar ▾ | Solo una vez en el juego |
+
+### El Reparto
+
+- `src/systems/shares.ts` guarda las tomas de la sala y la carga que Rook lleva. El total nunca cambia: lo que se suelta contra el suelo vuelve a donde estaba.
+- Una sala lo declara con `sockets`; los portones que quedan abiertos para siempre, con `locks`. Los jefes suman tomas con `shares.add`.
+- `▾` y `V` siguen cambiando de chip cuando no hay ninguna carga cerca ni en la mano.
+- En las salas `mr_` quien juega es Miri (`state.guest`): sin armas ni poderes, y sin recibir daño. Al salir, todo lo de Rook está como estaba.
 
 ### Movimientos del capítulo 11
 

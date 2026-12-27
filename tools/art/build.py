@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from arsenal import arsenal_frames
+from aurelia_props import aurelia_frames
 from cache import cached
 from creatures import creature_frames
 from emotes import emote_frames
@@ -37,7 +38,7 @@ HERE = Path(__file__).parent
 OUT = HERE.parent.parent / "src" / "assets"
 ATLAS = 4096
 DRAWN = (people_frames, creature_frames, emote_frames, undercity_frames, station_frames, glass_frames, mirror_frames, forge_frames, tide_frames, harbor_frames, prop_frames, portrait_frames,
-         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, arsenal_frames)
+         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames)
 
 
 def all_frames(style: str) -> dict:

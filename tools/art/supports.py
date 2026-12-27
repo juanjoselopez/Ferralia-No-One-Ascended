@@ -10,7 +10,7 @@ PARTS = ("post", "head", "foot", "hang", "anchor", "clasp", "wallLeftHigh", "wal
 FAMILIES = {
     "wood": "town glass trench office river harbor stumps timber manor stilt quarry felt shaft noon strand stand dry posts bilge tween store books deckhouse school",
     "stone": "drowned geode crown avenue shelter",
-    "maker": "maker calm abyssal ascent archive",
+    "maker": "maker calm abyssal ascent archive garden core12",
     "root": "woods marsh",
 }
 INK = (18, 12, 28)

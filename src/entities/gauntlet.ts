@@ -112,6 +112,8 @@ export class Gauntlet {
       return false;
     }
     playlog.shot();
+    // «Quórum»: el disco no sale solo.
+    if (state.skill('quorum')) for (const lean of [-0.42, 0.42]) this.game.combat.shots.shoot(rook.x + (up ? 0 : rook.facing * 14), rook.y - (up ? 40 : 20), up ? lean : rook.facing * Math.cos(lean), up ? -Math.cos(lean) : Math.sin(lean), true);
     this.game.noise.make(rook.x, rook.y - 20, NOISE.dash);
     this.point();
     return true;

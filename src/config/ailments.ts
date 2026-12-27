@@ -61,4 +61,5 @@ export const ELEMENT_OF: Partial<Record<EnemyKind, Element>> = {
   echobat: 'noise', listener: 'noise',
   rodman: 'shock', polar: 'shock', jumper: 'shock', shifter: 'shock', spool: 'shock',
   riveter: 'rivet', barnacle: 'water',
+  swan: 'water', cooker: 'fire', gilded: 'shock',
 };

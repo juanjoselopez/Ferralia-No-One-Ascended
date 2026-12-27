@@ -38,6 +38,7 @@ import { buildLaboratory } from '../story/laboratory';
 import { buildLedger } from '../story/ledger';
 import { buildShipyard } from '../story/shipyard';
 import { buildSunken } from '../story/sunken';
+import { buildAurelia } from '../story/aurelia';
 import { buildWaterworks } from '../story/waterworks';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
@@ -73,6 +74,7 @@ import { Tarfire } from '../systems/tarfire';
 import { Volts } from '../systems/volts';
 import { Water } from '../systems/water';
 import { Deep } from '../systems/deep';
+import { Shares } from '../systems/shares';
 import { Threshold } from '../systems/threshold';
 import type { UiScene } from './ui';
 
@@ -118,6 +120,8 @@ export class GameScene extends Phaser.Scene {
   water?: Water;
   /** Solo en el Archivo Hundido: todo es agua, salvo donde hay luz. */
   deep?: Deep;
+  /** Las cargas de la casa Vantorre: solo donde hay tomas o con el Reparto aprendido. */
+  shares?: Shares;
   /** Solo en el Cauce. */
   flood?: Flood;
   /** Llamas que deja la Lanza. */
@@ -217,6 +221,8 @@ export class GameScene extends Phaser.Scene {
     delete this.molten;
     delete this.water;
     delete this.deep;
+    delete this.shares;
+    state.guest = def.id.startsWith('mr_');
     delete this.flood;
     delete this.air;
     delete this.gloom;
@@ -301,6 +307,8 @@ export class GameScene extends Phaser.Scene {
     buildShipyard(this);
     buildLedger(this);
     buildSunken(this);
+    if (def.sockets || state.can('share')) this.shares = new Shares(this, def.sockets ?? [], def.locks ?? [], def.handed);
+    buildAurelia(this);
     buildGifts(this);
     buildReturns(this);
     this.compass = new Compass(this);
@@ -329,6 +337,7 @@ export class GameScene extends Phaser.Scene {
     this.molten?.tick(dt);
     this.water?.tick(dt);
     this.deep?.tick(dt);
+    this.shares?.tick(dt);
     this.flood?.tick(dt);
     this.storm?.tick(dt);
     this.air?.tick(dt);

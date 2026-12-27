@@ -18,6 +18,9 @@ import type { Player } from './player';
 /** Golpes que suenan pesados. */
 const HEAVY_SOUND: ReadonlySet<MoveId> = new Set(['third', 'thrust', 'rise']);
 
+/** Los remates del último nivel: alcance del anillo y de la mesa, en px, y lo que hieren. */
+const ENCORE = { ring: 62, table: 78, damage: 5 } as const;
+
 export class Wrench {
   /** El arma del golpe en curso: cambiarla a mitad no lo altera. */
   private arm: MeleeId = 'wrench';
@@ -186,6 +189,7 @@ export class Wrench {
       audio.sfx('slashHeavy');
     }
     if (move === 'hammer') return this.pound();
+    this.encore();
     if (arm === 'maul' && late && rook.grounded && state.skill('aftershock')) this.echo(rook.x + rook.facing * 36, rook.y);
     if (arm === 'maul' && late && rook.grounded && move !== 'up') {
       game.fx.shake(3, 110);
@@ -198,6 +202,33 @@ export class Wrench {
     game.fx.shake(4, 120);
     if (state.skill('ground')) this.earth();
     if (state.skill('quake') && rook.grounded) game.combat.shots.quake(rook.x + rook.facing * 30, rook.y, rook.facing);
+  }
+
+  /** El último nivel de cada arma: lo que dejaron los guardianes de la casa Vantorre. */
+  private encore(): void {
+    const { game, rook, arm, move } = this;
+    const { late } = this.blow;
+    const ahead = rook.x + rook.facing * 40;
+    if (arm === 'wrench' && move === 'third' && state.skill('bloom')) {
+      // «Rebrote»: el Remate se abre en todas direcciones.
+      for (let i = 0; i < 8; i++) game.fx.puff(rook.x + Math.cos((i * Math.PI) / 4) * ENCORE.ring, rook.y - 22 + Math.sin((i * Math.PI) / 4) * ENCORE.ring * 0.6, 1);
+      game.combat.blast(rook.x, rook.y - 20, ENCORE.ring, { damage: ENCORE.damage, launch: true, weapon: 'wrench' });
+    }
+    if (arm === 'lance' && this.link === 0 && state.skill('comma')) {
+      // «Punto y coma»: después del último golpe, la punta sigue sola.
+      for (let i = 1; i <= 3; i++) game.time.delayedCall(i * 90, () => {
+        const x = ahead + rook.facing * i * 26;
+        game.fx.boom(x, rook.y - 20, 0.7);
+        game.embers.drop(x, rook.y);
+        game.combat.blast(x, rook.y - 20, 22, { damage: ENCORE.damage, heavy: true, weapon: 'lance' });
+      });
+    }
+    if (arm === 'maul' && late && rook.grounded && state.skill('service')) {
+      // «Servicio completo»: lo que estaba en la mesa cae todo junto.
+      for (const side of [-1, 1]) game.fx.boom(ahead + side * 34, rook.y - 6, 1);
+      game.fx.shake(6, 180);
+      game.combat.blast(ahead, rook.y - 16, ENCORE.table, { damage: ENCORE.damage, heavy: true, weapon: 'maul' });
+    }
   }
 
   /** «Toma a tierra»: el Remate descarga sobre lo que haya cerca de quien lo recibe. */

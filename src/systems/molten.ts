@@ -28,7 +28,7 @@ export class Pool {
     this.crust = platformStrip(game, 'prop/crust', [def.x, def.low, def.w]);
     if (def.valve) this.addValve(def.valve[0] * TILE, def.valve[1] * TILE);
     this.surface = this.levelAt();
-    if (state.has(COLD_FLAG)) {
+    if (state.has(COLD_FLAG) && !def.hot) {
       this.surface = (def.high ?? def.low) * TILE;
       this.solid = Infinity;
     }

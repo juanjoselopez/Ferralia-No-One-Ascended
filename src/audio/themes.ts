@@ -4,6 +4,7 @@
  * más adelante se descubre que era un canto fúnebre.
  */
 import type { MusicId } from '../core/types';
+import { aureliaThemes } from './aureliaThemes';
 import { sunkenThemes } from './sunkenThemes';
 
 export interface Track {
@@ -63,7 +64,7 @@ const hullTheme = (count: number): Theme => ({
   ].slice(0, count),
 });
 
-export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
+const BASE = {
   // Portada: casi nada, y de a poco un poco más.
   title: {
     stepS: 0.34,
@@ -878,4 +879,6 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = {
     ],
   },
   ...sunkenThemes,
-};
+} satisfies Record<string, Theme>;
+
+export const THEMES: Record<Exclude<MusicId, 'none'>, Theme> = { ...BASE, ...aureliaThemes(BASE) };

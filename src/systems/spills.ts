@@ -50,6 +50,11 @@ export class Spills {
     this.list.push({ liquid, x, floor, half: SPILL.halfPx, left: ms, bubble: SPILL.bubbleMs, image });
   }
 
+  /** Alguien pasó el trapo. */
+  wipe(x: number, y: number, radius: number): void {
+    for (const spill of this.list) if (Math.hypot(spill.x - x, spill.floor - y) < radius) spill.left = Math.min(spill.left, 1);
+  }
+
   /** Charco que siempre estuvo ahí: solo verde, y no se gasta. */
   pool(x: number, floor: number, half: number): void {
     this.list.push({ liquid: 'green', x, floor, half, left: Infinity, bubble: 0 });

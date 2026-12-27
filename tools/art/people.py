@@ -547,6 +547,9 @@ LOOKS |= {
     "ofelia": Look("#8E8898", "#C8C0CC", "#7A5A48", ears="round", muzzle=7, eye="#6A4A3A", coat_len=12, bulk=3),
     "nemesio": Look("#8A6A4A", "#E0C4A0", "#5A6474", ears="none", muzzle=6, eye="#4A3A2A", coat_len=9),
     "baltasar": Look("#E8B0A4", "#F8D8CC", "#6A7A5A", ears="pointy", muzzle=4, eye="#5A6A8A", coat_len=8, bulk=2),
+    "hipolito": Look("#8A6448", "#C8A884", "#4E6E8E", ears="none", muzzle=6, eye="#3A2A20", coat_len=9, hat="#3E5A7A"),
+    "eusebio": Look("#6EA8A0", "#C8E4D0", "#2E3040", ears="none", muzzle=5, eye="#1C1420", coat_len=9),
+    "perpetua": Look("#EDE8E0", "#FFFFFF", "#4A5268", ears="none", muzzle=5, eye="#5A6A84", coat_len=13),
     "girl": Look("#34405A", "#F6F2EA", "#C8783E", ears="none", muzzle=3, eye="#4A7AA8", coat_len=7, hat="#B8483E"),
     "masked": Look("#7A5E48", "#BFA684", "#2C2638", ears="long", muzzle=5, mask="#F6F0E2", coat_len=13, pants="#1A1626", boots="#1A1626"),
 }
@@ -617,6 +620,7 @@ def ledger_sets() -> dict:
     sit = [Pose(**seat, arm=.8, elbow=.5, bob=b) for b in (0, .4)]
     lunge = dict(bob=2, lean=1.5, legs=((1.1, .6), (-1.2, .3)), back_arm=-1.4, flare=4)
     return {
+        "eusebio": {"idle": idle(), "run": run()}, "hipolito": {"idle": idle()}, "perpetua": {"idle": idle()},
         "lia": {"run": run()}, "barnaby": {"sit": sit}, "worker": {"run": run(), "sit": sit}, "neighbor": {"run": run(), "sit": sit}, "traveler": {"run": run(), "sit": sit}, "ofelia": {"idle": idle(), "run": run(), "sit": sit, "call": [Pose(arm=2.5, elbow=.4, back_arm=.6, bob=b) for b in (0, -.5)]},
         "nemesio": {"idle": idle(), "run": run(), "work": [Pose(crouch=3, lean=.7, arm=1.2 + d, elbow=.8, back_arm=1.1 - d) for d in (0, .3)], "cuffed": [Pose(arm=.7, elbow=1.1, back_arm=.7, bob=b) for b in (0, .3)]},
         "baltasar": {"idle": idle(), "run": run(), "sit": sit}, "girl": {"idle": idle(), "run": run(), "sit": sit, "point": [Pose(arm=2.3, elbow=.1, back_arm=-.3, bob=b) for b in (0, -.6)]},

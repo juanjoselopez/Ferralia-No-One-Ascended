@@ -221,6 +221,25 @@ export const GOALS: Readonly<Record<string, readonly Place[]>> = {
   'C11-tags-end': at('sc_class', 41),
   'C11-paint-1': at('dump', 36),
   'C11-lamps-2': Array.from({ length: 10 }, (_, i): Place => ({ room: 'av_lamps', x: 18 + i * 11, y: 26, until: `feralia.${i + 1}` })),
+  // Capítulo 12
+  'C12-ride': at('fu_base', 24, 22),
+  'C12-share': at('ve_hall', 22, 32),
+  'hedge.dead': arena('hu_hedge'),
+  'index.dead': arena('lb_index'),
+  'china.dead': arena('ck_china'),
+  'board.dead': arena('sn_board'),
+  'varro.dead': arena('sv_office'),
+  'meridian.dead': arena('nu_core'),
+  'C12-04': at('os_hall', 149),
+  'C12-05': arena('ds_office'),
+  'C12-05-letter': arena('ds_office'),
+  // Las respuestas suenan solas al entrar: basta con pasar por ahí.
+  'spare.all': ([['hu_swans', 1, 12, 30], ['lb_quiet', 2, 12, 24], ['ck_ovens', 3, 10, 28], ['sn_carriage', 4, 14, 24], ['hu_dome', 5, 12, 30], ['lb_rafters', 6, 10, 54], ['ck_plates', 7, 10, 22], ['sn_ice', 8, 8, 14], ['sv_hall', 9, 12, 26]] as const)
+    .map(([room, n, x, y]): Place => ({ room, x, y, until: `C12-ans-${n}` })),
+  // La brújula lleva a la sala, no a Eusebio: hay que encontrarlo.
+  'count.euse.4': ([['hu_dome', 36, 30], ['lb_stacks', 38, 30], ['ck_plates', 24, 22], ['sn_cloak', 30, 38]] as const).map(([room, x, y], i): Place => ({ room, x, y, until: `euse.${i + 1}` })),
+  'last.all': ([['plaza', 62, 17.5], ['g_inn', 46, 22], ['s_square', 36, 22], ['n_square', 36, 22], ['e_pier', 51.6, 19], ['y_square', 49, 19], ['pr_square', 15, 19], ['mi_square', 21, 19], ['gr_stand', 17, 21]] as const)
+    .map(([room, x, y], i): Place => ({ room, x, y, until: `C12-last-${i + 1}` })),
   'nights.all': NIGHT_SPOTS.map(([n, room, x, y]): Place => ({ room, x, y, until: `night.${n}` })),
   ...returnGoals(),
   ...giftGoals(),

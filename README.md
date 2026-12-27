@@ -4,7 +4,7 @@
 
 Metroidvania 2D posapocalíptico. Miles de años después de la humanidad, las razas animales que heredaron el mundo están a punto de agotarlo. Rook vive de la chatarra y no quiere problemas. Entonces Miri dobla la esquina corriendo.
 
-> **Estado:** prólogo y capítulos 1 a 11 jugables.
+> **Estado:** la historia está completa: prólogo, doce capítulos y dos finales.
 
 ![Rook y Miri frente a los ocho complejos](docs/img/titulo.png)
 
@@ -45,6 +45,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | Martillo sísmico | Abajo + X en el suelo |
 | Guardia reflectora | X justo cuando llega un disparo |
 | Cambiar de chip | Abajo + V |
+| Reparto: sacar o poner una carga | Abajo + V, junto a ella |
 | Hablar o usar | Enter o E |
 | Ver todas las habilidades | H |
 | Cuaderno: estado, armas, colección y misiones | I |
@@ -60,7 +61,7 @@ npm run art      # vuelve a dibujar el arte (necesita Python con Pillow, NumPy y
 | [Guion](docs/GUION.md) | Todos los diálogos por capítulo. **Revela toda la trama** |
 | [Misiones](docs/MISIONES.md) | Principales y secundarias: objetivos y lugares. **Revela parte de la trama** |
 | [Mundo y biomas](docs/BIOMAS.md) | Mapa, biomas, enemigos, jefes y secretos. **Revela parte de la trama** |
-| [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md), [capítulo 5](docs/CAPITULO_5.md), [capítulo 6](docs/CAPITULO_6.md), [capítulo 7](docs/CAPITULO_7.md), [capítulo 8](docs/CAPITULO_8.md), [capítulo 9](docs/CAPITULO_9.md), [capítulo 10](docs/CAPITULO_10.md) y [capítulo 11](docs/CAPITULO_11.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
+| [Capítulo 3](docs/CAPITULO_3.md), [capítulo 4](docs/CAPITULO_4.md), [capítulo 5](docs/CAPITULO_5.md), [capítulo 6](docs/CAPITULO_6.md), [capítulo 7](docs/CAPITULO_7.md), [capítulo 8](docs/CAPITULO_8.md), [capítulo 9](docs/CAPITULO_9.md), [capítulo 10](docs/CAPITULO_10.md), [capítulo 11](docs/CAPITULO_11.md) y [capítulo 12](docs/CAPITULO_12.md) | Trama, jefes, poderes y decisiones. **Revelan la trama** |
 | [Percepción y arte](docs/PERCEPCION_Y_ARTE.md) | Transiciones, apoyo de los objetos y fondos: la teoría, las reglas y las fuentes |
 | [Diseño y técnica](docs/DISENO_TECNICO.md) | Mecánicas, arte, reglas de código, pruebas y licencias |
 

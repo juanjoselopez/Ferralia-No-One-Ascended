@@ -30,6 +30,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'suit', group: 'move', frame: 'item/suit/0', keys: { keyboard: '◂▴▾▸', gamepad: '◂▴▾▸', touch: '◂▴▾▸' } },
   { ability: 'fins', group: 'move', frame: 'item/fins/0', keys: { keyboard: 'Shift', gamepad: 'RB', touch: '»' } },
   { ability: 'spiral', group: 'move', frame: 'item/spiral/0', keys: { keyboard: '▴Z', gamepad: '▴A', touch: '▴Z' } },
+  { ability: 'pack', group: 'move', frame: 'item/pack/0', keys: { keyboard: 'Z…', gamepad: 'A…', touch: 'Z…' } },
   { ability: 'dive', group: 'fight', frame: 'item/dive/0', keys: same('▾X') },
   { ability: 'drill', group: 'fight', frame: 'item/drill/0', keys: same('▾X') },
   { ability: 'charge', group: 'fight', frame: 'item/charge/0', keys: { keyboard: 'C…', gamepad: 'B…', touch: 'C…' } },
@@ -51,6 +52,7 @@ export const TOOLS: readonly ToolDef[] = [
   { ability: 'recall', group: 'eco', frame: 'item/recall/0', keys: { keyboard: 'V…', gamepad: 'LB…', touch: 'V…' } },
   { ability: 'lamp', group: 'eco', frame: 'item/focus/0', keys: { keyboard: '▴V', gamepad: '▴LB', touch: '▴V' } },
   { ability: 'drylight', group: 'eco', frame: 'item/drylight/0', keys: { keyboard: '▴V', gamepad: '▴LB', touch: '▴V' } },
+  { ability: 'share', group: 'eco', frame: 'item/share/0', keys: { keyboard: '▾V', gamepad: '▾LB', touch: '▾V' } },
   { ability: 'chime', group: 'eco', frame: 'item/chime/0' },
   { ability: 'sound', group: 'eco', frame: 'item/sound/0' },
   { ability: 'ember', group: 'eco', frame: 'item/ember/0' },
@@ -111,4 +113,6 @@ export const ABILITY_TEXT: Record<Ability, { name: TextKey; text: TextKey; headi
   drylight: { name: 'ability.drylight', text: 'ability.drylight.text', heading: 'ui.eco' },
   spiral: { name: 'ability.spiral', text: 'ability.spiral.text', heading: 'ui.ability' },
   cannon: { name: 'ability.cannon', text: 'ability.cannon.text', heading: 'ui.ability' },
+  share: { name: 'ability.share', text: 'ability.share.text', heading: 'ui.eco' },
+  pack: { name: 'ability.pack', text: 'ability.pack.text', heading: 'ui.ability' },
 };

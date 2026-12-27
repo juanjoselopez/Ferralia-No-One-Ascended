@@ -1,6 +1,6 @@
 # Capítulo 12. Cumbres Aurelia
 
-> **Estado: propuesta.** Nada está construido. Lo que espera respuesta del autor está en la [sección 16](#16-para-decidir).
+> **Estado: jugable.** El autor aceptó las cuatro propuestas el 26 de diciembre de 2026. Lo que cambió respecto del plan está en la [sección 17](#17-lo-que-cambió-al-construirlo).
 
 **Revela el final del juego.**
 
@@ -86,7 +86,7 @@ Adentro trabaja **Eusebio**, un camaleón que sirve la mesa hace treinta años.
 
 > **EUSEBIO:** El señor cree que la sopa aparece sola.
 
-Eusebio cuenta, sin darle importancia, algo que solo él vio *(ver [decisión 1](#16-para-decidir))*:
+Eusebio cuenta, sin darle importancia, algo que solo él vio *(ver [decisión 1](#16-lo-que-se-decidió))*:
 
 > **EUSEBIO:** Cuando la niña era chica, el señor bajaba de noche. No dormía. Se servía a oscuras, para no molestar.
 > **EUSEBIO:** Y siempre se le caía la tapa.
@@ -96,7 +96,7 @@ Es el ruido de la seña. El único que dejaba dormir a Miri. **Ella no lo sabe,*
 
 **El Salón** *(cuarta puerta, la de los carruajes).* Un baile para trescientas personas que nadie dio. Ocho sillas en ronda, una por gerente. **El Directorio** las ocupa.
 
-**El cuarto cerrado** *(se juega con Miri; ver [decisión 2](#16-para-decidir)).* Al abrir la segunda puerta, la imagen se va a otra parte de la casa. Es de noche. Miri está en su cuarto de niña, sin mochila, sin radio y con una sola lámpara. Las cañerías traen ruidos de abajo: golpes, vidrios, algo pesado que se cae.
+**El cuarto cerrado** *(se juega con Miri; ver [decisión 2](#16-lo-que-se-decidió)).* Al abrir la segunda puerta, la imagen se va a otra parte de la casa. Es de noche. Miri está en su cuarto de niña, sin mochila, sin radio y con una sola lámpara. Las cañerías traen ruidos de abajo: golpes, vidrios, algo pesado que se cae.
 
 > **MIRI:** …Ese no sabe cerrar una puerta.
 
@@ -195,7 +195,7 @@ Son 34 salas nuevas, contando el Vestíbulo. Los finales usan lugares que ya exi
 | **El Índice** | Biblioteca | Miles de cajones. Solo ataca lo que está fichado, y ficha lo que hace ruido tres veces. Golpear fuerte y callarse | Sin fichas, cierra los cajones y se duerme |
 | **La Vajilla** | Cocinas | Doscientos platos que arman figuras: un carruaje, una mano, un perro. Con calor se ablandan y con frío se quiebran | Queda un solo plato entero. Eusebio lo guarda |
 | **El Directorio** | Salón | Ocho sillas. MERIDIAN proyecta cómo peleaba cada gerente, de a una y después de a dos. Hay cinco cargas para ocho sillas: **se pelean entre ellas** | Se quedan discutiendo a oscuras |
-| **Senescal Varro** *(jefe, 3 fases)* | Su despacho | Abajo | Ver [decisión 3](#16-para-decidir) |
+| **Senescal Varro** *(jefe, 3 fases)* | Su despacho | Abajo | Ver [decisión 3](#16-lo-que-se-decidió) |
 | **MERIDIAN** *(jefe final, 3 fases)* | El Núcleo | Abajo | «Solicito… más datos» |
 
 | Fases de Varro | Qué hace | Qué exige |
@@ -255,7 +255,7 @@ La mochila **se le devuelve a Miri** en su cuarto. Si se sigue explorando despu�
 
 ## 11. La decisión
 
-*Rook toma el arma y apunta hacia Aldric.* Desde ahí, propongo que **no aparezca un menú** *(ver [decisión 4](#16-para-decidir))*:
+*Rook toma el arma y apunta hacia Aldric.* Desde ahí, propongo que **no aparezca un menú** *(ver [decisión 4](#16-lo-que-se-decidió))*:
 
 - El arma está en la mano, y los botones son los de todo el juego: **disparar** o **bajar**.
 - No hay reloj, ni música, ni nadie que insista. Miri no habla.
@@ -286,7 +286,7 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 
 | Coleccionable | Cantidad |
 | --- | --- |
-| Engranajes Corazón | 8: seis en la casa y dos en salas viejas |
+| Engranajes Corazón | 10: ocho en la casa y dos en salas viejas |
 | Núcleos Hacedores | 10: seis en la casa y cuatro en salas viejas, donde había una carga encendida para nadie |
 | Reliquias | 3 |
 | Informes sin abrir | 4, de Lucanne |
@@ -316,7 +316,7 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 - **El Despacho:** silencio.
 - **Óxido:** el tema de la Linterna, con una sola voz. **Amanecer:** el tema de Ferralia, completo.
 
-## 15. Cómo se construiría
+## 15. Cómo se construyó
 
 | Etapa | Contenido |
 | --- | --- |
@@ -336,33 +336,31 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 - **Es mucho diálogo al final.** Entre MERIDIAN y Aldric están el Pasillo y el cuarto de Miri para respirar.
 - **El género de Rook** corre más riesgo aquí que nunca: escenas de afecto, planos cercanos y narración. Se revisa línea por línea en los dos idiomas.
 
-## 16. Para decidir
+## 16. Lo que se decidió
 
-**1. ¿Quién dejaba caer la tapa?**
-Miri inventó la seña de Rook por un ruido que la dejaba dormir de niña. Nadie dijo quién lo hacía.
-- **A *(recomendada)*. Aldric.** El hombre al que Rook puede matar es el origen del nombre que Miri le puso a Rook. No lo perdona ni lo justifica, pero pesa.
-- **B. Eusebio,** a quien nadie veía. Más amable, y no toca la decisión.
-- **C. No se dice.**
+*Respuestas del autor, 2026-12-26: aceptó las cuatro propuestas.*
 
-**2. ¿Se juega un tramo con Miri?**
-- **A *(recomendada)*. Sí,** cuatro salas sin armas. Deja de ser alguien a quien van a buscar.
-- **B. No.** Se ve en una escena corta.
+1. **La tapa la dejaba caer Aldric.** El hombre al que Rook puede matar es el origen del nombre que Miri le puso a Rook. No lo perdona ni lo justifica, pero pesa.
+2. **Se juega un tramo con Miri:** cuatro salas sin armas. Empieza al abrir la segunda ala.
+3. **Varro queda vivo,** sentado frente a una suma que no le da. En *Amanecer* pide ver la lista de turnos del hospital. En *Óxido* nadie sabe dónde está, y hay una raya de tiza nueva en Cogsend.
+4. **La decisión se toma con los botones del juego,** sin menú: sostener el disparo o bajar el arma.
 
-**3. ¿Qué pasa con Varro cuando pierde?**
-- **A *(recomendada)*. Queda vivo, sentado frente a una suma que no le da.** Se lo lleva la gente de Brakk. En *Amanecer* pide ver la lista de turnos del hospital: la única cuenta que nunca entendió. En *Óxido* nadie sabe dónde está, y hay una raya de tiza nueva en Cogsend.
-- **B. Lo alcanza su propio plan:** se cae el mapa, y él con él.
-- **C. Escapa,** y no se lo vuelve a ver.
-
-**4. ¿Cómo se toma la decisión?**
-- **A *(recomendada)*. Con los botones del juego,** sin menú, como en la sección 11.
-- **B. Con dos opciones escritas,** como en el resto de los diálogos.
-
-**Se dan por buenas,** salvo que el autor diga otra cosa
+**Se dieron por buenas**
 
 5. Las cuatro puertas se hacen en cualquier orden.
 6. Eco presta su voz a SIBYL y sigue siendo Eco.
 7. Barnaby había anotado los nombres de Nudo Viejo. Inés lo descubre por la letra del plano.
-8. Al Contador no se le ve la cara. Firma con su nombre, que se elige al escribir la escena.
+8. Al Contador no se le ve la cara. Firma con su nombre: **Ezequiel Rivas**.
 9. Elia le escribió una carta a Aldric. Nadie dice en voz alta qué decía.
 10. Después de los créditos se puede volver y ver el otro final.
-11. Al terminar este capítulo, el aviso de «prueba de concepto» se cambia por los créditos.
+11. El aviso de «prueba de concepto» se cambió por los créditos.
+
+## 17. Lo que cambió al construirlo
+
+- **La casa tiene dos engranajes más** que en el plan, para que todos los del mundo sumen vidas enteras: son 128.
+- **El Índice no lee la ficha de Rook:** cuenta los ruidos. Dos golpes y silencio; al tercero saca los cajones, y mientras los guarda queda abierto.
+- **El Directorio no se pelea entre sí.** Se le saca la carga a la silla de quien habla, y a los demás les toca discutir a oscuras.
+- **La carga que Rook suelta contra el suelo vuelve sola** a donde estaba. Así no se puede perder una ni quedar sin salida.
+- **Los hornos siguen calientes** aunque Crisol se haya enfriado.
+- **La plaza de *Amanecer* se ve de día** por primera vez en el juego.
+- **Cuatro salas de Miri,** y en la última podría irse por el correo. Vuelve a la puerta y golpea.

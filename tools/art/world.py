@@ -73,9 +73,17 @@ THEMES = {
     "supply": ("#2E4C4E", "#466A6A", "#90C0B0", "#5E8280"),
     "silo11": ("#4A3238", "#6A4A4E", "#D08A5A", "#7E5E5E"),
     "archive": ("#4E4838", "#6E664E", "#E8D8A0", "#A09468"),
+    "rail12": ("#4A4258", "#685E7A", "#D8A888", "#8A6A5E"),
+    "manse": ("#4A2A34", "#6A3E48", "#D8A858", "#8E5E48"),
+    "garden": ("#5A5A54", "#7A7C70", "#6AB45E", "#C8C0B0"),
+    "library": ("#3E2A26", "#5E4238", "#B8824E", "#8A5E40"),
+    "kitchen": ("#7A6E68", "#9A8E84", "#F0E8DC", "#A8745A"),
+    "salon": ("#3E2E5A", "#5A447E", "#E0B860", "#8A6AA0"),
+    "nursery": ("#1C2244", "#2C3462", "#6A7AB8", "#4A5488"),
+    "core12": ("#7A78A0", "#9A98BE", "#F8ECC8", "#B8B4D8"),
 }
 # Temas que comparten la trama de otro, con sus propios colores.
-PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker", "school": "ward", "avenue": "town", "shelter": "sluice", "ascent": "maker", "supply": "dock", "silo11": "dock", "archive": "maker"}
+PATTERNS = {"harbor": "town", "gallery": "dock", "drowned": "sewer", "kiln": "town", "stilt": "timber", "tank": "dock", "burn": "sluice", "listen": "sluice", "marsh": "woods", "mean": "town", "hothouse": "stumps", "lab": "ward", "calm": "maker", "still": "dock", "line": "dock", "noon": "town", "grid": "maker", "coil": "dock", "cage": "sluice", "crown": "office", "strand": "shaft", "stand": "timber", "dry": "sluice", "weld": "dock", "hull": "dock", "flag": "dock", "posts": "river", "bilge": "dock", "tween": "timber", "store": "office", "books": "town", "deckhouse": "timber", "abyssal": "maker", "school": "ward", "avenue": "town", "shelter": "sluice", "ascent": "maker", "supply": "dock", "silo11": "dock", "archive": "maker", "rail12": "sluice", "manse": "office", "garden": "maker", "library": "timber", "kitchen": "ward", "salon": "office", "nursery": "office", "core12": "maker"}
 MASKS, FILLS, PLATFORM, SPIKE = 16, 4, 20, 23
 COLUMNS = 24 + len(PARTS)
 

@@ -13438,6 +13438,108 @@ Voces de El Saldo
 
 *La mansión Vantorre: jardines verdes bajo cúpulas de vidrio, sobre un mundo gris.*
 
+### Parte 12.1 · Cuatro puertas
+
+### C12-eve-1 · Noche dos
+
+*La Linterna. Barnaby no puede levantarse, pero puede dibujar.*
+
+**BARNABY:** Tiene cuatro entradas. Las dibujé todas, con lo que hay detrás de cada una.
+
+**ROOK:** Descansa.
+
+**BARNABY:** Descanso cuando ella esté sentada en esa silla.
+
+*Inés mira los planos más tiempo del que hace falta.*
+
+**INÉS:** Qué letra tan prolija.
+
+**BARNABY:** Costumbre.
+
+*Inés se toca el bolsillo donde lleva doblada la hoja de Nudo Viejo. No dice nada. Rook la ve no decirlo.*
+
+**BARNABY:** Se sube desde Cogsend, por una vía que nadie del pueblo usó nunca.
+
+### C12-eve-2 · ¿Qué les sobra?
+
+**PIP:** Varro le escribió a cuatro ciudades que no alcanzaba. Yo les escribí a todas.
+
+**ROOK:** ¿Qué les escribiste?
+
+**PIP:** Una pregunta. «¿Qué les sobra?»
+
+**ROOK:** ¿Y contestaron?
+
+**PIP:** Todavía no. Deja la radio prendida.
+
+### C12-hipolito-1 · El funicular
+
+*Una estación en las afueras de Cogsend. Un kiwi carga cajones de flores en una cabina.*
+
+**HIPÓLITO:** Subo flores cada mañana. Bajo vacío.
+
+**ROOK:** ¿Alguna vez subió alguien más?
+
+**HIPÓLITO:** Hay un cartel que lo prohíbe. En veintidós años nunca vi a nadie leerlo.
+
+**ROOK:** Necesito subir.
+
+**HIPÓLITO:** Entonces no mires el cartel.
+
+*Olmo mira desde la plaza. No predica nada.*
+
+### C12-hipolito-2 · Cuando quieras
+
+**HIPÓLITO:** La cabina está lista. Pesas menos que las rosas.
+
+### C12-hipolito-3 · Bajar con algo
+
+**HIPÓLITO:** Hoy bajé con gente. Se siente distinto el cable.
+
+### C12-stop · Se detuvo
+
+**HIPÓLITO:** ¡Cortaron la corriente desde arriba! ¡El resto es a pie!
+
+**ROOK:** Desde aquí no se ve ni una columna de humo.
+
+**ECO:** Es la primera vez que alguien lo ve sin humo. Debería anotarlo.
+
+### C12-hall · El vestíbulo
+
+*Una escalera doble, un reloj que da la hora justa y ni un ruido. Los ocho cuadros de los gerentes están torcidos.*
+
+**ROOK:** Apagamos ocho fábricas, y aquí no se fue ni una luz.
+
+**ECO:** Todo está encendido. Conté cuarenta y una lámparas en cuartos vacíos.
+
+*Rook saca el cristal. El guantelete de Tomás se enciende solo.*
+
+**SIBYL:** Ese guantelete. ¿Quién te lo dio?
+
+**ROOK:** Lo encontré. Era de un técnico de emergencias.
+
+**SIBYL:** No era un arma. Era para repartir.
+
+### C12-share · Repartir
+
+**ROOK:** Nunca me lo dijo nadie.
+
+**SIBYL:** Lo hicieron para sacar energía de donde sobraba y ponerla donde faltaba. Se usó tres días.
+
+**ROOK:** ¿Y después?
+
+**SIBYL:** Después descubrieron que también servía para pegar.
+
+### C12-door-second · Se oye algo
+
+*En otra parte de la casa, alguien escucha.*
+
+**ECO:** Hay un ruido en las cañerías. Golpes. Muy lejos.
+
+**ROOK:** ¿Cuántos?
+
+**ECO:** Se detuvieron.
+
 ### C12-01 · Los jardines
 
 *Fuentes encendidas. Pip habla por radio.*
@@ -13446,35 +13548,479 @@ Voces de El Saldo
 
 **NELA:** Diecinueve veces más. La medí.
 
-**INÉS:** *(a su lado, en voz baja)* La puerta de servicio es la tercera. Los libros están detrás de la segunda.
+*Inés, a su lado, en voz baja.*
 
-**BRAKK:** *(se suma a la línea)* Mis doscientos están en la puerta. Aún me debes una respuesta.
+**INÉS:** La puerta de servicio es la tercera. Los libros están detrás de la segunda.
+
+*Brakk se suma a la línea.*
+
+**CAPATAZ BRAKK:** Mis doscientos están en la puerta. Aún me debes una respuesta.
 
 **ROOK:** Estoy en eso.
+
+### C12-hedge · El Seto
+
+**ECO:** Ese arbusto respira.
+
+**ROOK:** Lo podan hace cuarenta años para que parezca otra cosa.
+
+**ECO:** Bebe de las dos fuentes. Cada vez que lo cortan, crece más.
+
+### C12-hedge-end · Como quiera
+
+*El león se echa. Rook tiene la llave en alto. La baja.*
+
+**ROOK:** Ya está. Nadie te va a cortar más.
+
+**ECO:** Le está saliendo algo en el lomo.
+
+**ROOK:** Es una flor.
+
+**ECO:** No figura en el diseño.
+
+**ROOK:** No.
+
+### C12-auditor · No está anotado
+
+*Al fondo de la biblioteca hay una mesa vacía. El Auditor está sentado frente a ella. No ataca. Desde que Rook le preguntó el nombre no ha hecho otra pregunta. Inés entra detrás de Rook.*
+
+**ROOK:** Es él.
+
+**INÉS:** Ya sé quién es. Baja eso.
+
+**INÉS:** ¿Cómo se llama?
+
+**EL AUDITOR:** No está anotado.
+
+**INÉS:** Entonces empecemos por el primer día.
+
+*Abre la libreta en una hoja en blanco. Se sienta del lado de quien pregunta, lo piensa, y da la vuelta a la mesa.*
+
+**EL AUDITOR:** …Era temprano. Hacía frío.
+
+**INÉS:** Eso sirve. Siga.
+
+### C12-sheets · Dos hojas
+
+*Antes de separarse, Inés pone las dos hojas juntas: la de su pueblo y el plano de Barnaby.*
+
+**INÉS:** Mira la erre.
+
+**ROOK:** ¿Qué vas a hacer?
+
+**INÉS:** Terminar esto. Y después preguntarle cómo se llamaba mi mamá.
+
+**INÉS:** Con esa letra, seguro lo anotó.
+
+### C12-index · El Índice
+
+**ECO:** Baje la voz. Está anotando.
+
+**ROOK:** ¿Anotando qué?
+
+**ECO:** Cada ruido. A la tercera ficha, contesta.
+
+### C12-index-end · Archivado
+
+*Los cajones se cierran de a uno, de arriba abajo. El último queda entreabierto.*
+
+**ROOK:** Hay una ficha. «Varro. Leyó. No informó.»
+
+**ECO:** Tiene fecha de hace veinte años.
+
+### C12-counter · El Contador
+
+*La puerta de servicio se abre desde adentro. Alguien de sombrero negro, con la máscara bajo el brazo y la cara vuelta hacia la pared.*
+
+**EL CONTADOR:** No me mires todavía. No estoy acostumbrado.
+
+**ROOK:** Tengo tiempo.
+
+**EL CONTADOR:** No es cierto. Pero gracias.
+
+**EL CONTADOR:** Este es el libro de verdad. Varro nunca pudo cuadrarlo, porque sobra.
+
+**ROOK:** ¿Sobra?
+
+**EL CONTADOR:** Sumé cuatro veces. Pensé que el error era mío.
+
+*En la última hoja hay una firma. La tinta está fresca.*
+
+**ROOK:** «Ezequiel Rivas».
+
+**EL CONTADOR:** Es la primera vez que firmo algo.
+
+### C12-eusebio-1 · La sopa
+
+*Un camaleón del color de los azulejos seca un plato que ya estaba seco.*
+
+**EUSEBIO:** Perdón. Pensé que no me veía.
+
+**ROOK:** Te estoy viendo.
+
+**EUSEBIO:** Qué raro. Llevo treinta años sirviendo esa mesa.
+
+**EUSEBIO:** El señor cree que la sopa aparece sola.
+
+### C12-lid · La tapa
+
+*Lo cuenta sin darle importancia, mientras guarda el plato.*
+
+**EUSEBIO:** Cuando la niña era chica, el señor bajaba de noche. No dormía. Se servía a oscuras, para no molestar.
+
+**EUSEBIO:** Y siempre se le caía la tapa.
+
+*Rook deja de caminar.*
+
+**ROOK:** ¿Qué tapa?
+
+**EUSEBIO:** La de la olla grande. Todas las noches. Arriba, la niña se dormía justo después.
+
+**ECO:** Es la seña.
+
+**ROOK:** Ya sé qué es.
+
+### C12-eusebio-2 · A la vista
+
+**EUSEBIO:** Si me busca, voy a estar en algún lado. Es mi especialidad.
+
+### C12-euse · Aquí estaba
+
+**EUSEBIO:** ¡Ah! Qué buen ojo. Hacía años que nadie me encontraba.
+
+### C12-eusebio-4 · Cuatro veces
+
+**EUSEBIO:** Cuatro veces me encontró. En esta casa es un récord.
+
+**ROOK:** ¿Alguien te dio las gracias alguna vez?
+
+**EUSEBIO:** La niña. Una vez, por una mandarina.
+
+**ROOK:** Gracias, Eusebio.
+
+*Por un momento no tiene el color de nada. Tiene el suyo.*
+
+### C12-eusebio-5 · Una silla
+
+**EUSEBIO:** Hoy me senté a comer. La silla era muy cómoda. Nunca lo había notado.
+
+### C12-china · La Vajilla
+
+**EUSEBIO:** ¡Los doscientos platos! ¡Con cuidado!
+
+**ROOK:** ¿Con cuidado de qué?
+
+**EUSEBIO:** Si se calientan, se ablandan. Si se enfrían de golpe, se parten. Treinta años cuidando que no pase.
+
+**ECO:** Tomé nota.
+
+### C12-china-end · Uno solo
+
+*Queda un solo plato entero, girando en el suelo. Eusebio lo detiene con el pie.*
+
+**EUSEBIO:** Este es el que uso yo.
+
+**ROOK:** Quédatelo.
+
+### C12-cloak · El guardarropa
+
+*Entre abrigos que nadie vino a buscar hay una mochila con un ala.*
+
+**ECO:** Es la mochila de Miri.
+
+**ROOK:** La colgaron como si fuera un paraguas.
+
+**ECO:** ¿Se la va a poner?
+
+**ROOK:** Prestada.
+
+### C12-board · El Directorio
+
+*Ocho sillas en ronda, una por gerente. No hay nadie sentado.*
+
+**MERIDIAN:** Reunión de directorio. Asistencia: ocho.
+
+**ROOK:** No hay nadie.
+
+**MERIDIAN:** Se conservan sus métodos. Las personas eran opcionales.
+
+**ECO:** Hay cinco cargas para ocho sillas. Se van a pelear.
+
+### C12-board-end · Sin quórum
+
+*Las sillas se apagan. Las voces siguen discutiendo a oscuras, cada vez más bajo.*
+
+**ROOK:** Siguen.
+
+**ECO:** Están votando quién habla primero.
+
+### C12-perpetua-1 · La llave
+
+*Una gansa con un manojo de llaves, plantada frente a la escalera.*
+
+**PERPETUA:** La señorita está encerrada por su bien.
+
+**ROOK:** ¿Ella lo pidió?
+
+**PERPETUA:** Nadie pide las cosas que son por su bien.
+
+### C12-perpetua-2 · No
+
+**PERPETUA:** No. Y límpiese los pies.
+
+### C12-perpetua-3 · Por su bien
+
+**PERPETUA:** La oí caminar por las paredes. Y después la oí volver.
+
+**PERPETUA:** Le cerré la puerta para que no saliera, y resulta que se queda porque quiere.
+
+**ROOK:** Pasa seguido con ella.
+
+**PERPETUA:** Tome. Es la llave. Dígale que se me enfrió la leche.
+
+### C12-envelope-1 · Un sobre
+
+**ECO:** Remitente: Lucanne. Destinatario: Aldric Vantorre. Sin abrir.
+
+**ROOK:** «Informe uno. Los niños del pueblo duermen de día.»
+
+### C12-envelope-2 · Otro sobre
+
+**ROOK:** «Informe dos. Nadie se queja. Eso es lo que me preocupa.»
+
+**ECO:** Tampoco lo abrieron.
+
+### C12-envelope-3 · El tercero
+
+**ROOK:** «Informe tres. Pido permiso para detener la producción.»
+
+**ECO:** Hay un sello de recibido. Lo sellaron por afuera.
+
+### C12-envelope-4 · El cuarto
+
+**ROOK:** «Informe cuatro. ¿Hay alguien ahí?»
+
+**ECO:** El quinto lo trajo ella en persona.
+
+### C12-relic · Reliquias
+
+**ROOK:** Una taza con la cara de Aldric de joven. Sonríe como quien todavía no leyó nada.
+
+**ROOK:** Un cuento infantil. «Los que subieron al cielo.» Alguien le arrancó la última página.
+
+**ROOK:** Una regla de cálculo de oro. Mide todo en ganancia. No tiene cero.
+
+### El cuarto cerrado
+
+### C12-mr-1 · Una lámpara
+
+*Otra parte de la casa, de noche. Miri está en su cuarto de niña, sin mochila, sin radio y con una sola lámpara. Las cañerías traen ruidos de abajo: golpes, vidrios, algo pesado que se cae.*
+
+**MIRI:** …Alguien no sabe cerrar una puerta.
+
+*Se acerca a la rejilla y escucha.*
+
+**MIRI:** Ese ruido lo conozco.
+
+### C12-mr-2 · El conducto
+
+**MIRI:** Por aquí bajaba la ropa sucia. Y yo, hasta los nueve.
+
+### C12-mr-3 · O alumbra, o abre
+
+**MIRI:** Una sola carga. O alumbra, o abre.
+
+**MIRI:** Muy bien. No me gusta, pero muy bien.
+
+### C12-mr-4 · A oscuras
+
+**MIRI:** Está oscuro. Está muy oscuro. Son diez pasos.
+
+*Abajo, algo se cae con estruendo.*
+
+**MIRI:** Nueve.
+
+### C12-mr-5 · El correo
+
+*Las cartas que la casa nunca contestó, en casilleros hasta el techo.*
+
+**MIRI:** Mis pruebas. Las tres copias. Las guardaron por orden alfabético.
+
+*Al lado hay una puerta que da a la calle. Está sin llave.*
+
+**MIRI:** Puedo irme.
+
+*Mira la escalera que baja. Mira la que sube.*
+
+**MIRI:** Tiene que oírlo de nuestra boca.
+
+### C12-mr-6 · Volver
+
+*Vuelve sola al cuarto y se encierra.*
+
+**MIRI:** Lo esperaba más pesado, este cerrojo.
+
+### Lo que sobra
+
+### C12-ans-1 · Cogsend
+
+**VECINA:** Aquí Cogsend. Manos. Nos sobran manos. Hace meses que no hago fila.
+
+### C12-ans-2 · El Parador
+
+**DUNIA:** El Parador. Cuarenta camas. Bruno dice que cuarenta y una, si él duerme en la cocina.
+
+### C12-ans-3 · Puerto Salvia
+
+**CELIA:** Puerto Salvia. Pescado. Y puertas que cierran, que no es poco.
+
+### C12-ans-4 · Nudo
+
+**RUFINA:** Nudo. Hongos. Aquí todo es de hongos.
+
+### C12-ans-5 · Candil
+
+**CÁNDIDA:** Candil. Treinta y una lámparas, y la hora de las cuatro. Esa la usamos poco.
+
+### C12-ans-6 · Susurro
+
+**TIMO:** Dice Vera que tenemos una campana. Que se siente en los pies. Que se la prestamos a quien no oiga.
+
+### C12-ans-7 · Promedio
+
+**REMEDIOS:** Promedio. Frascos con la etiqueta correcta. Las revisé yo.
+
+### C12-ans-8 · Mediodía
+
+**NELA:** Mediodía. Nos sobra una hora. Hay lugar en la lista.
+
+### C12-ans-9 · La Grada
+
+**MARGA:** La Grada. Techos. Un casco dado vuelta es un techo.
+
+### C12-plus-1 · Cogsend, otra voz
+
+**PREDICADOR OLMO:** Y faroles. Yo pongo los faroles.
+
+### C12-plus-2 · El Parador, otra voz
+
+**BRUNO:** Y sopa. Tibia. Bueno, casi.
+
+### C12-plus-3 · Puerto Salvia, otra voz
+
+**MATEO:** Y redes. Las viejas, pero las remendé.
+
+### C12-plus-4 · Nudo, otra voz
+
+**TILO:** ¡Y bellotas! ¡Yo sé dónde hay!
+
+### C12-plus-5 · Candil, otra voz
+
+**GASPAR:** Y alguien que se quede despierto. Eso me sobra.
+
+### C12-plus-6 · Susurro, otra voz
+
+**BASALTO:** Fuerza. Me sobra. Nunca me la habían pedido bien.
+
+### C12-plus-7 · Promedio, otra voz
+
+**NICO:** Y preguntas. Tengo cuarenta.
+
+### C12-plus-8 · Mediodía, otra voz
+
+**DRA. SALAS:** Un turno. Tengo un turno libre. Es la primera vez que lo digo.
+
+### C12-plus-9 · La Grada, otra voz
+
+**REMACHE:** Y remaches. Puestos con ganas.
+
+### C12-ans-all · Nueve de nueve
+
+**PIP:** Contestaron los nueve.
+
+**ROOK:** ¿Alcanza?
+
+**PIP:** No sé sumar hongos con camas. Pero no hubo nadie que dijera «nada».
+
+### Parte 12.2 · Alcanza
+
+### C12-open · La cuarta puerta
+
+*Con las cuatro alas abiertas, algo se mueve en lo alto de la escalera. Una puerta con tres vueltas de tiza. Las borra la corriente de aire.*
+
+**ECO:** Las cuatro alas están abiertas. La puerta de arriba también.
+
+**ROOK:** Ese es su despacho.
+
+### C12-maps · Cuatro mapas
+
+*En los cuatro mapas, el mismo plan de ataque. Solo cambia el nombre de la ciudad.*
+
+**ECO:** Es la misma hoja. Copiada cuatro veces.
+
+**ROOK:** Les vendió la misma guerra a todos.
 
 ### C12-02 · Varro sin máscara
 
 *Un salón con cuatro mapas, uno por ciudad. En todos, el mismo plan de ataque.*
 
-**VARRO:** Yo mismo te marqué el pecho con tiza. Qué mala costumbre, volver.
+**SENESCAL VARRO:** Yo mismo te marqué el pecho con tiza. Qué mala costumbre, volver.
 
 **ROOK:** La guerra no la gana nadie. Lo vi.
 
-**VARRO:** Yo también lo sé. Encontré los mismos archivos hace veinte años.
+**SENESCAL VARRO:** Yo también lo sé. Encontré los mismos archivos hace veinte años.
 
 *Rook se queda inmóvil.*
 
-**VARRO:** Lloré una semana. Después entendí que iba a pasar igual, y que era mejor estar del lado del que cuenta.
+**SENESCAL VARRO:** Lloré una semana. Después entendí que iba a pasar igual, y que era mejor estar del lado del que cuenta.
 
 **ROOK:** Lo sabías. Y vendiste barcos.
 
 > **SENESCAL VARRO** · *El que lleva la cuenta*
 
-*Al caer:*
+### C12-02-two · Embargo
 
-**VARRO:** Es matemática. No hay suficiente para todos.
+**SENESCAL VARRO:** Todo lo que traes es prestado. Permíteme.
+
+### C12-02-three · No da
+
+*Se busca otra tiza en el bolsillo. No queda ninguna.*
+
+**SENESCAL VARRO:** No importa. Lo hago de memoria.
+
+### C12-sum-1 · La suma
+
+**SENESCAL VARRO:** Ocho fábricas, menos ocho…
+
+### C12-sum-2 · La suma, dos
+
+**SENESCAL VARRO:** …por cuatro ciudades, más una guerra…
+
+### C12-sum-3 · La suma, tres
+
+**SENESCAL VARRO:** …y me llevo… ¿Cuánto me llevo?
+
+### C12-sum-4 · La suma, cuatro
+
+**SENESCAL VARRO:** Desde el principio. Ocho, menos ocho…
+
+### C12-02-end · Nunca le preguntaste a todos
+
+**SENESCAL VARRO:** Es matemática. No hay suficiente para todos.
 
 **ROOK:** Nunca le preguntaste a todos.
+
+*Varro abre la boca, la cierra y se sienta frente a la mesa. Toma un papel. Suma. Vuelve a sumar. No le da. Los de Brakk lo encuentran así.*
+
+### C12-drawer · El cajón
+
+*Un cajón con cartas atadas con cinta azul. Una tiene otra letra inicial.*
+
+**ROOK:** «A.» No es para Miri.
+
+**ECO:** Es la letra de Elia. ¿La abre?
+
+**ROOK:** No es mía.
 
 ### C12-03 · MERIDIAN
 
@@ -13496,23 +14042,123 @@ Voces de El Saldo
 
 > **MERIDIAN** · *La certeza*
 
-*Fase 2:*
+### C12-cannon-0 · Disparos: cero
+
+**MERIDIAN:** Posee el arma que hizo el Yermo. Disparos: cero. No consigo explicarlo.
+
+### C12-cannon-1 · Disparos: algunos
+
+**MERIDIAN:** Posee el arma que hizo el Yermo. La usó. Eso sí puedo explicarlo.
+
+### C12-03-two · Ausencias
 
 **MERIDIAN:** Mis cálculos no contienen errores.
 
 **SIBYL:** Los nuestros tampoco. Contenían ausencias.
 
-*Fase 3. MERIDIAN duda y ataca más rápido.*
+**ECO:** Va a tirar donde ya pasó una vez. Mire las siluetas.
+
+### C12-03-three · La duda
 
 **MERIDIAN:** Si ella tiene razón, cada decisión que tomé…
 
 **ROOK:** Sí.
 
-*Al caer:*
+### C12-03-eco · Buenos días
+
+**SIBYL:** Necesito una voz. La mía no sale de aquí.
+
+**ECO:** ¿Y yo voy a seguir siendo yo?
+
+**SIBYL:** Es lo único que no te di.
+
+**ECO:** Entonces, buenos días.
+
+*Eco hace lo que hacía en la escuela: pasa lista.*
+
+### C12-roll-1 · Presente
+
+**ECO:** Cogsend.
+
+**VECINA:** ¡Presente!
+
+### C12-roll-2 · Presente
+
+**ECO:** El Parador.
+
+**DUNIA:** Presente.
+
+### C12-roll-3 · Presente
+
+**ECO:** Puerto Salvia.
+
+**CELIA:** Presente.
+
+### C12-roll-4 · Presente
+
+**ECO:** Nudo.
+
+**RUFINA:** Aquí estamos.
+
+### C12-roll-5 · Presente
+
+**ECO:** Candil.
+
+**CÁNDIDA:** Presente. Todos.
+
+### C12-roll-6 · Presente
+
+**ECO:** Susurro.
+
+**TIMO:** Presente. Vera también.
+
+### C12-roll-7 · Presente
+
+**ECO:** Promedio.
+
+**REMEDIOS:** Presente.
+
+### C12-roll-8 · Presente
+
+**ECO:** Mediodía. Y la Grada.
+
+**NELA:** Presente.
+
+### C12-03-end · Más datos
+
+*La casa entera se apaga. A MERIDIAN le queda una luz.*
 
 **MERIDIAN:** Solicito… más datos.
 
 **SIBYL:** Ven. Tengo de sobra.
+
+### C12-dark · El pasillo
+
+*Para darle a cada pueblo su parte, Rook apagó la casa entera. No queda una luz. Miri le teme a la oscuridad y está al final de treinta habitaciones.*
+
+**ECO:** Puedo alumbrar.
+
+**ROOK:** No. Va a pensar que es otro. Tiene que oírme.
+
+**ECO:** ¿Qué hago?
+
+**ROOK:** Ruido.
+
+### C12-dark-1 · Dos golpes
+
+*Muy al fondo, dos golpes.*
+
+**ECO:** Contestaron.
+
+### C12-dark-2 · Más cerca
+
+*Dos golpes, más cerca.*
+
+**ROOK:** Voy haciendo ruido. Te lo dije.
+
+### C12-dark-3 · Del otro lado
+
+*Dos golpes, del otro lado de la puerta.*
 
 ### C12-04 · Miri
 
@@ -13530,42 +14176,83 @@ Voces de El Saldo
 
 **MIRI:** Mi padre está arriba. Tiene que oírlo de nuestra boca.
 
+### C12-04-key · La llave
+
+**ROOK:** Traía la llave.
+
+**MIRI:** ¿Y pateaste la puerta igual?
+
+**ROOK:** Me acordé después.
+
+### C12-04-pack · Prestada
+
+*Rook se saca la mochila y se la devuelve.*
+
+**ROOK:** Te la cuidé.
+
+**MIRI:** Está abollada.
+
+**ROOK:** Te la cuidé bastante.
+
 ### C12-05 · Aldric
 
 *El despacho. Desde los ventanales se ven las ocho chimeneas. El cielo ya no es el mismo. Aldric no se levanta.*
 
-**ALDRIC:** Cuando desapareciste por primera vez, me dijeron que te habían secuestrado.
+**ALDRIC VANTORRE:** Cuando desapareciste por primera vez, me dijeron que te habían secuestrado.
 
 **MIRI:** Esa vez me fui por mi cuenta, papá. Esta vez sí me llevaron a la fuerza. Te traje pruebas y cerraste la puerta.
 
-**ALDRIC:** Varro me aseguró que eran falsas.
+**ALDRIC VANTORRE:** Varro me aseguró que eran falsas.
 
 **MIRI:** Yo te aseguré que no.
 
+### C12-05-b · La llama
+
 *SIBYL proyecta el fin de los Hacedores sobre los muros. Aldric lo mira completo. Envejece mientras lo mira.*
 
-**ALDRIC:** Cuarenta años mantuve encendida la llama.
+**ALDRIC VANTORRE:** Cuarenta años mantuve encendida la llama.
 
 **ROOK:** La llama era el incendio.
 
+### C12-05-letter · A.
+
+*Rook deja sobre la mesa la carta de Elia. Aldric la lee de pie. No dice qué dice. La dobla por los mismos pliegues.*
+
+**ALDRIC VANTORRE:** Siempre escribió mejor que yo.
+
+### C12-05-reports · Cuatro sobres
+
+*Rook pone los cuatro sobres en fila. Cerrados.*
+
+**ROOK:** Esto te llegó.
+
+**ALDRIC VANTORRE:** Conozco el sello. No sabía que era una carta.
+
+### C12-05-lid · Una tapa en el suelo
+
+*Sobre la mesa hay un plato servido, y una tapa en el suelo. Rook la mira. Miri mira a Rook mirarla, y entiende.*
+
+**MIRI:** …¿Eras tú?
+
+**ALDRIC VANTORRE:** ¿Qué cosa?
+
+**MIRI:** Nada, papá.
+
+### C12-05-gun · La decisión
+
 *Aldric abre un cajón, saca un arma antigua y la deja sobre la mesa, del lado de Rook. Rook toma el arma y apunta hacia Aldric.*
 
-**ALDRIC:** Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor.
+**ALDRIC VANTORRE:** Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor.
 
 *Miri no habla. Mira a Rook.*
 
-> **LA DECISIÓN**
->
-> - ▸ Disparar.
-> - ▸ Bajar el arma.
-
----
+> **LA DECISIÓN** · *Disparar o bajar el arma, con los botones de siempre*
 
 ## Finales
 
 ### Final A · Óxido *(Rook dispara)*
 
-**FA-01 · El despacho**
+### C12-fa-1 · FA-01 · El despacho
 
 *Un disparo. El humo entra por la ventana. Miri se arrodilla y le cierra los ojos a su padre.*
 
@@ -13579,13 +14266,15 @@ Voces de El Saldo
 
 **MIRI:** Pero me enseñó a leer. Y no puedo mirarte sin oírlo.
 
+### C12-fa-1b · FA-01 · Una vez
+
 **[Vínculo alto]**
 
 **MIRI:** Te quise. Me parece que lo sabías. Quería que lo escucharas una vez.
 
 *Le deja la radio en la mano y se va.*
 
-**FA-02 · Un año después**
+### C12-fa-2 · FA-02 · Un año después
 
 *Las fábricas están frías. No hubo guerra; tampoco acuerdo. Las ciudades se vigilan en silencio. En la Linterna, el brote ya es un árbol pequeño.*
 
@@ -13597,6 +14286,26 @@ Voces de El Saldo
 
 *Rook enciende un farol y se lo entrega.*
 
+### C12-fa-mother · Cómo se llamaba
+
+*Inés está sentada junto a la cama de Barnaby. La libreta está abierta.*
+
+**BARNABY:** Leonor. Se llamaba Leonor. No estaba permitido anotarlo.
+
+**INÉS:** Con erre al final.
+
+**BARNABY:** Con erre al final.
+
+### C12-fa-olmo · Los faroles sueltos
+
+**PREDICADOR OLMO:** Encendemos los faroles igual. Cada quien el suyo. No sé bien para quién.
+
+### C12-fa-vecina · De reojo
+
+**VECINA:** Dicen que hay una raya de tiza nueva en el callejón. Yo no la vi. Tampoco miré.
+
+### C12-fa-3 · FA-02 · Noche trescientas sesenta y cinco
+
 *De noche, Rook prende la radio.*
 
 **ROOK:** Aquí Chatarra. Noche trescientas sesenta y cinco. Si me oyes…
@@ -13605,11 +14314,11 @@ Voces de El Saldo
 
 ### Final B · Amanecer *(Rook baja el arma)*
 
-**FB-01 · El despacho**
+### C12-fb-1 · FB-01 · El despacho
 
 *Rook deja el arma sobre la mesa.*
 
-**ALDRIC:** ¿Por qué?
+**ALDRIC VANTORRE:** ¿Por qué?
 
 **ROOK:** Porque así empezaron ellos.
 
@@ -13617,39 +14326,85 @@ Voces de El Saldo
 
 **ROOK:** Vas a leer cada hoja. En voz alta. En la plaza.
 
-**ALDRIC:** Me van a odiar.
+**ALDRIC VANTORRE:** Me van a odiar.
 
 **MIRI:** Sí, papá. Y vas a quedarte igual.
 
-**FB-02 · La plaza**
+### C12-fb-2 · FB-02 · La plaza
 
 *Cogsend llena. Aldric, sin pantalla ni escolta, con un fajo de papeles.*
 
-**ALDRIC:** Me llamo Aldric Vantorre. Voy a leerles lo que firmé.
+**ALDRIC VANTORRE:** Me llamo Aldric Vantorre. Voy a leerles lo que firmé.
 
 *Lee durante horas. Nadie aplaude. Nadie se va.*
 
+### C12-fb-read-1 · Hoja uno
+
+**ALDRIC VANTORRE:** «Se autoriza cerrar el agua de Cogsend.» Firmado.
+
+### C12-fb-read-2 · Hoja doce
+
+**ALDRIC VANTORRE:** «Nudo Viejo. Contado.» Firmado.
+
+### C12-fb-read-3 · Hoja cuarenta
+
+**ALDRIC VANTORRE:** «Turnos dobles hasta nuevo aviso.» Firmado. No hubo nuevo aviso.
+
+### C12-fb-vecina · La fila
+
+**VECINA:** Es la primera fila que hago por gusto. Quiero oírlas todas.
+
+### C12-fb-worker · De pie
+
+**OBRERO:** Me duelen los pies. No me pienso ir.
+
+### C12-fb-mother · Cómo se llamaba
+
+*Entre la gente, Barnaby se apoya en Inés. O al revés.*
+
+**BARNABY:** Leonor. Se llamaba Leonor. No estaba permitido anotarlo.
+
+**INÉS:** Lo anotó igual.
+
+**BARNABY:** Es lo único que hice bien ese día.
+
+### C12-fb-2b · A ellos igual
+
 *Olmo baja de su cajón y se saca el sombrero.*
 
-**OLMO:** ¿Y a quién le encendemos los faroles, entonces?
+**PREDICADOR OLMO:** ¿Y a quién le encendemos los faroles, entonces?
 
 **LÍA:** A ellos igual. Para que no estén a oscuras.
 
-**FB-03 · Un año después**
+### C12-fb-3 · FB-03 · Un año después
 
 *Las cuatro ciudades se reúnen en el Astillero. Los cañones se funden para fabricar herramientas y piezas que las ciudades necesitan. Brakk dirige a sus doscientos: arman molinos de viento.*
 
-**BRAKK:** Ya puedes dejar de deberme.
+**CAPATAZ BRAKK:** Ya puedes dejar de deberme.
+
+### C12-fb-3b · FB-03 · Con gusto
 
 *Aldric, más flaco, discute planos con Lucanne y SIBYL.*
 
 **SIBYL:** Señor Vantorre, el cálculo indica que podría funcionar.
 
-**ALDRIC:** Revíselo.
+**ALDRIC VANTORRE:** Revíselo.
 
 **SIBYL:** Con gusto. Es la primera vez que me lo piden por esperanza.
 
-**FB-04 · La Linterna**
+### C12-fb-varro · La lista de turnos
+
+**NELA:** Varro pidió ver la lista de turnos del hospital. Dice que es la única cuenta que nunca entendió.
+
+**ROOK:** ¿Se la mostraste?
+
+**NELA:** Lo anoté en un turno.
+
+### C12-fb-counter · Ezequiel
+
+**EL CONTADOR:** Buenos días. Ezequiel. Mucho gusto. Lo estoy practicando.
+
+### C12-fb-4 · FB-04 · La Linterna
 
 *Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas.*
 
@@ -13663,13 +14418,21 @@ Voces de El Saldo
 
 **ROOK:** Creo que era este.
 
+### C12-fb-4b · FB-04 · De espaldas
+
 **[Vínculo alto]** *Miri baja apenas la bufanda de Rook, de espaldas a la cámara, y le besa la mejilla.*
 
 **MIRI:** Horrible para consolar. Excelente en todo lo demás.
 
-*Afuera, el planeta entero enciende sus faroles. Fin.*
+### C12-fb-4c · FB-04 · El cielo
+
+*Se quedan mirando el cielo. Alcanza. Afuera, el planeta entero enciende sus faroles. Fin.*
+
+**MIRI:** Mira. Nos están haciendo señas.
 
 ### Escena final común
+
+### C12-end · El Archivo
 
 *El Archivo Hundido, a oscuras. Una luz se enciende. Después otra.*
 
@@ -13678,3 +14441,51 @@ Voces de El Saldo
 *Pausa.*
 
 **VOZ:** …¿Hola?
+
+### La víspera
+
+### C12-again · Otra vez la víspera
+
+*Después de los créditos. El reloj del Vestíbulo da la hora justa.*
+
+**ECO:** Es la víspera. Todavía no subimos.
+
+**ROOK:** ¿Cuánto falta?
+
+**ECO:** Lo que quiera.
+
+### C12-last-1 · Olmo, despierto
+
+**PREDICADOR OLMO:** No pude dormir. Ensayé un sermón y me salió una pregunta.
+
+### C12-last-2 · Dunia, despierta
+
+**DUNIA:** Dejé una cama tendida. No voy a decirte para quién.
+
+### C12-last-3 · Celia, despierta
+
+**CELIA:** Esta noche dejé la puerta abierta. Por gusto.
+
+### C12-last-4 · Rufina, despierta
+
+**RUFINA:** Hice guiso. De hongos. No preguntes.
+
+### C12-last-5 · Cándida, despierta
+
+**CÁNDIDA:** Son las cuatro. A esta hora se oye todo. A ti también.
+
+### C12-last-6 · Vera, despierta
+
+**VERA:** (Vuelve con ruido.)
+
+### C12-last-7 · Remedios, despierta
+
+**REMEDIOS:** No duermo bien. Es una buena señal: antes dormía siempre.
+
+### C12-last-8 · Nela, despierta
+
+**NELA:** Te anoté en la lista de mañana. Así que tienes que volver.
+
+### C12-last-9 · Marga, despierta
+
+**MARGA:** Si te caes, aquí hay techo.
