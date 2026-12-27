@@ -1,34 +1,34 @@
-"""Capas de armas para los cuadros ilustrados de Bronya."""
+"""La lanza y el martillo en las manos de Bronya: se pintan donde está la mano de cada ilustración, sin tocar el dibujo."""
 from dataclasses import replace
-import numpy as np
-from PIL import Image
-import people as p
+
+import people
 from pixel import Canvas
 
+# Mano de adelante en el cuadro de 72 × 64, y hacia dónde apunta el arma (0 abajo, 1.57 adelante, 3.14 arriba).
+HAND = {
+    "preparacion": (53, 45, 2.45), "golpe": (58, 43, 1.7), "barrido": (57, 45, 1.2), "golpe_fuerte": (57, 48, 1.1), "00": (54, 47, .8),
+    "giro": (50, 38, 1.57), "estocada": (60, 37, 1.57), "golpe_arriba": (66, 6, 2.6), "15": (64, 17, 2.2), "picada": (45, 42, .15), "10": (61, 49, 1.57),
+}
+# Qué ilustración va en cada momento del golpe. Son tantas como las de Rook.
+STAB, SWEEP = ["preparacion", "estocada", "estocada"], ["preparacion", "barrido", "golpe", "00"]
+UP, SPIN = ["preparacion", "golpe_arriba", "15"], ["preparacion", "giro", "barrido", "00"]
+MOVES = {
+    "spear": {"stab": STAB, "sweep": SWEEP, "up": UP, "spin": SPIN, "dash": ["10"], "dive": ["picada"], "wind": ["preparacion", "preparacion"]},
+    "maul": {"swing": ["preparacion", "preparacion", "golpe_fuerte", "golpe_fuerte", "00"], "back": ["preparacion", *SWEEP], "up": UP, "spin": SPIN, "dive": ["picada"]},
+}
+# La lanza se carga apuntando adelante; el martillo termina apoyado.
+ANGLE = {("spear", "stab", 0): 1.57, ("spear", "wind", 0): 1.57, ("spear", "wind", 1): 1.57, ("maul", "swing", 3): .8, ("maul", "swing", 4): .5}
 
-def weapon_layer(look, pose):
-    """Conserva los píxeles que añade el arma al mismo cuerpo y pose."""
-    armed = np.array(p.framed(look, pose, 1).convert("RGBA"))
-    bare = np.array(p.framed(look, replace(pose, tool=None), 1).convert("RGBA"))
-    changed = np.any(armed != bare, axis=2)
-    armed[~changed] = 0
-    return Image.fromarray(armed)
 
-
-def layers():
+def layers(width, height, pad):
+    """Arma, golpe, cuadro, ilustración que lleva debajo y el arma ya puesta en su lugar."""
     Canvas.style = "fine"
-    look = p.look_of("rook")
-    stab = [
-        p.Pose(lean=-.7, legs=((.4,.3),(-.6,.3)), arm=1.2, elbow=.9, tool=1.57, back_arm=.6, flare=.6),
-        p.Pose(bob=1, lean=1.3, legs=((1.1,.7),(-1,.2)), arm=1.55, elbow=0, tool=1.57, back_arm=-1, flare=3),
-        p.Pose(bob=1, lean=1.1, legs=((1,.6),(-.9,.2)), arm=1.5, elbow=.1, tool=1.55, back_arm=-.8, flare=2),
-    ]
-    slow = [p.SLASH3[0], p.SLASH3[0], p.SLASH3[1], p.SLASH3[2], p.SLASH3[3]]
-    sets = {
-        "spear": (replace(look, spear=True), {"stab": stab, "sweep": p.SLASH2, "up": p.UPSLASH, "spin": p.SPIN, "dash": p.THRUST, "dive": p.DIVE, "wind": [replace(stab[0], bob=b) for b in (0,.6)]}),
-        "maul": (replace(look, maul=True), {"swing": slow, "back": [p.SLASH2[0], *p.SLASH2], "up": p.UPSLASH, "spin": p.SPIN, "dive": p.DIVE}),
-    }
-    for weapon, (look, moves) in sets.items():
-        for action, poses in moves.items():
-            for i, pose in enumerate(poses):
-                yield weapon, action, i, weapon_layer(look, pose)
+    look = people.look_of("rook")
+    for weapon, moves in MOVES.items():
+        held = replace(look, **{weapon: True})
+        for action, names in moves.items():
+            for index, name in enumerate(names):
+                x, y, angle = HAND[name]
+                canvas = Canvas(width + pad * 2, height + pad * 2)
+                people.draw_tool(canvas, held, x + pad, y + pad, ANGLE.get((weapon, action, index), angle))
+                yield weapon, action, index, name, canvas.outline().image()

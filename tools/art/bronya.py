@@ -55,6 +55,7 @@ ANCHOR = {
     "nadar": (1.12, 45, HEAD, 62),
 }
 FULL_W, FULL_H, FLOOR = 72, 64, 62
+BALL = 21  # La de Rook mide 22 × 20.
 PAD = 32  # Lo que un efecto puede salirse del cuadro sin cortarse.
 
 
@@ -77,12 +78,20 @@ def twice(im):
     return out
 
 
+def ball(im):
+    """La bola mide lo mismo que la de Rook, para que quepa en los conductos: apoyada en el suelo y centrada en el cuerpo."""
+    im = im.crop(im.getbbox())
+    k = BALL / max(im.size)
+    im = twice(twice(twice(im))).resize((round(im.width * k), round(im.height * k)), Image.Resampling.NEAREST)
+    out = Image.new("RGBA", (FULL_W + PAD * 2, FULL_H + PAD * 2))
+    out.paste(im, (PAD + round((FULL_W - im.width) / 2), PAD + FLOOR + 1 - im.height))
+    return out
+
+
 def normalize(im, name):
     """Misma cabeza, mismo sitio y mismos pies para todas. Devuelve un cuadro con margen PAD."""
     if name.startswith("roll"):
-        padded = Image.new("RGBA", (FULL_W + PAD*2, FULL_H + PAD*2))
-        padded.paste(im, (PAD, PAD))
-        return padded
+        return ball(im)
     scale, head, target, floor = ANCHOR[name]
     if name == "04":  # Restos sueltos de la hoja, debajo de los pies.
         im.paste((0, 0, 0, 0), (0, 59, im.width, im.height))
@@ -131,30 +140,15 @@ def main():
             cache[name, rest] = (im.crop(box), (box[0] - PAD, box[1] - PAD))
     # Variantes de armas y cadenas con los mismos cuadros y puntos de apoyo.
     from bronya_arms import layers
-    base_actions = {
-        "stab": ("thrust",), "sweep": ("slash2", "slash2", "slash2", "slash2"),
-        "up": ("upslash",), "spin": ("spin",), "dash": ("dash",),
-        "dive": ("dive",), "wind": ("slash",),
-        "swing": ("slash3",), "back": ("slash2",),
-    }
-    for weapon, action, index, layer in layers():
+    for weapon, action, index, name, layer in layers(FULL_W, FULL_H, PAD):
         key = f"bronya/{weapon}/{action}/{index}"
-        choices = base_actions[action]
-        base = choices[index % len(choices)]
-        candidates = sorted(k for k in boxes if k.startswith(f"bronya/{base}/"))
-        base_key = candidates[index % len(candidates)]
-        base_name = boxes[base_key]
-        # Recupera el dibujo recortado y su posición en el cuadro con margen.
-        body, at = cache[base_name]
-        canvas = Image.new("RGBA", (FULL_W + PAD*2, FULL_H + PAD*2))
-        canvas.paste(body, (at[0]+PAD, at[1]+PAD))
-        canvas.alpha_composite(layer, (PAD, PAD))
-        box = canvas.getbbox()
-        cache[key] = (canvas.crop(box), (box[0]-PAD, box[1]-PAD))
+        im = normalize(source_image(name), name)
+        im.alpha_composite(layer)
+        box = im.getbbox()
+        cache[key] = (im.crop(box), (box[0] - PAD, box[1] - PAD))
         boxes[key] = key
 
     # Las cadenas comparten poses de cuerpo cuando no hay un arma en la mano.
-    import os
     atlas = json.loads((OUT / "atlas.json").read_text())
     for original in atlas:
         if not original.startswith("chained/"):

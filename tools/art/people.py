@@ -264,6 +264,37 @@ def draw_head(c, look, x, y, pose):
                 c.dot(gx + 1, gy + 1, "#C8743A")
 
 
+def draw_tool(c, look, hx, hy, t):
+    """Lo que se lleva en la mano: `t` es el ángulo, con 0 hacia abajo y 1.57 hacia adelante."""
+    bx, by = hx + sin(t) * 13, hy + cos(t) * 13
+    c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
+    if look.spear:
+        tx, ty = hx + sin(t) * 16, hy + cos(t) * 16
+        c.part([cap(hx - sin(t) * 9, hy - cos(t) * 9, tx, ty, 1.2)], "#C8963C", shade=1)
+        c.part([cap(hx + sin(t) * 7, hy + cos(t) * 7, hx + sin(t) * 9, hy + cos(t) * 9, 2.1)], "#8A5A34", shade=0)
+        nx, ny = cos(t) * 2.9, -sin(t) * 2.9
+        c.part([poly((tx + nx, ty + ny), (tx + sin(t) * 7.4, ty + cos(t) * 7.4), (tx - nx, ty - ny), (tx - sin(t) * 2.6, ty - cos(t) * 2.6))], "#F0702A", shade=1)
+        c.flat([cap(tx, ty, tx + sin(t) * 4, ty + cos(t) * 4, .8)], "#FFE8A0")
+    elif look.maul:
+        nx, ny, ax, ay = cos(t), -sin(t), sin(t), cos(t)
+        block = lambda a, b, h: poly(*[(bx + nx * u + ax * v, by + ny * u + ay * v) for u, v in ((a, -h), (b, -h), (b, h), (a, h))])
+        c.part([cap(hx - ax * 5, hy - ay * 5, bx, by, 1.5)], "#8A5A34", shade=1)
+        c.part([block(-9, 9, 4.4)], "#7A86A0", shade=2)
+        c.part([block(-9.6, -6.6, 5.2), block(6.6, 9.6, 5.2)], "#5A6480", shade=1)
+        c.part([block(-1.4, 1.4, 4.6)], "#FFD24A", shade=0)
+    elif look.hammer:
+        nx, ny = cos(t) * 6, -sin(t) * 6
+        c.part([cap(bx - nx, by - ny, bx + nx, by + ny, 4.6)], "#6A7090", shade=2)
+    elif look.axe:
+        nx, ny = cos(t), -sin(t)
+        c.part([poly((bx + nx * 1.4, by + ny * 1.4), (bx + nx * 8 + sin(t) * 3.4, by + ny * 8 + cos(t) * 3.4), (bx + nx * 8 - sin(t) * 5, by + ny * 8 - cos(t) * 5), (bx + nx * 1.4 - sin(t) * 4, by + ny * 1.4 - cos(t) * 4))], "#C8D0DC", shade=1)
+    elif look.cane:
+        c.part([cap(hx - sin(t) * 3, hy - cos(t) * 3, bx + sin(t) * 4, by + cos(t) * 4, 1.1, .7)], "#E0C878", shade=0)
+        c.part([ell(hx, hy, 2.6)], "#A85AC8", shade=1)
+    else:
+        c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
+
+
 def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
     ex, ey = sx + sin(angle) * 5.4, sy + cos(angle) * 5.4
     low = angle + elbow
@@ -278,34 +309,7 @@ def draw_arm(c, look, sx, sy, angle, elbow, front, pose):
         if pose.tool is not None:
             c.part([ell(hx + sin(t) * (long + 1.6), hy + cos(t) * (long + 1.6), 3)], "#6A7484", shade=1)
     elif front and pose.tool is not None:
-        t = pose.tool
-        bx, by = hx + sin(t) * 13, hy + cos(t) * 13
-        c.part([cap(hx - sin(t) * 2, hy - cos(t) * 2, bx, by, 1.3)], "#8C94A4", shade=1)
-        if look.spear:
-            tx, ty = hx + sin(t) * 16, hy + cos(t) * 16
-            c.part([cap(hx - sin(t) * 9, hy - cos(t) * 9, tx, ty, 1.2)], "#C8963C", shade=1)
-            c.part([cap(hx + sin(t) * 7, hy + cos(t) * 7, hx + sin(t) * 9, hy + cos(t) * 9, 2.1)], "#8A5A34", shade=0)
-            nx, ny = cos(t) * 2.9, -sin(t) * 2.9
-            c.part([poly((tx + nx, ty + ny), (tx + sin(t) * 7.4, ty + cos(t) * 7.4), (tx - nx, ty - ny), (tx - sin(t) * 2.6, ty - cos(t) * 2.6))], "#F0702A", shade=1)
-            c.flat([cap(tx, ty, tx + sin(t) * 4, ty + cos(t) * 4, .8)], "#FFE8A0")
-        elif look.maul:
-            nx, ny, ax, ay = cos(t), -sin(t), sin(t), cos(t)
-            block = lambda a, b, h: poly(*[(bx + nx * u + ax * v, by + ny * u + ay * v) for u, v in ((a, -h), (b, -h), (b, h), (a, h))])
-            c.part([cap(hx - ax * 5, hy - ay * 5, bx, by, 1.5)], "#8A5A34", shade=1)
-            c.part([block(-9, 9, 4.4)], "#7A86A0", shade=2)
-            c.part([block(-9.6, -6.6, 5.2), block(6.6, 9.6, 5.2)], "#5A6480", shade=1)
-            c.part([block(-1.4, 1.4, 4.6)], "#FFD24A", shade=0)
-        elif look.hammer:
-            nx, ny = cos(t) * 6, -sin(t) * 6
-            c.part([cap(bx - nx, by - ny, bx + nx, by + ny, 4.6)], "#6A7090", shade=2)
-        elif look.axe:
-            nx, ny = cos(t), -sin(t)
-            c.part([poly((bx + nx * 1.4, by + ny * 1.4), (bx + nx * 8 + sin(t) * 3.4, by + ny * 8 + cos(t) * 3.4), (bx + nx * 8 - sin(t) * 5, by + ny * 8 - cos(t) * 5), (bx + nx * 1.4 - sin(t) * 4, by + ny * 1.4 - cos(t) * 4))], "#C8D0DC", shade=1)
-        elif look.cane:
-            c.part([cap(hx - sin(t) * 3, hy - cos(t) * 3, bx + sin(t) * 4, by + cos(t) * 4, 1.1, .7)], "#E0C878", shade=0)
-            c.part([ell(hx, hy, 2.6)], "#A85AC8", shade=1)
-        else:
-            c.part([ell(bx, by, 3.2)], "#A8B0BC", shade=1, clip=~c.mask([ell(bx + sin(t) * 2.4, by + cos(t) * 2.4, 1.7)]))
+        draw_tool(c, look, hx, hy, pose.tool)
     sleeve = look.sleeve or look.coat
     c.part([cap(sx, sy, ex, ey, 2.9, 2.6)], sleeve, light=1 if front else 0)
     if front and look.gauntlet:

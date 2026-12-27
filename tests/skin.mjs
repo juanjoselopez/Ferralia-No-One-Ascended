@@ -44,6 +44,14 @@ const lost = await g.page.evaluate(() => {
 check(`cada pose tiene su par ${lost}`, !lost.length);
 const sheets = await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').player.texture.source.map(({ width, height, image }) => [width, height, image.width, image.height]));
 check(`cada lámina se recorta con su propia medida ${JSON.stringify(sheets)}`, sheets.every(([w, h, realW, realH]) => w === realW && h === realH));
+// La bola cabe donde cabe la de Rook.
+const fits = await g.page.evaluate(() => {
+  const { player } = window.ferralia.game.scene.getScene('game');
+  const tall = (skin, i) => player.scene.anims.get(`${skin}/roll`).frames[i].frame.cutHeight;
+  return [0, 1, 2, 3].map((i) => [tall('rook', i), tall('bronya', i)]);
+});
+check(`la bola no es más alta que la de Rook ${JSON.stringify(fits)}`, fits.every(([rook, bronya]) => bronya <= rook + 1));
+
 check(`sin errores ${g.errors}`, !g.errors.length);
 await g.browser.close();
 process.exitCode = failed ? 1 : 0;

@@ -44,7 +44,7 @@ const RETURN = { fadeMs: 380, ecoPx: 34 } as const;
 
 /** Boca del cañón al apuntar hacia arriba: cuánto adelante del cuerpo y a qué altura. */
 const ROOK_MUZZLE = [2, 40] as const;
-const BRONYA_MUZZLE = [14, 49] as const;
+const BRONYA_MUZZLE = [19, 58] as const;
 
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
@@ -735,8 +735,10 @@ export class Player extends Actor {
   get overhead(): [number, number] {
     let [reach, rise]: readonly [number, number] = state.data.bronya ? BRONYA_MUZZLE : ROOK_MUZZLE;
     const { room } = this.game;
-    while (reach > ROOK_MUZZLE[0] && (room.isSolid(this.x + this.facing * reach, this.y - rise) || room.isSolid(this.x + this.facing * reach, this.y - 20))) reach -= 4;
-    if (state.data.bronya && room.isSolid(this.x + this.facing * reach, this.y - rise)) rise = ROOK_MUZZLE[1];
+    const buried = (up: number): boolean => room.isSolid(this.x + this.facing * reach, this.y - up);
+    // Bajo un techo sale de más abajo; con una pared delante, de más cerca.
+    while (rise > ROOK_MUZZLE[1] && buried(rise) && !buried(ROOK_MUZZLE[1])) rise -= 3;
+    while (reach > ROOK_MUZZLE[0] && (buried(rise) || buried(20))) reach -= 4;
     return [this.x + this.facing * reach, this.y - rise];
   }
 
@@ -753,12 +755,18 @@ export class Player extends Actor {
 
   override loop(key: string): void {
     const dressed = this.dressed(key);
-    const previous = this.anims.currentAnim?.key;
+    const { anims } = this;
+    const previous = anims.currentAnim?.key;
     const stride = (name: string | undefined): boolean => name === 'bronya/run' || name === 'bronya/runshoot';
-    const phase = previous && previous !== dressed && stride(previous) && stride(dressed)
-      ? this.anims.getProgress() : undefined;
+    const same = previous !== dressed && stride(previous) && stride(dressed) && anims.isPlaying;
+    // De caminar a caminar disparando sigue la misma zancada: el mismo cuadro y lo que ya llevaba en pantalla.
+    const { currentFrame, accumulator, nextTick } = anims;
     super.loop(dressed);
-    if (phase !== undefined) this.anims.setProgress(phase);
+    const twin = same && currentFrame ? anims.currentAnim?.frames[currentFrame.index - 1] : undefined;
+    if (twin) {
+      anims.setCurrentFrame(twin);
+      Object.assign(anims, { accumulator, nextTick });
+    }
   }
 
   private still(frame: string): void {
