@@ -25,12 +25,12 @@ POSES = {
     "glide": ["planear"], "wall": ["climb"], "dive": ["picada"],
     "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "kneel"],
     "hold": ["kneel"], "rise": ["kneel", "08"], "sit": ["kneel"],
-    "roll": ["10", "giro", "10", "kneel"],
+    "roll": ["roll0", "roll1", "roll2", "roll3"],
 }
 
 
 def source_image(name):
-    folder = "frames" if name.isdigit() or name in {"quiet", "kneel", "climb", "up"} else "acciones"
+    folder = "frames" if name.isdigit() or name.startswith("roll") or name in {"quiet", "kneel", "climb", "up"} else "acciones"
     with ZipFile(SOURCE) as archive:
         return Image.open(BytesIO(archive.read(f"{folder}/{name}.png"))).convert("RGBA")
 
@@ -79,6 +79,10 @@ def twice(im):
 
 def normalize(im, name):
     """Misma cabeza, mismo sitio y mismos pies para todas. Devuelve un cuadro con margen PAD."""
+    if name.startswith("roll"):
+        padded = Image.new("RGBA", (FULL_W + PAD*2, FULL_H + PAD*2))
+        padded.paste(im, (PAD, PAD))
+        return padded
     scale, head, target, floor = ANCHOR[name]
     if name == "04":  # Restos sueltos de la hoja, debajo de los pies.
         im.paste((0, 0, 0, 0), (0, 59, im.width, im.height))
