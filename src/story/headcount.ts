@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
-import { state } from '../core/state';
+import { settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { fromShadow } from './passing';
 
@@ -19,6 +19,13 @@ export function stage(game: GameScene, column: number, facing: 1 | -1, row = FLO
   player.face(facing);
   player.pose('rook/idle');
   ui.letterbox(true);
+}
+
+/** Se acerca a quienes hablan. Con `floor`, el suelo queda sobre la franja de abajo. */
+export function closeUp(game: GameScene, column: number, floor: number, ms = 1800, zoom = 1.5): void {
+  const { main } = game.cameras;
+  main.stopFollow().pan(column * TILE, floor * TILE - 122 / zoom, ms, 'Sine.easeInOut');
+  if (!settings.calm) main.zoomTo(zoom, ms, 'Sine.easeInOut');
 }
 
 /** Alguien camina hasta una columna y se detiene. */

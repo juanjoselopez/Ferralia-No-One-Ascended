@@ -558,6 +558,7 @@ LOOKS |= {
     "masked": Look("#7A5E48", "#BFA684", "#2C2638", ears="long", muzzle=5, mask="#F6F0E2", coat_len=13, pants="#1A1626", boots="#1A1626"),
 }
 # Miri con la bata de Promedio: la misma, sin nada de lo suyo.
+LOOKS["stranger"] = Look("#2A3240", "#36404E", "#3A4A5C", pants="#20242E", boots="#1C2028", eye="#9AF0FF", ears="none", muzzle=2.4, hood=True, coat_len=14, trim="#6A8A9A")
 LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11)
 
 
@@ -680,7 +681,10 @@ def people_frames(bronya_only=False) -> dict:
                             Pose(bob=1, lean=.9, legs=((1.1, .8), (-.8, .3)), arm=1.7, elbow=0, tool=1.7, back_arm=1.5, flare=4), Pose(bob=4, lean=1.3, legs=((1.2, 1.1), (-1, .4)), arm=.8, elbow=0, tool=.75, back_arm=.8, flare=3)],
                  "hold": [Pose(crouch=3, lean=.1, arm=3, elbow=.1, back_arm=-3, bob=b, ears=.6) for b in (0, .6)],
                  "rise": [Pose(bob=-1, lean=.2, legs=((.9, 1.2), (-.3, .5)), arm=2.9, elbow=.1, back_arm=-.8, tool=3.1, flare=3), Pose(bob=-2, lean=.1, legs=((.5, .9), (-.7, .3)), arm=3.1, elbow=0, back_arm=-1, tool=3.3, flare=5)]},
-        "miri": {"sign": [Pose(arm=1.6, elbow=1.2, back_arm=1.5), Pose(arm=2.4, elbow=.4, back_arm=1.2, bob=.3), Pose(arm=1.1, elbow=1.7, back_arm=2.1), Pose(arm=1.9, elbow=.1, back_arm=1.6, bob=.3)], "idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
+        "miri": {"sit": patient_sets()["gowned"]["sit"], "sitsign": patient_sets()["gowned"]["sitsign"],
+                 "hug": [Pose(lean=.55, arm=1.75, elbow=.5, back_arm=1.45, blink=True, bob=b, ears=.5) for b in (0, .3, .6, .3)],
+                 "rest": [Pose(crouch=7, legs=((1.5, 1.5), (1.35, 1.4)), lean=.75, back_arm=.9, arm=1, elbow=.4, blink=True, bob=b, ears=.6) for b in (0, .4)],
+                 "sign": [Pose(arm=1.6, elbow=1.2, back_arm=1.5), Pose(arm=2.4, elbow=.4, back_arm=1.2, bob=.3), Pose(arm=1.1, elbow=1.7, back_arm=2.1), Pose(arm=1.9, elbow=.1, back_arm=1.6, bob=.3)], "idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "scared": SCARED, "hack": HACK, "lever": LEVER, "flyidle": FLY},
         "collector": {"idle": idle({"tool": 2.9}), "run": run(), "wind": [SLASH[0]], "lunge": [SLASH[1], SLASH[2]], "hurt": HURT},
         "rattigan": {"idle": idle(), "run": run(), "jump": JUMP, "fall": FALL, "wind": [SLASH[0]], "lunge": [DASH[0]], "throw": THROW, "hurt": HURT, "tired": [Pose(crouch=4, lean=.5, arm=.3, blink=b) for b in (False, True)], "wall": CLIMB},
         "brakk": {"idle": idle({"tool": 2.7}), "run": run(), "wind": [SLASH3[0]], "slam": [SLASH3[2], SLASH3[3]], "jump": JUMP, "charge": [Pose(bob=2, lean=1.7, legs=((a, .6), (-a, .4)), arm=1.2, elbow=.4, tool=1.9, flare=3) for a in (1.0, -.8)], "tired": [Pose(crouch=4, lean=.6, arm=.4, tool=.3, blink=b) for b in (False, True)]},
@@ -723,6 +727,7 @@ def people_frames(bronya_only=False) -> dict:
     sets |= hull_sets()
     for name, moves in ledger_sets().items():
         sets[name] = {"idle": idle(), **sets.get(name, {}), **moves}
+    sets["stranger"] = {"idle": idle(), "run": run()}
     sets["ines"]["sit"] = patients["gowned"]["sit"]
     sets["tallyman"]["sit"] = patients["gowned"]["sit"]
     sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}

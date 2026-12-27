@@ -95,6 +95,26 @@ def meridian() -> Portrait:
     return p
 
 
+def stranger() -> Portrait:
+    """Capucha empapada y nada más: la luz del farol le llega desde abajo y no alcanza a decir quién es."""
+    p = Portrait()
+    cloth, dark, blue = "#36485A", "#10141E", "#7ADCF4"
+    shoulders(p, cloth, 62, -4, 86, 6)
+    p.part(curve((14, 66), (10, 40), (18, 18), (36, 6), (54, 8), (68, 22), (72, 44), (66, 64), (44, 74), (24, 74)), cloth, depth=16, cast=.26)
+    for a in ([(16, 60), (15, 40), (24, 20)], [(26, 70), (20, 50), (28, 26)], [(64, 60), (68, 44), (62, 24)]):
+        p.fold(a, 1.4, .26)
+    hole = p.part(curve((32, 62), (28, 42), (36, 24), (50, 18), (62, 28), (66, 44), (60, 60), (46, 66)), dark, depth=3, cast=.1, lift=-.1)
+    p.light(curve((34, 60), (46, 54), (60, 58), (50, 66), (40, 66)), .5, .7, hole)
+    for x, y in ((43, 40), (57, 39)):
+        p.dot(x, y, blue, 3, 2)
+        p.dot(x + 1, y, "#F4FFFF")
+    for x, y in ((20, 76), (34, 80), (60, 74), (70, 70), (26, 68), (52, 82)):
+        p.dot(x, y, "#A8D8E8", 1, 3)
+    p.part(oval(44, 84, 9, 8), blue, depth=8, line=.6, cast=0)
+    p.fill(oval(44, 83, 4, 4), "#F4FFFF", .95)
+    return p
+
+
 if __name__ == "__main__":
     from PIL import Image
     sheet = Image.new("RGB", (4 * 252, 252), (44, 33, 70))

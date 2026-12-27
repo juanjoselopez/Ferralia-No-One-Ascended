@@ -129,6 +129,13 @@ def swingset(c):
         c.part([box(x - 8 + d, 52, x + 8 + d, 56)], RED, shade=0)
 
 
+def swingframe(c):
+    """El mismo marco, sin asientos: los pone la escena, y se mueven."""
+    for x, d in ((10, -7), (10, 7), (86, -7), (86, 7)):
+        c.part([cap(x, 6, x + d, 74, 2)], TEAL, shade=1)
+    c.part([cap(8, 6, 88, 6, 2.4)], TEAL, shade=1)
+
+
 def seesaw(c):
     c.part([poly((38, 14), (44, 14), (52, 26), (30, 26))], BLUE, shade=1)
     c.part([poly((2, 20), (80, 4), (81, 8), (3, 24))], YELLOW, shade=1)
@@ -731,7 +738,7 @@ def topmural(k):
 
 PROPS = {
     "hooks": (120, 36, hooks), "tinybench": (44, 20, tinybench), "filesign": (44, 30, filesign), "cradlewall": (212, 92, cradlewall), "blackboard": (96, 46, blackboard), "slide": (100, 64, slide),
-    "hopscotch": (90, 9, hopscotch), "swingset": (98, 76, swingset), "seesaw": (82, 27, seesaw), "suitrack": (74, 60, suitrack), "exitsign": (56, 24, exitsign), "trafficlight": (24, 98, trafficlight), "bench11": (56, 28, bench), "kelp": (32, 64, kelp),
+    "hopscotch": (90, 9, hopscotch), "swingset": (98, 76, swingset), "swingframe": (98, 76, swingframe), "seesaw": (82, 27, seesaw), "suitrack": (74, 60, suitrack), "exitsign": (56, 24, exitsign), "trafficlight": (24, 98, trafficlight), "bench11": (56, 28, bench), "kelp": (32, 64, kelp),
     "mannequin": (24, 55, mannequin), "salesign": (70, 25, salesign), "railing": (64, 28, railing), "bus": (174, 68, bus), "train": (244, 71, train), "metrosign": (100, 112, metrosign), "clockstopped": (36, 124, clockstopped),
     "desk11": (58, 34, desk), "watercooler": (26, 49, watercooler), "queueline": (110, 7, queueline), "postrope": (52, 32, postrope), "ticketbox": (32, 50, ticketbox), "stretcher": (70, 31, stretcher),
     "medcabinet": (40, 57, medcabinet), "truemural": (200, 104, truemural), "paintcan": (30, 25, paintcan), "stepladder": (30, 64, stepladder), "statue11": (46, 74, statue), "megaphone": (34, 36, megaphone),

@@ -235,7 +235,7 @@ export function installAurelia({ choice = 'dawn' } = {}) {
     const use = (column, by = 14) => {
       const dx = column * T - player.x;
       walk(Math.abs(dx) > by ? Math.sign(dx) : 0);
-      press('jump', player.grounded && scene.room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && beat % 8 < 6);
+      press('jump', player.grounded ? scene.room.isSolid(player.x + Math.sign(dx) * 16, player.y - 6) && beat % 8 < 6 : player.body.velocity.y < 0);
       input.touch('interact', Math.abs(dx) <= by && beat % 24 < 5);
       return true;
     };
@@ -255,7 +255,7 @@ export function installAurelia({ choice = 'dawn' } = {}) {
     if (id === 'os_hall' && state.has('C12-dark-end')) return use(148);
     if (id === 'fa_lantern' && !state.has('C12-rust-lamp')) return use(37);
     if (id === 'fa_radio') return use(45);
-    if (id === 'fb_lantern') return use(34);
+    if (id === 'fb_lantern') return use(34.6);
     if (id === 'sn_cloak' && !state.can('pack')) return use(46);
     if (/^f[ab]_/.test(id)) return walk(id === 'fb_plaza' && player.x > 56 * T ? 0 : 1), press('jump', player.grounded && scene.room.isSolid(player.x + 16, player.y - 6) && beat % 8 < 6), true;
     return tick?.(it);

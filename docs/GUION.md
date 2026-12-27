@@ -14172,9 +14172,107 @@ Voces de El Saldo
 
 **ROOK:** Se cortó la llamada.
 
-**[Vínculo alto]** *El abrazo dura un buen rato.*
+### C12-04-breath · Todavía no
 
-**MIRI:** Mi padre está arriba. Tiene que oírlo de nuestra boca.
+*El abrazo dura un buen rato.*
+
+**ROOK:** (Treinta habitaciones ensayando qué decir. No me acuerdo de nada.)
+
+**MIRI:** Hueles a mar. Y a humo. Y a… ¿eso es petróleo?
+
+**ROOK:** Di una vuelta larga.
+
+**MIRI:** No me sueltes todavía.
+
+**ROOK:** No pensaba.
+
+### C12-04-town · Lo primero
+
+**MIRI:** Barnaby.
+
+**ROOK:** Vive. Dibujó los planos de esta casa desde la cama.
+
+**MIRI:** Se puso delante de mí. No corre desde antes de que yo naciera, y esa noche corrió.
+
+**ROOK:** Inés tiene dos dedos rotos. Ya se ata las botas.
+
+*Miri suelta el aire que tenía guardado desde esa noche.*
+
+**MIRI:** Bien. Bien.
+
+### C12-04-night · La noche de la tiza
+
+*Se sientan en el suelo, contra la cama. Miri habla mirando la lámpara.*
+
+**MIRI:** Eran cinco. Entraron sin golpear. Les ofrecí té, para ganar tiempo.
+
+**MIRI:** Uno dijo que sí. Se lo tomó con la máscara puesta.
+
+**MIRI:** Me subieron a un carruaje con las cortinas cerradas. Conté las curvas. En la once supe que me traían a mi casa.
+
+**MIRI:** Al más joven le temblaban las manos. Le pregunté cómo se llamaba.
+
+**ROOK:** ¿Qué te dijo?
+
+**MIRI:** Que no se acordaba. Lloró hasta que llegamos.
+
+### C12-04-room · Alguien del otro lado
+
+**MIRI:** Perpetua me preparó mi cuarto. La misma cama. Me sobran los pies.
+
+**MIRI:** Todas las noches alguien se paraba del otro lado de la puerta. No golpeaba. Se quedaba un rato y se iba.
+
+**ROOK:** ¿Quién?
+
+**MIRI:** No pregunté. Me dio miedo que contestara.
+
+**MIRI:** Y después empezaron los ruidos. Vidrios. Algo pesado que se cae. Alguien que no sabe cerrar una puerta.
+
+**ROOK:** Las puertas de esta casa son malas.
+
+**MIRI:** Dormí, Rook. Por primera vez desde que me trajeron. Con la casa viniéndose abajo.
+
+### C12-04-mail · La puerta sin llave
+
+**MIRI:** Pude irme. Abajo hay una puerta que da a la calle, y estaba sin llave.
+
+**ROOK:** ¿Y por qué volviste?
+
+**MIRI:** Porque venías. Y yo sé lo que es llegar a un cuarto vacío.
+
+*Rook mira el suelo.*
+
+**ROOK:** Yo también.
+
+### C12-04-radio · Tu turno de no contestar
+
+**MIRI:** Fuiste a la Linterna.
+
+**ROOK:** La puerta estaba en el suelo. El brote, en su lugar.
+
+**ROOK:** Prendí la radio. Dije «noche uno».
+
+**MIRI:** No había nadie que te oyera.
+
+**ROOK:** Ya sé. Te tocaba a ti no contestar.
+
+*Miri se ríe. En la mitad deja de ser risa.*
+
+**MIRI:** Eres horrible para consolar.
+
+**ROOK:** Me lo dicen siempre.
+
+### C12-04-sign · La seña
+
+*Rook levanta las manos y hace la seña. Le sale al revés: primero «casa», después «ruido».*
+
+**MIRI:** Eso dice «casa ruidosa».
+
+**ROOK:** También.
+
+*Miri le acomoda los dedos, uno por uno. Tarda más de lo que hace falta.*
+
+**MIRI:** Así.
 
 ### C12-04-key · La llave
 
@@ -14193,6 +14291,14 @@ Voces de El Saldo
 **MIRI:** Está abollada.
 
 **ROOK:** Te la cuidé bastante.
+
+### C12-04-go · De nuestra boca
+
+**MIRI:** Mi padre está arriba. Tiene que oírlo de nuestra boca.
+
+**ROOK:** ¿Puedes?
+
+**MIRI:** No. Vamos.
 
 ### C12-05 · Aldric
 
@@ -14494,9 +14600,79 @@ Voces de El Saldo
 
 **EL CONTADOR:** Buenos días. Ezequiel. Mucho gusto. Lo estoy practicando.
 
-### C12-fb-4 · FB-04 · La Linterna
+### C12-fb-4a · FB-04 · Nueve platos
 
-*Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas.*
+*Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas, nueve platos en la mesa y nadie más en la casa.*
+
+**MIRI:** Se fueron todos a la plaza. Barnaby dijo que a él le dolía la espalda, y que a los demás también.
+
+**ROOK:** ¿A todos?
+
+**MIRI:** Pip me guiñó un ojo. Los dos, en realidad. No le sale.
+
+*Eco carraspea. Es algo que aprendió hace poco.*
+
+**ECO:** Voy a contar estrellas. Afuera. Son muchas.
+
+**ECO:** Voy a tardar.
+
+### C12-fb-4sky · FB-04 · Por aquí
+
+*Miri acomoda el telescopio. No apunta al cielo: apunta al horizonte.*
+
+**MIRI:** Ven. Cierra un ojo.
+
+**MIRI:** Esa es Puerto Salvia. Celia dejó la puerta abierta y se ve desde aquí.
+
+**MIRI:** La que titila es Candil. Todavía les cuesta apagarla.
+
+**MIRI:** Y ese ruido es Susurro.
+
+**ROOK:** Desafinan.
+
+**MIRI:** ¡Muchísimo!
+
+### C12-fb-4boots · FB-04 · Las botas
+
+*Se sientan en el borde, de cara al vidrio.*
+
+**MIRI:** Un año, Rook. Tres molinos, dos puentes y una escuela.
+
+**MIRI:** Y todas las noches te duermes con las botas puestas. Como si mañana hubiera que salir corriendo.
+
+**ROOK:** Costumbre.
+
+*Rook se mira las botas. Se desata una. Después, la otra. Las deja al lado, bien juntas.*
+
+**ROOK:** No voy a ningún lado.
+
+### C12-fb-4sign · FB-04 · Una seña nueva
+
+*Por un rato nadie dice nada. No hace falta.*
+
+**MIRI:** Yo te puse un nombre con las manos. «Ruido» y «casa». Nunca me dijiste qué te parecía.
+
+**ROOK:** Se me dan mal las palabras.
+
+**MIRI:** No me había dado cuenta.
+
+**ROOK:** Por eso practiqué otra cosa.
+
+*Rook levanta las manos. Una es una llama chica. La otra, una puerta que no se cierra.*
+
+**MIRI:** Esa no existe.
+
+**ROOK:** Ahora sí.
+
+**MIRI:** ¿Qué dice?
+
+**ROOK:** «La luz que alguien deja prendida para que vuelvas.»
+
+**ROOK:** Es tu nombre.
+
+*Miri abre la boca y no le sale nada. Es la primera vez que pasa.*
+
+### C12-fb-4 · FB-04 · La Linterna
 
 **MIRI:** Una vez me prometiste un lugar seguro.
 
@@ -14514,23 +14690,89 @@ Voces de El Saldo
 
 **MIRI:** Horrible para consolar. Excelente en todo lo demás.
 
+**ROOK:** Erraste.
+
+**MIRI:** ¿A qué?
+
+*Rook se baja la bufanda del todo. No lo había hecho nunca. Lo que sigue no se cuenta: arriba, el planeta entero enciende sus faroles.*
+
+### C12-fb-4d · FB-04 · Mañana
+
+**MIRI:** Tardaste.
+
+**ROOK:** Vengo de lejos.
+
+**MIRI:** ¿Y mañana?
+
+**ROOK:** Mañana, desayuno.
+
+**MIRI:** ¿Ese es el plan? ¿Después de todo esto?
+
+**ROOK:** Nunca tuve uno mejor.
+
 ### C12-fb-4c · FB-04 · El cielo
 
-*Se quedan mirando el cielo. Alcanza. Afuera, el planeta entero enciende sus faroles. Fin.*
+**[Vínculo bajo]** *Miri apoya la cabeza en el hombro de Rook, y Rook le hace lugar. Alcanza, por ahora. Afuera, el planeta entero enciende sus faroles. Fin.*
 
 **MIRI:** Mira. Nos están haciendo señas.
 
+**ROOK:** Mañana les contestamos.
+
 ### Escena final común
 
-### C12-end · El Archivo
+### C12-end · La lista de siempre
 
-*El Archivo Hundido, a oscuras. Una luz se enciende. Después otra.*
+*El Archivo Hundido, esa misma noche, después de los créditos. SIBYL se quedó a encender las luces. En la pared hay un mapa, y cada pueblo es un punto.*
+
+**SIBYL:** Noche de los Faroles. Paso lista.
+
+**SIBYL:** Cogsend. El Parador. Puerto Salvia.
+
+**SIBYL:** Nudo. Candil. Susurro.
+
+**SIBYL:** Promedio. Mediodía. La Grada.
+
+**SIBYL:** Nueve. No falta nadie.
+
+### C12-end-tenth · La décima
+
+*Se enciende una luz más. Está sola, lejos de las otras, donde el mapa ya no tiene nada dibujado.*
+
+**SIBYL:** Ahí termina el mapa.
+
+*La luz no se apaga.*
+
+**SIBYL:** Busqué once mil veces. No quedaba nadie más.
+
+*Dos golpes en la puerta.*
+
+### C12-end-door · El Archivo
 
 **VOZ:** Credencial no reconocida.
 
-*Pausa.*
+*La puerta se abre igual, despacio, a mano. Entra alguien con capucha, empapado hasta los pies. Trae un farol de luz azul. Ningún pueblo hace faroles azules.*
 
-**VOZ:** …¿Hola?
+**???:** …¿Hola?
+
+*SIBYL gira su luz hacia la entrada. Tarda en contestar, como quien no practica.*
+
+**SIBYL:** Pasa. Dejé una luz prendida.
+
+### C12-end-dawn · Desde la otra orilla
+
+**???:** Los faroles. Este año se ven desde nuestra orilla.
+
+### C12-end-rust · Alguien en la radio
+
+**???:** La radio. Hay una voz que le habla a nadie, todas las noches. No supimos cómo contestarle.
+
+### C12-end-last · Once mil una
+
+**???:** Creíamos que no quedaba nadie más.
+
+*En el mapa, más allá del borde, se enciende otra luz. Y otra. Y otra.*
+
+**SIBYL:** Yo también.
 
 ### La víspera
 

@@ -174,6 +174,7 @@ export const en: Record<TextKey, string> = {
   'ui.saved': 'Game saved',
   'ui.unsaved': 'This browser does not allow saving',
   'ui.talk': 'Talk',
+  'who.stranger': '???',
   'ui.pull': 'Take charge',
   'ui.put': 'Place charge',
   'ui.radio': 'on the radio',

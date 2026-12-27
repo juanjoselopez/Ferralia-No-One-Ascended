@@ -38,9 +38,13 @@ CAST = {
     hull: ("remache", "harrow", "marga", "nilo", "yara", "auditor", "ostrich", "gorilla", "toucan", "crab"),
     ledger: ("ofelia", "nemesio", "baltasar", "girl", "tinta", "masked", "agua", "simon", "grano", "rosalba", "aire", "julian"),
     sunken: ("sibyl", "cerberus", "argument", "sentinel", "siren", "operator", "child", "radio", "tomas"),
-    house: ("hipolito", "eusebio", "perpetua", "meridian"),
+    house: ("hipolito", "eusebio", "perpetua", "meridian", "stranger"),
     machines: ("drone", "garm", "eco", "voice", "rootmother"),
 }
+
+
+MOODS = {"miri": ("smile", "laugh", "cry", "shy", "tender", "calm"), "rook": ("moved", "glad", "calm")}
+"""Caras de los momentos que lo piden. En el acabado clásico no hay: se usa la de siempre."""
 
 
 def padded(image: Image.Image) -> Image.Image:
@@ -53,9 +57,10 @@ def padded(image: Image.Image) -> Image.Image:
 def portrait_frames() -> dict:
     names = [(module, name) for module, group in CAST.items() for name in group]
     if Canvas.style == "fine":
-        return {f"portrait/{name}": getattr(module, name)().image() for module, name in names}
+        moods = {f"portrait/{who}_{mood}": getattr(lead, f"{who}_{mood}")().image() for who, group in MOODS.items() for mood in group}
+        return {f"portrait/{name}": getattr(module, name)().image() for module, name in names} | moods
     old = classic_portraits()
-    return {f"portrait/{name}": padded(old[name]) for _, name in names}
+    return {f"portrait/{name}": padded(old[name]) for _, name in names} | {f"portrait/{who}_{mood}": padded(old[who]) for who, group in MOODS.items() for mood in group}
 
 
 def cast_sheet() -> Image.Image:

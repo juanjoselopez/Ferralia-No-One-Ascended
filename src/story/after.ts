@@ -5,7 +5,8 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { saveSettings, settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
-import { stage, walk } from './headcount';
+import { startCredits } from './credits';
+import { closeUp, stage, walk } from './headcount';
 import type { Story } from './index';
 import { release } from './stands';
 
@@ -175,39 +176,100 @@ function mill(game: GameScene, x: number, floor: number): void {
   game.tweens.add({ targets: blades, angle: 360, duration: 6400 + (x % 5) * 500, repeat: -1 });
 }
 
-/** Noche de los Faroles. */
+/** Un farol de papel que sube y se pierde. */
+function floatAway(game: GameScene, x: number, y: number, delay: number): void {
+  const lamp = game.add.image(x, y, ATLAS, 'prop/lantern/on').setDepth(DEPTH.prop - 1).setScale(0.6 + (delay % 5) * 0.08).setAlpha(0);
+  const shine = game.fx.glow(x, y, 0.5).setAlpha(0);
+  game.tweens.add({ targets: [lamp, shine], alpha: 0.95, duration: 900, delay });
+  game.tweens.add({ targets: [lamp, shine], y: y - 460, duration: 21000, delay });
+  game.tweens.add({ targets: [lamp, shine], x: x + ((delay / 100) % 2 < 1 ? 16 : -16), duration: 2600, delay, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+}
+
+/** Noche de los Faroles: el final de un viaje, y el principio de otra cosa. */
 const dawnLantern: Story = (game) => {
-  const { player, ui, things } = game;
+  const { player, ui, things, cameras: { main } } = game;
   tree(game);
+  put(game, 'setTable', 55, 19, 3);
   game.fx.motes(0xffe0a0, true, 9);
-  const miri = things.addPerson('miri', 34, 17, false);
-  const spot = things.add({ x: 34 * TILE, y: 17 * TILE, range: 34, label: 'ui.talk', run: async () => {
+  const miri = things.addPerson('miri', 34.6, 17, false);
+  const bronya = state.data.bronya === true;
+  /** De espaldas a la cámara. Con la otra apariencia no hay dibujo de espaldas: quedan de perfil. */
+  let back: Phaser.GameObjects.Image | undefined;
+  const turn = (k: 0 | 1 | 2 | undefined): void => {
+    back?.destroy();
+    back = undefined;
+    const hidden = k !== undefined && !bronya;
+    [miri, player].forEach((one) => one.setVisible(!hidden));
+    if (hidden) back = put(game, `pair12/${k}`, 37.2, 17, 9);
+  };
+  const seat = (): void => {
+    miri.setPosition(35.8 * TILE, 17 * TILE).setFlipX(false).play('miri/sit');
+    player.body.reset(38.4 * TILE, 17 * TILE);
+    player.face(-1);
+    player.pose('rook/sit');
+  };
+  const spot = things.add({ x: 34.6 * TILE, y: 17 * TILE, range: 34, label: 'ui.talk', run: async () => {
     things.remove(spot);
     player.frozen = true;
     game.locked = true;
     ui.letterbox(true);
-    await player.walkTo(37 * TILE);
+    await player.walkTo(37.6 * TILE);
     player.face(-1);
     miri.setFlipX(false);
-    await ui.talk('C12-fb-4');
+    await ui.talk('C12-fb-4a', (line) => {
+      // Eco se va a contar estrellas. Tarda.
+      if (line === 5 && game.eco) game.eco.leave();
+    });
     await game.wait(900);
-    if (close()) {
-      // De espaldas a la cámara: lo que pasa ahí es privado.
-      await walk(game, miri, 'miri', 36.1, 700);
-      await ui.closeCurtain('fade');
-      [miri, player].forEach((one) => one.setVisible(false));
-      put(game, 'backs12', 36.6, 17, 9);
-      ui.openCurtain('fade');
-      await game.wait(2600);
+    // El telescopio, apuntando bajo: cada lugar que nombra se enciende en el horizonte.
+    await walk(game, miri, 'miri', 33.4, 700);
+    miri.setFlipX(true);
+    await player.walkTo(35.2 * TILE);
+    player.face(-1);
+    const far = (column: number, row: number, blink = false): void => {
+      audio.sfx('lampOn');
+      const light = game.fx.glow(column * TILE, row * TILE, 0.45).setDepth(DEPTH.prop - 2);
+      game.tweens.add({ targets: light, alpha: { from: 0, to: 0.95 }, duration: blink ? 260 : 900, yoyo: blink, repeat: blink ? -1 : 0, repeatDelay: blink ? 500 : 0 });
+    };
+    await ui.talk('C12-fb-4sky', (line) => {
+      if (line === 2) far(20, 14.6);
+      if (line === 3) far(26.4, 14.2, true);
+      if (line === 4) far(42.6, 14.4);
+      if (line === 4) audio.sfx('chime0');
+    });
+    await game.wait(700);
+    closeUp(game, 37.2, 17, 1500);
+    seat();
+    turn(0);
+    await game.wait(1700);
+    await ui.talk('C12-fb-4boots');
+    await game.wait(1700);
+    turn(undefined);
+    await ui.talk('C12-fb-4sign', (line) => {
+      if (line === 5) player.pose('rook/hold');
+      if (line === 8) player.pose('rook/sit');
+    });
+    await game.wait(1900);
+    await ui.talk('C12-fb-4');
+    await game.wait(1100);
+    turn(1);
+    await game.wait(1500);
+    const near = close();
+    if (near) {
       await ui.talk('C12-fb-4b');
-    } else {
-      miri.setFlipX(true);
-      player.face(-1);
-      await game.wait(1500);
-      await ui.talk('C12-fb-4c');
+      await game.wait(800);
+      turn(2);
     }
-    game.cameras.main.stopFollow().pan(34 * TILE, 4 * TILE, 5200, 'Sine.easeInOut');
-    await game.wait(5600);
+    audio.music('bloom');
+    for (let i = 0; i < 22; i++) floatAway(game, (14 + ((i * 7.3) % 46)) * TILE, (15.5 + (i % 3)) * TILE, i * 420);
+    await game.wait(near ? 5200 : 2400);
+    main.zoomTo(1, 7600, 'Sine.easeInOut');
+    main.stopFollow().pan(37 * TILE, 5 * TILE, 7600, 'Sine.easeInOut');
+    await game.wait(near ? 4200 : 2600);
+    if (near) await ui.talk('C12-fb-4d');
+    await game.wait(700);
+    await ui.talk('C12-fb-4c');
+    await game.wait(4200);
     farewell(game);
   } });
 };
@@ -215,31 +277,104 @@ const dawnLantern: Story = (game) => {
 // -------------------------------------------------- lo que sigue siempre
 
 function farewell(game: GameScene): void {
-  game.ui.letterbox(false);
-  game.travel({ room: 'fz_archive', spawn: 'left', by: 'fade' });
+  void startCredits(game, state.has('C12-rust') ? 'rust' : 'dawn');
 }
 
-/** Una luz. Después, otra. */
+/** Los nueve pueblos en la pared del Archivo, y todo lo que hay más allá del borde. En columnas y filas. */
+const ATLAS_WALL = { towns: [[9, 19.4], [11.4, 17.2], [13.2, 20], [15.4, 16.4], [17, 18.8], [12.6, 15], [18.8, 16.8], [16, 21.2], [19.6, 20.6]], beyond: [[41.6, 16.6], [44, 19], [39.6, 20.4], [45.4, 15.4], [42.6, 21.6], [37.8, 15], [46, 21]] } as const;
+
+/** Después de los créditos: SIBYL pasa lista, y alguien que no figura contesta. */
 const greeting: Story = (game) => {
-  const { ui, player, cameras: { main } } = game;
+  const { ui, player, things, cameras: { main } } = game;
+  const ending = state.has('C12-rust') ? 'rust' : 'dawn';
   stage(game, 4, 1, 26);
   player.setVisible(false);
   main.stopFollow().centerOn(26 * TILE, 17 * TILE);
-  const lamp = (x: number, y: number, r: number): void => {
+  audio.music('none');
+  const lamp = (x: number, y: number, r: number, cool = false): void => {
     game.gloom?.lights.push({ x: x * TILE, y: y * TILE, r, on: true });
-    game.fx.glow(x * TILE, y * TILE, 0.7);
-    audio.sfx('lampOn');
+    game.fx.glow(x * TILE, y * TILE, 0.7, cool);
   };
-  void game.wait(2400).then(async () => {
-    lamp(26, 16, 90);
-    await game.wait(1900);
-    lamp(31, 19, 120);
+  const wall = game.add.graphics().setDepth(DEPTH.light + 1);
+  let shown = 0;
+  const mark = (x: number, y: number, tint: number): void => {
+    const dot = game.add.circle(x * TILE, y * TILE, 3, tint).setDepth(DEPTH.light + 2).setScale(0);
+    const halo = game.add.circle(x * TILE, y * TILE, 9, tint, 0.25).setDepth(DEPTH.light + 1).setScale(0);
+    game.tweens.add({ targets: [dot, halo], scale: 1, duration: 420, ease: 'Back.out' });
+    game.tweens.add({ targets: halo, alpha: 0.4, duration: 1300, yoyo: true, repeat: -1 });
+  };
+  /** Cada pueblo nuevo se une con el anterior: es el mapa que hizo Rook caminando. */
+  const town = (): void => {
+    if (shown >= ATLAS_WALL.towns.length) return;
+    const [x, y] = ATLAS_WALL.towns[shown] ?? [9, 19];
+    const before = ATLAS_WALL.towns[shown - 1];
+    if (before) wall.lineStyle(1, 0xffd890, 0.45).lineBetween(before[0] * TILE, before[1] * TILE, x * TILE, y * TILE);
+    mark(x, y, 0xffd890);
+    audio.sfx(shown % 2 ? 'chime1' : 'chime0');
+    shown++;
+  };
+  const beyond = (i: number): void => {
+    const [x, y] = ATLAS_WALL.beyond[i] ?? [41, 16];
+    mark(x, y, 0x7ae0f8);
+    audio.sfx('glint');
+  };
+  /** Entra con su farol, y deja el piso mojado. */
+  const enter = async (): Promise<void> => {
+    audio.sfx('door');
+    const guest = things.addPerson('stranger', 49, 26, true).setTint(0x6a7c94);
+    const light = put(game, 'bluelamp12', 48, 25.4, 9);
+    const shine = game.fx.glow(light.x, light.y - 10, 0.9, true);
+    const spill = { x: light.x, y: light.y, r: 76, on: true };
+    game.gloom?.lights.push(spill);
+    const follow = (): void => {
+      light.setPosition(guest.x - 14, 25.2 * TILE);
+      shine.setPosition(light.x, light.y - 10);
+      spill.x = light.x;
+    };
+    game.events.on('update', follow);
+    game.events.once('shutdown', () => game.events.off('update', follow));
+    for (let i = 0; i < 7; i++) game.time.delayedCall(300 + i * 330, () => put(game, 'wetstep12', 47.6 - i * 1.15, 26.1, 1).setAlpha(0.75));
+    await walk(game, guest, 'stranger', 40.6, 2800);
+    guest.setFlipX(true);
+  };
+  void ui.blackout(false, 1800).then(async () => {
+    audio.sfx('hum');
+    lamp(26, 16, 110);
+    // El borde de lo conocido: hasta aquí llega el dibujo.
+    wall.lineStyle(1, 0xffd890, 0.3).strokeRect(7.4 * TILE, 13.6 * TILE, 14 * TILE, 9 * TILE);
     await game.wait(1500);
-    await ui.talk('C12-end');
-    await game.wait(1600);
-    const ending = state.has('C12-rust') ? 'rust' : 'dawn';
-    audio.music(ending);
-    await ui.finale(['end.town.1', 'end.town.2', 'end.town.3', 'end.town.4', 'end.town.5', 'end.town.6', 'end.town.7', 'end.town.8', 'end.town.9'], `chapter.12.${ending}`);
+    await ui.talk('C12-end', (line) => {
+      if (line >= 2 && line <= 4) for (let i = 0; i < 3; i++) game.time.delayedCall(i * 520, town);
+    });
+    while (shown < ATLAS_WALL.towns.length) town();
+    await game.wait(2400);
+    beyond(0);
+    await game.wait(1500);
+    main.pan(28 * TILE, 17 * TILE, 1600, 'Sine.easeInOut');
+    await ui.talk('C12-end-tenth');
+    await game.wait(900);
+    // Dos golpes: la misma seña que durmió a Miri y que contestó en el pasillo.
+    audio.sfx('knock');
+    await game.wait(420);
+    audio.sfx('knock');
+    await game.wait(1700);
+    await ui.talk('C12-end-door', (line) => {
+      if (line === 2) void enter();
+    });
+    await game.wait(900);
+    await ui.talk(`C12-end-${ending}`);
+    await game.wait(1300);
+    await ui.talk('C12-end-last', (line) => {
+      if (line === 2) ATLAS_WALL.beyond.slice(1).forEach((_, i) => game.time.delayedCall(i * 330, () => beyond(i + 1)));
+    });
+    await game.wait(3200);
+    await ui.blackout(true, 1500);
+    finish(game, ending);
+  });
+};
+
+function finish(game: GameScene, ending: 'rust' | 'dawn'): void {
+  void game.ui.eveCard().then(() => {
     settings.seen = [...settings.seen.filter((one) => one !== ending), ending];
     saveSettings();
     // Vuelve a la víspera, con todo lo que se juntó. La decisión queda por tomarse otra vez.
@@ -250,6 +385,6 @@ const greeting: Story = (game) => {
     release(game);
     game.travel({ room: 've_hall', spawn: 'beacon', by: 'fade' });
   });
-};
+}
 
 export const afterStories: Record<string, Story> = { fa_lantern: rustLantern, fa_plaza: rustPlaza, fa_radio: rustRadio, fb_plaza: dawnPlaza, fb_yard: dawnYard, fb_lantern: dawnLantern, fz_archive: greeting };

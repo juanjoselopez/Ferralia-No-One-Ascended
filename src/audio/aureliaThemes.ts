@@ -46,6 +46,10 @@ export const aureliaThemes = (base: Readonly<Record<'festival' | 'sluice' | 'mil
     meridian: duo(0.13, seq(MERIDIAN), roots('E2,B2 E2,B2 C2,G2 C2,G2 A1,E2 A1,E2 B1,F#2 B1,F#2', 8, 4), 0.3, 0.13),
     doubt: { ...base.recess, stepS: 0.17 },
     rust: { stepS: 0.36, tracks: base.miri.tracks.slice(0, 1) },
-    dawn: { ...base.title, stepS: 0.3 },
+    hope: { ...base.miri, stepS: 0.3 },
+    dawn: { ...base.festival, stepS: 0.16 },
+    vow: { ...base.miri, stepS: 0.34 },
+    bloom: { ...base.miri, stepS: 0.27 },
+    journey: { ...base.festival, stepS: 0.18 },
   } satisfies Record<string, Theme>;
 };

@@ -363,10 +363,59 @@ rook: Voy haciendo ruido. Te lo dije. || I'm coming back loud. I told you.
 * Una habitación de niña, cerrada con llave. Rook abre la puerta de un golpe. Miri sostiene una palanca con ambas manos.
 rook: Eso es una palanca. || That's a crowbar.
 * Miri la suelta y se le echa encima.
-miri: Te dije que no vinieras. || I told you not to come.
-rook: Se cortó la llamada. || The call dropped.
-[Vínculo alto] El abrazo dura un buen rato.
-miri: Mi padre está arriba. Tiene que oírlo de nuestra boca. || My father is upstairs. He has to hear it from us.
+miri[cry]: Te dije que no vinieras. || I told you not to come.
+rook[moved]: Se cortó la llamada. || The call dropped.
+## C12-04-breath | Todavía no
+* El abrazo dura un buen rato.
+rook[calm]: (Treinta habitaciones ensayando qué decir. No me acuerdo de nada.) || (Thirty rooms rehearsing what to say. I can't remember any of it.)
+miri[calm]: Hueles a mar. Y a humo. Y a… ¿eso es petróleo? || You smell like the sea. And smoke. And… is that oil?
+rook[calm]: Di una vuelta larga. || I took the long way.
+miri[tender]: No me sueltes todavía. || Don't let go yet.
+rook[calm]: No pensaba. || I wasn't going to.
+## C12-04-town | Lo primero
+miri[tender]: Barnaby. || Barnaby.
+rook: Vive. Dibujó los planos de esta casa desde la cama. || He's alive. He drew the plans of this house from his bed.
+miri[cry]: Se puso delante de mí. No corre desde antes de que yo naciera, y esa noche corrió. || He got in front of me. He hasn't run since before I was born, and that night he ran.
+rook: Inés tiene dos dedos rotos. Ya se ata las botas. || Inés has two broken fingers. She ties her own boots now.
+* Miri suelta el aire que tenía guardado desde esa noche.
+miri[calm]: Bien. Bien. || Good. Good.
+## C12-04-night | La noche de la tiza
+* Se sientan en el suelo, contra la cama. Miri habla mirando la lámpara.
+miri: Eran cinco. Entraron sin golpear. Les ofrecí té, para ganar tiempo. || There were five of them. They came in without knocking. I offered them tea, to buy time.
+miri[smile]: Uno dijo que sí. Se lo tomó con la máscara puesta. || One said yes. He drank it with his mask on.
+miri: Me subieron a un carruaje con las cortinas cerradas. Conté las curvas. En la once supe que me traían a mi casa. || They put me in a carriage with the curtains drawn. I counted the turns. At the eleventh I knew they were bringing me home.
+miri: Al más joven le temblaban las manos. Le pregunté cómo se llamaba. || The youngest one's hands were shaking. I asked him his name.
+rook: ¿Qué te dijo? || What did he say?
+miri[tender]: Que no se acordaba. Lloró hasta que llegamos. || That he didn't remember. He cried until we got here.
+## C12-04-room | Alguien del otro lado
+miri: Perpetua me preparó mi cuarto. La misma cama. Me sobran los pies. || Perpetua got my old room ready. Same bed. My feet hang off the end.
+miri: Todas las noches alguien se paraba del otro lado de la puerta. No golpeaba. Se quedaba un rato y se iba. || Every night someone stood on the other side of the door. Never knocked. Just stayed a while and left.
+rook: ¿Quién? || Who?
+miri[tender]: No pregunté. Me dio miedo que contestara. || I didn't ask. I was afraid of getting an answer.
+miri: Y después empezaron los ruidos. Vidrios. Algo pesado que se cae. Alguien que no sabe cerrar una puerta. || And then the noises started. Glass. Something heavy falling. Someone who doesn't know how to close a door.
+rook: Las puertas de esta casa son malas. || The doors in this house are bad.
+miri[laugh]: Dormí, Rook. Por primera vez desde que me trajeron. Con la casa viniéndose abajo. || I slept, Rook. For the first time since they brought me here. With the house coming down around me.
+## C12-04-mail | La puerta sin llave
+miri: Pude irme. Abajo hay una puerta que da a la calle, y estaba sin llave. || I could have left. There's a door to the street downstairs, and it was unlocked.
+rook: ¿Y por qué volviste? || Then why did you come back?
+miri[tender]: Porque venías. Y yo sé lo que es llegar a un cuarto vacío. || Because you were coming. And I know what it's like to walk into an empty room.
+* Rook mira el suelo.
+rook[moved]: Yo también. || So do I.
+## C12-04-radio | Tu turno de no contestar
+miri: Fuiste a la Linterna. || You went to the Lantern.
+rook: La puerta estaba en el suelo. El brote, en su lugar. || The door was on the floor. The sprout was right where it belonged.
+rook: Prendí la radio. Dije «noche uno». || I turned on the radio. I said "night one."
+miri: No había nadie que te oyera. || There was no one there to hear you.
+rook[calm]: Ya sé. Te tocaba a ti no contestar. || I know. It was your turn not to answer.
+* Miri se ríe. En la mitad deja de ser risa.
+miri[cry]: Eres horrible para consolar. || You're terrible at comforting.
+rook: Me lo dicen siempre. || People keep telling me.
+## C12-04-sign | La seña
+* Rook levanta las manos y hace la seña. Le sale al revés: primero «casa», después «ruido».
+miri[smile]: Eso dice «casa ruidosa». || That says "noisy house."
+rook: También. || That too.
+* Miri le acomoda los dedos, uno por uno. Tarda más de lo que hace falta.
+miri[shy]: Así. || Like this.
 ## C12-04-key | La llave
 rook: Traía la llave. || I had the key.
 miri: ¿Y pateaste la puerta igual? || And you kicked the door in anyway?
@@ -376,6 +425,10 @@ rook: Me acordé después. || I remembered afterward.
 rook: Te la cuidé. || I took care of it for you.
 miri: Está abollada. || It's dented.
 rook: Te la cuidé bastante. || I mostly took care of it.
+## C12-04-go | De nuestra boca
+miri: Mi padre está arriba. Tiene que oírlo de nuestra boca. || My father is upstairs. He has to hear it from us.
+rook: ¿Puedes? || Can you?
+miri[tender]: No. Vamos. || No. Let's go.
 ## C12-05 | Aldric
 * El despacho. Desde los ventanales se ven las ocho chimeneas. El cielo ya no es el mismo. Aldric no se levanta.
 aldric: Cuando desapareciste por primera vez, me dijeron que te habían secuestrado. || When you disappeared the first time, they told me you had been kidnapped.
@@ -526,25 +579,93 @@ rook: ¿Se la mostraste? || Did you show him?
 nela: Lo anoté en un turno. || I put him down for a shift.
 ## C12-fb-counter | Ezequiel
 counter: Buenos días. Ezequiel. Mucho gusto. Lo estoy practicando. || Good morning. Ezequiel. Nice to meet you. I'm practicing.
+## C12-fb-4a | FB-04 · Nueve platos
+* Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas, nueve platos en la mesa y nadie más en la casa.
+miri: Se fueron todos a la plaza. Barnaby dijo que a él le dolía la espalda, y que a los demás también. || Everyone went down to the square. Barnaby said his back hurt, and that everyone else's did too.
+rook: ¿A todos? || Everyone's?
+miri[smile]: Pip me guiñó un ojo. Los dos, en realidad. No le sale. || Pip winked at me. With both eyes, actually. She can't do it.
+* Eco carraspea. Es algo que aprendió hace poco.
+eco: Voy a contar estrellas. Afuera. Son muchas. || I am going to count stars. Outside. There are many.
+eco: Voy a tardar. || I will be a while.
+## C12-fb-4sky | FB-04 · Por aquí
+* Miri acomoda el telescopio. No apunta al cielo: apunta al horizonte.
+miri[smile]: Ven. Cierra un ojo. || Come here. Close one eye.
+miri: Esa es Puerto Salvia. Celia dejó la puerta abierta y se ve desde aquí. || That's Port Salvia. Celia left her door open and you can see it from here.
+miri: La que titila es Candil. Todavía les cuesta apagarla. || The one flickering is Wick. They still have a hard time turning it off.
+miri: Y ese ruido es Susurro. || And that noise is Hush.
+rook: Desafinan. || They're off-key.
+miri[laugh]: ¡Muchísimo! || So off-key!
+## C12-fb-4boots | FB-04 · Las botas
+* Se sientan en el borde, de cara al vidrio.
+miri: Un año, Rook. Tres molinos, dos puentes y una escuela. || One year, Rook. Three mills, two bridges and a school.
+miri[tender]: Y todas las noches te duermes con las botas puestas. Como si mañana hubiera que salir corriendo. || And every night you fall asleep with your boots on. As if we'd have to run in the morning.
+rook: Costumbre. || Habit.
+* Rook se mira las botas. Se desata una. Después, la otra. Las deja al lado, bien juntas.
+rook[calm]: No voy a ningún lado. || I'm not going anywhere.
+## C12-fb-4sign | FB-04 · Una seña nueva
+* Por un rato nadie dice nada. No hace falta.
+miri[shy]: Yo te puse un nombre con las manos. «Ruido» y «casa». Nunca me dijiste qué te parecía. || I gave you a name with my hands. "Noise" and "home." You never told me what you thought of it.
+rook: Se me dan mal las palabras. || I'm bad with words.
+miri[smile]: No me había dado cuenta. || I hadn't noticed.
+rook: Por eso practiqué otra cosa. || That's why I practiced something else.
+* Rook levanta las manos. Una es una llama chica. La otra, una puerta que no se cierra.
+miri[tender]: Esa no existe. || That one doesn't exist.
+rook: Ahora sí. || It does now.
+miri[tender]: ¿Qué dice? || What does it say?
+rook[moved]: «La luz que alguien deja prendida para que vuelvas.» || "The light someone leaves on so you'll come back."
+rook[calm]: Es tu nombre. || It's your name.
+* Miri abre la boca y no le sale nada. Es la primera vez que pasa.
 ## C12-fb-4 | FB-04 · La Linterna
-* Noche de los Faroles. La cúpula está reparada. Hay cientos de estrellas.
-miri: Una vez me prometiste un lugar seguro. || Once you promised me a safe place.
+miri[cry]: Una vez me prometiste un lugar seguro. || Once you promised me a safe place.
 rook: Dije que nada más. || I said nothing more than that.
-miri: ¿Y? || And?
+miri[tender]: ¿Y? || And?
 * Rook mira el techo, la mesa, el árbol en su tarro demasiado chico.
-rook: Creo que era este. || I think it was this one.
+rook[calm]: Creo que era este. || I think it was this one.
 ## C12-fb-4b | FB-04 · De espaldas
 [Vínculo alto] Miri baja apenas la bufanda de Rook, de espaldas a la cámara, y le besa la mejilla.
-miri: Horrible para consolar. Excelente en todo lo demás. || Terrible at comforting. Excellent at everything else.
+miri[shy]: Horrible para consolar. Excelente en todo lo demás. || Terrible at comforting. Excellent at everything else.
+rook: Erraste. || You missed.
+miri[shy]: ¿A qué? || Missed what?
+* Rook se baja la bufanda del todo. No lo había hecho nunca. Lo que sigue no se cuenta: arriba, el planeta entero enciende sus faroles.
+## C12-fb-4d | FB-04 · Mañana
+miri[smile]: Tardaste. || Took you long enough.
+rook[glad]: Vengo de lejos. || I came a long way.
+miri[smile]: ¿Y mañana? || And tomorrow?
+rook[calm]: Mañana, desayuno. || Tomorrow, breakfast.
+miri[laugh]: ¿Ese es el plan? ¿Después de todo esto? || That's the plan? After all this?
+rook[glad]: Nunca tuve uno mejor. || I've never had a better one.
 ## C12-fb-4c | FB-04 · El cielo
-* Se quedan mirando el cielo. Alcanza. Afuera, el planeta entero enciende sus faroles. Fin.
-miri: Mira. Nos están haciendo señas. || Look. They're signaling us.
+[Vínculo bajo] Miri apoya la cabeza en el hombro de Rook, y Rook le hace lugar. Alcanza, por ahora. Afuera, el planeta entero enciende sus faroles. Fin.
+miri[smile]: Mira. Nos están haciendo señas. || Look. They're signaling us.
+rook[calm]: Mañana les contestamos. || We'll answer them tomorrow.
 # Escena final común
-## C12-end | El Archivo
-* El Archivo Hundido, a oscuras. Una luz se enciende. Después otra.
+## C12-end | La lista de siempre
+* El Archivo Hundido, esa misma noche, después de los créditos. SIBYL se quedó a encender las luces. En la pared hay un mapa, y cada pueblo es un punto.
+sibyl: Noche de los Faroles. Paso lista. || Lantern Night. I'm calling the roll.
+sibyl: Cogsend. El Parador. Puerto Salvia. || Cogsend. The Waystation. Port Salvia.
+sibyl: Nudo. Candil. Susurro. || Burl. Wick. Hush.
+sibyl: Promedio. Mediodía. La Grada. || Average. Noonday. The Stands.
+sibyl: Nueve. No falta nadie. || Nine. No one is missing.
+## C12-end-tenth | La décima
+* Se enciende una luz más. Está sola, lejos de las otras, donde el mapa ya no tiene nada dibujado.
+sibyl: Ahí termina el mapa. || That's where the map ends.
+* La luz no se apaga.
+sibyl: Busqué once mil veces. No quedaba nadie más. || I searched eleven thousand times. There was no one else left.
+* Dos golpes en la puerta.
+## C12-end-door | El Archivo
 voice: Credencial no reconocida. || Credential not recognized.
-* Pausa.
-voice: …¿Hola? || …Hello?
+* La puerta se abre igual, despacio, a mano. Entra alguien con capucha, empapado hasta los pies. Trae un farol de luz azul. Ningún pueblo hace faroles azules.
+stranger: …¿Hola? || …Hello?
+* SIBYL gira su luz hacia la entrada. Tarda en contestar, como quien no practica.
+sibyl: Pasa. Dejé una luz prendida. || Come in. I left a light on.
+## C12-end-dawn | Desde la otra orilla
+stranger: Los faroles. Este año se ven desde nuestra orilla. || The lanterns. This year you can see them from our shore.
+## C12-end-rust | Alguien en la radio
+stranger: La radio. Hay una voz que le habla a nadie, todas las noches. No supimos cómo contestarle. || The radio. Someone talks to nobody, every night. We didn't know how to answer.
+## C12-end-last | Once mil una
+stranger: Creíamos que no quedaba nadie más. || We thought there was no one else left.
+* En el mapa, más allá del borde, se enciende otra luz. Y otra. Y otra.
+sibyl: Yo también. || So did I.
 # La víspera
 ## C12-again | Otra vez la víspera
 * Después de los créditos. El reloj del Vestíbulo da la hora justa.

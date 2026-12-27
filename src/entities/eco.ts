@@ -74,6 +74,13 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.hail(dt);
   }
 
+  /** Se va por su cuenta, hacia arriba. */
+  leave(): void {
+    this.led = true;
+    this.emotes.tick(16, null, this.x, this.y);
+    this.scene.tweens.add({ targets: this, x: this.x + 230, y: this.y - 260, duration: 3600, ease: 'Sine.easeIn', onComplete: () => this.setVisible(false) });
+  }
+
   /** Lo que la Chispa puede mover chisporrotea al pasar cerca: así se distingue de lo que solo es decorado. */
   private hail(dt: number): void {
     const { player, fx } = this.game;

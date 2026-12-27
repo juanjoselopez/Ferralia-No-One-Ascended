@@ -198,6 +198,15 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · El final bueno, con notas del autor
+
+- **El reencuentro es más largo.** Miri cuenta la noche del secuestro, quién se paraba del otro lado de su puerta y por qué volvió pudiendo irse.
+- **Caras nuevas** para Miri y Rook: `quien[cara]:` en el guion elige cuál (`portrait/miri_cry`, `portrait/rook_moved`…).
+- **La Linterna,** de nuevo: la escena de Miri y Rook es el principio de algo más que una amistad.
+- **Créditos con imágenes:** nueve cuadros vivos, en las salas `fe_1` a `fe_9` (`src/story/credits.ts`).
+- **La escena del Archivo** va después de los créditos y da pistas: la lista, el décimo punto, la seña en la puerta y el farol azul.
+- **Cinco temas,** todos en mayor: `hope`, `dawn`, `vow`, `bloom` y `journey`.
+
 ### 2026-12-27 · La decisión del Despacho
 
 - **Las opciones no se veían:** el aviso se escondía durante las escenas. Ahora la pregunta está en pantalla, con la tecla para sí y la tecla para no (`src/ui/verdict.ts`).

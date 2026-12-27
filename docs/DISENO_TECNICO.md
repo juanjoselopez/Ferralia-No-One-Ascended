@@ -264,6 +264,11 @@ Comparten botón con el Garfio: la cadena sale solo si hay algo que agarrar.
 - El menú de pausa puede reiniciar la sala: `GameScene.again()`. No aparece durante una escena.
 - Quien habla por radio lleva «por radio» junto al nombre, el retrato teñido y ondas. Lo decide `byRadio` en `dialogueBox.ts`.
 
+### Créditos
+
+- `startCredits` pone el título, recorre las salas `fe_*` y termina en el Archivo. `TOWN_S` es lo que dura cada pueblo en la partitura `journey`: si cambia una, cambia la otra sola.
+- El telón negro (`ui.blackout`) aguanta de una sala a la otra, porque la interfaz no se reinicia.
+
 ### Movimientos del capítulo 11
 
 | Movimiento | Cómo | Para qué |

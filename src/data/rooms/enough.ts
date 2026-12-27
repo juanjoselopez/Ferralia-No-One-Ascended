@@ -1,6 +1,13 @@
 /** Alcanza, capítulo 12.2: el tramo de Miri, el Ala del Senescal, el Núcleo, el pasillo a oscuras y el Despacho. Y después, los finales. */
 import type { PropDef, RoomDef, TileRect } from '../../core/types';
+import { GLASS_ROOMS } from './glass';
+import { AVERAGE_ROOMS } from './marsh';
+import { HUSH_ROOMS } from './quarry';
+import { SALVIA_ROOMS } from './salvia';
 import { STAND_ROOMS } from './strand';
+import { KNOT_ROOMS } from './stumps';
+import { TAR_ROOMS } from './tar';
+import { NOON_ROOMS } from './tendido';
 import { ARCHIVE_ROOMS } from './silo';
 import { UNDERCITY_ROOMS } from './undercity';
 import { TOWN_ROOMS } from './town';
@@ -152,8 +159,25 @@ export const AFTER_ROOMS: RoomDef[] = [
   later(like(UNDERCITY_ROOMS, 'lantern'), 'fa_lantern', { music: 'rust', exits: [{ rect: [71, 15, 1, 4], to: 'fa_plaza', spawn: 'left', requires: 'C12-rust-lamp' }], spawns: { left: [30, 17], back: [66, 19] } }),
   later(like(TOWN_ROOMS, 'plaza'), 'fa_plaza', { music: 'rust', ambient: 0x8088a8, exits: [{ rect: [99, 0, 1, 17], to: 'fa_radio', spawn: 'back' }], spawns: { left: [3, 19] }, carve: [] }),
   later(like(UNDERCITY_ROOMS, 'lantern'), 'fa_radio', { music: 'none', ambient: 0x6870a0, spawns: { back: [66, 19] } }),
-  later(like(TOWN_ROOMS, 'plaza'), 'fb_plaza', { backdrop: 'townnoon', music: 'none', spawns: { left: [3, 19] }, carve: [] }),
+  later(like(TOWN_ROOMS, 'plaza'), 'fb_plaza', { backdrop: 'townnoon', music: 'hope', spawns: { left: [3, 19] }, carve: [] }),
   later(like(STAND_ROOMS, 'gr_stand'), 'fb_yard', { backdrop: 'dawnyard', music: 'dawn', spawns: { left: [3, 21] } }),
-  later(like(UNDERCITY_ROOMS, 'lantern'), 'fb_lantern', { music: 'dawn', spawns: { back: [66, 19] } }),
+  later(like(UNDERCITY_ROOMS, 'lantern'), 'fb_lantern', { music: 'vow', spawns: { back: [66, 19] } }),
   later(like(ARCHIVE_ROOMS, 'ar_sibyl'), 'fz_archive', { music: 'none', cutscene: true, spawns: { left: [4, 26] } }),
+];
+
+/** Los créditos: un cuadro en cada pueblo, con su gente. Lo que pasa en cada uno está en story/credits.ts. */
+const scene = (rooms: readonly RoomDef[], id: string, n: number, changes: Partial<RoomDef> = {}): RoomDef => later(like(rooms, id), `fe_${n}`, { music: 'journey', cutscene: true, ...changes });
+/** Los mismos objetos de la sala, menos los que estorban en el cuadro. */
+const without = (rooms: readonly RoomDef[], id: string, ...frames: string[]): PropDef[] => (like(rooms, id).props ?? []).filter(({ frame }) => !frames.includes(frame));
+
+export const CREDIT_ROOMS: RoomDef[] = [
+  scene(TOWN_ROOMS, 'plaza', 1, { backdrop: 'townnoon', carve: [], props: without(TOWN_ROOMS, 'plaza', 'prop/fountain') }),
+  scene(GLASS_ROOMS, 'g_inn', 2),
+  scene(SALVIA_ROOMS, 's_square', 3),
+  scene(KNOT_ROOMS, 'n_square', 4),
+  scene(TAR_ROOMS, 'e_homes', 5),
+  scene(HUSH_ROOMS, 'y_bell', 6, { props: without(HUSH_ROOMS, 'y_bell', 'prop/bell') }),
+  scene(AVERAGE_ROOMS, 'pr_ward', 7),
+  scene(NOON_ROOMS, 'mi_square', 8),
+  scene(STAND_ROOMS, 'gr_stand', 9, { backdrop: 'dawnyard', props: without(STAND_ROOMS, 'gr_stand', 'prop/fishstall', 'prop/longtable/0') }),
 ];

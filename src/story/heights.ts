@@ -18,7 +18,7 @@ import { Verdict } from '../ui/verdict';
 import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
 import { reveal } from './endings';
-import { stage, walk } from './headcount';
+import { closeUp, stage, walk } from './headcount';
 import type { Story } from './index';
 import { release } from './stands';
 import { talkOnce } from './undercity';
@@ -350,12 +350,46 @@ const found: Story = (game) => {
   void game.wait(900).then(async () => {
     await player.walkTo(8 * TILE);
     await ui.talk('C12-04', (line) => {
-      if (line === 2) void walk(game, miri, 'miri', 9.3, 420).then(() => audio.sfx('grip'));
-      if (line === 2) audio.music('miri');
+      if (line !== 2) return;
+      audio.music('miri');
+      closeUp(game, 10.6, FLOOR);
+      void walk(game, miri, 'miri', 9, 420).then(() => {
+        audio.sfx('grip');
+        miri.play('miri/hug');
+      });
     });
-    await game.wait(state.data.bond >= 60 ? 2600 : 900);
+    await game.wait(state.data.bond >= 60 ? 2600 : 1200);
+    await ui.talk('C12-04-breath');
+    await game.wait(1100);
+    miri.play('miri/idle');
+    await walk(game, miri, 'miri', 10.4, 500);
+    miri.setFlipX(true);
+    await ui.talk('C12-04-town');
+    await game.wait(600);
+    // Al suelo, contra la cama.
+    player.pose('rook/sit');
+    miri.play('miri/sit');
+    await game.wait(900);
+    await ui.talk('C12-04-night');
+    await game.wait(500);
+    await ui.talk('C12-04-room');
+    await game.wait(500);
+    await ui.talk('C12-04-mail');
+    await game.wait(900);
+    await ui.talk('C12-04-radio');
+    await game.wait(900);
+    player.pose('rook/idle');
+    miri.play('miri/idle');
+    await walk(game, miri, 'miri', 9.6, 350);
+    miri.setFlipX(true);
+    await game.wait(300);
+    miri.play('miri/sign');
+    await ui.talk('C12-04-sign');
+    miri.play('miri/idle');
     if (state.has('C12-perpetua-3')) await ui.talk('C12-04-key');
     if (state.knows('pack')) await ui.talk('C12-04-pack');
+    await game.wait(400);
+    await ui.talk('C12-04-go');
     for (const flag of ['C12-04', 'C12-home']) state.set(flag);
     state.addBond(4);
     state.healFully();
@@ -547,6 +581,9 @@ async function ending(game: GameScene, choice: 'rust' | 'dawn', miri: Phaser.Gam
   audio.sfx('clank');
   put(game, 'oldgun', 24.4, 16.6, 8);
   await game.wait(1300);
+  // Desde aquí la música ya no vuelve al menor.
+  audio.music('hope');
+  await game.wait(900);
   await ui.talk('C12-fb-1', (line) => {
     if (line === 3) miri.setFlipX(false);
   });

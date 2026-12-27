@@ -175,6 +175,7 @@ export const es = {
   'ui.saved': 'Partida guardada',
   'ui.unsaved': 'Este navegador no permite guardar',
   'ui.talk': 'Hablar',
+  'who.stranger': '???',
   'ui.pull': 'Sacar carga',
   'ui.put': 'Poner carga',
   'ui.radio': 'por radio',

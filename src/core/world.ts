@@ -113,6 +113,8 @@ export const ambientOf = ({ id, ambient }: RoomDef): number | undefined =>
 /** Música de la sala. En la Grada, después de la botadura, la misma melodía queda sin banda. */
 export const tuneOf = ({ id, music }: RoomDef): MusicId => {
   if (music === 'stand' && state.has(STAY_FLAG)) return 'standafter';
+  // Los créditos de Óxido no tienen el viaje: siguen con una sola voz.
+  if (music === 'journey' && state.has('C12-rust')) return 'rust';
   // En la Linterna falta quien tarareaba.
   if (id === 'lantern' && state.has('C11-08') && !state.has('C12-home')) return 'none';
   // Con Eco despierto, a la caja de música de la escuela le aparecen las notas que faltaban.

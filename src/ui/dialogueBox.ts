@@ -19,8 +19,8 @@ const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
 export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
 /** Retrato de quien habla, con la apariencia elegida para Rook. */
-export function faceOf(who: Line['who']): string {
-  return who === 'rook' && state.data.bronya ? 'portrait/bronya' : `portrait/${PORTRAIT[who] ?? who}`;
+export function faceOf(who: Line['who'], mood?: Line['mood']): string {
+  return who === 'rook' && state.data.bronya ? 'portrait/bronya' : `portrait/${PORTRAIT[who] ?? who}${mood ? `_${mood}` : ''}`;
 }
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
@@ -104,7 +104,7 @@ export class DialogueBox {
 
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
-    this.portrait.setFrame(faceOf(line.who));
+    this.portrait.setFrame(faceOf(line.who, line.mood));
     const far = this.remote && !HERE.has(line.who);
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : far ? RADIO_TINT : 0xffffff);
     this.waves.setVisible(far);

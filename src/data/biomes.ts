@@ -25,7 +25,7 @@ import { GEODE_ROOMS } from './rooms/geode';
 import { POST_ROOMS } from './rooms/posts';
 import { STORE_ROOMS } from './rooms/store';
 import { GARDEN_ROOMS, HALL_ROOMS, KITCHEN_ROOMS, LIBRARY_ROOMS, RIDE_ROOMS, SALON_ROOMS } from './rooms/aurelia';
-import { AFTER_ROOMS, CORE_ROOMS, NURSERY_ROOMS, SENATE_ROOMS, UNLIT_ROOMS } from './rooms/enough';
+import { AFTER_ROOMS, CORE_ROOMS, CREDIT_ROOMS, NURSERY_ROOMS, SENATE_ROOMS, UNLIT_ROOMS } from './rooms/enough';
 import { GLASS_ROOMS } from './rooms/glass';
 import { HOTHOUSE_ROOMS } from './rooms/hothouse';
 import { KILN_ROOMS, MANOR_ROOMS } from './rooms/kilns';
@@ -137,7 +137,7 @@ export const BIOMES: readonly BiomeDef[] = [
   { id: 'library', name: 'biome.library', color: 0x7a5a3a, rooms: LIBRARY_ROOMS, sheet: 'aurelia' },
   { id: 'kitchen', name: 'biome.kitchen', color: 0xb86a4a, rooms: KITCHEN_ROOMS, sheet: 'aurelia' },
   { id: 'salon', name: 'biome.salon', color: 0x8a5a9a, rooms: SALON_ROOMS, sheet: 'aurelia' },
-  { id: 'nursery', name: 'biome.nursery', color: 0x4a5a8a, rooms: [...NURSERY_ROOMS, ...AFTER_ROOMS], sheet: 'aurelia2' },
+  { id: 'nursery', name: 'biome.nursery', color: 0x4a5a8a, rooms: [...NURSERY_ROOMS, ...AFTER_ROOMS, ...CREDIT_ROOMS], sheet: 'aurelia2' },
   { id: 'senate', name: 'biome.senate', color: 0x8a4a4a, rooms: [...SENATE_ROOMS, ...CORE_ROOMS, ...UNLIT_ROOMS], sheet: 'aurelia2' },
 ];
 

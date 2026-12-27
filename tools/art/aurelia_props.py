@@ -514,20 +514,66 @@ def simple():
         c.flat([ell(12, 7, 5, 1.6)], "#C87A4A")
     add("plate12", 24, 14, dish)
 
-    def backs(c):
-        """De espaldas a la cámara. No hace falta ver más."""
-        for x, coat, fur, scarf in ((22, "#6A5A4E", "#B87A4A", "#C8483C"), (42, "#4E7A8A", "#D8BC92", None)):
-            for d in (-4, 4):
-                c.part([cap(x + d, 48, x + d, 60, 2.8)], INK, shade=0)
-            c.part([poly((x - 9, 26), (x + 9, 26), (x + 11, 50), (x - 11, 50))], coat, shade=5)
+    def pair(k):
+        """Miri y Rook de espaldas a la cámara, sentados en el borde. 0: al lado. 1: la cabeza en el hombro. 2: de frente uno del otro."""
+        z = .74
+        P = lambda *points: poly(*((x * z, y * z) for x, y in points))
+        C = lambda *v: cap(*(n * z for n in v))
+        E = lambda *v: ell(*(n * z for n in v))
+        hood, scarf, hair, wine, fur = "#C4622D", "#4A8F8A", "#A34B27", "#7A2335", "#F3E2C4"
+
+        def paint(c):
+            mx, rx = ((27, 57), (31, 55), (33, 52))[k]
+            # Colas: la de Rook es grande y se va arrimando.
+            c.part([C(rx + 8, 58, rx + (19, 14, -2)[k], 60, 5, 3)], "#D9773A", shade=3)
+            c.part([C(rx + (19, 14, -2)[k], 60, rx + (22, 18, -7)[k], 59, 3, 1.6)], "#F2D7B0", shade=1)
+            c.part([C(mx - 7, 59, mx - 16, 57, 1.8), C(mx - 16, 57, mx - 19, 51, 1.6, 1.2)], fur, shade=1)
+            tilt = (0, 1, 1.6)[k]
+            for x, coat in ((mx, wine), (rx, hood)):
+                c.part([P((x - 8, 34), (x + 8, 34), (x + 11, 62), (x - 11, 62))], coat, shade=5)
+                c.crease([C(x, 40, x, 60, .6)], coat)
+            # El brazo de Rook, por detrás de la espalda de Miri.
+            if k:
+                c.part([C(rx - 7, 42, mx + 3, 47, 3), C(mx + 3, 47, mx - 3, 48, 2.6)], hood, shade=1)
+                c.flat([E(mx - 5, 48, 2.4)], "#D9773A")
+            # Rook: capucha, correa de las gafas y bufanda.
+            hx, hy = rx - tilt * 2, 24 + (0, 1, 1)[k]
             for d in (-1, 1):
-                c.part([poly((x + d * 8, 12), (x + d * 8, 0), (x + d * 1, 8))], fur, shade=1)
-            c.part([ell(x, 15, 9.4, 9)], fur, shade=4)
-            if scarf:
-                c.part([cap(x - 9, 25, x + 9, 25, 3.4)], scarf, shade=1)
-                c.part([poly((x - 7, 26), (x - 1, 27), (x - 4, 44), (x - 11, 42))], scarf, shade=1)
-        c.part([cap(34, 36, 40, 27, 2.6)], "#4E7A8A", shade=1)
-    add("backs12", 64, 64, backs)
+                c.part([P((hx + d * 8.5, hy - 5), (hx + d * 8, hy - 18), (hx + d * 1.5, hy - 8))], hood, shade=1)
+            c.part([E(hx, hy, 10.4, 10)], hood, shade=5)
+            c.crease([C(hx, hy - 9, hx, hy + 8, .6)], hood)
+            c.part([C(hx - 10, hy - 2, hx + 10, hy - 2, 1.5)], "#6A4030", shade=0)
+            c.part([C(rx - 9, 35, rx + 9, 35, 3.6)], scarf, shade=1)
+            c.part([P((rx + 2, 36), (rx + 8, 37), (rx + 10, 55), (rx + 4, 56))], scarf, shade=1)
+            # Miri: la melena le tapa la espalda.
+            hx, hy = mx + tilt * 3.4, 27 + (0, 2.4, 0)[k]
+            for d in (-1, 1):
+                c.part([P((hx + d * 8, hy - 5), (hx + d * 8.4, hy - 17), (hx + d * 1.4, hy - 8))], fur, shade=1)
+            c.part([E(hx, hy, 9.8, 9.6), P((hx - 9.6, hy), (hx + 9.6, hy), (hx + 11, hy + 12), (mx + 9, 50), (mx + 4, 46), (mx + 1, 55), (mx - 4, 48), (mx - 9, 53), (hx - 11.4, hy + 12))], hair, shade=5)
+            for d in (-5, 0, 5):
+                c.crease([C(hx + d * .9, hy - 5, mx + d * 1.2, 50, .6)], hair, light=d == 0)
+        return paint
+    for k in range(3):
+        add(f"pair12/{k}", 62, 48, pair(k))
+
+    def bluelamp(c):
+        c.part([cap(9, 8, 9, 2, 1)], INK, shade=0)
+        c.part([poly((3, 8), (15, 8), (13, 5), (5, 5))], "#5A7A8A", shade=0)
+        c.part([ell(9, 14, 6.4, 6.6)], "#6AD8F0", shade=1)
+        c.flat([ell(9, 14, 3, 3.6)], "#EFFFFF")
+        c.part([box(4, 19, 14, 22)], "#5A7A8A", shade=0)
+    add("bluelamp12", 18, 23, bluelamp)
+
+    def step(c):
+        c.flat([ell(6, 3, 4.6, 1.6), ell(10.6, 2.6, 1.2, .8)], "#6A9AB0")
+    add("wetstep12", 13, 6, step)
+
+    def sprout(c):
+        c.part([ell(12, 21, 9, 3)], "#6A4A34", shade=1)
+        c.part([cap(12, 20, 12, 10, 1.1)], "#5E9A4E", shade=0)
+        leaves(c, 7, 9, 4.6, 3.2, "#7AC46A", 12, 12)
+        leaves(c, 17, 7, 4.6, 3.2, "#7AC46A", 12, 12)
+    add("sprout12", 24, 25, sprout)
 
     def tower(c):
         c.part([poly((24, 118), (40, 118), (35, 6), (29, 6))], "#D8D0C8", shade=4)

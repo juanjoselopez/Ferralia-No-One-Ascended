@@ -279,11 +279,15 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 | **Con vínculo alto** | Miri dice «Te quise» | La escena de la bufanda, **de espaldas a la cámara** |
 | **Con vínculo bajo** | Se va sin decirlo | Se quedan mirando el cielo. Alcanza |
 
-**En los dos:** Barnaby le dice a Inés cómo se llamaba su madre. Y cierra la escena común: el Archivo, una luz, *«…¿Hola?»*.
+**En los dos:** Barnaby le dice a Inés cómo se llamaba su madre. Y después de los créditos cierra la escena común.
+
+**La Linterna, en *Amanecer*.** Miri le muestra a Rook los pueblos con el telescopio. Rook, que siempre duerme con las botas puestas, se las saca. Miri le había puesto un nombre con las manos: «ruido» y «casa». Rook inventó una seña para ella: *«la luz que alguien deja prendida para que vuelvas»*. Con vínculo alto, se besan de espaldas a la cámara.
+
+**El Archivo.** SIBYL pasa lista: nueve pueblos en un mapa. Se enciende un décimo punto, fuera del mapa. Dos golpes en la puerta, y entra alguien con capucha y un farol azul: *«…¿Hola?»*. SIBYL contesta: *«Pasa. Dejé una luz prendida»*. En *Amanecer*, esa persona vio los faroles desde la otra orilla; en *Óxido*, oyó la radio de Rook. **Quién es y de dónde viene no se dice.**
 
 **Después de los créditos** se vuelve a la víspera, en el Faro del Vestíbulo. Se puede seguir explorando y ver el otro final. La portada cambia según lo que se haya visto: con *Óxido*, una sola figura y un farol; con *Amanecer*, un cielo con estrellas.
 
-**En los créditos** pasa un cuadro por cada pueblo, con lo que Rook hizo ahí: la campana, los columpios, las puertas de Celia, el mural.
+**En los créditos** la cámara vuelve a los nueve pueblos, y se ve a su gente haciendo lo que dice cada texto. Dura cuatro compases por pueblo, y cada uno entra con el comienzo de su propia música.
 
 ## 13. Qué se encuentra
 
@@ -314,6 +318,7 @@ Se caminan, no se miran. Son cortos: entre cinco y ocho minutos.
 - **Las cuatro alas:** cada una mezcla las melodías de sus dos fábricas, con instrumentos de salón. Quien jugó las reconoce sin que nadie lo diga.
 - **El cuarto cerrado:** casi nada. Cañerías y la respiración de Miri.
 - **Los guardianes** comparten un tema. **Varro** tiene el suyo: el de los Tasadores, que pierde un compás en la tercera fase.
+- **El final bueno no vuelve al menor.** Desde que Rook baja el arma, el tema de Ferralia suena en mayor: `hope` en la plaza, `dawn` en el Astillero, `vow` y `bloom` en la Linterna, y `journey` por los pueblos. En `bloom`, la melodía de Miri y la de Ferralia suenan a la vez: tienen los mismos acordes.
 - **MERIDIAN:** una máquina perfecta. En la tercera fase entra la melodía de SIBYL, y después la de Eco.
 - **El Pasillo a oscuras:** los ruidos que hace quien juega, y nada más.
 - **El Despacho:** silencio.

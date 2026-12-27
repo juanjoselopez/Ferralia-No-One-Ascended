@@ -1,5 +1,5 @@
 /** Conversaciones del capítulo 12. Se generan desde tools/script/chapter12.txt con tools/script/build.py. */
-import { say, type Step } from './types';
+import { feel, say, type Step } from './types';
 
 export const AURELIA: Record<string, Step[]> = {
   'C12-eve-1': [
@@ -399,9 +399,59 @@ export const AURELIA: Record<string, Step[]> = {
   ],
   'C12-04': [
     ...say('rook', 'C12-04.1'),
-    ...say('miri', 'C12-04.2'),
-    ...say('rook', 'C12-04.3'),
-    ...say('miri', 'C12-04.4'),
+    feel('miri', 'cry', 'C12-04.2'),
+    feel('rook', 'moved', 'C12-04.3'),
+  ],
+  'C12-04-breath': [
+    feel('rook', 'calm', 'C12-04-breath.1'),
+    feel('miri', 'calm', 'C12-04-breath.2'),
+    feel('rook', 'calm', 'C12-04-breath.3'),
+    feel('miri', 'tender', 'C12-04-breath.4'),
+    feel('rook', 'calm', 'C12-04-breath.5'),
+  ],
+  'C12-04-town': [
+    feel('miri', 'tender', 'C12-04-town.1'),
+    ...say('rook', 'C12-04-town.2'),
+    feel('miri', 'cry', 'C12-04-town.3'),
+    ...say('rook', 'C12-04-town.4'),
+    feel('miri', 'calm', 'C12-04-town.5'),
+  ],
+  'C12-04-night': [
+    ...say('miri', 'C12-04-night.1'),
+    feel('miri', 'smile', 'C12-04-night.2'),
+    ...say('miri', 'C12-04-night.3'),
+    ...say('miri', 'C12-04-night.4'),
+    ...say('rook', 'C12-04-night.5'),
+    feel('miri', 'tender', 'C12-04-night.6'),
+  ],
+  'C12-04-room': [
+    ...say('miri', 'C12-04-room.1'),
+    ...say('miri', 'C12-04-room.2'),
+    ...say('rook', 'C12-04-room.3'),
+    feel('miri', 'tender', 'C12-04-room.4'),
+    ...say('miri', 'C12-04-room.5'),
+    ...say('rook', 'C12-04-room.6'),
+    feel('miri', 'laugh', 'C12-04-room.7'),
+  ],
+  'C12-04-mail': [
+    ...say('miri', 'C12-04-mail.1'),
+    ...say('rook', 'C12-04-mail.2'),
+    feel('miri', 'tender', 'C12-04-mail.3'),
+    feel('rook', 'moved', 'C12-04-mail.4'),
+  ],
+  'C12-04-radio': [
+    ...say('miri', 'C12-04-radio.1'),
+    ...say('rook', 'C12-04-radio.2'),
+    ...say('rook', 'C12-04-radio.3'),
+    ...say('miri', 'C12-04-radio.4'),
+    feel('rook', 'calm', 'C12-04-radio.5'),
+    feel('miri', 'cry', 'C12-04-radio.6'),
+    ...say('rook', 'C12-04-radio.7'),
+  ],
+  'C12-04-sign': [
+    feel('miri', 'smile', 'C12-04-sign.1'),
+    ...say('rook', 'C12-04-sign.2'),
+    feel('miri', 'shy', 'C12-04-sign.3'),
   ],
   'C12-04-key': [
     ...say('rook', 'C12-04-key.1'),
@@ -412,6 +462,11 @@ export const AURELIA: Record<string, Step[]> = {
     ...say('rook', 'C12-04-pack.1'),
     ...say('miri', 'C12-04-pack.2'),
     ...say('rook', 'C12-04-pack.3'),
+  ],
+  'C12-04-go': [
+    ...say('miri', 'C12-04-go.1'),
+    ...say('rook', 'C12-04-go.2'),
+    feel('miri', 'tender', 'C12-04-go.3'),
   ],
   'C12-05': [
     ...say('aldric', 'C12-05.1'),
@@ -560,21 +615,86 @@ export const AURELIA: Record<string, Step[]> = {
   'C12-fb-counter': [
     ...say('counter', 'C12-fb-counter.1'),
   ],
+  'C12-fb-4a': [
+    ...say('miri', 'C12-fb-4a.1'),
+    ...say('rook', 'C12-fb-4a.2'),
+    feel('miri', 'smile', 'C12-fb-4a.3'),
+    ...say('eco', 'C12-fb-4a.4'),
+    ...say('eco', 'C12-fb-4a.5'),
+  ],
+  'C12-fb-4sky': [
+    feel('miri', 'smile', 'C12-fb-4sky.1'),
+    ...say('miri', 'C12-fb-4sky.2'),
+    ...say('miri', 'C12-fb-4sky.3'),
+    ...say('miri', 'C12-fb-4sky.4'),
+    ...say('rook', 'C12-fb-4sky.5'),
+    feel('miri', 'laugh', 'C12-fb-4sky.6'),
+  ],
+  'C12-fb-4boots': [
+    ...say('miri', 'C12-fb-4boots.1'),
+    feel('miri', 'tender', 'C12-fb-4boots.2'),
+    ...say('rook', 'C12-fb-4boots.3'),
+    feel('rook', 'calm', 'C12-fb-4boots.4'),
+  ],
+  'C12-fb-4sign': [
+    feel('miri', 'shy', 'C12-fb-4sign.1'),
+    ...say('rook', 'C12-fb-4sign.2'),
+    feel('miri', 'smile', 'C12-fb-4sign.3'),
+    ...say('rook', 'C12-fb-4sign.4'),
+    feel('miri', 'tender', 'C12-fb-4sign.5'),
+    ...say('rook', 'C12-fb-4sign.6'),
+    feel('miri', 'tender', 'C12-fb-4sign.7'),
+    feel('rook', 'moved', 'C12-fb-4sign.8'),
+    feel('rook', 'calm', 'C12-fb-4sign.9'),
+  ],
   'C12-fb-4': [
-    ...say('miri', 'C12-fb-4.1'),
+    feel('miri', 'cry', 'C12-fb-4.1'),
     ...say('rook', 'C12-fb-4.2'),
-    ...say('miri', 'C12-fb-4.3'),
-    ...say('rook', 'C12-fb-4.4'),
+    feel('miri', 'tender', 'C12-fb-4.3'),
+    feel('rook', 'calm', 'C12-fb-4.4'),
   ],
   'C12-fb-4b': [
-    ...say('miri', 'C12-fb-4b.1'),
+    feel('miri', 'shy', 'C12-fb-4b.1'),
+    ...say('rook', 'C12-fb-4b.2'),
+    feel('miri', 'shy', 'C12-fb-4b.3'),
+  ],
+  'C12-fb-4d': [
+    feel('miri', 'smile', 'C12-fb-4d.1'),
+    feel('rook', 'glad', 'C12-fb-4d.2'),
+    feel('miri', 'smile', 'C12-fb-4d.3'),
+    feel('rook', 'calm', 'C12-fb-4d.4'),
+    feel('miri', 'laugh', 'C12-fb-4d.5'),
+    feel('rook', 'glad', 'C12-fb-4d.6'),
   ],
   'C12-fb-4c': [
-    ...say('miri', 'C12-fb-4c.1'),
+    feel('miri', 'smile', 'C12-fb-4c.1'),
+    feel('rook', 'calm', 'C12-fb-4c.2'),
   ],
   'C12-end': [
-    ...say('voice', 'C12-end.1'),
-    ...say('voice', 'C12-end.2'),
+    ...say('sibyl', 'C12-end.1'),
+    ...say('sibyl', 'C12-end.2'),
+    ...say('sibyl', 'C12-end.3'),
+    ...say('sibyl', 'C12-end.4'),
+    ...say('sibyl', 'C12-end.5'),
+  ],
+  'C12-end-tenth': [
+    ...say('sibyl', 'C12-end-tenth.1'),
+    ...say('sibyl', 'C12-end-tenth.2'),
+  ],
+  'C12-end-door': [
+    ...say('voice', 'C12-end-door.1'),
+    ...say('stranger', 'C12-end-door.2'),
+    ...say('sibyl', 'C12-end-door.3'),
+  ],
+  'C12-end-dawn': [
+    ...say('stranger', 'C12-end-dawn.1'),
+  ],
+  'C12-end-rust': [
+    ...say('stranger', 'C12-end-rust.1'),
+  ],
+  'C12-end-last': [
+    ...say('stranger', 'C12-end-last.1'),
+    ...say('sibyl', 'C12-end-last.2'),
   ],
   'C12-again': [
     ...say('eco', 'C12-again.1'),

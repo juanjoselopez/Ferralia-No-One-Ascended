@@ -1,10 +1,10 @@
 """Retratos: Rook, Miri y la casa Vantorre."""
-from anatomy import brow, collar, eyes, grime, line, mouth, nose, shoulders
+from anatomy import blush, brow, collar, eyes, grime, lashes, line, mouth, nose, shoulders, tear, worried
 from brush import Portrait, curve, oval, ribbon
 
 
-def rook() -> Portrait:
-    """Capucha, gafas en la frente y la bufanda siempre sobre el hocico."""
+def rook(mood="") -> Portrait:
+    """Capucha, gafas en la frente y la bufanda siempre sobre el hocico: todo lo que siente se le ve en los ojos."""
     p = Portrait()
     hood, scarf, fur, pale, brass = "#C9602B", "#4A8F8A", "#E07C3A", "#F6DDB4", "#BE8A3A"
     p.part(curve((-2, 86, 1), (3, 76), (14, 69), (30, 66), (56, 68), (72, 73), (82, 80), (86, 86, 1)), hood, depth=12, lift=-.05)
@@ -45,8 +45,28 @@ def rook() -> Portrait:
         glass = p.part(oval(x, y, r * .62, r * .6), "#E8A83C", depth=9, line=.7, cast=0, lift=-.1)
         p.light(curve((x - r * .5, y + r * .1), (x - r * .1, y - r * .5), (x + r * .2, y - r * .5), (x - r * .3, y + r * .35)), .3, .1, glass)
     p.part(ribbon([(52, 18.6), (55, 18)], (1.6, 1.6)), brass, depth=2, cast=0)
-    eyes(p, "sly", (41, 31), (60, 30), "#E8942E", fur, "#FBEBD2")
+    if mood in ("glad", "calm"):
+        lashes(p, (41, 32), (60, 31), up=mood == "glad")
+    else:
+        eyes(p, "big" if mood == "moved" else "sly", (41, 29 if mood == "moved" else 31), (60, 28 if mood == "moved" else 30), "#E8942E", fur, "#FBEBD2")
+    if mood == "moved":
+        worried(p, (52, 24.6), (60, 24), "#8A3E1C", .9)
+        tear(p, 43, 39, 5)
+    if mood == "glad":
+        blush(p, face, (42, 41, 4), (64, 37.5, 3), color="#D8603A")
     return p
+
+
+def rook_moved():
+    return rook("moved")
+
+
+def rook_glad():
+    return rook("glad")
+
+
+def rook_calm():
+    return rook("calm")
 
 
 def lynx(p, fur, pale):
@@ -61,8 +81,8 @@ def lynx(p, fur, pale):
     return face
 
 
-def miri() -> Portrait:
-    """Melena cobriza, cejas inquietas y media sonrisa: siempre está por decir algo."""
+def miri(mood="") -> Portrait:
+    """Melena cobriza y cejas inquietas: siempre está por decir algo."""
     p = Portrait()
     hair, fur, pale, coat, gold = "#A34B27", "#F1DEC0", "#FFF7E8", "#83263A", "#D0A24A"
     p.part(curve((8, 40), (12, 22), (26, 11), (44, 9), (58, 14), (64, 26), (60, 44), (50, 60), (48, 78), (38, 88), (6, 88), (2, 76), (6, 60)), hair, depth=18)
@@ -84,12 +104,53 @@ def miri() -> Portrait:
     p.part(curve((22, 24), (21, 14), (23, 6, 1), (29, 12), (32, 20), (27, 26)), "#F0AA9A", depth=4, line=.5, cast=.1)
     p.part(curve((20, 28), (24, 17, 1), (26, 22), (29, 16, 1), (30, 23), (34, 20, 1), (33, 28)), pale, depth=3, line=0, cast=.1)
     nose(p, 69, 45.4, 2.3, 1.8, "#D8707A", 4)
-    mouth(p, (69, 48), (57, 53), "flat", "#8A4A48")
-    brow(p, [(37.6, 27), (44, 25.4), (50.6, 28.6)], "#6A2A1C", 1.1)
-    brow(p, [(56.6, 28.4), (61, 25.6), (65.6, 26.4)], "#6A2A1C", .9)
-    eyes(p, "big", (37, 30), (56, 30), "#3FB57A", "#C98A6A")
+    if mood in ("smile", "laugh", "shy"):
+        p.ink([(69, 48), (67, 52), (60, 53.6), (53, 48.8)], (.5, .6, .6, .25), "#8A4A48")
+    else:
+        mouth(p, (69, 48), (57, 53), "down" if mood == "cry" else "flat", "#8A4A48")
+    if mood == "laugh":
+        p.part(curve((66, 51), (60, 53), (55, 51.6), (58, 56), (63, 56)), "#7A2A34", depth=2, line=.6, cast=0)
+    if mood in ("cry", "tender"):
+        worried(p, (50, 25), (57, 25), "#6A2A1C", 1)
+    else:
+        lift = 1.4 if mood in ("smile", "laugh", "shy") else 0
+        brow(p, [(37.6, 27 - lift), (44, 25.4 - lift), (50.6, 28.6 - lift)], "#6A2A1C", 1.1)
+        brow(p, [(56.6, 28.4 - lift), (61, 25.6 - lift), (65.6, 26.4 - lift)], "#6A2A1C", .9)
+    if mood in ("laugh", "calm", "shy"):
+        lashes(p, (37, 32), (56, 32), up=mood == "laugh")
+    else:
+        eyes(p, "big", (37, 30), (56, 30), "#3FB57A", "#C98A6A")
+    if mood == "cry":
+        tear(p, 40, 41, 9)
+        tear(p, 60, 41, 6)
+    if mood in ("shy", "tender", "smile"):
+        blush(p, face, (43, 44, 4.6), (63, 42.6, 3))
     line(p, [(35, 32), (38, 34)], "#24121E")
     return p
+
+
+def miri_smile():
+    return miri("smile")
+
+
+def miri_laugh():
+    return miri("laugh")
+
+
+def miri_cry():
+    return miri("cry")
+
+
+def miri_shy():
+    return miri("shy")
+
+
+def miri_tender():
+    return miri("tender")
+
+
+def miri_calm():
+    return miri("calm")
 
 
 def elia() -> Portrait:

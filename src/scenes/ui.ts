@@ -29,6 +29,8 @@ export class UiScene extends Phaser.Scene {
   private hud!: Hud;
   private room?: RoomDef;
   private menu?: { menu: Menu; layer: Phaser.GameObjects.Container } | undefined;
+  private shade?: Phaser.GameObjects.Rectangle;
+  private subtitle?: Phaser.GameObjects.BitmapText;
   private notebook?: Notebook | undefined;
   private bars: Phaser.GameObjects.Rectangle[] = [];
   /** Pantalla de derrota; `ready` evita elegir por accidente al seguir pulsando. */
@@ -310,40 +312,64 @@ export class UiScene extends Phaser.Scene {
     ]);
   }
 
-  /** Los créditos: un renglón por cada lugar, con lo que pasó ahí. Se pueden pasar de a uno. */
-  async finale(lines: readonly TextKey[], ending: TextKey): Promise<void> {
-    const shade = this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0a0814, 1).setOrigin(0).setDepth(74).setAlpha(0);
-    this.tweens.add({ targets: shade, alpha: 1, duration: 1200 });
-    await this.pause(1500);
-    const show = async (parts: Phaser.GameObjects.BitmapText[], ms: number): Promise<void> => {
-      parts.forEach((part) => part.setDepth(76).setAlpha(0));
-      this.tweens.add({ targets: parts, alpha: 1, duration: 700 });
-      const until = this.time.now + ms;
-      await new Promise<void>((resolve) => {
-        const step = (): void => {
-          const skip = this.time.now > until - ms + 500 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'));
-          if (this.time.now < until && !skip) return;
-          this.events.off('update', step);
-          resolve();
-        };
-        this.events.on('update', step);
-      });
-      this.tweens.add({ targets: parts, alpha: 0, duration: 420 });
-      await this.pause(450);
-      parts.forEach((part) => part.destroy());
-    };
-    await show([bigTitle(this, 128, t(ending), 3)], 3200);
-    for (const line of lines) await show([centered(this, VIEW_W / 2, 164, wrap(this, t(line), VIEW_W - 140))], 3800);
-    await show([centered(this, VIEW_W / 2, 118, t('end.credits'), COLOR.gold), centered(this, VIEW_W / 2, 152, t('end.idea')), centered(this, VIEW_W / 2, 176, t('end.made')), centered(this, VIEW_W / 2, 206, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey), centered(this, VIEW_W / 2, 226, t('end.sounds'), COLOR.grey), centered(this, VIEW_W / 2, 246, 'VCSL · Virtuosity Drums (CC0)', COLOR.grey)], 6500);
+  /** Telón negro que aguanta de una sala a la otra, para los créditos. */
+  async blackout(on: boolean, ms = 700): Promise<void> {
+    this.shade ??= this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x0a0814, 1).setOrigin(0).setDepth(74).setAlpha(0);
+    const { shade } = this;
+    this.tweens.killTweensOf(shade);
+    this.tweens.add({ targets: shade, alpha: on ? 1 : 0, duration: ms });
+    await this.pause(ms);
+  }
+
+  /** Muestra algo sobre el telón negro. Se puede pasar con un botón. */
+  private async show(parts: Phaser.GameObjects.BitmapText[], ms: number): Promise<void> {
+    parts.forEach((part) => part.setDepth(76).setAlpha(0));
+    this.tweens.add({ targets: parts, alpha: 1, duration: 700 });
+    const from = this.time.now;
+    await new Promise<void>((resolve) => {
+      const step = (): void => {
+        const skip = this.time.now > from + 500 && (input.pressed('interact') || input.pressed('jump') || input.pressed('attack'));
+        if (this.time.now < from + ms && !skip) return;
+        this.events.off('update', step);
+        resolve();
+      };
+      this.events.on('update', step);
+    });
+    this.tweens.add({ targets: parts, alpha: 0, duration: 420 });
+    await this.pause(450);
+    parts.forEach((part) => part.destroy());
+  }
+
+  /** El nombre del final, sobre negro. */
+  endingTitle(ending: TextKey, ms: number): Promise<void> {
+    return this.show([bigTitle(this, 128, t(ending), 3)], ms);
+  }
+
+  /** Lo que pasa en cada pueblo, en la franja de abajo. */
+  caption(key?: TextKey): void {
+    const old = this.subtitle;
+    delete this.subtitle;
+    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 260, onComplete: () => old.destroy() });
+    if (!key) return;
+    this.subtitle = centered(this, VIEW_W / 2, VIEW_H - 28, t(key)).setDepth(73).setAlpha(0);
+    this.tweens.add({ targets: this.subtitle, alpha: 1, duration: 500, delay: 250 });
+  }
+
+  credits(): Promise<void> {
+    return this.show([centered(this, VIEW_W / 2, 118, t('end.credits'), COLOR.gold), centered(this, VIEW_W / 2, 152, t('end.idea')), centered(this, VIEW_W / 2, 176, t('end.made')), centered(this, VIEW_W / 2, 206, 'Phaser 4 (MIT) · Jersey 10 (OFL)', COLOR.grey), centered(this, VIEW_W / 2, 226, t('end.sounds'), COLOR.grey), centered(this, VIEW_W / 2, 246, 'VCSL · Virtuosity Drums (CC0)', COLOR.grey)], 6500);
+  }
+
+  /** Avisa que después de los créditos vuelve la víspera. */
+  async eveCard(): Promise<void> {
     const g = this.add.graphics();
     const body = centered(this, VIEW_W / 2, 160, wrap(this, t('end.eve'), VIEW_W - 200)).setDepth(1);
     const high = Math.round(body.height);
     panel(g, 70, 124, VIEW_W - 140, high + 78);
-    const card = this.showCard([g, centered(this, VIEW_W / 2, 136, t('end.eve.title'), COLOR.gold), body, centered(this, VIEW_W / 2, 160 + high + 14, t(`end.eve.${input.device}`), COLOR.grey)], 1200);
-    shade.setDepth(69);
-    await card;
+    this.shade?.setDepth(69);
+    await this.showCard([g, centered(this, VIEW_W / 2, 136, t('end.eve.title'), COLOR.gold), body, centered(this, VIEW_W / 2, 160 + high + 14, t(`end.eve.${input.device}`), COLOR.grey)], 1200);
     await this.closeCurtain('fade');
-    shade.destroy();
+    this.shade?.destroy();
+    delete this.shade;
   }
 
   abilityCard(name: TextKey, text: TextKey, heading: TextKey = 'ui.ability'): Promise<void> {

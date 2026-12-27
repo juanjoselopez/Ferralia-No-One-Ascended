@@ -32,6 +32,27 @@ EYES = {
 }
 
 
+def lashes(p: Portrait, near, far, up=True, color="#24121E"):
+    """Ojos cerrados: dos arcos. Hacia arriba, de alegría; hacia abajo, de alivio o de sueño."""
+    for (x, y), w in zip((near, far), (11, 9)):
+        bend = -3.4 if up else 2.6
+        p.ink([(x, y + 4), (x + w * .5, y + 4 + bend), (x + w, y + 4)], (.5, 1.1, .4), color)
+        p.ink([(x, y + 4), (x - 1.4, y + (5 if up else 2.6))], (.5, .3), color)
+
+
+def tear(p: Portrait, x, y, long=9):
+    """Una lágrima que ya bajó por la mejilla."""
+    for i in range(long):
+        p.dot(x, y + i, "#BFE6F4" if i % 3 else "#E8F8FF")
+    p.dot(x - 1, y + long, "#8CC8E4", 3, 2)
+    p.dot(x, y + long, "#FFFFFF")
+
+
+def blush(p: Portrait, face, *spots, color="#EBAE98"):
+    for x, y, rx in spots:
+        p.fill(oval(x, y, rx, rx * .5), color, .45, face)
+
+
 def eyes(p: Portrait, style: str, near, far, iris: str, lid, white="#FFF4E4"):
     """Los dos ojos. `near` y `far` son la esquina de arriba a la izquierda; `far` puede faltar si no se ve."""
     tones, skin = ramp(iris), ramp(lid)
