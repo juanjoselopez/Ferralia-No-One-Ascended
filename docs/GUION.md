@@ -318,6 +318,8 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **ROOK:** Rook basta.
 
+*Con la apariencia secreta Bronya, responde «Rook Bronya».*
+
 *Pausa.*
 
 **MIRI:** Le llevé pruebas a mi padre de lo que hacen sus fábricas.

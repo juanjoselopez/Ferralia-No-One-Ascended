@@ -80,7 +80,7 @@ export class DialogueBox {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
     this.portrait.setFrame(faceOf(line.who));
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : 0xffffff);
-    const words = t(line.text);
+    const words = state.data.bronya && line.text === 'P-08.4' ? 'Rook Bronya.' : t(line.text);
     this.mute = words.startsWith('(') || line.who === 'vera';
     this.text.setTint(line.who === 'record' ? COLOR.teal : words.startsWith('(') ? WHISPER : COLOR.cream);
     this.name.setText(t(`who.${line.who}`));
