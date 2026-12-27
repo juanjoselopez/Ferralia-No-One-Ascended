@@ -42,6 +42,10 @@ const WALK_TO = { speed: 118, longestMs: 2400 } as const;
 /** Al caer: lo que tarda en volver la imagen, y dónde espera Eco. */
 const RETURN = { fadeMs: 380, ecoPx: 34 } as const;
 
+/** Boca del cañón al apuntar hacia arriba: cuánto adelante del cuerpo y a qué altura. */
+const ROOK_MUZZLE = [2, 40] as const;
+const BRONYA_MUZZLE = [28, 46] as const;
+
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
   frozen = false;
@@ -720,6 +724,15 @@ export class Player extends Actor {
     this.spiral.reset();
     this.aerial.reset();
     this.hurtTime = 120;
+  }
+
+  /** De dónde sale un tiro hacia arriba: la boca del cañón. Con una pared encima, se corre hacia adentro. */
+  get overhead(): [number, number] {
+    let [reach, rise]: readonly [number, number] = state.data.bronya ? BRONYA_MUZZLE : ROOK_MUZZLE;
+    const { room } = this.game;
+    while (reach > ROOK_MUZZLE[0] && (room.isSolid(this.x + this.facing * reach, this.y - rise) || room.isSolid(this.x + this.facing * reach, this.y - 20))) reach -= 4;
+    if (state.data.bronya && room.isSolid(this.x + this.facing * reach, this.y - rise)) rise = ROOK_MUZZLE[1];
+    return [this.x + this.facing * reach, this.y - rise];
   }
 
   /** Con la apariencia secreta, cada pose tiene su par. Las de cadenas usan la misma pose, sin cadenas. */

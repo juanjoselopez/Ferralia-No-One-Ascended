@@ -102,8 +102,10 @@ function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageEleme
     texture.add(name, FINE, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
   }
   for (const [name, box] of Object.entries(bronyaData)) {
-    const [x, y, w, h] = box;
-    if (x !== undefined && y !== undefined && w !== undefined && h !== undefined) texture.add(name, 2, x, y, w, h);
+    const [x = 0, y = 0, w = 0, h = 0, trimX = 0, trimY = 0, fullW, fullH] = box;
+    const frame = texture.add(name, 2, x, y, w, h);
+    // Los efectos de los golpes pueden salirse del cuadro: ahí el recorte es negativo.
+    if (fullW && fullH) frame?.setTrim(fullW, fullH, trimX, trimY, w, h);
   }
   applyArt(textures);
 }

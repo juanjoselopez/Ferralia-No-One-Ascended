@@ -511,6 +511,9 @@ se conserva en el guardado. Las partidas normales mantienen a Rook.
 Los nombres y diálogos de la historia se conservan. Los cuadros alternativos
 se generan con `python3 tools/art/bronya.py` y se guardan en
 `src/assets/bronya.webp` y `src/assets/bronya.json`.
+Todas las poses se anclan por la cabeza y los pies con la tabla `ANCHOR`; al
+sumar una ilustración hay que agregar ahí su escala y la posición de su cabeza.
+El punto del que sale el tiro hacia arriba es `BRONYA_MUZZLE`, en `src/entities/player.ts`.
 
 **Correcciones al integrarla (2026-12-26).** El código no respondía, porque el juego
 lee los controles por `src/systems/input.ts` y no por el teclado de Phaser. Ahora

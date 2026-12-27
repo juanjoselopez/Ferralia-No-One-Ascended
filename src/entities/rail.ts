@@ -58,7 +58,7 @@ export class Rail {
     this.stock--;
     this.rest = RAIL.pairMs;
     const { rook, game } = this;
-    const [x, y] = up ? [rook.x + rook.facing * 2, rook.y - 40] : [rook.x + rook.facing * 14, rook.y - 21];
+    const [x, y] = up ? rook.overhead : [rook.x + rook.facing * 14, rook.y - 21];
     const line = this.reach(x, y, up ? 0 : rook.facing, up ? -1 : 0);
     this.strike(line, RAIL.damage);
     this.show(line, 1);

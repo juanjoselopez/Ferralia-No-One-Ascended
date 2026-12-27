@@ -64,7 +64,7 @@ export class Gauntlet {
     else if (this.charge.tick(dt)) {
       this.point();
       if (state.skill('recoil') && !rook.grounded && !this.up) this.pushBack();
-      if (this.up) combat.shots.shootCharged(rook.x + rook.facing * 2, rook.y - 40, 0, -1);
+      if (this.up) combat.shots.shootCharged(...rook.overhead, 0, -1);
       else combat.shots.shootCharged(rook.x + rook.facing * 16, rook.y - 20, rook.facing, 0);
       audio.sfx('missile');
       return true;
@@ -83,7 +83,7 @@ export class Gauntlet {
     this.shots++;
     this.point();
     const heavy = state.skill('heavyshot') && this.shots % ROOK.heavyShotEvery === 0;
-    if (this.up) combat.shots.shoot(rook.x + rook.facing * 2, rook.y - 40, 0, -1, heavy);
+    if (this.up) combat.shots.shoot(...rook.overhead, 0, -1, heavy);
     else combat.shots.shoot(rook.x + rook.facing * 16, rook.y - 20, rook.facing, 0, heavy);
     audio.sfx('shoot');
     return true;
