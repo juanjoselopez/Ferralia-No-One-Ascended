@@ -4,7 +4,7 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { BOSS_XP } from '../data/skills';
-import { Nine } from '../entities/bosses/nine';
+import { Nine, ninePose } from '../entities/bosses/nine';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
@@ -51,7 +51,7 @@ const mirror: Story = (game) => {
   const [x, y] = [29 * TILE, 19 * TILE];
   void (async () => {
     // Un charco que se arma solo mientras se cierran las puertas.
-    const gel = game.add.sprite(x, y, ATLAS, 'nine/melt/0').setOrigin(0.5, 62 / 64).setDepth(DEPTH.npc).setAlpha(0.86).setFlipX(true).setScale(1, 0.4).play('nine/melt');
+    const gel = game.add.sprite(x, y, ATLAS, ninePose('nine/melt/0')).setOrigin(0.5, 62 / 64).setDepth(DEPTH.npc).setAlpha(0.86).setFlipX(true).setScale(1, 0.4).play(ninePose('nine/melt'));
     audio.sfx('dissolve');
     game.tweens.add({ targets: gel, scaleY: 1, duration: 900, ease: 'Sine.out' });
     game.player.frozen = true;
@@ -76,19 +76,19 @@ async function asks(game: GameScene): Promise<void> {
   player.frozen = true;
   game.locked = true;
   const side = player.x < 20 * TILE ? 1 : -1;
-  const nine = game.add.sprite(player.x + side * 74, 19 * TILE, ATLAS, 'nine/melt/0').setOrigin(0.5, 62 / 64).setDepth(DEPTH.npc).setAlpha(0.86).setFlipX(side > 0).play('nine/melt');
+  const nine = game.add.sprite(player.x + side * 74, 19 * TILE, ATLAS, ninePose('nine/melt/0')).setOrigin(0.5, 62 / 64).setDepth(DEPTH.npc).setAlpha(0.86).setFlipX(side > 0).play(ninePose('nine/melt'));
   player.face(side);
   await reveal(game);
   await game.wait(500);
   // Se vuelve a armar, más chico.
   audio.sfx('form');
   game.fx.puff(nine.x, nine.y - 16, 1.1);
-  nine.play('nine/idle').setScale(0.84);
+  nine.play(ninePose('nine/idle')).setScale(0.84);
   await game.wait(500);
   ui.letterbox(true);
   await ui.talk('C7-nine-end');
   ui.letterbox(false);
-  nine.play('nine/melt');
+  nine.play(ninePose('nine/melt'));
   audio.sfx('dissolve');
   // Se aplasta, queda un charco, y el charco se va por la rejilla.
   game.tweens.chain({ targets: nine, tweens: [{ scaleY: 0.1, scaleX: 1.3, duration: 700, ease: 'Sine.in' }, { scaleX: 0.05, scaleY: 0.05, duration: 800, ease: 'Quad.in' }], onComplete: () => nine.destroy() });

@@ -193,14 +193,16 @@ const dawnLantern: Story = (game) => {
   game.fx.motes(0xffe0a0, true, 9);
   const miri = things.addPerson('miri', 34.6, 17, false);
   const bronya = state.data.bronya === true;
-  /** De espaldas a la cámara. Con la otra apariencia no hay dibujo de espaldas: quedan de perfil. */
+  /** De espaldas a la cámara, con el dibujo propio de la apariencia elegida. */
   let back: Phaser.GameObjects.Image | undefined;
   const turn = (k: 0 | 1 | 2 | undefined): void => {
     back?.destroy();
     back = undefined;
-    const hidden = k !== undefined && !bronya;
+    const hidden = k !== undefined;
     [miri, player].forEach((one) => one.setVisible(!hidden));
-    if (hidden) back = put(game, `pair12/${k}`, 37.2, 17, 9);
+    if (hidden) back = bronya
+      ? game.add.image(37.2 * TILE, 17 * TILE + 1, ATLAS, `bronya/scene/pair12/${k}`).setOrigin(0.5, 1).setDepth(DEPTH.prop + 9)
+      : put(game, `pair12/${k}`, 37.2, 17, 9);
   };
   const seat = (): void => {
     miri.setPosition(35.8 * TILE, 17 * TILE).setFlipX(false).play('miri/sit');

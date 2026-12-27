@@ -86,7 +86,7 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
   const source = texture.source[index];
   if (!source) return;
   for (const name of texture.getFrameNames(true)) {
-    if (name.startsWith('bronya/') || name === 'portrait/bronya') continue;
+    if (name.startsWith('bronya/') || name.startsWith('portrait/bronya')) continue;
     const frame = texture.get(name);
     frame.source = source;
     frame.sourceIndex = index;

@@ -20,7 +20,9 @@ const CHARS_PER_SECOND = 48;
 export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
 /** Retrato de quien habla, con la apariencia elegida para Rook. */
 export function faceOf(who: Line['who'], mood?: Line['mood']): string {
-  return who === 'rook' && state.data.bronya ? 'portrait/bronya' : `portrait/${PORTRAIT[who] ?? who}${mood ? `_${mood}` : ''}`;
+  if (state.data.bronya && who === 'rook') return `portrait/bronya${mood ? `_${mood}` : ''}`;
+  if (state.data.bronya && who === 'nine') return 'portrait/bronya_nine';
+  return `portrait/${PORTRAIT[who] ?? who}${mood ? `_${mood}` : ''}`;
 }
 /** Color que deja un retrato en silueta. */
 const SHADOW = 0x120c1e;
@@ -67,7 +69,7 @@ export class DialogueBox {
     const g = scene.add.graphics();
     panel(g, BOX.x, BOX.y, BOX.w, BOX.h);
     const frame = scene.add.image(FRAME.x, FRAME.y, ATLAS, 'ui/portrait').setOrigin(0);
-    this.portrait = scene.add.image(FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, ATLAS, 'portrait/rook').setOrigin(0);
+    this.portrait = scene.add.image(FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, ATLAS, faceOf('rook')).setOrigin(0);
     this.waves = signal(scene.add.graphics(), FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, 84).setVisible(false);
     this.name = label(scene, TEXT_X, BOX.y + 7, '', COLOR.gold);
     this.text = label(scene, TEXT_X, BOX.y + 29, '');

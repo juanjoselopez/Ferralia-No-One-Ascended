@@ -43,6 +43,8 @@ const SWINGS: Record<MeleeId, readonly Swing[]> = {
   maul: [{ warnMs: 700, ms: 340, reach: 70, high: 66, step: 20, pose: 'nine/pound' }],
 };
 
+export const ninePose = (key: string): string => state.data.bronya ? `bronya/${key}` : key;
+
 export class Nine extends Boss {
   readonly title = 'boss.nine';
   readonly marks = [0.5];
@@ -56,10 +58,12 @@ export class Nine extends Boss {
   private turn = 0;
 
   constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'nine/idle/0', { w: 16, h: 36, feet: 62 }, HP);
+    super(game, x, y, ninePose('nine/idle/0'), { w: 16, h: 36, feet: 62 }, HP);
     this.setAlpha(0.86);
     this.loop('nine/idle');
   }
+
+  override loop(key: string): void { super.loop(ninePose(key)); }
 
   begin(): void {
     this.hunt();
@@ -121,11 +125,11 @@ export class Nine extends Boss {
     if (link === 0) audio.sfx('warn');
     this.body.setVelocityX(0);
     this.anims.stop();
-    this.setFrame(`${swing.pose}/0`);
+    this.setFrame(ninePose(`${swing.pose}/0`));
     this.perform(() => {
       if (this.time > 0) return;
       audio.sfx(link === chain.length - 1 ? 'slashHeavy' : 'slash');
-      this.anims.play(swing.pose);
+      this.anims.play(ninePose(swing.pose));
       const box = this.reach(swing);
       let hit = false;
       if (this.half) this.repeat(swing, box);
@@ -153,10 +157,10 @@ export class Nine extends Boss {
   /** Copia de la copia: se queda atrás y repite el golpe un momento después. */
   private repeat({ pose }: Swing, box: Rect): void {
     const { game, x, y, facing } = this;
-    const ghost = game.add.sprite(x, y, ATLAS, `${pose}/0`).setOrigin(this.originX, this.originY).setFlipX(facing < 0).setDepth(DEPTH.enemy - 1).setAlpha(0.4);
+    const ghost = game.add.sprite(x, y, ATLAS, ninePose(`${pose}/0`)).setOrigin(this.originX, this.originY).setFlipX(facing < 0).setDepth(DEPTH.enemy - 1).setAlpha(0.4);
     game.time.delayedCall(ECHO_MS, () => {
       if (!ghost.active) return;
-      ghost.play(pose).setAlpha(0.7);
+      ghost.play(ninePose(pose)).setAlpha(0.7);
       audio.sfx('slash');
       if (this.active && this.hp > 0 && !game.player.frozen) game.combat.hazards.strike(box, x, { might: 1 });
       game.tweens.add({ targets: ghost, alpha: 0, duration: 260, onComplete: () => ghost.destroy() });

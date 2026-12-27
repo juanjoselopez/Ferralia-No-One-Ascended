@@ -549,18 +549,25 @@ Se ajustaron las claves españolas del prólogo y los capítulos 1 a 11 junto co
 En la pantalla de título, pulsar arriba dos veces y abajo nueve veces.
 Al iniciar una partida nueva se usa la apariencia Bronya. La selección
 se conserva en el guardado. Las partidas normales mantienen a Rook.
-Los nombres y diálogos de la historia se conservan. Los cuadros alternativos
-se generan con `python3 tools/art/bronya.py` y se guardan en
-`src/assets/bronya.webp` y `src/assets/bronya.json`.
-Todas las poses se anclan por la cabeza y los pies con la tabla `ANCHOR`; al
-sumar una ilustración hay que agregar ahí su escala y la posición de su cabeza.
-El punto del que sale el tiro hacia arriba es `BRONYA_MUZZLE`, en `src/entities/player.ts`.
+Los diálogos de la historia se conservan; en P-08.4 aparece «Rook Bronya».
+La nueva lámina procede de los estudios visuales entregados al autor. Los
+207 cuadros del atlas original relacionados con Rook (83 propios, 18 lanza,
+18 martillo, 37 cadenas, 43 Muestra Nueve, 5 retratos y 3 escenas finales)
+tienen una entrada exacta; además se conserva la pose de puntería.
+Los archivos de ejecución son `src/assets/bronya.webp`, `src/assets/bronya.json`
+y `src/assets/bronya-muzzles.json`. El mapa de fuentes está en
+`tools/art/bronya-studies-map.json`.
+Para reconstruir la lámina a partir de los PNG de los estudios originales:
+`python3 tools/art/bronya_studies.py /ruta/a/generated_images`.
+El generador anterior (`bronya.py`) es histórico: no se debe ejecutar para
+actualizar esta versión porque recuperaría el dibujo antiguo.
 
-Las poses `hug` y `aim` ya tienen su lugar, con dibujos prestados: están en `ADDED` y en `POSES`, en `tools/art/bronya.py`.
-Al llegar los propios se cambia el nombre ahí y se suma su medida en `ANCHOR`.
-
-**Correcciones al integrarla (2026-12-26).** El código no respondía, porque el juego
-lee los controles por `src/systems/input.ts` y no por el teclado de Phaser. Ahora
-funciona también con control y con botones táctiles. El personaje salía invisible:
-la lámina se recortaba con la medida de la de Rook. En el capítulo 10, las poses con
-cadenas usan la misma pose sin cadenas. Lo comprueba `tests/skin.mjs`.
+El personaje conserva el cuadro lógico de 72 × 64, pivote (36,62), y su
+colisión original. La boca horizontal queda en (52,42); el tiro vertical
+utiliza el anclaje del cañón levantado en los estudios, con la protección
+de paredes y techos existente. La marcha armada mantiene ocho fases y
+conserva la fase al cambiar entre caminar y disparar. Los cuadros de rodar
+se ajustan al túnel original. Los retratos expresivos, cadenas, armas,
+Muestra Nueve y la escena de espaldas del capítulo 12 se seleccionan solo
+para la partida secreta. El atlas original de Rook no se modifica.
+Las pruebas de cobertura exacta están en `tests/skin.mjs`.

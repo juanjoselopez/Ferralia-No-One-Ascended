@@ -37,11 +37,33 @@ check(`sin código, la partida nueva es de Rook (${await frame()})`, (await fram
 
 const lost = await g.page.evaluate(() => {
   const { player } = window.ferralia.game.scene.getScene('game'); const { state } = window.ferralia; state.data.bronya = true;
-  // «chained/up» está dibujada, pero ninguna escena la usa.
-  const frames = Object.keys(player.texture.frames).filter((name) => /^(rook|chained)\/(?!up\/)/.test(name));
-  return frames.filter((name) => !player.dressed(name).startsWith('bronya/') || !player.texture.has(player.dressed(name)));
+  const frames = Object.keys(player.texture.frames).filter((name) => /^(rook|chained|spear|maul)\//.test(name));
+  return frames.filter((name) => {
+    const target = name.startsWith('rook/') ? name.replace('rook/', 'bronya/') : `bronya/${name}`;
+    return player.dressed(name) !== target || !player.texture.has(target);
+  });
 });
-check(`cada pose tiene su par ${lost}`, !lost.length);
+check(`cada pose tiene su par exacto ${lost}`, !lost.length);
+const extras = await g.page.evaluate(() => {
+  const { player } = window.ferralia.game.scene.getScene('game');
+  const names = Object.keys(player.texture.frames);
+  const expected = names.filter((n) => /^nine\//.test(n)).map((n) => `bronya/${n}`);
+  expected.push('portrait/bronya', 'portrait/bronya_moved', 'portrait/bronya_glad', 'portrait/bronya_calm', 'portrait/bronya_nine',
+    ...[0,1,2].map((i) => `bronya/scene/pair12/${i}`));
+  return expected.filter((n) => !player.texture.has(n));
+});
+check(`retratos, Muestra Nueve y escena final completos ${extras}`, !extras.length);
+const animation = await g.page.evaluate(() => {
+  const { player } = window.ferralia.game.scene.getScene('game');
+  const counts = ['run', 'runshoot', 'shootup', 'roll'].map((action) => [action, player.scene.anims.get(`bronya/${action}`).frames.length]);
+  player.loop('rook/run');
+  const previous = player.anims.currentAnim.frames[3];
+  player.anims.setCurrentFrame(previous);
+  player.loop('rook/runshoot');
+  return { counts, stride: player.frame.name, overhead: player.overhead };
+});
+check(`carrera y disparo conservan ocho cuadros ${JSON.stringify(animation.counts)}`, animation.counts[0][1] === 8 && animation.counts[1][1] === 8);
+check(`cambiar a disparo conserva zancada ${animation.stride}`, animation.stride === 'bronya/runshoot/3');
 const sheets = await g.page.evaluate(() => window.ferralia.game.scene.getScene('game').player.texture.source.map(({ width, height, image }) => [width, height, image.width, image.height]));
 check(`cada lámina se recorta con su propia medida ${JSON.stringify(sheets)}`, sheets.every(([w, h, realW, realH]) => w === realW && h === realH));
 // La bola cabe donde cabe la de Rook.
@@ -52,6 +74,29 @@ const fits = await g.page.evaluate(() => {
 });
 check(`la bola no es más alta que la de Rook ${JSON.stringify(fits)}`, fits.every(([rook, bronya]) => bronya <= rook + 1));
 
+// Disparo real con teclado, captura del origen y vector entregados a Shots.
+await g.enter('watch', 'beacon', { flags: ['P-08', 'prologue.done'] });
+await g.wait(300);
+await g.page.evaluate(() => {
+  const { game, state } = window.ferralia;
+  state.data.bronya = true;
+  const scene = game.scene.getScene('game');
+  const { player, combat: { shots } } = scene;
+  const shoot = shots.shoot.bind(shots);
+  window.skinShots = [];
+  shots.shoot = (x,y,dx,dy,heavy) => {
+    window.skinShots.push({ dx,dy,reach:(x-player.x)*player.facing,rise:player.y-y });
+    return shoot(x,y,dx,dy,heavy);
+  };
+});
+await g.tap('c', 50);
+await g.wait(450);
+await g.down('ArrowUp');
+await g.tap('c', 50);
+await g.up('ArrowUp');
+const fired = await g.page.evaluate(() => window.skinShots);
+check(`disparo frontal desde la fila original ${JSON.stringify(fired)}`, fired.some((s) => Math.abs(s.dx)===1 && s.dy===0 && s.reach===16 && s.rise===20));
+check('disparo vertical sin componente horizontal', fired.some((s) => s.dx===0 && s.dy===-1));
 check(`sin errores ${g.errors}`, !g.errors.length);
 await g.browser.close();
 process.exitCode = failed ? 1 : 0;

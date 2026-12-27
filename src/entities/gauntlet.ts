@@ -107,13 +107,16 @@ export class Gauntlet {
   private throwSaw(): boolean {
     const { rook, game: { disc } } = this;
     const up = input.down('up');
-    if (!disc.throw(rook.x + (up ? 0 : rook.facing * 14), rook.y - (up ? 40 : 20), up ? 0 : rook.facing, up ? -1 : 0)) {
+    const [x, y] = state.data.bronya && !state.guest
+      ? up ? rook.overhead : [rook.x + rook.facing * 16, rook.y - 20]
+      : [rook.x + (up ? 0 : rook.facing * 14), rook.y - (up ? 40 : 20)];
+    if (!disc.throw(x, y, up ? 0 : rook.facing, up ? -1 : 0)) {
       disc.recall();
       return false;
     }
     playlog.shot();
     // «Quórum»: el disco no sale solo.
-    if (state.skill('quorum')) for (const lean of [-0.42, 0.42]) this.game.combat.shots.shoot(rook.x + (up ? 0 : rook.facing * 14), rook.y - (up ? 40 : 20), up ? lean : rook.facing * Math.cos(lean), up ? -Math.cos(lean) : Math.sin(lean), true);
+    if (state.skill('quorum')) for (const lean of [-0.42, 0.42]) this.game.combat.shots.shoot(x, y, up ? lean : rook.facing * Math.cos(lean), up ? -Math.cos(lean) : Math.sin(lean), true);
     this.game.noise.make(rook.x, rook.y - 20, NOISE.dash);
     this.point();
     return true;

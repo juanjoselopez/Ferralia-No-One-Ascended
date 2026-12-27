@@ -9,9 +9,10 @@ import type { Player } from './player';
 /** Dónde queda la cabeza en cada pose, desde los pies y hacia donde mira. Las que no están usan la primera. */
 const HEAD: Readonly<Record<string, readonly [x: number, y: number]>> = {
   'rook/idle': [1, -36], 'rook/swim': [3, -35], 'rook/run': [3, -36], 'rook/kneel': [1, -31], 'rook/dash': [12, -34], 'rook/fall': [2, -38], 'rook/hurt': [0, -37], 'rook/sit': [1, -28],
+  'bronya/idle': [3, -38], 'bronya/swim': [12, -22], 'bronya/run': [3, -36], 'bronya/kneel': [3, -28], 'bronya/dash': [12, -27], 'bronya/fall': [3, -36], 'bronya/hurt': [1, -36], 'bronya/sit': [2, -25],
 };
 /** Girando no hay cabeza que seguir. */
-const HIDDEN = new Set(['rook/roll']);
+const HIDDEN = new Set(['rook/roll', 'bronya/roll']);
 
 export function addVisor(game: GameScene, rook: Player): Phaser.GameObjects.Image {
   const visor = game.add.image(rook.x, rook.y, ATLAS, 'fx/visor/0').setDepth(DEPTH.player + 0.5).setVisible(false);

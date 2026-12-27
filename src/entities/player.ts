@@ -1,4 +1,5 @@
 /** Rook: movimiento, guantelete e Impulso. El muro y la picada están en aerial.ts; la llave, en wrench.ts. */
+import muzzleMap from '../assets/bronya-muzzles.json';
 import { audio } from '../audio/engine';
 import { type Element, PANIC } from '../config/ailments';
 import { DEPTH, TILE } from '../config/display';
@@ -44,7 +45,7 @@ const RETURN = { fadeMs: 380, ecoPx: 34 } as const;
 
 /** Boca del cañón al apuntar hacia arriba: cuánto adelante del cuerpo y a qué altura. */
 const ROOK_MUZZLE = [2, 40] as const;
-const BRONYA_MUZZLE = [19, 58] as const;
+const BRONYA_MUZZLE = muzzleMap['bronya/shootup/0'] as [number, number];
 
 export class Player extends Actor {
   /** Mientras hay diálogo o cinemática, Rook no responde. */
@@ -733,7 +734,7 @@ export class Player extends Actor {
 
   /** De dónde sale un tiro hacia arriba: la boca del cañón. Con una pared encima, se corre hacia adentro. */
   get overhead(): [number, number] {
-    let [reach, rise]: readonly [number, number] = state.data.bronya ? BRONYA_MUZZLE : ROOK_MUZZLE;
+    let [reach, rise]: readonly [number, number] = state.data.bronya && !state.guest ? BRONYA_MUZZLE : ROOK_MUZZLE;
     const { room } = this.game;
     const buried = (up: number): boolean => room.isSolid(this.x + this.facing * reach, this.y - up);
     // Bajo un techo sale de más abajo; con una pared delante, de más cerca.
@@ -742,7 +743,7 @@ export class Player extends Actor {
     return [this.x + this.facing * reach, this.y - rise];
   }
 
-  /** Con la apariencia secreta, cada pose tiene su par. Las de cadenas usan la misma pose, sin cadenas. */
+  /** Con la apariencia secreta, cada pose tiene su par. Las armas y las cadenas tienen sus propios cuadros. */
   private dressed(key: string): string {
     const skin = state.guest ? 'miri' : state.data.bronya ? 'bronya' : undefined;
     if (!skin) return key;
