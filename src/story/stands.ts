@@ -19,6 +19,8 @@ export function release(game: GameScene): void {
   game.ui.letterbox(false);
   game.locked = false;
   game.player.frozen = false;
+  // La escena la hizo caminar hasta su lugar: ahora vuelve a acompañar.
+  if (game.miri?.mode === 'stay') game.miri.mode = 'follow';
 }
 
 /** Quita de la sala a quienes la escena va a colocar en otro lado. */

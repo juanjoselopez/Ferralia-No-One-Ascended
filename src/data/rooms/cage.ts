@@ -59,7 +59,7 @@ export const CAGE_ROOMS: RoomDef[] = [
     solids: [[0, 24, 30, 8], [40, 26, 18, 6], [70, 24, 30, 8], [0, 0, 1, 20], [99, 0, 1, 20], [0, 0, 100, 2]],
     platforms: [[32, 23, 4], [60, 25, 4], [66, 23, 3], [46, 21, 5], [40, 16, 5]],
     spikes: [[30, 31, 10], [58, 31, 12]],
-    props: [...row('cagebars', 24, 14, 82), ...row('paperlamp', 24, 77)],
+    props: [...row('cagebars', 24, 14, 82)],
     beacon: { x: 90, y: 24, spawn: 'beacon' },
     enemies: [['jumper', 50, 26]],
     pickups: [{ kind: 'item', id: 'stray.6', x: 42.5, y: 16, talk: 'C8-stray' }],

@@ -37,6 +37,8 @@ export class Gloom {
   readonly lights: Light[] = [];
   /** Cuánta penumbra: 1 es toda. Las escenas la bajan. */
   level = 1;
+  /** Cuánta de la luz es de Rook: baja cuando el farol lo lleva otra persona. */
+  own = 1;
   private flashes: { x: number; y: number; r: number; left: number; ms: number }[] = [];
   private readonly context: CanvasRenderingContext2D;
   private readonly texture: Phaser.Textures.CanvasTexture;
@@ -105,7 +107,7 @@ export class Gloom {
     context.fillStyle = `rgba(${INK},${dark * this.level})`;
     context.fillRect(0, 0, VIEW_W, VIEW_H);
     context.globalCompositeOperation = 'destination-out';
-    this.hole(game.player.x, game.player.y - 22, near, far, HALO[this.shade]);
+    this.hole(game.player.x, game.player.y - 22, near * this.own, far * (0.5 + this.own / 2), HALO[this.shade] * (0.4 + this.own * 0.6));
     this.beam();
     for (const { x, y, r, on, strength = 0.95 } of this.lights) if (on) this.hole(x, y, r * 0.2, r + Math.sin(game.time.now / 90 + x) * 2, strength);
     if (state.skill('tracer')) for (const shot of game.combat.shots.tracers) this.hole(shot.x, shot.y, 6, 62, 0.8);

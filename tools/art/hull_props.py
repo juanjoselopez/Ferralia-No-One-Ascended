@@ -373,6 +373,21 @@ def rivetpile():
     return c.outline().image()
 
 
+def extractor():
+    """Extractor empotrado: marco cuadrado, rejilla y aspas en sombra. No se parece al molinete que mueve el chip de Viento."""
+    c = Canvas(76, 76)
+    c.part([poly((4, 4), (72, 4), (72, 72), (4, 72))], "#6A7284", shade=5)
+    c.flat([ell(38, 38, 28)], "#1C1A2C")
+    for k in range(3):
+        a = k * 2 * pi / 3 + .5
+        c.part([poly((38 + cos(a) * 5, 38 + sin(a) * 5), (38 + cos(a - .42) * 26, 38 + sin(a - .42) * 26), (38 + cos(a + .42) * 26, 38 + sin(a + .42) * 26))], "#3A3C52", shade=2)
+    for y in range(16, 64, 9):
+        c.flat([cap(12, y, 64, y, .8)], "#7E8698")
+    for x, y in ((10, 10), (66, 10), (10, 66), (66, 66)):
+        c.part([ell(x, y, 2.4)], "#A8B0C0", shade=1)
+    return c.outline().image()
+
+
 def recorder(on):
     """El grabador del camarote: siempre la misma bienvenida."""
     c = Canvas(56, 44)
@@ -506,7 +521,7 @@ def ballast():
 
 def scenery() -> dict:
     out = {"cranehead": cranehead(), "bulkhead": bulkhead(), "blastdoor": blastdoor(), "loose": loose(), "hullstrut": strut(), "shiprib": rib(), "bigship": lyingship(), "anchor": anchor(), "smallbunks": bunks(), "vests": vests(), "bleachers": bleachers(), "fishstall": fishstall(), "sewing": sewing(), "testtub": testtub(),
-           "toyship": toyship(), "dropsign": tapcistern(), "rivetpile": rivetpile(), "captainbed": captainbed(), "brotherphoto": shipphoto(), "maingun": maingun(), "deckgun": maingun().crop((0, 0, 260, 69)), "brassband": brassband(), "asktable": asktable(), "fulltray": fulltray()}
+           "toyship": toyship(), "dropsign": tapcistern(), "rivetpile": rivetpile(), "extractor": extractor(), "captainbed": captainbed(), "brotherphoto": shipphoto(), "maingun": maingun(), "deckgun": maingun().crop((0, 0, 260, 69)), "brassband": brassband(), "asktable": asktable(), "fulltray": fulltray()}
     for w, h, color in ((3, 2, RUST), (3, 3, "#5E7E8A"), (4, 2, "#8A6A8A"), (5, 2, "#5E7E8A"), (6, 2, RUST), (6, 4, HULL), (2, 5, "#5E7E8A"), (8, 1, HULL), (3, 1, HULL), (6, 1, HULL), (4, 1, HULL), (2, 4, RUST), (4, 4, "#8A6A8A")):
         out[f"container/{w}x{h}"] = container(w, h, color)
     for i in range(2):

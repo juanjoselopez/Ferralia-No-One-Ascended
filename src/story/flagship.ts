@@ -56,6 +56,9 @@ const deck: Story = (game) => {
       boss.onBackfire = () => {
         if (game.once('C9-harrow-fire')) void game.ui.bark('C9-harrow-fire');
       };
+      boss.onBroadside = () => {
+        if (game.once('C9-harrow-broadside')) void game.ui.bark('C9-harrow-broadside');
+      };
       gates = await bossFight(game, { boss, flag: 'harrow.1', subtitle: 'boss.harrow.sub', intro: 'C9-harrow', hint: 'hint.harrow', xp: 0, music: 'boss', quiet: true, more: true, stays: (still) => (fallen = still), after: 'none' });
     }
     await launch(game, gates ?? [0, 39].map((column) => dropGate(game, column, FLOOR)), fallen);

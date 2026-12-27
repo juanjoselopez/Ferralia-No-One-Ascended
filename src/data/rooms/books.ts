@@ -60,16 +60,16 @@ export const BOOK_ROOMS: RoomDef[] = [
   {
     // El archivo de lo que no se debe leer. La balanza está del otro lado de la reja.
     ...BOOKS, id: 'bk_vault', name: 'room.bk_vault', width: 100, height: 34, map: [45.8, 2.4, 2.8, 1],
-    solids: [[0, 28, 100, 6], [0, 0, 1, 24], [99, 0, 1, 24], [0, 0, 100, 3], [30, 3, 2, 21], [76, 3, 2, 21], [44, 20, 8, 8]],
+    solids: [[0, 28, 100, 6], [0, 0, 1, 24], [99, 0, 1, 24], [0, 0, 100, 3], [30, 3, 2, 21], [76, 3, 2, 21], [86, 3, 1, 21], [44, 20, 8, 8]],
     carve: [[60, 28, 4, 4]],
     grates: [{ column: 30, floor: 28 }],
     parcels: [[40, 28], [50.8, 20]],
     scales: [{ id: 'scale.vault', a: [70, 18], b: [62, 29.6], load: [2, 0], column: 76, floor: 28 }],
     chalks: [{ id: 'chalk.vault', column: 86, floor: 28 }],
-    platforms: [[8, 23, 5], [14, 18, 5], [6, 13, 6], [34, 16, 6], [56, 15, 6], [84, 20, 6]],
+    platforms: [[8, 23, 5], [14, 18, 5], [6, 13, 6], [34, 16, 6], [56, 15, 6], [88, 20, 6]],
     props: [...row('shelf/2', 28, 16), ...row('desk10/0', 28, 36), ...row('paperpile/0', 28, 54), ...row('desk10/1', 28, 94), ...row('chalkmark', 25, 82)],
     enemies: [['stamper', 20, 28], ['taker', 56, 28], ['abacus', 82, 28]],
-    pickups: [{ kind: 'core', id: 'core.vault', x: 9, y: 13 }, { kind: 'item', id: 'item.oldhat', x: 59, y: 15, talk: 'C10-hat' }, { kind: 'item', id: 'late.5', x: 87, y: 20, talk: 'C10-late' }],
+    pickups: [{ kind: 'core', id: 'core.vault', x: 9, y: 13 }, { kind: 'item', id: 'item.oldhat', x: 59, y: 15, talk: 'C10-hat' }, { kind: 'item', id: 'late.5', x: 91, y: 20, talk: 'C10-late' }],
     hints: [{ x: 82, range: 4, text: 'hint.chalkwall', until: 'chalk.vault' }],
     exits: [{ rect: [0, 24, 1, 4], to: 'bk_tinta', spawn: 'right' }, { rect: [99, 24, 1, 4], to: 'bk_aire', spawn: 'left' }],
     spawns: { left: [3, 28], right: [96.5, 28] },
@@ -112,7 +112,7 @@ export const DECK_ROOMS: RoomDef[] = [
   {
     // El palo mayor. En la vela hay una cuenta de diez pueblos.
     ...DECK, id: 'dk_mast', name: 'room.dk_mast', width: 60, height: 60, map: [39, 0, 2, 2], gale: 26,
-    solids: [[0, 56, 60, 4], [0, 0, 1, 52], [59, 0, 1, 52], [40, 40, 19, 1], [1, 30, 14, 1]],
+    solids: [[0, 56, 60, 4], [0, 0, 1, 52], [59, 0, 1, 52], [40, 40, 19, 1], [48, 41, 1, 11], [1, 30, 14, 1]],
     platforms: [[8, 52, 5], [16, 48, 5], [22, 44, 14], [30, 36, 5], [22, 33, 5], [18, 26, 5], [22, 22, 16], [42, 18, 5], [48, 14, 6], [12, 16, 6]],
     rings: [[44, 32], [12, 24]],
     bulkheads: [{ id: 'bulk.mast', column: 48, floor: 56 }],

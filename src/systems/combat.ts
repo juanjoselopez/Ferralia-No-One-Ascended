@@ -58,6 +58,8 @@ export class Combat {
   }
 
   tick(dt: number): void {
+    // Con Rook en el suelo no pasa nada más: un jefe que cambiara de fase abriría su diálogo encima de la derrota.
+    if (this.game.fallen) return;
     // Durante diálogos y cinemáticas el combate se detiene por completo.
     const held = this.game.player.frozen;
     for (const enemy of [...this.enemies]) {

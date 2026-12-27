@@ -29,7 +29,9 @@ export class Riding {
     const steady = over && !player.dropping && !player.dashing && body.velocity.y >= Math.min(0, deck.body.velocity.y) - 1;
     this.grip = !steady ? 0 : body.touching.down ? GRIP_MS : this.grip - this.game.game.loop.delta;
     if (this.grip <= 0) return false;
-    if (deck.body.velocity.y > 0) body.setVelocityY(Math.max(body.velocity.y, deck.body.velocity.y + PRESS));
+    this.game.player.borne();
+    // También con la plataforma quieta: sin empuje, los pies se despegan un cuadro sí y otro no.
+    if (deck.body.velocity.y >= 0) body.setVelocityY(Math.max(body.velocity.y, deck.body.velocity.y + PRESS));
     return true;
   }
 }

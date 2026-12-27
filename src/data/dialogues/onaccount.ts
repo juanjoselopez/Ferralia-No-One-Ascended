@@ -16,9 +16,9 @@ export const ON_ACCOUNT: Record<string, Step[]> = {
   'C10-air-later': [...say('aire', 'C10-air-later.1')],
   'C10-air-told': [...say('julian', 'C10-air-told.1')],
   'C10-names-end': [
-    ...say('eco', 'C10-names-end.1'),
-    ...say('rook', 'C10-names-end.2'),
-    ...say('eco', 'C10-names-end.3'),
+    ...say('eco', 'C10-names-end.1', 'C10-names-end.2'),
+    ...say('rook', 'C10-names-end.3'),
+    ...say('eco', 'C10-names-end.4'),
   ],
   'C10-ofelia-1': [
     ...say('ofelia', 'C10-ofelia-1.1', 'C10-ofelia-1.2'),

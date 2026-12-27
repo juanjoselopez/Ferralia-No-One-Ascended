@@ -14,7 +14,10 @@ import { addRod, type Lure } from '../systems/storm';
 import { addBoss, bossFight } from './bosses';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { wakes } from './awake';
+import { carryPaperLamp, isLit, LIT } from './paperlamp';
 import { setDown } from './passing';
+import { release } from './stands';
 import { weather } from './tendido';
 import { talkOnce, teach } from './undercity';
 
@@ -22,16 +25,40 @@ const FLOOR = 19;
 
 const ring: Story = (game) => {
   weather(game);
-  if (state.ecoSleeps) talkOnce(game, 17, 'C8-08');
+  carryPaperLamp(game);
+  if (!state.ecoSleeps) return;
+  if (!isLit()) void lightsUp(game);
+  talkOnce(game, 17, 'C8-08');
 };
 
-const dark: Story = (game) => weather(game);
+/** Sin Eco no se ve nada. Miri busca en el bolsillo. */
+async function lightsUp(game: GameScene): Promise<void> {
+  const { player, miri, ui } = game;
+  await game.until(() => player.grounded && !player.frozen);
+  player.frozen = true;
+  game.locked = true;
+  ui.letterbox(true);
+  await miri?.runTo(player.x + 26);
+  miri?.face(-1);
+  player.face(1);
+  await game.wait(300);
+  await ui.talk('C8-dark');
+  audio.sfx('lampOn');
+  state.set(LIT);
+  await game.wait(700);
+  await ui.talk(LIT);
+  state.keep();
+  release(game);
+}
 
-/** Un farol de papel, y nada más. */
+const dark: Story = (game) => {
+  weather(game);
+  carryPaperLamp(game);
+};
+
+/** Donde no llega la tormenta: el farol en el suelo, y un rato sentados al lado. */
 const shelter: Story = (game) => {
-  const lamp = { x: 77 * TILE, y: 22 * TILE, r: 92, on: state.has('C8-09') };
-  game.gloom?.lights.push(lamp);
-  const glow = game.fx.glow(lamp.x, lamp.y, 1.1).setVisible(lamp.on);
+  const lamp = carryPaperLamp(game);
   if (!state.ecoSleeps || state.has('C8-09')) return;
   game.when(74, () => void (async () => {
     const { player, miri, ui } = game;
@@ -45,18 +72,15 @@ const shelter: Story = (game) => {
     }
     player.face(1);
     await game.wait(500);
-    audio.sfx('lampOn');
-    lamp.on = true;
-    glow.setVisible(true);
+    lamp?.rest({ x: 77 * TILE, y: 24 * TILE });
     audio.music('chamber');
     await game.wait(700);
     await ui.talk('C8-09');
+    lamp?.rest();
     state.set('C8-09');
     state.healFully();
     state.keep();
-    ui.letterbox(false);
-    game.locked = false;
-    player.frozen = false;
+    release(game);
     audio.music('cage');
   })());
 };
@@ -69,6 +93,7 @@ const NEST = { x: 20, wide: 40 } as const;
 
 const nest: Story = (game) => {
   weather(game);
+  carryPaperLamp(game);
   if (state.has('C8-wake')) return audio.music('cage');
   if (state.has('thunder.dead')) return void wakes(game);
   void (async () => {
@@ -109,51 +134,6 @@ const nest: Story = (game) => {
     await wakes(game);
   })();
 };
-
-/** El Trueno no huye. Roza a Eco con un ala. */
-async function wakes(game: GameScene): Promise<void> {
-  const { player, ui, gloom, storm } = game;
-  if (storm) storm.resting = true;
-  await ui.closeCurtain('fade');
-  stage(game, 15, 1);
-  game.miri?.destroy();
-  delete game.miri;
-  game.things.addPerson('miri', 11.6, FLOOR);
-  const bird = game.add.sprite(25 * TILE, FLOOR * TILE + 4, ATLAS, 'thunder/idle/0').setOrigin(0.5, 1).setDepth(DEPTH.npc).setFlipX(true).play('thunder/free');
-  const eco = game.add.sprite(17.4 * TILE, FLOOR * TILE - 34, ATLAS, 'eco/idle/0').setDepth(DEPTH.npc + 1).setTint(0x4a5270);
-  if (gloom) gloom.level = 0.62;
-  game.gloom?.lights.push({ x: bird.x, y: bird.y - 60, r: 150, on: true });
-  await game.wait(900);
-  ui.openCurtain('fade');
-  await game.wait(1500);
-  // El roce, y un ojo de otro color.
-  game.tweens.add({ targets: bird, x: 23 * TILE, duration: 900, ease: 'Sine.inOut' });
-  await game.wait(1000);
-  game.volts.zap(bird.x - 40, bird.y - 60, eco.x, eco.y, 1.8, 500);
-  audio.sfx('thunder');
-  game.cameras.main.flash(260, 200, 230, 255);
-  eco.setTint(0xffb070).play('eco/idle');
-  await game.wait(900);
-  await ui.talk('C8-wake');
-  eco.clearTint();
-  audio.sfx('eco');
-  await game.wait(800);
-  await ui.talk('C8-wake-up');
-  // Se va, y la nube con él.
-  audio.sfx('gust');
-  game.tweens.add({ targets: bird, y: -60, x: 34 * TILE, duration: 2300, ease: 'Sine.in' });
-  await game.wait(1600);
-  audio.sfx('thunder');
-  await game.wait(900);
-  ui.letterbox(false);
-  await teach(game, 'storm');
-  player.frozen = true;
-  state.set('thunder.dead');
-  state.set('C8-wake');
-  state.healFully();
-  state.save({ room: 'co_lobby', spawn: 'beacon' });
-  game.travel({ room: 'co_lobby', spawn: 'left', by: 'fade' });
-}
 
 // ------------------------------------------------------------ la Corona
 

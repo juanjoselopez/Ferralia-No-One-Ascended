@@ -30,9 +30,9 @@ export function nightPlan(game: GameScene): boolean {
 
 const TRAIN_COLUMN = 27;
 
-/** El Andén de carga a medianoche. El tren espera hasta que Rook sube por primera vez. */
+/** El Andén de carga a medianoche. El tren espera hasta que Rook sube por primera vez, y desde entonces pasa todas las noches: es el camino a Candil. */
 export function nightPlatform(game: GameScene): void {
-  if (!state.has('C5-01') || state.has('C5-10')) return;
+  if (!state.has('C5-01')) return;
   game.add.image(TRAIN_COLUMN * TILE, 19 * TILE + 1, ATLAS, 'prop/nighttrain').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3);
   if (state.has('C5-03')) return;
   const queue = [['neighbor', 13], ['worker', 15.4], ['neighbor', 33.6], ['traveler', 35.4]] as const;

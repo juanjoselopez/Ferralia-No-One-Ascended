@@ -217,25 +217,31 @@ def agua() -> Portrait:
 
 
 def simon() -> Portrait:
-    """Agua, sin la máscara: la marca de la correa y unos ojos que no se acostumbran a la luz."""
+    """Agua, sin la máscara: un caimán grande de mirada chica, la marca pálida de la correa y unos ojos que no se acostumbran a la luz."""
     p = Portrait()
-    skin, pale = "#4E7A56", "#C8D09A"
-    shoulders(p, HOOD, 72, -6, 78, 6)
-    p.part(curve((12, 60), (30, 62), (52, 66), (72, 68), (86, 66), (87, 78, 1), (66, 78), (42, 78), (20, 74)), pale, depth=8, cast=.22)
-    p.part(curve((8, 42), (24, 36), (44, 42), (62, 50), (78, 52), (87, 54, 1), (87, 68, 1), (68, 67), (44, 66), (20, 64), (7, 56)), skin, depth=12, cast=.24)
-    for k in range(7):
-        p.part(curve((34 + k * 7.6, 65 + k * .3, 1), (39 + k * 7.6, 65.4 + k * .3, 1), (36.6 + k * 7.6, 72, 1)), "#FFF6E0", depth=1, line=.5, cast=.08)
-    p.part(oval(80, 52, 5, 3.6), skin, depth=3, cast=.16)
-    p.fill(oval(81, 51.6, 1.8, 1.2), "#1A2A1E", .3)
-    head = p.part(curve((6, 48), (4, 28), (16, 14), (34, 12), (48, 20), (54, 36), (46, 50), (24, 56)), skin, depth=15, cast=.24)
-    p.part(oval(34, 24, 14, 13), skin, depth=9, cast=.22)
-    p.part(oval(52, 30, 8, 9), skin, depth=6, cast=.18)
-    for x, y in ((10, 20), (18, 11), (28, 6)):
-        p.part(curve((x - 6, y + 5, 1), (x - 1, y - 8, 1), (x + 6, y + 3, 1)), "#38603E", depth=2, line=.6, cast=.14)
-    eyes(p, "big", (28, 19), (49, 24), "#B89A30", "#3E6846", "#F8F0C8")
-    worried(p, (40, 13), (50, 19), "#2E5236", 1.4)
-    p.ink([(6, 34), (16, 42), (30, 46), (44, 50)], (1, 1.6, 1.4, .6), "#8AAA7E", head)   # Donde iba la correa.
-    p.ink([(40, 36), (46, 44), (56, 48)], (.5, .9, .4), "#7A9E76")
+    skin, dark, pale = "#5C8A5E", "#3E6846", "#D8D6A4"
+    shoulders(p, HOOD, 70, -6, 84, 6)
+    for x, y, k in ((8, 40, 1), (12, 25, 1.1), (22, 13, 1.1), (36, 7, 1)):   # Placas de la nuca, bajas y gastadas.
+        p.part(curve((x - 6 * k, y + 6), (x - 2 * k, y - 5 * k, 1), (x + 6 * k, y + 4)), dark, depth=3, line=.6, cast=.14)
+    p.part(curve((18, 56), (30, 74), (48, 79), (64, 73), (70, 58), (44, 52)), pale, depth=9, cast=.22)   # Papada.
+    head = p.part(curve((9, 44), (11, 26), (24, 14), (42, 11), (59, 15), (69, 28), (70, 44), (60, 58), (40, 63), (18, 58)), skin, depth=20, cast=.24)
+    for x, y, rx, ry in ((27, 22, 12, 10.5), (57, 22, 10, 9.5)):   # Los ojos van arriba, en dos lomas.
+        p.part(oval(x, y, rx, ry), skin, depth=9, cast=.2)
+    snout = p.part(curve((23, 42), (34, 35), (50, 34), (64, 39), (72, 52), (71, 63), (60, 70), (42, 70), (28, 64), (22, 53)), skin, depth=15, cast=.26, lift=.06)
+    p.light(curve((34, 38), (48, 36), (60, 40), (64, 48), (50, 45), (36, 46)), .1, .9, snout)
+    for x in (43, 59):   # Narinas, al final del hocico.
+        p.part(oval(x, 50, 5.2, 3.6), skin, depth=4, cast=.16)
+        p.fill(oval(x + .4, 50.4, 2, 1.3), "#1E3024", .3)
+    p.ink([(23, 66), (29, 61.4), (42, 60), (57, 60), (66, 61.6), (72, 66)], (.5, 1, .9, .9, 1, .5), "#223A2A")   # Boca cerrada, larga, caída en las comisuras.
+    for x, y in ((31, 61.6), (39, 60.6), (56, 60.6), (64, 61.8)):
+        p.part(curve((x - 1.8, y, 1), (x + 1.8, y, 1), (x, y + 4.4, 1)), "#FFF6E0", depth=1, line=.4, cast=.06)
+    for x, y, r in ((15, 47, 1.6), (20, 51, 1.2), (14, 53, 1), (52, 58, 1), (37, 57, 1.1), (65, 57, 1)):
+        p.fill(oval(x, y, r), dark, .5, head)
+    p.fill(ribbon([(8, 35), (16, 38.6), (24, 40)], (1.5, 1.6, .5)), "#B4CFA2", .4, head)   # Donde iba la correa: la piel quedó más clara.
+    p.fill(ribbon([(71, 33), (67, 36), (62, 37)], (1.3, 1.3, .4)), "#B4CFA2", .4, head)
+    eyes(p, "big", (21, 16), (52, 16), "#B8862E", dark, "#FBF2CC")
+    brow(p, [(19, 16), (26, 13), (34, 11.6)], "#2A4A32", 1.3)
+    brow(p, [(51, 12), (57, 13), (63, 16)], "#2A4A32", 1.1)
     return p
 
 

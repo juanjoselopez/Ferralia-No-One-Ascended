@@ -26,7 +26,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-26 |
 | Etapa | Prólogo y capítulos 1 a 11 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor pase sus notas de los capítulos 7 a 11. Planear el capítulo 12. Confirmar las decisiones de los capítulos 4 y 6 |
+| Próximo paso | Que el autor pase sus notas del capítulo 11. Planear el capítulo 12. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -233,6 +233,22 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 - **Pruebas nuevas:** `tests/afloat.mjs`, y las opciones `--saltos` y `--pelicula` de `tests/run.mjs`.
 - **Corrección:** los troncos de la última corta (capítulo 4) quedaban quietos en el aire en vez de caer.
 - **Sin validar por una persona:** si los tiempos se sienten bien y si algún fondo compite con lo que se juega.
+
+### 2026-12-26 · Veinticinco notas del autor sobre los capítulos 8 a 10
+
+- **Barcos inclinados:** el dibujo bajaba para un lado y Rook resbalaba para el otro, en el Casco Vacío y con Harrow. Ahora coinciden, y Rook resbala con los brazos abiertos en vez de caminar solo. En el Varadero se ve hacia dónde corre el agua.
+- **Partida trabada tras perder:** si el jefe cambiaba de fase justo al caer Rook, su diálogo quedaba abierto en la partida siguiente. Corregido para todos los jefes.
+- **Bucles entre salas:** la salida por la que se entró no funciona hasta soltar la flecha.
+- **Brújula:** ya no propone salidas que dejaron de existir. El tren nocturno vuelve a pasar después del capítulo 5, así Candil se puede visitar a pie.
+- **Puertas en medio de la nada:** la de tiza de los Libros, el mamparo del mástil, el del Casco tres, la raíz de las Esclusas y la de Hielo y brasa ahora llegan al techo. La compuerta de la proa cierra la puerta de entrada.
+- **Se ve por dónde se baja:** escotilla y escalera en el Entrepuente, escalera en la Bobina.
+- **Cajas:** Rook ya no tiembla encima. **Sacos de Grano:** rotos, dejan pasar los disparos. **Silo:** la plataforma que no llevaba a nada es ahora un atajo entre dos pisos.
+- **Ventiladores:** los de adorno tienen otro dibujo, y lo que la Chispa mueve chisporrotea al pasar cerca.
+- **Harrow en cubierta:** de frente casi no recibe daño, señala dos veces a media vida y ordena una andanada que solo deja dos huecos, uno a su lado.
+- **Escenas:** sin Eco, el farol lo lleva Miri. Del collar del Trueno sale un cable que lleva a la mansión de Kade. La esclusa se abre, Rook nada y el agua baja. A Lía se la ve, y lleva dos faroles. El brote sigue en la mesa, y «Hablar» aparece donde está cada quien.
+- **Diálogos más claros:** el farol, la lista de nombres de Eco y el papel de Barnaby. **Retrato nuevo** de Simón.
+- **Prueba nueva:** `tests/playnotes.mjs`.
+- **Sin validar por una persona:** si Harrow quedó con la dificultad justa y si la luz de Miri alcanza en la Jaula.
 
 ### 2026-12-26 · Capítulo 11 completo: Nadie ascendió
 

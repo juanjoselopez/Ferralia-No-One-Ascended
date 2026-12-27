@@ -33,6 +33,9 @@ export interface Conductor {
   ready?(): boolean;
 }
 
+/** Cada cuánto avisa lo que se puede usar con la Chispa, y desde qué distancia. */
+const HAIL = { everyMs: 1300, reachPx: 230 } as const;
+
 export class Eco extends Phaser.GameObjects.Sprite {
   readonly conductors: Conductor[] = [];
   /** Altura a la que flota sobre los pies de Rook. */
@@ -41,6 +44,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
   private cooldown = 0;
   private clock = 0;
   private tension = 0;
+  private calling = 0;
   /** Una escena lo mueve: no sigue a Rook. */
   led = false;
   private hp = state.data.hp;
@@ -67,6 +71,16 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.tension -= dt;
     this.notice();
     this.emotes.tick(dt, this.mood(), this.x, this.y);
+    this.hail(dt);
+  }
+
+  /** Lo que la Chispa puede mover chisporrotea al pasar cerca: así se distingue de lo que solo es decorado. */
+  private hail(dt: number): void {
+    const { player, fx } = this.game;
+    this.calling -= dt;
+    if (this.calling > 0 || player.frozen) return;
+    this.calling = HAIL.everyMs;
+    for (const { x, y, ready } of this.conductors) if (Math.hypot(x - player.x, y - player.y + 24) < HAIL.reachPx && (ready?.() ?? true)) fx.spark(x + (Math.random() - 0.5) * 18, y + (Math.random() - 0.5) * 18);
   }
 
   /** El ojo cuenta cómo está el Foco: encendido, apagado por un Destello o a punto de volver. */

@@ -98,7 +98,7 @@ export const TWEEN_ROOMS: RoomDef[] = [
     platforms: [[24, 18, 5], [54, 18, 5], [92, 18, 5]],
     props: [
       ...row('hammock/0', 18, 14, 74), ...row('hammock/1', 18, 34, 84), ...row('hammock/2', 18, 44), ...row('hammock/2', 9, 36, 72), ...row('hammock/0', 9, 46), ...row('hammock/1', 9, 82),
-      ...row('lantern10', 7, 28, 60, 98), ...row('namestrings', 21, 54), ...row('clothesline', 23, 86), ...row('barrel', 23, 6), ...row('longtable/1', 23, 66),
+      ...row('lantern10', 7, 28, 60, 98), ...row('namestrings', 21, 54), ...row('clothesline', 23, 86), ...row('barrel', 23, 6), ...row('longtable/1', 23, 66), ...row('hatchplate', 23, 78), ...row('ladder', 13, 41), ...row('ladder', 9, 41),
     ],
     beacon: { x: 24, y: 23, spawn: 'beacon' },
     pickups: [{ kind: 'core', id: 'core.tween', x: 86, y: 13 }],

@@ -435,6 +435,8 @@ WALL = [Pose(bob=-1, lean=-.3, legs=((.9, 1.5), (.5, 1.1)), arm=2.3, elbow=.3, b
 DIVE = [Pose(bob=-3, lean=.2, legs=((1.0, 1.7), (.6, 1.5)), arm=.25, elbow=-.2, tool=.05, tail=1.3, flare=-.6, ears=1)]
 GLIDE = [Pose(bob=-1, legs=((.3 + d, .6), (-.4 + d, .5)), arm=2.8, elbow=-.1, back_arm=-2.8, tail=.4 + d, flare=2.4, ears=-.3) for d in (0, .15)]
 SWING = [Pose(bob=-1, lean=l, legs=((.5 + d, .8), (.1 + d, .7)), arm=3.1, elbow=0, back_arm=.6, tail=d * 2, flare=1.6 + d * 3, ears=-.2) for l, d in ((.1, 0), (.2, .25))]
+# Algo arrastra a Rook: pies clavados, rodillas dobladas y brazos abiertos para no caerse.
+BRACE = [Pose(crouch=4, bob=b, legs=((.75, .5), (-.75, .3)), arm=1.9 + d, elbow=.2, back_arm=-1.9 + d, tail=.7 - d, flare=1.8, ears=.5) for b, d in ((0, 0), (.6, .16))]
 KNEEL = [Pose(crouch=5, arm=.7, elbow=.6, bob=b, tail=-.6) for b in (0, .5)]
 SCARED = [Pose(crouch=5, arm=2.4, elbow=1.1, back_arm=2.3, tail=t, ears=1.4, blink=True) for t in (-.4, -.1)]
 FLY = [Pose(bob=-6 + b, lean=.75, legs=((-.35, .9), (-.7, .8)), arm=.9, elbow=.5, back_arm=-.7, tail=-.5 + b * .3, flare=3, ears=.8, jet=j) for b, j in ((0, 7), (.6, 11), (0, 5), (-.6, 9))]
@@ -639,7 +641,7 @@ def people_frames() -> dict:
     """Todos los fotogramas, con nombres del tipo «rook/run/3»."""
     sets = {
         "rook": {"idle": idle(), "run": run(), "runshoot": run(arm=1.57), "jump": JUMP, "fall": FALL, "dash": DASH,
-                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "swing": SWING, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE,
+                 "hurt": HURT, "slash": SLASH, "slash2": SLASH2, "slash3": SLASH3, "spin": SPIN, "thrust": THRUST, "upslash": UPSLASH, "shoot": SHOOT, "airshoot": AIRSHOOT, "kneel": KNEEL, "brace": BRACE, "swing": SWING, "shootup": SHOOTUP, "glide": GLIDE, "wall": WALL, "dive": DIVE,
                  "swim": [Pose(bob=1 + b, lean=.25, legs=((.7 - k, .5), (-.5 + k, .7)), arm=1.3 + k, elbow=.3, back_arm=-1.2 - k, flare=2) for b, k in ((0, 0), (.6, .5), (0, .9), (.6, .5))],
                  "hammer": [Pose(bob=-1, lean=-.7, legs=((.6, .5), (-.6, .2)), arm=3.5, elbow=.5, tool=3.9, back_arm=3, flare=-.4), Pose(bob=-3, lean=-.8, legs=((.7, .9), (-.4, .5)), arm=3.8, elbow=.5, tool=4.4, back_arm=3.4, flare=-.8, ears=-.4),
                             Pose(bob=1, lean=.9, legs=((1.1, .8), (-.8, .3)), arm=1.7, elbow=0, tool=1.7, back_arm=1.5, flare=4), Pose(bob=4, lean=1.3, legs=((1.2, 1.1), (-1, .4)), arm=.8, elbow=0, tool=.75, back_arm=.8, flare=3)],

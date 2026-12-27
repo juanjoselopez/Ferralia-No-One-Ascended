@@ -27,7 +27,7 @@ import { lastNight } from './posts';
 import { nightOne } from './store';
 import type { Story } from './index';
 import { lightLeftOn, nightPlan } from './nightshift';
-import { jarSprout } from './manor';
+import { jarSprout, sproutOnTable } from './manor';
 import { packedBag } from './stumps';
 import { countSeven } from './tower';
 import { readPlate } from './waste';
@@ -179,6 +179,7 @@ const climb: Story = (game) => {
 /** Llegada al refugio: Miri se queda y Rook gana libertad para explorar solo con Eco. */
 const lantern: Story = (game) => {
   afterDoor(game);
+  sproutOnTable(game);
   game.fx.motes(0xffe0a0, true, 5);
   if (nightOne(game) || lastNight(game) || readPlate(game) || countSeven(game) || returnToPins(game) || packedBag(game) || jarSprout(game) || lightLeftOn(game) || nightPlan(game) || breach(game) || nameSign(game) || quietGirl(game) || fortyQuestions(game) || eightSharp(game) || candle(game) || sevenGaps(game) || party(game) || otherSide(game) || state.has('C1-06')) return;
   game.locked = true;

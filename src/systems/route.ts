@@ -78,10 +78,13 @@ export function placesOf(fact: string, { carrying = false, cleared }: Partial<Se
 }
 
 /** Sala a la que de verdad lleva una salida: algunas cambian con la historia. */
-function leadsTo({ to }: ExitDef): string {
+export function leadsTo({ to }: ExitDef): string {
   const { becomes } = getRoom(to);
   return becomes && state.has(becomes.flag) ? becomes.room : to;
 }
+
+/** Ya no está ni va a volver a estar: el tren que se fue, la puerta que se tapió. */
+const gone = ({ until }: ExitDef): boolean => Boolean(until && state.has(until));
 
 const passable = ({ requires, needs }: ExitDef): boolean => (!requires || state.has(requires)) && (!needs || state.done(needs));
 
@@ -90,7 +93,7 @@ interface Step { cost: number; rooms: number; first?: Pick<Guide, 'x' | 'y' | 'v
 interface Edge { to: string; cost: number; first: NonNullable<Step['first']> }
 
 function edgesOf(room: RoomDef): Edge[] {
-  const exits = room.exits.map((exit): Edge => {
+  const exits = room.exits.filter((exit) => !gone(exit)).map((exit): Edge => {
     const [x, y, w, h] = exit.rect;
     const to = leadsTo(exit);
     const upright = exit.by && !exit.door;

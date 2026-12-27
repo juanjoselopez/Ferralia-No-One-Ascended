@@ -156,7 +156,7 @@ export const COIL_ROOMS: RoomDef[] = [
     solids: [[0, 19, 40, 4], [0, 0, 1, 15], [39, 0, 1, 19], [0, 0, 40, 3]],
     platforms: [[9, 14, 5], [26, 14, 5]],
     magnets: [{ pole: 'plus', side: 'floor', x: 17, y: 19, w: 6, reach: 9 }],
-    props: [...row('coil/1', 19, 2.6, 37.4)],
+    props: [...row('coil/1', 19, 2.6, 37.4), ...row('ladder', 19, 34), ...row('ladder', 15, 34), ...row('ladder', 11, 34), ...row('ladder', 7, 34)],
     exits: [{ rect: [0, 15, 1, 4], to: 'bo_core', spawn: 'right' }, { rect: [33, 16, 2, 3], to: 'mi_yard', spawn: 'lift', door: true, by: 'up', requires: 'volta.dead' }],
     spawns: { left: [3, 19], lift: [34, 19] },
   },

@@ -1,10 +1,11 @@
 /** Alguien chico que no salta ni pelea: pisa donde pisó Rook, un poco después. */
 import type * as Phaser from 'phaser';
+import { DEPTH } from '../config/display';
 import { listen } from '../core/listen';
 import type { GameScene } from '../scenes/game';
 
 /** Cuánto camino deja entre Rook y ella, y a qué velocidad lo recorre. */
-const TRAIL = { gapPx: 46, stepPx: 3, speed: 260 } as const;
+const TRAIL = { gapPx: 25, stepPx: 3, speed: 260 } as const;
 
 export class Follower {
   readonly sprite: Phaser.GameObjects.Sprite;
@@ -14,7 +15,8 @@ export class Follower {
 
   constructor(private readonly game: GameScene, private readonly id: string) {
     const { player } = game;
-    this.sprite = game.things.addPerson(id, player.x / 16 - 1.4, player.y / 16);
+    // Va pegada a Rook y por delante de Miri, que camina más atrás: a la más chica no la tapa nadie.
+    this.sprite = game.things.addPerson(id, player.x / 16 - 1.4, player.y / 16).setDepth(DEPTH.player - 1);
     listen(game, 'update', () => this.tick(Math.min(40, game.game.loop.delta)));
   }
 

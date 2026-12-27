@@ -150,6 +150,7 @@ export class UiScene extends Phaser.Scene {
   }
 
   showDeath(): void {
+    this.barks.clear();
     const { room } = state.data.checkpoint;
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.86).fillRect(0, 0, VIEW_W, VIEW_H);
     const lantern = this.add.image(VIEW_W / 2, 58, ATLAS, 'prop/lantern/off').setOrigin(0.5, 0).setScale(2);
@@ -230,6 +231,8 @@ export class UiScene extends Phaser.Scene {
   }
 
   talk(id: string, onLine?: (line: number) => void): Promise<void> {
+    // Nadie conversa con quien acaba de caer: la escena de esta sala ya no sigue.
+    if (this.game_.fallen) return new Promise(() => undefined);
     return this.dialogue.play(id, onLine);
   }
 

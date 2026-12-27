@@ -8827,9 +8827,25 @@ Voces de Promedio y del camino
 
 *Eco está apagado. Lo que hay arriba solo se ve cuando cae un rayo.*
 
-### C8-08 · ¿Cuántos faltan?
+### C8-dark · Sin Eco
 
 *La Jaula. Negro. Un relámpago muestra barrotes gruesos como árboles, y vuelve el negro.*
+
+**ROOK:** No veo ni mis manos. Siempre alumbraba Eco.
+
+**MIRI:** Espera. Creo que tengo algo en el bolsillo.
+
+### C8-lantern · Un farol de papel
+
+*Miri desarruga un farol de papel del Festival y lo enciende. Desde aquí hasta el Trueno, la luz va con ella.*
+
+**ROOK:** ¿Ese es un farol del Festival?
+
+**MIRI:** Lo traigo desde Cogsend. Hoy la luz la llevo yo. No te alejes.
+
+### C8-08 · ¿Cuántos faltan?
+
+*Rook pregunta sin pensar, como siempre, y mira hacia donde tendría que estar Eco.*
 
 **ROOK:** Eco, ¿cuántos faltan?
 
@@ -8851,27 +8867,23 @@ Voces de Promedio y del camino
 
 **MIRI:** Aquí se colgaba alguien a dormir.
 
-### C8-09 · Un farol de papel
+### C8-09 · Al lado del farol
 
-*Un tramo donde no llega ni la tormenta. Miri enciende un farol de papel del Festival, arrugado de estar en el bolsillo.*
+*Un tramo donde no llega ni la tormenta. Miri deja el farol en el suelo y se sientan un rato.*
 
-**ROOK:** ¿Lo traías desde Cogsend?
+**ROOK:** Le sigo hablando a Eco. Se me olvida que no me oye.
 
-**MIRI:** Desde el Festival. Se me olvidó que lo tenía.
-
-**ROOK:** Le hablo y no está. Lo hago todo el tiempo.
-
-**MIRI:** Yo de chica le hablaba a una lámpara.
+**MIRI:** Yo de niña le hablaba a la lámpara de mi cuarto.
 
 **ROOK:** ¿Y te contestaba?
 
-**MIRI:** No. Pero no se iba.
+**MIRI:** No. Pero seguía ahí toda la noche. A veces con eso alcanza.
 
-**ROOK:** Miri. ¿Tú vas a estar?
+**ROOK:** ¿Y tú, Miri? ¿Te vas a quedar?
 
-**MIRI:** …
+**MIRI:** …Hoy sí.
 
-**MIRI:** Hoy sí.
+**MIRI:** Vamos. Lo que respira detrás de la reja tiene carga para despertarlo.
 
 ### C8-thunder · Lo que respira
 
@@ -8926,6 +8938,20 @@ Voces de Promedio y del camino
 **ECO:** ¿Pasó algo interesante?
 
 *El Trueno abre las alas. La nube que llevaba años quieta se mueve por primera vez.*
+
+### C8-cable · El otro extremo
+
+*Del collar roto sale un cable dorado. La luz lo recorre por el suelo hasta una puerta que nadie había visto.*
+
+**ECO:** Ese cable salía del collar. Le sacaban la luz al Trueno y la mandaban por ahí.
+
+**ROOK:** ¿Hasta dónde?
+
+**ECO:** Hasta la Corona. Es la mansión de Kade, y está al otro lado de esa puerta.
+
+**MIRI:** Toda la luz de la ciudad, para una sola casa. Vamos a golpearle la puerta.
+
+*Caminan hasta la puerta. Al otro lado hay alfombra.*
 
 ### C8-lobby · Ni una sombra
 
@@ -10029,6 +10055,12 @@ Voces de Mediodía
 
 **HARROW:** ¡Ahí no! ¡Ahí estoy yo!
 
+### C9-harrow-broadside · Andanada
+
+*Hace la venia. Todos los barcos tiran a la vez, de una punta a la otra de la cubierta. Quedan dos huecos, y uno está al lado de él.*
+
+**HARROW:** ¡Andanada! ¡Toda la cubierta! ¡Toda, menos yo!
+
 ### C9-harrow-two · Botadura
 
 *Los puntales caen uno por uno. La Capitana empieza a bajar. En la tribuna gritan de alegría.*
@@ -10647,7 +10679,7 @@ Voces de la Grada
 
 *El papel ya no está sobre la mesa. Barnaby tiene la mano en el bolsillo.*
 
-**BARNABY:** ¿Qué papel?
+**BARNABY:** ¿El papel con las rayas? No sé de cuál me hablas. En este bolsillo no hay nada.
 
 ### C9-marine-1 · Sin órdenes
 
@@ -10935,9 +10967,11 @@ Voces de la Grada
 
 ### C10-03-lia · El farol
 
-*Lía deja su farol en el suelo, encendido, al lado de Rook.*
+*Lía lleva dos faroles: uno encendido y otro de repuesto. Enciende el segundo y lo deja en el suelo, al lado de Rook.*
 
-**LÍA:** Para que no estés a oscuras. Me lo devuelves.
+**LÍA:** Traje dos, por si uno se apagaba. Este es para ti.
+
+**LÍA:** Para que no estés a oscuras. Después me lo devuelves.
 
 ### C10-04 · Uno de agua
 
@@ -11735,13 +11769,15 @@ Voces de la Grada
 
 **VOZ:** Credencial reconocida.
 
-**VOZ:** Diríjase a la salida.
+**VOZ:** Abriendo la esclusa uno.
 
-**VOZ:** Por favor.
+**VOZ:** Pase, por favor.
+
+*En el fondo se abre una puerta redonda. Rook nada con lo que le queda de aire, con Eco a cuestas. La puerta se cierra detrás.*
 
 ### C10-lock · La esclusa
 
-*Una sala con aire. Rook tose agua. A su lado, Eco, apagado, con una burbuja en el ojo.*
+*El agua de la esclusa baja hasta el suelo. Rook tose. A su lado, Eco, apagado, con una burbuja en el ojo.*
 
 **ROOK:** ¿Eco?
 
@@ -11877,11 +11913,13 @@ Voces de El Saldo
 
 ### C10-names-end · Tres nombres
 
-**ECO:** Tengo un catálogo nuevo. Tiene tres cosas y ninguna es una cosa.
+**ECO:** Empecé una lista nueva. Antes solo anotaba objetos. Esta es de personas.
 
-**ROOK:** Falta uno.
+**ECO:** Simón, Rosalba y Julián. Los nombres que tenían antes de la máscara.
 
-**ECO:** La hoja está arrancada. Dejé el lugar en blanco.
+**ROOK:** Las máscaras eran cuatro. Falta el Auditor.
+
+**ECO:** Su hoja del registro está arrancada. Le dejé un renglón en blanco.
 
 ### C10-ofelia-1 · La lista
 

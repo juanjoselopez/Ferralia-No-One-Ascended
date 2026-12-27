@@ -64,16 +64,25 @@ function waitsAtTheDoor(game: GameScene): boolean {
   return true;
 }
 
-/** El farol de mano de Lía. */
+/** Ya le dejó a Rook el farol de repuesto. */
+const SPARE_GIVEN = 'lia.spare';
+
+/** El farol de mano de Lía, y otro por si se apaga. */
 function carry(game: GameScene, who: () => Phaser.GameObjects.Sprite | undefined): Phaser.GameObjects.Image {
-  const lamp = game.add.image(0, 0, ATLAS, 'item/lamp/0').setScale(0.75).setDepth(DEPTH.npc + 1).setVisible(false);
+  const lamp = game.add.image(0, 0, ATLAS, 'item/lamp/0').setScale(0.75).setDepth(DEPTH.player).setVisible(false);
+  // El de repuesto, apagado, en la otra mano. En el puente deja uno.
+  const spare = game.add.image(0, 0, ATLAS, 'item/lamp/0').setScale(0.68).setTint(0x7a7488).setDepth(DEPTH.player - 2).setVisible(false);
   const glow = game.fx.glow(0, 0, 0.8).setVisible(false);
   listen(game, 'postupdate', () => {
     const owner = who();
     const held = Boolean(owner?.active);
     lamp.setVisible(held || lamp.getData('left') === true);
     glow.setVisible(lamp.visible);
-    if (owner?.active) lamp.setPosition(owner.x + (owner.flipX ? -9 : 9), owner.y - 13);
+    spare.setVisible(held && !game.registry.get(SPARE_GIVEN) && !state.has('C10-03'));
+    if (owner?.active) {
+      lamp.setPosition(owner.x + (owner.flipX ? -9 : 9), owner.y - 13);
+      spare.setPosition(owner.x + (owner.flipX ? 8 : -8), owner.y - 12);
+    }
     glow.setPosition(lamp.x, lamp.y);
   });
   return lamp;
@@ -161,6 +170,7 @@ const walking = (): boolean => state.has('C10-go') && !state.has('C10-taken');
 /** Lía camina detrás de Rook, con su farol. */
 function withLia(game: GameScene): Follower {
   const lia = new Follower(game, 'lia');
+  if (game.miri) game.miri.rear = true;
   carry(game, () => (lia.sprite.active ? lia.sprite : undefined));
   return lia;
 }
@@ -223,6 +233,7 @@ const bridge: Story = (game) => {
   audio.music('none');
   if (state.has('C10-03')) return void addPosts(game, true, () => []);
   state.save({ room: 'po_bridge', spawn: 'left' });
+  game.registry.set(SPARE_GIVEN, false);
   const lia = withLia(game);
   const walkers: { x: number }[] = [game.player, lia.sprite];
   addPosts(game, false, () => walkers);
@@ -245,7 +256,8 @@ async function howLong(game: GameScene, lia: Follower, walkers: { x: number }[])
   await ui.talk('C10-03');
   await walk(game, lia.sprite, 'lia', 21, 500);
   await ui.talk('C10-03-lia');
-  // Deja el farol en el suelo, encendido.
+  // Enciende el de repuesto y lo deja en el suelo.
+  game.registry.set(SPARE_GIVEN, true);
   const left = game.add.image(21.4 * TILE, FLOOR * TILE - 7, ATLAS, 'item/lamp/0').setScale(0.75).setDepth(DEPTH.npc + 1);
   game.fx.glow(left.x, left.y, 0.9);
   audio.sfx('step');

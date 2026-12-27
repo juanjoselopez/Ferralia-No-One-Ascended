@@ -15,7 +15,11 @@ import { blankWall, unseen } from './welders';
 const FLOOR = 19;
 
 /** Cuánto baja y cuánto tarda. */
-const FALL = { from: 8, to: 72, ms: 19000 } as const;
+const FALL = { from: 8, to: 76, ms: 19000 } as const;
+/** La puerta de la estación, en el fondo: columna, y piso donde se apoya. */
+const GATE = { x: 30, floor: 86, swimMs: 2700 } as const;
+/** El agua que entró con Rook tarda en irse. */
+const DRAIN = { top: 6, ms: 3400 } as const;
 
 /** La luz se aleja. Algo muy abajo contesta. */
 const sink: Story = (game) => {
@@ -46,11 +50,35 @@ const sink: Story = (game) => {
   game.tweens.add({ targets: eco, y: (FALL.to - 6) * TILE, x: 20.4 * TILE, delay: 2600, duration: FALL.ms - 2600, ease: 'Sine.inOut' });
   game.tweens.add({ targets: surface, alpha: 0, duration: FALL.ms * 0.7 });
   void game.wait(FALL.ms * 0.62).then(async () => {
-    const answer = game.fx.glow(20 * TILE, (FALL.to + 9) * TILE, 0.4);
-    game.tweens.add({ targets: answer, scale: 3.4, duration: FALL.ms * 0.36 });
+    // Abajo hay una pared, y en la pared una puerta redonda con una luz encima.
+    const gate = game.add.image(GATE.x * TILE, GATE.floor * TILE + 1, ATLAS, 'prop/sealdoor/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 2);
+    const answer = game.fx.glow(gate.x, gate.y - 112, 0.4);
+    game.tweens.add({ targets: answer, scale: 2.6, duration: FALL.ms * 0.36 });
     audio.sfx('ping');
     await ui.talk('C10-22');
-    await game.wait(1600);
+    await game.until(() => player.y > (FALL.to - 0.6) * TILE);
+    // Se abre sola: reconoció el guantelete. Rook reacciona con lo último que le queda de aire.
+    audio.sfx('gate');
+    gate.setFrame('prop/sealdoor/1');
+    const inside = game.fx.glow(gate.x, gate.y - 50, 0.5);
+    game.tweens.add({ targets: inside, scale: 2.4, duration: 900 });
+    game.fx.shake(3, 500);
+    await game.wait(700);
+    game.tweens.killTweensOf([player, eco]);
+    player.setAngle(0).clearTint();
+    player.face(1);
+    player.pose('rook/swim');
+    audio.sfx('splash');
+    const near = { targets: player, x: gate.x, y: gate.y - 22, duration: GATE.swimMs, ease: 'Sine.inOut' };
+    game.tweens.add(near);
+    game.tweens.add({ ...near, targets: eco, x: gate.x - 16, y: gate.y - 30, duration: GATE.swimMs + 120 });
+    await game.wait(GATE.swimMs + 160);
+    await intoShadow(game, player);
+    eco.setVisible(false);
+    gate.setFrame('prop/sealdoor/0');
+    inside.destroy();
+    audio.sfx('door');
+    await game.wait(900);
     state.set('C10-22');
     state.save({ room: 'fo_lock', spawn: 'start' });
     ui.letterbox(false);
@@ -69,8 +97,28 @@ function offEco(game: GameScene): void {
   bubble.lineStyle(1, 0xc8e8f4, 0.8).strokeCircle(17.6 * TILE, FLOOR * TILE - 12, 3).fillStyle(0xf0fcff, 0.8).fillRect(17.6 * TILE - 2, FLOOR * TILE - 14, 1, 1);
 }
 
+/** El agua baja y deja a Rook en el suelo. */
+function drains(game: GameScene): void {
+  const { player } = game;
+  const water = game.add.graphics().setDepth(DEPTH.front - 1);
+  const level = { y: DRAIN.top * TILE };
+  player.body.setEnable(false);
+  player.pose('rook/swim');
+  audio.sfx('splash');
+  game.tweens.add({ targets: level, y: FLOOR * TILE, duration: DRAIN.ms, ease: 'Sine.inOut', onUpdate: () => {
+    const wave = Math.sin(game.time.now / 240) * 2;
+    water.clear().fillStyle(0x2f6c86, 0.6).fillRect(TILE, level.y + wave, 42 * TILE, FLOOR * TILE - level.y - wave).fillStyle(0xc8ecf4, 0.85).fillRect(TILE, level.y + wave - 1, 42 * TILE, 2);
+    player.setY(Math.min(FLOOR * TILE, level.y + 26));
+  }, onComplete: () => {
+    water.destroy();
+    player.body.setEnable(true);
+    player.body.reset(player.x, FLOOR * TILE);
+    player.pose('rook/kneel');
+  } });
+}
+
 const lock: Story = (game) => {
-  const { player, ui } = game;
+  const { ui } = game;
   offEco(game);
   // Alguien dejó una luz encendida.
   game.fx.glow(30 * TILE, 8 * TILE, 1.7);
@@ -79,9 +127,9 @@ const lock: Story = (game) => {
     return game.ui.hint('hint.lockbeacon', 9000);
   }
   stage(game, 14, 1);
-  player.pose('rook/kneel');
+  drains(game);
   const drip = game.time.addEvent({ delay: 3000, loop: true, callback: () => audio.sfx('drip') });
-  void game.wait(2600).then(async () => {
+  void game.wait(DRAIN.ms + 1500).then(async () => {
     await ui.talk('C10-lock');
     await game.wait(2400);
     drip.remove();

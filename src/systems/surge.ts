@@ -8,6 +8,9 @@ import type { GameScene } from '../scenes/game';
 
 const TONE = { body: 0x4a8a9c, deep: 0x33687c, foam: 0xe8f6f4 } as const;
 
+/** Rayas de corriente: separación, largo y velocidad. */
+const STREAK = { gapX: 74, gapY: 9, long: 26, speed: 190 } as const;
+
 export class Surge {
   private clock: number;
   private wet = 0;
@@ -63,7 +66,7 @@ export class Surge {
     if (before < this.calmMs + SURGE.warnMs && this.clock >= this.calmMs + SURGE.warnMs) audio.sfx('splash');
     const { depth, way } = this.phase();
     const level = this.base - (this.base - def.high * TILE) * Math.min(1, depth * 1.15);
-    this.draw(level, depth);
+    this.draw(level, depth, way * -def.sea);
     this.wet -= dt;
     if (player.frozen || !depth || player.y - 4 < level) return;
     // Al entrar empuja tierra adentro; al salir, hacia el mar.
@@ -75,7 +78,25 @@ export class Surge {
     game.ailments.add('wet');
   }
 
-  private draw(level: number, depth: number): void {
+  /** Rayas de espuma que corren con el agua: se ve hacia dónde empuja antes de sentirlo. */
+  private current(level: number, flow: number): void {
+    if (!flow) return;
+    const { g, game } = this;
+    const { worldView: view } = game.cameras.main;
+    const run = (game.time.now * STREAK.speed * flow) / 1000;
+    for (const { from, to, ground } of this.beds) {
+      if (ground - level < STREAK.gapY || to < view.x || from > view.right) continue;
+      for (let row = 0; level + STREAK.gapY * (row + 0.6) < ground; row++) {
+        const shift = (((run * (1 - row * 0.12) + row * 37) % STREAK.gapX) + STREAK.gapX) % STREAK.gapX;
+        for (let px = Math.floor(from / STREAK.gapX) * STREAK.gapX + shift; px < to; px += STREAK.gapX) {
+          const [left, right] = [Math.max(from, px), Math.min(to, px + STREAK.long)];
+          if (right > left && right > view.x && left < view.right) g.fillStyle(TONE.foam, 0.55).fillRect(left, level + STREAK.gapY * (row + 0.6), right - left, 1);
+        }
+      }
+    }
+  }
+
+  private draw(level: number, depth: number, flow: number): void {
     const { g, game } = this;
     g.clear();
     const { worldView: view } = game.cameras.main;
@@ -94,5 +115,6 @@ export class Surge {
         g.fillStyle(TONE.foam, 0.9).fillRect(px, y + lift - 1, Math.min(6, right - px), px % 18 ? 2 : 3);
       }
     }
+    if (depth) this.current(level, flow);
   }
 }

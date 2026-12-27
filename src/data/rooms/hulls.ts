@@ -11,13 +11,15 @@ export const HULL_SWITCH = { x: 50, y: 10.2 } as const;
 /** Columna y suelo de la compuerta del camarote. */
 export const CABIN_GATE = [60, 22] as const;
 
-type Extra = Pick<RoomDef, 'platforms' | 'rings' | 'turrets' | 'bulkheads' | 'enemies' | 'npcs' | 'pickups' | 'examine' | 'hints'>;
+type Extra = Partial<Pick<RoomDef, 'solids'>> & Pick<RoomDef, 'platforms' | 'rings' | 'turrets' | 'bulkheads' | 'enemies' | 'npcs' | 'pickups' | 'examine' | 'hints'>;
+
+const SHELL: NonNullable<RoomDef['solids']> = [[0, 22, 84, 6], [0, 0, 84, 4], [0, 4, 1, 18], [83, 4, 1, 18], [22, 13, 34, 1], [60, 4, 1, 14]];
 
 /** Un casco. Todo lo que no está en `extra` es idéntico en los cuatro. */
 const hull = (n: 1 | 2 | 3 | 4, name: TextKey, extra: Extra): RoomDef => ({
   ...HULL, id: `cu_${n}`, name, music: (['hull', 'hull2', 'hull3', 'hull4'] as const)[n - 1] ?? 'hull', width: 84, height: 28, map: [2.5 + (n - 1) * 3.6, 3.1, 3, 1],
-  solids: [[0, 22, 84, 6], [0, 0, 84, 4], [0, 4, 1, 18], [83, 4, 1, 18], [22, 13, 34, 1], [60, 4, 1, 14]],
   ...extra,
+  solids: extra.solids ?? SHELL,
   props: [...row('door', 22, 6), ...row('barrel', 22, 16, 44), ...row('cargo/0', 22, 30), ...row('captainbed', 22, 77), ...row(`cityflag/${n - 1}`, 22, 64), ...row('recorder/0', 22, 69.4), ...row('lamp/on', 22, 38), ...row('cargo/1', 13, 40)],
   exits: [{ rect: [5, 19, 2, 3], to: 'cu_quay', spawn: `ship${n}`, door: true }],
   spawns: { door: [6, 22] },
@@ -52,6 +54,8 @@ export const HULL_ROOMS: RoomDef[] = [
   }),
   // Aquí alguien puso una torreta de más, y un mamparo que no estaba en el plano.
   hull(3, 'room.cu_3', {
+    // El mamparo que sobra va del puente al techo.
+    solids: [...SHELL, [46, 4, 1, 5]],
     platforms: [[12, 18, 5], [17, 13, 5]], turrets: [{ x: 53, floor: 13, direction: -1, ms: 3000 }], bulkheads: [{ id: 'bulk.hull3', column: 46, floor: 13 }], enemies: [['plated', 34, 22], ['captain', 50, 22]],
     pickups: [{ kind: 'item', id: 'drawing.7', x: 33, y: 13, talk: 'C9-drawing' }],
   }),

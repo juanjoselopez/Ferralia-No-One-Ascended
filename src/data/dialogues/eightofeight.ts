@@ -90,6 +90,7 @@ export const EIGHT_OF_EIGHT: Record<string, Step[]> = {
     ...say('harrow', 'C9-harrow.9'),
   ],
   'C9-harrow-fire': [...say('harrow', 'C9-harrow-fire.1')],
+  'C9-harrow-broadside': [...say('harrow', 'C9-harrow-broadside.1')],
   'C9-harrow-two': [
     ...say('harrow', 'C9-harrow-two.1'),
     ...say('rook', 'C9-harrow-two.2'),

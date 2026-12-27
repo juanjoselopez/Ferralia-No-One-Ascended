@@ -6,7 +6,7 @@ const HELD = [
   // Colgado: rigging.ts le dibuja la cuerda, el poste o el caño.
   'canopy', 'oillamp', 'lantern10', 'lantern/on', 'chandelier', 'hammock', 'washline', 'clothesline', 'namestrings', 'curtain', 'vests', 'dropsign', 'tubes', 'cocoon', 'pipe', 'grainspout', 'trunk',
   // En la pared o parte de ella.
-  'glasswall', 'stillcolumn', 'drain', 'bigwheel', 'sluicewheel', 'chalkmark', 'wallmirror', 'valve', 'web', 'board', 'jars', 'wardsign', 'mural', 'chalkboard', 'chart', 'lineboard', 'districts', 'fan', 'chalk', 'hatch', 'map', 'tally', 'marks',
+  'glasswall', 'stillcolumn', 'drain', 'bigwheel', 'sluicewheel', 'chalkmark', 'wallmirror', 'valve', 'web', 'board', 'jars', 'wardsign', 'mural', 'chalkboard', 'chart', 'lineboard', 'districts', 'fan', 'extractor', 'chalk', 'hatch', 'map', 'tally', 'marks',
   'clock', 'namewall', 'officewindow', 'hand', 'turnboard', 'brotherphoto', 'seachart', 'hullstrut', 'ladder', 'crane', 'pole', 'soothill',
   'hooks', 'filesign', 'drawings', 'blackboard', 'exitsign', 'truemural', 'salesign', 'greenlamp', 'bigclock',
   // En el agua, en el barro o sobre un tronco.

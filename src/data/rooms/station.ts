@@ -14,7 +14,7 @@ export const STATION_ROOMS: RoomDef[] = [
   {
     // Esclusas: se baja a pie, se cruza en balsa y se vuelve a subir con vapor.
     ...SEWER, id: 'u_lock', name: 'room.u_lock', width: 44, height: 44, map: [36, 4, 1.5, 2],
-    solids: [[0, 0, 44, 4], [0, 0, 2, 44], [42, 0, 2, 44], [0, 40, 44, 4], [26, 13, 16, 2], [10, 22, 22, 2], [0, 26, 5, 2], [2, 10, 6, 1]],
+    solids: [[0, 0, 44, 4], [0, 0, 2, 44], [42, 0, 2, 44], [0, 40, 44, 4], [26, 13, 16, 2], [10, 22, 22, 2], [0, 26, 5, 2], [2, 10, 6, 1], [3, 4, 1, 2]],
     carve: [[0, 6, 2, 4], [42, 9, 2, 4], [0, 22, 2, 4], [13, 40, 17, 3]],
     liquids: [[13, 40, 17, 3]],
     rinses: true,

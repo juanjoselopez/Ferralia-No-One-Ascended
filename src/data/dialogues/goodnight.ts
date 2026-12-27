@@ -12,15 +12,21 @@ export const GOOD_NIGHT: Record<string, Step[]> = {
     ...say('rook', 'C8-perch.1'),
     ...say('miri', 'C8-perch.2'),
   ],
+  'C8-dark': [
+    ...say('rook', 'C8-dark.1'),
+    ...say('miri', 'C8-dark.2'),
+  ],
+  'C8-lantern': [
+    ...say('rook', 'C8-lantern.1'),
+    ...say('miri', 'C8-lantern.2'),
+  ],
   'C8-09': [
     ...say('rook', 'C8-09.1'),
     ...say('miri', 'C8-09.2'),
     ...say('rook', 'C8-09.3'),
     ...say('miri', 'C8-09.4'),
     ...say('rook', 'C8-09.5'),
-    ...say('miri', 'C8-09.6'),
-    ...say('rook', 'C8-09.7'),
-    ...say('miri', 'C8-09.8', 'C8-09.9'),
+    ...say('miri', 'C8-09.6', 'C8-09.7'),
   ],
   'C8-thunder': [
     ...say('miri', 'C8-thunder.1'),
@@ -47,6 +53,12 @@ export const GOOD_NIGHT: Record<string, Step[]> = {
     ...say('rook', 'C8-wake-up.2'),
     ...say('miri', 'C8-wake-up.3'),
     ...say('eco', 'C8-wake-up.4'),
+  ],
+  'C8-cable': [
+    ...say('eco', 'C8-cable.1'),
+    ...say('rook', 'C8-cable.2'),
+    ...say('eco', 'C8-cable.3'),
+    ...say('miri', 'C8-cable.4'),
   ],
   'C8-lobby': [
     ...say('eco', 'C8-lobby.1'),

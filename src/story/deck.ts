@@ -209,7 +209,8 @@ async function hisName(game: GameScene, props: Bow): Promise<void> {
   audio.sfx('creak');
   await ui.talk('C10-lever');
   main.startFollow(player, true, 0.14, 0.16, 0, 34);
-  dropGate(game, 12, FLOOR);
+  // Cierra la puerta por la que entró: en medio de la cubierta no cerraría nada.
+  dropGate(game, 0, FLOOR);
   audio.music('weather');
   ui.letterbox(false);
   player.frozen = false;

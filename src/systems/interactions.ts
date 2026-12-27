@@ -23,6 +23,8 @@ export interface Interaction {
 }
 
 const RANGE_PX = 22;
+/** Lejos de cualquier sala: lo que está ahí no se ofrece. */
+const NOWHERE = -1e6;
 
 export class Interactions {
   readonly npcs = new Map<string, Phaser.GameObjects.Sprite>();
@@ -64,9 +66,11 @@ export class Interactions {
 
   addNpc(npc: NpcDef): void {
     const sprite = this.addPerson(npc.id, npc.x, npc.y, npc.faceLeft);
+    // Se le habla donde está ahora: las escenas mueven a la gente, y «Hablar» no puede quedar donde ya no hay nadie.
+    const who = (): Phaser.GameObjects.Sprite | undefined => [sprite, this.npcs.get(npc.id)].find((one) => one?.active && one.visible);
     this.add({
-      x: sprite.x,
-      y: sprite.y,
+      get x() { return who()?.x ?? NOWHERE; },
+      get y() { return who()?.y ?? NOWHERE; },
       range: RANGE_PX,
       label: 'ui.talk',
       run: () => this.converse(npc),

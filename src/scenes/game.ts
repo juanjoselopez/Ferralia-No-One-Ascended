@@ -73,6 +73,7 @@ import { Tarfire } from '../systems/tarfire';
 import { Volts } from '../systems/volts';
 import { Water } from '../systems/water';
 import { Deep } from '../systems/deep';
+import { Threshold } from '../systems/threshold';
 import type { UiScene } from './ui';
 
 /** Cómo se cruza de una sala a otra. */
@@ -82,6 +83,8 @@ export interface Arrival {
   room: string;
   spawn: string;
   by?: Passage;
+  /** Sala de la que se viene. */
+  from?: string;
 }
 
 interface Zone {
@@ -168,6 +171,9 @@ export class GameScene extends Phaser.Scene {
   locked = false;
   /** Lo que ocurre no puede terminar con Rook: hay que aguantar, no ganar. */
   spare = false;
+  /** Rook cayó: esta sala ya no sigue. */
+  fallen = false;
+  private threshold!: Threshold;
   private zones: Zone[] = [];
   private heals: Phaser.GameObjects.Image[] = [];
   private watchers: { done: () => boolean; resolve: () => void }[] = [];
@@ -201,7 +207,8 @@ export class GameScene extends Phaser.Scene {
     this.heals = [];
     this.watchers = [];
     this.leaving = false;
-    this.locked = this.spare = false;
+    this.locked = this.spare = this.fallen = false;
+    this.threshold = new Threshold(this, arrival.from);
     this.look = 0;
     delete this.miri;
     delete this.eco;
@@ -444,10 +451,11 @@ export class GameScene extends Phaser.Scene {
   }
 
   private checkExits(): void {
+    this.threshold.tick();
     if (this.locked || this.player.frozen || this.player.walking) return;
     const box = this.player.hitbox();
     const exit = this.room.def.exits.find((candidate) => overlaps(box, tileRect(candidate)) && isOpen(candidate));
-    if (!exit || (exit.door && !(input.pressed('interact') && this.player.grounded))) return;
+    if (!exit || (exit.door && !(input.pressed('interact') && this.player.grounded)) || this.threshold.holds(exit)) return;
     const by = exit.by ?? (exit.door ? 'door' : box.x > this.room.widthPx / 2 ? 'right' : 'left');
     this.travel({ room: exit.to, spawn: exit.spawn, by });
   }
@@ -467,10 +475,12 @@ export class GameScene extends Phaser.Scene {
     }
     // El fondo de la próxima sala se lee mientras se cierra el telón.
     const ready = stock(this.textures, neededFor(getRoom(arrival.room).backdrop));
-    void Promise.all([this.ui.closeCurtain(by), ready]).then(() => this.scene.restart({ ...arrival, by }));
+    void Promise.all([this.ui.closeCurtain(by), ready]).then(() => this.scene.restart({ ...arrival, by, from: this.room.def.id }));
   }
 
   onDeath(): void {
+    if (this.fallen) return;
+    this.fallen = true;
     playlog.death(this.room.def.id);
     state.keep();
     this.player.frozen = true;

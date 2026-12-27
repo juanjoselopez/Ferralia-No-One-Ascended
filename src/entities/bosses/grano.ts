@@ -27,6 +27,7 @@ interface Sack {
   hp: number;
   whole: boolean;
   chalk: Phaser.GameObjects.Image;
+  target?: Hittable;
 }
 
 export class Grano extends Boss {
@@ -49,6 +50,7 @@ export class Grano extends Boss {
     const image = this.game.add.image(x, floor + 1, ATLAS, 'prop/sack/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
     const chalk = this.game.add.image(x, floor - 22, ATLAS, 'fx/tally/0').setDepth(DEPTH.fx).setVisible(false);
     const sack: Sack = { image, x, floor, hp: SACK.hp, whole: true, chalk };
+    // Mientras está roto no para nada: los disparos pasan por encima del grano.
     const target: Hittable = { rect: { x: x - 17, y: floor - 40, w: 34, h: 40 }, onHit: (charged) => {
       if (!sack.whole) return;
       sack.hp -= charged ? 4 : 2;
@@ -56,12 +58,22 @@ export class Grano extends Boss {
       this.game.tweens.add({ targets: image, angle: { from: -6, to: 6 }, duration: 50, yoyo: true, onComplete: () => image.setAngle(0) });
       if (sack.hp <= 0) this.burst(sack);
     } };
+    sack.target = target;
     this.game.combat.hittables.push(target);
     return sack;
   }
 
+  /** Pone o quita el saco de lo que recibe golpes. */
+  private shelter({ target }: Sack, on: boolean): void {
+    const { hittables } = this.game.combat;
+    const at = target ? hittables.indexOf(target) : -1;
+    if (target && on && at < 0) hittables.push(target);
+    if (!on && at >= 0) hittables.splice(at, 1);
+  }
+
   private burst(sack: Sack): void {
     sack.whole = false;
+    this.shelter(sack, false);
     sack.image.setFrame('prop/sack/1');
     audio.sfx('rubble');
     for (let i = 0; i < 4; i++) this.game.fx.puff(sack.x + (i - 1.5) * 10, sack.floor - 10, 0.9);
@@ -71,6 +83,7 @@ export class Grano extends Boss {
       sack.image.setFrame('prop/sack/0').setY(sack.floor - 190);
       this.game.tweens.add({ targets: sack.image, y: sack.floor + 1, duration: 420, ease: 'Quad.in', onComplete: () => {
         [sack.whole, sack.hp] = [true, SACK.hp];
+        this.shelter(sack, true);
         audio.sfx('land');
       } });
     });

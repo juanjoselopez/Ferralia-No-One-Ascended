@@ -36,6 +36,9 @@ export abstract class Admiral extends Boss {
     }, ms, 'harrow/slide');
   }
 
+  /** Cuánto de un golpe de frente le entra. */
+  protected readonly plate: number = GUARD;
+
   protected guards(hit: Hit): boolean {
     return !this.dazed && Math.sign(hit.x - this.x) === this.facing;
   }
@@ -43,22 +46,33 @@ export abstract class Admiral extends Boss {
   override takeHit(hit: Hit): HitResult {
     if (!this.guards(hit)) return super.takeHit(hit);
     this.game.fx.spark(this.x + this.facing * 26, hit.y);
-    super.takeHit({ ...hit, damage: hit.damage * (hit.heavy ? GUARD * 1.7 : GUARD) });
+    super.takeHit({ ...hit, damage: hit.damage * (hit.heavy ? this.plate * 1.7 : this.plate) });
     return 'blocked';
   }
 }
 
 // ------------------------------------------------------------ 1. Cubierta
 
-const DECK_HP = 128;
+const DECK_HP = 176;
+/** En cubierta, las medallas no dejan pasar casi nada: lo que lo lastima son sus propios barcos. */
+const DECK_GUARD = 0.14;
 const WALK = { speed: 54, ms: 820, nearPx: 84 } as const;
-const SALVO = { followMs: 620, lockMs: 480, shells: 3, gapPx: 24, everyMs: 90, fallPx: 260, radius: 30, own: 15, ownPx: 58, stunMs: 2100 } as const;
+const SALVO = { followMs: 620, lockMs: 480, shells: 3, gapPx: 24, everyMs: 90, fallPx: 260, radius: 30, own: 26, ownPx: 58, stunMs: 2100 } as const;
+/** Tiran todos a la vez, de una punta a la otra. Quedan dos huecos: uno, alrededor de su almirante. */
+const BROADSIDE = { warnMs: 1500, first: 2, last: 38, stepPx: 38, ownPx: 62, holePx: 46, everyMs: 62, restMs: 640, highPx: 44 } as const;
+/** Lo que hace en cada turno. Si Rook está encima, señalar se vuelve un golpe. */
+const TURNS = ['point', 'point', 'broadside', 'point', 'charge'] as const;
 const SLAM = { warnMs: 460, ms: 520, reachPx: 92 } as const;
 const CHARGE = { warnMs: 520, speed: 262, ms: 1250, dazeMs: 1150 } as const;
 
 export class HarrowDeck extends Admiral {
   /** La salva cayó sobre su propia cubierta. */
   onBackfire?: () => void;
+  /** Ordena la andanada. */
+  onBroadside?: () => void;
+  protected override readonly plate = DECK_GUARD;
+  /** A media vida señala dos veces seguidas. */
+  private again = false;
   private turn = 0;
   private readonly mark: Phaser.GameObjects.Image;
 
@@ -80,8 +94,11 @@ export class HarrowDeck extends Admiral {
       if (this.time > 0) return;
       this.body.setVelocityX(0);
       const turn = this.turn++;
+      const move = TURNS[turn % TURNS.length];
+      if (move === 'broadside') return this.broadside();
+      if (move === 'charge') return this.charge();
       if (Math.abs(dx) < WALK.nearPx + 8 && turn % 2) return this.slam();
-      if (turn % 4 === 3) return this.charge();
+      this.again = this.vigor < 0.5;
       this.point();
     }, WALK.ms, 'harrow/walk');
   }
@@ -105,8 +122,11 @@ export class HarrowDeck extends Admiral {
         this.backfire(x);
       });
       this.perform(() => {
-        if (this.time <= 0) this.walk();
-      }, 1100, 'harrow/point');
+        if (this.time > 0) return;
+        if (!this.again) return this.walk();
+        this.again = false;
+        this.point();
+      }, this.again ? 720 : 1100, 'harrow/point');
     }, SALVO.followMs + SALVO.lockMs, 'harrow/point');
   }
 
@@ -126,8 +146,43 @@ export class HarrowDeck extends Admiral {
     } });
   }
 
+  /** Andanada: la cubierta entera, salvo donde está él y un hueco del otro lado. */
+  private broadside(): void {
+    const { add, fx, time } = this.game;
+    this.onBroadside?.();
+    audio.sfx('siren');
+    const hole = (this.x > 20 * TILE ? 5 + Math.random() * 9 : 26 + Math.random() * 9) * TILE;
+    const spots = Array.from({ length: Math.ceil(((BROADSIDE.last - BROADSIDE.first) * TILE) / BROADSIDE.stepPx) }, (_, i) => BROADSIDE.first * TILE + i * BROADSIDE.stepPx)
+      .filter((x) => Math.abs(x - this.x) > BROADSIDE.ownPx && Math.abs(x - hole) > BROADSIDE.holePx);
+    if (this.x > 20 * TILE) spots.reverse();
+    // Una franja roja donde va a caer: lo que queda limpio es lo que se salva.
+    const zone = add.graphics().setDepth(DEPTH.fx - 1);
+    const wipe = (): void => zone.destroy();
+    this.once('destroy', wipe);
+    this.perform(() => {
+      const hot = this.time < 500 && Math.floor(this.time / 60) % 2 === 0;
+      zone.clear();
+      for (const x of spots) {
+        const left = x - BROADSIDE.stepPx / 2;
+        zone.fillStyle(0xff4a2a, hot ? 0.42 : 0.2).fillRect(left, this.floor - BROADSIDE.highPx, BROADSIDE.stepPx, BROADSIDE.highPx);
+        zone.fillStyle(0xffd070, 0.95).fillRect(left, this.floor - 2, BROADSIDE.stepPx, 2);
+      }
+      if (this.time > 0) return;
+      spots.forEach((x, i) => time.delayedCall(i * BROADSIDE.everyMs, () => this.active && this.fall(x)));
+      const all = spots.length * BROADSIDE.everyMs;
+      time.delayedCall(all / 2, () => this.active && fx.shake(6, all));
+      this.perform(() => {
+        if (this.time > 0) return;
+        wipe();
+        this.walk();
+      }, all + BROADSIDE.restMs, 'harrow/salute');
+    }, BROADSIDE.warnMs, 'harrow/salute');
+  }
+
   /** Señaló donde estaba parado. */
   private backfire(x: number): void {
+    // El golpe corta lo que estaba por repetir.
+    if (Math.abs(x - this.x) <= SALVO.ownPx) this.again = false;
     if (!this.active || this.hp <= 0 || Math.abs(x - this.x) > SALVO.ownPx) return;
     this.dazed = true;
     super.takeHit({ damage: SALVO.own, x, y: this.floor - 60, kind: 'shot', heavy: true });

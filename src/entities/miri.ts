@@ -13,6 +13,8 @@ import { Actor, PERSON_FEET } from './actor';
 import type { Enemy } from './enemy';
 
 const FOLLOW_GAP = 34;
+/** Con alguien más en la fila, Miri cierra la marcha. */
+const REAR_GAP = 62;
 const EDGE_PX = 16;
 const RUN_SPEED = 168;
 const JUMP_SPEED = 375;
@@ -50,6 +52,8 @@ export type MiriMode = 'follow' | 'stay' | 'hack' | 'lever';
 
 export class Miri extends Actor {
   mode: MiriMode = 'follow';
+  /** Alguien más chico va entre Rook y ella. */
+  rear = false;
   /** Golpes recibidos durante la escolta. */
   hits = 0;
   private flying = false;
@@ -164,7 +168,7 @@ export class Miri extends Actor {
    */
   private followX(): number {
     const rook = this.game.player;
-    const behind = Math.min(this.game.room.widthPx - EDGE_PX, Math.max(EDGE_PX, rook.x - rook.facing * FOLLOW_GAP));
+    const behind = Math.min(this.game.room.widthPx - EDGE_PX, Math.max(EDGE_PX, rook.x - rook.facing * (this.rear ? REAR_GAP : FOLLOW_GAP)));
     const firm = (x: number) => Math.abs(this.game.room.supportBelow(x, rook.safe.y - 4) - rook.safe.y) < 8;
     return firm(behind) && firm(behind - 8) && firm(behind + 8) ? behind : rook.safe.x;
   }

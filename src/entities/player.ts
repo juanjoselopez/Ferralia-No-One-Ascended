@@ -32,6 +32,10 @@ const [BODY_W, BODY_H] = [14, 34];
 const SAFE_GAP_PX = 20;
 /** Parte de la velocidad que queda bajo una red. */
 const SNARED = 0.25;
+/** Un par de cuadros. */
+const BORNE_MS = 45;
+/** Desde qué empuje se nota que algo lo arrastra, y cada cuánto levanta polvo. */
+const SLIDE = { leastPx: 18, dustMs: 170 } as const;
 const STRUGGLE_MS = 260;
 /** Paso tranquilo de las cinemáticas, y cuánto puede durar como mucho. */
 const WALK_TO = { speed: 118, longestMs: 2400 } as const;
@@ -93,6 +97,13 @@ export class Player extends Actor {
   readonly sprint: Sprint;
   /** Velocidad de lo que pisa ahora o pisaba hace un instante: al saltar, se la lleva. */
   private carried = { x: 0, left: 0 };
+  /** Lo que empuja en este cuadro sin que Rook camine: viento, marea o un barco inclinado. */
+  private pushed = 0;
+  private nextDust = 0;
+  private borneUntil = 0;
+  /** Quien juega está pidiendo caminar. */
+  private trying = false;
+  private slipping = false;
   /** Algo lo lleva colgado: dónde, y cuántas veces forcejeó. */
   held?: { x: number; y: number; tugs: number } | undefined;
   /** Cuánto lleva pulsada la Chispa; al sostenerla, Eco recuerda. */
@@ -165,6 +176,15 @@ export class Player extends Actor {
     this.airDashUsed = this.airJumpUsed = false;
     this.body.setAllowGravity(true).setVelocity(0, 0);
     this.shield(ms);
+  }
+
+  /** Una caja o una plataforma lo sostiene: el contacto a veces se pierde un cuadro, y sin esto parecería que cae. */
+  borne(): void {
+    this.borneUntil = this.game.time.now + BORNE_MS;
+  }
+
+  override get grounded(): boolean {
+    return super.grounded || (this.borneUntil > this.game.time.now && this.body.velocity.y >= 0);
   }
 
   /** Lo que se mueve bajo los pies avisa a qué velocidad va. */
@@ -436,7 +456,9 @@ export class Player extends Actor {
       return;
     }
     const accel = this.grounded ? ROOK.accelGround : ROOK.accelAir * (this.aerial.diving ? 0.5 : 1);
+    this.trying = wish !== 0;
     if (this.laden) this.wind = 0;
+    this.pushed = this.wind;
     this.body.setVelocityX(approach(this.body.velocity.x, wish * this.sprint.speed * this.wade.factor * (this.snare > 0 ? SNARED : 1) * (this.drowsy > 0 ? CALM.slow : 1) + this.wind, accel * (dt / 1000)));
     this.wind = 0;
   }
@@ -608,8 +630,21 @@ export class Player extends Actor {
       return this.loop(this.body.velocity.y < 0 ? 'rook/jump' : 'rook/fall');
     }
     this.anims.timeScale = this.sprint.running ? 1 + (this.sprint.speed / ROOK.runSpeed - 1) * 1.1 : 1;
-    if (Math.abs(this.body.velocity.x) > 12) return this.loop(aiming ? 'rook/runshoot' : 'rook/run');
+    // Solo camina quien quiere caminar: si algo lo arrastra, resbala con los pies firmes.
+    const moving = Math.abs(this.body.velocity.x) > 12;
+    this.slipping = !this.trying && (Math.abs(this.pushed) > SLIDE.leastPx || (this.slipping && moving));
+    if (this.slipping) return aiming ? this.loop('rook/shoot') : this.slide();
+    if (moving) return this.loop(aiming ? 'rook/runshoot' : 'rook/run');
     this.loop(aiming ? 'rook/shoot' : 'rook/idle');
+  }
+
+  /** Lo arrastran: se afirma con los brazos abiertos y levanta polvo del lado del que viene. */
+  private slide(): void {
+    this.loop('rook/brace');
+    const { now } = this.game.time;
+    if (now < this.nextDust) return;
+    this.nextDust = now + SLIDE.dustMs;
+    this.game.fx.puff(this.x - Math.sign(this.pushed) * 9, this.y - 2, 0.4);
   }
 
   /** Devuelve true si el golpe entró. `fromX` indica de dónde vino; `element`, qué estado puede dejar. */

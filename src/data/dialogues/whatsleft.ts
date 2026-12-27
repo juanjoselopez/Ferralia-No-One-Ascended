@@ -45,7 +45,7 @@ export const WHATS_LEFT: Record<string, Step[]> = {
     ...say('rook', 'C10-03.5'),
     { choices: [{ text: 'C10-03.6', bond: 2, reply: say('miri', 'C10-03.7') }, { text: 'C10-03.8', bond: 5, reply: say('miri', 'C10-03.9') }] },
   ],
-  'C10-03-lia': [...say('lia', 'C10-03-lia.1')],
+  'C10-03-lia': [...say('lia', 'C10-03-lia.1', 'C10-03-lia.2')],
   'C10-04': [
     ...say('agua', 'C10-04.1'),
     ...say('grano', 'C10-04.2'),

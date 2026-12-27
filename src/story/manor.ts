@@ -240,13 +240,15 @@ function addWedge(game: GameScene): void {
   }
 }
 
+/** El brote se queda en la mesa desde esa noche, pase lo que pase después en la sala. */
+export function sproutOnTable(game: GameScene): void {
+  if (state.has('C4-end')) game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
+}
+
 /** La Linterna, de noche: un tarro con un brote. Devuelve true si la escena ocurre ahora. */
 export function jarSprout(game: GameScene): boolean {
   if (!state.has('C4-after')) return false;
-  if (state.has('C4-end')) {
-    game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
-    return false;
-  }
+  if (state.has('C4-end')) return false;
   const { player, ui } = game;
   player.frozen = true;
   player.body.reset(44 * TILE, 19 * TILE);

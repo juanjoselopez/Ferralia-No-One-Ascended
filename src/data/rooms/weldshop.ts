@@ -24,7 +24,7 @@ export const WELD_ROOMS: RoomDef[] = [
     solids: [[0, 24, 100, 6], [0, 0, 100, 4], [0, 4, 1, 16], [99, 4, 1, 16], [40, 13, 16, 1]],
     platforms: [[22, 18, 6], [32, 13, 5], [60, 17, 6], [72, 12, 7]],
     gale: -124,
-    props: [...row('weldcurtain/0', 24, 9, 64), ...row('fan', 9, 84, 92), ...row('rivetpile', 24, 28, 78)],
+    props: [...row('weldcurtain/0', 24, 9, 64), ...row('extractor', 9, 84, 92), ...row('rivetpile', 24, 28, 78)],
     enemies: [['riveter', 30, 24], ['riveter', 50, 24], ['plated', 74, 24], ['riveter', 88, 24]],
     pickups: [{ kind: 'gear', id: 'gear.extractors', x: 53, y: 13 }, { kind: 'item', id: 'drawing.5', x: 76, y: 12, talk: 'C9-drawing' }],
     hints: [{ x: 14, range: 7, text: 'hint.ballast', until: 'remache.dead' }],
