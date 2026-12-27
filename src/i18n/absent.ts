@@ -1,7 +1,7 @@
 /** Textos: capítulo 5.2, los ausentes. Rook no tiene género. */
 export const absent = {
   es: {
-    'C5-07.1': 'Rook, te oigo entrecortado. ¿Dónde te…',
+    'C5-07.1': 'Rook, se corta la señal. ¿Dónde te…',
     'C5-07.2': 'Perdimos la radio.',
     'C5-07.3': '¿Estás bien?',
     'C5-07.4': 'Voy a volar un poco más cerca, si no le molesta.',
@@ -58,7 +58,7 @@ export const absent = {
     'C5-engine.2': '¿Ves algo?',
     'C5-engine.3': 'No. Pero las prensas suenan siempre igual.',
     'C5-engine.4': 'Entonces me avisas.',
-    'C5-engine.5': 'Entonces escuchamos los dos.',
+    'C5-engine.5': 'Entonces escuche conmigo.',
     'C5-back.1': 'Las marcas están de este lado.',
     'C5-back.2': 'Golpearon.',
     'C5-back.3': 'Durante horas, por la profundidad.',
@@ -149,7 +149,7 @@ export const absent = {
     'C5-varga.8': 'Prefiero no preguntar. Es más barato.',
     'C5-varga-two.1': '¡Está bien, está bien! ¡Se terminó la reunión!',
     'C5-varga-two.2': 'Soltó los cables. La sala está bajando, y el gas se junta arriba.',
-    'C5-varga-two.3': 'Entonces bajamos nosotros primero.',
+    'C5-varga-two.3': 'Entonces rompamos el piso antes de que se encienda.',
     'C5-varga-three.1': '¡Si no hay trato, no hay luz! ¡Para nadie!',
     'C5-varga-three.2': 'Cortó la energía de todo el edificio.',
     'C5-varga-three.3': '¿También la del ala?',

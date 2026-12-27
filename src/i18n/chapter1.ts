@@ -135,7 +135,7 @@ export const chapter1 = {
     'C1-plaza.3': 'Yo reparé esas bombas. No estaban rotas.',
     'C1-plaza.4': 'Así empezó en Puerto Salvia. Primero el agua. Después los soldados.',
     'C1-plaza.5': 'La fe también necesita agua, criatura. Hoy me cuesta encontrarla.',
-    'C1-plaza.6': 'Mi abuela me dio su vaso. *cof* Dice que no tiene sed.',
+    'C1-plaza.6': 'Mi abuela me dio su vaso. Cof… Dice que no tiene sed.',
     'C1-plaza.7': '…Vuelvo pronto.',
   },
   en: {

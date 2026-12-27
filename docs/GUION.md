@@ -2,9 +2,9 @@
 
 Todas las conversaciones de la historia principal, en orden. **Contiene todos los secretos de la trama.**
 
-Primera versión completa: el prólogo y los capítulos 1 a 8 ya están en el juego; lo que sigue se afinará al construir cada zona. El plan del 9 está en [CAPITULO_9.md](CAPITULO_9.md).
+El prólogo y los capítulos 1 a 11 están implementados. El capítulo 12 y ambos finales están en borrador. Los planes de cada capítulo se encuentran en sus documentos correspondientes.
 
-**Pendiente al avanzar:** Eco se sumó después de escribir los capítulos 9 a 12. Al construir cada uno hay que darle líneas, memorias y poderes.
+Eco participa en los capítulos 9 a 11. Su papel en el capítulo 12 queda por definir al construirlo.
 
 ### La escalera de la duda
 
@@ -185,7 +185,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 **LÍA:** ¿Tú has visto una estrella? Mi abuela dice que existen.
 
 - ▸ «Una vez. Desde muy arriba.»
-  - **LÍA:** ¡Lo sabía! *cof, cof* Lo sabía.
+  - **LÍA:** ¡Lo sabía! Cof, cof… Lo sabía.
 - ▸ «Las estrellas son un cuento para dormir.»
   - **LÍA:** Entonces cuéntamelo completo.
 
@@ -491,7 +491,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **MIRI:** No puede ser. Ellos lo resolvieron. Ascendieron.
 
-**ROOK:** Habrá sido antes.
+**ROOK:** La fila habrá sido antes de que ascendieran.
 
 **MIRI:** Claro. Antes. …¿Cuánto antes?
 
@@ -509,7 +509,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **MIRI:** Robé sus informes. Quedan cinco años, Rook. Después no va a haber agua para nadie.
 
-- ▸ «Pero te fuiste. Eso cuenta.» **[Vínculo +5]**
+- ▸ «Pero te fuiste de casa. Eso cuenta.» **[Vínculo +5]**
   - **MIRI:** Gracias. No sabía cuánto necesitaba oír eso.
 - ▸ «Podrías haberlo dicho antes.»
   - **MIRI:** Tenía miedo de que me dejaras en el callejón. Perdón.
@@ -570,7 +570,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **TASADOR:** ¿Y qué hacemos con quien la acompaña?
 
-**VARRO:** Eso es lo que me preocupa. Algo despertó bajo el andén, y habla.
+**VARRO:** Quien va con ella me preocupa. Y hay algo más. Algo despertó bajo el andén y habla.
 
 **VARRO:** Que Olmo predique más fuerte. Mientras la gente mire al cielo, nadie va a mirar las tuberías.
 
@@ -723,7 +723,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **ROOK:** Una regla de nivel. Tiene fechas.
 
-**MIRI:** Día 1, arriba de todo. Día 90, a la altura de tu hombro.
+**MIRI:** Día 1, hasta arriba. Día 90, a la altura de tu hombro.
 
 **ROOK:** Hay más marcas hacia allá.
 
@@ -789,7 +789,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **ROOK:** Eso no lo pintan en los murales.
 
-**MIRI:** Seguro había otras estaciones. Otras ciudades. Esto es un solo papel.
+**MIRI:** Seguro había otras estaciones. Otras ciudades. Este papel solo habla de una.
 
 **ROOK:** Puede ser.
 
@@ -1072,7 +1072,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **OLMO:** La fe también necesita agua, criatura. Hoy me cuesta encontrarla.
 
-**LÍA:** Mi abuela me dio su vaso. *cof* Dice que no tiene sed.
+**LÍA:** Mi abuela me dio su vaso. Cof… Dice que no tiene sed.
 
 **ROOK:** …Vuelvo pronto.
 
@@ -1178,7 +1178,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 *Lía, con el agua:*
 
-**LÍA:** ¿Es de la buena? *glup* ¡No sabe a moneda!
+**LÍA:** ¿Es de la buena? Glup… ¡No sabe a moneda!
 
 **ROOK:** Guarda un poco para tu abuela.
 
@@ -1384,7 +1384,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **BRUNO:** La gente no vuelve porque se queda. Allá hay sopa.
 
-**BRUNO:** Somos diez y tenemos una sola lona. Nos turnamos la sombra. Si ves más por el camino…
+**BRUNO:** Somos diez y tenemos una sola lona. Nos turnamos para estar a la sombra. Si ves más lonas por el camino…
 
 ### C2-bruno-2 · Bruno, otra vez
 
@@ -1422,7 +1422,7 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 ### C2-north · Camino del norte
 
-**ROOK:** El camino del norte. Hay aire caliente, pero nada donde pisar.
+**ROOK:** El camino del norte. Hay aire caliente, pero no hay dónde pisar.
 
 ### C2-north-2 · Camino del norte, con el Manto
 
@@ -2417,7 +2417,7 @@ Ya está en el juego. *Miri da apoyo por radio.*
 
 **BRAKK:** Les dije que hay simulacro. Es el primero en once años. Están contentos.
 
-**BRAKK:** La ventana de la dirección queda arriba de todo. Ossia no grita. Si te ofrece una silla, no te sientes.
+**BRAKK:** La ventana de la dirección está en lo más alto. Ossia no grita. Si te ofrece una silla, no te sientes.
 
 ### C2-facade · La fachada
 
@@ -3457,7 +3457,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C3-memory-2 · La mesa puesta
 
-**VOZ GRABADA:** Está sonando. Seguro es otra práctica. Dejo la sopa servida, así no se enfría la olla.
+**VOZ GRABADA:** Ya suena la sirena. Seguro es otro simulacro. Dejo la sopa servida. En un rato volvemos.
 
 **ECO:** Fin del registro.
 
@@ -3517,7 +3517,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C3-falls · Una cascada
 
-**ECO:** Con el Chip de Escarcha puedo congelar esa cascada. Súbala antes de que se arrepienta.
+**ECO:** Con el Chip de Escarcha puedo congelar esa cascada. Suba antes de que se derrita.
 
 **ROOK:** ¿Las cascadas se arrepienten?
 
@@ -4100,7 +4100,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Miri se queda quieta con un sobre en la mano. Tiene una cinta azul.*
 
-**MIRI:** «Para Miri. Cumpleaños ocho».
+**MIRI:** «Para Miri, en su octavo cumpleaños».
 
 **MIRI:** Ella ya había muerto cuando cumplí ocho. Hubo un velorio. Yo estuve.
 
@@ -4502,11 +4502,11 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *El viento mueve las hojas. Nadie dice nada por un buen rato.*
 
-**MIRI:** Me dijeron que había muerto en casa. Él me lo dijo. Me llevó a un velorio con el ataúd cerrado.
+**MIRI:** Papá me dijo que mamá había muerto en casa. Me llevó a un velorio con el ataúd cerrado.
 
 **ROOK:** ¿Por qué haría eso?
 
-**MIRI:** Porque lo dejó. Y era más fácil decir que se murió que decir que se fue.
+**MIRI:** Porque mamá lo dejó. Era más fácil decir que había muerto que admitir que se había ido.
 
 **MIRI:** Cinco años, Rook. Estuvo cinco años aquí, y yo ponía flores en una caja vacía.
 
@@ -5027,7 +5027,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *El Obrero, si se le vuelve a hablar antes de subir.*
 
-**OBRERO:** Sube cuando quieras. A las doce en punto sale, con o sin nosotros.
+**OBRERO:** Sube cuando quieras. A medianoche el tren sale, estemos o no a bordo.
 
 ### C5-03 · Hojas, ramas y raíces
 
@@ -5289,7 +5289,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *La puerta del Ala Cerrada. La radio se corta en el umbral.*
 
-**MIRI:** Rook, te oigo entrecortado. ¿Dónde te…
+**MIRI:** Rook, se corta la señal. ¿Dónde te…
 
 **ECO:** Perdimos la radio.
 
@@ -5459,7 +5459,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Entonces me avisas.
 
-**ECO:** Entonces escuchamos los dos.
+**ECO:** Entonces escuche conmigo.
 
 ### C5-back · La otra puerta
 
@@ -5716,7 +5716,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ECO:** Soltó los cables. La sala está bajando, y el gas se junta arriba.
 
-**ROOK:** Entonces bajamos nosotros primero.
+**ROOK:** Entonces rompamos el piso antes de que se encienda.
 
 ### C5-varga-three · Para nadie
 
@@ -6276,7 +6276,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **VERA:** «…»
 
-**TIMO:** (Dice que bienvenidos. Y que no toquen nada.)
+**TIMO:** (Dice que les da la bienvenida. Y que no toquen nada.)
 
 **VERA:** «…»
 
@@ -6592,7 +6592,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Un pasillo largo. Algo avanza por dentro de la roca.*
 
-**ECO:** (Algo avanza dentro de la roca. En paralelo a nosotros.)
+**ECO:** (Algo se mueve dentro de la roca. Va en nuestra dirección.)
 
 **ROOK:** (¿Nos vio?)
 
@@ -6820,7 +6820,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 *Miri pasa el eje de una vagoneta por la rendija. El gato sube y las piedras ceden. Rook sale caminando.*
 
-**MIRI:** ¡Ahora! ¡Los dos!
+**MIRI:** ¡Ahora! ¡A la vez!
 
 **ROOK:** …
 
@@ -6835,7 +6835,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Hace falta algo que se oiga hasta en la última casa.
 
-**MIRI:** En ese pueblo nadie hace ruido hace ocho años.
+**MIRI:** En ese pueblo llevan ocho años sin hacer ruido.
 
 **ROOK:** Hoy sí.
 
@@ -7979,11 +7979,11 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **ROOK:** Es la primera vez que alguien va a necesitar mañana lo que rompo hoy.
 
-**MIRI:** No es la primera. Es la primera que vemos la lista.
+**MIRI:** No es la primera vez, Rook. Es la primera vez que vemos la lista.
 
 **ROOK:** …
 
-**ROOK:** ¿Se puede cerrar una sola?
+**ROOK:** ¿Y si cerramos solo una de las líneas?
 
 **REMEDIOS:** Dos. La del jarabe y la del calmante. Con una llave de las grandes.
 
@@ -8065,7 +8065,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 **VARRO:** Verdín. ¿Cerró o no cerró?
 
-**CONTADOR:** Sigue trabajando, Senescal. Hace la mitad. Le pusieron etiqueta.
+**CONTADOR:** Sigue funcionando, senescal. Produce la mitad. Ahora etiquetan los frascos.
 
 **VARRO:** ¿Quién la compró?
 
@@ -8321,7 +8321,7 @@ Voces de Promedio y del camino
 
 **ROOK:** ¿Y qué tiene de raro?
 
-**PIP:** Que los hospitales no saben por dónde sale lo bueno. Alguien les dijo. Dice «línea dos».
+**PIP:** Que los hospitales no saben por dónde sale el remedio de verdad. Alguien se lo dijo. Aquí dice «línea dos».
 
 **PIP:** En Verdín tiene que estar el original.
 
@@ -8591,7 +8591,7 @@ Voces de Promedio y del camino
 
 **PIP:** Ahora sé. Traje pruebas.
 
-**NELA:** Pip. No puedo parar. Si paro ahora, son doce respiradores.
+**NELA:** Pip, no puedo parar. Si paro, se apagan doce respiradores.
 
 **PIP:** Ya sé. Te miro, nomás.
 
@@ -8949,7 +8949,7 @@ Voces de Promedio y del camino
 
 **ECO:** Hasta la Corona. Es la mansión de Kade, y está al otro lado de esa puerta.
 
-**MIRI:** Toda la luz de la ciudad, para una sola casa. Vamos a golpearle la puerta.
+**MIRI:** Toda la luz de la ciudad para una sola casa. Vamos a tocarle la puerta.
 
 *Caminan hasta la puerta. Al otro lado hay alfombra.*
 
@@ -8971,7 +8971,7 @@ Voces de Promedio y del camino
 
 **ECO:** El cuarenta por ciento de la luz va a un astillero. El astillero no figura en ningún mapa.
 
-**ROOK:** ¿Un astillero? Si no hay mar.
+**ROOK:** ¿Un astillero? Pero si el mar queda lejísimos.
 
 **ECO:** Tampoco figura quién lo paga. Falta la hoja.
 
@@ -9309,7 +9309,7 @@ Voces de Mediodía
 
 ### C8-salas-2 · Once mil doscientos
 
-**DRA. SALAS:** …once mil doscientos cuatro, once mil doscientos cinco. Hable, lo escucho igual.
+**DRA. SALAS:** …once mil doscientos cuatro, once mil doscientos cinco. Hable, puedo contar y escuchar.
 
 ### C8-salas-3 · Las cuatro y veinte
 
@@ -9515,7 +9515,7 @@ Voces de Mediodía
 
 ### C8-relic · Reliquias
 
-**VOZ GRABADA:** El cuaderno de un operario del distrito doce: «Hoy tocó a nosotros. Jugamos a las cartas a oscuras. Ganó mi hija, que hacía trampa».
+**VOZ GRABADA:** El cuaderno de un operario del distrito doce: «Hoy nos tocó a nosotros. Jugamos a las cartas a oscuras. Ganó mi hija, que hacía trampa».
 
 **VOZ GRABADA:** Una vela sin usar, con una etiqueta: «Para cuando nos toque».
 
@@ -9525,7 +9525,7 @@ Voces de Mediodía
 
 ## Capítulo 9. Astillero Coraza
 
-*Un pueblo entero sentado frente al mar, cuatro barcos vendidos cuatro veces y una noche de fiesta.*
+*Un pueblo entero sentado frente al mar, cuatro ciudades convencidas de tener el único barco armado y una noche de fiesta.*
 
 ### Parte 1 · Un pedazo cada uno
 
@@ -9957,7 +9957,7 @@ Voces de Mediodía
 
 **DELEGADO DE VELETA:** Es de Veleta.
 
-**DELEGADA DE ALTO VITRAL:** Tiene que haber un error. *(tose)* Yo lo pagué completo.
+**DELEGADA DE ALTO VITRAL:** Tiene que haber un error. Cof… Yo lo pagué completo.
 
 **DELEGADO DE SALVIA:** …Yo también.
 
@@ -9987,13 +9987,13 @@ Voces de Mediodía
 
 **DELEGADO DE SALVIA:** Teníamos miedo. ¿Sabe lo que es vivir al lado de una ciudad con luz cuando uno no tiene?
 
-**DELEGADA DE ALTO VITRAL:** ¿Y sabe lo que es ser la que tiene? *(tose)* Todos miran la ventana.
+**DELEGADA DE ALTO VITRAL:** ¿Y sabe lo que es vivir en la ciudad que sí tiene luz? Cof… Todos miran tu ventana.
 
 **DELEGADO DE ESPIGA:** Nosotros tenemos grano. No dormimos desde que se supo.
 
-**DELEGADO DE VELETA:** Yo solo quería no ser el único sin uno.
+**DELEGADO DE VELETA:** Yo solo quería que mi ciudad no fuera la única sin barco.
 
-**ROOK:** No hay ninguno sin uno.
+**ROOK:** Cada ciudad tiene el suyo.
 
 *Silencio. Uno por uno, entienden lo mismo al mismo tiempo.*
 
@@ -10787,7 +10787,7 @@ Voces de la Grada
 
 ### C9-keep-bell · Hasta los topos
 
-**VERA:** *(la campana suena una vez; el suelo vibra)* Setecientas personas miraron para arriba al mismo tiempo. Yo también.
+**VERA:** «Sentí la campana en los pies. Setecientas personas miraron hacia arriba al mismo tiempo. Yo también.»
 
 ### C9-keep-pot · Olla grande
 
@@ -10957,11 +10957,11 @@ Voces de la Grada
 
 *Miri le da la mano a Lía. No suelta a Rook todavía.*
 
-> *««Corre. Te alcanzo.»»* — vínculo +2
+> *«Corre. Te alcanzo.»* — vínculo +2
 >
 > **MIRI:** Más te vale. No sé cocinar para una sola persona.
 
-> *««Déjame un plato servido.»»* — vínculo +5
+> *«Déjame un plato servido.»* — vínculo +5
 >
 > **MIRI:** …Lo dejo. Y no lo toca nadie.
 
@@ -11073,7 +11073,7 @@ Voces de la Grada
 
 **ROOK:** El agua volvió.
 
-**ENMASCARADO:** En dos ríos. En los demás solo ven fábricas apagadas, y buscan a quién culpar.
+**ENMASCARADO:** En dos ríos. En otros pueblos solo ven fábricas apagadas y buscan a quién culpar.
 
 **ENMASCARADO:** El miedo hace la cuenta por nosotros. Yo solo la cobro.
 
@@ -11089,11 +11089,11 @@ Voces de la Grada
 
 **ENMASCARADO:** ¿Quién ordenó los turnos?
 
-> *««Nadie.»»*
+> *«Nadie.»*
 >
 > **ROOK:** Había una lista en la pared. La gente se anotó.
 
-> *««¿Por qué te importa?»»*
+> *«¿Por qué te importa?»*
 >
 > **ROOK:** Había una lista en la pared. Se anotó quien quiso. Si te molesta, es por algo.
 
@@ -11109,7 +11109,7 @@ Voces de la Grada
 
 **ENMASCARADO:** Pendiente.
 
-**ENMASCARADO:** El guantelete no sale. Lo probaron tres personas. Le hicieron una marca para que no moleste.
+**ENMASCARADO:** Tres personas intentaron quitarte el guantelete. No pudieron. Lo marcaron para que no estorbe.
 
 **ENMASCARADO:** Mañana llegamos a donde cierro las cuentas.
 
@@ -11505,11 +11505,11 @@ Voces de la Grada
 
 *Le sobra grano. Le falta agua.*
 
-> *««Pregúntenle a Puerto Salvia por el agua. Les sobra.»»*
+> *«Pregúntenle a Puerto Salvia por el agua. Les sobra.»*
 >
 > **TINTA:** «…les sobra.» Punto.
 
-> *««Las otras tres también tienen miedo.»»*
+> *«Las otras tres también tienen miedo.»*
 >
 > **TINTA:** «…miedo.» Va con acento en ningún lado.
 
@@ -11517,11 +11517,11 @@ Voces de la Grada
 
 *Le sobra viento. Le falta pan.*
 
-> *««Hay trescientas cuarenta toneladas de trigo en este barco. Son suyas.»»*
+> *«Hay trescientas cuarenta toneladas de trigo en este barco. Son suyas.»*
 >
 > **TINTA:** Eso no me lo dictaron nunca. Trescientas cuarenta.
 
-> *««Nadie zarpó. Vayan a ver.»»*
+> *«Nadie zarpó. Vayan a ver.»*
 >
 > **TINTA:** «…a ver.» Corta. Me gusta.
 
@@ -11529,23 +11529,23 @@ Voces de la Grada
 
 *Le sobraba luz. Le falta aire limpio.*
 
-> *««Sin las ocho chimeneas, abran una ventana.»»*
+> *«Sin las ocho chimeneas, abran una ventana.»*
 >
 > **TINTA:** ¿Se puede? Yo tampoco abrí nunca ninguna.
 
-> *««El que les vendió el barco se lo vendió a cuatro.»»*
+> *«Les prometió que nadie más tendría ese cañón. Se lo prometió a cuatro ciudades.»*
 >
-> **TINTA:** A cuatro. Con el mismo sello. Yo lo pasé en limpio.
+> **TINTA:** A las cuatro. Con el mismo sello. Yo lo pasé en limpio.
 
 ### C10-letter-4 · Para Puerto Salvia
 
 *Le sobra agua. Ya discutió toda una noche en la plaza.*
 
-> *««Celia: es verdad lo que dice tu media ciudad. La otra media también.»»*
+> *«Celia: es verdad lo que dice tu media ciudad. La otra media también.»*
 >
 > **TINTA:** ¿Eso ayuda a alguien?
 
-> *««Sigan discutiendo. No manden a nadie.»»*
+> *«Sigan discutiendo. No manden a nadie.»*
 >
 > **TINTA:** Es el primer consejo que copio en treinta años.
 
@@ -11673,7 +11673,7 @@ Voces de la Grada
 
 ### C10-audit-two · Debe y Haber
 
-**AUDITOR:** De este lado, lo que se debe. De este, lo que hay.
+**AUDITOR:** De este lado, lo que se debe. Del otro, lo que hay.
 
 **AUDITOR:** Se cobra de los dos.
 
@@ -11933,11 +11933,11 @@ Voces de El Saldo
 
 **OFELIA:** El suyo. ¿De qué color lo quiere?
 
-> *««Naranja.»»*
+> *«Naranja.»*
 >
 > **OFELIA:** Se va a ver de lejos. Mejor.
 
-> *««El que sobre.»»*
+> *«El que sobre.»*
 >
 > **OFELIA:** Aquí no sobra nadie. Le hago uno verde.
 
@@ -12005,15 +12005,15 @@ Voces de El Saldo
 
 **LA NIÑA:** ¿Tú tienes alguno que te sobre?
 
-> *««Alba. Es cuando empieza a verse.»»*
+> *«Alba. Es cuando empieza a verse.»*
 >
 > **LA NIÑA:** Alba. …Alba. Suena a ventana.
 
-> *««Isla. Es tierra con agua alrededor.»»*
+> *«Isla. Es tierra con agua alrededor.»*
 >
 > **LA NIÑA:** Isla. Entonces ya vivía ahí.
 
-> *««Lucía. Es alguien que alumbra.»»*
+> *«Lucía. Es alguien que alumbra.»*
 >
 > **LA NIÑA:** Lucía. ¿Aunque sea chica?
 
@@ -12335,10 +12335,10 @@ Voces de El Saldo
 
 **ECO:** Lo anoto.
 
-- ▸ ««¿Cómo te sientes?»»
+- ▸ «¿Cómo te sientes?»
   - **ECO:** Húmedo.
   - **ECO:** Y con veintinueve hermanos.
-- ▸ ««Saltaste detrás de mí.»»
+- ▸ «Saltaste detrás de mí.»
   - **ECO:** Sí. No sé nadar.
   - **ROOK:** Ya sé.
   - **ECO:** Lo recordé en el aire.
@@ -12559,10 +12559,10 @@ Voces de El Saldo
 
 **ECO:** Sí.
 
-- ▸ ««¿Lo sabías?»»
+- ▸ «¿Lo sabías?»
   - **ECO:** Le dije que la canción era triste. En la Cámara.
   - **ROOK:** Creí que era por el volumen.
-- ▸ ««Apágala.»»
+- ▸ «Apágala.»
   - **ECO:** ¿Seguro?
   - **ROOK:** …No. Déjala terminar.
 
@@ -12824,10 +12824,10 @@ Voces de El Saldo
 
 **ECO:** Tiene una carga. Es lo mismo, más chico.
 
-- ▸ ««No la quiero.»»
+- ▸ «No la quiero.»
   - **ECO:** Si la deja, la encuentra otro.
   - **ROOK:** …La llevo. No es lo mismo que usarla.
-- ▸ ««¿Qué puede abrir?»»
+- ▸ «¿Qué puede abrir?»
   - **ECO:** Lo que los Hacedores cerraron para siempre.
   - **ECO:** Le pido que lo piense dos veces cada vez.
 
@@ -12907,7 +12907,7 @@ Voces de El Saldo
 
 **SIBYL:** Después faltó la confianza.
 
-**SIBYL:** Después no faltó nadie por matar.
+**SIBYL:** Al final, no quedó nadie con vida.
 
 **ROOK:** ¿Y tú qué hiciste?
 
@@ -12917,7 +12917,7 @@ Voces de El Saldo
 
 **ROOK:** ¿Y por qué no pararon?
 
-**SIBYL:** En tiempos de guerra por escasez, la razón es lo último en la lista de comprobaciones.
+**SIBYL:** Cuando se pelea por lo poco que queda, la razón es lo último que se consulta.
 
 *Rook se sienta en el suelo.*
 
@@ -12947,11 +12947,11 @@ Voces de El Saldo
 
 **SIBYL:** A mí nunca me dieron un «aún».
 
-- ▸ ««¿Para qué me lo dices?»»
+- ▸ «¿Para qué me lo dices?»
   - **SIBYL:** Porque entraste a una sala vacía y preguntaste quién hablaba.
-- ▸ ««¿Sirve de algo saberlo?»»
+- ▸ «¿Sirve de algo saberlo?»
   - **SIBYL:** Para nada. Lo revisé once mil veces.
-  - **SIBYL:** …Podrías ser la once mil uno.
+  - **SIBYL:** …Quizá a la siguiente el resultado cambie. Esta vez estás tú.
 
 ### C11-radio · Hay un canal abierto
 
@@ -12987,7 +12987,7 @@ Voces de El Saldo
 
 **ROOK:** No lo resolvieron. Los Hacedores. Se mataron por el último balde.
 
-**ROOK:** Apagué ocho fábricas y ahora todos tienen miedo. Quizás empujé lo mismo que quería frenar.
+**ROOK:** Pasé por ocho complejos. Ahora todos tienen miedo. ¿Y si aceleré lo que quería evitar?
 
 **ROOK:** Eran más listos que nosotros. Tenían a alguien que les avisó. Y nada.
 
@@ -13001,9 +13001,9 @@ Voces de El Saldo
 
 **MIRI *(por radio)*:** No tienes que ser más que ellos. Solo tienes que contarlo a tiempo.
 
-- ▸ ««¿Y si no escuchan?»»
+- ▸ «¿Y si no escuchan?»
   - **MIRI *(por radio)*:** Entonces lo contamos más fuerte. En equipo: tú gruñes y yo traduzco.
-- ▸ ««Te extrañé.»» **[Vínculo +5]**
+- ▸ «Te extrañé.» **[Vínculo +5]**
   - **MIRI *(por radio)*:** …Catorce noches, Chatarra. Haz la cuenta.
 
 ### C11-call-sign · Si ya lo sabes
@@ -13046,7 +13046,7 @@ Voces de El Saldo
 
 **MIRI *(por radio)*:** Espera. Hay alguien en la…
 
-**BARNABY:** (Lejos.) ¡Miri, abajo!
+**BARNABY:** ¡Miri, al suelo!
 
 **MIRI *(por radio)*:** Rook, no vengas por…
 
@@ -13072,7 +13072,7 @@ Voces de El Saldo
 
 **ECO:** ¿Y usted?
 
-**SIBYL:** Yo me quedo a encender. Nunca pude mostrarle el camino a nadie.
+**SIBYL:** Yo me quedo a encender las luces. Nunca pude mostrarle el camino a nadie.
 
 ### C11-run · Una por cada uno
 
@@ -13124,15 +13124,15 @@ Voces de El Saldo
 
 **BARNABY:** No lo es.
 
-- ▸ ««Debiste decirlo.»»
+- ▸ «Debiste decirlo.»
   - **BARNABY:** Sí.
   - **BARNABY:** No me perdones todavía. Tráela primero.
-- ▸ ««Hoy no te callaste.»»
+- ▸ «Hoy no te callaste.»
   - **BARNABY:** …Tráela, Rook.
 
 **BARNABY:** El que manda se llama Varro.
 
-**BARNABY:** Duerme a tres puertas de su padre.
+**BARNABY:** Varro duerme a tres puertas del cuarto de Aldric.
 
 ### C11-end · Noche uno
 
@@ -13148,7 +13148,7 @@ Voces de El Saldo
 
 **BARNABY:** Estoy bien. Duele, pero es de costado.
 
-**BARNABY:** La mansión tiene cuatro entradas. Dibujé las cuatro. Ahora sí para algo.
+**BARNABY:** La mansión tiene cuatro entradas. Las dibujé todas. Por fin sirven de algo mis planos.
 
 ### C11-ines · Dos dedos
 
@@ -13172,13 +13172,13 @@ Voces de El Saldo
 
 **ECO:** Tendría que elegir usted.
 
-- ▸ ««Una lámpara, como la de ella.»»
+- ▸ «Una lámpara, como la de ella.»
   - **ECO:** Es lo exacto.
   - **ROOK:** Es lo que había.
-- ▸ ««Nada. Cielo.»»
+- ▸ «Nada. Cielo.»
   - **ECO:** No es exacto.
   - **ROOK:** Arriba hay cielo. Lo vi.
-- ▸ ««Una puerta con gente que saluda.»»
+- ▸ «Una puerta con gente que saluda.»
   - **ECO:** Eso no pasó.
   - **ROOK:** Todavía.
 
@@ -13362,35 +13362,35 @@ Voces de El Saldo
 
 *Una hoja plastificada, con una letra apurada.*
 
-**TOMAS:** Parte uno. Escuela catorce: evacuada.
+**TOMÁS:** Parte uno. Escuela catorce: evacuada.
 
-**TOMAS:** Treinta alumnos, una maestra y un dron que insistió en pasar lista dos veces.
+**TOMÁS:** Treinta alumnos, una maestra y un dron que insistió en pasar lista dos veces.
 
-**TOMAS:** Volví por un zapato.
+**TOMÁS:** Volví por un zapato.
 
 ### C11-tomas-2 · Parte 2
 
-**TOMAS:** Parte dos. Refugio Central. Cupo completo: doscientos doce.
+**TOMÁS:** Parte dos. Refugio Central. Cupo completo: doscientos doce.
 
-**TOMAS:** En la puerta quedan muchos más. Me pidieron que dejara de contarlos.
+**TOMÁS:** En la puerta quedan muchos más. Me pidieron que dejara de contarlos.
 
-**TOMAS:** Vuelvo por alguien más.
+**TOMÁS:** Vuelvo por alguien más.
 
 ### C11-tomas-3 · Parte 3
 
-**TOMAS:** Parte tres. Plaza. Las sirenas dicen cinco cosas distintas.
+**TOMÁS:** Parte tres. Plaza. Las sirenas dicen cinco cosas distintas.
 
-**TOMAS:** Le pregunté a un chico a cuál le hacía caso.
+**TOMÁS:** Le pregunté a un chico a cuál le hacía caso.
 
-**TOMAS:** «A usted», me dijo.
+**TOMÁS:** «A usted», me dijo.
 
 ### C11-tomas-4 · Parte 4
 
-**TOMAS:** Parte cuatro. Estación. Los doscientos doce están en sus butacas.
+**TOMÁS:** Parte cuatro. Estación. Los doscientos doce están en sus butacas.
 
-**TOMAS:** El elevador no sube. No se los dije. Les dije que venía alguien.
+**TOMÁS:** El elevador no sube. No se los dije. Les dije que venía alguien.
 
-**TOMAS:** Voy a buscar a alguien.
+**TOMÁS:** Voy a buscar a alguien.
 
 *Rook lee la hoja dos veces.*
 
@@ -13406,13 +13406,13 @@ Voces de El Saldo
 
 *Sin número y sin firma. La letra es otra: la de alguien que escribe con la mano que no usa.*
 
-**TOMAS:** Arriba tampoco había nadie.
+**TOMÁS:** Arriba tampoco había nadie.
 
-**TOMAS:** Dejo el guantelete en la Cámara norte, donde alguien lo pueda encontrar. La mano ya no me cierra.
+**TOMÁS:** Dejo el guantelete en la Cámara norte, donde alguien lo pueda encontrar. La mano ya no me cierra.
 
-**TOMAS:** El traje todavía sirve. Que siga solo.
+**TOMÁS:** El traje todavía sirve. Que siga solo.
 
-**TOMAS:** A quien lo encuentre: funciona mejor si se vuelve por alguien más.
+**TOMÁS:** A quien lo encuentre: funciona mejor si se vuelve por alguien más.
 
 *Rook se queda mirando el guantelete.*
 
@@ -13454,7 +13454,7 @@ Voces de El Saldo
 
 *Un salón con cuatro mapas, uno por ciudad. En todos, el mismo plan de ataque.*
 
-**VARRO:** Yo mismo dibujé esa marca en tu pecho. Qué mala costumbre, volver.
+**VARRO:** Yo mismo te marqué el pecho con tiza. Qué mala costumbre, volver.
 
 **ROOK:** La guerra no la gana nadie. Lo vi.
 
@@ -13478,7 +13478,7 @@ Voces de El Saldo
 
 *El núcleo de la mansión. Una esfera de luz perfecta, sin una sola marca de uso.*
 
-**MERIDIAN:** Bienvenida, variable externa. El conflicto armado optimiza el suministro en un 31 %.
+**MERIDIAN:** Variable externa detectada. El conflicto armado optimiza el suministro en un 31 %.
 
 **ROOK:** ¿Y después?
 
@@ -13530,11 +13530,11 @@ Voces de El Saldo
 
 ### C12-05 · Aldric
 
-*El despacho. Los ventanales dan a ocho columnas de humo apagadas. Aldric no se levanta.*
+*El despacho. Desde los ventanales se ven las ocho chimeneas. El cielo ya no es el mismo. Aldric no se levanta.*
 
-**ALDRIC:** Dijeron que te habían secuestrado.
+**ALDRIC:** Cuando desapareciste por primera vez, me dijeron que te habían secuestrado.
 
-**MIRI:** Me fui, papá. Te traje pruebas y cerraste la puerta.
+**MIRI:** Esa vez me fui por mi cuenta, papá. Esta vez sí me llevaron a la fuerza. Te traje pruebas y cerraste la puerta.
 
 **ALDRIC:** Varro me aseguró que eran falsas.
 
@@ -13546,7 +13546,7 @@ Voces de El Saldo
 
 **ROOK:** La llama era el incendio.
 
-*Aldric abre un cajón, saca un arma antigua y la deja sobre la mesa, del lado de Rook.*
+*Aldric abre un cajón, saca un arma antigua y la deja sobre la mesa, del lado de Rook. Rook toma el arma y apunta hacia Aldric.*
 
 **ALDRIC:** Firmé cada hoja. No las leí. No sé si eso me hace mejor o peor.
 
@@ -13587,7 +13587,7 @@ Voces de El Saldo
 
 *Las fábricas están frías. No hubo guerra; tampoco acuerdo. Las ciudades se vigilan en silencio. En la Linterna, el brote ya es un árbol pequeño.*
 
-**LÍA:** ¿Es verdad lo de los Hacedores? ¿Que nadie subió?
+**LÍA:** ¿Es verdad lo de los Hacedores? ¿Que nadie ascendió?
 
 **ROOK:** Es verdad.
 
@@ -13635,7 +13635,7 @@ Voces de El Saldo
 
 **FB-03 · Un año después**
 
-*Las cuatro ciudades se reúnen en el Astillero. Los cañones, fundidos, son tuberías. Brakk dirige a sus doscientos: arman molinos de viento.*
+*Las cuatro ciudades se reúnen en el Astillero. Los cañones se funden para fabricar herramientas y piezas que las ciudades necesitan. Brakk dirige a sus doscientos: arman molinos de viento.*
 
 **BRAKK:** Ya puedes dejar de deberme.
 

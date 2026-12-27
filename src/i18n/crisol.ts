@@ -87,7 +87,7 @@ export const crisol = {
     'C2-09-end.6': 'No la tengo.',
     'C2-09-end.7': 'Ya sé. Por eso es una deuda.',
     'C2-brakk-1.1': 'Les dije que hay simulacro. Es el primero en once años. Están contentos.',
-    'C2-brakk-1.2': 'La ventana de la dirección queda arriba de todo. Ossia no grita. Si te ofrece una silla, no te sientes.',
+    'C2-brakk-1.2': 'La ventana de la dirección está en lo más alto. Ossia no grita. Si te ofrece una silla, no te sientes.',
     'C2-facade.1': 'Por fuera. Claro. Adentro hay alfombra y no quieren que nadie la pise.',
     'C2-facade.2': 'Desde aquí se ve el Parador.',
     'C2-facade.3': '¿Cómo se ve?',

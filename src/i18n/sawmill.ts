@@ -59,7 +59,7 @@ export const sawmill = {
     'C4-carcoma-end.1': 'Son cartas de hace años. Todas tienen una raya de tiza y la misma palabra: «Devolver».',
     'C4-carcoma-end.2': 'Esa raya la conocemos.',
     'C4-carcoma-end.3': 'Alguien paraba el correo aquí. Nada de esto llegó nunca…',
-    'C4-carcoma-end.4': '«Para Miri. Cumpleaños ocho».',
+    'C4-carcoma-end.4': '«Para Miri, en su octavo cumpleaños».',
     'C4-carcoma-end.5': 'Ella ya había muerto cuando cumplí ocho. Hubo un velorio. Yo estuve.',
     'C4-carcoma-end.6': '¿La abres?',
     'C4-carcoma-end.7': '…Sí. No. Guárdala tú. Si hay más, júntalas. Las quiero leer todas seguidas.',

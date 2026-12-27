@@ -121,7 +121,7 @@ Entrega el **Sello ácido** y dice dónde está el antídoto: en el piso que Luc
 **Última imagen.** Varro tiene el sexto alfiler entre los dedos y no sabe dónde ponerlo.
 
 > **VARRO:** ¿Cerró o no cerró?
-> **CONTADOR:** Sigue trabajando, Senescal. Regala la mitad.
+> **CONTADOR:** Sigue trabajando, Senescal. Produce la mitad.
 > **VARRO:** …
 > **VARRO:** Una fábrica rota la entiendo. Eso, no.
 

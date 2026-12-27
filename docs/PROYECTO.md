@@ -495,3 +495,8 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 - Idea original del autor.
 - Primer intento con Google Playground.
+
+
+### Revisión de diálogos en español latinoamericano
+
+Se ajustaron las claves españolas del prólogo y los capítulos 1 a 11 junto con el guion. Se preservan las decisiones, los vínculos y las mecánicas. El capítulo 12 permanece en borrador. Se aclararon la exclusividad prometida a las ciudades, la producción parcial de Verdín y la identidad del interlocutor en la pista de Varro. Las decisiones creativas del capítulo 12 siguen abiertas.

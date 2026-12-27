@@ -159,7 +159,7 @@ export const standfolk = {
     'C9-cannon-end.6': 'Sigue sin ser la respuesta.',
     'C9-cannon-end.7': 'No.',
     'C9-cannon-end.8': 'Pero ya es la tercera media.',
-    'C9-keep-bell.1': '*(la campana suena una vez; el suelo vibra)* Setecientas personas miraron para arriba al mismo tiempo. Yo también.',
+    'C9-keep-bell.1': '«Sentí la campana en los pies. Setecientas personas miraron hacia arriba al mismo tiempo. Yo también.»',
     'C9-keep-pot.1': '¡Mira esta belleza! Tuve que agrandar la cuchara. Y después la puerta.',
     'C9-keep-rod.1': 'Anoche cayó un rayo ahí. Uno. Nadie se despertó.',
     'C9-keep-stove.1': 'Cuarenta y una camas y ninguna cobija de más. Es la primera vez que sobra algo.',

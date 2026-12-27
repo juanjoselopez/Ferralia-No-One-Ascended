@@ -22,7 +22,7 @@ export const nightshift = {
     'C5-02.8': 'Te guardé un asiento.',
     'C5-02.9': '¿Por qué?',
     'C5-02.10': 'Porque si vas a cerrarla, por lo menos mírala primero.',
-    'C5-02-wait.1': 'Sube cuando quieras. A las doce en punto sale, con o sin nosotros.',
+    'C5-02-wait.1': 'Sube cuando quieras. A medianoche el tren sale, estemos o no a bordo.',
     'C5-03.1': 'El suelo contiene hojas, ramas y raíces. Muy comprimidas.',
     'C5-03.2': 'Es petróleo.',
     'C5-03.3': 'Es bosque. Muy viejo.',

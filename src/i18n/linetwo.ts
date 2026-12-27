@@ -70,7 +70,7 @@ export const linetwo = {
     'C8-05-pip.3': 'Tuya.',
     'C8-05-pip.4': 'Tú no sabías escribir.',
     'C8-05-pip.5': 'Ahora sé. Traje pruebas.',
-    'C8-05-pip.6': 'Pip. No puedo parar. Si paro ahora, son doce respiradores.',
+    'C8-05-pip.6': 'Pip, no puedo parar. Si paro, se apagan doce respiradores.',
     'C8-05-pip.7': 'Ya sé. Te miro, nomás.',
     'C8-05-board.1': 'En la Subestación hay un tablero de los Hacedores. Desde ahí se puede separar la línea dos del resto de la Central. Después apaguen lo que quieran.',
     'C8-05-board.2': '¿Por qué no lo hiciste tú?',

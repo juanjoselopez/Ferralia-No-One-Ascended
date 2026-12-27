@@ -52,7 +52,7 @@ export const hush = {
     'C6-gate.7': '(Pasen. Susurro está ahí adentro. Si estornudan, que sea para afuera.)',
     'C6-04.1': '(Todo el pueblo está forrado en tela.)',
     'C6-04.2': '«…»',
-    'C6-04.3': '(Dice que bienvenidos. Y que no toquen nada.)',
+    'C6-04.3': '(Dice que les da la bienvenida. Y que no toquen nada.)',
     'C6-04.4': '«…»',
     'C6-04.5': '(Bueno, eso último lo dije yo.)',
     'C6-04.6': '(¿Ella no habla?)',

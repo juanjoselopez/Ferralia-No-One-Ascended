@@ -74,7 +74,7 @@ export const unlabeled = {
     'C7-nine-2.2': 'Todavía se me cae la mano cuando saludo. Pero vuelve.',
     'C7-pip-1.1': 'Rook, tengo una carta que no sé a quién darle. Es un pedido de remedios para un hospital del norte. Está bien hecho. Demasiado bien.',
     'C7-pip-1.2': '¿Y qué tiene de raro?',
-    'C7-pip-1.3': 'Que los hospitales no saben por dónde sale lo bueno. Alguien les dijo. Dice «línea dos».',
+    'C7-pip-1.3': 'Que los hospitales no saben por dónde sale el remedio de verdad. Alguien se lo dijo. Aquí dice «línea dos».',
     'C7-pip-1.4': 'En Verdín tiene que estar el original.',
     'C7-order.1': '«Línea dos. No confíen en ninguna otra. Pregunten por la enfermera.»',
     'C7-order.2': 'Firma: N. Y un dibujo de dos orejas grandes.',
