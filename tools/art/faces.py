@@ -70,6 +70,8 @@ def cast_sheet() -> Image.Image:
     assets = Path(__file__).parents[2] / "src" / "assets"
     sheet = Image.open(assets / "atlas.webp")
     index = json.loads((assets / "atlas.json").read_text())
+    bodies = Image.open(assets / "figures.webp")
+    figures = json.loads((assets / "figures.json").read_text())
     sprites = {key: sheet.crop((x, y, x+w, y+h)) for key, (x, y, w, h, *_) in index.items() if key.endswith("/0")}
     alias = {"drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
@@ -81,11 +83,15 @@ def cast_sheet() -> Image.Image:
         sheet.paste(big, (x, y + 4 * zoom), big)
         base = ALTERNATES.get(name) or name
         body = sprites.get(f"{name}/idle/0") or sprites.get(alias.get(base, f"{base}/idle/0"))
+        figure = figures.get("gowned" if name == "miri-gown" else name) or figures.get(base)
+        if figure:
+            u, v, w, h = figure[:4]
+            body = bodies.crop((u, v, u + 3*w, v + 3*h))
         if not body:
             continue
         body = body.crop(body.getbbox())
-        k = min(zoom, 70 * zoom / body.width, SIZE * zoom / body.height)
-        body = body.resize((int(body.width * k), int(body.height * k)), 0)
+        k = min(zoom / 3 if figure else zoom, 70 * zoom / body.width, SIZE * zoom / body.height)
+        body = body.resize((int(body.width * k), int(body.height * k)), Image.Resampling.LANCZOS if figure else 0)
         sheet.paste(body, (x + (SIZE + 2) * zoom, y + (SIZE + 4) * zoom - body.height), body)
     return sheet
 

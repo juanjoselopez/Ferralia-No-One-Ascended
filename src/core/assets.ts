@@ -4,6 +4,8 @@
  */
 import * as Phaser from 'phaser';
 import atlasData from '../assets/atlas.json';
+import bodiesUrl from '../assets/figures.webp?inline';
+import { bindFigure, FIGURES, DENSITY } from './figures';
 import classicUrl from '../assets/atlas-classic.webp?inline';
 import fineUrl from '../assets/atlas.webp?inline';
 import fontData from '../assets/font.json';
@@ -83,16 +85,22 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
   const index = settings.classicArt ? CLASSIC : FINE;
   const source = texture.source[index];
   if (!source) return;
-  for (const name of texture.getFrameNames(true)) {
+  for (const name of texture.getFrameNames(false)) {
     const frame = texture.get(name);
+    const box = (atlasData as unknown as Record<string, FrameBox>)[name];
+    if (!box) continue;
+    if (index === FINE && bindFigure(frame, texture.source[FIGURES], box)) continue;
     frame.source = source;
     frame.sourceIndex = index;
+    const [x, y, w, h, dx, dy, width, height] = box;
+    frame.setSize(w, h, x, y).setTrim(width, height, dx, dy, w, h);
   }
 }
 
-function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement): void {
-  const texture = textures.create(ATLAS, [fine, classic] as unknown as HTMLImageElement[], fine.width, fine.height);
+function addAtlas(textures: Phaser.Textures.TextureManager, fine: HTMLImageElement, classic: HTMLImageElement, bodies: HTMLImageElement): void {
+  const texture = textures.create(ATLAS, [fine, classic, bodies] as unknown as HTMLImageElement[]);
   if (!texture) return;
+  texture.source[FIGURES].resolution = DENSITY;
   for (const [name, box] of Object.entries(atlasData as unknown as Record<string, FrameBox>)) {
     const [x, y, w, h, trimX, trimY, fullW, fullH] = box;
     texture.add(name, FINE, x, y, w, h)?.setTrim(fullW, fullH, trimX, trimY, w, h);
@@ -135,10 +143,10 @@ function addAnimations(anims: Phaser.Animations.AnimationManager): void {
 }
 
 export async function loadAssets(scene: Phaser.Scene): Promise<void> {
-  const [fine, classic, tiles, font] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl].map(loadImage));
+  const [fine, classic, tiles, font, bodies] = await Promise.all([fineUrl, classicUrl, tilesUrl, fontUrl, bodiesUrl].map(loadImage));
   await stock(scene.textures, looksOf('abyss'));
-  if (!fine || !classic || !tiles || !font) throw new Error('Faltan recursos gráficos');
-  addAtlas(scene.textures, fine, classic);
+  if (!fine || !classic || !tiles || !font || !bodies) throw new Error('Faltan recursos gráficos');
+  addAtlas(scene.textures, fine, classic, bodies);
   scene.textures.addImage(TILES, tiles);
   addFont(scene, font);
   addAnimations(scene.anims);

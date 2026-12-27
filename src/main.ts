@@ -55,6 +55,18 @@ function fit(): void {
   const ratio = window.devicePixelRatio || 1;
   const free = Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H) * ratio;
   const zoom = (free >= 2 ? Math.floor(free) : free) / ratio;
+  // La cámara conserva su sistema de coordenadas. Solo aumenta la resolución del destino.
+  const density = Math.max(1, Math.min(3, Math.floor(free)));
+  const renderer = game.renderer;
+  if (renderer instanceof Phaser.Renderer.WebGL.WebGLRenderer) {
+    const context = renderer.baseDrawingContext;
+    if (canvas.width !== VIEW_W * density) {
+      canvas.width = VIEW_W * density;
+      canvas.height = VIEW_H * density;
+    }
+    Object.assign(context.state.viewport!, [0, 0, canvas.width, canvas.height]);
+    context.setScissorEnable(density === 1);
+  }
   canvas.style.width = `${VIEW_W * zoom}px`;
   canvas.style.height = `${VIEW_H * zoom}px`;
 }
