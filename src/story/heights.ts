@@ -353,15 +353,20 @@ const found: Story = (game) => {
       if (line !== 2) return;
       audio.music('miri');
       closeUp(game, 10.6, FLOOR);
-      void walk(game, miri, 'miri', 9, 420).then(() => {
+      // El abrazo es de las dos partes. Con la otra apariencia, Miri queda adelante para que no la tape.
+      const wide = state.data.bronya === true;
+      void walk(game, miri, 'miri', 9.35, 420).then(() => {
         audio.sfx('grip');
         miri.play('miri/hug');
+        player.pose('rook/hug');
+        if (wide) miri.setDepth(DEPTH.player + 1);
       });
     });
     await game.wait(state.data.bond >= 60 ? 2600 : 1200);
     await ui.talk('C12-04-breath');
     await game.wait(1100);
-    miri.play('miri/idle');
+    miri.play('miri/idle').setDepth(DEPTH.npc);
+    player.pose('rook/idle');
     await walk(game, miri, 'miri', 10.4, 500);
     miri.setFlipX(true);
     await ui.talk('C12-04-town');
@@ -402,6 +407,8 @@ const found: Story = (game) => {
 
 // --------------------------------------------------------- la decisión
 
+/** El arma vieja va en la mano: Bronya apunta sin su fogonazo. */
+const aiming = (): string => (state.data.bronya ? 'rook/aim' : 'rook/shoot');
 const HOLD_MS = 1100;
 /** Sin nadie que apure: después de un rato, Aldric dice algo, una sola vez. */
 const QUIET_MS = 12000;
@@ -463,7 +470,7 @@ async function decide(game: GameScene, miri: Phaser.GameObjects.Sprite): Promise
       quiet = false;
       await plea();
     }
-    player.pose('rook/shoot');
+    player.pose(aiming());
     await game.wait(300);
   }
 }
@@ -501,15 +508,15 @@ const last: Story = (game) => {
     await game.wait(900);
     // Del escritorio a la mano: se ve en todo momento.
     gun.setFlipX(true).setPosition(player.x + 22, player.y - 15).setDepth(DEPTH.player + 1);
-    player.pose('rook/shoot');
+    player.pose(aiming());
     await ui.talk('C12-05-gun');
-    player.pose('rook/shoot');
+    player.pose(aiming());
     // Miri se mete en el medio.
     await walk(game, miri, 'miri', 23, 900);
     miri.setFlipX(true);
     await ui.talk('C12-05-shield');
     state.set('C12-05');
-    player.pose('rook/shoot');
+    player.pose(aiming());
     const choice = await decide(game, miri);
     gun.destroy();
     await ending(game, choice, miri, aldric);

@@ -679,6 +679,7 @@ def people_frames(bronya_only=False) -> dict:
                  "swim": [Pose(bob=1 + b, lean=.25, legs=((.7 - k, .5), (-.5 + k, .7)), arm=1.3 + k, elbow=.3, back_arm=-1.2 - k, flare=2) for b, k in ((0, 0), (.6, .5), (0, .9), (.6, .5))],
                  "hammer": [Pose(bob=-1, lean=-.7, legs=((.6, .5), (-.6, .2)), arm=3.5, elbow=.5, tool=3.9, back_arm=3, flare=-.4), Pose(bob=-3, lean=-.8, legs=((.7, .9), (-.4, .5)), arm=3.8, elbow=.5, tool=4.4, back_arm=3.4, flare=-.8, ears=-.4),
                             Pose(bob=1, lean=.9, legs=((1.1, .8), (-.8, .3)), arm=1.7, elbow=0, tool=1.7, back_arm=1.5, flare=4), Pose(bob=4, lean=1.3, legs=((1.2, 1.1), (-1, .4)), arm=.8, elbow=0, tool=.75, back_arm=.8, flare=3)],
+                 "hug": [Pose(lean=.35, arm=1.6, elbow=.45, back_arm=1.35, blink=True, bob=b, ears=.4) for b in (0, .5, 1, .5)],
                  "hold": [Pose(crouch=3, lean=.1, arm=3, elbow=.1, back_arm=-3, bob=b, ears=.6) for b in (0, .6)],
                  "rise": [Pose(bob=-1, lean=.2, legs=((.9, 1.2), (-.3, .5)), arm=2.9, elbow=.1, back_arm=-.8, tool=3.1, flare=3), Pose(bob=-2, lean=.1, legs=((.5, .9), (-.7, .3)), arm=3.1, elbow=0, back_arm=-1, tool=3.3, flare=5)]},
         "miri": {"sit": patient_sets()["gowned"]["sit"], "sitsign": patient_sets()["gowned"]["sitsign"],

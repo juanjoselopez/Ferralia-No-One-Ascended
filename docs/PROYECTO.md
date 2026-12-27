@@ -556,6 +556,9 @@ Todas las poses se anclan por la cabeza y los pies con la tabla `ANCHOR`; al
 sumar una ilustración hay que agregar ahí su escala y la posición de su cabeza.
 El punto del que sale el tiro hacia arriba es `BRONYA_MUZZLE`, en `src/entities/player.ts`.
 
+Las poses `hug` y `aim` ya tienen su lugar, con dibujos prestados: están en `ADDED` y en `POSES`, en `tools/art/bronya.py`.
+Al llegar los propios se cambia el nombre ahí y se suma su medida en `ANCHOR`.
+
 **Correcciones al integrarla (2026-12-26).** El código no respondía, porque el juego
 lee los controles por `src/systems/input.ts` y no por el teclado de Phaser. Ahora
 funciona también con control y con botones táctiles. El personaje salía invisible:

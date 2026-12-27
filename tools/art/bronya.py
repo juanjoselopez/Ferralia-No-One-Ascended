@@ -26,7 +26,11 @@ POSES = {
     "swim": ["nadar"], "hammer": ["preparacion", "martillazo", "martillazo", "kneel"],
     "hold": ["kneel"], "rise": ["kneel", "08"], "sit": ["kneel"],
     "roll": ["roll0", "roll1", "roll2", "roll3"],
+    # Sin dibujo propio todavía. Al llegar, se cambia el nombre aquí y se suma su medida en ANCHOR.
+    "hug": ["00"], "aim": ["12"],
 }
+# Poses que la hoja anterior no tenía: cuántos cuadros lleva cada una.
+ADDED = {"hug": 4, "aim": 1}
 
 
 def source_image(name):
@@ -119,7 +123,7 @@ def breathe(im):
 def main():
     layout = json.loads((OUT / "bronya.json").read_text())
     cache, boxes = {}, {}
-    for key in layout:
+    for key in dict.fromkeys([*layout, *(f"bronya/{pose}/{i}" for pose, n in ADDED.items() for i in range(n))]):
         if key != "portrait/bronya" and (len(key.split("/")) != 3 or key.split("/")[1] not in POSES):
             continue
         if key == "portrait/bronya":
