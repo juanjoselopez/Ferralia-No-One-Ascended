@@ -138,7 +138,7 @@ export const doubt: Score = {
 
 /** Óxido: la Linterna, con una sola voz. */
 export const rust: Score = {
-  stepS: 0.36, bar: 8, room: { size: 6, bright: 0.3 }, echoSteps: 3, level: 1.4,
+  stepS: 0.36, bar: 8, room: { size: 6, bright: 0.3 }, echoSteps: 3, level: 1.75,
   sections: { A: 'Cadd9 Am7 Fmaj7 Gsus4,G Cmaj7 Am7 Dm7,G7 C' }, form: 'A',
   parts: [{ inst: 'piano', vol: 0.56, room: 0.7, echo: 0.2, play: { A: tune(old('miri', 0), { hold: 8, vel: 0.46 }) } }],
 };
