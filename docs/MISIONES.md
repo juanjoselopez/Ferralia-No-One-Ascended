@@ -1249,7 +1249,7 @@ Todavía no está en el juego. Se ajusta al construir cada capítulo.
 
 | Capítulo | Principales | Secundarias posibles |
 | --- | --- | --- |
-| 12. Cumbres Aurelia | Rescatar a Miri; decidir sobre Aldric | Los informes de Lucanne |
+| 12. Cumbres Aurelia | Cuatro puertas; Alcanza; Lo que sobra | Cuatro sobres cerrados; La sopa no aparece sola; La llave de Perpetua; A.; Última vuelta. *Detalle en [CAPITULO_12.md](CAPITULO_12.md#13-qué-se-encuentra)* |
 
 ## 6. Cómo sumar una misión
 

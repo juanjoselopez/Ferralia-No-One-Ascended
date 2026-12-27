@@ -17,6 +17,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Plan del capítulo 9, construido: [CAPITULO_9.md](CAPITULO_9.md)
 - Plan del capítulo 10, construido: [CAPITULO_10.md](CAPITULO_10.md)
 - Plan del capítulo 11, construido: [CAPITULO_11.md](CAPITULO_11.md)
+- Plan del capítulo 12, propuesta: [CAPITULO_12.md](CAPITULO_12.md)
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
@@ -26,7 +27,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 | --- | --- |
 | Última actualización | 2026-12-26 |
 | Etapa | Prólogo y capítulos 1 a 11 jugables de principio a fin, con mundo reexplorable |
-| Próximo paso | Que el autor pase sus notas del capítulo 11. Planear el capítulo 12. Confirmar las decisiones de los capítulos 4 y 6 |
+| Próximo paso | Que el autor decida los cuatro puntos del plan del capítulo 12 y pase sus notas del 11. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |
 | Repositorio | [Ferralia-No-One-Ascended](https://github.com/juanjoselopez/Ferralia-No-One-Ascended) (público) |
 
@@ -157,7 +158,8 @@ Las seis entregas ya tienen una primera versión. Las que siguen sin marcar depe
 ## Preguntas abiertas
 
 - [ ] ¿Se confirma el destino de Elia que cuenta el capítulo 4? Está en [CAPITULO_4.md](CAPITULO_4.md#11-decisiones-por-confirmar).
-- [ ] Capítulo 11: cómo despierta Eco, quién es el Buzo Sin Nombre, dónde se completa la seña de Rook y qué se hace con el Cañón Hacedor. *Opciones en [CAPITULO_11.md](CAPITULO_11.md#14-para-decidir).*
+- [x] Capítulo 11: cómo despierta Eco, quién es el Buzo Sin Nombre, dónde se completa la seña de Rook y qué se hace con el Cañón Hacedor. *Respuestas en [CAPITULO_11.md](CAPITULO_11.md#14-lo-que-se-decidio).*
+- [ ] Capítulo 12: quién dejaba caer la tapa, si se juega con Miri, qué pasa con Varro y cómo se toma la decisión. *Opciones en [CAPITULO_12.md](CAPITULO_12.md#16-para-decidir).*
 - [ ] ¿Se confirman las decisiones del capítulo 6? Están en [CAPITULO_6.md](CAPITULO_6.md#12-decisiones-por-confirmar).
 - [x] Los capítulos 8 y 9 traían personajes de especies que ya usa otro. Volta es un colibrí, Kade un pavo real, Remache un pelícano y Harrow una morsa.
 - [x] Hasta dónde llega Inés: la capturan en el 9, escapa en el 11 y ayuda en el 12.

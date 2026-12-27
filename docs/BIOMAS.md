@@ -828,7 +828,7 @@ El Archivo       Dos llaves ─ Una lista ─ SIBYL ─ Cuatro minutos ─ (La L
 
 ## 6. Cumbres Aurelia
 
-La mansión combina las mecánicas de los ocho complejos, una por ala. Es el capítulo 12.
+La mansión combina las mecánicas de los ocho complejos, dos por ala. Es el capítulo 12. El plan está en [CAPITULO_12.md](CAPITULO_12.md).
 
 ## 7. Cómo sumar un bioma al código
 
