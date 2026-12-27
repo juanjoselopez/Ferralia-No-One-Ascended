@@ -65,7 +65,7 @@ En el puente, Rook manda a Miri y a la niña adelante.
 
 > **ENMASCARADO:** Ocho complejos. Años intentando que faltara de todo a la vez, y lo haces tú, gratis.
 > **ROOK:** El agua volvió.
-> **ENMASCARADO:** En dos ríos. En los demás solo ven fábricas apagadas, y buscan a quién culpar. El miedo hace la cuenta por nosotros. Yo solo la cobro.
+> **ENMASCARADO:** En dos ríos. En otros pueblos solo ven fábricas apagadas y buscan a quién culpar. El miedo hace la cuenta por nosotros. Yo solo la cobro.
 
 Le hace una raya de tiza en el pecho: «Pendiente». El guantelete no se lo pudieron sacar.
 
