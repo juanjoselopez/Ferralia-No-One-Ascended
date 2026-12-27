@@ -639,7 +639,9 @@ export class Player extends Actor {
     const moving = Math.abs(this.body.velocity.x) > 12;
     this.slipping = !this.trying && (Math.abs(this.pushed) > SLIDE.leastPx || (this.slipping && moving));
     if (this.slipping) return aiming ? this.loop('rook/shoot') : this.slide();
-    if (moving) return this.loop(aiming ? 'rook/runshoot' : 'rook/run');
+    // Al sostener disparo, la marcha armada no alterna con reposo entre tiros.
+    const walkingAim = aiming || (state.data.bronya && !state.guest && input.down('shoot') && !input.down('down'));
+    if (moving) return this.loop(walkingAim ? 'rook/runshoot' : 'rook/run');
     this.loop(aiming ? 'rook/shoot' : 'rook/idle');
   }
 
@@ -750,7 +752,13 @@ export class Player extends Actor {
   }
 
   override loop(key: string): void {
-    super.loop(this.dressed(key));
+    const dressed = this.dressed(key);
+    const previous = this.anims.currentAnim?.key;
+    const stride = (name: string | undefined): boolean => name === 'bronya/run' || name === 'bronya/runshoot';
+    const phase = previous && previous !== dressed && stride(previous) && stride(dressed)
+      ? this.anims.getProgress() : undefined;
+    super.loop(dressed);
+    if (phase !== undefined) this.anims.setProgress(phase);
   }
 
   private still(frame: string): void {
