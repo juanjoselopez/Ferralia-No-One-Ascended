@@ -13,9 +13,15 @@ async function open(policy, untilVideo = true) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  // La página avisa sola en qué fase va: cada consulta de Playwright cuenta como un gesto y desbloquearía el sonido.
+  await page.addInitScript(() => new MutationObserver(() => {
+    const phase = document.getElementById('intro')?.className;
+    if (phase) console.log(`intro:${phase}`);
+  }).observe(document, { subtree: true, childList: true, attributes: true }));
+  const wanted = untilVideo ? /^intro:(playing|waiting)$/ : /^intro:notice$/;
+  const reached = page.waitForEvent('console', { predicate: (message) => wanted.test(message.text()), timeout: 30_000 });
   await page.goto(`file://${fileURLToPath(GAME)}?test&intro`);
-  await page.waitForSelector('#intro.notice', { timeout: 20_000 });
-  if (untilVideo) await page.waitForSelector('#intro.playing, #intro.waiting', { timeout: 20_000 });
+  await reached;
   return { browser, page, errors, phase: () => page.evaluate(() => document.getElementById('intro')?.className ?? 'gone'),
     scenes: () => page.evaluate(() => window.ferralia.game.scene.getScenes(true).map((scene) => scene.scene.key).join()),
     video: () => page.evaluate(() => { const v = document.querySelector('#intro video'); return v && { t: v.currentTime, muted: v.muted, volume: v.volume, w: v.videoWidth, h: v.videoHeight }; }) };
