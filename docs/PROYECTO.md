@@ -198,6 +198,14 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · Video de presentación
+
+- **El juego abre con la intro anime del autor** (35 segundos, `src/assets/intro.mp4`) y después pasa a la portada. Cualquier tecla, clic, toque o botón del control la salta.
+- **El navegador no deja sonar nada hasta el primer gesto.** Si lo bloquea, aparece «Pulsa cualquier botón» y el video empieza ahí, con sonido (`src/ui/intro.ts`).
+- **La tecla que salta no llega al menú,** para no empezar una partida sin querer. El volumen es el de Música.
+- **Peso:** se comprimió de 25,9 a 6,2 MB en 1080p (H.264, CRF 24), porque va dentro del HTML. Cada HTML pasó de 19 a 27 MB.
+- **Pruebas:** `node tests/intro.mjs`. Las demás entran directo a la portada; con `?test&intro` se ve el video.
+
 ### 2026-12-27 · El final bueno, con notas del autor
 
 - **El reencuentro es más largo.** Miri cuenta la noche del secuestro, quién se paraba del otro lado de su puerta y por qué volvió pudiendo irse.

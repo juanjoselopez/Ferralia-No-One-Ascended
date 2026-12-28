@@ -16,7 +16,12 @@ import { UiScene } from './scenes/ui';
 import { input } from './systems/input';
 import { supportGrid } from './systems/supports';
 import { mountDevMode } from './dev';
+import { playIntro } from './ui/intro';
 import { mountTouchControls } from './ui/touch';
+
+const params = new URLSearchParams(location.search);
+/** Las pruebas automáticas van directo a la portada. Con ?test&intro sí se ve el video. */
+const SHOW_INTRO = !params.has('test') || params.has('intro');
 
 class BootScene extends Phaser.Scene {
   constructor() {
@@ -25,6 +30,7 @@ class BootScene extends Phaser.Scene {
 
   create(): void {
     loadAssets(this)
+      .then(() => (SHOW_INTRO ? playIntro() : undefined))
       .then(() => this.scene.start('title'))
       .catch((error: unknown) => {
         console.error(error);
@@ -69,4 +75,4 @@ mountTouchControls();
 if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (new URLSearchParams(location.search).has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
+if (params.has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
