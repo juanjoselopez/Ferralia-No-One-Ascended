@@ -17,6 +17,7 @@ import { input } from './systems/input';
 import { supportGrid } from './systems/supports';
 import { mountDevMode } from './dev';
 import { playIntro } from './ui/intro';
+import { fillScreen } from './ui/screen';
 import { mountTouchControls } from './ui/touch';
 
 const params = new URLSearchParams(location.search);
@@ -54,19 +55,7 @@ const game = new Phaser.Game({
   scene: [BootScene, TitleScene, GameScene, UiScene, CreditsScene],
 });
 
-/** Amplía por números enteros de pixel cuando hay espacio, para que el arte no se deforme. */
-function fit(): void {
-  const { canvas } = game;
-  if (!canvas) return;
-  const ratio = window.devicePixelRatio || 1;
-  const free = Math.min(innerWidth / VIEW_W, innerHeight / VIEW_H) * ratio;
-  const zoom = (free >= 2 ? Math.floor(free) : free) / ratio;
-  canvas.style.width = `${VIEW_W * zoom}px`;
-  canvas.style.height = `${VIEW_H * zoom}px`;
-}
-
-game.events.once(Phaser.Core.Events.READY, fit);
-addEventListener('resize', fit);
+fillScreen(game);
 
 input.start();
 game.events.on(Phaser.Core.Events.PRE_STEP, () => input.poll());

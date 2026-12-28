@@ -6,8 +6,8 @@ import { t } from '../i18n';
 /** Lo que tarda en irse la imagen y el sonido, igual que la transición de `#intro`. */
 const FADE_MS = 400;
 const VOLUME_STEP_MS = 40;
-/** Lo que dura el aviso de proyecto independiente antes del video. */
-const NOTICE_MS = 4000;
+/** Lo que dura el aviso de proyecto independiente: aparece, se lee y se va. Igual que `intro-notice` en el CSS. */
+const NOTICE_MS = 5000;
 /** Teclas que se usan sin querer saltar: las del sistema, las del volumen y F1 a F12. */
 const IGNORED = /^(Control|Shift|Alt|AltGraph|Meta|OS|CapsLock|NumLock|ScrollLock|PrintScreen|Audio.*|Media.*|F\d+)$/;
 
@@ -23,7 +23,8 @@ function padPressed(): boolean {
 
 /**
  * Termina cuando acaba el video o cuando alguien lo salta.
- * Abierto como archivo, el navegador no deja sonar nada hasta el primer gesto: ahí espera un botón para empezar.
+ * Nunca espera a nadie. Si el navegador no deja sonar nada hasta el primer gesto, el video empieza mudo:
+ * el primer botón le da sonido y el siguiente lo salta.
  */
 export function playIntro(): Promise<void> {
   return new Promise((resolve) => {
@@ -43,7 +44,7 @@ export function playIntro(): Promise<void> {
     root.append(video, hint, notice);
     document.body.append(root);
 
-    let phase: 'notice' | 'opening' | 'waiting' | 'playing' | 'done' = 'notice';
+    let phase: 'notice' | 'opening' | 'muted' | 'playing' | 'done' = 'notice';
     let padHeld = padPressed();
 
     const playing = (): void => {
@@ -72,23 +73,29 @@ export function playIntro(): Promise<void> {
       resolve();
     };
 
-    const wait = (): void => {
-      if (phase === 'done') return;
-      phase = 'waiting';
-      root.className = 'waiting';
-      hint.textContent = t('title.start');
+    const start = (): void => {
+      clearTimeout(noticeTimer);
+      phase = 'opening';
+      video.play().then(playing, () => {
+        if (phase === 'done') return;
+        video.muted = true;
+        video.play().then(() => {
+          if (phase === 'done') return;
+          phase = 'muted';
+          root.className = 'muted';
+          hint.textContent = t('intro.sound');
+        }, finish);
+      });
     };
 
     const press = (): void => {
       if (phase === 'playing') return finish();
-      if (phase !== 'waiting' && phase !== 'notice') return;
-      clearTimeout(noticeTimer);
-      phase = 'opening';
-      // Un control no cuenta como gesto para el navegador: en ese caso se ve sin sonido.
-      video.play().catch(() => {
-        video.muted = true;
-        return video.play();
-      }).then(playing, finish);
+      if (phase === 'notice') return start();
+      if (phase !== 'muted') return;
+      // Un control no cuenta como gesto para el navegador, y darle sonido detendría el video: ahí se salta.
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return finish();
+      video.muted = false;
+      playing();
     };
 
     /** La tecla no llega al juego: si no, al saltar también elegiría algo en el menú. */
@@ -112,9 +119,6 @@ export function playIntro(): Promise<void> {
     video.addEventListener('ended', finish);
     video.addEventListener('error', finish);
     requestAnimationFrame(watchPad);
-    const noticeTimer = setTimeout(() => {
-      phase = 'opening';
-      video.play().then(playing, wait);
-    }, NOTICE_MS);
+    const noticeTimer = setTimeout(start, NOTICE_MS);
   });
 }

@@ -198,6 +198,14 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · Pantalla completa y aviso con la letra del logo
+
+- **El juego llena la ventana.** Antes solo crecía por números enteros (2 veces, 3 veces) y en muchas pantallas quedaba un marco negro grande. Ahora ocupa lo mismo que el video; solo quedan franjas si la ventana no es 16:9.
+- **Los pixeles siguen parejos:** con un aumento no entero, el cuadro se copia al entero siguiente y se reduce suavemente (`src/ui/screen.ts`).
+- **El aviso usa la letra y la sombra del título,** aparece, se lee y se desvanece en 5 segundos.
+- **Nada espera un botón.** Si el navegador bloquea el sonido, el video empieza mudo: el primer botón le da sonido y el siguiente lo salta. Reemplaza la espera de «Pulsa cualquier botón».
+- **Pruebas:** `node tests/screen.mjs` y `node tests/intro.mjs`.
+
 ### 2026-12-27 · La brújula se elige al empezar
 
 - **«Nueva partida» pregunta «¿Activar la brújula desde el principio?»** con Sí, No y Volver. Lo pidió el autor.

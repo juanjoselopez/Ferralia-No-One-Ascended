@@ -101,8 +101,8 @@ export const en: Record<TextKey, string> = {
   'title.continue': 'Continue',
   'title.new': 'New game',
   'title.options': 'Options',
-  'title.start': 'Press any button',
   'intro.notice': 'This is an independent project by MecanicoDeConfianza',
+  'intro.sound': 'Press any button for sound',
   'intro.skip': 'Press any button to skip',
   'title.version': 'Prologue to Chapter 12 · test version',
 

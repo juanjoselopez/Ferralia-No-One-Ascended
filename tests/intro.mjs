@@ -1,4 +1,4 @@
-/** Comprueba el aviso y el video de presentación: el aviso sale antes, el video espera un botón si hace falta, se salta y termina solo. Uso: node tests/intro.mjs */
+/** Comprueba el aviso y el video de presentación: el aviso sale antes, el video empieza solo, mudo si hace falta, se salta y termina solo. Uso: node tests/intro.mjs */
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -18,7 +18,7 @@ async function open(policy, untilVideo = true) {
     const phase = document.getElementById('intro')?.className;
     if (phase) console.log(`intro:${phase}`);
   }).observe(document, { subtree: true, childList: true, attributes: true }));
-  const wanted = untilVideo ? /^intro:(playing|waiting)$/ : /^intro:notice$/;
+  const wanted = untilVideo ? /^intro:(playing|muted)$/ : /^intro:notice$/;
   const reached = page.waitForEvent('console', { predicate: (message) => wanted.test(message.text()), timeout: 30_000 });
   await page.goto(`file://${fileURLToPath(GAME)}?test&intro`);
   await reached;
@@ -29,15 +29,15 @@ async function open(policy, untilVideo = true) {
 
 async function blocked() {
   const { browser, page, errors, phase, scenes, video } = await open('user-gesture-required');
-  check('sin gesto espera un botón', await phase() === 'waiting');
-  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/waiting.png` });
+  check('sin gesto avanza solo y sin sonido', await phase() === 'muted' && (await video()).muted);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/muted.png` });
   await page.keyboard.press('Shift');
-  check('una tecla de sistema no lo empieza', await phase() === 'waiting');
+  check('una tecla de sistema no hace nada', await phase() === 'muted');
   await page.keyboard.press('Enter');
   await page.waitForSelector('#intro.playing');
   await page.waitForTimeout(2500);
   const now = await video();
-  check('empieza con sonido', now.t > 1 && !now.muted && now.volume > 0, JSON.stringify(now));
+  check('el primer botón le da sonido', now.t > 1 && !now.muted && now.volume > 0, JSON.stringify(now));
   check('la portada todavía no aparece', await scenes() === 'boot', await scenes());
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/playing.png` });
   await page.keyboard.press('Enter');
@@ -73,13 +73,14 @@ async function touch() {
 
 async function notice() {
   const { browser, page, errors, phase, video } = await open('user-gesture-required', false);
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(2000);
   const seen = await page.evaluate(() => {
     const box = document.querySelector('#intro p.notice').getBoundingClientRect();
-    return { text: document.querySelector('#intro p.notice').textContent, right: innerWidth - box.right, bottom: innerHeight - box.bottom, left: box.left };
+    const { fontFamily, opacity } = getComputedStyle(document.querySelector('#intro p.notice'));
+    return { font: fontFamily, loaded: document.fonts.check('20px Jersey'), opacity, text: document.querySelector('#intro p.notice').textContent, right: innerWidth - box.right, bottom: innerHeight - box.bottom, left: box.left };
   });
   check('el aviso sale antes del video, abajo a la derecha', await phase() === 'notice' && (await video()).t === 0
-    && seen.text === 'Este es un proyecto independiente de MecanicoDeConfianza' && seen.right < 40 && seen.bottom < 40 && seen.left > 0, JSON.stringify(seen));
+    && seen.text === 'Este es un proyecto independiente de MecanicoDeConfianza' && seen.loaded && seen.opacity === '1' && seen.right < 40 && seen.bottom < 40 && seen.left > 0, JSON.stringify(seen));
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/notice.png` });
   await page.keyboard.press('Enter');
   await page.waitForSelector('#intro.playing');
