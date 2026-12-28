@@ -103,6 +103,7 @@ export const es = {
   'title.new': 'Nueva partida',
   'title.options': 'Opciones',
   'title.start': 'Pulsa cualquier botón',
+  'intro.notice': 'Este es un proyecto independiente de MecanicoDeConfianza',
   'intro.skip': 'Pulsa cualquier botón para saltar',
   'title.version': 'Prólogo a capítulo 12 · versión de prueba',
 

@@ -1,4 +1,4 @@
-/** Comprueba el video de presentación: espera un botón si hace falta, se salta y termina solo. Uso: node tests/intro.mjs */
+/** Comprueba el aviso y el video de presentación: el aviso sale antes, el video espera un botón si hace falta, se salta y termina solo. Uso: node tests/intro.mjs */
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -8,13 +8,14 @@ const executablePath = [process.env.FERRALIA_CHROMIUM, '/usr/bin/google-chrome',
 const failures = [];
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'ok ' : 'MAL'} ${name} ${detail}`); if (!ok) failures.push(name); };
 
-async function open(policy) {
+async function open(policy, untilVideo = true) {
   const browser = await chromium.launch({ ...(executablePath && { executablePath }), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', `--autoplay-policy=${policy}`] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`file://${fileURLToPath(GAME)}?test&intro`);
-  await page.waitForSelector('#intro.playing, #intro.waiting', { timeout: 20_000 });
+  await page.waitForSelector('#intro.notice', { timeout: 20_000 });
+  if (untilVideo) await page.waitForSelector('#intro.playing, #intro.waiting', { timeout: 20_000 });
   return { browser, page, errors, phase: () => page.evaluate(() => document.getElementById('intro')?.className ?? 'gone'),
     scenes: () => page.evaluate(() => window.ferralia.game.scene.getScenes(true).map((scene) => scene.scene.key).join()),
     video: () => page.evaluate(() => { const v = document.querySelector('#intro video'); return v && { t: v.currentTime, muted: v.muted, volume: v.volume, w: v.videoWidth, h: v.videoHeight }; }) };
@@ -62,5 +63,23 @@ async function touch() {
   await browser.close();
 }
 
-await Promise.all([blocked(), allowed(), touch()]);
+async function notice() {
+  const { browser, page, errors, phase, video } = await open('user-gesture-required', false);
+  await page.waitForTimeout(1200);
+  const seen = await page.evaluate(() => {
+    const box = document.querySelector('#intro p.notice').getBoundingClientRect();
+    return { text: document.querySelector('#intro p.notice').textContent, right: innerWidth - box.right, bottom: innerHeight - box.bottom, left: box.left };
+  });
+  check('el aviso sale antes del video, abajo a la derecha', await phase() === 'notice' && (await video()).t === 0
+    && seen.text === 'Este es un proyecto independiente de MecanicoDeConfianza' && seen.right < 40 && seen.bottom < 40 && seen.left > 0, JSON.stringify(seen));
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/notice.png` });
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#intro.playing');
+  await page.waitForTimeout(1000);
+  check('un botón durante el aviso pasa al video con sonido', await phase() === 'playing' && !(await video()).muted);
+  check('sin errores en el aviso', !errors.length, errors.join(' | '));
+  await browser.close();
+}
+
+await Promise.all([notice(), blocked(), allowed(), touch()]);
 if (failures.length) { console.error(`Fallas: ${failures.join(', ')}`); process.exit(1); }

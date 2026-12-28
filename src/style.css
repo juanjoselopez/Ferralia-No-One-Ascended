@@ -14,9 +14,13 @@ html, body { margin: 0; height: 100%; background: #0d0a18; overflow: hidden; tou
 #intro { position: fixed; inset: 0; z-index: 5; background: #000; color: #f2d7b0; font: 600 max(13px, 2.2vmin) system-ui, sans-serif; touch-action: none; transition: opacity 0.4s; }
 #intro video { width: 100%; height: 100%; object-fit: contain; display: block; }
 #intro p { position: absolute; right: 3vmin; bottom: 3vmin; margin: 0; text-shadow: 0 1px 3px #000; user-select: none; -webkit-user-select: none; }
-#intro.waiting p { inset: 0; display: grid; place-items: center; font-size: max(18px, 3.4vmin); animation: intro-wait 2.4s ease-in-out infinite; }
-#intro.playing p { opacity: 0; animation: intro-hint 6s ease-in-out; }
+#intro.waiting .hint { inset: 0; display: grid; place-items: center; font-size: max(18px, 3.4vmin); animation: intro-wait 2.4s ease-in-out infinite; }
+#intro .notice { max-width: 80vw; font-size: max(20px, 4.6vmin); text-align: right; transition: opacity 0.4s; animation: intro-notice 0.8s ease-out; }
+#intro.notice video { visibility: hidden; }
+#intro.playing .notice { opacity: 0; }
+#intro.playing .hint { opacity: 0; animation: intro-hint 6s ease-in-out; }
 #intro.leaving { opacity: 0; pointer-events: none; }
+@keyframes intro-notice { from { opacity: 0; } }
 @keyframes intro-wait { 50% { opacity: 0.35; } }
 @keyframes intro-hint { 15%, 80% { opacity: 0.85; } }
 

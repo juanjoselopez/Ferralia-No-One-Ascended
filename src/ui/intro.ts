@@ -1,4 +1,4 @@
-/** Video de presentación: se ve una vez al abrir el juego y se salta con cualquier botón. */
+/** Aviso de autoría y video de presentación: se ven una vez al abrir el juego y se saltan con cualquier botón. */
 import introUrl from '../assets/intro.mp4?inline';
 import { settings } from '../core/state';
 import { t } from '../i18n';
@@ -6,6 +6,8 @@ import { t } from '../i18n';
 /** Lo que tarda en irse la imagen y el sonido, igual que la transición de `#intro`. */
 const FADE_MS = 400;
 const VOLUME_STEP_MS = 40;
+/** Lo que dura el aviso de proyecto independiente antes del video. */
+const NOTICE_MS = 4000;
 /** Teclas que se usan sin querer saltar: las del sistema, las del volumen y F1 a F12. */
 const IGNORED = /^(Control|Shift|Alt|AltGraph|Meta|OS|CapsLock|NumLock|ScrollLock|PrintScreen|Audio.*|Media.*|F\d+)$/;
 
@@ -33,10 +35,15 @@ export function playIntro(): Promise<void> {
     const url = blobUrl();
     video.src = url;
     const hint = document.createElement('p');
-    root.append(video, hint);
+    hint.className = 'hint';
+    const notice = document.createElement('p');
+    notice.className = 'notice';
+    notice.textContent = t('intro.notice');
+    root.className = 'notice';
+    root.append(video, hint, notice);
     document.body.append(root);
 
-    let phase: 'opening' | 'waiting' | 'playing' | 'done' = 'opening';
+    let phase: 'notice' | 'opening' | 'waiting' | 'playing' | 'done' = 'notice';
     let padHeld = padPressed();
 
     const playing = (): void => {
@@ -49,6 +56,7 @@ export function playIntro(): Promise<void> {
     const finish = (): void => {
       if (phase === 'done') return;
       phase = 'done';
+      clearTimeout(noticeTimer);
       removeEventListener('keydown', onKey, { capture: true });
       root.removeEventListener('pointerdown', press);
       root.classList.add('leaving');
@@ -73,7 +81,8 @@ export function playIntro(): Promise<void> {
 
     const press = (): void => {
       if (phase === 'playing') return finish();
-      if (phase !== 'waiting') return;
+      if (phase !== 'waiting' && phase !== 'notice') return;
+      clearTimeout(noticeTimer);
       phase = 'opening';
       // Un control no cuenta como gesto para el navegador: en ese caso se ve sin sonido.
       video.play().catch(() => {
@@ -103,6 +112,9 @@ export function playIntro(): Promise<void> {
     video.addEventListener('ended', finish);
     video.addEventListener('error', finish);
     requestAnimationFrame(watchPad);
-    video.play().then(playing, wait);
+    const noticeTimer = setTimeout(() => {
+      phase = 'opening';
+      video.play().then(playing, wait);
+    }, NOTICE_MS);
   });
 }

@@ -198,6 +198,12 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · Aviso de proyecto independiente
+
+- **Antes del video sale «Este es un proyecto independiente de MecanicoDeConfianza»,** abajo a la derecha sobre negro, durante 4 segundos. Lo pidió el autor.
+- **Un botón durante el aviso pasa directo al video,** con sonido. Si el navegador lo bloquea, el aviso sigue visible junto a «Pulsa cualquier botón».
+- **Archivos:** `src/ui/intro.ts`, `src/style.css`, `src/i18n/es.ts`, `src/i18n/en.ts` y `tests/intro.mjs`.
+
 ### 2026-12-27 · Video de presentación
 
 - **El juego abre con la intro anime del autor** (35 segundos, `src/assets/intro.mp4`) y después pasa a la portada. Cualquier tecla, clic, toque o botón del control la salta.
