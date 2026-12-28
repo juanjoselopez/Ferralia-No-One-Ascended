@@ -198,6 +198,11 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · Viñeta en la intro
+
+- **Los bordes del video se oscurecen con suavidad,** para que se sienta como un recuerdo. Lo pidió el autor. Es una capa de `src/style.css`: el archivo del video no cambió.
+- **Los avisos «Pulsa cualquier botón…» usan Jersey 10,** la letra del juego.
+
 ### 2026-12-27 · Pantalla completa y aviso con la letra del logo
 
 - **El juego llena la ventana.** Antes solo crecía por números enteros (2 veces, 3 veces) y en muchas pantallas quedaba un marco negro grande. Ahora ocupa lo mismo que el video; solo quedan franjas si la ventana no es 16:9.

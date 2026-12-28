@@ -15,18 +15,24 @@ html, body { margin: 0; height: 100%; background: #0d0a18; overflow: hidden; tou
 @font-face { font-family: Jersey; src: url('../tools/art/jersey-10.ttf') format('truetype'); }
 #intro { position: fixed; inset: 0; z-index: 5; background: #000; color: #f2d7b0; font: 600 max(13px, 2.2vmin) system-ui, sans-serif; touch-action: none; transition: opacity 0.4s; }
 #intro video { width: 100%; height: 100%; object-fit: contain; display: block; }
-#intro p { position: absolute; right: 3vmin; bottom: 3vmin; margin: 0; text-shadow: 0 1px 3px #000; user-select: none; -webkit-user-select: none; }
+/* Viñeta de recuerdo: cubre solo el cuadro de 16:9, no las franjas. Va aparte para no volver a comprimir el video. */
+#intro::after {
+  content: ''; position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; pointer-events: none;
+  background: radial-gradient(ellipse 70% 72%, #0000 42%, #0003 60%, #0008 80%, #000c 100%, #000f 125%);
+}
+#intro p { z-index: 1; position: absolute; right: 3vmin; bottom: 3vmin; margin: 0; text-shadow: 0 1px 3px #000; user-select: none; -webkit-user-select: none; }
+#intro .hint { font: 400 max(17px, 4.4vmin)/1 Jersey, system-ui, sans-serif; letter-spacing: 0.05em; text-shadow: 0.1em 0.1em 0 #1a1228; }
 #intro .notice {
   max-width: 94vw; font: 400 max(24px, 7.6vmin)/1 Jersey, system-ui, sans-serif; letter-spacing: 0.05em; text-align: right;
   text-shadow: 0.1em 0.1em 0 #c4622d; opacity: 0;
 }
 #intro.notice .notice { animation: intro-notice 5s linear both; }
 #intro.notice video { visibility: hidden; }
-#intro.muted .hint { opacity: 0.85; }
+#intro.muted .hint { opacity: 1; }
 #intro.playing .hint { opacity: 0; animation: intro-hint 6s ease-in-out; }
 #intro.leaving { opacity: 0; pointer-events: none; }
 @keyframes intro-notice { 0%, 100% { opacity: 0; } 24%, 76% { opacity: 1; } }
-@keyframes intro-hint { 15%, 80% { opacity: 0.85; } }
+@keyframes intro-hint { 15%, 80% { opacity: 1; } }
 
 @media (orientation: portrait) and (pointer: coarse) {
   #rotate {
