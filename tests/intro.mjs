@@ -45,6 +45,8 @@ async function blocked() {
   check('se salta con una tecla y no elige nada en el menú', await phase() === 'gone' && await scenes() === 'title', await scenes());
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/title.png` });
   await page.keyboard.press('Enter', { delay: 80 });
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter', { delay: 80 });
   await page.waitForTimeout(3000);
   check('después el menú responde', (await scenes()).includes('game'), await scenes());
   check('sin errores al saltar', !errors.length, errors.join(' | '));

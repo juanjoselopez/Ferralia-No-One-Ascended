@@ -342,7 +342,7 @@ Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en
 
 ### Brújula de misiones
 
-Ayuda opcional: se enciende en Opciones y viene apagada. Señala el siguiente paso de una misión.
+Ayuda opcional: viene apagada. Se elige al empezar una partida nueva (`askCompass` en `src/ui/menu.ts`) y se cambia en Opciones. Señala el siguiente paso de una misión.
 
 - **Qué misión.** La que se elija en Cuaderno → Misiones con Enter; elegirla enciende la brújula y volver a elegirla la suelta. Sin elección sigue el hilo principal (`trunk` en `src/data/quests.ts`). Entre un capítulo y otro, `THREADS` dice hacia dónde sigue el camino.
 - **Dónde está.** Objetos, vecinos, enemigos y recuerdos se ubican solos desde los datos de las salas. Lo que ocurre en una escena se anota en `src/data/goals.ts`. **Todo paso nuevo necesita uno de los dos:** `tests/compass.mjs` lo exige.

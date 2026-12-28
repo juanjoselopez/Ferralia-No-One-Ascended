@@ -2,6 +2,8 @@
 export const compass = {
   es: {
     'opt.compass': 'Brújula de misiones',
+    'compass.ask': '¿Activar la brújula desde el principio?',
+    'compass.ask.note': 'Una flecha señala el camino de tu misión.\nPuedes cambiarlo cuando quieras en Opciones.',
     'notebook.follow': 'Enter: seguir con la brújula',
     'notebook.unfollow': 'Enter: dejar de seguirla',
     'compass.up': 'Arriba',
@@ -21,6 +23,8 @@ export const compass = {
   },
   en: {
     'opt.compass': 'Quest compass',
+    'compass.ask': 'Turn on the compass from the start?',
+    'compass.ask.note': 'An arrow points the way for your quest.\nYou can change this anytime in Options.',
     'notebook.follow': 'Enter: follow with the compass',
     'notebook.unfollow': 'Enter: stop following',
     'compass.up': 'Up',

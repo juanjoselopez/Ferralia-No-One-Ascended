@@ -177,6 +177,39 @@ await g.tap('Enter');
 const after = await g.page.evaluate(() => window.ferralia.settings.compass);
 check('la opción la enciende y la apaga', before !== after);
 
+// Partida nueva: pregunta por la brújula y respeta la respuesta.
+const menu = () => g.page.evaluate(() => { const { menu: m } = window.ferralia.game.scene.getScene('title'); return m && { chosen: m.items[m.index].text(), items: m.items.map((item) => item.text()) }; });
+const fresh = async (on) => {
+  await turnOn(on);
+  await g.page.evaluate(() => { const { game } = window.ferralia; for (const key of ['game', 'ui', 'title']) game.scene.stop(key); game.scene.start('title'); });
+  await g.wait(900);
+  for (let i = 0; i < 6 && (await menu()).chosen !== 'Nueva partida'; i++) await g.tap('ArrowDown');
+  await g.tap('Enter');
+  await g.wait(100);
+  return menu();
+};
+const begun = async () => {
+  await g.page.waitForFunction(() => window.ferralia.game.scene.isActive('game'), null, { timeout: 20_000 });
+  return g.page.evaluate(() => ({ on: window.ferralia.settings.compass, saved: Object.values(localStorage).some((text) => text.includes('"compass":true')) }));
+};
+let asked = await fresh(false);
+await g.shot('compass-ask');
+check(`la partida nueva pregunta y parte en No ${asked.items}`, asked.items.join() === 'Sí,No,Volver' && asked.chosen === 'No');
+await g.tap('ArrowDown');
+await g.tap('Enter');
+check('Volver regresa a la portada sin empezar', (await menu()).items.includes('Nueva partida'));
+await fresh(false);
+await g.tap('ArrowUp');
+await g.tap('Enter');
+let result = await begun();
+check('con Sí empieza encendida y se guarda', result.on && result.saved);
+asked = await fresh(true);
+check('recuerda la última elección', asked.chosen === 'Sí');
+await g.tap('ArrowDown');
+await g.tap('Enter');
+result = await begun();
+check('con No empieza apagada y se guarda', !result.on && !result.saved);
+
 check(`sin errores ${g.errors.slice(0, 3)}`, !g.errors.length);
 await g.browser.close();
 console.log(failed ? `${failed} fallas` : 'Brújula en orden');

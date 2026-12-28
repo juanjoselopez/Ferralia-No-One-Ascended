@@ -38,10 +38,10 @@ export class Menu {
     this.open(root());
   }
 
-  private open(items: MenuItem[], note = ''): void {
+  private open(items: MenuItem[], note = '', index = 0): void {
     this.items = items;
     this.note = note;
-    this.index = 0;
+    this.index = index;
     this.draw();
   }
 
@@ -53,6 +53,19 @@ export class Menu {
 
   private back(): MenuItem {
     return { text: () => t('menu.back'), select: () => this.open(this.root()) };
+  }
+
+  /** Antes de una partida nueva: con o sin brújula. Empieza en lo que ya estaba elegido, para no cambiarlo sin querer. */
+  askCompass(start: () => void): void {
+    const choose = (on: boolean) => () => {
+      settings.compass = on;
+      start();
+    };
+    this.open([
+      { text: () => t('opt.yes'), select: choose(true) },
+      { text: () => t('opt.no'), select: choose(false) },
+      this.back(),
+    ], `${t('compass.ask')}\n\n${t('compass.ask.note')}`, settings.compass ? 0 : 1);
   }
 
   openControls(): void {

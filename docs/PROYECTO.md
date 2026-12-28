@@ -198,6 +198,12 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-27 · La brújula se elige al empezar
+
+- **«Nueva partida» pregunta «¿Activar la brújula desde el principio?»** con Sí, No y Volver. Lo pidió el autor.
+- **El cursor empieza en lo que ya estaba elegido** (No, la primera vez), para no encenderla sin querer. Se sigue cambiando en Opciones. «Continuar» no pregunta.
+- **Archivos:** `src/ui/menu.ts`, `src/scenes/title.ts`, `src/i18n/compass.ts`, `tests/compass.mjs`, `tests/skin.mjs` y `tests/intro.mjs`.
+
 ### 2026-12-27 · Aviso de proyecto independiente
 
 - **Antes del video sale «Este es un proyecto independiente de MecanicoDeConfianza»,** abajo a la derecha sobre negro, durante 4 segundos. Lo pidió el autor.
