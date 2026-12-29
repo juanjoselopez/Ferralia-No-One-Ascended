@@ -179,8 +179,8 @@ export class Aerial {
       return false;
     }
     rook.body.setVelocityY(speed);
-    const onSpikes = game.room.isSpike(rook.x, rook.y + 8);
-    if (!onSpikes && !game.combat.dive({ x: rook.x - 11, y: rook.y - 10, w: 22, h: 22 })) return false;
+    // En las púas no se rebota: así se cruzaba cualquier foso sin el poder que pide, y la historia quedaba atrás.
+    if (!game.combat.dive({ x: rook.x - 11, y: rook.y - 10, w: 22, h: 22 })) return false;
     this.diving = false;
     this.bouncing = true;
     this.grace = ROOK.diveGraceMs;

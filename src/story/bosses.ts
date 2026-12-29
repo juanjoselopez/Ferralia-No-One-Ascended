@@ -2,11 +2,15 @@
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { state } from '../core/state';
-import type { MusicId } from '../core/types';
+import type { Ability, MusicId } from '../core/types';
 import type { Boss } from '../entities/boss';
-import type { TextKey } from '../i18n';
+import { ABILITY_TEXT } from '../data/abilities';
+import { EASIER, TAUGHT } from '../data/passes';
+import { getRoom } from '../data/rooms';
+import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { gainXp } from '../systems/progress';
+import { hopeless } from '../systems/rescue';
 import { dropGate, type Gate } from './devices';
 import { bursts, linger, yields, type Still } from './endings';
 
@@ -44,6 +48,18 @@ export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
   return boss;
 }
 
+/** Quien se fue a un Faro en plena presentación ya no está en esta pelea: lo que sigue no debe pasarle a la sala nueva. */
+const stillHere = (boss: Boss): Promise<void> => (boss.active ? Promise.resolve() : new Promise(() => undefined));
+
+/** Cuánto dura el aviso de que sin cierto poder costará más. El otro, el de que no se puede, no se va. */
+const HARDER_MS = 9000;
+const abilityName = (ability: Ability): string => t(ABILITY_TEXT[ability].name);
+
+function cannotWin(missing: Ability): string {
+  const { [missing]: home } = TAUGHT;
+  return `${t('boss.hopeless')} ${abilityName(missing)}.\n${t('boss.hopeless.back')} ${home ? t(getRoom(home).name) : ''}`;
+}
+
 export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
   const { boss, flag, subtitle, intro, hint, xp, more = false, music = 'rival', after = 'sewer', floor = 19 } = fight;
   const { player } = game;
@@ -54,11 +70,19 @@ export async function bossFight(game: GameScene, fight: BossFight): Promise<read
   const gates = fight.gates ?? [0, 39].map((column) => dropGate(game, column, floor));
   if (game.miri) game.miri.mode = 'stay';
   if (intro && game.once(intro)) await game.talk(intro);
+  await stillHere(boss);
   player.frozen = true;
   audio.music(music);
   await game.ui.bossIntro(boss.title, subtitle);
+  await stillHere(boss);
   game.ui.trackBoss(boss);
   player.frozen = false;
+  const doomed = hopeless(game.room.def.id);
+  const easier = EASIER[flag];
+  if (doomed) game.ui.warn(cannotWin(doomed));
+  else if (easier && !state.knows(easier)) {
+    game.ui.warn(`${t('boss.harder')} ${abilityName(easier)}.\n${t('boss.harder.text')}`, HARDER_MS);
+  }
   if (hint) game.ui.hint(hint, 7000);
   const ended = new Promise<void>((resolve) => {
     boss.onEnd = resolve;

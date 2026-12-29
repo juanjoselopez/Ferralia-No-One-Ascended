@@ -560,6 +560,12 @@ interface Line {
 
 Usa `localStorage`, con número de versión para poder migrar partidas antiguas. Guarda sala, vida, habilidades, objetos, decisiones, vínculo y mapa. Si falla el almacenamiento, el juego sigue y avisa.
 
+**Punto de control y Faro son dos cosas.** `checkpoint` avanza solo al entrar donde un jefe; `beacon` es el último Faro donde se descansó. La pausa y la derrota ofrecen las dos vueltas. La del Faro solo aparece si desde ahí se puede regresar a pie, para no cortar una huida (`src/systems/rescue.ts`).
+
+**Nadie se salta un poder.** `src/data/passes.ts` dice qué hay que saber para entrar a ciertas salas y a qué Faro se vuelve si falta. Vale para las salidas, para «Continuar» y para las vueltas de la pausa. **Toda sala nueva que no se pueda ganar sin un poder se anota ahí;** `tests/rescue.mjs` comprueba que desde ese Faro se llegue a aprenderlo. En las púas la picada no rebota.
+
+**A un jefe sí se entra sin el poder, y la pelea lo dice.** Si es imprescindible, la sala lleva `fight` en `passes.ts`: el aviso queda abajo toda la pelea, con dónde buscar el poder, y al volver con él se olvidan esos sucesos y la pelea empieza de cero, con sus escenas. Si solo ayuda mucho, se anota en `EASIER` y el aviso dura unos segundos.
+
 ## 7. Escritura e idiomas
 
 - **Rook no tiene género gramatical.** Prohibidos los adjetivos, participios, artículos y pronombres que lo revelen, también en boca de otros. En inglés se usa «Rook» o «you»; si no se puede evitar, *they*.

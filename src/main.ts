@@ -1,5 +1,7 @@
 /** Arranque: crea el juego, carga el arte y ajusta el lienzo a la ventana. */
+import { PASSES, TAUGHT } from './data/passes';
 import { QUESTS } from './data/quests';
+import { lastBeacon, safeSpot, walk } from './systems/rescue';
 import { placesOf, seek } from './systems/route';
 import { ROOMS } from './data/rooms';
 import * as Phaser from 'phaser';
@@ -64,4 +66,4 @@ mountTouchControls();
 if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (params.has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
+if (params.has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, rescue: { PASSES, TAUGHT, lastBeacon, safeSpot, walk }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

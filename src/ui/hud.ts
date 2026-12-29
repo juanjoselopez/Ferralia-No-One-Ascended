@@ -12,7 +12,7 @@ import { t, type TextKey } from '../i18n';
 import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
-import { centered, panel } from './widgets';
+import { centered, panel, wrap } from './widgets';
 
 /** La barra del jefe queda a la derecha de la vida. */
 const BOSS_W = 350;
@@ -32,7 +32,9 @@ export class Hud {
   private bossTrail = 0;
   /** La sala es muy clara: los rótulos sueltos van en oscuro. */
   private pale = false;
-  private forced?: { text: TextKey; left: number };
+  private forced?: { text: TextKey; left: number; extra: string };
+  /** Aviso de que falta un poder contra el jefe. Tapa los demás, que esperan. */
+  private warning?: { text: string; left: number };
   private current = '';
 
   readonly notices: Notices;
@@ -53,14 +55,19 @@ export class Hud {
 
   trackBoss(boss: BossView | null): void {
     this.boss = boss;
+    delete this.warning;
     this.bossTrail = 1;
     this.bossName?.destroy();
     delete this.bossName;
     if (boss) this.bossName = centered(this.scene, BOSS_X + BOSS_W / 2, 14, t(boss.title), COLOR.cream).setDepth(11);
   }
 
-  hint(text: TextKey, ms: number): void {
-    this.forced = { text, left: ms };
+  hint(text: TextKey, ms: number, extra = ''): void {
+    this.forced = { text, left: ms, extra };
+  }
+
+  warn(text: string, ms: number): void {
+    this.warning = { text: wrap(this.scene, text, VIEW_W - 60), left: ms };
   }
 
   /** Lo que dice la brújula, o nada si está apagada. */
@@ -95,12 +102,16 @@ export class Hud {
       if (heat !== undefined) this.drawHeat(heat);
       this.drawBoss(dt);
     }
-    if (this.forced) {
+    if (this.warning) {
+      if (!hidden) this.warning.left -= dt;
+      if (this.warning.left <= 0) delete this.warning;
+    } else if (this.forced) {
       if (!hidden) this.forced.left -= dt;
       if (this.forced.left <= 0) delete this.forced;
     }
     const near = room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && (!hint.needs || state.done(hint.needs)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
-    this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text));
+    if (this.warning) return this.show(hidden ? '' : this.warning.text);
+    this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text), this.forced?.extra);
   }
 
   /** Solo lo que cambia mientras se juega. Las habilidades tienen su página en el cuaderno. */
@@ -197,16 +208,23 @@ export class Hud {
     }
   }
 
-  private showHint(key: TextKey | undefined): void {
+  private showHint(key: TextKey | undefined, extra = ''): void {
     const needs = key && HINT_NEEDS[key];
-    const text = !key ? '' : needs && !state.can(needs) ? `${t('hint.need')}: ${t(ABILITY_TEXT[needs].name)}` : t(key);
+    const text = !key ? '' : needs && !state.can(needs) ? `${t('hint.need')}: ${t(ABILITY_TEXT[needs].name)}` : t(key) + extra;
+    this.show(text);
+  }
+
+  /** El cartel de abajo crece hacia arriba si trae más de una línea. */
+  private show(text: string): void {
     if (text === this.current) return;
     this.current = text;
     this.hintText?.destroy();
     delete this.hintText;
     this.hintBack.clear();
     if (!text) return;
-    this.hintText = centered(this.scene, VIEW_W / 2, VIEW_H - 31, text).setDepth(11);
-    panel(this.hintBack, this.hintText.x - 12, VIEW_H - 34, this.hintText.width + 24, 28, 0.85);
+    this.hintText = centered(this.scene, VIEW_W / 2, 0, text).setDepth(11);
+    const high = Math.max(28, this.hintText.height + 8);
+    this.hintText.y = VIEW_H - 3 - high;
+    panel(this.hintBack, this.hintText.x - 12, VIEW_H - 6 - high, this.hintText.width + 24, high, 0.85);
   }
 }

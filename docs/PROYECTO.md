@@ -198,6 +198,16 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-28 · Nadie queda sin salida
+
+- **Qué pasó:** un amigo del autor cruzó el foso de Bajo el pozo rebotando en las púas (Impulso, picada, repetir), llegó al Rompecaravanas sin el Recuerdo y no podía ganar ni volver.
+- **«Volver al último Faro» y «Volver al último punto de control»** ahora son opciones distintas, en la pausa y en la derrota. Antes la primera llevaba al punto de control, que se guarda solo al entrar donde un jefe.
+- **La picada ya no rebota en las púas.** Sí en enemigos y boyas.
+- **Ocho pasos piden el poder que hace falta más allá** (`src/data/passes.ts`) y dicen cuál es y dónde se aprende. Una partida que ya quedó del otro lado sigue desde un Faro con camino hacia ese poder, sin perder nada.
+- **Los jefes avisan qué poder falta** (pedido del autor). Rompecaravanas (Disparo cargado y Recuerdo), Cardo (Viento) y Varga (Taladro) no se pueden vencer sin él: el aviso queda toda la pelea y dice dónde buscarlo. Al volver con el poder, la pelea empieza de cero, con sus escenas. Gully, Corwen, Inés en el horno, la Raíz Madre, Grit, Kade, Harrow en la rampa y Aire se pueden vencer igual: avisan unos segundos que costará más esfuerzo.
+- **Quien cerraba el juego justo después de vencer a Hackett, a la Raíz Madre o a la Última Orden** perdía el poder que venía en la charla. Lo recibe al continuar.
+- **Archivos:** `src/systems/rescue.ts`, `src/data/passes.ts`, `src/scenes/game.ts`, `src/scenes/ui.ts`, `src/scenes/title.ts`, `src/entities/aerial.ts` y `src/story/bosses.ts`. **Prueba:** `node tests/rescue.mjs`.
+
 ### 2026-12-27 · Viñeta en la intro
 
 - **Los bordes del video se oscurecen con suavidad,** para que se sienta como un recuerdo. Lo pidió el autor. Es una capa de `src/style.css`: el archivo del video no cambió.

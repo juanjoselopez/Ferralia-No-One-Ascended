@@ -86,7 +86,7 @@ export function leadsTo({ to }: ExitDef): string {
 /** Ya no está ni va a volver a estar: el tren que se fue, la puerta que se tapió. */
 const gone = ({ until }: ExitDef): boolean => Boolean(until && state.has(until));
 
-const passable = ({ requires, needs }: ExitDef): boolean => (!requires || state.has(requires)) && (!needs || state.done(needs));
+export const passable = ({ requires, needs }: ExitDef): boolean => (!requires || state.has(requires)) && (!needs || state.done(needs));
 
 interface Step { cost: number; rooms: number; first?: Pick<Guide, 'x' | 'y' | 'via' | 'next' | 'travel'> }
 

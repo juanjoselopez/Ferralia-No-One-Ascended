@@ -29,7 +29,7 @@ check('arriba dos veces y abajo nueve la activa', (await title()).secret);
 await g.page.screenshot({ path: '/tmp/skin-title.png' });
 await start('Nueva partida');
 check(`la partida nueva empieza con Bronya (${await frame()})`, (await frame()).startsWith('bronya/'));
-await g.page.evaluate(() => window.ferralia.state.save?.());
+await g.page.evaluate(() => { const { state } = window.ferralia; state.save(state.data.checkpoint); });
 await home();
 await start('Continuar');
 check(`al continuar se conserva (${await frame()})`, (await frame()).startsWith('bronya/'));

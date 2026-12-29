@@ -9,6 +9,7 @@ import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
 import { Effects } from '../systems/effects';
+import { resumeSpot } from '../systems/rescue';
 import { type Action, input } from '../systems/input';
 import { Menu, type MenuItem } from '../ui/menu';
 import { bigTitle, centered } from '../ui/widgets';
@@ -98,7 +99,7 @@ export class TitleScene extends Phaser.Scene {
     const { menu } = this;
     this.menu = undefined;
     menu?.setDepth(-1);
-    const arrival: Arrival = state.data.checkpoint;
+    const arrival: Arrival = fresh ? state.data.checkpoint : resumeSpot();
     this.cameras.main.fadeOut(400, 13, 10, 24);
     const ready = stock(this.textures, neededFor(getRoom(arrival.room).backdrop));
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => void ready.then(() => {

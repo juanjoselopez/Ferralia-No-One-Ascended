@@ -10,8 +10,10 @@ import { playlog } from '../core/playlog';
 import { neededFor, stock, toneOf } from '../core/scenery';
 import { state } from '../core/state';
 import { cleanWater, lingers, miriVisits, tuneOf } from '../core/world';
-import { overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
+import { type Ability, overlaps, type EnemyKind, type ExitDef, type Rect } from '../core/types';
+import { TAUGHT } from '../data/passes';
 import { getRoom } from '../data/rooms';
+import { t, type TextKey } from '../i18n';
 import type { Actor } from '../entities/actor';
 import type { Anchor } from '../entities/hook';
 import { Boss } from '../entities/boss';
@@ -65,7 +67,9 @@ import { Polarity } from '../systems/polarity';
 import { Pulse } from '../systems/pulse';
 import { RecallField } from '../systems/recall';
 import { addFlood, drawMud, type Flood } from '../systems/river';
+import { missingFor, renew, safeSpot, type Spot } from '../systems/rescue';
 import { Room } from '../systems/room';
+import { leadsTo } from '../systems/route';
 import { Seismic } from '../systems/seismic';
 import { Spills } from '../systems/spills';
 import { Storm } from '../systems/storm';
@@ -87,6 +91,8 @@ export interface Arrival {
   by?: Passage;
   /** Sala de la que se viene. */
   from?: string;
+  /** Poder que falta para estar donde se estaba: por eso se vuelve aquí. */
+  missing?: Ability;
 }
 
 interface Zone {
@@ -100,6 +106,8 @@ interface Zone {
 const DOOR_CLEARANCE = { columns: 7, rows: 4 } as const;
 /** Distancia que Rook camina solo al entrar a una sala. */
 const WALK_IN_PX = 44;
+/** Cada cuánto se repite, junto a una salida, qué poder falta. */
+const BARRED_MS = 2600;
 const LOOK_AHEAD_PX = 46;
 
 export class GameScene extends Phaser.Scene {
@@ -183,6 +191,7 @@ export class GameScene extends Phaser.Scene {
   private watchers: { done: () => boolean; resolve: () => void }[] = [];
   private arrival!: Arrival;
   private leaving = false;
+  private barredUntil = 0;
   private look = 0;
   private quests!: QuestTracker;
 
@@ -211,6 +220,7 @@ export class GameScene extends Phaser.Scene {
     this.heals = [];
     this.watchers = [];
     this.leaving = false;
+    this.barredUntil = 0;
     this.locked = this.spare = this.fallen = false;
     this.threshold = new Threshold(this, arrival.from);
     this.look = 0;
@@ -277,9 +287,12 @@ export class GameScene extends Phaser.Scene {
 
     audio.music(tuneOf(def));
     if (def.map[2]) state.visit(def.id);
+    renew(def.id);
     if (def.autosave) state.save({ room: def.id, spawn: arrival.spawn });
     this.ui.enterRoom(def, arrival.by);
     this.ui.openCurtain(arrival.by ?? 'fade');
+    const { missing } = arrival;
+    if (missing) this.time.delayedCall(1200, () => this.bar(missing));
     if (arrival.by === 'left' || arrival.by === 'right') this.player.walkIn(arrival.by === 'right' ? 1 : -1, WALK_IN_PX);
     camera.centerOn(this.player.x, this.player.y);
     if (!def.cutscene) adjust(this, toneOf(def.backdrop));
@@ -465,8 +478,19 @@ export class GameScene extends Phaser.Scene {
     const box = this.player.hitbox();
     const exit = this.room.def.exits.find((candidate) => overlaps(box, tileRect(candidate)) && isOpen(candidate));
     if (!exit || (exit.door && !(input.pressed('interact') && this.player.grounded)) || this.threshold.holds(exit)) return;
+    const missing = missingFor({ room: leadsTo(exit), spawn: exit.spawn });
+    if (missing) return this.bar(missing);
     const by = exit.by ?? (exit.door ? 'door' : box.x > this.room.widthPx / 2 ? 'right' : 'left');
     this.travel({ room: exit.to, spawn: exit.spawn, by });
+  }
+
+  /** Más allá no se puede seguir sin ese poder: lo dice, sin repetirlo a cada paso. */
+  private bar(missing: Ability): void {
+    if (this.time.now < this.barredUntil) return;
+    this.barredUntil = this.time.now + BARRED_MS;
+    audio.sfx('clank');
+    const { [missing]: home } = TAUGHT;
+    this.ui.hint('ui.barred', BARRED_MS * 2, t(`ability.${missing}` as TextKey) + (home ? ` · ${t(getRoom(home).name)}` : ''));
   }
 
   /** Cierra el telón y cambia de sala. Por los lados, Rook sale caminando de la pantalla. */
@@ -511,7 +535,14 @@ export class GameScene extends Phaser.Scene {
 
   respawn(): void {
     state.healFully();
-    this.travel({ ...state.data.checkpoint, by: 'fade' });
+    this.travel({ ...safeSpot(state.data.checkpoint), by: 'fade' });
+  }
+
+  /** Vuelve al último Faro y sigue desde ahí. Es la salida cuando el punto de control quedó dentro de una pelea. */
+  returnToBeacon({ room, spawn, missing }: Spot): void {
+    state.healFully();
+    state.save({ room, spawn });
+    this.travel({ room, spawn, by: 'fade', ...(missing && { missing }) });
   }
 
   // ---------------------------------------------- herramientas de historia

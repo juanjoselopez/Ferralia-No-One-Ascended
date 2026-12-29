@@ -88,7 +88,7 @@ export const GLASS_ROOMS: RoomDef[] = [
     pickups: [{ kind: 'gear', id: 'gear.cellar', x: 4.5, y: 19 }],
     examine: [{ x: 14, y: 19, talk: 'C2-cellar' }],
     exits: [{ rect: [39, 16, 2, 3], to: 'g_inn', spawn: 'cellar', door: true, by: 'up' },
-      { rect: [6, 16, 2, 3], to: 'g_mouth', spawn: 'top', door: true, by: 'down', requires: 'mantle.got' }, { rect: [45, 15, 1, 4], to: 'g_sunken', spawn: 'left', needs: 'can.charge' }],
+      { rect: [6, 16, 2, 3], to: 'g_mouth', spawn: 'top', door: true, by: 'down', requires: 'mantle.got' }, { rect: [45, 15, 1, 4], to: 'g_sunken', spawn: 'left', needs: 'can.recall' }],
     spawns: { top: [40, 19], hatch: [7, 19], right: [41, 19] },
   },
   {

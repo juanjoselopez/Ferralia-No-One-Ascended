@@ -39,6 +39,8 @@ interface SaveData {
   bronya?: boolean,
   version: number;
   checkpoint: Checkpoint;
+  /** Último Faro donde se descansó. El punto de control también avanza solo, al entrar donde un jefe. */
+  beacon?: Checkpoint;
   hp: number;
   maxHp: number;
   abilities: Ability[];
@@ -171,6 +173,7 @@ class GameState {
   /** Guarda en un punto de control. Devuelve false si el navegador no lo permite. */
   save(checkpoint: Checkpoint): boolean {
     this.data.checkpoint = checkpoint;
+    if (checkpoint.spawn === 'beacon') this.data.beacon = checkpoint;
     if (this.sandbox) return true;
     return write(SAVE_KEY, this.data);
   }

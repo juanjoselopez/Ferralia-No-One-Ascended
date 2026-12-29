@@ -12,12 +12,13 @@ import type { RoomDef } from '../core/types';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
 import { input } from '../systems/input';
+import { lastBeacon, safeSpot } from '../systems/rescue';
 import { Barks } from '../ui/barks';
 import { Curtain } from '../ui/curtain';
 import { DialogueBox } from '../ui/dialogueBox';
 import type { Bearing } from '../ui/guideLabel';
 import { Hud } from '../ui/hud';
-import { Menu } from '../ui/menu';
+import { Menu, type MenuItem } from '../ui/menu';
 import { Notebook, type PageId } from '../ui/notebook';
 import { openTravel } from '../ui/travel';
 import { bigTitle, centered, panel, wrap } from '../ui/widgets';
@@ -114,7 +115,7 @@ export class UiScene extends Phaser.Scene {
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.78).fillRect(0, 0, VIEW_W, VIEW_H);
     panel(g, 100, 40, VIEW_W - 200, VIEW_H - 80);
     const layer = this.add.container(0, 0, [g, centered(this, VIEW_W / 2, 52, t('menu.paused'), COLOR.gold)]).setDepth(80);
-    const menu: Menu = new Menu(this, VIEW_W / 2, 112, () => [
+    const menu: Menu = new Menu(this, VIEW_W / 2, 92, () => [
       { text: () => t('menu.resume'), select: () => this.closeMenu() },
       {
         text: () => t('menu.notebook'), select: () => {
@@ -128,6 +129,10 @@ export class UiScene extends Phaser.Scene {
       ...(__NOTES__ ? [{ text: () => t('menu.dev'), select: () => dispatchEvent(new Event(DEV_EVENT)) }] : []),
       ...(this.game_.busy ? [] : [{ text: () => t('menu.again'), select: () => (this.closeMenu(), this.game_.again()) }]),
       { text: () => t('menu.retry'), select: () => this.retry() },
+      ...this.beaconItem(() => {
+        this.closeMenu();
+        this.resetOverlay();
+      }),
       { text: () => t('menu.quit'), select: () => this.quit() },
     ]);
     menu.setDepth(81);
@@ -154,7 +159,7 @@ export class UiScene extends Phaser.Scene {
 
   showDeath(): void {
     this.barks.clear();
-    const { room } = state.data.checkpoint;
+    const { room } = safeSpot(state.data.checkpoint);
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.86).fillRect(0, 0, VIEW_W, VIEW_H);
     const lantern = this.add.image(VIEW_W / 2, 58, ATLAS, 'prop/lantern/off').setOrigin(0.5, 0).setScale(2);
     const layer = this.add.container(0, 0, [
@@ -165,10 +170,17 @@ export class UiScene extends Phaser.Scene {
     audio.sfx('lanternOff');
     const menu = new Menu(this, VIEW_W / 2, 212, () => [
       { text: () => t('death.retry'), select: () => this.leaveDeath(() => this.game_.respawn()) },
+      ...this.beaconItem(() => this.leaveDeath(() => undefined)),
       { text: () => t('death.quit'), select: () => this.leaveDeath(() => this.quit()) },
     ]);
     menu.setDepth(73);
     this.death = { menu, layer, ready: 600 };
+  }
+
+  /** «Volver al último Faro», si hay uno desde donde se pueda regresar hasta aquí. */
+  private beaconItem(before: () => void): MenuItem[] {
+    const spot = lastBeacon(this.room?.id ?? '');
+    return spot ? [{ text: () => t('menu.beacon'), select: () => (before(), this.game_.returnToBeacon(spot)) }] : [];
   }
 
   private leaveDeath(then: () => void): void {
@@ -263,8 +275,13 @@ export class UiScene extends Phaser.Scene {
     this.hud.point(bearing);
   }
 
-  hint(key: TextKey, ms: number): void {
-    this.hud.hint(key, ms);
+  hint(key: TextKey, ms: number, extra = ''): void {
+    this.hud.hint(key, ms, extra);
+  }
+
+  /** Aviso sobre el poder que falta contra un jefe. Sin `ms`, queda hasta que termine la pelea o se deje la sala. */
+  warn(text: string, ms = Infinity): void {
+    this.hud.warn(text, ms);
   }
 
   trackBoss(boss: BossView | null): void {
