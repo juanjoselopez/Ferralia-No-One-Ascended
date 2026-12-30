@@ -65,17 +65,13 @@ def portrait_frames() -> dict:
 
 def cast_sheet() -> Image.Image:
     """Cada retrato junto a su sprite: la forma rápida de ver si alguien no se parece a sí mismo."""
-    from creatures import creature_frames
-    from hull_bosses import hull_bosses
-    from ledger_bosses import ledger_bosses
-    from people import people_frames
-    from tide import tide_frames
-    from timber import timber_frames
+    # Usar la misma selección de retratos y sprites que el atlas del juego.
+    from build import all_frames
 
-    sprites = {**people_frames(), **creature_frames(), **tide_frames(), **timber_frames(), **hull_bosses(), **ledger_bosses()}
+    sprites = all_frames("fine")
     alias = {"drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
-    frames = {name.split("/")[1]: image for name, image in portrait_frames().items()}
+    frames = {name.split("/")[1]: image for name, image in sprites.items() if name.startswith("portrait/")}
     sheet = Image.new("RGB", (columns * wide * zoom, -(-len(frames) // columns) * tall * zoom), (44, 33, 70))
     for i, (name, face) in enumerate(frames.items()):
         x, y = i % columns * wide * zoom, i // columns * tall * zoom

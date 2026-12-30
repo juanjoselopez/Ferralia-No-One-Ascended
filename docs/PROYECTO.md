@@ -23,13 +23,15 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 ## Retratos de diálogo
 
-La prueba de retratos anime incorpora a Miri, Rook, Eco, Barnaby y Lía, con las expresiones de Miri y Rook. Los PNG de origen están en `tools/art/retratos/`. El acabado nuevo los incorpora al atlas al ejecutar `npm run art -- dibujos`. El acabado clásico y Bronya se conservan. Los demás retratos siguen usando los dibujos existentes hasta completar la revisión visual de la prueba.
+El acabado nuevo incluye los 107 retratos de personajes y las nueve expresiones adicionales de Miri y Rook. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
+
+El acabado clásico conserva los retratos anteriores. El marino del capítulo 9 usa el mismo retrato en ambos acabados porque antes carecía de uno. Bronya sigue en su atlas independiente.
 
 ## Estado actual
 
 | | |
 | --- | --- |
-| Última actualización | 2026-12-27 |
+| Última actualización | 2026-12-30 |
 | Etapa | **La historia está completa:** prólogo, doce capítulos y dos finales, con mundo reexplorable |
 | Próximo paso | Que el autor juegue el capítulo 12 y pase sus notas. Después, la partida completa del prólogo al final. Confirmar las decisiones de los capítulos 4 y 6 |
 | Bloqueos | Ninguno |

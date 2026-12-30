@@ -1,4 +1,4 @@
-"""Retratos pintados que sustituyen dibujos solo en el acabado nuevo."""
+"""Retratos pintados para el acabado nuevo y personajes sin dibujo clásico."""
 from pathlib import Path
 
 from PIL import Image, ImageFilter
@@ -6,6 +6,8 @@ from PIL import Image, ImageFilter
 from brush import SIZE
 
 FOLDER = Path(__file__).parent / "retratos"
+NEW = {"marine"}  # El marino del capítulo 9 no tenía retrato en ningún acabado.
+OPAQUE = {"meridian", "sentinel"}
 
 
 def shrink(path: Path) -> Image.Image:
@@ -16,7 +18,9 @@ def shrink(path: Path) -> Image.Image:
             (SIZE, SIZE), Image.Resampling.BOX
         ).convert("RGBA")
     mask = small.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
-    if mask.histogram()[0] < SIZE * SIZE * .04:
+    if not mask.getbbox():
+        raise ValueError(f"{path.name}: retrato vacío")
+    if path.stem not in OPAQUE and mask.histogram()[0] < SIZE * SIZE * .04:
         raise ValueError(f"{path.name}: el fondo no es transparente")
     color = small.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1, percent=60, threshold=2))
     out = Image.new("RGBA", (SIZE, SIZE))
@@ -25,12 +29,11 @@ def shrink(path: Path) -> Image.Image:
 
 
 def painted_portraits(frames: dict, style: str) -> dict:
-    if style != "fine":
-        return {}
     result = {}
     for path in sorted(FOLDER.glob("*.png")):
         name = f"portrait/{path.stem}"
-        if name not in frames:
+        if name not in frames and path.stem not in NEW:
             raise ValueError(f"{path.name}: retrato desconocido")
-        result[name] = shrink(path)
+        if style == "fine" or name not in frames:
+            result[name] = shrink(path)
     return result

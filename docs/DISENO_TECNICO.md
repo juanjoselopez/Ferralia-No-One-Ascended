@@ -531,8 +531,10 @@ docs/                Esta documentación
 - **Un personaje.** Tiene tres partes, y al final se ejecuta `npm run art`:
   1. **Cuerpo:** colores en `LOOKS` (`people.py`, acabado clásico) y en `NEW` (`wardrobe.py`, acabado nuevo: ropa, cola, cuello y tamaño).
   2. **Cabeza del sprite:** una función en `heads_town.py`, `heads_road.py`, `heads_river.py`, `heads_refinery.py` o `heads_quarry.py`, con las piezas comunes de `heads.py`.
-  3. **Retrato:** una función en el `faces_*.py` de su capítulo y su nombre en `CAST` (`faces.py`). `python3 tools/art/faces.py` actualiza la lámina `docs/img/reparto.png`, con cada retrato junto a su sprite.
-- **Cómo se pintan los retratos.** Miden 84 × 84. `brush.py` los pinta a ocho veces su tamaño y guarda, en cada punto, un material y su cantidad de luz. Al reducir, cada pixel elige un color de la paleta por mayoría: queda nítido, sin mezclas. Los pliegues (`fold`), mechones (`strands`) y pelajes (`fuzz`) solo suman o quitan luz. Ojos, hocicos y bigotes están en `anatomy.py`.
+  3. **Retrato.** Guarda el PNG de 1024 × 1024 en `tools/art/retratos/` con el identificador del personaje. Para las expresiones se agrega el sufijo del gesto, por ejemplo `miri_calm.png`. Si el personaje aún no tiene un retrato generado por código, registra su identificador en `NEW` de `painted.py` para que el dibujo aparezca en ambos acabados.
+- **Preparación de los retratos.** `painted.py` reduce cada PNG a 84 × 84 y recorta la transparencia del borde. Meridian y el Centinela llenan el cuadro. El acabado clásico conserva sus dibujos originales. Si falta un PNG de un personaje de `CAST`, el acabado nuevo usa su dibujo de `faces_*.py`.
+- **Dibujos de respaldo.** Cada función de `faces_*.py` se registra en `CAST` de `faces.py`. El pincel de `brush.py` trabaja a ocho veces el tamaño final y asigna un material y luz a cada punto. Los pliegues (`fold`), mechones (`strands`) y pelajes (`fuzz`) modifican la luz. Al reducir, cada píxel toma el color predominante de la paleta. Los ojos, hocicos y bigotes están en `anatomy.py`.
+- **Actualización.** Ejecuta `npm run art -- dibujos` para regenerar los dos atlas y sus coordenadas. Ejecuta `python3 tools/art/faces.py` para actualizar la [lámina del reparto](img/reparto.png) con los mismos retratos que usa el juego.
 
 ### Reglas
 
