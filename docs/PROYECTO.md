@@ -27,6 +27,12 @@ El acabado nuevo incluye los 107 retratos de personajes y las nueve expresiones 
 
 El acabado clásico conserva los retratos anteriores. El marino del capítulo 9 usa el mismo retrato en ambos acabados porque antes carecía de uno. Bronya sigue en su atlas independiente.
 
+## Decorados de los escenarios
+
+El acabado nuevo incluye 532 decorados fijos de los 18 lotes. Las imágenes están en `tools/art/decorados/` y conservan la resolución de juego. Por ejemplo, `salvia__0.png` sustituye a `prop/salvia/0`. Las piezas móviles y los objetos que usa el jugador conservan sus dibujos. El acabado clásico conserva todos los originales.
+
+Para revisar tamaños, transparencia, base y silueta, ejecuta `python3 tools/art/decorados.py`. Después ejecuta `npm run art -- dibujos` para incorporar los PNG al atlas junto con los retratos y las hojas de personajes. Si falta un PNG se usa el dibujo generado. Al actualizar la rama, regenera el atlas con las fuentes de ambas versiones.
+
 ## Estado actual
 
 | | |
