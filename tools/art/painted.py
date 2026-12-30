@@ -6,7 +6,7 @@ from PIL import Image, ImageFilter
 from brush import SIZE
 
 FOLDER = Path(__file__).parent / "retratos"
-NEW = {"marine"}  # El marino del capítulo 9 no tenía retrato en ningún acabado.
+NEW: set[str] = set()  # Retratos sin dibujo clásico que se comparten entre los dos acabados.
 OPAQUE = {"meridian", "sentinel"}
 
 

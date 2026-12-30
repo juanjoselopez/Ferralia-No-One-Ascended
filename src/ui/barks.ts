@@ -59,16 +59,28 @@ export class Barks {
     this.left = READ.baseMs + words.length * READ.perCharMs;
     this.done = done;
     const g = this.scene.add.graphics();
-    // Quien habla desde lejos se presenta: nombre y «por radio».
-    const name = far ? label(this.scene, FACE + 12, 4, `${t(`who.${who}`)} · ${t('ui.radio')}`, COLOR.gold) : undefined;
-    const said = label(this.scene, FACE + 12, name ? 24 : 5, wrap(this.scene, words, TEXT_W), who === 'eco' ? COLOR.teal : COLOR.cream);
-    const width = FACE + Math.max(said.width, name?.width ?? 0) + 24;
-    const height = Math.max(FACE + 6, said.y + said.height + 7);
+    const key = faceOf(who, mood);
+    const inset = key ? FACE : 0;
+    // Sin retrato, el nombre identifica a quien habla.
+    const speaker = far ? `${t(`who.${who}`)} · ${t('ui.radio')}` : !key ? t(`who.${who}`) : undefined;
+    const name = speaker ? label(this.scene, inset + 12, 4, speaker, COLOR.gold) : undefined;
+    const said = label(this.scene, inset + 12, name ? 24 : 5, wrap(this.scene, words, TEXT_W), who === 'eco' ? COLOR.teal : COLOR.cream);
+    const width = inset + Math.max(said.width, name?.width ?? 0) + 24;
+    const height = Math.max(inset + 6, said.y + said.height + 7);
     panel(g, 0, 0, width, height, 0.88);
-    const face = this.scene.add.image(4, 3, ATLAS, faceOf(who, mood)).setOrigin(0).setDisplaySize(FACE, FACE);
-    this.layer = this.scene.add.container(Math.round((VIEW_W - width) / 2), TOP - 8, [g, face, ...(far ? [signal(this.scene.add.graphics(), 4, 3, FACE)] : []), ...(name ? [name] : []), said]).setDepth(14).setAlpha(0);
+    const items: Phaser.GameObjects.GameObject[] = [g];
+    if (key) {
+      const face = this.scene.add.image(4, 3, ATLAS, key).setOrigin(0).setDisplaySize(FACE, FACE);
+      items.push(face);
+      if (far) {
+        face.setTint(0x9fe0e8);
+        items.push(signal(this.scene.add.graphics(), 4, 3, FACE));
+      }
+    }
+    if (name) items.push(name);
+    items.push(said);
+    this.layer = this.scene.add.container(Math.round((VIEW_W - width) / 2), TOP - 8, items).setDepth(14).setAlpha(0);
     this.scene.tweens.add({ targets: this.layer, alpha: 1, y: TOP, duration: 140 });
-    if (far) face.setTint(0x9fe0e8);
     audio.sfx(far ? 'hum' : 'talk');
   }
 }
