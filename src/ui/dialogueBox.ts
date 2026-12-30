@@ -19,7 +19,8 @@ const TEXT_W = BOX.w - 124;
 const CHARS_PER_SECOND = 48;
 export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri', shadow: 'varro', record: 'voice', counter: 'tallyman' };
 /** Retrato de quien habla, con la apariencia elegida para Rook. */
-export function faceOf(who: Line['who'], mood?: Line['mood']): string {
+export function faceOf(who: Line['who'], mood?: Line['mood']): string | undefined {
+  if (who === 'marine') return undefined;
   // Bronya no tiene cara propia para el choque: queda con la de siempre.
   if (state.data.bronya && who === 'rook') return `portrait/bronya${mood && mood !== 'crash' ? `_${mood}` : ''}`;
   if (state.data.bronya && who === 'nine') return 'portrait/bronya_nine';
@@ -50,6 +51,7 @@ export function signal(g: Phaser.GameObjects.Graphics, x: number, y: number, siz
 
 export class DialogueBox {
   private readonly layer: Phaser.GameObjects.Container;
+  private readonly frame: Phaser.GameObjects.Image;
   private readonly portrait: Phaser.GameObjects.Image;
   /** Rayas de señal sobre el retrato de quien habla desde lejos. */
   private readonly waves: Phaser.GameObjects.Graphics;
@@ -69,13 +71,13 @@ export class DialogueBox {
   constructor(private readonly scene: Phaser.Scene) {
     const g = scene.add.graphics();
     panel(g, BOX.x, BOX.y, BOX.w, BOX.h);
-    const frame = scene.add.image(FRAME.x, FRAME.y, ATLAS, 'ui/portrait').setOrigin(0);
+    this.frame = scene.add.image(FRAME.x, FRAME.y, ATLAS, 'ui/portrait').setOrigin(0);
     this.portrait = scene.add.image(FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, ATLAS, faceOf('rook')).setOrigin(0);
     this.waves = signal(scene.add.graphics(), FRAME.x + FRAME.inset, FRAME.y + FRAME.inset, 84).setVisible(false);
     this.name = label(scene, TEXT_X, BOX.y + 7, '', COLOR.gold);
     this.text = label(scene, TEXT_X, BOX.y + 29, '');
     this.arrow = label(scene, BOX.x + BOX.w - 18, BOX.y + BOX.h - 24, '▸', COLOR.gold);
-    this.layer = scene.add.container(0, 0, [g, frame, this.portrait, this.waves, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
+    this.layer = scene.add.container(0, 0, [g, this.frame, this.portrait, this.waves, this.name, this.text, this.arrow]).setVisible(false).setDepth(50);
   }
 
   get open(): boolean {
@@ -107,15 +109,20 @@ export class DialogueBox {
 
   private say(line: Line): Promise<void> {
     // Antes de presentarse, Miri aparece como «???» pero con su propio rostro.
-    this.portrait.setFrame(faceOf(line.who, line.mood));
+    const face = faceOf(line.who, line.mood);
+    this.frame.setVisible(!!face);
+    this.portrait.setVisible(!!face);
+    if (face) this.portrait.setFrame(face);
+    const left = face ? TEXT_X : BOX.x + 12;
+    this.name.x = this.text.x = left;
     const far = this.remote && !HERE.has(line.who);
     this.portrait.setTint(line.who === 'shadow' ? SHADOW : far ? RADIO_TINT : 0xffffff);
-    this.waves.setVisible(far);
+    this.waves.setVisible(far && !!face);
     const words = state.data.bronya && line.text === 'P-08.4' ? 'Rook Bronya.' : t(line.text);
     this.mute = words.startsWith('(') || line.who === 'vera';
     this.text.setTint(line.who === 'record' ? COLOR.teal : words.startsWith('(') ? WHISPER : COLOR.cream);
     this.name.setText(t(`who.${line.who}`) + (far ? ` · ${t('ui.radio')}` : ''));
-    this.full = wrap(this.scene, words, TEXT_W);
+    this.full = wrap(this.scene, words, TEXT_W + TEXT_X - left);
     this.shown = 0;
     const sound = LINE_SOUNDS[line.text];
     if (sound) for (let i = 0; i < sound.times; i++) this.scene.time.delayedCall(i * sound.everyMs, () => audio.sfx(sound.sfx));
