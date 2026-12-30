@@ -204,8 +204,8 @@ JUMP=dict(bob=-2,lean=.25,legs=((.95,1.3),(-.35,.5)),arm=(-.7,.6),back=(1.0,.7),
 FALL=dict(bob=-2,lean=0,legs=((.5,.8),(-.5,.4)),arm=(-1.3,-.3),back=(1.7,.3),lift=-3,flare=1.6)
 S_=((.35,.2),(-.35,.1))
 ROOK={'idle':[idle(i) for i in range(6)],'afk':[rest_(i) for i in range(8)],'run':[run(i) for i in range(8)],'jump':[JUMP],'fall':[FALL],
- 'runshoot':[dict(run(i,(1.57,0)),reach=2) for i in range(8)],'shoot':[dict(legs=S_,arm=(1.57,0),reach=3,glow=True,flare=1.4,lean=-.25),dict(legs=S_,arm=(1.57,0),reach=3,flare=.6)],
- 'airshoot':[dict(bob=-2,legs=((.7,1.0),(-.4,.5)),arm=(1.57,0),reach=3,glow=True,lift=1,flare=1.4)],'shootup':[dict(legs=((.3,.2),(-.3,.1)),arm=(3.14,0),glow=g,flare=1) for g in (True,False)],
+ 'runshoot':[dict(run(i,(1.42,0)),reach=2) for i in range(8)],'shoot':[dict(legs=S_,arm=(1.42,0),reach=3,glow=True,flare=1.4,lean=-.25),dict(legs=S_,arm=(1.42,0),reach=3,flare=.6)],
+ 'airshoot':[dict(bob=-2,legs=((.7,1.0),(-.4,.5)),arm=(1.42,0),reach=3,glow=True,lift=1,flare=1.4)],'shootup':[dict(legs=((.3,.2),(-.3,.1)),arm=(2.95,0),reach=2.4,glow=g,flare=1) for g in (True,False)],
  'dash':[dict(DASH,glow=True)],'thrust':[dict(THRUST,hold='llave')],'dive':[dict(DIVE,hold='llave')],
  'hurt':[dict(lean=-1.1,legs=((.7,.3),(.1,.3)),arm=(2.0,.3),back=(1.4,.35),flare=-.5,lift=2,blink=True,ear=1)],
  'slash':[dict(p,hold='llave') for p in SLASH],'slash2':[dict(p,hold='llave') for p in SLASH2],'slash3':[dict(p,hold='llave') for p in SLASH3],'spin':[dict(p,hold='llave') for p in SPIN],'upslash':[dict(p,hold='llave') for p in UP],
