@@ -9,6 +9,7 @@ from arsenal import arsenal_frames
 from aurelia_props import aurelia_frames
 from cache import cached
 from creatures import creature_frames
+from decorados import painted_props
 from emotes import emote_frames
 from faces import portrait_frames
 from font import build_font
@@ -50,7 +51,7 @@ def all_frames(style: str) -> dict:
     frames = {}
     for draw in DRAWN:
         frames |= cached(draw, style)
-    return frames | painted_portraits(frames, style) | painted_cast(frames, style)
+    return frames | painted_portraits(frames, style) | painted_cast(frames, style) | painted_props(frames, style)
 
 
 def union(a: tuple, b: tuple) -> tuple:
