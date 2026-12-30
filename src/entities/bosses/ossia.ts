@@ -179,7 +179,7 @@ export class Ossia extends Boss {
 
   override takeHit(hit: Hit): HitResult {
     // Al acecho esquiva el primer golpe; después ya no llega a tiempo.
-    const watching = this.anims.currentAnim?.key === 'ossia/idle' || this.anims.currentAnim?.key === 'ossia/run';
+    const watching = ['ossia/idle', 'ossia/afk', 'ossia/run'].includes(this.anims.currentAnim?.key ?? '');
     if (watching && this.dodges > 0 && this.stage_ !== 2) {
       this.dodges--;
       this.game.fx.ghost(this);

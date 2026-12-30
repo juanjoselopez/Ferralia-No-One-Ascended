@@ -74,6 +74,8 @@ export class Miri extends Actor {
   private leaping = false;
   private recover = 0;
   private trying = false;
+  /** Va corriendo detrás de Rook. */
+  private pacing = false;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'miri/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
@@ -104,7 +106,9 @@ export class Miri extends Actor {
     }
     const rook = this.game.player;
     const dx = this.followX() - this.x;
-    const moving = Math.abs(dx) > 14;
+    // Arranca cuando se queda atrás y para recién al llegar: con un solo límite, daba un paso y se detenía sin parar.
+    const moving = Math.abs(dx) > (this.pacing ? 8 : 20);
+    this.pacing = moving;
     const step = Math.sign(dx);
 
     const threat = this.threat();
@@ -121,7 +125,10 @@ export class Miri extends Actor {
 
     // Aprieta el paso si se va quedando atrás.
     const hurry = 1 + Math.min(0.5, Math.max(0, Math.abs(dx) - 60) / 200);
-    this.body.setVelocityX(moving ? step * RUN_SPEED * hurry : 0);
+    // Ya a su lado, corre a la par en vez de alcanzarlo y frenar.
+    const beside = Math.abs(dx) < 40 && Math.abs(rook.body.velocity.x) > 60 && Math.sign(rook.body.velocity.x) === step;
+    const pace = beside ? Math.min(RUN_SPEED, Math.abs(rook.body.velocity.x) + (Math.abs(dx) - 14) * 2) : RUN_SPEED * hurry;
+    this.body.setVelocityX(moving ? step * pace : 0);
     this.face(moving ? dx : rook.x - this.x);
     this.loop(moving ? this.look('run') : this.look('idle'));
   }

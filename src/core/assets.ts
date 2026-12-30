@@ -23,6 +23,7 @@ export const FONT = 'jersey';
 const DEFAULT_FPS = 8;
 const ANIMATION: Record<string, { fps: number; loop?: boolean }> = {
   run: { fps: 15 },
+  afk: { fps: 8 },
   brace: { fps: 5 },
   runshoot: { fps: 15 },
   slash: { fps: 17, loop: false },

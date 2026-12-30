@@ -40,6 +40,7 @@ import { buildShipyard } from '../story/shipyard';
 import { buildSunken } from '../story/sunken';
 import { buildAurelia } from '../story/aurelia';
 import { buildWaterworks } from '../story/waterworks';
+import { Afk } from '../systems/afk';
 import { Ailments } from '../systems/ailments';
 import { Air } from '../systems/air';
 import { Combat } from '../systems/combat';
@@ -168,6 +169,7 @@ export class GameScene extends Phaser.Scene {
   polarity?: Polarity;
   recall!: RecallField;
   compass!: Compass;
+  private afk!: Afk;
   /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
@@ -312,6 +314,7 @@ export class GameScene extends Phaser.Scene {
     buildGifts(this);
     buildReturns(this);
     this.compass = new Compass(this);
+    this.afk = new Afk(this);
     STORIES[def.id]?.(this);
   }
 
@@ -347,6 +350,7 @@ export class GameScene extends Phaser.Scene {
     this.tarfire?.tick(dt);
     this.disc.tick(dt);
     this.recall.tick(dt);
+    this.afk.tick(dt);
     this.checkFalls();
     this.checkZones();
     this.checkHeals();

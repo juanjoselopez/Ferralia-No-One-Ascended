@@ -5,7 +5,7 @@
 import { TEMPO } from '../config/physics';
 import { settings } from '../core/state';
 
-const WAITING = /\/(idle|walk|run|hide|watch|hover|fly|stand)$/;
+const WAITING = /\/(idle|afk|walk|run|hide|watch|hover|fly|stand)$/;
 const WARNING = /\/(warn|wind|raise|throw|spit|aim|ready|listen)$/;
 
 /** Cuánto se acelera el reloj según lo que se ve hacer. */

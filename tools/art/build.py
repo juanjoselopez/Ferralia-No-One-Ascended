@@ -16,6 +16,7 @@ from forge import forge_frames
 from glass import glass_frames
 from grove import grove_frames
 from harbor import harbor_frames
+from hojas import painted_cast
 from hull_props import hull_frames
 from interface import interface_frames
 from ledger_props import ledger_frames
@@ -38,6 +39,7 @@ from world import prop_frames, tileset
 HERE = Path(__file__).parent
 OUT = HERE.parent.parent / "src" / "assets"
 ATLAS = 4096
+TALLEST = 8192   # Lo que admite casi cualquier placa de video
 DRAWN = (people_frames, creature_frames, emote_frames, undercity_frames, station_frames, glass_frames, mirror_frames, forge_frames, tide_frames, harbor_frames, prop_frames, portrait_frames,
          interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames)
 
@@ -48,7 +50,7 @@ def all_frames(style: str) -> dict:
     frames = {}
     for draw in DRAWN:
         frames |= cached(draw, style)
-    return frames | painted_portraits(frames, style)
+    return frames | painted_portraits(frames, style) | painted_cast(frames, style)
 
 
 def union(a: tuple, b: tuple) -> tuple:
@@ -68,13 +70,15 @@ def pack(styles: list):
             box = union(box, other[name].getbbox() or box)
         trimmed.append((name, [frames[name].crop(box) for frames in styles], box, image.size))
     trimmed.sort(key=lambda item: -item[1][0].height)
-    sheets = [Image.new("RGBA", (ATLAS, 4096)) for _ in styles]
+    sheets = [Image.new("RGBA", (ATLAS, TALLEST)) for _ in styles]
     x = y = shelf = 0
     data = {}
     for name, images, box, size in trimmed:
         image = images[0]
         if x + image.width + 2 > ATLAS:
             x, y, shelf = 0, y + shelf + 2, 0
+        if y + image.height > TALLEST:
+            raise SystemExit(f"No caben más dibujos en la lámina: {name}")
         for sheet, drawing in zip(sheets, images):
             sheet.paste(drawing, (x, y))
         data[name] = [x, y, image.width, image.height, box[0], box[1], *size]

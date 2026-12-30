@@ -44,6 +44,6 @@ export class Follower {
     }
     const moved = sprite.x - before;
     if (Math.abs(moved) > 0.2) sprite.setFlipX(moved < 0).play(`${this.id}/run`, true);
-    else sprite.play(`${this.id}/idle`, true);
+    else if (sprite.anims.currentAnim?.key !== `${this.id}/afk`) sprite.play(`${this.id}/idle`, true);
   }
 }
