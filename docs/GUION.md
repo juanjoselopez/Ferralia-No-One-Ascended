@@ -251,7 +251,13 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 ### P-06 · Callejón
 
-*Miri dobla la esquina corriendo y choca con Rook. Caen papeles. Los recoge sin respirar.*
+*Miri dobla la esquina corriendo y choca de lleno con Rook. Los dos caen sentados, con estrellas en la cabeza. Vuelan papeles.*
+
+**MIRI:** ¡Ay! ¿Quién puso una pared aquí?
+
+**ROOK:** …No soy una pared.
+
+*Miri recoge los papeles sin respirar.*
 
 **MIRI:** Perdón. No. Sí. Si preguntan, no me viste.
 

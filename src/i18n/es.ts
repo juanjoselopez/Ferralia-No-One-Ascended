@@ -261,6 +261,8 @@ export const es = {
   'P-05.4': 'Menos mal que el guantelete todavía dispara.',
   'P-05.2': 'De lejos parece un buen lugar.',
 
+  'P-06.0': '¡Ay! ¿Quién puso una pared aquí?',
+  'P-06.0b': '…No soy una pared.',
   'P-06.1': 'Perdón. No. Sí. Si preguntan, no me viste.',
   'P-06.1a': 'Detrás de mí.',
   'P-06.1b': 'No te vi. Sigue corriendo.',

@@ -22,7 +22,7 @@ export type Speaker =
   | 'record';
 
 /** Cara de los momentos que lo piden. Sin nada, la de siempre. */
-export type Mood = 'smile' | 'laugh' | 'cry' | 'shy' | 'tender' | 'calm' | 'moved' | 'glad';
+export type Mood = 'smile' | 'laugh' | 'cry' | 'shy' | 'tender' | 'calm' | 'moved' | 'glad' | 'crash' | 'fluster';
 
 export interface Line {
   who: Speaker;

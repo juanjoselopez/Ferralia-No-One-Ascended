@@ -6,7 +6,7 @@ from PIL import Image, ImageFilter
 from brush import SIZE
 
 FOLDER = Path(__file__).parent / "retratos"
-NEW = {"marine"}  # El marino del capítulo 9 no tenía retrato en ningún acabado.
+NEW = {"marine", "miri_crash", "miri_fluster", "rook_crash"}  # Sin dibujo clásico: el marino del capítulo 9 y las caras del choque con Miri.
 OPAQUE = {"meridian", "sentinel"}
 
 

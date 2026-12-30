@@ -4,6 +4,7 @@ import { TILE } from '../config/display';
 import { state } from '../core/state';
 import type { Miri } from '../entities/miri';
 import type { GameScene } from '../scenes/game';
+import { crash } from './crash';
 import { addGate } from './devices';
 import type { Story } from './index';
 import { descend } from './passing';
@@ -22,16 +23,7 @@ const alley: Story = (game) => {
 };
 
 async function meet(game: GameScene): Promise<void> {
-  game.player.frozen = true;
-  const miri = game.addMiri(33, 19);
-  await miri.runTo(game.player.x + 26);
-  audio.sfx('land');
-  game.fx.puff(miri.x - 12, miri.y - 20);
-  game.fx.shake(4, 120);
-  miri.mode = 'stay';
-  miri.face(-1);
-  game.player.face(1);
-  await game.wait(350);
+  await crash(game);
   await game.talk('P-06');
   state.set('P-06');
   await ambush(game);

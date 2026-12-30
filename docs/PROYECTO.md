@@ -23,7 +23,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 ## Retratos de diálogo
 
-El acabado nuevo incluye los 107 retratos de personajes y las nueve expresiones adicionales de Miri y Rook. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
+El acabado nuevo incluye los 107 retratos de personajes y las doce expresiones adicionales de Miri y Rook. Tres son del choque del prólogo (`miri_crash`, `miri_fluster` y `rook_crash`) y se ven en ambos acabados. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
 
 El acabado clásico conserva los retratos anteriores. El marino del capítulo 9 usa el mismo retrato en ambos acabados porque antes carecía de uno. Bronya sigue en su atlas independiente.
 

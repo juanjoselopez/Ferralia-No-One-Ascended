@@ -260,6 +260,8 @@ export const en: Record<TextKey, string> = {
   'P-05.4': 'Good thing the gauntlet still shoots.',
   'P-05.2': 'From far away it looks like a nice place.',
 
+  'P-06.0': 'Ow! Who put a wall here?',
+  'P-06.0b': "…I'm not a wall.",
   'P-06.1': "Sorry. No. Yes. If anyone asks, you didn't see me.",
   'P-06.1a': 'Get behind me.',
   'P-06.1b': "Didn't see you. Keep running.",
