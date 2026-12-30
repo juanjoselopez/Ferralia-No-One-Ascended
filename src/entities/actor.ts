@@ -43,6 +43,9 @@ export abstract class Actor extends Phaser.Physics.Arcade.Sprite {
   }
 
   loop(key: string): void {
+    // El gesto de espera sigue siendo estar quieto: pedir «idle» no lo corta.
+    const now = this.anims.currentAnim?.key;
+    if (now?.endsWith('/afk') && now.replace(/afk$/, 'idle') === key) return;
     this.anims.play(key, true);
   }
 
