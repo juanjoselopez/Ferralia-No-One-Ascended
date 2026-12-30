@@ -21,6 +21,10 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 - Mundo, los ocho biomas, jefes y secretos: [BIOMAS.md](BIOMAS.md)
 - Mecánicas, arte y reglas de código: [DISENO_TECNICO.md](DISENO_TECNICO.md)
 
+## Retratos de diálogo
+
+La prueba de retratos anime incorpora a Miri, Rook, Eco, Barnaby y Lía, con las expresiones de Miri y Rook. Los PNG de origen están en `tools/art/retratos/`. El acabado nuevo los incorpora al atlas al ejecutar `npm run art -- dibujos`. El acabado clásico y Bronya se conservan. Los demás retratos siguen usando los dibujos existentes hasta completar la revisión visual de la prueba.
+
 ## Estado actual
 
 | | |

@@ -20,6 +20,7 @@ from hull_props import hull_frames
 from interface import interface_frames
 from ledger_props import ledger_frames
 from mirrors import mirror_frames
+from painted import painted_portraits
 from people import people_frames
 from pixel import Canvas
 from quarry_props import quarry_frames
@@ -47,7 +48,7 @@ def all_frames(style: str) -> dict:
     frames = {}
     for draw in DRAWN:
         frames |= cached(draw, style)
-    return frames
+    return frames | painted_portraits(frames, style)
 
 
 def union(a: tuple, b: tuple) -> tuple:
