@@ -23,15 +23,15 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 ## Retratos de diálogo
 
-El acabado nuevo incluye los 107 retratos de personajes y las nueve expresiones adicionales de Miri y Rook. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
+El acabado nuevo incluye 116 retratos de diálogo. Son 106 personajes, nueve expresiones de Miri y Rook y una variante de Miri con la bata de voluntaria. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
 
-El acabado clásico conserva los retratos anteriores. El marino del capítulo 9 usa el mismo retrato en ambos acabados porque antes carecía de uno. Bronya sigue en su atlas independiente.
+El acabado clásico conserva los retratos anteriores. El Marino del capítulo 9 habla sin retrato en ambos acabados. Bronya sigue en su atlas independiente.
 
 ## Decorados de los escenarios
 
 El acabado nuevo incluye 532 decorados fijos de los 18 lotes. Las imágenes están en `tools/art/decorados/` y conservan la resolución de juego. Por ejemplo, `salvia__0.png` sustituye a `prop/salvia/0`. Las piezas móviles y los objetos que usa el jugador conservan sus dibujos. El acabado clásico conserva todos los originales.
 
-La segunda revisión de decorados abarca 129 PNG seleccionados por el autor. La numeración sigue el orden de la guía original, con un índice por archivo. La copa de primer plano (#151), las plantas de los invernaderos (#268 y #269) y el dispensador de la oficina inundada (#421) se comprobaron en las salas `b_canopy`, `in_door` y `av_tower`. Se conservaron las máscaras de transparencia del dibujo clásico y se verificó que solo cambiaran esos 129 cuadros en el atlas estilizado.
+La segunda revisión de decorados abarca 129 PNG seleccionados por el autor. La numeración sigue el orden de la guía original, con un índice por archivo. La copa de primer plano (#151), las plantas de los invernaderos (#268 y #269) y el dispensador de la oficina inundada (#421) se comprobaron en las salas `b_canopy`, `in_door` y `av_tower`. Tras la revisión, el espejo solar (#070, `panel.png`) conserva la primera propuesta, la columna central del catálogo de revisión. Los otros 128 cambios de esa selección se mantienen.
 
 Para revisar tamaños, transparencia, base y silueta, ejecuta `python3 tools/art/decorados.py`. Después ejecuta `npm run art -- dibujos` para incorporar los PNG al atlas junto con los retratos y las hojas de personajes. Si falta un PNG se usa el dibujo generado. Al actualizar la rama, regenera el atlas con las fuentes de ambas versiones.
 
@@ -211,6 +211,16 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-30 · Revisión de 17 fichas de diálogo
+
+Se retocaron los retratos 038, 041, 043, 057, 065, 068, 070, 075, 077, 089, 091, 099, 103, 105, 106 y 107 en `tools/art/retratos/`. Se corrigieron gestos, reflejos y perspectivas, y se rediseñaron las lentes de los drones y de la Raíz Madre. Se regeneraron los atlas y la lámina del reparto.
+
+La ficha 076 conserva su número. Se retiró `marine.png` y su registro en `painted.py`. En `dialogueBox.ts` el Marino usa el ancho libre del panel y en `barks.ts` aparece su nombre. Al cambiar de interlocutor vuelve el retrato correspondiente.
+
+### 2026-12-30 · Miri con la bata 206
+
+En el acabado fino, la ficha 117 (`tools/art/retratos/miri_gowned.png`) muestra a Miri con la bata verde y la mirada apagada. Las líneas de Miri en `average.ts` y `calm.ts` usan el gesto `gowned` desde que le dan la bata en C7-05 hasta la palanca en C7-10. En la enfermería aún viste de calle. Al volver a la Linterna recupera su retrato habitual. El cambio se aplica por línea, también en las frases breves de `barks.ts`. En `faces.py` el acabado clásico conserva la cara habitual.
 
 ### 2026-12-28 · Nadie queda sin salida
 

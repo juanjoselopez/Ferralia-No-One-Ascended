@@ -58,9 +58,13 @@ def portrait_frames() -> dict:
     names = [(module, name) for module, group in CAST.items() for name in group]
     if Canvas.style == "fine":
         moods = {f"portrait/{who}_{mood}": getattr(lead, f"{who}_{mood}")().image() for who, group in MOODS.items() for mood in group}
-        return {f"portrait/{name}": getattr(module, name)().image() for module, name in names} | moods
-    old = classic_portraits()
-    return {f"portrait/{name}": padded(old[name]) for _, name in names} | {f"portrait/{who}_{mood}": padded(old[who]) for who, group in MOODS.items() for mood in group}
+        frames = {f"portrait/{name}": getattr(module, name)().image() for module, name in names} | moods
+    else:
+        old = classic_portraits()
+        frames = {f"portrait/{name}": padded(old[name]) for _, name in names} | {f"portrait/{who}_{mood}": padded(old[who]) for who, group in MOODS.items() for mood in group}
+    # El PNG de la bata sustituye esta cara solo en el acabado fino.
+    frames["portrait/miri_gowned"] = frames["portrait/miri"]
+    return frames
 
 
 def cast_sheet() -> Image.Image:
@@ -69,7 +73,7 @@ def cast_sheet() -> Image.Image:
     from build import all_frames
 
     sprites = all_frames("fine")
-    alias = {"drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
+    alias = {"miri_gowned": "gowned/idle/0", "drone": "scout/fly/0", "simon": "agua/bare/0", "rosalba": "grano/bare/0", "julian": "aire/bare/0", "agua": "agua/run/0", "aire": "aire/fly/0"}
     columns, zoom, wide, tall = 7, 2, SIZE + 74, SIZE + 6
     frames = {name.split("/")[1]: image for name, image in sprites.items() if name.startswith("portrait/")}
     sheet = Image.new("RGB", (columns * wide * zoom, -(-len(frames) // columns) * tall * zoom), (44, 33, 70))

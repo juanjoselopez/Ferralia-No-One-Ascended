@@ -1,5 +1,5 @@
 /** Conversaciones: 7.1, Promedio. */
-import { say, type Step } from './types';
+import { feel, say, type Step } from './types';
 
 export const AVERAGE: Record<string, Step[]> = {
   'C7-01': [
@@ -65,19 +65,19 @@ export const AVERAGE: Record<string, Step[]> = {
     ...say('miri', 'C7-04.17'),
   ],
   'C7-05': [
-    ...say('miri', 'C7-05.1'),
+    feel('miri', 'gowned', 'C7-05.1'),
     ...say('rook', 'C7-05.2'),
-    ...say('miri', 'C7-05.3'),
+    feel('miri', 'gowned', 'C7-05.3'),
     ...say('eco', 'C7-05.4'),
     ...say('rook', 'C7-05.5'),
     ...say('eco', 'C7-05.6'),
   ],
   'C7-radio-1': [
-    ...say('miri', 'C7-radio-1.1'),
+    feel('miri', 'gowned', 'C7-radio-1.1'),
     ...say('rook', 'C7-radio-1.2'),
-    ...say('miri', 'C7-radio-1.3'),
+    feel('miri', 'gowned', 'C7-radio-1.3'),
     ...say('rook', 'C7-radio-1.4'),
-    ...say('miri', 'C7-radio-1.5'),
+    feel('miri', 'gowned', 'C7-radio-1.5'),
   ],
   'C7-culture': [
     ...say('rook', 'C7-culture.1'),
@@ -103,11 +103,12 @@ export const AVERAGE: Record<string, Step[]> = {
   ],
   'C7-radio-2': [
     ...say('rook', 'C7-radio-2.1'),
-    ...say('miri', 'C7-radio-2.2', 'C7-radio-2.3'),
+    feel('miri', 'gowned', 'C7-radio-2.2'),
+    feel('miri', 'gowned', 'C7-radio-2.3'),
     ...say('rook', 'C7-radio-2.4'),
-    ...say('miri', 'C7-radio-2.5'),
+    feel('miri', 'gowned', 'C7-radio-2.5'),
     ...say('rook', 'C7-radio-2.6'),
-    ...say('miri', 'C7-radio-2.7'),
+    feel('miri', 'gowned', 'C7-radio-2.7'),
     ...say('eco', 'C7-radio-2.8'),
     ...say('rook', 'C7-radio-2.9'),
   ],
