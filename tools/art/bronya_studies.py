@@ -199,7 +199,8 @@ seq('bronya/maul/spin',C(3,8,9,10,13),anchor=.46)
 seq('bronya/maul/swing',C(3,8,9,10,11,12),anchor=.44)
 seq('bronya/maul/up',C(3,8,9,10),anchor=.47)
 seq('bronya/chained/dive',C(4,7),anchor=.42)
-seq('bronya/chained/idle',C(4,5,6,5,6,5,6),anchor=.48)
+# La cadena se ve en todos los cuadros: alternar con la pose sin cadena la hacía parpadear.
+seq('bronya/chained/idle',C(4,6)*6,anchor=.48)
 seq('bronya/chained/kneel',M(2,7,11))
 seq('bronya/chained/sit',S(1,2,3),floor=64)
 seq('bronya/chained/rise',C(4,6,7,8),anchor=.42)
@@ -210,6 +211,13 @@ seq('bronya/chained/spin',C(4,7,8,9,10),anchor=.43)
 seq('bronya/chained/thrust',C(4,9),anchor=.42)
 seq('bronya/chained/up',C(4,6,7,8),anchor=.46)
 seq('bronya/chained/upslash',C(4,6,7,8),anchor=.46)
+
+# El brazo del último paso es más largo: alineado por la mano, el cuerpo quedaba atrás y la carrera daba un tirón.
+for key in ('bronya/run/7','bronya/runshoot/7'):
+    moved=Image.new('RGBA',(72,64))
+    moved.paste(frames[key].crop((0,0,68,64)),(4,0))
+    frames[key]=moved
+    manifest[key]['offset'][0]+=4
 
 def gel(im):
     arr=np.asarray(im).copy()
