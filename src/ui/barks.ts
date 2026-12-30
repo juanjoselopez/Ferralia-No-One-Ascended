@@ -54,7 +54,7 @@ export class Barks {
     if (next) this.show(next.line, next.far, next.done);
   }
 
-  private show({ who, text }: Line, far: boolean, done: (() => void) | undefined): void {
+  private show({ who, text, mood }: Line, far: boolean, done: (() => void) | undefined): void {
     const words = t(text);
     this.left = READ.baseMs + words.length * READ.perCharMs;
     this.done = done;
@@ -65,7 +65,7 @@ export class Barks {
     const width = FACE + Math.max(said.width, name?.width ?? 0) + 24;
     const height = Math.max(FACE + 6, said.y + said.height + 7);
     panel(g, 0, 0, width, height, 0.88);
-    const face = this.scene.add.image(4, 3, ATLAS, faceOf(who)).setOrigin(0).setDisplaySize(FACE, FACE);
+    const face = this.scene.add.image(4, 3, ATLAS, faceOf(who, mood)).setOrigin(0).setDisplaySize(FACE, FACE);
     this.layer = this.scene.add.container(Math.round((VIEW_W - width) / 2), TOP - 8, [g, face, ...(far ? [signal(this.scene.add.graphics(), 4, 3, FACE)] : []), ...(name ? [name] : []), said]).setDepth(14).setAlpha(0);
     this.scene.tweens.add({ targets: this.layer, alpha: 1, y: TOP, duration: 140 });
     if (far) face.setTint(0x9fe0e8);

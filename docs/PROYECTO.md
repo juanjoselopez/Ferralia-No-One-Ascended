@@ -23,7 +23,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 ## Retratos de diálogo
 
-El acabado nuevo incluye los 107 retratos de personajes y las nueve expresiones adicionales de Miri y Rook. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
+El acabado nuevo incluye 117 retratos de diálogo. Son 107 personajes, nueve expresiones de Miri y Rook y una variante de Miri con la bata de voluntaria. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
 
 El acabado clásico conserva los retratos anteriores. El marino del capítulo 9 usa el mismo retrato en ambos acabados porque antes carecía de uno. Bronya sigue en su atlas independiente.
 
@@ -203,6 +203,10 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-30 · Miri con la bata 206
+
+En el acabado fino, la ficha 117 (`tools/art/retratos/miri_gowned.png`) muestra a Miri con la bata verde y la mirada apagada. Las líneas de Miri en `average.ts` y `calm.ts` usan el gesto `gowned` desde que le dan la bata en C7-05 hasta la palanca en C7-10. En la enfermería aún viste de calle. Al volver a la Linterna recupera su retrato habitual. El cambio se aplica por línea, también en las frases breves de `barks.ts`. En `faces.py` el acabado clásico conserva la cara habitual.
 
 ### 2026-12-28 · Nadie queda sin salida
 
