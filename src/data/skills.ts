@@ -1,6 +1,8 @@
 /**
  * Niveles de las armas. Cada arma sube con lo que vence y cada nivel desbloquea una técnica.
  * El Disparo cargado y los poderes de Eco no están aquí: se consiguen en la historia.
+ * La experiencia que pide cada nivel sigue el ritmo de una partida real: más o menos una técnica por capítulo,
+ * y las últimas recién en el 11 o el 12.
  */
 import type { Ability, EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
@@ -26,13 +28,15 @@ export interface SkillDef {
   text: TextKey;
   /** No se aprende peleando: la deja un guardián de la casa Vantorre. */
   gift?: string;
+  /** Poder que hace falta tener antes: sin él, el arma se queda a las puertas de este nivel. */
+  needs?: Ability;
 }
 
 export interface WeaponDef {
   name: TextKey;
   text: TextKey;
   frame: string;
-  /** Poder que la entrega, y arma de la que hereda parte de la experiencia. */
+  /** Poder que la entrega, y arma de la misma mano: recibe de las misiones lo mismo que ella. */
   needs?: Ability;
   pair?: WeaponId;
   /** El primer nivel es el arma tal cual; cada técnica suma uno. */
@@ -44,86 +48,86 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
     name: 'weapon.wrench', text: 'weapon.wrench.text', frame: 'item/wrench/0',
     skills: [
       { id: 'combo2', xp: 8, name: 'skill.combo2', text: 'skill.combo2.text' },
-      { id: 'spin', xp: 25, name: 'skill.spin', text: 'skill.spin.text' },
-      { id: 'finisher', xp: 60, name: 'skill.finisher', text: 'skill.finisher.text' },
-      { id: 'thrust', xp: 110, name: 'skill.thrust', text: 'skill.thrust.text' },
-      { id: 'quake', xp: 190, name: 'skill.quake', text: 'skill.quake.text' },
-      { id: 'temper', xp: 320, name: 'skill.temper', text: 'skill.temper.text' },
-      { id: 'grain', xp: 470, name: 'skill.grain', text: 'skill.grain.text' },
-      { id: 'blindside', xp: 640, name: 'skill.blindside', text: 'skill.blindside.text' },
-      { id: 'muffle', xp: 840, name: 'skill.muffle', text: 'skill.muffle.text' },
-      { id: 'dose', xp: 1060, name: 'skill.dose', text: 'skill.dose.text' },
-      { id: 'ground', xp: 1300, name: 'skill.ground', text: 'skill.ground.text' },
-      { id: 'lever', xp: 1560, name: 'skill.lever', text: 'skill.lever.text' },
+      { id: 'spin', xp: 40, name: 'skill.spin', text: 'skill.spin.text' },
+      { id: 'finisher', xp: 110, name: 'skill.finisher', text: 'skill.finisher.text' },
+      { id: 'thrust', xp: 230, name: 'skill.thrust', text: 'skill.thrust.text' },
+      { id: 'quake', xp: 430, name: 'skill.quake', text: 'skill.quake.text' },
+      { id: 'temper', xp: 750, name: 'skill.temper', text: 'skill.temper.text' },
+      { id: 'grain', xp: 1150, name: 'skill.grain', text: 'skill.grain.text' },
+      { id: 'blindside', xp: 1600, name: 'skill.blindside', text: 'skill.blindside.text' },
+      { id: 'muffle', xp: 2150, name: 'skill.muffle', text: 'skill.muffle.text' },
+      { id: 'dose', xp: 2800, name: 'skill.dose', text: 'skill.dose.text' },
+      { id: 'ground', xp: 3600, name: 'skill.ground', text: 'skill.ground.text' },
+      { id: 'lever', xp: 4600, name: 'skill.lever', text: 'skill.lever.text' },
       { id: 'bloom', xp: Infinity, gift: 'hedge.dead', name: 'skill.bloom', text: 'skill.bloom.text' },
     ],
   },
   lance: {
     name: 'weapon.lance', text: 'weapon.lance.text', frame: 'item/lance/0', needs: 'lance', pair: 'wrench',
     skills: [
-      { id: 'sweep', xp: 20, name: 'skill.sweep', text: 'skill.sweep.text' },
-      { id: 'stoke', xp: 60, name: 'skill.stoke', text: 'skill.stoke.text' },
-      { id: 'skewer', xp: 130, name: 'skill.skewer', text: 'skill.skewer.text' },
-      { id: 'trail', xp: 230, name: 'skill.trail', text: 'skill.trail.text' },
-      { id: 'contagion', xp: 360, name: 'skill.contagion', text: 'skill.contagion.text' },
-      { id: 'oven', xp: 520, name: 'skill.oven', text: 'skill.oven.text' },
-      { id: 'fuse', xp: 700, name: 'skill.fuse', text: 'skill.fuse.text' },
-      { id: 'harpoon', xp: 900, name: 'skill.harpoon', text: 'skill.harpoon.text' },
+      { id: 'sweep', xp: 60, name: 'skill.sweep', text: 'skill.sweep.text' },
+      { id: 'stoke', xp: 180, name: 'skill.stoke', text: 'skill.stoke.text' },
+      { id: 'skewer', xp: 400, name: 'skill.skewer', text: 'skill.skewer.text' },
+      { id: 'trail', xp: 750, name: 'skill.trail', text: 'skill.trail.text' },
+      { id: 'contagion', xp: 1200, name: 'skill.contagion', text: 'skill.contagion.text' },
+      { id: 'oven', xp: 1800, name: 'skill.oven', text: 'skill.oven.text' },
+      { id: 'fuse', xp: 2500, name: 'skill.fuse', text: 'skill.fuse.text' },
+      { id: 'harpoon', xp: 3300, name: 'skill.harpoon', text: 'skill.harpoon.text' },
       { id: 'comma', xp: Infinity, gift: 'index.dead', name: 'skill.comma', text: 'skill.comma.text' },
     ],
   },
   maul: {
     name: 'weapon.maul', text: 'weapon.maul.text', frame: 'item/maul/0', needs: 'hammer', pair: 'wrench',
     skills: [
-      { id: 'waves', xp: 25, name: 'skill.waves', text: 'skill.waves.text' },
-      { id: 'firm', xp: 75, name: 'skill.firm', text: 'skill.firm.text' },
-      { id: 'bell', xp: 150, name: 'skill.bell', text: 'skill.bell.text' },
-      { id: 'meteor', xp: 250, name: 'skill.meteor', text: 'skill.meteor.text' },
-      { id: 'epicenter', xp: 390, name: 'skill.epicenter', text: 'skill.epicenter.text' },
-      { id: 'aftershock', xp: 560, name: 'skill.aftershock', text: 'skill.aftershock.text' },
-      { id: 'discharge', xp: 750, name: 'skill.discharge', text: 'skill.discharge.text' },
-      { id: 'anchor', xp: 960, name: 'skill.anchor', text: 'skill.anchor.text' },
+      { id: 'waves', xp: 60, name: 'skill.waves', text: 'skill.waves.text' },
+      { id: 'firm', xp: 180, name: 'skill.firm', text: 'skill.firm.text' },
+      { id: 'bell', xp: 400, name: 'skill.bell', text: 'skill.bell.text' },
+      { id: 'meteor', xp: 750, name: 'skill.meteor', text: 'skill.meteor.text' },
+      { id: 'epicenter', xp: 1200, name: 'skill.epicenter', text: 'skill.epicenter.text' },
+      { id: 'aftershock', xp: 1700, name: 'skill.aftershock', text: 'skill.aftershock.text' },
+      { id: 'discharge', xp: 2300, name: 'skill.discharge', text: 'skill.discharge.text' },
+      { id: 'anchor', xp: 3000, name: 'skill.anchor', text: 'skill.anchor.text' },
       { id: 'service', xp: Infinity, gift: 'china.dead', name: 'skill.service', text: 'skill.service.text' },
     ],
   },
   gauntlet: {
     name: 'weapon.gauntlet', text: 'weapon.gauntlet.text', frame: 'item/gauntlet/0',
     skills: [
-      { id: 'rapid', xp: 15, name: 'skill.rapid', text: 'skill.rapid.text' },
-      { id: 'pierce', xp: 65, name: 'skill.pierce', text: 'skill.pierce.text' },
-      { id: 'heavyshot', xp: 160, name: 'skill.heavyshot', text: 'skill.heavyshot.text' },
-      { id: 'quickcharge', xp: 270, name: 'skill.quickcharge', text: 'skill.quickcharge.text' },
-      { id: 'burst', xp: 400, name: 'skill.burst', text: 'skill.burst.text' },
-      { id: 'scatter', xp: 570, name: 'skill.scatter', text: 'skill.scatter.text' },
-      { id: 'tracer', xp: 740, name: 'skill.tracer', text: 'skill.tracer.text' },
-      { id: 'reply', xp: 940, name: 'skill.reply', text: 'skill.reply.text' },
-      { id: 'tag', xp: 1160, name: 'skill.tag', text: 'skill.tag.text' },
-      { id: 'rebound', xp: 1400, name: 'skill.rebound', text: 'skill.rebound.text' },
-      { id: 'recoil', xp: 1660, name: 'skill.recoil', text: 'skill.recoil.text' },
+      { id: 'rapid', xp: 25, name: 'skill.rapid', text: 'skill.rapid.text' },
+      { id: 'pierce', xp: 130, name: 'skill.pierce', text: 'skill.pierce.text' },
+      { id: 'heavyshot', xp: 330, name: 'skill.heavyshot', text: 'skill.heavyshot.text' },
+      { id: 'quickcharge', xp: 620, needs: 'charge', name: 'skill.quickcharge', text: 'skill.quickcharge.text' },
+      { id: 'burst', xp: 1000, name: 'skill.burst', text: 'skill.burst.text' },
+      { id: 'scatter', xp: 1450, name: 'skill.scatter', text: 'skill.scatter.text' },
+      { id: 'tracer', xp: 2000, name: 'skill.tracer', text: 'skill.tracer.text' },
+      { id: 'reply', xp: 2650, name: 'skill.reply', text: 'skill.reply.text' },
+      { id: 'tag', xp: 3350, name: 'skill.tag', text: 'skill.tag.text' },
+      { id: 'rebound', xp: 4200, needs: 'arc', name: 'skill.rebound', text: 'skill.rebound.text' },
+      { id: 'recoil', xp: 5200, name: 'skill.recoil', text: 'skill.recoil.text' },
     ],
   },
   saw: {
     name: 'weapon.saw', text: 'weapon.saw.text', frame: 'item/saw/0', needs: 'disc', pair: 'gauntlet',
     skills: [
-      { id: 'hover', xp: 20, name: 'skill.hover', text: 'skill.hover.text' },
-      { id: 'teeth', xp: 60, name: 'skill.teeth', text: 'skill.teeth.text' },
-      { id: 'twin', xp: 130, name: 'skill.twin', text: 'skill.twin.text' },
-      { id: 'seeker', xp: 230, name: 'skill.seeker', text: 'skill.seeker.text' },
-      { id: 'orbit', xp: 360, name: 'skill.orbit', text: 'skill.orbit.text' },
-      { id: 'splash', xp: 520, name: 'skill.splash', text: 'skill.splash.text' },
-      { id: 'dynamo', xp: 700, name: 'skill.dynamo', text: 'skill.dynamo.text' },
-      { id: 'propeller', xp: 900, name: 'skill.propeller', text: 'skill.propeller.text' },
+      { id: 'hover', xp: 60, name: 'skill.hover', text: 'skill.hover.text' },
+      { id: 'teeth', xp: 180, name: 'skill.teeth', text: 'skill.teeth.text' },
+      { id: 'twin', xp: 400, name: 'skill.twin', text: 'skill.twin.text' },
+      { id: 'seeker', xp: 750, name: 'skill.seeker', text: 'skill.seeker.text' },
+      { id: 'orbit', xp: 1200, name: 'skill.orbit', text: 'skill.orbit.text' },
+      { id: 'splash', xp: 1800, name: 'skill.splash', text: 'skill.splash.text' },
+      { id: 'dynamo', xp: 2500, name: 'skill.dynamo', text: 'skill.dynamo.text' },
+      { id: 'propeller', xp: 3300, name: 'skill.propeller', text: 'skill.propeller.text' },
       { id: 'quorum', xp: Infinity, gift: 'board.dead', name: 'skill.quorum', text: 'skill.quorum.text' },
     ],
   },
   rail: {
     name: 'weapon.rail', text: 'weapon.rail.text', frame: 'item/rail/0', needs: 'rail', pair: 'gauntlet',
     skills: [
-      { id: 'loader', xp: 25, name: 'skill.loader', text: 'skill.loader.text' },
-      { id: 'tremor', xp: 80, name: 'skill.tremor', text: 'skill.tremor.text' },
-      { id: 'backshot', xp: 170, name: 'skill.backshot', text: 'skill.backshot.text' },
-      { id: 'pair', xp: 290, name: 'skill.pair', text: 'skill.pair.text' },
-      { id: 'kick', xp: 440, name: 'skill.kick', text: 'skill.kick.text' },
+      { id: 'loader', xp: 80, name: 'skill.loader', text: 'skill.loader.text' },
+      { id: 'tremor', xp: 280, name: 'skill.tremor', text: 'skill.tremor.text' },
+      { id: 'backshot', xp: 600, name: 'skill.backshot', text: 'skill.backshot.text' },
+      { id: 'pair', xp: 1050, name: 'skill.pair', text: 'skill.pair.text' },
+      { id: 'kick', xp: 1650, name: 'skill.kick', text: 'skill.kick.text' },
     ],
   },
 };
@@ -145,6 +149,9 @@ export const ENEMY_XP: Record<EnemyKind, number> = {
 
 /** Lo que enseña un jefe. La reciben todas las armas que Rook tenga. */
 export const BOSS_XP = { minor: 10, major: 18 } as const;
+
+/** Lo que da un Núcleo Hacedor a cada arma: unos diez enemigos, para que valga la pena buscarlo. */
+export const CORE_XP = 40;
 
 /** Niveles que se ganan peleando; el último de cada arma lo deja un guardián y va aparte. */
 export const earned = (weapon: WeaponId): readonly SkillDef[] => WEAPONS[weapon].skills.filter(({ gift }) => !gift);

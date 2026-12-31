@@ -7,6 +7,7 @@ import { GEARS_PER_LIFE, state } from '../../core/state';
 import { BIOMES, secretsOf } from '../../data/biomes';
 import { QUESTS } from '../../data/quests';
 import { getRoom } from '../../data/rooms';
+import { ABILITY_TEXT } from '../../data/abilities';
 import { earned, levelOf, WEAPONS, type WeaponId } from '../../data/skills';
 import { t } from '../../i18n';
 import { questStatus } from '../../systems/progress';
@@ -74,7 +75,7 @@ function drawWeapon(scene: Phaser.Scene, g: Phaser.GameObjects.Graphics, id: Wea
     label(scene, LEFT + 32, y, t(weapon.name)),
     label(scene, LEFT + 32, y + 20, `${t('status.level')} ${level}/${earned(id).length + 1}`, COLOR.gold),
     label(scene, x + BAR_W + 12, y, next ? `${xp}/${next.xp}` : String(xp)),
-    label(scene, x, y + 20, next ? `${t('status.next')}: ${t(next.name)}` : t('status.max'), COLOR.grey),
+    label(scene, x, y + 20, next ? (next === state.gate(id) && next.needs ? `${t('skills.needs')}: ${t(ABILITY_TEXT[next.needs].name)}` : `${t('status.next')}: ${t(next.name)}`) : t('status.max'), COLOR.grey),
   ];
 }
 

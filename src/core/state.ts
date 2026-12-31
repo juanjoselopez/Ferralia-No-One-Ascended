@@ -5,8 +5,7 @@
 import { AILMENTS, type Ailment } from '../config/ailments';
 import { ROOK } from '../config/physics';
 import type { PlayLog } from './playlog';
-import { HEIRLOOM } from '../config/arms';
-import { MELEE, type MeleeId, RANGED, type RangedId, type SkillId, WEAPONS, type WeaponId } from '../data/skills';
+import { MELEE, type MeleeId, RANGED, type RangedId, type SkillDef, type SkillId, WEAPONS, type WeaponId } from '../data/skills';
 import type { Affliction } from '../systems/ailments';
 import type { Ability } from './types';
 
@@ -162,8 +161,8 @@ class GameState {
     this.ailments = healthy();
     const saved = read<SaveData>(SAVE_KEY);
     this.data = saved?.version === SAVE_VERSION ? { ...freshSave(), ...saved, xp: { ...freshSave().xp, ...saved.xp } } : freshSave();
-    // La Lanza, el Martillo y la Sierra no siempre fueron armas: quien ya las tenía recibe su parte.
-    for (const weapon of this.weapons) if (!(weapon in (saved?.xp ?? {}))) this.inherit(weapon);
+    // Una partida anterior puede traer más experiencia de la que sus poderes permiten.
+    for (const weapon of Object.keys(WEAPONS) as WeaponId[]) this.gain(weapon, 0);
     // Antes las reliquias se guardaban aparte.
     for (const id of (saved as { relics?: string[] } | null)?.relics ?? []) this.collect(id, 'relic');
     // Quien terminó el prólogo antes de que existiera el capítulo 1 continúa ahí.
@@ -259,13 +258,16 @@ class GameState {
     if (this.knows(ability)) return;
     this.data.abilities.push(ability);
     if (ability === 'cannon') this.data.dials[SHOTS] = 0;
-    for (const weapon of this.weapons) if (WEAPONS[weapon].needs === ability) this.inherit(weapon);
   }
 
-  /** Un arma nueva no empieza de cero: Rook ya sabe pelear. */
-  private inherit(weapon: WeaponId): void {
-    const { pair } = WEAPONS[weapon];
-    if (pair) this.data.xp[weapon] = Math.max(this.data.xp[weapon], Math.floor(this.data.xp[pair] * HEIRLOOM));
+  /** Técnica que un arma no puede alcanzar todavía, porque falta el poder que usa. */
+  gate(weapon: WeaponId): SkillDef | undefined {
+    return WEAPONS[weapon].skills.find(({ needs }) => needs && !this.knows(needs));
+  }
+
+  /** Suma experiencia a un arma, sin pasar del nivel que sus poderes permiten. */
+  gain(weapon: WeaponId, amount: number): void {
+    this.data.xp[weapon] = Math.min(this.data.xp[weapon] + amount, (this.gate(weapon)?.xp ?? Infinity) - 1);
   }
 
   owns(weapon: WeaponId): boolean {

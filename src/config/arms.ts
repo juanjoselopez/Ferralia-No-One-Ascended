@@ -98,5 +98,3 @@ export const MAUL = { bellMs: 1500, waveDamage: 2, stones: 4, stonePx: 46, stone
  * la Órbita da vueltas alrededor de Rook hasta que se cansa.
  */
 export const SAW = { holdMs: 1500, biteMs: 230, teethDamage: 1, seekPx: 240, orbitMs: 3200, orbitPx: 46, orbitTurnMs: 620, twinMs: 160 } as const;
-/** Parte de la experiencia de su par con que empieza un arma nueva. */
-export const HEIRLOOM = 0.35;

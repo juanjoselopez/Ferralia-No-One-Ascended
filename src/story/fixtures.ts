@@ -8,11 +8,11 @@ import { GEARS_PER_LIFE, state } from '../core/state';
 import type { LightDef, PickupDef, SparkDoorDef, TileStrip } from '../core/types';
 import { collectionEntry } from '../data/collection';
 import type { GameScene } from '../scenes/game';
+import { CORE_XP } from '../data/skills';
 import { gainXp } from '../systems/progress';
 import { addGate, addNode, addPane } from './devices';
 
 /** Experiencia de un núcleo Hacedor, para cada arma. */
-const CORE_XP = 12;
 
 export function buildFixtures(game: GameScene): void {
   const { pickups = [], sparkDoors = [], buoys = [], vents = [], drafts = [], rafts = [], panes = [], brittle = [], light } = game.room.def;
@@ -110,6 +110,7 @@ export function addPickup(game: GameScene, def: PickupDef): void {
     game.eco?.celebrate();
     if (def.kind === 'core') {
       game.ui.notice('ui.found', 'item.core');
+      game.ui.toast('skills.xp', ` +${CORE_XP}`);
       for (const weapon of state.weapons) gainXp(game, weapon, CORE_XP);
     } else if (def.kind === 'relic' && entry) {
       game.player.frozen = true;
