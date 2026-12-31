@@ -232,7 +232,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 ### 2026-12-31 · Eco, ficha 105
 
-El retrato de Eco combina las placas y las aletas articuladas de `src/assets/intro.mp4` con los tonos fríos, el borde inferior y la perspectiva más frontal del dibujo original. La lente turquesa sigue sin párpado. Se actualizan `tools/art/retratos/eco.png`, los atlas y la lámina del reparto. El sprite y el retrato clásico se conservan.
+El retrato de Eco combina las placas y las aletas articuladas de `src/assets/intro.mp4` con los tonos fríos, el borde inferior y la perspectiva más frontal del dibujo original. Las aletas recuperan el gris azulado del original. La lente turquesa sigue sin párpado. Se actualizan `tools/art/retratos/eco.png`, los atlas y la lámina del reparto. El sprite y el retrato clásico se conservan.
 
 ### 2026-12-31 · Boss rush: una partida aparte, de jefe en jefe
 
