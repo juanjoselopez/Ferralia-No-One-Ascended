@@ -218,6 +218,10 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2026-12-31 · Eco, ficha 105
+
+El retrato de Eco toma como referencia la carrera y la escena de los faroles en `src/assets/intro.mp4`. Conserva la carcasa marfil segmentada, las aletas articuladas y la lente turquesa sin párpado, con la pupila pequeña. Se actualizan `tools/art/retratos/eco.png`, los atlas y la lámina del reparto. El sprite y el retrato clásico se conservan.
+
 ### 2026-12-31 · Boss rush: una partida aparte, de jefe en jefe
 
 - **Qué es** (pedido del autor): un modo roguelike en la portada, «Boss rush». Rook empieza sin habilidades, elige entre tres rivales al azar y se lleva el premio de la tarjeta: un nivel para un arma, un arma o una habilidad. Cada tarjeta muestra la cara, el nivel y el premio; el detalle se lee al moverse.
