@@ -54,6 +54,8 @@ export class Miri extends Actor {
   mode: MiriMode = 'follow';
   /** Alguien más chico va entre Rook y ella. */
   rear = false;
+  /** Pose fija para cinemáticas, sin la ropa: «sit». Vacía, se mueve sola. */
+  posed = '';
   /** Golpes recibidos durante la escolta. */
   hits = 0;
   private flying = false;
@@ -89,6 +91,10 @@ export class Miri extends Actor {
 
   tick(dt: number): void {
     if (this.leaping) return;
+    if (this.posed) {
+      this.body.setVelocityX(0);
+      return this.loop(this.look(this.posed));
+    }
     this.recover -= dt;
     if (this.recover > 0) return this.loop(this.look('scared'));
     if (this.mode === 'follow') return this.follow(dt);
@@ -290,6 +296,29 @@ export class Miri extends Actor {
     });
   }
 
+  /** Sale despedida de espaldas, sin mochila, y queda sentada donde cae. */
+  async thrown(x: number, ms: number): Promise<void> {
+    this.leaping = true;
+    this.body.setEnable(false);
+    this.loop(this.look('fall'));
+    const { x: from, y: floor } = this;
+    await new Promise<void>((resolve) => {
+      this.scene.tweens.addCounter({
+        from: 0, to: 1, duration: ms,
+        onUpdate: (tween) => {
+          const k = tween.getValue() ?? 1;
+          this.setPosition(from + (x - from) * k, floor - Math.sin(k * Math.PI) * 22);
+        },
+        onComplete: () => resolve(),
+      });
+    });
+    this.body.setEnable(true);
+    this.body.reset(x, floor);
+    this.leaping = false;
+    this.posed = 'sit';
+    this.loop(this.look('sit'));
+  }
+
   /** Entra a la sala detrás de Rook. */
   walkIn(x: number): void {
     this.leaping = true;
@@ -310,11 +339,11 @@ export class Miri extends Actor {
   }
 
   /** Camina hasta un punto durante una cinemática. */
-  async runTo(x: number): Promise<void> {
+  async runTo(x: number, speed = RUN_SPEED): Promise<void> {
     this.mode = 'stay';
     if (!this.grounded || this.flying) return this.leapTo(x, this.game.room.supportBelow(x, this.y - 4));
     this.face(x - this.x);
-    const ms = (Math.abs(x - this.x) / RUN_SPEED) * 1000;
+    const ms = (Math.abs(x - this.x) / speed) * 1000;
     this.recover = 0;
     await new Promise<void>((resolve) => {
       this.scene.tweens.add({ targets: this, x, duration: ms, onUpdate: () => this.loop(this.look('run')), onComplete: () => resolve() });

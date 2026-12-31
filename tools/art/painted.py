@@ -6,7 +6,7 @@ from PIL import Image, ImageFilter
 from brush import SIZE
 
 FOLDER = Path(__file__).parent / "retratos"
-NEW: set[str] = set()  # Retratos sin dibujo clásico que se comparten entre los dos acabados.
+NEW: set[str] = {"miri_crash", "miri_fluster", "rook_crash"}  # Retratos sin dibujo clásico que se comparten entre los dos acabados: las caras del choque con Miri.
 OPAQUE = {"meridian", "sentinel"}
 
 

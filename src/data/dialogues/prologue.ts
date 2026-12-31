@@ -1,5 +1,5 @@
 /** Conversaciones del prólogo. */
-import { say, type Step } from './types';
+import { feel, say, type Step } from './types';
 
 export const PROLOGUE: Record<string, Step[]> = {
   'P-01': say('rook', 'P-01.1'),
@@ -30,8 +30,9 @@ export const PROLOGUE: Record<string, Step[]> = {
   'P-05-gun': say('rook', 'P-05.3', 'P-05.4'),
   'P-05-view': say('rook', 'P-05.2'),
 
+  'P-06-crash': [feel('unknown', 'crash', 'P-06.0'), feel('rook', 'crash', 'P-06.0b')],
   'P-06': [
-    ...say('unknown', 'P-06.1'),
+    feel('unknown', 'fluster', 'P-06.1'),
     {
       choices: [
         { text: 'P-06.1a', bond: 5, flag: 'miri.behind', reply: say('unknown', 'P-06.2a') },

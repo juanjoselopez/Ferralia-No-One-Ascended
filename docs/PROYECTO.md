@@ -23,7 +23,7 @@ Este archivo es la memoria del proyecto: la idea, las decisiones, el estado y lo
 
 ## Retratos de diálogo
 
-El acabado nuevo incluye 116 retratos de diálogo. Son 106 personajes, nueve expresiones de Miri y Rook y una variante de Miri con la bata de voluntaria. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
+El acabado nuevo incluye 119 retratos de diálogo. Son 106 personajes, doce expresiones de Miri y Rook y una variante de Miri con la bata de voluntaria. Tres expresiones son del choque del prólogo (`miri_crash`, `miri_fluster` y `rook_crash`) y se ven en ambos acabados. Los originales de 1024 × 1024 están en `tools/art/retratos/`. Para incorporarlos al atlas se ejecuta `npm run art -- dibujos`. La [lámina del reparto](img/reparto.png) se actualiza con `python3 tools/art/faces.py`.
 
 El acabado clásico conserva los retratos anteriores. El Marino del capítulo 9 habla sin retrato en ambos acabados. Bronya sigue en su atlas independiente.
 
@@ -640,6 +640,10 @@ La nueva lámina procede de los estudios visuales entregados al autor. Los
 207 cuadros del atlas original relacionados con Rook (83 propios, 18 lanza,
 18 martillo, 37 cadenas, 43 Muestra Nueve, 5 retratos y 3 escenas finales)
 tienen una entrada exacta; además se conserva la pose de puntería.
+En reposo respira y parpadea al ritmo de Rook, y tras un rato quieta se
+sienta, saca una consola del abrigo y juega una partida entera. Sus coletas van en cuadros aparte (`coleta/…`) y
+`src/entities/pigtails.ts` las atrasa hasta 3 píxeles al moverse. Todo eso lo pone
+`tools/art/bronya_vida.py`, que se corre después de `bronya_studies.py`.
 Los archivos de ejecución son `src/assets/bronya.webp`, `src/assets/bronya.json`
 y `src/assets/bronya-muzzles.json`. El mapa de fuentes está en
 `tools/art/bronya-studies-map.json`.
