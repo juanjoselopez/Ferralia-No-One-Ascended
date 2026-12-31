@@ -136,7 +136,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-26 | Inés advierte de la trampa y se la llevan. Contesta el interrogatorio con nombres. Escapa en el 11 y ayuda en el 12 | Idea del autor. Encaja con lo que ya se contó de ella desde el capítulo 3 |
 | 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
-| 2026-12-31 | Las armas suben más lento, las nuevas empiezan en el nivel 1, cada Núcleo da 40 de experiencia y el Guantelete no llega a la Carga rápida sin el Disparo cargado | Pedido del autor: tenía las armas casi al máximo en el capítulo 2 |
+| 2026-12-31 | Las armas suben más lento, salvo los tres primeros niveles, que llegan rápido y de forma gradual; las nuevas empiezan en el nivel 1, cada Núcleo da 40 de experiencia y el Guantelete no llega a la Carga rápida sin el Disparo cargado | Pedido del autor: tenía las armas casi al máximo en el capítulo 2 |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia

@@ -2,7 +2,7 @@
  * Niveles de las armas. Cada arma sube con lo que vence y cada nivel desbloquea una técnica.
  * El Disparo cargado y los poderes de Eco no están aquí: se consiguen en la historia.
  * La experiencia que pide cada nivel sigue el ritmo de una partida real: más o menos una técnica por capítulo,
- * y las últimas recién en el 11 o el 12.
+ * y las últimas recién en el 11 o el 12. Los tres primeros niveles llegan rápido, cada uno un poco más lento que el anterior.
  */
 import type { Ability, EnemyKind } from '../core/types';
 import type { TextKey } from '../i18n';
@@ -47,9 +47,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   wrench: {
     name: 'weapon.wrench', text: 'weapon.wrench.text', frame: 'item/wrench/0',
     skills: [
-      { id: 'combo2', xp: 8, name: 'skill.combo2', text: 'skill.combo2.text' },
-      { id: 'spin', xp: 40, name: 'skill.spin', text: 'skill.spin.text' },
-      { id: 'finisher', xp: 110, name: 'skill.finisher', text: 'skill.finisher.text' },
+      { id: 'combo2', xp: 5, name: 'skill.combo2', text: 'skill.combo2.text' },
+      { id: 'spin', xp: 20, name: 'skill.spin', text: 'skill.spin.text' },
+      { id: 'finisher', xp: 60, name: 'skill.finisher', text: 'skill.finisher.text' },
       { id: 'thrust', xp: 230, name: 'skill.thrust', text: 'skill.thrust.text' },
       { id: 'quake', xp: 430, name: 'skill.quake', text: 'skill.quake.text' },
       { id: 'temper', xp: 750, name: 'skill.temper', text: 'skill.temper.text' },
@@ -65,9 +65,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   lance: {
     name: 'weapon.lance', text: 'weapon.lance.text', frame: 'item/lance/0', needs: 'lance', pair: 'wrench',
     skills: [
-      { id: 'sweep', xp: 60, name: 'skill.sweep', text: 'skill.sweep.text' },
-      { id: 'stoke', xp: 180, name: 'skill.stoke', text: 'skill.stoke.text' },
-      { id: 'skewer', xp: 400, name: 'skill.skewer', text: 'skill.skewer.text' },
+      { id: 'sweep', xp: 25, name: 'skill.sweep', text: 'skill.sweep.text' },
+      { id: 'stoke', xp: 100, name: 'skill.stoke', text: 'skill.stoke.text' },
+      { id: 'skewer', xp: 280, name: 'skill.skewer', text: 'skill.skewer.text' },
       { id: 'trail', xp: 750, name: 'skill.trail', text: 'skill.trail.text' },
       { id: 'contagion', xp: 1200, name: 'skill.contagion', text: 'skill.contagion.text' },
       { id: 'oven', xp: 1800, name: 'skill.oven', text: 'skill.oven.text' },
@@ -79,9 +79,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   maul: {
     name: 'weapon.maul', text: 'weapon.maul.text', frame: 'item/maul/0', needs: 'hammer', pair: 'wrench',
     skills: [
-      { id: 'waves', xp: 60, name: 'skill.waves', text: 'skill.waves.text' },
-      { id: 'firm', xp: 180, name: 'skill.firm', text: 'skill.firm.text' },
-      { id: 'bell', xp: 400, name: 'skill.bell', text: 'skill.bell.text' },
+      { id: 'waves', xp: 25, name: 'skill.waves', text: 'skill.waves.text' },
+      { id: 'firm', xp: 100, name: 'skill.firm', text: 'skill.firm.text' },
+      { id: 'bell', xp: 280, name: 'skill.bell', text: 'skill.bell.text' },
       { id: 'meteor', xp: 750, name: 'skill.meteor', text: 'skill.meteor.text' },
       { id: 'epicenter', xp: 1200, name: 'skill.epicenter', text: 'skill.epicenter.text' },
       { id: 'aftershock', xp: 1700, name: 'skill.aftershock', text: 'skill.aftershock.text' },
@@ -93,9 +93,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   gauntlet: {
     name: 'weapon.gauntlet', text: 'weapon.gauntlet.text', frame: 'item/gauntlet/0',
     skills: [
-      { id: 'rapid', xp: 25, name: 'skill.rapid', text: 'skill.rapid.text' },
-      { id: 'pierce', xp: 130, name: 'skill.pierce', text: 'skill.pierce.text' },
-      { id: 'heavyshot', xp: 330, name: 'skill.heavyshot', text: 'skill.heavyshot.text' },
+      { id: 'rapid', xp: 15, name: 'skill.rapid', text: 'skill.rapid.text' },
+      { id: 'pierce', xp: 75, name: 'skill.pierce', text: 'skill.pierce.text' },
+      { id: 'heavyshot', xp: 230, name: 'skill.heavyshot', text: 'skill.heavyshot.text' },
       { id: 'quickcharge', xp: 620, needs: 'charge', name: 'skill.quickcharge', text: 'skill.quickcharge.text' },
       { id: 'burst', xp: 1000, name: 'skill.burst', text: 'skill.burst.text' },
       { id: 'scatter', xp: 1450, name: 'skill.scatter', text: 'skill.scatter.text' },
@@ -109,9 +109,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   saw: {
     name: 'weapon.saw', text: 'weapon.saw.text', frame: 'item/saw/0', needs: 'disc', pair: 'gauntlet',
     skills: [
-      { id: 'hover', xp: 60, name: 'skill.hover', text: 'skill.hover.text' },
-      { id: 'teeth', xp: 180, name: 'skill.teeth', text: 'skill.teeth.text' },
-      { id: 'twin', xp: 400, name: 'skill.twin', text: 'skill.twin.text' },
+      { id: 'hover', xp: 25, name: 'skill.hover', text: 'skill.hover.text' },
+      { id: 'teeth', xp: 100, name: 'skill.teeth', text: 'skill.teeth.text' },
+      { id: 'twin', xp: 280, name: 'skill.twin', text: 'skill.twin.text' },
       { id: 'seeker', xp: 750, name: 'skill.seeker', text: 'skill.seeker.text' },
       { id: 'orbit', xp: 1200, name: 'skill.orbit', text: 'skill.orbit.text' },
       { id: 'splash', xp: 1800, name: 'skill.splash', text: 'skill.splash.text' },
@@ -123,9 +123,9 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
   rail: {
     name: 'weapon.rail', text: 'weapon.rail.text', frame: 'item/rail/0', needs: 'rail', pair: 'gauntlet',
     skills: [
-      { id: 'loader', xp: 80, name: 'skill.loader', text: 'skill.loader.text' },
-      { id: 'tremor', xp: 280, name: 'skill.tremor', text: 'skill.tremor.text' },
-      { id: 'backshot', xp: 600, name: 'skill.backshot', text: 'skill.backshot.text' },
+      { id: 'loader', xp: 35, name: 'skill.loader', text: 'skill.loader.text' },
+      { id: 'tremor', xp: 150, name: 'skill.tremor', text: 'skill.tremor.text' },
+      { id: 'backshot', xp: 400, name: 'skill.backshot', text: 'skill.backshot.text' },
       { id: 'pair', xp: 1050, name: 'skill.pair', text: 'skill.pair.text' },
       { id: 'kick', xp: 1650, name: 'skill.kick', text: 'skill.kick.text' },
     ],

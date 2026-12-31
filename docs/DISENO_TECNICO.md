@@ -77,14 +77,14 @@ Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Núc
 
 Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia, y cada nivel desbloquea una técnica. Jefes, misiones y Núcleos Hacedores suman a todas las que Rook tenga. Cada Núcleo da 40 (`CORE_XP`), unos diez enemigos.
 
-La curva se midió con las partidas guardadas del autor: quien explora casi todo gana más o menos una técnica por capítulo y completa la Llave y el Guantelete entre el 11 y el 12. Una técnica que mejora un poder no se alcanza sin él (`needs`): la Carga rápida espera al Disparo cargado, y el Rebote, a la Cadena de arco. Mientras tanto el arma se queda un punto antes de ese nivel. Las partidas anteriores conservan su experiencia, pero su nivel se calcula con la curva nueva.
+Los tres primeros niveles se ganan rápido, cada uno algo más lento que el anterior; del cuarto en adelante el ritmo es más pausado. La curva se midió con las partidas guardadas del autor: quien explora casi todo gana más o menos una técnica por capítulo y completa la Llave y el Guantelete entre el 11 y el 12. Una técnica que mejora un poder no se alcanza sin él (`needs`): la Carga rápida espera al Disparo cargado, y el Rebote, a la Cadena de arco. Mientras tanto el arma se queda un punto antes de ese nivel. Las partidas anteriores conservan su experiencia, pero su nivel se calcula con la curva nueva.
 
 | Nivel | Llave de chatarra | Exp. | Guantelete | Exp. |
 | --- | --- | --- | --- | --- |
 | 1 | Golpe | 0 | Tres disparos | 0 |
-| 2 | Segundo golpe: X, X | 8 | Recarga rápida: cinco disparos | 25 |
-| 3 | Giro aéreo: X en el aire | 40 | Disparo perforante | 130 |
-| 4 | Remate: X, X, X. Doble daño, rompe guardias | 110 | Carga doble: uno de cada cuatro | 330 |
+| 2 | Segundo golpe: X, X | 5 | Recarga rápida: cinco disparos | 15 |
+| 3 | Giro aéreo: X en el aire | 20 | Disparo perforante | 75 |
+| 4 | Remate: X, X, X. Doble daño, rompe guardias | 60 | Carga doble: uno de cada cuatro | 230 |
 | 5 | Estocada de Impulso: X durante el Impulso | 230 | Carga rápida: la mitad del tiempo | 620 |
 | 6 | Onda de choque del Remate | 430 | Estallido: el Disparo cargado hiere alrededor | 1000 |
 | 7 | Brazo firme: un punto más de daño por golpe | 750 | Disparo astilla: tres astillas al chocar | 1450 |
@@ -97,9 +97,9 @@ La curva se midió con las partidas guardadas del autor: quien explora casi todo
 | Nivel | Lanza de fuego | Exp. | Martillo sísmico | Exp. | Disco sierra | Exp. |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Estocada larga que prende fuego | 0 | Golpe lento que rompe guardias | 0 | Va, rebota y vuelve; C otra vez lo llama | 0 |
-| 2 | Barrido: segundo golpe y giro en el aire | 60 | Doble onda: cada golpe manda una onda a cada lado | 60 | Sostenido: mantener C lo deja girando ahí | 60 |
-| 3 | Avivar: el tercer golpe de fuego seguido estalla | 180 | Plantado: un golpe duele, pero no lo interrumpe | 180 | Dientes: corta más hondo y más de una vez | 180 |
-| 4 | Ensartar: X en el Impulso deja un camino de llamas | 400 | Campanazo: aturde | 400 | Gemelo: dos discos | 400 |
+| 2 | Barrido: segundo golpe y giro en el aire | 25 | Doble onda: cada golpe manda una onda a cada lado | 25 | Sostenido: mantener C lo deja girando ahí | 25 |
+| 3 | Avivar: el tercer golpe de fuego seguido estalla | 100 | Plantado: un golpe duele, pero no lo interrumpe | 100 | Dientes: corta más hondo y más de una vez | 100 |
+| 4 | Ensartar: X en el Impulso deja un camino de llamas | 280 | Campanazo: aturde | 280 | Gemelo: dos discos | 280 |
 | 5 | Reguero: la lanza arrojada deja fuego | 750 | Meteoro: la picada hunde el suelo | 750 | Rebote buscador | 750 |
 | 6 | Contagio: quien cae ardiendo prende a los de cerca | 1200 | Epicentro: abajo + X hace saltar piedras | 1200 | Órbita: al volver gira alrededor de Rook | 1200 |
 
