@@ -33,7 +33,9 @@ El acabado nuevo incluye 532 decorados fijos de los 18 lotes. Las imágenes est�
 
 La segunda revisión de decorados abarca 129 PNG seleccionados por el autor. La numeración sigue el orden de la guía original, con un índice por archivo. La copa de primer plano (#151), las plantas de los invernaderos (#268 y #269) y el dispensador de la oficina inundada (#421) se comprobaron en las salas `b_canopy`, `in_door` y `av_tower`. Tras la revisión, el espejo solar (#070, `panel.png`) conserva la primera propuesta, la columna central del catálogo de revisión. Los otros 128 cambios de esa selección se mantienen.
 
-Para revisar tamaños, transparencia, base y silueta, ejecuta `python3 tools/art/decorados.py`. Después ejecuta `npm run art -- dibujos` para incorporar los PNG al atlas junto con los retratos y las hojas de personajes. Si falta un PNG se usa el dibujo generado. Al actualizar la rama, regenera el atlas con las fuentes de ambas versiones.
+Para revisar tamaños, transparencia, base y silueta, ejecuta `python3 tools/art/decorados.py`. Después ejecuta `npm run art -- dibujos` para incorporar los PNG al atlas junto con los retratos y las hojas de personajes.
+
+Los enemigos y jefes también son hojas PNG, en `tools/art/hojas/` (una fila por acción, en orden alfabético). Se vuelven a dibujar con `python3 tools/art/hojas/codigo/enemigos/enemigos.py tools/art/hojas` y se revisan con `python3 tools/art/hojas.py`. Los Ausentes (`absent`) y El Goteo (`leak`) no tienen hoja a propósito: conservan su dibujo original. En este mundo los humanos están extintos, así que ningún personaje debe parecer humano. Si falta un PNG se usa el dibujo generado. Al actualizar la rama, regenera el atlas con las fuentes de ambas versiones.
 
 ## Estado actual
 
