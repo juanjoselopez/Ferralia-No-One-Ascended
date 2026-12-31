@@ -39,9 +39,10 @@ export function skillEntries(): Entry[] {
       { frame: weapon.frame, title: t(weapon.name), heading: `${t('status.level')} ${level}/${earned(id).length + 1}`, body: `${t(weapon.text)}\n\n${t('skills.xp')}: ${xp}`, tint: COLOR.gold, ...(inHand(id) && { marked: 'item/spark/0' }), ...(!inHand(id) && { pick: { text: 'tools.use' as const, run: () => hold(id) } }) },
       ...weapon.skills.map((skill, i): Entry => {
         const known = skill.gift ? state.has(skill.gift) : xp >= skill.xp;
+        const power = !known && skill.needs && !state.knows(skill.needs) ? `\n${t('skills.needs')}: ${t(ABILITY_TEXT[skill.needs].name)}` : '';
         return {
           frame: known ? weapon.frame : 'item/lock/0', title: `  ${t(skill.name)}`, dim: !known,
-          heading: `${t('skills.level')} ${i + 2}`, body: known ? t(skill.text) : `${t(skill.text)}\n\n${skill.gift ? t('skills.gift') : `${t('skills.xp')}: ${xp}/${skill.xp}`}`,
+          heading: `${t('skills.level')} ${i + 2}`, body: known ? t(skill.text) : `${t(skill.text)}\n\n${skill.gift ? t('skills.gift') : `${t('skills.xp')}: ${xp}/${skill.xp}${power}`}`,
         };
       }),
     ];

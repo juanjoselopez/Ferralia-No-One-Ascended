@@ -5,7 +5,7 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { TextKey } from '../i18n';
-import { BOSS_XP } from '../data/skills';
+import { BOSS_XP, CORE_XP } from '../data/skills';
 import type { Boss } from '../entities/boss';
 import { Board, China, Hedge, Indexer } from '../entities/bosses/guardians';
 import type { GameScene } from '../scenes/game';
@@ -116,8 +116,8 @@ function farLight(game: GameScene, kind: 'gear' | 'core', id: string, x: number,
     game.fx.spark(orb.x, orb.y);
     if (kind === 'gear') game.ui.toast(extraLife ? 'ui.gears' : 'ui.gear', extraLife ? '' : ` ${state.gears % 4}/4`);
     else {
-      game.ui.toast('skills.xp', ' +15');
-      for (const weapon of state.weapons) gainXp(game, weapon, 15);
+      game.ui.toast('skills.xp', ` +${CORE_XP}`);
+      for (const weapon of state.weapons) gainXp(game, weapon, CORE_XP);
     }
     state.keep();
   } });
