@@ -11,6 +11,7 @@ import { state } from '../core/state';
 import type { RoomDef } from '../core/types';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
+import { rush } from '../rush/run';
 import { input } from '../systems/input';
 import { lastBeacon, safeSpot } from '../systems/rescue';
 import { Barks } from '../ui/barks';
@@ -115,7 +116,13 @@ export class UiScene extends Phaser.Scene {
     const g = this.add.graphics().fillStyle(0x0d0a18, 0.78).fillRect(0, 0, VIEW_W, VIEW_H);
     panel(g, 100, 40, VIEW_W - 200, VIEW_H - 80);
     const layer = this.add.container(0, 0, [g, centered(this, VIEW_W / 2, 52, t('menu.paused'), COLOR.gold)]).setDepth(80);
-    const menu: Menu = new Menu(this, VIEW_W / 2, 92, () => [
+    const menu: Menu = new Menu(this, VIEW_W / 2, 92, () => rush.on ? [
+      { text: () => t('menu.resume'), select: () => this.closeMenu() },
+      { text: () => t('menu.notebook'), select: () => (this.closeMenu(), this.openNotebook('tools')) },
+      { text: () => t('menu.controls'), select: () => menu.openControls() },
+      { text: () => t('menu.options'), select: () => menu.openOptions() },
+      { text: () => t('rush.retreat'), select: () => this.quit() },
+    ] : [
       { text: () => t('menu.resume'), select: () => this.closeMenu() },
       {
         text: () => t('menu.notebook'), select: () => {
@@ -198,6 +205,7 @@ export class UiScene extends Phaser.Scene {
 
   private quit(): void {
     if (this.menu) this.closeMenu();
+    if (rush.on) rush.leave();
     this.scene.stop('game');
     this.scene.start('title');
   }
@@ -229,7 +237,7 @@ export class UiScene extends Phaser.Scene {
     const fresh = this.room?.id !== def.id && by !== 'wave';
     this.room = def;
     this.hud.trackBoss(null);
-    if (fresh && !def.cutscene) this.hud.roomName(def);
+    if (fresh && !def.cutscene && !rush.on) this.hud.roomName(def);
   }
 
   /** Barre la pantalla en el sentido de la marcha. */
@@ -248,12 +256,13 @@ export class UiScene extends Phaser.Scene {
   talk(id: string, onLine?: (line: number) => void): Promise<void> {
     // Nadie conversa con quien acaba de caer: la escena de esta sala ya no sigue.
     if (this.game_.fallen) return new Promise(() => undefined);
+    if (rush.on) return Promise.resolve();
     return this.dialogue.play(id, onLine);
   }
 
   /** Una conversación dicha al pasar: la partida sigue. */
   bark(id: string): Promise<void> {
-    return this.barks.play(id);
+    return rush.on ? Promise.resolve() : this.barks.play(id);
   }
 
   /** `extra` agrega un dato que no necesita traducción, como «2/4». */
@@ -289,6 +298,7 @@ export class UiScene extends Phaser.Scene {
   }
 
   letterbox(on: boolean): void {
+    if (rush.on) return;
     this.cinematic = on;
     this.bars.forEach((bar, i) => {
       const y = i === 0 ? (on ? 0 : -BAR_H) : on ? VIEW_H - BAR_H : VIEW_H;

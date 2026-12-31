@@ -8,6 +8,7 @@ import { BALLAST, CARRY } from '../config/hull';
 import { BOOTS, HOOK, NOISE, RECALL, ROOK } from '../config/physics';
 import { playlog } from '../core/playlog';
 import { settings, state } from '../core/state';
+import { rush } from '../rush/run';
 import { MELEE, RANGED, type WeaponId, WEAPONS } from '../data/skills';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
@@ -659,7 +660,7 @@ export class Player extends Actor {
 
   /** Devuelve true si el golpe entró. `fromX` indica de dónde vino; `element`, qué estado puede dejar. */
   hurt(damage: number, fromX: number, parry = true, element?: Element): boolean {
-    if (!this.vulnerable || state.data.hp <= 0) return false;
+    if (!this.vulnerable || state.data.hp <= 0 || (rush.on && rush.over)) return false;
     // A Miri nadie la lastima en su propia casa: solo se asusta.
     if (state.guest) damage = 0;
     if (parry && state.can('counter') && this.wrench.fresh) {
@@ -675,7 +676,8 @@ export class Player extends Actor {
     if (settings.assist) this.assistShield = !this.assistShield;
     const { extra, fling } = this.game.ailments.impact(element);
     if (!settings.assist || this.assistShield) state.data.hp = this.fused(Math.max(this.game.spare ? 1 : 0, state.data.hp - damage - (damage ? extra : 0)));
-    playlog.hit(this.game.room.def.id);
+    if (rush.on) rush.hurt();
+    else playlog.hit(this.game.room.def.id);
     this.hook.cut();
     this.cable.drop();
     this.sprint.reset();

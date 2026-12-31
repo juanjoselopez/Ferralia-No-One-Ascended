@@ -8,6 +8,7 @@ import { GALE, GRAVITY, NOISE } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import { type Liquid, overlaps, type Rect } from '../core/types';
+import { lacking } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 
 /** `tick` devuelve false cuando el peligro termina. */
@@ -34,6 +35,8 @@ const NOBODY: Source = { might: 1 };
 
 const WAVE_SPEED = 185;
 const JET_MS = 520;
+/** El muro de fuego de GARM-7, y el que se alcanza a saltar. */
+const FIRE = { px: 136, lowPx: 34 } as const;
 
 export const around = (x: number, y: number, r: number): Rect => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 });
 
@@ -252,11 +255,12 @@ export class Hazards {
     this.list.push({ ...this.arc('fx/missile/0', x, y, tx, floor, 0.95, () => { mark.destroy(); }), extra: mark, heavy: true });
   }
 
-  /** Muro de fuego que cruza la arena. Solo se evita con el Impulso. */
+  /** Muro de fuego que cruza la arena. Solo se evita con el Impulso; en el boss rush, a quien no lo tiene le llega más bajo y se salta. */
   fireWall(x: number, direction: number, endX: number): void {
     const { might } = this.source;
-    const sprite = this.game.add.sprite(x, this.game.room.floorBelow(x, 200) + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).play('fx/fire');
-    const glow = this.game.fx.glow(x, sprite.y - 60, 1.6);
+    const high = lacking('dash') ? FIRE.lowPx : FIRE.px;
+    const sprite = this.game.add.sprite(x, this.game.room.floorBelow(x, 200) + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setScale(1, high / FIRE.px).play('fx/fire');
+    const glow = this.game.fx.glow(x, sprite.y - high * 0.44, 1.6);
     audio.sfx('boom');
     this.list.push({
       sprite,
@@ -264,7 +268,7 @@ export class Hazards {
       tick: (dt) => {
         sprite.x += (direction * 205 * dt) / 1000;
         glow.x = sprite.x;
-        const box = { x: sprite.x - 9, y: sprite.y - 136, w: 18, h: 136 };
+        const box = { x: sprite.x - 9, y: sprite.y - high, w: 18, h: high };
         if (overlaps(box, this.game.player.hitbox())) this.game.player.hurt(might, sprite.x - direction * 20, true, 'fire');
         return direction > 0 ? sprite.x < endX : sprite.x > endX;
       },

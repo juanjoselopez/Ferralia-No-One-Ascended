@@ -10,6 +10,7 @@ import { BOSS_XP } from '../data/skills';
 import { Mabel } from '../entities/bosses/mabel';
 import { type Floor, Varga } from '../entities/bosses/varga';
 import { t } from '../i18n';
+import { lacking } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 import { Gloom } from '../systems/gloom';
 import { addBoss, bossFight } from './bosses';
@@ -163,10 +164,19 @@ const board: Story = (game) => {
   }
   const boss = addBoss(game, new Varga(game, 29 * TILE, FLOORS[stage] * TILE, stage));
 
+  /** Boss rush sin el Taladro: el piso cede solo, después de crujir. */
+  const giveWay = (level: 1 | 2): void => {
+    game.ui.hint('rush.floor', 6000);
+    audio.sfx('creak');
+    game.fx.shake(4, 1300);
+    game.time.delayedCall(1400, () => game.combat.hittables.filter(({ rect }) => rect.y === FLOORS[level] * TILE - 2).forEach((floor) => floor.onHit(false, 'drill')));
+  };
+
   const goDark = (): void => {
     if (!game.gloom) game.gloom = new Gloom(game, 'deep');
     game.gloom.level = 0;
-    game.tweens.add({ targets: game.gloom, level: 1, duration: 900 });
+    // Sin el Foco no habría con qué alumbrar: en el boss rush queda algo de luz.
+    game.tweens.add({ targets: game.gloom, level: lacking('lamp') ? 0.6 : 1, duration: 900 });
     audio.sfx('lampOff');
     audio.music('ward');
   };
@@ -175,7 +185,8 @@ const board: Story = (game) => {
   const descend = async (next: Floor): Promise<void> => {
     const level = (next - 1) as 1 | 2;
     sinking = level;
-    game.ui.hint('hint.varga2', 9000);
+    if (lacking('drill')) giveWay(level);
+    else game.ui.hint('hint.varga2', 9000);
     boss.setVisible(false);
     boss.touchDamage = 0;
     boss.body.reset(20 * TILE, FLOORS[next] * TILE);

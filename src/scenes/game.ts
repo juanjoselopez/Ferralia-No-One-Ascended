@@ -51,6 +51,9 @@ import type { Catch } from '../systems/parcels';
 import { Compass } from '../systems/compass';
 import { SawDisc } from '../systems/disc';
 import { Effects } from '../systems/effects';
+import type { Ally } from '../rush/ally';
+import { loseDuel } from '../rush/duel';
+import { rush } from '../rush/run';
 import { Embers } from '../systems/embers';
 import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
@@ -116,6 +119,8 @@ export class GameScene extends Phaser.Scene {
   player!: Player;
   miri?: Miri;
   eco?: Eco;
+  /** Miri, cuando pelea en el boss rush. */
+  ally?: Ally;
   fx!: Effects;
   combat!: Combat;
   things!: Interactions;
@@ -228,6 +233,7 @@ export class GameScene extends Phaser.Scene {
     this.look = 0;
     delete this.miri;
     delete this.eco;
+    delete this.ally;
     delete this.sun;
     delete this.optics;
     delete this.molten;
@@ -322,12 +328,16 @@ export class GameScene extends Phaser.Scene {
     buildShipyard(this);
     buildLedger(this);
     buildSunken(this);
-    if (def.sockets || state.can('share')) this.shares = new Shares(this, def.sockets ?? [], def.locks ?? [], def.handed, arrival.spawn === 'right');
+    if (def.sockets || state.can('share') || rush.on) this.shares = new Shares(this, def.sockets ?? [], def.locks ?? [], def.handed, arrival.spawn === 'right');
     buildAurelia(this);
-    buildGifts(this);
-    buildReturns(this);
+    if (!rush.on) {
+      buildGifts(this);
+      buildReturns(this);
+    }
     this.compass = new Compass(this);
     this.afk = new Afk(this);
+    // En el boss rush no se sale de la arena.
+    this.locked = rush.on;
     STORIES[def.id]?.(this);
   }
 
@@ -340,6 +350,7 @@ export class GameScene extends Phaser.Scene {
     this.phase.tick();
     this.miri?.tick(dt);
     this.eco?.tick(dt);
+    this.ally?.tick(dt);
     this.lamp.tick(dt);
     this.ailments.tick(dt);
     this.embargo.tick(dt);
@@ -516,15 +527,15 @@ export class GameScene extends Phaser.Scene {
   }
 
   onDeath(): void {
-    if (this.fallen) return;
+    if (this.fallen || (rush.on && rush.over)) return;
     this.fallen = true;
-    playlog.death(this.room.def.id);
+    if (!rush.on) playlog.death(this.room.def.id);
     state.keep();
     this.player.frozen = true;
     this.locked = true;
     this.fx.boom(this.player.x, this.player.y - 20, 1.4);
     this.player.setVisible(false);
-    this.time.delayedCall(900, () => this.ui.showDeath());
+    this.time.delayedCall(900, () => (rush.on ? void loseDuel(this) : this.ui.showDeath()));
   }
 
   /** Vuelve a entrar a esta misma sala, por donde se entró. Es la salida si algo dejó a alguien sin camino. */

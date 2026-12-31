@@ -7,6 +7,7 @@ import { audio } from '../../audio/engine';
 import { TILE, VIEW_W } from '../../config/display';
 import { BOSS_TELEGRAPH_MS } from '../../config/physics';
 import type { GameScene } from '../../scenes/game';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
@@ -14,6 +15,8 @@ const HP = 60;
 const LEFT = 60;
 const RIGHT = VIEW_W - 60;
 const OPEN_MS = 3600;
+/** Boss rush sin la Chispa: lo que pasa a través de la armadura cerrada. */
+const SHUT = 0.45;
 
 export class Rattigan extends Boss {
   readonly title = 'boss.rattigan';
@@ -126,8 +129,9 @@ export class Rattigan extends Boss {
   }
 
   override takeHit(hit: Hit): HitResult {
-    if (this.armored) return 'blocked';
-    const result = super.takeHit(hit);
+    // Sin la Chispa no hay cómo abrirla: en el boss rush, algo de cada golpe pasa.
+    if (this.armored && !lacking('spark')) return 'blocked';
+    const result = super.takeHit(this.armored ? { ...hit, damage: hit.damage * SHUT } : hit);
     if (!this.halved && this.vigor <= 0.5 && this.hp > 0) {
       this.halved = true;
       this.perform(() => this.body.setVelocityX(0), 0, 'rattigan-mech/idle');

@@ -1,0 +1,133 @@
+/**
+ * Boss rush: cada rival tiene que poder vencerse sin ninguna habilidad, en todos sus niveles.
+ * Un jugador automático pelea con la llave y el guantelete, sin morir, en tiempo acelerado y sin dibujar.
+ * Uso: node tests/rush.mjs [rival,rival…] [nivel] [--miri]
+ */
+import { openGame } from './browser.mjs';
+
+const args = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+const MIRI = process.argv.includes('--miri');
+const only = args[0] && args[0] !== 'todos' ? args[0].split(',') : undefined;
+const PAGES = Number(process.env.PAGES ?? 4);
+const LIMIT_S = Number(process.env.LIMIT ?? 240);
+
+/** Corre dentro de la página: pelea un combate entero y cuenta cómo fue. */
+async function duel({ id, level, miri, limit, abilities }) {
+  const { game, state, rush, RIVALS, input } = window.ferralia;
+  const { room, spawn } = RIVALS.find((rival) => rival.id === id);
+  rush.start(false);
+  rush.data.abilities.push(...abilities);
+  const offer = { rival: id, level, reward: { kind: 'heart' } };
+  rush.data.offers = [offer];
+  rush.engage(offer, miri);
+  for (const key of ['title', 'credits', 'game', 'ui', 'rush']) game.scene.stop(key);
+  game.scene.start('ui');
+  game.scene.start('game', { room, spawn: spawn ?? 'left', by: 'fade' });
+  const held = new Map();
+  const press = (action, on) => {
+    if (held.get(action) === on) return;
+    held.set(action, on);
+    input.touch(action, on);
+  };
+  const report = { id, level, seconds: 0, hits: 0, damage: 0, longest: 0 };
+  let [frame, hp, quiet, clock, side] = [0, state.data.hp, 0, window.__clock ?? game.loop.time, 1];
+  const life = new Map();
+  let started;
+  while (frame < limit * 60) {
+    frame++;
+    clock += 1000 / 60;
+    game.headlessStep(clock, 1000 / 60);
+    // Sin dibujar, la cámara no anota qué parte de la sala se ve, y las balas dependen de eso.
+    game.scene.getScene('game').cameras?.main?.preRender();
+    // Las escenas avanzan con promesas, y los fondos se leen de verdad.
+    await null;
+    if (frame % 120 === 0) await new Promise((resolve) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = resolve; port2.postMessage(0); });
+    if (!rush.on) break;
+    const scene = game.scene.getScene('game');
+    const { player, combat } = scene;
+    if (!player?.body || !combat) continue;
+    if (state.data.hp < hp) report.hits += hp - state.data.hp;
+    state.data.hp = hp = state.data.maxHp;
+    if (rush.opened && !started) started = frame;
+    if (!rush.opened) continue;
+    // Cuánto pasa sin que el rival pierda vida.
+    let hurt = false;
+    for (const enemy of combat.enemies) if (enemy.scripted) {
+      const before = life.get(enemy);
+      if (before !== undefined && enemy.hp < before) (hurt = true, report.damage += before - enemy.hp);
+      life.set(enemy, enemy.hp);
+    }
+    quiet = hurt || player.frozen ? 0 : quiet + 1;
+    report.longest = Math.max(report.longest, Math.round(quiet / 60));
+    if (player.frozen) { for (const action of held.keys()) press(action, false); continue; }
+    const boxes = combat.enemies.filter((enemy) => enemy.active && enemy.hp > 0).map((enemy) => ({ enemy, box: enemy.hitbox() })).filter(({ box }) => box.y < 4000 && box.w > 2);
+    const far = ({ box }) => Math.hypot(box.x + box.w / 2 - player.x, box.y + box.h / 2 - player.y + 20);
+    boxes.sort((a, b) => Number(b.enemy.scripted) - Number(a.enemy.scripted) || far(a) - far(b));
+    const goal = boxes[0] ?? (combat.hittables[0] && { box: combat.hittables[0].rect });
+    const walkTo = (x) => ['left', 'right', 'up', 'down', 'jump', 'attack', 'shoot'].forEach((action) => press(action, action === (x < player.x - 6 ? 'left' : x > player.x + 6 ? 'right' : '')));
+    if (!goal) { press('left', false); press('right', false); continue; }
+    const main = goal.enemy;
+    // El piso de la excavadora cedió: hay que bajar por el hueco.
+    if (id === 'varga' && main?.scripted && !main.visible) { walkTo(12 * 16); continue; }
+    // Dos llaves: hay que pararse en una punta y después en la otra.
+    if (id === 'argument' && main?.phase === 2) { walkTo(main.keys[main.used === 0 ? 1 : 0]); continue; }
+    const { box } = goal;
+    const [left, right] = [box.x - player.x, box.x + box.w - player.x];
+    // Se acerca hasta tenerlo a tiro de llave, y cada tanto cambia de lado.
+    if (frame % 600 === 0) side = -side;
+    const near = left > 26 ? 1 : right < -26 ? -1 : 0;
+    const face = Math.sign(left + right) || side;
+    press('right', near > 0 || (!near && face > 0 && player.facing < 0));
+    press('left', near < 0 || (!near && face < 0 && player.facing > 0));
+    const above = player.y - 40 - (box.y + box.h);
+    const wet = scene.water?.at?.(player.x, player.y - 20);
+    press('up', above > 6);
+    press('down', Boolean(wet) && box.y > player.y);
+    const wantsJump = (above > -10 && Math.abs(left + right) < 220) || (near !== 0 && player.body.blocked[near > 0 ? 'right' : 'left']);
+    press('jump', Boolean(wantsJump) && frame % 50 < 22);
+    // Si está lejos o alto, dispara; si no, golpea.
+    const shoot = Math.abs(near ? Math.min(Math.abs(left), Math.abs(right)) : 0) > 40 || above > 40;
+    press('attack', !shoot && frame % 14 < 5);
+    press('shoot', shoot && frame % 16 < 6);
+  }
+  for (const action of held.keys()) press(action, false);
+  window.__clock = clock;
+  report.seconds = Math.round((frame - (started ?? 0)) / 60);
+  report.won = !rush.on;
+  if (rush.on) {
+    const scene = game.scene.getScene('game');
+    report.left = scene.combat?.enemies.filter((enemy) => enemy.scripted).map(({ hp, maxHp, x, y }) => [Math.round(hp), Math.round(maxHp), Math.round(x), Math.round(y)]);
+    report.rook = [Math.round(scene.player?.x), Math.round(scene.player?.y), scene.player?.frozen, rush.opened];
+  }
+  game.scene.stop('rush');
+  rush.leave();
+  game.scene.start('title');
+  game.headlessStep(clock += 16, 16);
+  return report;
+}
+
+const first = await openGame();
+const all = await first.page.evaluate(() => window.ferralia.RIVALS.map(({ id, final }) => ({ id, final })));
+const jobs = all.filter(({ id }) => !only || only.includes(id)).flatMap(({ id, final }) => (args[1] ? [Number(args[1])] : final ? [1, 3] : [1]).map((level) => ({ id, level })));
+const failed = [];
+const pages = [first, ...(await Promise.all(Array.from({ length: Math.min(PAGES, jobs.length) - 1 }, openGame)))];
+await Promise.all(pages.map(async (g) => {
+  await g.page.evaluate(() => { const { game } = window.ferralia; game.loop.stop(); });
+  for (let job = jobs.shift(); job; job = jobs.shift()) {
+    const errors = g.errors.length;
+    let line;
+    try {
+      const { won, ...rest } = await g.page.evaluate(duel, { ...job, miri: MIRI, limit: LIMIT_S, abilities: (process.env.WITH ?? '').split(',').filter(Boolean) });
+      line = `${won ? 'bien ' : 'FALLA'} ${job.id} nivel ${job.level}: ${rest.seconds} s, ${rest.hits} golpes recibidos, ${rest.longest} s sin daño${won ? '' : ` ${JSON.stringify(rest)}`}`;
+      if (!won) failed.push(job.id);
+    } catch (error) {
+      line = `FALLA ${job.id} nivel ${job.level}: ${String(error).slice(0, 300)}`;
+      failed.push(job.id);
+    }
+    if (g.errors.length > errors) (failed.push(job.id), (line += `\n   ${g.errors.slice(errors, errors + 3).join('\n   ')}`));
+    console.log(line);
+  }
+}));
+await Promise.all(pages.map(({ browser }) => browser.close()));
+console.log(failed.length ? `Fallaron: ${[...new Set(failed)].join(', ')}` : 'Todos los rivales se pueden vencer.');
+process.exit(failed.length ? 1 : 0);

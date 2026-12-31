@@ -5,9 +5,11 @@ import { ABILITY_TEXT } from '../data/abilities';
 import { type QuestDef, QUESTS, type QuestStep } from '../data/quests';
 import { levelOf, WEAPONS, type WeaponId } from '../data/skills';
 import type { GameScene } from '../scenes/game';
+import { rush } from '../rush/run';
 
 export function gainXp(game: GameScene, weapon: WeaponId, amount: number): void {
-  if (!amount) return;
+  // En el boss rush las armas solo suben con los premios.
+  if (!amount || rush.on) return;
   const before = levelOf(weapon, state.data.xp[weapon]);
   state.gain(weapon, amount);
   const after = levelOf(weapon, state.data.xp[weapon]);

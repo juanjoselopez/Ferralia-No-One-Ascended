@@ -9,6 +9,7 @@ import { earned, MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
+import { rush } from '../rush/run';
 import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
@@ -109,7 +110,8 @@ export class Hud {
       if (!hidden) this.forced.left -= dt;
       if (this.forced.left <= 0) delete this.forced;
     }
-    const near = room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && (!hint.needs || state.done(hint.needs)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
+    // Las pistas de la historia hablan de puertas y caminos: en el boss rush no hay ninguno.
+    const near = rush.on ? undefined : room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && (!hint.needs || state.done(hint.needs)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
     if (this.warning) return this.show(hidden ? '' : this.warning.text);
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text), this.forced?.extra);
   }

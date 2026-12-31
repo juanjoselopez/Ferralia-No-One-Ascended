@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { around, Hazards } from './hazards';
 import { Shots } from './shots';
 import { gainXp } from './progress';
+import { sharpen } from '../rush/pace';
 
 export type Blow = 'rise' | 'mine' | 'cut' | 'drill' | 'seismic' | 'hammer' | 'fire' | 'mirror' | 'ram' | 'shell' | 'rail' | 'spin' | 'cannon' | 'cask';
 
@@ -201,6 +202,7 @@ export class Combat {
   // ------------------------------------------------------------ enemigos
 
   add(enemy: Enemy): Enemy {
+    sharpen(enemy);
     this.enemies.push(enemy);
     return enemy;
   }

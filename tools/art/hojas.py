@@ -1,7 +1,7 @@
 """Hojas de sprites hechas fuera del código: cada PNG de tools/art/hojas reemplaza los dibujos del personaje con ese nombre.
 
 Una hoja tiene una fila por acción, en orden alfabético, y un cuadro al lado del otro. Todas las medidas salen del dibujo original.
-`lia.png` es la hoja completa. `lia__afk.png` es una sola fila, y sirve también para una acción nueva: hoy, el gesto de espera.
+`lia.png` es la hoja completa. `lia__afk.png` es una sola fila, y sirve también para una acción nueva: hoy, el gesto de espera y las bombas de Miri.
 Una fila vacía conserva el dibujo anterior, así que se puede entregar por partes.
 En las hojas de Rook, un pixel #FF00FF marca dónde se atan las cintas de la bufanda: el juego las cuelga de ahí.
 Para revisar sin rehacer la lámina: python3 tools/art/hojas.py
@@ -19,7 +19,7 @@ NOT_CAST = {"prop", "item", "fx", "ui", "emote", "ail", "portrait"}
 ROOK = {"rook", "chained", "maul", "spear"}
 SCARF = (0x47, 0x9C, 0x94)
 KNOT = (0xFF, 0x00, 0xFF)
-NEW = "afk"           # La única acción que se puede agregar
+NEW = {"afk": "idle", "bomb": "flyidle"}   # Las acciones que se pueden agregar, y de cuál toman las medidas
 MOST_COLORS = 64      # Por cuadro. Más que esto ya es un degradado o una foto
 GROW = 12             # Cuánto puede crecer hacia cada lado, en píxeles
 STANDS = {"idle", "afk", "sit", "kneel", "rest", "doze", "still", "calm"}   # Quieto: la base no se mueve ni un pixel
@@ -103,13 +103,13 @@ def painted_cast(frames: dict, style: str, say=False) -> dict:
             where, size = cells(frames, who)
             before = {name: name for name in where}
         else:
-            row = rows(frames, who).get(action.replace("__", "/")) or (rows(frames, who).get("idle") if action == NEW else None)
+            row = rows(frames, who).get(action.replace("__", "/")) or rows(frames, who).get(NEW.get(action, ""))
             if not row:
-                errors.append(f"{path.name}: {who} no tiene esa acción" + (" ni «idle», y sin ella no hay gesto de espera" if action == NEW else ""))
+                errors.append(f"{path.name}: {who} no tiene esa acción" + (f" ni «{NEW[action]}», y sin ella no se puede agregar" if action in NEW else ""))
                 continue
             w, h = frames[row[0]].size
             with Image.open(path) as source:
-                count = max(1, round(source.width / source.height * h / w)) if action == NEW else len(row)
+                count = max(1, round(source.width / source.height * h / w)) if action in NEW else len(row)
             size = (w * count, h)
             where = {f"{who}/{action.replace('__', '/')}/{i}": (i * w, 0, i * w + w, h) for i in range(count)}
             before = {name: row[i % len(row)] for i, name in enumerate(where)}

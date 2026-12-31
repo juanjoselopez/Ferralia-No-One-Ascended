@@ -111,7 +111,7 @@ export interface Settings {
 }
 
 /** El almacenamiento puede fallar (modo privado, archivo local): el juego sigue sin él. */
-function read<T>(key: string): T | null {
+export function read<T>(key: string): T | null {
   try {
     const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : null;
@@ -120,7 +120,7 @@ function read<T>(key: string): T | null {
   }
 }
 
-function write(key: string, value: unknown): boolean {
+export function write(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
     return true;
@@ -199,7 +199,7 @@ class GameState {
   }
 
   skill(id: SkillId): boolean {
-    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => this.owns(weapon) && WEAPONS[weapon].skills.some((skill) => skill.id === id && (skill.gift ? this.has(skill.gift) : this.data.xp[weapon] >= skill.xp)));
+    return (Object.keys(WEAPONS) as WeaponId[]).some((weapon) => this.owns(weapon) && WEAPONS[weapon].skills.some((skill) => skill.id === id && (skill.gift ? this.has(skill.gift) || this.has(`gift.${skill.id}`) : this.data.xp[weapon] >= skill.xp)));
   }
 
   set(flag: string): void {

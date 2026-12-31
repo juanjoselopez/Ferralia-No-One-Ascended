@@ -7,6 +7,7 @@ import { BOSS_XP } from '../data/skills';
 import { Breaker, LOST_FLOOR } from '../entities/bosses/breaker';
 import { Mirrormaster } from '../entities/bosses/master';
 import { LastOrder, ORDER_X } from '../entities/bosses/order';
+import { lacking } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
@@ -199,7 +200,8 @@ const well: Story = (game) => {
   async function turn(next: number): Promise<void> {
     state.set(`breaker.${next}`);
     state.keep();
-    if (next === 3) await collapse();
+    // Sin el Recuerdo no habría dónde pararse: en el boss rush, el suelo aguanta.
+    if (next === 3 && !lacking('recall')) await collapse();
     await game.talk(next === 2 ? 'C2-04-two' : 'C2-04-three');
     game.ui.hint(next === 2 ? 'hint.breaker2' : 'hint.breaker3', 9000);
   }

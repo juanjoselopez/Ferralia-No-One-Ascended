@@ -9,6 +9,8 @@ import { BOSS_XP } from '../data/skills';
 import { gainXp } from '../systems/progress';
 import { addGate, dropGate } from './devices';
 import type { Story } from './index';
+import { closeDuel, openDuel } from '../rush/duel';
+import { rush } from '../rush/run';
 import { nightPlatform } from './nightshift';
 
 function addGarm(game: GameScene, x: number, phase: GarmPhase): Garm {
@@ -30,7 +32,52 @@ function quietDock(game: GameScene): void {
   game.fx.motes(0xffa050, true, 5);
 }
 
+/** Boss rush: las tres fases seguidas en el andén. Nadie se cae por ningún agujero. */
+async function duel(game: GameScene): Promise<void> {
+  addGate(game, 39, 19);
+  const garm = addGarm(game, VIEW_W - 110, 'hunt');
+  game.player.frozen = true;
+  await game.wait(450);
+  dropGate(game, 0, 19);
+  audio.music('boss');
+  await openDuel(game);
+  game.ui.trackBoss(garm);
+  game.player.frozen = false;
+  garm.begin();
+  await phaseEnd(garm);
+  await game.wait(400);
+  await garm.climb();
+  garm.refill('artillery');
+  game.ui.hint('hint.shootup', 6000);
+  garm.begin();
+  await phaseEnd(garm);
+  await game.wait(300);
+  await garm.slam(Math.min(VIEW_W - 110, Math.max(110, garm.x)));
+  audio.sfx('boom');
+  game.fx.shake(10, 500);
+  garm.body.setAllowGravity(true);
+  await game.wait(500);
+  garm.refill('fury');
+  garm.begin();
+  await phaseEnd(garm);
+  if (game.fallen) return;
+  rush.over = true;
+  game.player.frozen = true;
+  game.ui.trackBoss(null);
+  audio.music('none');
+  garm.collapse();
+  for (let i = 0; i < 5; i++) {
+    game.fx.boom(garm.x + (i % 3 - 1) * 34, garm.y - 20 - (i % 2) * 26, 1.3);
+    audio.sfx('boom');
+    game.fx.shake(6, 160);
+    await game.wait(230);
+  }
+  state.set('garm.dead');
+  await closeDuel(game);
+}
+
 const dock: Story = (game) => {
+  if (rush.on) return void duel(game);
   if (state.has('garm.dead')) {
     quietDock(game);
     return nightPlatform(game);

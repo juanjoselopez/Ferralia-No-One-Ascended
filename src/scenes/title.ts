@@ -9,6 +9,7 @@ import { getRoom } from '../data/rooms';
 import { t } from '../i18n';
 import { PERSON_FEET } from '../entities/actor';
 import { Effects } from '../systems/effects';
+import { rush } from '../rush/run';
 import { resumeSpot } from '../systems/rescue';
 import { type Action, input } from '../systems/input';
 import { Menu, type MenuItem } from '../ui/menu';
@@ -19,7 +20,7 @@ import type { Arrival } from './game';
 const SECRET: readonly Action[] = ['up', 'up', ...Array<Action>(9).fill('down')];
 
 /** Fondo del abismo con los ocho complejos humeando. Siempre el cuadro entero: jugando, a estas mismas imágenes se les agrega un recorte. */
-function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
+export function drawHorizon(scene: Phaser.Scene): Phaser.GameObjects.TileSprite {
   for (const layer of ['sky', 'far', 'mid']) scene.add.image(0, 0, `abyss-${layer}`, '__BASE').setOrigin(0);
   return scene.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'abyss-near', '__BASE').setOrigin(0);
 }
@@ -61,7 +62,7 @@ export class TitleScene extends Phaser.Scene {
     new Effects(this).motes(0xffc0a0, true, 9);
     bigTitle(this, 38, t('title.name'), 4).setDropShadow(1, 1, COLOR.rust, 1).setDepth(DEPTH.light);
     // Sombra detrás del menú para que se lea sobre las chimeneas.
-    this.add.graphics().fillStyle(0x0c0a1c, 0.62).fillRect(170, 178, 300, 118);
+    this.add.graphics().fillStyle(0x0c0a1c, 0.62).fillRect(170, 178, 300, 134);
     centered(this, VIEW_W / 2, 126, t('title.sub'), COLOR.gold).setDepth(DEPTH.light);
     centered(this, VIEW_W / 2, 336, t('title.version'), COLOR.grey).setDepth(DEPTH.light);
     this.menu = new Menu(this, VIEW_W / 2, 190, () => this.items());
@@ -79,18 +80,32 @@ export class TitleScene extends Phaser.Scene {
     if (this.progress < SECRET.length) return;
     this.secret = true;
     audio.sfx('chime0');
-    centered(this, VIEW_W / 2, 302, 'BRONYA', 0xb9caff).setDepth(DEPTH.light);
+    centered(this, VIEW_W / 2, 313, 'BRONYA', 0xb9caff).setDepth(DEPTH.light);
   }
 
   private items(): MenuItem[] {
     const items: MenuItem[] = [
       { text: () => t('title.new'), select: () => this.menu?.askCompass(() => this.begin(true)) },
+      { text: () => t('rush.title'), select: () => this.askRush() },
       { text: () => t('title.options'), select: () => this.menu?.openOptions() },
       { text: () => t('menu.controls'), select: () => this.menu?.openControls() },
       { text: () => t('title.credits'), select: () => this.scene.start('credits') },
     ];
     if (state.hasSave()) items.unshift({ text: () => t('title.continue'), select: () => this.begin(false) });
     return items;
+  }
+
+  /** El boss rush tiene su propia partida, aparte de la historia. El código secreto vale para una nueva. */
+  private askRush(): void {
+    const play = (start: () => void) => () => {
+      start();
+      this.menu = undefined;
+      this.scene.start('rush', { screen: 'choose' });
+    };
+    this.menu?.ask(t('rush.about'), [
+      ...(rush.hasSave() ? [{ text: () => t('rush.continue'), select: play(() => rush.resume()) }] : []),
+      { text: () => t('rush.new'), select: play(() => rush.start(this.secret)) },
+    ]);
   }
 
   private begin(fresh: boolean): void {

@@ -7,6 +7,8 @@ import { ROOMS } from './data/rooms';
 import * as Phaser from 'phaser';
 import { audio } from './audio/engine';
 import { perform, type Score } from './audio/music/arrange';
+import { RIVALS } from './rush/roster';
+import { rush } from './rush/run';
 import { SCORES } from './audio/music/scores';
 import { VIEW_H, VIEW_W } from './config/display';
 import { GRAVITY } from './config/physics';
@@ -14,6 +16,7 @@ import { applyArt, loadAssets } from './core/assets';
 import { settings, state } from './core/state';
 import { GameScene } from './scenes/game';
 import { CreditsScene, TitleScene } from './scenes/title';
+import { RushScene } from './scenes/rush';
 import { UiScene } from './scenes/ui';
 import { input } from './systems/input';
 import { supportGrid } from './systems/supports';
@@ -54,7 +57,7 @@ const game = new Phaser.Game({
   audio: { noAudio: true },
   input: { keyboard: false, mouse: false, touch: false },
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: GRAVITY }, fps: 60, tileBias: 16 } },
-  scene: [BootScene, TitleScene, GameScene, UiScene, CreditsScene],
+  scene: [BootScene, TitleScene, GameScene, UiScene, CreditsScene, RushScene],
 });
 
 fillScreen(game);
@@ -66,4 +69,4 @@ mountTouchControls();
 if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (params.has('test')) Object.assign(window, { ferralia: { game, state, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, rescue: { PASSES, TAUGHT, lastBeacon, safeSpot, walk }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
+if (params.has('test')) Object.assign(window, { ferralia: { game, state, rush, RIVALS, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, rescue: { PASSES, TAUGHT, lastBeacon, safeSpot, walk }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

@@ -68,6 +68,11 @@ export class Menu {
     ], `${t('compass.ask')}\n\n${t('compass.ask.note')}`, settings.compass ? 0 : 1);
   }
 
+  /** Unas pocas opciones bajo un texto, con la de volver al final. */
+  ask(note: string, items: MenuItem[]): void {
+    this.open([...items, this.back()], note);
+  }
+
   openControls(): void {
     this.open([this.back()], `${t('controls.keyboard')}\n\n${t('controls.gamepad')}`);
   }

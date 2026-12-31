@@ -13,12 +13,21 @@ def lock(c,pts,sh=True):
     if sh:
         c.on(HAIR,2,m,('c',[(x+r*.35,y+r*.7,r*.6) for x,y,r in q])); c.on(HAIR,4,m,('c',[(x-r*.25,y-r*.55,.55) for x,y,r in q[3:len(q)*2//3]]))
     return m
+def bomba(c,x,y,rot=0,spark=0):
+    """Bomba casera de Miri: una bola de hierro con orejas de gato y la mecha encendida."""
+    d=c.d; c.move(x,y,rot); I=R('#1E1A34','#2C2C4C','#40466C','#5C6890','#8C9CBC','#D8E4F0')
+    c.part(I,[(-5,-1.4),(-4.4,-7),(-.6,-4)],base=2); c.part(I,[(5,-1.4),(4.4,-7),(.6,-4)],base=3)
+    c.part(BRASS,cp((0,-4.6,1.3),(0,-5.6,1.1))); c.part(BOOT,cp((0,-6.2,.6),(1.4,-8,.6),(3.2,-8.4,.6)),line=False)
+    b=c.part(I,el(0,.4,5.1)); c.on(I,2,b,el(1.2,2.6,4.4,3.4)); c.on(I,4,b,el(-1.8,-1.6,1.5,1.2)); c.on(I,5,b,el(-2.2,-2,.7))
+    c.on(RED,5,b,el(-1.6,1.2,.7),el(1.8,1.2,.7))
+    for col,r in (('#F0702A',2.3),('#FFC94A',1.5),('#FFF6D0',.8)): c.px[c.m(el(4+spark*.6,-8.8-spark*.5,r-(.3 if spark else 0)))]=(*hx(col),255)
+    c.d=d
 def foot(p):
     """Dónde va el tobillo respecto de la cadera, y cuánto gira la bota, en la fase p (0 a 1). Apoya entre 0 y .4."""
     K=[(0,6.6,6.6,.3),(.14,3,7.5,0),(.27,-1.4,7.5,0),(.4,-6,6.6,-.55),(.54,-8,3.4,-1.0),(.68,-3.4,2.2,-.7),(.84,4.2,3.6,0),(1,6.6,6.6,.3)]
     for A,B in zip(K,K[1:]):
         if p<=B[0]: t=(p-A[0])/(B[0]-A[0]); return tuple(a+(q-a)*t for a,q in zip(A[1:],B[1:]))
-def miri(bob=0,lean=0,legs=None,arm=None,back=None,w=0,flare=0,face='smile',wind=0,lift=0,jet=None,hand=None,nod=0,tw=0,down=0,hold=None,t=0,gown=False,ear=0,ground=56):
+def miri(bob=0,lean=0,legs=None,arm=None,back=None,w=0,flare=0,face='smile',wind=0,lift=0,jet=None,hand=None,nod=0,tw=0,down=0,hold=None,t=0,gown=False,ear=0,ground=56,bomb=None):
     c=C(); COAT=GOWN if gown else RED; turn=t; b=bob+down; hx0=round(lean*4); bx=lean*2; f=flare; hip_=49+bob*.6+down
     # cola fina, en curva hacia arriba
     q=smooth([(28+bx*.3,hip_,1.3),(22,52.6+down+lift*.3,1.35),(16,52+down+lift*.6,1.45),(12.4+w*.5-tw,47.6+down+lift,1.5),(12.6+w*1.4-tw*2.4,42.4+down+lift,1.55),(15.6+w*1.8-tw*4.4,39.6+down+lift+abs(tw),1.5)])
@@ -116,6 +125,7 @@ def miri(bob=0,lean=0,legs=None,arm=None,back=None,w=0,flare=0,face='smile',wind
         E_=((S0[0]+T[0])/2-dy/D*u*-1,(S0[1]+T[1])/2+dx/D*u); E_=(E_[0],E_[1])
         k1=c.part(COAT,cp((*S0,2.3),(*E_,2.2))); c.on(COAT,4,k1,cp((S0[0],S0[1]-1,.7),(E_[0],E_[1]-1,.5)))
         m_=(E_[0]+(T[0]-E_[0])*.62,E_[1]+(T[1]-E_[1])*.62); k2=c.part(COAT,cp((*E_,2.2),(*m_,2.2))); c.on(COAT,2,k2,cp((E_[0]+1,E_[1]+1.2,1)))
+        if bomb: bomba(c,T[0]+bomb[0],T[1]+bomb[1],bomb[2])
         pw=c.part(FUR,cp((*m_,1.5),(*T,2.1))); c.on(FUR,2,pw,cp((T[0]-1,T[1]+1.6,1))); c.dot(int(T[0]),int(T[1]),SKIN[2]); c.dot(int(T[0])-1,int(T[1])-1,SKIN[2])
         if face=='lick': c.move(hx0,b+nod); c.dot(44-d,32,hx('#F0708A'),3,1); c.dot(44-d,33,hx('#F0708A'),2)
         c.move(); return c.done(),None
@@ -150,5 +160,8 @@ def frames(gown=False):
        'lever':[dict(legs=((.5,.3),(-.5,.2)),arm=(1.35,.35),back=(1.3,.5),t=2.0+d,hold='llave',ear=.2,w=d*4) for d in (0,.14)]}
     for a,ps in P.items():
         for i,p in enumerate(ps): o[f'miri/{a}/{i}']=miri(**p)
+    if not gown:   # Boss rush: en el aire, con la mochila. Levanta la bomba, la tira y sigue el gesto.
+        fly=dict(lean=.5,legs=((.55,1.0),(.15,.8)),flare=-.4,lift=-1,wind=.4)
+        for i,p in enumerate((dict(bob=-4,hand=(27.4,27),bomb=(-2.4,-5.4,.4),back=(1.5,.3),jet=2,ear=.5),dict(bob=-2,hand=(30.8,23.6),bomb=(-.6,-5.6,.1),back=(1.7,.2),jet=2,w=.6,ear=.5),dict(bob=-5,hand=(48.6,39.4),back=(-.7,.4),jet=2,w=-.6,wind=.5))): o[f'miri/bomb/{i}']=miri(**{**fly,**p})
     if gown: return {k.replace('miri/','gowned/'):v for k,v in o.items()}
     return o

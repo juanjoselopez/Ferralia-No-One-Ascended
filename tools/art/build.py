@@ -27,6 +27,7 @@ from people import people_frames
 from pixel import Canvas
 from quarry_props import quarry_frames
 from refinery_props import refinery_frames
+from rush import rush_frames
 from scenery import ORDER, backdrops, tone
 from stations import station_frames
 from sunken_props import sunken_frames
@@ -51,6 +52,7 @@ def all_frames(style: str) -> dict:
     frames = {}
     for draw in DRAWN:
         frames |= cached(draw, style)
+    frames |= rush_frames()
     return frames | painted_portraits(frames, style) | painted_cast(frames, style) | painted_props(frames, style)
 
 

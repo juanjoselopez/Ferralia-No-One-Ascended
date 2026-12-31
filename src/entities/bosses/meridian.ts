@@ -10,6 +10,7 @@ import { ATLAS } from '../../core/assets';
 import type { GameScene } from '../../scenes/game';
 import { bead } from '../../systems/beads';
 import type { Socket } from '../../systems/shares';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
@@ -24,7 +25,7 @@ const MOVE = { everyMs: 6200, warnMs: 1500 } as const;
 /** El suelo sin carga: cuánto aguanta parado ahí antes de quemar, y cada cuánto vuelve a quemar. */
 const TREAD = { graceMs: 1000, everyMs: 1100 } as const;
 /** Qué parte de su vida hay que quitarle para que suelte una carga, y cuánto le entra mientras se cubre o cuando ya no puede. */
-const GUARD = { shed: 0.075, covered: 0.55, open: 1.6 } as const;
+const GUARD = { shed: 0.075, covered: 0.55, open: 1.6, doubt: 0.3 } as const;
 /** Va y viene por su cuenta, sin seguir a Rook. */
 const ROAM = { ms: 2300, wide: 215, nearPx: 104, lowMs: 5200, highMs: 2600 } as const;
 const VOLLEY = { everyMs: 3300, warnMs: 520, count: 3, speed: 135 } as const;
@@ -311,7 +312,8 @@ export class Meridian extends Boss {
   }
 
   override takeHit(hit: Hit): HitResult {
-    if (this.phase === 2) return 'blocked';
+    // Boss rush sin Compartir: las puertas no se encienden, y hay que hacerlo a golpes.
+    if (this.phase === 2) return lacking('share') ? super.takeHit({ ...hit, damage: hit.damage * GUARD.doubt }) : 'blocked';
     if (this.phase === 1) return super.takeHit(hit);
     if (this.exposed > 0) return super.takeHit({ ...hit, damage: hit.damage * GUARD.open });
     // Cubierto le entra menos, pero cada tanto golpe se le cae una de las cargas que lleva.

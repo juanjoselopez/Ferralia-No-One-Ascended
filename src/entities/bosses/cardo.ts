@@ -12,6 +12,7 @@ import { state } from '../../core/state';
 import type { GameScene } from '../../scenes/game';
 import type { Hittable } from '../../systems/combat';
 import { around } from '../../systems/hazards';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
@@ -27,6 +28,8 @@ const DISC = { speed: 172, ms: 5200, backSpeed: 340, damage: 8 } as const;
 /** Soplidos que hacen falta, y descanso entre uno y otro. */
 const GUSTS = { needed: 3, restMs: 3200 } as const;
 const STAGGER_HITS = 5;
+/** Boss rush sin el Viento: lo que entra de cada golpe mientras está de pie. */
+const WEAR = 0.45;
 
 export type Stage = 1 | 2 | 3;
 
@@ -293,6 +296,16 @@ export class Cardo extends Boss {
     this.onStage?.(stage);
   }
 
+  /** Boss rush sin el Viento: la cúpula cede de a poco, golpe a golpe. */
+  private wear(hit: Hit): HitResult {
+    const shut = this.stunnedNow ? 1 : WEAR;
+    if (this.bruises >= STAGGER_HITS * 2 && !this.stunnedNow) {
+      this.bruises = 0;
+      this.daze(1300);
+    }
+    return super.takeHit({ ...hit, damage: hit.damage * shut });
+  }
+
   override shock(): void {
     this.flash(120);
   }
@@ -304,6 +317,7 @@ export class Cardo extends Boss {
       // A golpes solo se tambalea: lo que hace falta es viento.
       this.flash();
       this.bruises += hit.damage;
+      if (lacking('wind')) return this.wear(hit);
       if (this.bruises < STAGGER_HITS * 2 || this.stunnedNow) return 'hurt';
       this.bruises = 0;
       this.daze(1300);

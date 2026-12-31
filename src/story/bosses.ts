@@ -9,12 +9,14 @@ import { EASIER, TAUGHT } from '../data/passes';
 import { getRoom } from '../data/rooms';
 import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
+import { rushFight } from '../rush/duel';
+import { rush } from '../rush/run';
 import { gainXp } from '../systems/progress';
 import { hopeless } from '../systems/rescue';
 import { dropGate, type Gate } from './devices';
 import { bursts, linger, yields, type Still } from './endings';
 
-interface BossFight {
+export interface BossFight {
   boss: Boss;
   /** Suceso que queda registrado al vencer. */
   flag: string;
@@ -61,6 +63,7 @@ function cannotWin(missing: Ability): string {
 }
 
 export async function bossFight(game: GameScene, fight: BossFight): Promise<readonly Gate[]> {
+  if (rush.on) return rushFight(game, fight);
   const { boss, flag, subtitle, intro, hint, xp, more = false, music = 'rival', after = 'sewer', floor = 19 } = fight;
   const { player } = game;
   game.locked = true;

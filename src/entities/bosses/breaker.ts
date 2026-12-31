@@ -8,6 +8,7 @@ import { DEPTH, TILE } from '../../config/display';
 import { ATLAS } from '../../core/assets';
 import type { Rect, TileRect } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
@@ -20,6 +21,9 @@ const SIDES = [5, 35] as const;
 /** Altura del rayo: se esquiva sobre las repisas. */
 const BEAM_PX = 56;
 const CHARGE_MS = 2100;
+/** Sin las habilidades de su pelea: cuánto entra mientras junta el rayo, y cuánto queda abierto después de cada misil. */
+const SOFT = 0.5;
+const WINDED_MS = 1700;
 
 export class Breaker extends Boss {
   readonly title = 'boss.breaker';
@@ -33,6 +37,7 @@ export class Breaker extends Boss {
   private charging = false;
   private depth_ = 0;
   private fired = 0;
+  private winded = 0;
 
   constructor(game: GameScene, x: number, y: number, phase = 1) {
     super(game, x, y, 'breaker/idle/0', { w: 92, h: 84, feet: FEET }, HP);
@@ -174,9 +179,11 @@ export class Breaker extends Boss {
 
   private strikeLoop(): void {
     this.fired = 0;
-    this.perform(() => {
+    this.perform((dt) => {
       const { recall, player, combat } = this.game;
       this.face(player.x - this.x);
+      this.winded = Math.max(0, this.winded - dt);
+      if (this.winded) return;
       this.open = recall.active;
       this.loop(recall.active ? 'breaker/lost' : 'breaker/roar');
       // Mientras ve el pasado, no sabe a quién apuntar.
@@ -187,11 +194,21 @@ export class Breaker extends Boss {
       if (this.time > 0) return;
       this.fired++;
       this.time = 1250;
-      if (this.fired % 3 === 0) return combat.hazards.missile(this.x, this.y - 100, player.x);
+      if (this.fired % 3 === 0) {
+        if (lacking('recall')) this.tire();
+        return combat.hazards.missile(this.x, this.y - 100, player.x);
+      }
       audio.sfx('shoot');
       const angle = Math.atan2(player.y - 18 - (this.y - 56), player.x - this.x);
       for (const turn of [-0.22, 0, 0.22]) combat.hazards.spit(this.x + this.facing * 30, this.y - 56, Math.cos(angle + turn) * 190, Math.sin(angle + turn) * 190, true);
     }, 1200, 'breaker/roar');
+  }
+
+  /** Boss rush sin el Recuerdo: el misil lo deja sin aire, y ahí se le entra. */
+  private tire(): void {
+    this.winded = this.time = WINDED_MS;
+    this.open = true;
+    this.loop('breaker/lost');
   }
 
   // --------------------------------------------------------------- golpes
@@ -206,9 +223,11 @@ export class Breaker extends Boss {
 
   override takeHit(hit: Hit): HitResult {
     const opened = this.charging && hit.charged === true;
-    if (!this.open && !opened) return 'blocked';
+    // Boss rush sin el Disparo cargado: mientras junta el rayo, cualquier golpe le entra a medias.
+    const soft = this.charging && !opened && lacking('charge');
+    if (!this.open && !opened && !soft) return 'blocked';
     const least = (HP / PHASES) * (PHASES - this.phase_);
-    const result = super.takeHit({ ...hit, damage: Math.min(hit.damage, this.hp - least) });
+    const result = super.takeHit({ ...hit, damage: Math.min(hit.damage * (soft ? SOFT : 1), this.hp - least) });
     if (this.hp > least || !least) {
       if (opened) this.choke();
       return result;
