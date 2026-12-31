@@ -32,16 +32,19 @@ export class Afk {
     let rest = this.rests.get(sprite);
     if (!rest) this.rests.set(sprite, (rest = this.fresh(sprite)));
     const moved = Math.abs(sprite.x - rest.x) + Math.abs(sprite.y - rest.y) > 0.5;
-    if (moved || !sprite.visible || (action !== 'idle' && action !== 'afk')) {
+    // En una escena nadie se sienta a jugar: los gestos largos esperan a que Rook vuelva a estar suelto.
+    const gesture = sprite.scene.anims.get(`${who}/afk`);
+    const long = (gesture?.frames.length ?? 0) > LONG_FRAMES;
+    const acting = long && (sprite as { frozen?: boolean }).frozen === true;
+    if (moved || acting || !sprite.visible || (action !== 'idle' && action !== 'afk')) {
       if (action === 'afk') sprite.anims.play(`${who}/idle`);
       this.rests.set(sprite, this.fresh(sprite));
       return;
     }
     if (action === 'idle') {
       rest.still += dt;
-      const gesture = sprite.scene.anims.get(`${who}/afk`);
       if (rest.still < rest.wait || !gesture) return;
-      sprite.anims.play({ key: gesture.key, repeat: gesture.frames.length > LONG_FRAMES ? 0 : ROUNDS - 1 });
+      sprite.anims.play({ key: gesture.key, repeat: long ? 0 : ROUNDS - 1 });
     } else if (!sprite.anims.isPlaying) {
       sprite.anims.play(`${who}/idle`);
       this.rests.set(sprite, this.fresh(sprite));
