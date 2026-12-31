@@ -73,8 +73,10 @@ export class Effects {
   }
 
   ghost(owner: Actor): void {
+    // A Bronya se le dibujan las coletas aparte: la estela usa el cuadro entero.
+    const whole = `entera/${owner.frame.name}`;
     const ghost = this.scene.add
-      .image(owner.x, owner.y, ATLAS, owner.frame.name)
+      .image(owner.x, owner.y, ATLAS, owner.texture.has(whole) ? whole : owner.frame.name)
       .setOrigin(owner.originX, owner.originY)
       .setFlipX(owner.flipX)
       .setDepth(owner.depth - 1)

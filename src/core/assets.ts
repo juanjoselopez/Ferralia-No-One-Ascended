@@ -87,7 +87,7 @@ export function applyArt(textures: Phaser.Textures.TextureManager): void {
   const source = texture.source[index];
   if (!source) return;
   for (const name of texture.getFrameNames(true)) {
-    if (name.startsWith('bronya/') || name.startsWith('portrait/bronya')) continue;
+    if (/^(bronya|portrait\/bronya|entera|coleta)/.test(name)) continue;
     const frame = texture.get(name);
     frame.source = source;
     frame.sourceIndex = index;
@@ -131,6 +131,8 @@ function addFont(scene: Phaser.Scene, image: HTMLImageElement): void {
 function addAnimations(anims: Phaser.Animations.AnimationManager): void {
   const groups = new Map<string, string[]>();
   for (const name of [...Object.keys(atlasData), ...Object.keys(bronyaData)]) {
+    // Las coletas sueltas y los dibujos enteros de Bronya acompañan a otro cuadro: no se animan solos.
+    if (/^(entera|coleta)\//.test(name)) continue;
     const match = /^(.+\/(.+))\/(\d+)$/.exec(name);
     if (match?.[1]) groups.set(match[1], [...(groups.get(match[1]) ?? []), name]);
   }

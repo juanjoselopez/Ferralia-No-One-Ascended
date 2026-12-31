@@ -21,6 +21,7 @@ import { Lance } from './lance';
 import { Roll } from './roll';
 import { Shackle } from './shackle';
 import { Spiral } from './spiral';
+import { Pigtails } from './pigtails';
 import { Scarf } from './scarf';
 import { Sprint } from './sprint';
 import { Swim } from './swim';
@@ -134,6 +135,7 @@ export class Player extends Actor {
     this.cannon = new Cannon(game, this);
     this.sprint = new Sprint(game, this);
     new Scarf(this);
+    new Pigtails(this);
   }
 
   get dashing(): boolean {
