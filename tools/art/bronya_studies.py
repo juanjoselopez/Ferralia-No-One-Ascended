@@ -267,7 +267,8 @@ for i in range(3):
 
 # Exact coverage is mandatory; never silently use idle for an absent atlas entry.
 expected={('bronya/'+k.removeprefix('rook/') if k.startswith('rook/') else 'bronya/'+k)
-          for k in atlas if k.startswith(('rook/','spear/','maul/','chained/','nine/'))}
+          for k in atlas if k.startswith(('rook/','spear/','maul/','chained/','nine/')) and '/afk/' not in k}
+# El gesto de espera, el parpadeo y las coletas sueltas los pone bronya_vida.py: hay que correrlo después.
 assert expected<=frames.keys(), sorted(expected-frames.keys())
 expected|={'portrait/bronya'+k.removeprefix('portrait/rook') for k in atlas if k.startswith('portrait/rook')}
 expected|={'portrait/bronya_nine'}|{f'bronya/scene/pair12/{i}' for i in range(3)}

@@ -39,8 +39,8 @@ check(`sin código, la partida nueva es de Rook (${await frame()})`, (await fram
 
 const lost = await g.page.evaluate(() => {
   const { player } = window.ferralia.game.scene.getScene('game'); const { state } = window.ferralia; state.data.bronya = true;
-  // El gesto de espera es opcional: Bronya no lo tiene y se queda en su pose de siempre.
-  const frames = Object.keys(player.texture.frames).filter((name) => /^(rook|chained|spear|maul)\/(?!afk\/)/.test(name));
+  // El gesto de espera es de cada quien y dura distinto: basta con que lo tenga.
+  const frames = Object.keys(player.texture.frames).filter((name) => /^(rook|chained|spear|maul)\/(?!afk\/[1-9])/.test(name));
   return frames.filter((name) => {
     const target = name.startsWith('rook/') ? name.replace('rook/', 'bronya/') : `bronya/${name}`;
     return player.dressed(name) !== target || !player.texture.has(target);

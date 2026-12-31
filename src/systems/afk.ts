@@ -25,7 +25,8 @@ export class Afk {
   }
 
   private watch(sprite: Phaser.GameObjects.Sprite, key: string, dt: number): void {
-    const [who, action] = key.split('/');
+    const cut = key.lastIndexOf('/');
+    const [who, action] = [key.slice(0, cut), key.slice(cut + 1)];
     let rest = this.rests.get(sprite);
     if (!rest) this.rests.set(sprite, (rest = this.fresh(sprite)));
     const moved = Math.abs(sprite.x - rest.x) + Math.abs(sprite.y - rest.y) > 0.5;
