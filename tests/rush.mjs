@@ -74,10 +74,12 @@ async function duel({ id, level, miri, limit, abilities, xp }) {
     boxes.sort((a, b) => Number(b.enemy.scripted) - Number(a.enemy.scripted) || far(a) - far(b));
     // Si nada le entra al rival, prueba con lo que haya en la sala: vainas, caños, tableros.
     const loose = quiet > 180 && quiet % 480 > 120 ? combat.hittables.map(({ rect }) => ({ box: rect })).filter(({ box }) => box.y < 4000) : [];
-    const goal = loose.sort((a, b) => far(a) - far(b))[0] ?? boxes[0] ?? (combat.hittables[0] && { box: combat.hittables[0].rect });
+    // Corwen, al final, no se golpea: hay que abrir las ruedas que siguen cerradas.
+    const wheels = (boxes[0]?.enemy.wheels ?? []).filter(({ open }) => !open).map(({ x, y }) => ({ box: { x: x - 22, y: y - 22, w: 44, h: 46 } }));
+    const goal = wheels.sort((a, b) => far(a) - far(b))[0] ?? loose.sort((a, b) => far(a) - far(b))[0] ?? boxes[0] ?? (combat.hittables[0] && { box: combat.hittables[0].rect });
     const walkTo = (x) => ['left', 'right', 'up', 'down', 'jump', 'attack', 'shoot'].forEach((action) => press(action, action === (x < player.x - 6 ? 'left' : x > player.x + 6 ? 'right' : '')));
     if (!goal) { press('left', false); press('right', false); continue; }
-    const main = goal.enemy;
+    const main = goal.enemy ?? boxes[0]?.enemy;
     // El piso de la excavadora cedió: hay que bajar por el hueco.
     if (id === 'varga' && main?.scripted && !main.visible) { walkTo(12 * 16); continue; }
     // El Trueno no se golpea: se levanta una antena y se espera el rayo. Tomás tampoco: quiere las chapas que se caen.
