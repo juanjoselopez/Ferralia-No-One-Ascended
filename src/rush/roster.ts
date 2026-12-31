@@ -42,7 +42,7 @@ export const RIVALS: readonly Rival[] = [
   { id: 'harrow', title: 'boss.harrow', room: 'al_deck', last: 'harrow.dead', face: 'portrait/harrow', final: true, helps: ['sprint'], frail: 2.3 },
   { id: 'auditor', title: 'boss.auditor', room: 'dk_bow', last: 'auditor.dead', face: 'portrait/auditor', final: true },
   { id: 'argument', title: 'boss.argument', room: 'si_last', last: 'argument.dead', face: 'portrait/argument', final: true, lends: ['suit', 'spark'], helps: ['fins'], frail: 2 },
-  { id: 'meridian', title: 'boss.meridian', room: 'nu_core', last: 'meridian.dead', face: 'portrait/meridian', final: true, helps: ['share'], frail: 1.9 },
+  { id: 'meridian', title: 'boss.meridian', room: 'nu_core', last: 'meridian.dead', face: 'portrait/meridian', final: true, helps: ['share'], frail: 2.8 },
   // Los demás: aparecen una sola vez.
   { id: 'stagnant', title: 'boss.stagnant', room: 'u_sump', spawn: 'right', last: 'stagnant.dead', face: 'stagnant/idle/0' },
   { id: 'weaver', title: 'boss.weaver', room: 'u_nest', spawn: 'right', last: 'weaver.dead', face: 'weaver/idle/0' },
