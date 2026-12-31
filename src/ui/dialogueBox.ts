@@ -21,8 +21,7 @@ export const PORTRAIT: Partial<Record<Line['who'], string>> = { unknown: 'miri',
 /** Retrato de quien habla, con la apariencia elegida para Rook. */
 export function faceOf(who: Line['who'], mood?: Line['mood']): string | undefined {
   if (who === 'marine') return undefined;
-  // Bronya no tiene cara propia para el choque: queda con la de siempre.
-  if (state.data.bronya && who === 'rook') return `portrait/bronya${mood && mood !== 'crash' ? `_${mood}` : ''}`;
+  if (state.data.bronya && who === 'rook') return `portrait/bronya${mood ? `_${mood}` : ''}`;
   if (state.data.bronya && who === 'nine') return 'portrait/bronya_nine';
   return `portrait/${PORTRAIT[who] ?? who}${mood ? `_${mood}` : ''}`;
 }

@@ -51,7 +51,7 @@ const extras = await g.page.evaluate(() => {
   const { player } = window.ferralia.game.scene.getScene('game');
   const names = Object.keys(player.texture.frames);
   const expected = names.filter((n) => /^nine\//.test(n)).map((n) => `bronya/${n}`);
-  expected.push('portrait/bronya', 'portrait/bronya_moved', 'portrait/bronya_glad', 'portrait/bronya_calm', 'portrait/bronya_nine',
+  expected.push('portrait/bronya', 'portrait/bronya_moved', 'portrait/bronya_glad', 'portrait/bronya_calm', 'portrait/bronya_nine', 'portrait/bronya_crash',
     ...[0,1,2].map((i) => `bronya/scene/pair12/${i}`));
   return expected.filter((n) => !player.texture.has(n));
 });

@@ -3,6 +3,7 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { state } from '../core/state';
 import type { Miri } from '../entities/miri';
 import type { GameScene } from '../scenes/game';
 
@@ -19,6 +20,8 @@ const PAPERS = [[40, 350], [26, -374], [9, 372], [-5, -356]] as const;
 const SHEET_SCALE = 0.62;
 const STARS = { count: 3, wide: 13, tall: 4, turnMs: 900 } as const;
 const HEAD_PX = 48;
+/** Bronya sentada queda más baja que Rook. */
+const BRONYA_HEAD_PX = 36;
 /** Donde queda Miri al final, frente a Rook. */
 const FACING_PX = 28;
 
@@ -52,7 +55,7 @@ export async function crash(game: GameScene): Promise<void> {
   game.fx.shake(4, 140);
   for (const { x } of [player, miri]) game.fx.puff(x, floor - 3, 0.9);
 
-  const clear = [dazed(game, player), dazed(game, miri)];
+  const clear = [dazed(game, player, state.data.bronya ? BRONYA_HEAD_PX : HEAD_PX), dazed(game, miri, HEAD_PX)];
   await game.wait(650);
   await game.talk('P-06-crash');
   player.frozen = true;
@@ -97,13 +100,13 @@ function scatter(game: GameScene, x: number, floor: number): Sheet[] {
 }
 
 /** Estrellas que dan vueltas sobre la cabeza. Devuelve cómo quitarlas. */
-function dazed(game: GameScene, who: Phaser.GameObjects.Sprite): () => void {
-  const stars = Array.from({ length: STARS.count }, () => game.add.image(who.x, who.y - HEAD_PX, ATLAS, 'fx/star/0').setTint(0xffd84a));
+function dazed(game: GameScene, who: Phaser.GameObjects.Sprite, head: number): () => void {
+  const stars = Array.from({ length: STARS.count }, () => game.add.image(who.x, who.y - head, ATLAS, 'fx/star/0').setTint(0xffd84a));
   const turn = game.tweens.addCounter({
     from: 0, to: Math.PI * 2, duration: STARS.turnMs, repeat: -1,
     onUpdate: (tween) => stars.forEach((star, i) => {
       const angle = (tween.getValue() ?? 0) + (i / STARS.count) * Math.PI * 2;
-      star.setPosition(who.x + Math.cos(angle) * STARS.wide, who.y - HEAD_PX + Math.sin(angle) * STARS.tall);
+      star.setPosition(who.x + Math.cos(angle) * STARS.wide, who.y - head + Math.sin(angle) * STARS.tall);
       star.setDepth(Math.sin(angle) < 0 ? who.depth - 1 : DEPTH.fx);
     }),
   });
