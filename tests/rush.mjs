@@ -18,6 +18,8 @@ function simulate(runs) {
   const finals = RIVALS.filter(({ final }) => final).map(({ id }) => id);
   const errors = new Set();
   const seen = { fights: [], cards: [], hp: [], abilities: [] };
+  // En qué tarjeta salió el Impulso.
+  const dash = [0, 0, 0];
   for (let run = 0; run < runs; run++) {
     rush.start(false);
     const { data } = rush;
@@ -30,6 +32,9 @@ function simulate(runs) {
       const prizes = offers.map(({ reward }) => reward).filter(({ kind }) => kind !== 'heart').map((reward) => JSON.stringify(reward));
       if (new Set(prizes).size < prizes.length) errors.add('un premio repetido entre las tarjetas');
       for (const { rival, level } of offers) if (level !== (data.beaten[rival] ?? 0) + 1 || level > (finals.includes(rival) ? 3 : 1)) errors.add(`${rival} sale en nivel ${level}`);
+      const at = offers.flatMap(({ reward }, i) => (reward.ability === 'dash' ? [i] : []));
+      if (at.length !== Number(!data.abilities.includes('dash'))) errors.add(`el Impulso sale en ${at.length} tarjetas en el combate ${data.won + 1}`);
+      if (at.length) dash[at[0]]++;
       if (!offers.some(({ rival }) => finals.includes(rival))) errors.add('ninguna tarjeta de un jefe final');
       // Al azar, siempre los que aparecen una vez, o siempre los finales.
       const mine = offers.filter(({ rival }) => run % 3 === 0 || finals.includes(rival) === (run % 3 === 1));
@@ -49,6 +54,13 @@ function simulate(runs) {
     if (data.maxHp !== 8 + hearts) errors.add('la vida no cuadra');
     seen.fights.push(data.won); seen.cards.push(cards); seen.hp.push(data.maxHp); seen.abilities.push(data.abilities.length);
   }
+  if (Math.min(...dash) * 5 < Math.max(...dash)) errors.add(`el Impulso sale casi siempre en la misma tarjeta: ${dash}`);
+  // Una partida guardada antes de esta regla también lo recibe.
+  rush.start(false);
+  rush.data.offers.forEach((offer) => (offer.reward = { kind: 'heart' }));
+  rush.save();
+  rush.resume();
+  if (!rush.data.offers.some(({ reward }) => reward.ability === 'dash')) errors.add('una partida vieja sigue sin ofrecer el Impulso');
   rush.forget();
   rush.leave();
   const range = Object.fromEntries(Object.entries(seen).map(([key, all]) => [key, `${Math.min(...all)}-${Math.max(...all)}`]));

@@ -138,6 +138,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-31 | Las armas suben más lento, salvo los tres primeros niveles, que llegan rápido y de forma gradual; las nuevas empiezan en el nivel 1, cada Núcleo da 40 de experiencia y el Guantelete no llega a la Carga rápida sin el Disparo cargado | Pedido del autor: tenía las armas casi al máximo en el capítulo 2 |
 | 2026-12-31 | Boss rush roguelike aparte de la historia: 45 combates como máximo, solo los jefes finales de capítulo llegan a nivel 3, un corazón cada tres combates y vida completa al empezar cada uno | Pedido del autor |
+| 2026-12-31 | En el boss rush, una de las tres tarjetas ofrece siempre el Impulso hasta obtenerlo | Pedido del autor |
 | 2026-12-31 | En el boss rush se empieza con 8 corazones, caer termina la partida y las 3 cartas de Miri se gastan al ganar | Propuesta de Claude, por confirmar |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -220,6 +221,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 ### 2026-12-31 · Boss rush: una partida aparte, de jefe en jefe
 
 - **Qué es** (pedido del autor): un modo roguelike en la portada, «Boss rush». Rook empieza sin habilidades, elige entre tres rivales al azar y se lleva el premio de la tarjeta: un nivel para un arma, un arma o una habilidad. Cada tarjeta muestra la cara, el nivel y el premio; el detalle se lee al moverse.
+- **El Impulso está siempre a mano** (pedido del autor): una de las tres tarjetas lo ofrece desde el primer combate, hasta que Rook lo consigue.
 - **Duración:** los 13 jefes finales vuelven en nivel 2 y nivel 3. Los otros 43 rivales aparecen una sola vez, y caben seis por partida: entre 39 y 45 combates. Se gana con los 13 vencidos en nivel 3.
 - **Niveles:** el rival vive más rápido (reloj, pasos y esperas). La vida no cambia.
 - **Vida:** 8 corazones al empezar, uno más cada tres victorias, y cada combate empieza con la vida completa. Si Rook cae, la partida termina.

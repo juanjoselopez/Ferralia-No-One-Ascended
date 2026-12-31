@@ -428,7 +428,7 @@ Un modo aparte de la historia. La partida vive en `src/rush/run.ts` y las pantal
 - **Roster** (`src/rush/roster.ts`): sala, suceso que cierra la pelea, cara y poderes. `helps` es lo que se echa de menos (la tarjeta avisa), `lends` lo que el lugar presta durante el combate (la escafandra bajo el agua), `frail` cuánto más daño recibe y `gentle` quien no se vence a golpes.
 - **Sin poderes.** `lacking('wind')` es verdadero solo en este modo y sin ese poder. Con eso cada jefe abre otra salida: Cardo se desgasta a golpes, el piso de Varga cede solo, la coraza de Rattigan deja pasar parte del daño. En la historia no cambia nada. **Todo jefe nuevo que exija un poder necesita la suya.**
 - **Niveles** (`src/rush/pace.ts`): `PACE` acelera el reloj, el cuerpo y las animaciones; `HASTE`, las esperas entre ataques. La vida no sube. El daño se empareja con la vida del rival para que un combate dure parecido con todos.
-- **Premios** (`src/rush/rewards.ts`): solo sale lo que se puede usar. Un chip pide la Chispa, y un poder que sirve contra pocos rivales deja de salir cuando ya cayeron.
+- **Premios** (`src/rush/rewards.ts`): una tarjeta ofrece siempre el Impulso (`FIRST`) hasta obtenerlo. Del resto, solo sale lo que se puede usar. Un chip pide la Chispa, y un poder que sirve contra pocos rivales deja de salir cuando ya cayeron.
 - **Combate** (`src/rush/duel.ts`): reemplaza a la apertura y al cierre de `bossFight`, sin charlas. Miri está en `src/rush/ally.ts`.
 - **Guardado:** `ferralia.rush`, aparte. Durante el modo `state.sandbox` impide tocar la partida de la historia. Salir a mitad de un combate devuelve a la elección, con las mismas tarjetas.
 

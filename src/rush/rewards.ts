@@ -21,6 +21,8 @@ const NICHE: Partial<Record<Ability, readonly string[]>> = {
   hook: ['mother'], shackle: ['aire', 'auditor', 'agua'], swap: ['aire', 'auditor'], chime: ['grit'], share: ['meridian', 'hedge', 'china', 'board'],
   fins: ['argument', 'sentinel', 'choir', 'tomas', 'cerberus'], drylight: ['argument', 'sentinel', 'cerberus'],
 };
+/** La primera habilidad: una de las tarjetas la ofrece siempre, hasta que Rook la consigue. */
+const FIRST: Ability = 'dash';
 /** Qué tan seguido sale cada clase de premio. */
 const WEIGHT = { level: 5, ability: 5, weapon: 2 } as const;
 
@@ -51,9 +53,12 @@ function pool(data: RunData, open: (rival: string) => boolean): Record<keyof typ
   };
 }
 
+/** Falta la primera habilidad y ninguna de estas tarjetas la ofrece. */
+export const missesFirst = ({ abilities }: RunData, rewards: readonly Reward[]): boolean => !abilities.includes(FIRST) && !rewards.some((reward) => reward.kind === 'ability' && reward.ability === FIRST);
+
 export function drawRewards(data: RunData, count: number, open: (rival: string) => boolean): Reward[] {
   const left = pool(data, open);
-  const out: Reward[] = [];
+  const out: Reward[] = missesFirst(data, []) ? [{ kind: 'ability', ability: FIRST }] : [];
   while (out.length < count) {
     const kinds = (Object.keys(WEIGHT) as (keyof typeof WEIGHT)[]).filter((kind) => left[kind].length);
     if (!kinds.length) break;

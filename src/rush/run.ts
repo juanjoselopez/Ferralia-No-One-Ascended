@@ -6,7 +6,7 @@
 import { type Chip, read, state, write } from '../core/state';
 import type { Ability } from '../core/types';
 import type { MeleeId, RangedId, WeaponId } from '../data/skills';
-import { apply, describe, drawRewards, gearOf, type Reward, type RewardView } from './rewards';
+import { apply, describe, drawRewards, gearOf, missesFirst, type Reward, type RewardView } from './rewards';
 import { EXTRAS, FINALS, type Rival, rivalOf } from './roster';
 
 const RUN_KEY = 'ferralia.rush';
@@ -120,7 +120,8 @@ class Rush {
     if (saved?.version !== RUN_VERSION) return false;
     this.offer = undefined;
     this.data = saved;
-    if (!saved.offers.length) this.deal();
+    // Una partida de antes de que el Impulso saliera siempre reparte otra vez.
+    if (!saved.offers.length || missesFirst(saved, saved.offers.map(({ reward }) => reward))) this.deal();
     this.dress();
     return true;
   }
@@ -169,7 +170,8 @@ class Rush {
       const pick = (extras.length && !due && (!finals.length || Math.random() < EXTRA_CHANCE) ? extras : finals).shift();
       if (pick) picks.push(pick);
     }
-    const rewards = drawRewards(data, picks.length, this.open);
+    // Mezclados: el Impulso puede tocar en cualquiera de las tarjetas.
+    const rewards = shuffled(drawRewards(data, picks.length, this.open));
     data.offers = shuffled(picks).map(({ id }, i) => ({ rival: id, level: (data.beaten[id] ?? 0) + 1, reward: rewards[i] ?? { kind: 'heart' } }));
     this.save();
   }
