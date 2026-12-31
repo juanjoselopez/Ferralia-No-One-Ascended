@@ -421,6 +421,17 @@ Los del Subsuelo y los biomas siguientes están en [BIOMAS.md](BIOMAS.md).
 
 Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para todos los jefes: aviso visual y sonoro de al menos 0,5 s, reintento desde la última fase alcanzada y siempre una forma de ganar sin recibir daño.
 
+### Boss rush
+
+Un modo aparte de la historia. La partida vive en `src/rush/run.ts` y las pantallas en `src/scenes/rush.ts`; el combate ocurre en la sala de cada rival, con su código de siempre.
+
+- **Roster** (`src/rush/roster.ts`): sala, suceso que cierra la pelea, cara y poderes. `helps` es lo que se echa de menos (la tarjeta avisa), `lends` lo que el lugar presta durante el combate (la escafandra bajo el agua), `frail` cuánto más daño recibe y `gentle` quien no se vence a golpes.
+- **Sin poderes.** `lacking('wind')` es verdadero solo en este modo y sin ese poder. Con eso cada jefe abre otra salida: Cardo se desgasta a golpes, el piso de Varga cede solo, la coraza de Rattigan deja pasar parte del daño. En la historia no cambia nada. **Todo jefe nuevo que exija un poder necesita la suya.**
+- **Niveles** (`src/rush/pace.ts`): `PACE` acelera el reloj, el cuerpo y las animaciones; `HASTE`, las esperas entre ataques. La vida no sube. El daño se empareja con la vida del rival para que un combate dure parecido con todos.
+- **Premios** (`src/rush/rewards.ts`): solo sale lo que se puede usar. Un chip pide la Chispa, y un poder que sirve contra pocos rivales deja de salir cuando ya cayeron.
+- **Combate** (`src/rush/duel.ts`): reemplaza a la apertura y al cierre de `bossFight`, sin charlas. Miri está en `src/rush/ally.ts`.
+- **Guardado:** `ferralia.rush`, aparte. Durante el modo `state.sandbox` impide tocar la partida de la historia. Salir a mitad de un combate devuelve a la elección, con las mismas tarjetas.
+
 ## 4. Arte
 
 - Pixel art con estética anime; personajes de 32 a 48 px y unas tres cabezas de alto.
@@ -479,6 +490,7 @@ src/
                      camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding;
                      fondos: backdrop y gaze; apoyos: supports y rigging)
   story/             Qué ocurre en cada sala
+  rush/              Boss rush: partida, rivales, premios, niveles y Miri
   data/              Biomas, salas, habilidades, técnicas, misiones, colección y diálogos
   dev/               Modo desarrollador: notas de prueba y repetición
   ui/                Cuadro de diálogo, menús, avisos y vida
@@ -604,6 +616,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
 - **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 10; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, con `--saltos=archivo` anota lo que aparece o desaparece de golpe, con `--pelicula=carpeta` guarda cuadros de las escenas, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello, Guardia, Impulso de fase, Tormenta, Cadena, Carrera o Riel, `tests/afloat.mjs` comprueba que ninguna plataforma ni objeto quede en el aire, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde (con un número prueba desde ese capítulo), `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/volt.mjs` el pulso, las llaves, los poderes, las técnicas y los encargos del 8, `tests/hull.mjs` las grúas, el envión, las torretas, la marejada, los poderes y los encargos del 9, `tests/ledger.mjs` lo que se quita y vuelve, la cadena, el Canje, las balanzas, la tiza y los encargos del 10, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` y `tests/playnotes.mjs` repiten lo que el autor anotó jugando (la segunda revisa además, en los datos de todas las salas, que ninguna puerta deje un hueco por arriba y que toda bajada se vea), y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
+- **Boss rush:** `node tests/rush.mjs` simula 300 partidas para revisar las reglas y pelea contra los 56 rivales sin ninguna habilidad, en tiempo acelerado. Acepta una lista y un nivel (`cardo,varga 3`) y `--miri`.
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
 - **Escritura:** revisar en cada cambio de guion que nada revele el género de Rook.
@@ -643,6 +656,7 @@ Cada uno tiene una prueba que falla si vuelve.
 | Al bucear en un estanque viejo, Rook salía por abajo del mapa | Esos estanques nunca habían tenido fondo: antes se flotaba | El fondo de la sala es el fondo del agua (`swim.ts`) |
 | Un objeto tapaba a otro que estaba más cerca | Se elegía el primero de la lista | Se elige el más cercano (`interactions.ts`) |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
+| Rook quedaba para siempre debajo del suelo en el Silo | Caía por un hueco durante una escena, el borde del mundo lo frenaba y ese lugar se anotaba como firme | Bajo la sala nada es suelo (`trackGround`); `tests/rush.mjs argument` lo repite |
 
 ### Modo desarrollador: notas de prueba
 

@@ -137,6 +137,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-25 | La portada tiene música propia: suave, misteriosa y que crece de a poco | Pedido del autor |
 | 2026-12-24 | Desde el capítulo 3 se viaja entre Faros ya visitados | Propuesta: el mundo ya es grande y las secundarias lo cruzan |
 | 2026-12-31 | Las armas suben más lento, salvo los tres primeros niveles, que llegan rápido y de forma gradual; las nuevas empiezan en el nivel 1, cada Núcleo da 40 de experiencia y el Guantelete no llega a la Carga rápida sin el Disparo cargado | Pedido del autor: tenía las armas casi al máximo en el capítulo 2 |
+| 2026-12-31 | Boss rush roguelike aparte de la historia: 45 combates como máximo, solo los jefes finales de capítulo llegan a nivel 3, un corazón cada tres combates y vida completa al empezar cada uno | Pedido del autor |
+| 2026-12-31 | En el boss rush se empieza con 8 corazones, caer termina la partida y las 3 cartas de Miri se gastan al ganar | Propuesta de Claude, por confirmar |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
@@ -214,6 +216,18 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-31 · Boss rush: una partida aparte, de jefe en jefe
+
+- **Qué es** (pedido del autor): un modo roguelike en la portada, «Boss rush». Rook empieza sin habilidades, elige entre tres rivales al azar y se lleva el premio de la tarjeta: un nivel para un arma, un arma o una habilidad. Cada tarjeta muestra la cara, el nivel y el premio; el detalle se lee al moverse.
+- **Duración:** los 13 jefes finales vuelven en nivel 2 y nivel 3. Los otros 43 rivales aparecen una sola vez, y caben seis por partida: entre 39 y 45 combates. Se gana con los 13 vencidos en nivel 3.
+- **Niveles:** el rival vive más rápido (reloj, pasos y esperas). La vida no cambia.
+- **Vida:** 8 corazones al empezar, uno más cada tres victorias, y cada combate empieza con la vida completa. Si Rook cae, la partida termina.
+- **Ningún rival exige un poder.** Los que en la historia lo piden tienen otra salida solo en este modo, más lenta, y la tarjeta avisa qué falta.
+- **Cartas de Miri:** a veces queda una al ganar. Con tres se la puede llamar: vuela, esquiva, tira bombas y nada la lastima. Entra con un globo desafiante y festeja con otro. Las cartas se gastan al ganar. El Trueno y Tomás no se vencen a golpes: ahí no se ofrece.
+- **Guardado:** solo, después de cada combate, aparte de la historia. El código Bronya vale para una partida nueva de este modo.
+- **De paso:** quien caía por un hueco durante una escena podía quedar para siempre bajo el suelo, también en la historia. Ya vuelve arriba.
+- **Archivos:** `src/rush/`, `src/scenes/rush.ts`, `src/i18n/rush.ts`, `tools/art/rush.py` y la acción `bomb` de Miri. Cómo funciona: [DISENO_TECNICO.md](DISENO_TECNICO.md#boss-rush). **Prueba:** `node tests/rush.mjs`.
 
 ### 2026-12-30 · Revisión de 17 fichas de diálogo
 

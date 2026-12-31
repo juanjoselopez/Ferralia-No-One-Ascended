@@ -12,6 +12,49 @@ const only = args[0] && args[0] !== 'todos' ? args[0].split(',') : undefined;
 const PAGES = Number(process.env.PAGES ?? 4);
 const LIMIT_S = Number(process.env.LIMIT ?? 240);
 
+/** Corre dentro de la página: juega muchas partidas sin pelear, eligiendo de varias formas, y revisa las reglas. */
+function simulate(runs) {
+  const { rush, RIVALS } = window.ferralia;
+  const finals = RIVALS.filter(({ final }) => final).map(({ id }) => id);
+  const errors = new Set();
+  const seen = { fights: [], cards: [], hp: [], abilities: [] };
+  for (let run = 0; run < runs; run++) {
+    rush.start(false);
+    const { data } = rush;
+    if (data.abilities.length || Object.values(data.xp).some(Boolean)) errors.add('empieza con algo aprendido');
+    let [cards, hearts] = [0, 0];
+    while (!rush.complete) {
+      const { offers } = data;
+      if (!offers.length || (offers.length < 3 && finals.filter((id) => (data.beaten[id] ?? 0) < 3).length > 2)) errors.add(`solo ${offers.length} tarjetas en el combate ${data.won + 1}`);
+      if (new Set(offers.map(({ rival }) => rival)).size < offers.length) errors.add('un rival repetido entre las tarjetas');
+      const prizes = offers.map(({ reward }) => reward).filter(({ kind }) => kind !== 'heart').map((reward) => JSON.stringify(reward));
+      if (new Set(prizes).size < prizes.length) errors.add('un premio repetido entre las tarjetas');
+      for (const { rival, level } of offers) if (level !== (data.beaten[rival] ?? 0) + 1 || level > (finals.includes(rival) ? 3 : 1)) errors.add(`${rival} sale en nivel ${level}`);
+      if (!offers.some(({ rival }) => finals.includes(rival))) errors.add('ninguna tarjeta de un jefe final');
+      // Al azar, siempre los que aparecen una vez, o siempre los finales.
+      const mine = offers.filter(({ rival }) => run % 3 === 0 || finals.includes(rival) === (run % 3 === 1));
+      const from = mine.length ? mine : offers;
+      const offer = from[Math.floor(Math.random() * from.length)];
+      rush.engage(offer, data.cards >= 3);
+      rush.begin(0);
+      const saved = JSON.parse(JSON.stringify(data));
+      const spoils = rush.win(1000);
+      cards += Number(spoils.card);
+      hearts += Number(offer.reward.kind === 'heart') + Number(spoils.heart);
+      if (spoils.heart !== (data.won % 3 === 0)) errors.add('el corazón no llega cada tres combates');
+      if (offer.reward.kind !== 'heart' && JSON.stringify([saved.abilities, saved.xp, saved.gifts]) === JSON.stringify([data.abilities, data.xp, data.gifts])) errors.add(`el premio ${JSON.stringify(offer.reward)} no da nada`);
+      if (data.won > 45) { errors.add('más de 45 combates'); break; }
+    }
+    if (finals.some((id) => data.beaten[id] !== 3)) errors.add('termina sin vencer a todos en nivel 3');
+    if (data.maxHp !== 8 + hearts) errors.add('la vida no cuadra');
+    seen.fights.push(data.won); seen.cards.push(cards); seen.hp.push(data.maxHp); seen.abilities.push(data.abilities.length);
+  }
+  rush.forget();
+  rush.leave();
+  const range = Object.fromEntries(Object.entries(seen).map(([key, all]) => [key, `${Math.min(...all)}-${Math.max(...all)}`]));
+  return { errors: [...errors], range };
+}
+
 /** Corre dentro de la página: pelea un combate entero y cuenta cómo fue. */
 async function duel({ id, level, miri, limit, abilities, xp }) {
   const { game, state, rush, RIVALS, input } = window.ferralia;
@@ -135,8 +178,10 @@ async function duel({ id, level, miri, limit, abilities, xp }) {
 
 const first = await openGame();
 const all = await first.page.evaluate(() => window.ferralia.RIVALS.map(({ id, final }) => ({ id, final })));
+const { errors: broken, range } = await first.page.evaluate(simulate, 300);
+console.log(broken.length ? `Partidas con errores: ${broken.join('; ')}` : `300 partidas simuladas: ${range.fights} combates, ${range.cards} cartas de Miri, ${range.hp} de vida y ${range.abilities} habilidades al final`);
 const jobs = all.filter(({ id }) => !only || only.includes(id)).flatMap(({ id, final }) => (args[1] ? [Number(args[1])] : final ? [1, 3] : [1]).map((level) => ({ id, level })));
-const failed = [];
+const failed = broken.length ? ['las reglas de la partida'] : [];
 const pages = [first, ...(await Promise.all(Array.from({ length: Math.min(PAGES, jobs.length) - 1 }, openGame)))];
 await Promise.all(pages.map(async (g) => {
   await g.page.evaluate(() => { const { game } = window.ferralia; game.loop.stop(); });
