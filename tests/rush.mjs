@@ -2,6 +2,7 @@
  * Boss rush: cada rival tiene que poder vencerse sin ninguna habilidad, en todos sus niveles.
  * Un jugador automático pelea con la llave y el guantelete, sin morir, en tiempo acelerado y sin dibujar.
  * Uso: node tests/rush.mjs [rival,rival…] [nivel] [--miri]
+ * Con WITH=dash,boots pelea con esas habilidades, y con XP=400 lleva las armas a ese punto.
  */
 import { openGame } from './browser.mjs';
 
@@ -12,11 +13,12 @@ const PAGES = Number(process.env.PAGES ?? 4);
 const LIMIT_S = Number(process.env.LIMIT ?? 240);
 
 /** Corre dentro de la página: pelea un combate entero y cuenta cómo fue. */
-async function duel({ id, level, miri, limit, abilities }) {
+async function duel({ id, level, miri, limit, abilities, xp }) {
   const { game, state, rush, RIVALS, input } = window.ferralia;
   const { room, spawn } = RIVALS.find((rival) => rival.id === id);
   rush.start(false);
   rush.data.abilities.push(...abilities);
+  if (xp) for (const weapon of Object.keys(rush.data.xp)) rush.data.xp[weapon] = xp;
   const offer = { rival: id, level, reward: { kind: 'heart' } };
   rush.data.offers = [offer];
   rush.engage(offer, miri);
@@ -31,7 +33,12 @@ async function duel({ id, level, miri, limit, abilities }) {
   };
   const report = { id, level, seconds: 0, hits: 0, damage: 0, longest: 0 };
   let [frame, hp, quiet, clock, side] = [0, state.data.hp, 0, window.__clock ?? game.loop.time, 1];
+  // Las animaciones de Phaser miran la hora de la máquina: aquí el tiempo es el del combate.
+  Date.now = () => Math.round(1.8e12 + clock);
   const life = new Map();
+  // Las antenas del Trueno: cuál toca, y cuáles ya abrieron su traba.
+  const spent = new Set();
+  let rod = 0;
   let started;
   while (frame < limit * 60) {
     frame++;
@@ -60,33 +67,51 @@ async function duel({ id, level, miri, limit, abilities }) {
     quiet = hurt || player.frozen ? 0 : quiet + 1;
     report.longest = Math.max(report.longest, Math.round(quiet / 60));
     if (player.frozen) { for (const action of held.keys()) press(action, false); continue; }
-    const boxes = combat.enemies.filter((enemy) => enemy.active && enemy.hp > 0).map((enemy) => ({ enemy, box: enemy.hitbox() })).filter(({ box }) => box.y < 4000 && box.w > 2);
+    const boxes = combat.enemies.filter((enemy) => enemy.active && enemy.hp > 0 && enemy.speaks !== false && !enemy.broken).map((enemy) => ({ enemy, box: enemy.hitbox() })).filter(({ box }) => box.y < 4000 && box.w > 2);
     const far = ({ box }) => Math.hypot(box.x + box.w / 2 - player.x, box.y + box.h / 2 - player.y + 20);
+    // De las torretas, la única que se alcanza desde el suelo.
+    if (id === 'hulk') boxes.splice(0, boxes.length, ...boxes.filter(({ box }) => box.y > 180));
     boxes.sort((a, b) => Number(b.enemy.scripted) - Number(a.enemy.scripted) || far(a) - far(b));
-    const goal = boxes[0] ?? (combat.hittables[0] && { box: combat.hittables[0].rect });
+    // Si nada le entra al rival, prueba con lo que haya en la sala: vainas, caños, tableros.
+    const loose = quiet > 180 && quiet % 480 > 120 ? combat.hittables.map(({ rect }) => ({ box: rect })).filter(({ box }) => box.y < 4000) : [];
+    const goal = loose.sort((a, b) => far(a) - far(b))[0] ?? boxes[0] ?? (combat.hittables[0] && { box: combat.hittables[0].rect });
     const walkTo = (x) => ['left', 'right', 'up', 'down', 'jump', 'attack', 'shoot'].forEach((action) => press(action, action === (x < player.x - 6 ? 'left' : x > player.x + 6 ? 'right' : '')));
     if (!goal) { press('left', false); press('right', false); continue; }
     const main = goal.enemy;
     // El piso de la excavadora cedió: hay que bajar por el hueco.
     if (id === 'varga' && main?.scripted && !main.visible) { walkTo(12 * 16); continue; }
+    // El Trueno no se golpea: se levanta una antena y se espera el rayo. Tomás tampoco: quiere las chapas que se caen.
+    if (id === 'thunder') {
+      if (hurt) spent.add(rod);
+      if (spent.has(rod)) rod = (rod + 1) % 4;
+      const lure = scene.storm.lures[rod];
+      const spot = lure.x + (lure.x < 320 ? 1 : -1) * (lure.raised ? 60 : 20);
+      walkTo(spot);
+      if (!lure.raised && Math.abs(spot - player.x) < 8) { press(lure.x > player.x ? 'right' : 'left', player.facing * (lure.x - player.x) < 0); press('attack', frame % 40 < 5); }
+      continue;
+    }
+    if (id === 'tomas' && main?.scripted) { walkTo(main.carrying || !main.tag ? main.x : main.tag.x); press('jump', frame % 60 < 10); continue; }
     // Dos llaves: hay que pararse en una punta y después en la otra.
     if (id === 'argument' && main?.phase === 2) { walkTo(main.keys[main.used === 0 ? 1 : 0]); continue; }
     const { box } = goal;
     const [left, right] = [box.x - player.x, box.x + box.w - player.x];
     // Se acerca hasta tenerlo a tiro de llave, y cada tanto cambia de lado.
     if (frame % 600 === 0) side = -side;
-    const near = left > 26 ? 1 : right < -26 ? -1 : 0;
+    const above = player.y - 40 - (box.y + box.h);
+    const close = above > 40 ? -4 : 26;
+    const near = left > close ? 1 : right < -close ? -1 : 0;
     const face = Math.sign(left + right) || side;
     press('right', near > 0 || (!near && face > 0 && player.facing < 0));
     press('left', near < 0 || (!near && face < 0 && player.facing > 0));
-    const above = player.y - 40 - (box.y + box.h);
     const wet = scene.water?.at?.(player.x, player.y - 20);
     press('up', above > 6);
     press('down', Boolean(wet) && box.y > player.y);
     const wantsJump = (above > -10 && Math.abs(left + right) < 220) || (near !== 0 && player.body.blocked[near > 0 ? 'right' : 'left']);
     press('jump', Boolean(wantsJump) && frame % 50 < 22);
     // Si está lejos o alto, dispara; si no, golpea.
-    const shoot = Math.abs(near ? Math.min(Math.abs(left), Math.abs(right)) : 0) > 40 || above > 40;
+    // A ratos cambia de arma: hay a quien no le entra dos veces la misma.
+    const swap = quiet % 600 > 150 && quiet % 600 < 420;
+    const shoot = swap || Math.abs(near ? Math.min(Math.abs(left), Math.abs(right)) : 0) > 40 || above > 40;
     press('attack', !shoot && frame % 14 < 5);
     press('shoot', shoot && frame % 16 < 6);
   }
@@ -117,7 +142,7 @@ await Promise.all(pages.map(async (g) => {
     const errors = g.errors.length;
     let line;
     try {
-      const { won, ...rest } = await g.page.evaluate(duel, { ...job, miri: MIRI, limit: LIMIT_S, abilities: (process.env.WITH ?? '').split(',').filter(Boolean) });
+      const { won, ...rest } = await g.page.evaluate(duel, { ...job, miri: MIRI, limit: LIMIT_S, abilities: (process.env.WITH ?? '').split(',').filter(Boolean), xp: Number(process.env.XP ?? 0) });
       line = `${won ? 'bien ' : 'FALLA'} ${job.id} nivel ${job.level}: ${rest.seconds} s, ${rest.hits} golpes recibidos, ${rest.longest} s sin daño${won ? '' : ` ${JSON.stringify(rest)}`}`;
       if (!won) failed.push(job.id);
     } catch (error) {

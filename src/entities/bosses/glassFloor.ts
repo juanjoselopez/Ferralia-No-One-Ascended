@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
+import { lacking } from '../../rush/run';
 import type { GameScene } from '../../scenes/game';
 
 /** Ocho casilleros de cuatro baldosas. */
@@ -40,7 +41,9 @@ export class GlassFloor {
     const x = (CELLS.from + (cell + 0.5) * CELLS.w) * TILE;
     for (let i = 0; i < 6; i++) game.fx.spark(x + (i - 2.5) * 10, this.row * TILE + 4);
     // Siempre queda dónde pararse: el casillero que se rompió primero vuelve a cerrarse.
-    if (this.broken.length > CELLS.most) this.fix(this.broken.shift() ?? 0);
+    // En el boss rush, sin las Botas ni el Impulso no se cruzan dos huecos seguidos: se cierran antes.
+    const most = CELLS.most - (lacking('boots') ? 2 : 0) - (lacking('dash') ? 2 : 0);
+    if (this.broken.length > most) this.fix(this.broken.shift() ?? 0);
     this.steady();
   }
 

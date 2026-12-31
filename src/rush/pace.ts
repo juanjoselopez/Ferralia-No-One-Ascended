@@ -15,12 +15,12 @@ export const spam = (): number => HASTE[rush.level - 1] ?? 1;
 
 /**
  * La historia sube la vida de los jefes al ritmo en que crece Rook. Aquí cualquiera puede ser el primero,
- * así que los golpes rinden más contra quien tiene más vida: un combate dura parecido con todos.
+ * así que los golpes rinden más contra quien tiene más vida, y menos contra quien tiene poca: un combate dura parecido con todos.
  */
-const EVEN = { base: 24, share: 0.3, most: 210 } as const;
+const EVEN = { base: 36, share: 0.32, most: 210 } as const;
 const yieldOf = (hp: number): number => {
   const life = Math.min(EVEN.most, hp);
-  return Math.max(1, life / (EVEN.base + life * EVEN.share));
+  return life / (EVEN.base + life * EVEN.share);
 };
 
 /** Todo lo que se mueve con el cuerpo de un rival, como la cubierta de la Draga, va a su mismo ritmo. */

@@ -7,6 +7,7 @@ import { state } from '../core/state';
 import { BOSS_XP } from '../data/skills';
 import { Cerberus } from '../entities/bosses/cerberus';
 import { Tomas } from '../entities/bosses/tomas';
+import { rush } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { dropGate, type Gate } from './devices';
@@ -86,7 +87,7 @@ const diver: Story = (game) => {
   game.locked = true;
   void game.wait(700).then(async () => {
     let at = 36 * TILE;
-    if (!state.has('C11-diver')) {
+    if (!state.has('C11-diver') && !rush.on) {
       ui.letterbox(true);
       const suit = await lastErrand(game);
       at = suit.x;

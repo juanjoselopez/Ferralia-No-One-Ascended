@@ -7,6 +7,7 @@ import { state } from '../core/state';
 import { CABIN_GATE, HULL_SWITCH } from '../data/rooms/hulls';
 import { BOSS_XP } from '../data/skills';
 import { Buyers } from '../entities/bosses/buyers';
+import { rush } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addShutter, addSwitch } from './devices';
@@ -62,6 +63,8 @@ const deck: Story = (game) => {
   if (state.has('C9-buyers-end')) return audio.music('hull4');
   if (state.has('buyers.dead')) return void sameKeys(game, undefined);
   const { player } = game;
+  // En el boss rush la pelea empieza ya: Rook está en medio de los cuatro.
+  if (rush.on) player.body.reset(20 * TILE, FLOOR * TILE);
   void game.until(() => player.x > 17 * TILE && player.grounded && !player.frozen).then(async () => {
     const boss = addBoss(game, new Buyers(game, FLOOR * TILE, SIDES));
     // Bajan del puente de un salto, uno detrás de otro. Nadie quiere ser el último.

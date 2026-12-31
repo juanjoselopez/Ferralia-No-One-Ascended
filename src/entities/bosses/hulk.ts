@@ -9,6 +9,7 @@ import { ATLAS } from '../../core/assets';
 import type { GameScene } from '../../scenes/game';
 import { barrel, fireShell } from '../../systems/cargo';
 import { Tilt } from '../../systems/tilt';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import { Enemy, type Hit, type HitResult } from '../enemy';
 
@@ -171,7 +172,8 @@ export class Hulk extends Boss {
   private lose(): void {
     if (this.hp <= 0) return;
     super.takeHit({ damage: this.maxHp * GUN_SHARE, x: this.x, y: this.y, kind: 'shot' });
-    if (this.guns.length - this.living.length < 2 || this.lifted) return;
+    // Las otras dos están en alto: en el boss rush sin las Botas, con la del suelo alcanza.
+    if (this.guns.length - this.living.length < (lacking('boots') ? 1 : 2) || this.lifted) return;
     this.lifted = true;
     this.line.clear();
     this.perform(() => undefined, 1e9);

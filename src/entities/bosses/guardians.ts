@@ -6,6 +6,7 @@ import { ATLAS } from '../../core/assets';
 import type { GameScene } from '../../scenes/game';
 import { bead } from '../../systems/beads';
 import type { Socket } from '../../systems/shares';
+import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
 
@@ -15,7 +16,7 @@ const within = (x: number): number => Math.min(EAST, Math.max(WEST, x));
 
 // -------------------------------------------------------------- El Seto
 
-const HEDGE = { hp: 178, regen: 3.4, bigger: 0.17, tough: 0.5, leapMs: 760, crouchMs: 520, restMs: 760, roarMs: 640, thornSpeed: 190, waterMs: 11500 } as const;
+const HEDGE = { sip: 0.25, hp: 178, regen: 3.4, bigger: 0.17, tough: 0.5, leapMs: 760, crouchMs: 520, restMs: 760, roarMs: 640, thornSpeed: 190, waterMs: 11500 } as const;
 
 /** Un león de hojas. Crece con el agua de las fuentes: hay que dejarlo sin ella. Cortarlo lo enoja. */
 export class Hedge extends Boss {
@@ -47,7 +48,8 @@ export class Hedge extends Boss {
     this.setScale(this.scaleX + (1 + fed * HEDGE.bigger - this.scaleX) * Math.min(1, dt / 500));
     this.art.clear();
     if (this.game.player.frozen) return;
-    this.hp = Math.min(this.maxHp, this.hp + (fed * HEDGE.regen * dt) / 1000);
+    // Boss rush sin Compartir: no hay cómo cerrarle las fuentes, así que toma bastante menos.
+    this.hp = Math.min(this.maxHp, this.hp + (fed * HEDGE.regen * (lacking('share') ? HEDGE.sip : 1) * dt) / 1000);
     for (const well of this.wells) if (well.on) {
       // Se ve por dónde toma: una raíz mojada que va de la fuente a la pata.
       this.art.lineStyle(4, 0x3a7a4a, 0.9).beginPath().moveTo(well.x, FLOOR - 2);
@@ -137,7 +139,7 @@ export class Hedge extends Boss {
   }
 
   override takeHit(hit: Hit): HitResult {
-    return super.takeHit({ ...hit, damage: hit.damage * (this.fed === 2 ? HEDGE.tough : this.fed === 1 ? 0.75 : 1) });
+    return super.takeHit({ ...hit, damage: hit.damage * (this.fed === 2 && !lacking('share') ? HEDGE.tough : this.fed ? 0.75 : 1) });
   }
 }
 
