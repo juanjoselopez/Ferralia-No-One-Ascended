@@ -34,6 +34,8 @@ Reúne lo que no es planificación ([PROYECTO.md](PROYECTO.md)) ni historia ([GU
 | Cuaderno | I o Tab | Select, y luego izquierda o derecha | Ícono del mapa |
 | Pausa | Esc | Start | Ícono |
 
+**Controles táctiles** (`src/ui/touch.ts`): la cruceta es una sola zona de ocho rumbos. El pulgar cambia de dirección deslizándose, sin levantarse, y entre las flechas no hay huecos. Cada dedo se sigue por separado. El pulgar derecho también puede rodar entre saltar, golpear, disparar e Impulso; los demás botones solo responden al tocarlos. Se comprueba con `node tests/touch.mjs`.
+
 Con arriba se apuntan hacia lo alto el golpe y el disparo. Abajo y saltar deja caer de una plataforma.
 
 ### Valores iniciales

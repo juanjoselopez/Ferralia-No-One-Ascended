@@ -142,6 +142,7 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-31 | En el boss rush se empieza con 8 corazones, caer termina la partida y las 3 cartas de Miri se gastan al ganar | Propuesta de Claude, por confirmar |
 | 2026-12-31 | Modo difícil opcional al empezar: misma vida y mismo daño, enemigos algo más rápidos e insistentes, una barrera de 0,3 s y un ataque final para cada jefe de capítulo. Es también el nivel 3 del boss rush | Pedido del autor: «desafiante, mas no injusto o injugable» |
 | 2026-12-31 | La barrera empieza cuando el enemigo recibe un golpe, el Disparo cargado la atraviesa y la dificultad no se cambia a mitad de partida | Propuesta de Claude, por confirmar |
+| 2026-12-31 | En el teléfono, la cruceta es una sola zona: el pulgar cambia de dirección deslizándose y cada dedo se sigue por separado | Pedido del autor: incomodaba saltar en movimiento y cambiar de dirección |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia

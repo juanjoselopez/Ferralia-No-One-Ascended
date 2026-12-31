@@ -6,10 +6,10 @@ import { chromium } from 'playwright';
 /** Con FERRALIA_GAME se prueba otra compilación, sin tocar `dist`. */
 const GAME = process.env.FERRALIA_GAME ? pathToFileURL(process.env.FERRALIA_GAME) : new URL('../dist/index.html', import.meta.url);
 
-export async function openGame() {
+export async function openGame({ page: options = {} } = {}) {
   const executablePath = [process.env.FERRALIA_CHROMIUM, '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find(existsSync);
   const browser = await chromium.launch({ ...(executablePath && { executablePath }), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
+  const page = await browser.newPage({ viewport: { width: 640, height: 360 }, ...options });
   const errors = [];
   page.on('pageerror', (error) => errors.push((error.stack ?? error.message).split('\n').slice(0, 5).join(' ← ').slice(0, 900)));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));

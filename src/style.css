@@ -3,10 +3,11 @@ html, body { margin: 0; height: 100%; background: #0d0a18; overflow: hidden; tou
 #game canvas { grid-area: 1 / 1; image-rendering: pixelated; display: block; }
 #game canvas.smooth { image-rendering: auto; }
 
+/* La capa entera recibe los dedos y decide a qué botón van: los botones solo se dibujan. */
+#touch:not([hidden]) { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #touch button {
-  position: fixed; width: 15vmin; height: 15vmin; padding: 0; border-radius: 50%;
+  position: absolute; width: 15vmin; height: 15vmin; padding: 0; border-radius: 50%; pointer-events: none;
   border: 2px solid #f2d7b088; background: #1a122899; color: #f2d7b0; font: 700 4.6vmin system-ui, sans-serif;
-  user-select: none; -webkit-user-select: none; touch-action: none;
 }
 #touch button.on { background: #c4622dcc; }
 #rotate { display: none; }

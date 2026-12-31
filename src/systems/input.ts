@@ -19,6 +19,8 @@ const KEYS: Record<string, Action[]> = {
   KeyH: ['tools'], KeyM: ['map'], KeyI: ['notes'], Tab: ['notes'], Escape: ['pause'], KeyP: ['pause'],
 };
 
+const OPPOSITE: Partial<Record<Action, Action>> = { left: 'right', right: 'left', up: 'down', down: 'up' };
+
 /** Índices del mapeo estándar de controles. */
 const PAD: Record<number, Action> = {
   0: 'jump', 1: 'shoot', 2: 'attack', 3: 'interact', 4: 'spark', 5: 'dash', 6: 'arm', 7: 'gun', 10: 'tools', 8: 'map', 9: 'pause',
@@ -37,6 +39,8 @@ class Input {
   private readonly held = new Set<string>();
   private readonly touched = new Set<Action>();
   private readonly queued = new Set<Action>();
+  /** Tocadas de nuevo: cuentan como pulsación aunque se soltaran y volvieran entre dos cuadros. */
+  private readonly renewed = new Set<Action>();
   private now = new Set<Action>();
   private before = new Set<Action>();
   private listening = false;
@@ -67,6 +71,7 @@ class Input {
     this.held.clear();
     this.touched.clear();
     this.queued.clear();
+    this.renewed.clear();
   }
 
   /** Acciones activas en este cuadro. */
@@ -77,8 +82,12 @@ class Input {
   touch(action: Action, down: boolean): void {
     this.device = 'touch';
     if (down) {
+      if (!this.touched.has(action)) this.renewed.add(action);
       this.touched.add(action);
       this.queued.add(action);
+      // Al girar deprisa manda la última flecha: las dos a la vez se anularían.
+      const other = OPPOSITE[action];
+      if (other) this.queued.delete(other);
     } else {
       this.touched.delete(action);
     }
@@ -86,7 +95,8 @@ class Input {
 
   /** Se llama una vez por cuadro, antes de actualizar las escenas. */
   poll(): void {
-    this.before = this.now;
+    this.before = new Set([...this.now].filter((action) => !this.renewed.has(action)));
+    this.renewed.clear();
     this.now = new Set([...this.touched, ...this.queued]);
     this.queued.clear();
     for (const code of this.held) KEYS[code]?.forEach((action) => this.now.add(action));
