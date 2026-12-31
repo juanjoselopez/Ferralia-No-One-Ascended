@@ -375,7 +375,28 @@ def gaming(whole):
     return [*down, *start, *first, *lost, *again, *won, *away]
 
 
+STAR = ['...y...', '..kYk..', 'yYYYYYy', '.kYYYk.', '..YYY..', '.kYkYk.', '.k...k.']
+SPARK = ['.y.', 'yYy', 'kyk']
+GOLD = {'Y': (255, 218, 74), 'y': (238, 180, 52), 'k': (150, 92, 46)}
+
+
+def dizzy(whole):
+    """La cara del choque con Miri, armada con las del autor: un ojo de sorpresa, el otro apretado y boca de queja."""
+    face, calm = canvas(whole['portrait/bronya_moved']), canvas(whole['portrait/bronya_calm'])
+    face[43:58, 59:69] = calm[43:58, 59:69]
+    face[62:66, 54:59] = face[61, 54:59]
+    stamp(face, ['.mm.', 'm..m'], 55, 63, {'m': (176, 100, 100)})
+    stamp(face, ['.....bb', '...bb..', '.bb....', 'b......'], 43, 41, {'b': (118, 92, 100)})
+    for x0, x1, y in ((44, 49, 57), (42, 51, 58), (42, 51, 59), (44, 49, 60)):
+        face[y, x0:x1, :3] = (face[y, x0:x1, :3] * 0.74 + np.array((236, 120, 120)) * 0.26).astype('uint8')
+    stamp(face, STAR, 41, 0, GOLD)
+    stamp(face, SPARK, 1, 1, GOLD)
+    stamp(face, SPARK, 80, 3, GOLD)
+    return face
+
+
 def animate(whole):
+    whole['portrait/bronya_crash'] = [dizzy(whole), 0, 0, 84, 84]
     base, *place = whole['bronya/idle/0']
     bound, *hung = whole['bronya/chained/idle/0']
     # El ritmo de Rook: baja a mitad de la vuelta y parpadea en el último cuadro.
