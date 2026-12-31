@@ -610,7 +610,8 @@ export class Player extends Actor {
     this.wasGrounded = this.grounded;
     // Al borde de las púas no: volver ahí con la dirección apretada sería caer otra vez.
     const thorny = [-SAFE_GAP_PX, 0, SAFE_GAP_PX].some((dx) => this.game.room.isSpike(this.x + dx, this.y - 4));
-    if (this.grounded && this.hurtTime <= 0 && !thorny && this.game.isFirmGround(this.x, this.y) && !this.game.molten?.covers(this.x)) {
+    // Lo que frena por debajo de la sala tampoco es suelo: quien cayó durante una escena volvería siempre ahí.
+    if (this.grounded && this.y <= this.game.room.heightPx && this.hurtTime <= 0 && !thorny && this.game.isFirmGround(this.x, this.y) && !this.game.molten?.covers(this.x)) {
       this.safe.x = this.x;
       this.safe.y = this.y;
     }

@@ -263,8 +263,9 @@ export class RushScene extends Phaser.Scene {
     const back = this.add.graphics();
     panel(back, 40, 52, VIEW_W - 80, 270);
     const [frame, face] = faceBox(this, 66, 84, 110, rival.face, 0x5a4a6e);
+    const level = rival.final ? levelRow(this, 121, 60, rival, offer.level) : centered(this, 121, 60, `${t('status.level')} 1`, COLOR.grey);
     (face as Phaser.GameObjects.Image).setTint(0x77708c);
-    this.put(back, bigTitle(this, 6, t('rush.won'), 2).setTint(COLOR.gold), frame ?? [], face ?? [], levelRow(this, 121, 60, rival, offer.level), centered(this, 121, 200, wrap(this, t(rival.title), 160)));
+    this.put(back, bigTitle(this, 6, t('rush.won'), 2).setTint(COLOR.gold), frame ?? [], face ?? [], level, centered(this, 121, 200, wrap(this, t(rival.title), 160)));
     this.put(
       label(this, 66, 246, `${t('rush.time')}: ${clock(ms)}`, COLOR.grey),
       label(this, 66, 264, `${t('rush.hits')}: ${hits}`, COLOR.grey),
