@@ -23,8 +23,8 @@ const yieldOf = (hp: number): number => {
   return life / (EVEN.base + life * EVEN.share);
 };
 
-/** Todo lo que se mueve con el cuerpo de un rival, como la cubierta de la Draga, va a su mismo ritmo. */
-export function hasten(body: Phaser.Physics.Arcade.Body): void {
+/** El cuerpo de un rival va al mismo ritmo que su reloj. */
+function hasten(body: Phaser.Physics.Arcade.Body): void {
   const speed = pace();
   if (speed === 1) return;
   const { update } = body;

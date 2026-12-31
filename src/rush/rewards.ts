@@ -82,21 +82,27 @@ export interface RewardView {
   kind: string;
   name: string;
   text: string;
+  /** Lo que cabe en una tarjeta: de una técnica, solo su arma y a qué nivel llega. */
+  card: { kind: string; name: string };
 }
 
 /** Cómo se muestra un premio. Hay que pedirlo antes de sumarlo: después, el nivel que sigue ya es otro. */
 export function describe(data: RunData, reward: Reward): RewardView {
-  if (reward.kind === 'heart') return { frame: 'item/heal/0', kind: t('rush.kind.heart'), name: t('rush.heart'), text: t('rush.heart.text') };
+  if (reward.kind === 'heart') {
+    const card = { kind: t('rush.kind.heart'), name: t('rush.heart') };
+    return { frame: 'item/heal/0', ...card, text: t('rush.heart.text'), card };
+  }
   if (reward.kind === 'level') {
     const { name, frame, skills } = WEAPONS[reward.weapon];
     const skill = nextSkill(data, reward.weapon) ?? skills.at(-1);
-    const level = skill ? skills.indexOf(skill) + 2 : 1;
-    return { frame, kind: `${t(name)} · ${t('status.level')} ${level}`, name: skill ? t(skill.name) : '', text: skill ? t(skill.text) : '' };
+    const level = `${t('status.level')} ${skill ? skills.indexOf(skill) + 2 : 1}`;
+    return { frame, kind: `${t(name)} · ${level}`, name: skill ? t(skill.name) : '', text: skill ? t(skill.text) : '', card: { kind: level, name: t(name) } };
   }
   const arm = ARMS[reward.ability];
   const { name, text } = arm ? WEAPONS[arm] : ABILITY_TEXT[reward.ability];
   const tool = TOOLS.find(({ ability }) => ability === reward.ability);
-  return { frame: tool?.frame ?? 'item/gear/0', kind: t(arm ? 'rush.kind.weapon' : 'rush.kind.ability'), name: t(name), text: t(text) };
+  const card = { kind: t(arm ? 'rush.kind.weapon' : 'rush.kind.ability'), name: t(name) };
+  return { frame: tool?.frame ?? 'item/gear/0', ...card, text: t(text), card };
 }
 
 /** Armas y habilidades de una partida, como dibujos. */

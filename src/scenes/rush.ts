@@ -144,14 +144,17 @@ export class RushScene extends Phaser.Scene {
     data.offers.forEach((offer, i) => this.put(this.card(offer, cardX(i, data.offers.length), i === this.chosen)));
     const offer = data.offers[this.chosen];
     if (!offer) return;
-    const { name, kind, text } = describe(data, offer.reward);
+    const { name, card, text } = describe(data, offer.reward);
     const warn = warning(rivalOf(offer.rival), data.abilities);
     const back = this.add.graphics();
     panel(back, DETAIL.x, DETAIL.y, DETAIL.w, DETAIL.h);
     const heading = label(this, DETAIL.x + 12, DETAIL.y + 4, name, COLOR.gold);
     const body = label(this, DETAIL.x + 12, DETAIL.y + 22, wrap(this, text, DETAIL.w - 24));
-    this.put(back, heading, label(this, heading.x + heading.width + 10, heading.y, kind, COLOR.teal), body);
-    if (warn) this.put(sign(this, DETAIL.x + 12, DETAIL.y + DETAIL.h - 23), label(this, DETAIL.x + 34, DETAIL.y + DETAIL.h - 26, warn, 0xffc23c));
+    this.put(back, heading, label(this, heading.x + heading.width + 10, heading.y, card.kind, COLOR.teal), body);
+    if (!warn) return;
+    const notice = label(this, 0, heading.y, warn, 0xffc23c);
+    notice.x = DETAIL.x + DETAIL.w - 12 - Math.round(notice.width);
+    this.put(sign(this, notice.x - 22, heading.y + 3), notice);
   }
 
   private card(offer: Offer, x: number, chosen: boolean): Part[] {
@@ -164,12 +167,13 @@ export class RushScene extends Phaser.Scene {
     panel(g, x, y, CARD.w, CARD.h, 1);
     if (chosen) g.fillStyle(0x3a2850).fillRect(x + 3, y + 3, CARD.w - 6, CARD.h - 6);
     const middle = x + CARD.w / 2;
-    const name = centered(this, middle, y + 118, t(rival.title), chosen ? COLOR.white : COLOR.cream);
+    const name = centered(this, middle, y + 116, t(rival.title), chosen ? COLOR.white : COLOR.cream);
+    const prize = describe(data, offer.reward);
     const parts: Part[] = [
       g, ...levelRow(this, middle, y + 4, rival, offer.level),
       ...faceBox(this, middle - FACE / 2, y + 29, FACE, rival.face, chosen ? heatOf(offer.level) : 0x5a4a6e),
-      name, this.add.graphics().fillStyle(0x5a4a6e).fillRect(x + 12, y + 141, CARD.w - 24, 1),
-      ...prizeRow(this, x + 7, y + 152, CARD.w - 11, describe(data, offer.reward)),
+      name, this.add.graphics().fillStyle(0x5a4a6e).fillRect(x + 12, y + 138, CARD.w - 24, 1),
+      ...prizeRow(this, x + 7, y + 147, CARD.w - 11, prize.frame, prize.card),
     ];
     if (warning(rival, data.abilities)) parts.push(sign(this, middle + FACE / 2 + 12, y + 32, 20));
     return parts;
@@ -206,18 +210,20 @@ export class RushScene extends Phaser.Scene {
 
     const prize = describe(data, offer.reward);
     const warn = warning(rival, data.abilities);
-    this.put(label(this, 330, 234, `${t('rush.prize')}:`, COLOR.grey), prizeRow(this, 330, 258, 300, prize));
+    this.put(label(this, 330, 234, `${t('rush.prize')}:`, COLOR.grey), prizeRow(this, 330, 258, 300, prize.frame, prize));
     if (warn) {
       const text = label(this, 354, 308, wrap(this, warn, 276), 0xffc23c);
       this.put(sign(this, 330, 312), text);
     }
+    // Hay rivales que no caen a golpes: ahí sus bombas no harían nada, y las cartas se guardan para otro.
+    const callable = data.cards >= MIRI_CARDS && !rival.gentle;
     const items = (): MenuItem[] => [
       { text: () => t('rush.start'), select: () => this.fight(offer) },
-      ...(data.cards >= MIRI_CARDS ? [{ text: () => `${t('rush.miri')}: ${t(this.helped ? 'opt.yes' : 'opt.no')}`, select: () => this.callMiri(), adjust: () => this.callMiri() }] : []),
+      ...(callable ? [{ text: () => `${t('rush.miri')}: ${t(this.helped ? 'opt.yes' : 'opt.no')}`, select: () => this.callMiri(), adjust: () => this.callMiri() }] : []),
       { text: () => t('rush.back'), select: () => this.choose() },
     ];
     this.menu = new Menu(this, 160, 246, items);
-    if (data.cards >= MIRI_CARDS) this.put(centered(this, 160, 314, t('rush.miri.use'), COLOR.grey));
+    if (data.cards >= MIRI_CARDS) this.put(centered(this, 160, 314, t(callable ? 'rush.miri.use' : 'rush.miri.no'), COLOR.grey));
   }
 
   /** Miri aparece al lado de Rook si se la llama. */
@@ -264,7 +270,7 @@ export class RushScene extends Phaser.Scene {
       label(this, 66, 264, `${t('rush.hits')}: ${hits}`, COLOR.grey),
       label(this, 66, 282, `${t('rush.won.count')}: ${data.won}/${MOST_FIGHTS}`, COLOR.grey),
     );
-    this.put(label(this, 226, 60, t('rush.prize'), COLOR.gold), this.reveal(prizeRow(this, 226, 84, 350, prize), 200, 'ability'), this.reveal([label(this, 226, 132, wrap(this, prize.text, 352))], 260));
+    this.put(label(this, 226, 60, t('rush.prize'), COLOR.gold), this.reveal(prizeRow(this, 226, 84, 350, prize.frame, prize), 200, 'ability'), this.reveal([label(this, 226, 132, wrap(this, prize.text, 352))], 260));
     let y = 236;
     if (heart) {
       this.put(this.reveal([this.add.image(236, y + 11, ATLAS, 'item/heal/0').setScale(1.6), label(this, 256, y, t('rush.heart.gain'), COLOR.teal)], 650, 'pickup'));
@@ -298,7 +304,7 @@ export class RushScene extends Phaser.Scene {
 
   private lost(): void {
     const { offer } = rush;
-    this.finish(t('rush.lost'), COLOR.red, offer && `${t('rush.lost.by')}: ${t(rivalOf(offer.rival).title)} · ${t('status.level')} ${offer.level}`);
+    this.finish(state.data.bronya ? t('rush.lost').replace('Rook', 'Bronya') : t('rush.lost'), COLOR.red, offer && `${t('rush.lost.by')}: ${t(rivalOf(offer.rival).title)} · ${t('status.level')} ${offer.level}`);
     audio.sfx('lanternOff');
   }
 
@@ -315,20 +321,28 @@ export class RushScene extends Phaser.Scene {
     this.clear(() => this.menu?.tick());
     this.ready = 700;
     const back = this.add.graphics();
-    panel(back, 40, 60, VIEW_W - 80, 210);
+    panel(back, 40, 60, VIEW_W - 80, 212);
     this.put(back, bigTitle(this, 12, title, 2).setTint(tint));
     if (text) this.put(centered(this, VIEW_W / 2, 68, text, COLOR.cream));
-    this.put(faceBox(this, 64, 104, FACE, faceOf('rook', tint === COLOR.red ? undefined : 'glad') ?? 'portrait/rook', COLOR.teal));
+    this.put(faceBox(this, 64, 98, FACE, faceOf('rook', tint === COLOR.red ? undefined : 'glad') ?? 'portrait/rook', COLOR.teal));
     const tops = FINALS.filter(({ id }) => (data.beaten[id] ?? 0) >= TOP_LEVEL).length;
     const facts = [`${t('rush.won.count')}: ${data.won}/${MOST_FIGHTS}`, `${t('rush.tops')}: ${tops}/${FINALS.length}`, `${t('rush.time')}: ${clock(data.ms)}`];
-    this.put(facts.map((fact, i) => label(this, 170, 98 + i * 20, fact)));
+    this.put(facts.map((fact, i) => label(this, 170, 92 + i * 19, fact)));
     // Todo lo que alcanzó a juntar.
     const icons = rush.gear();
     this.put(icons.map((frame, i) => {
-      const icon = this.add.image(182 + (i % 18) * 23, 176 + Math.floor(i / 18) * 25, ATLAS, frame);
+      const icon = this.add.image(180 + (i % 18) * 23, 166 + Math.floor(i / 18) * 23, ATLAS, frame);
       return icon.setScale(Math.min(1.3, 20 / Math.max(icon.width, icon.height)));
     }));
-    this.menu = new Menu(this, VIEW_W / 2, 290, () => [
+    // Los trece que cierran capítulo, con un rombo por nivel vencido.
+    FINALS.forEach(({ id, face }, i) => {
+      const level = data.beaten[id] ?? 0;
+      const x = 55 + i * 41;
+      const [frame, portrait] = faceBox(this, x, 208, 32, face, level ? heatOf(level) : 0x3a2c50) as [Part, Phaser.GameObjects.Image];
+      if (!level) portrait.setTint(0x584d6c);
+      this.put(frame, portrait, centered(this, x + 16, 243, '◆'.repeat(level), heatOf(level)));
+    });
+    this.menu = new Menu(this, VIEW_W / 2, 284, () => [
       { text: () => t('rush.new'), select: () => (rush.start(data.bronya), this.choose()) },
       { text: () => t('rush.quit'), select: () => this.quit() },
     ]);

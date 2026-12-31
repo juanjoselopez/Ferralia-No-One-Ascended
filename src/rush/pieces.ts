@@ -42,7 +42,7 @@ export function levelRow(scene: Phaser.Scene, middle: number, y: number, rival: 
 }
 
 /** Ícono, clase y nombre del premio, dentro de un ancho. */
-export function prizeRow(scene: Phaser.Scene, x: number, y: number, width: number, { frame, kind, name }: RewardView): Part[] {
+export function prizeRow(scene: Phaser.Scene, x: number, y: number, width: number, frame: string, { kind, name }: RewardView['card']): Part[] {
   const g = scene.add.graphics();
   g.fillStyle(0x120c1e, 0.8).fillRect(x, y, 40, 40).lineStyle(1, 0x5a4a6e).strokeRect(x + 0.5, y + 0.5, 39, 39);
   const text = wrap(scene, kind, width - 47);
@@ -65,7 +65,7 @@ export function sign(scene: Phaser.Scene, x: number, y: number, size = 16): Part
   return g;
 }
 
-/** Tuercas de vida y cartas de Miri, alineadas a la derecha. */
+/** Vida y cartas de Miri, alineadas a la derecha. */
 export function purse(scene: Phaser.Scene, right: number, y: number, { maxHp, cards }: RunData): Part[] {
   const count = label(scene, 0, y, `×${maxHp}`);
   count.x = right - Math.round(count.width);
