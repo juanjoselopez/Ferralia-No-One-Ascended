@@ -11,11 +11,14 @@ import { geyser } from '../../systems/geyser';
 import type { Basin } from '../../systems/basin';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 const HP = 116;
 const THRUST = { warnMs: 620, ms: 260, speed: 330, reachPx: 58 } as const;
 const GUARD_MS = 1500;
 const SKIM = { warnMs: 720, ms: 1050 } as const;
+/** Ataque final: los chorros se alejan de ella y después vuelven por los huecos. */
+const SPRING_TIDE = { stepPx: 60, count: 10, everyMs: 110, warnMs: 800, backMs: 1500 } as const;
 /** Fila del agua en la segunda parte. */
 export const LAKE_ROW = 16;
 
@@ -55,6 +58,21 @@ export class Corwen extends Boss {
     this.body.reset(Phaser.Math.Clamp(x, 3 * TILE, 37 * TILE), this.ground);
   }
 
+  protected override finisher(): Finisher {
+    const { game } = this;
+    const { stepPx, count, everyMs, warnMs, backMs } = SPRING_TIDE;
+    return { name: 'ult.corwen', poses: ['corwen/wind', 'corwen/guard', 'corwen/tired'], ms: backMs + count * everyMs + warnMs + 460, cast: (cue) => {
+      const from = this.x;
+      const pair = (px: number) => () => {
+        for (const x of [from - px, from + px]) if (x > 2 * TILE && x < 38 * TILE) geyser(game, x, this.ground, warnMs);
+      };
+      for (let k = 1; k <= count; k++) {
+        cue(k * everyMs, pair(k * stepPx));
+        cue(backMs + k * everyMs, pair((count - k + 0.5) * stepPx));
+      }
+    } };
+  }
+
   /** Se acerca sin apuro y elige. */
   private measure(): void {
     this.guarding = false;
@@ -66,6 +84,7 @@ export class Corwen extends Boss {
       this.loop(step ? 'corwen/run' : 'corwen/idle');
       if (this.time > 0) return;
       this.body.setVelocityX(0);
+      if (this.unleash(() => this.measure())) return;
       this.turn++;
       if (this.halved) {
         const pick = this.turn % 4;

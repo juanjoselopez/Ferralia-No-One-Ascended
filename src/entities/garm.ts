@@ -7,7 +7,9 @@ import { TILE, VIEW_W } from '../config/display';
 import { BOSS_TELEGRAPH_MS } from '../config/physics';
 import type { Rect } from '../core/types';
 import type { GameScene } from '../scenes/game';
+import { drop, lanes } from '../systems/finale';
 import { Enemy, type Hit, type HitResult } from './enemy';
+import { type Finisher, Ultimate } from './ultimate';
 
 const FEET = 98;
 const FLOOR_Y = 19 * TILE;
@@ -16,6 +18,9 @@ const PERCH_Y = 7.5 * TILE;
 const LEFT = 78;
 const RIGHT = VIEW_W - 78;
 const HP = { hunt: 24, artillery: 14, fury: 26 } as const;
+
+/** Ataque final: tres pasadas de misiles que cruzan el andén, cada una en los huecos de la anterior. */
+const CARPET = { stepPx: 64, everyMs: 70, passMs: 1050, warnMs: 800, half: 15 } as const;
 
 export type GarmPhase = keyof typeof HP;
 type Move = (dt: number) => void;
@@ -32,6 +37,7 @@ export class Garm extends Enemy {
   private pattern = 0;
   private charges = 0;
   private ended = false;
+  private readonly ultimate = new Ultimate(this.game, this);
 
   constructor(game: GameScene, x: number, public phase: GarmPhase) {
     super(game, x, FLOOR_Y, 'garm/idle/0', { w: 72, h: 44, feet: FEET }, HP[phase]);
@@ -51,6 +57,7 @@ export class Garm extends Enemy {
       return;
     }
     this.time -= dt;
+    this.ultimate.tick(dt);
     this.move(dt);
   }
 
@@ -72,7 +79,23 @@ export class Garm extends Enemy {
     }, ms);
   }
 
+  private carpet(): Finisher {
+    const { game } = this;
+    return { name: 'ult.garm', poses: ['garm/rear', 'garm/howl', 'garm/stun'], ms: CARPET.passMs * 3 + 500, cast: (cue) => {
+      for (const pass of [0, 1, 2]) {
+        const spots = lanes(game, CARPET.stepPx, pass % 2 ? CARPET.stepPx / 2 : 0);
+        if (pass % 2) spots.reverse();
+        spots.forEach((x, i) => cue(pass * CARPET.passMs + i * CARPET.everyMs, () => drop(game, x, FLOOR_Y, { frame: 'fx/missile/0', warnMs: CARPET.warnMs, half: CARPET.half, turn: Math.PI / 2 })));
+        cue(pass * CARPET.passMs, () => audio.sfx('missile'));
+      }
+    } };
+  }
+
   private next(): void {
+    if (this.phase !== 'artillery' && this.ultimate.ready) {
+      this.go(() => this.body.setVelocityX(0), Infinity);
+      return this.ultimate.begin(this.carpet(), () => this.rest(350));
+    }
     this.pattern++;
     if (this.phase === 'artillery') return this.prowl();
     if (this.phase === 'fury') {
@@ -242,6 +265,7 @@ export class Garm extends Enemy {
       this.ended = true;
       this.body.setVelocity(0, 0);
       this.anims.timeScale = 1;
+      this.ultimate.stop();
       this.game.combat.hazards.clear();
       this.onPhaseEnd?.();
     }

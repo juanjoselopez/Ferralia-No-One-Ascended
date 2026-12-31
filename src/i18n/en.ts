@@ -1,6 +1,7 @@
 /** English text. Adapted, not translated word by word. Never reveal Rook's gender. */
 import { absent } from './absent';
 import { arsenal } from './arsenal';
+import { hard } from './hard';
 import { rush } from './rush';
 import { candle } from './candle';
 import { chapter1 } from './chapter1';
@@ -70,6 +71,7 @@ export const en: Record<TextKey, string> = {
   ...nightshift.en,
   ...absent.en,
   ...arsenal.en,
+  ...hard.en,
   ...rush.en,
   ...candle.en,
   ...quarry.en,

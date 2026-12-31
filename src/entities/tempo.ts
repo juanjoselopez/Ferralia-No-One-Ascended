@@ -4,6 +4,8 @@
  */
 import { TEMPO } from '../config/physics';
 import { settings } from '../core/state';
+import { rush } from '../rush/run';
+import { HARD, hard } from './hard';
 
 const WAITING = /\/(idle|afk|walk|run|hide|watch|hover|fly|stand)$/;
 const WARNING = /\/(warn|wind|raise|throw|spit|aim|ready|listen)$/;
@@ -11,5 +13,7 @@ const WARNING = /\/(warn|wind|raise|throw|spit|aim|ready|listen)$/;
 /** Cuánto se acelera el reloj según lo que se ve hacer. */
 export function tempo(animation: string | undefined): number {
   if (settings.assist || !animation) return 1;
-  return WAITING.test(animation) ? TEMPO.wait : WARNING.test(animation) ? TEMPO.warn : 1;
+  // El boss rush ya apura las esperas a su manera.
+  if (WAITING.test(animation)) return TEMPO.wait * (hard() && !rush.on ? HARD.wait : 1);
+  return WARNING.test(animation) ? TEMPO.warn : 1;
 }

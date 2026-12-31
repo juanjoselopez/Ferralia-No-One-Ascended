@@ -52,6 +52,7 @@ export function drawStatus(scene: Phaser.Scene, room: string): Phaser.GameObject
   return [
     g, scene.add.image(LEFT, 52, ATLAS, 'ui/portrait').setOrigin(0), scene.add.image(LEFT + 4, 56, ATLAS, faceOf('rook')).setOrigin(0), name,
     label(scene, RIGHT, 84, t('status.sub'), COLOR.grey),
+    ...(state.data.hard ? [label(scene, name.x + name.width + 14, 56, t('hard.badge'), COLOR.red)] : []),
     label(scene, RIGHT, 106, t('status.health'), COLOR.teal), label(scene, RIGHT, 128, t('ui.gears'), COLOR.teal),
     label(scene, RIGHT + 260, 106, t('status.place'), COLOR.teal), label(scene, RIGHT + 260, 128, t(getRoom(room).name)),
     ...weapons,

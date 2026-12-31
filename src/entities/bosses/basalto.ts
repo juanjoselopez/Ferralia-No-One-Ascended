@@ -8,6 +8,8 @@ import { ATLAS } from '../../core/assets';
 import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { tremor } from '../../systems/finale';
 
 const HP = 152;
 const CUTS = [0.66, 0.32] as const;
@@ -16,6 +18,8 @@ const RUSH = { warnMs: 700, speed: 330, crashMs: 1600 } as const;
 const HAMMER = { warnMs: 660, reachPx: 72, restMs: 1050 } as const;
 const FEEL = { warnMs: 620, pulses: 4, everyMs: 640, spikeMs: 470, lostMs: 2500, need: 2 } as const;
 const SPIKE = { halfPx: 13, high: 74, ms: 320 } as const;
+/** Ataque final: el suelo entero salta a cada latido. Quien está en el aire, para ella no está. */
+const PULSE = { beats: 5, everyMs: 900, warnMs: 900 } as const;
 const FALL_MS = 1500;
 
 export type Phase = 1 | 2 | 3;
@@ -41,7 +45,7 @@ export class Basalto extends Boss {
 
   override tick(dt: number): void {
     super.tick(dt);
-    if (this.phase < 3 || this.game.player.frozen || this.hp <= 0) return;
+    if (this.phase < 3 || this.ultimate.busy || this.game.player.frozen || this.hp <= 0) return;
     // La veta cede sola: cada tanto cae algo cerca de Rook.
     this.drop -= dt;
     if (this.drop > 0) return;
@@ -53,6 +57,19 @@ export class Basalto extends Boss {
     [...this.game.rocks].filter((rock) => rock.hanging).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x)).slice(0, count).forEach((rock, i) => rock.loosen(i * 140));
   }
 
+  protected override finisher(): Finisher {
+    const { game } = this;
+    return { name: 'ult.basalto', poses: ['basalto/brace', 'basalto/feel', 'basalto/dizzy'], ms: PULSE.beats * PULSE.everyMs + PULSE.warnMs - 600, cast: (cue) => {
+      for (let i = 0; i < PULSE.beats; i++) cue(i * PULSE.everyMs, () => {
+        audio.sfx('knock');
+        tremor(game, this.y, PULSE.warnMs);
+      });
+    }, spent: () => {
+      this.open = true;
+      this.touchDamage = 0;
+    } };
+  }
+
   private stride(): void {
     this.open = false;
     this.touchDamage = 1;
@@ -61,6 +78,7 @@ export class Basalto extends Boss {
       this.face(dx);
       this.body.setVelocityX(Math.abs(dx) > WALK.nearPx ? this.facing * WALK.speed : 0);
       if (this.time > 0 && Math.abs(dx) > WALK.nearPx) return;
+      if (this.unleash(() => this.stride())) return;
       const turn = this.turn++;
       if (this.phase === 1) return turn % 2 ? this.rush() : this.hammer(1);
       if (this.phase === 2) return turn % 3 === 1 ? this.hammer(1) : this.feel();

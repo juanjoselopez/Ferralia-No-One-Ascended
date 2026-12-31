@@ -6,6 +6,7 @@ import type { GameScene } from '../../scenes/game';
 import { fireShell } from '../../systems/cargo';
 import { Tilt } from '../../systems/tilt';
 import type { Hit } from '../enemy';
+import type { Finisher } from '../ultimate';
 import { Admiral } from './harrow';
 
 const SEA_HP = 104;
@@ -51,7 +52,13 @@ export class HarrowSea extends Admiral {
     return 33.5 * TILE;
   }
 
+  protected override finisher(): Finisher {
+    return this.barrage();
+  }
+
   private load(): void {
+    this.dazed = false;
+    if (this.unleash(() => this.load())) return;
     this.loading = true;
     this.body.setVelocityX(0);
     this.perform(() => {

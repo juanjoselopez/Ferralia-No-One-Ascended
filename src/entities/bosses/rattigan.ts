@@ -10,6 +10,8 @@ import type { GameScene } from '../../scenes/game';
 import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { lanes } from '../../systems/finale';
 
 const HP = 60;
 const LEFT = 60;
@@ -17,6 +19,8 @@ const RIGHT = VIEW_W - 60;
 const OPEN_MS = 3600;
 /** Boss rush sin la Chispa: lo que pasa a través de la armadura cerrada. */
 const SHUT = 0.45;
+/** Ataque final: abre todas las tuberías, en tres tandas que se alternan. */
+const CUTOFF = { stepPx: 76, everyMs: 950, warnMs: 850 } as const;
 
 export class Rattigan extends Boss {
   readonly title = 'boss.rattigan';
@@ -46,13 +50,23 @@ export class Rattigan extends Boss {
       this.face(this.towardsPlayer());
       this.body.setVelocityX(distance > 78 ? this.facing * (this.armored ? 74 : 60) : 0);
       this.loop(this.body.velocity.x ? 'rattigan-mech/walk' : 'rattigan-mech/idle');
-      if (this.time > 0) return;
+      if (this.time > 0 || this.unleash(() => this.approach())) return;
       this.turn++;
       this.body.setVelocityX(0);
       if (this.halved && this.turn % 3 === 0) this.whistle();
       else if (distance < 130 && this.turn % 2) this.wind();
       else this.leap(this.halved ? 2 : 1);
     }, this.halved ? 650 : 900);
+  }
+
+  protected override finisher(): Finisher {
+    const { game } = this;
+    return { name: 'ult.rattigan', poses: ['rattigan-mech/wind', 'rattigan-mech/wind', 'rattigan-mech/stun'], ms: CUTOFF.everyMs * 2 + CUTOFF.warnMs + 520, cast: (cue) => {
+      for (const round of [0, 1, 2]) cue(round * CUTOFF.everyMs, () => {
+        audio.sfx('gate');
+        for (const x of lanes(game, CUTOFF.stepPx, round % 2 ? CUTOFF.stepPx / 2 : 0)) game.combat.hazards.jet(x, CUTOFF.warnMs);
+      });
+    } };
   }
 
   private wind(): void {

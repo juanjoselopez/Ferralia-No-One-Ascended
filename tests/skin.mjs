@@ -11,8 +11,8 @@ const code = ['ArrowUp', 'ArrowUp', ...Array(9).fill('ArrowDown')];
 const start = async (label) => {
   for (let i = 0; i < 6; i++) { const { items, index } = await title(); if (items[index] === label) break; await press('ArrowUp'); }
   await press('Enter');
-  // La partida nueva pregunta antes por la brújula.
-  if (label === 'Nueva partida') await press('Enter');
+  // La partida nueva pregunta antes por la dificultad y por la brújula.
+  if (label === 'Nueva partida') await press('Enter', 'Enter');
   await g.page.waitForFunction(() => window.ferralia.game.scene.getScene('game')?.player?.frame, null, { timeout: 20_000 });
   await g.wait(700);
 };

@@ -12,6 +12,8 @@ import type { Globe } from '../../systems/globe';
 import { approach } from '../actor';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { curtain } from '../../systems/finale';
 import { CELLS, GlassFloor } from './glassFloor';
 
 const HP = [126, 136, 3] as const;
@@ -21,6 +23,8 @@ const RAIL = { high: 126, low: 214, ease: 2.6 } as const;
 const COUNT = { beatMs: 400, beats: 3, marks: 3, fireMs: 420, restMs: 480 } as const;
 const OPEN = { ms: 3000, late: 0.76 } as const;
 const FLASH = { chargeMs: 3300, damage: 2, restMs: 2700, sprayMs: 1150, beads: 7, speed: 118 } as const;
+/** Ataque final: tira a todos los casilleros menos uno, y repite con otro al lado. */
+const MASSIVE = { rounds: 4, everyMs: 1350, warnMs: 1250, half: 48 } as const;
 const KEYS = { rounds: 3, volleyMs: 1500, marks: 3, nearPx: 30, turnMs: 1900, slip: 0.2, ecoPx: 290 } as const;
 
 export class Argument extends Boss {
@@ -110,8 +114,31 @@ export class Argument extends Boss {
 
   // ---------------------------------------------------------- inventario
 
+  protected override finisher(): Finisher | undefined {
+    if (this.phase === 2) return undefined;
+    const { game, ground } = this;
+    return { name: 'ult.argument', poses: ['argus/aim', 'argus/open', 'argus/open'], ms: MASSIVE.rounds * MASSIVE.everyMs + 300, gather: () => {
+      this.exposed = false;
+      this.marks_ = [];
+      this.goal = RAIL.high;
+    }, spent: () => {
+      this.exposed = true;
+      this.goal = RAIL.low;
+    }, cast: (cue) => {
+      let safe = Math.max(0, Math.min(CELLS.count - 1, ground.cellAt(game.player.x)));
+      for (let i = 0; i < MASSIVE.rounds; i++) cue(i * MASSIVE.everyMs, () => {
+        // Siempre a un paso o dos, y siempre donde haya piso.
+        const near = ground.cells.flatMap((kind, cell) => (kind !== 'hole' && cell !== safe && Math.abs(cell - safe) <= 2 ? [cell] : []));
+        safe = near[Math.floor(Math.random() * near.length)] ?? safe;
+        audio.sfx('tick');
+        curtain(game, { gap: (CELLS.from + (safe + 0.5) * CELLS.w) * TILE, half: MASSIVE.half, floor: FLOOR * TILE, warnMs: MASSIVE.warnMs, color: 0xff8a40 });
+      });
+    } };
+  }
+
   /** Cuenta tres. Siempre marca donde está Rook, y dos más. */
   private tally(): void {
+    if (this.unleash(() => this.tally())) return;
     this.exposed = false;
     this.goal = RAIL.high;
     // En la tercera fase, los extremos donde están las llaves también cuentan.
@@ -171,6 +198,7 @@ export class Argument extends Boss {
 
   /** Junta luz. Quien esté en seco cuando la suelte, se quema. */
   private charge(): void {
+    if (this.unleash(() => this.charge())) return;
     this.exposed = false;
     this.goal = RAIL.high + 20;
     this.heat = 0;

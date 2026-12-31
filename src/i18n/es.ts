@@ -4,6 +4,7 @@
  */
 import { absent } from './absent';
 import { arsenal } from './arsenal';
+import { hard } from './hard';
 import { rush } from './rush';
 import { candle } from './candle';
 import { chapter1 } from './chapter1';
@@ -71,6 +72,7 @@ export const es = {
   ...nightshift.es,
   ...absent.es,
   ...arsenal.es,
+  ...hard.es,
   ...rush.es,
   ...candle.es,
   ...quarry.es,

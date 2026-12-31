@@ -140,6 +140,8 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-31 | Boss rush roguelike aparte de la historia: 45 combates como máximo, solo los jefes finales de capítulo llegan a nivel 3, un corazón cada tres combates y vida completa al empezar cada uno | Pedido del autor |
 | 2026-12-31 | En el boss rush, una de las tres tarjetas ofrece siempre el Impulso hasta obtenerlo | Pedido del autor |
 | 2026-12-31 | En el boss rush se empieza con 8 corazones, caer termina la partida y las 3 cartas de Miri se gastan al ganar | Propuesta de Claude, por confirmar |
+| 2026-12-31 | Modo difícil opcional al empezar: misma vida y mismo daño, enemigos algo más rápidos e insistentes, una barrera de 0,3 s y un ataque final para cada jefe de capítulo. Es también el nivel 3 del boss rush | Pedido del autor: «desafiante, mas no injusto o injugable» |
+| 2026-12-31 | La barrera empieza cuando el enemigo recibe un golpe, el Disparo cargado la atraviesa y la dificultad no se cambia a mitad de partida | Propuesta de Claude, por confirmar |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
@@ -217,6 +219,16 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2026-12-31 · Modo difícil
+
+- **Qué es** (pedido del autor): al elegir «Nueva partida» se pregunta Normal o Difícil. Queda guardado con la partida y se ve en el Estado del cuaderno.
+- **Igual que en Normal:** la vida de todos y lo que quita cada golpe.
+- **Enemigos:** se mueven un 12 % más rápido y esperan menos entre ataques. Tras recibir un golpe, 0,3 s sin que les entre otro: apretar sin pausa ya no sirve. El Disparo cargado sí entra.
+- **Ataque final:** cada jefe de capítulo tiene uno, con nombre propio. Avisa 1,2 s con la sala a oscuras y su nombre en pantalla, y al terminar el jefe queda cansado. El primero llega a los 9 s y se repite, como poco, cada 18 s.
+- **Boss rush:** el nivel 3 usa la misma barrera y los mismos ataques finales, y conserva su velocidad, que ya era mayor.
+- **Sin validar por una persona:** si la dificultad es justa. La prueba solo confirma que cada ataque tiene un camino para esquivarlo caminando y saltando, sin habilidades.
+- **Archivos:** `src/entities/hard.ts`, `src/entities/ultimate.ts`, `src/systems/finale.ts`, `src/i18n/hard.ts` y el `finisher()` de cada jefe. Cómo funciona: [DISENO_TECNICO.md](DISENO_TECNICO.md#modo-difícil). **Prueba:** `node tests/hard.mjs`.
 
 ### 2026-12-31 · Eco, ficha 105
 

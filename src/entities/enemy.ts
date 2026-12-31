@@ -71,7 +71,9 @@ export abstract class Enemy extends Actor {
   /** Sabe nadar: el agua no le hace nada. */
   readonly aquatic: boolean = false;
   /** Su reloj es parte de un acertijo: no se apura con el ritmo de las peleas. */
-  protected readonly timed: boolean = false;
+  readonly timed: boolean = false;
+  /** Modo difícil: lo que falta para que otro golpe de Rook le entre. */
+  barrier = 0;
   /** La cadena lo alcanza. A un jefe, solo si su pelea lo permite. */
   get graspable(): boolean {
     return !this.scripted;

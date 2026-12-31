@@ -10,6 +10,7 @@ import { around } from '../../systems/hazards';
 import { panned } from '../../systems/hearing';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 export type Floor = 1 | 2 | 3;
 
@@ -22,6 +23,8 @@ const CANE = { nearPx: 52, warnMs: 480, reachPx: 62, restMs: 760 } as const;
 const SLIP = { hits: 3, speed: 330, ms: 430 } as const;
 const BLAST_DAMAGE = 14;
 const BLIND = { speed: 128, shots: 3, everyMs: 300, bullet: 235, restMs: 1300, glowMs: 1700 } as const;
+/** Ataque final: llena la sala de gas, salvo a su lado y en un claro, y la enciende entera. Dos veces. */
+const OFFER = { rounds: 2, everyMs: 2900, lightMs: 1900, nearPx: 64, gapPx: 46, stepPx: [110, 180] } as const;
 
 export class Varga extends Boss {
   readonly title = 'boss.varga';
@@ -68,10 +71,43 @@ export class Varga extends Boss {
       this.body.setVelocityX(stuck ? 0 : away * STEP.speed);
       this.loop(away && !stuck ? 'varga/run' : 'varga/idle');
       if (Math.abs(dx) < CANE.nearPx && Math.abs(this.game.player.y - this.y) < 50) return this.cane();
-      if (this.time > 0) return;
+      if (this.time > 0 || this.unleash(() => this.deal())) return;
       this.turn++;
       this.spray();
     }, this.stage === 1 ? 1100 : 800);
+  }
+
+  protected override finisher(): Finisher | undefined {
+    // A oscuras no ve a quién ofrecerle nada.
+    if (this.stage === 3) return undefined;
+    const { game } = this;
+    return { name: 'ult.varga', poses: ['varga/raise', 'varga/flick', 'varga/tired'], ms: OFFER.rounds * OFFER.everyMs, cast: (cue) => {
+      for (let round = 0; round < OFFER.rounds; round++) {
+        cue(round * OFFER.everyMs, () => this.flood());
+        cue(round * OFFER.everyMs + OFFER.lightMs - 450, () => audio.sfx('warn'));
+        cue(round * OFFER.everyMs + OFFER.lightMs, () => game.gas.ignite({ x: 0, y: this.y - CAN.h, w: game.room.widthPx, h: CAN.h }));
+      }
+    } };
+  }
+
+  /** Gas por todo el piso, con un claro al alcance de Rook. */
+  private flood(): void {
+    const { game } = this;
+    const [near, far] = OFFER.stepPx;
+    const step = near + Math.random() * (far - near);
+    const { x } = game.player;
+    const clear = this.bound(x + (x < 20 * TILE ? 1 : -1) * step);
+    audio.sfx('bubble');
+    const open = [[this.x - OFFER.nearPx, this.x + OFFER.nearPx], [clear - OFFER.gapPx, clear + OFFER.gapPx]].sort((a, b) => (a[0] ?? 0) - (b[0] ?? 0));
+    let from: number = 2 * TILE;
+    for (const [left = 0, right = 0] of [...open, [38 * TILE, 38 * TILE]]) {
+      const wide = left - from;
+      const parts = Math.max(1, Math.round(wide / CAN.w));
+      if (wide > 12) for (let i = 0; i < parts; i++) game.gas.add({ x: from + (wide / parts) * i, y: this.y - CAN.h, w: wide / parts, h: CAN.h }, Infinity, CAN.leaveMs);
+      from = Math.max(from, right);
+    }
+    const mark = game.add.triangle(clear, this.y - 60, 0, 0, 14, 0, 7, 10, 0xbff4e0).setDepth(DEPTH.light);
+    game.tweens.add({ targets: mark, y: this.y - 52, duration: 260, yoyo: true, repeat: 3, onComplete: () => mark.destroy() });
   }
 
   /** Se escabulle hacia donde haya más sala, aunque tenga que pasar por delante de Rook. */
@@ -86,6 +122,7 @@ export class Varga extends Boss {
       this.body.setVelocityX(this.bound(this.x + way * 8) === this.x + way * 8 ? way * SLIP.speed : 0);
       if (this.time > 0) return;
       this.touchDamage = 1;
+      if (this.unleash(() => this.deal())) return;
       this.turn++;
       this.spray();
     }, SLIP.ms, 'varga/run');
@@ -217,7 +254,7 @@ export class Varga extends Boss {
       this.onCut?.(this.stage);
       return result;
     }
-    if (this.hp > 0 && this.stage < 3 && !hit.blast && ++this.bruises >= SLIP.hits) this.slip();
+    if (this.hp > 0 && this.stage < 3 && !hit.blast && !this.ultimate.busy && ++this.bruises >= SLIP.hits) this.slip();
     return result;
   }
 }

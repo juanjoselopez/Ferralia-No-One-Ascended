@@ -55,6 +55,15 @@ export class Menu {
     return { text: () => t('menu.back'), select: () => this.open(this.root()) };
   }
 
+  /** Antes de una partida nueva: qué tan difícil. Empieza siempre en Normal. */
+  askHard(next: (hard: boolean) => void): void {
+    this.open([
+      { text: () => t('hard.normal'), select: () => next(false) },
+      { text: () => t('hard.hard'), select: () => next(true) },
+      this.back(),
+    ], `${t('hard.ask')}\n\n${t('hard.ask.note')}`);
+  }
+
   /** Antes de una partida nueva: con o sin brújula. Empieza en lo que ya estaba elegido, para no cambiarlo sin querer. */
   askCompass(start: () => void): void {
     const choose = (on: boolean) => () => {

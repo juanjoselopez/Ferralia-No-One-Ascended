@@ -36,6 +36,8 @@ export type Seizable = Ability | 'wrench' | 'gauntlet';
 
 interface SaveData {
   bronya?: boolean,
+  /** Modo difícil, elegido al empezar. */
+  hard?: boolean;
   version: number;
   checkpoint: Checkpoint;
   /** Último Faro donde se descansó. El punto de control también avanza solo, al entrar donde un jefe. */

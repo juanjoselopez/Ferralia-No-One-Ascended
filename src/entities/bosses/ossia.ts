@@ -10,12 +10,15 @@ import type { GameScene } from '../../scenes/game';
 import { flare, shutter } from '../../systems/furnace';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 const HP = 96;
 const STAGES = 3;
 /** Repisas de la segunda etapa: centro y fila. También las usa la sala. */
 export const PERCHES = [[9.5, 16], [20, 13], [30.5, 16]] as const;
 const STAB = { warnMs: 520, ms: 240, speed: 430 } as const;
+/** Ataque final: llamaradas al ras, que se saltan, y a la altura de la cabeza, que se esperan en el suelo. Sobre el horno, van a donde esté Rook. */
+const POUR = { rows: ['low', 'high', 'low', 'low', 'high', 'low'], everyMs: 720, warnMs: 850, lowPx: 12, highPx: 64, aimed: 4, aimedMs: 820 } as const;
 
 export class Ossia extends Boss {
   readonly title = 'boss.ossia';
@@ -47,8 +50,21 @@ export class Ossia extends Boss {
     this.next();
   }
 
+  protected override finisher(): Finisher {
+    const { game } = this;
+    const aimed = this.stage_ === 2;
+    const ms = (aimed ? POUR.aimed * POUR.aimedMs : POUR.rows.length * POUR.everyMs) + POUR.warnMs + 500;
+    return { name: 'ult.ossia', poses: ['ossia/wind', 'ossia/cast', 'ossia/tired'], ms, cast: (cue) => {
+      // Todas del mismo lado: así el ritmo es parejo en cualquier punto de la sala.
+      const way = this.facing;
+      if (aimed) for (let i = 0; i < POUR.aimed; i++) cue(i * POUR.aimedMs, () => flare(game, game.player.y - 16, way, POUR.warnMs));
+      else POUR.rows.forEach((row, i) => cue(i * POUR.everyMs, () => flare(game, this.floor - (row === 'low' ? POUR.lowPx : POUR.highPx), way, POUR.warnMs)));
+    } };
+  }
+
   private next(): void {
     this.body.setVelocityX(0);
+    if (this.unleash(() => this.next())) return;
     if (this.stage_ === 2) this.settle();
     else this.stalk();
   }

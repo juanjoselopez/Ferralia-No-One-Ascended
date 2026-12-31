@@ -13,7 +13,7 @@ import { rush } from '../rush/run';
 import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
-import { centered, panel, wrap } from './widgets';
+import { bigTitle, centered, panel, wrap } from './widgets';
 
 /** La barra del jefe queda a la derecha de la vida. */
 const BOSS_W = 350;
@@ -88,6 +88,14 @@ export class Hud {
     const text = centered(this.scene, VIEW_W / 2, 90, t(key) + extra, this.pale ? COLOR.ink : COLOR.teal).setDepth(12);
     if (!this.pale) text.setDropShadow(1, 2, COLOR.ink, 1);
     this.scene.tweens.add({ targets: text, y: 78, alpha: 0, duration: 700, delay: 1000, onComplete: () => text.destroy() });
+  }
+
+  /** El nombre del ataque final de un jefe. */
+  cry(key: TextKey): void {
+    const text = bigTitle(this.scene, 84, t(key), 2).setTint(0xffb060).setDropShadow(1, 1, 0x7a1020, 1).setDepth(12).setAlpha(0);
+    const band = this.scene.add.rectangle(0, 82, VIEW_W, 44, COLOR.ink, 0.72).setOrigin(0).setDepth(11).setScale(1, 0);
+    this.scene.tweens.add({ targets: band, scaleY: 1, duration: 120, hold: 950, yoyo: true, onComplete: () => band.destroy() });
+    this.scene.tweens.add({ targets: text, alpha: 1, duration: 140, hold: 910, yoyo: true, onComplete: () => text.destroy() });
   }
 
   tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean, heat?: number): void {

@@ -284,6 +284,10 @@ export class UiScene extends Phaser.Scene {
     this.hud.point(bearing);
   }
 
+  cry(key: TextKey): void {
+    this.hud.cry(key);
+  }
+
   hint(key: TextKey, ms: number, extra = ''): void {
     this.hud.hint(key, ms, extra);
   }

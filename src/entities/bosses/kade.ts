@@ -9,6 +9,8 @@ import type { GameScene } from '../../scenes/game';
 import type { Sound } from '../../systems/noise';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { curtain, nextGap } from '../../systems/finale';
 import { orb } from '../enemies/current';
 
 const HP = 236;
@@ -18,6 +20,8 @@ const CANE = { warnMs: 340, ms: 320, reach: 62 } as const;
 const WALL = { warnMs: 720, speed: 215, high: 9, everyMs: 620 } as const;
 const PLUMES = { warnMs: 430, count: 5, speed: 200 } as const;
 const BUY = { warnMs: 640, everyTurns: 4 } as const;
+/** Ataque final: el telón cae sobre toda la sala menos un claro, que se corre cada vez. */
+const DRAPE = { rounds: 5, everyMs: 1150, warnMs: 1050, half: 44, stepPx: 100 } as const;
 const FEAR = { stepMs: 700, speed: 62, reactMs: 330, burst: 3, everyMs: 170, speedPx: 250, soundPx: 60, calmMs: 1300 } as const;
 
 /** Lo que la sala le presta: las arañas de luz. Las arma la historia de la sala. */
@@ -70,6 +74,19 @@ export class Kade extends Boss {
 
   // ------------------------------------------------------ gala y tarifa
 
+  protected override finisher(): Finisher | undefined {
+    if (this.phase === 3) return undefined;
+    const { game, floor } = this;
+    return { name: 'ult.kade', poses: ['kade/fan', 'kade/fan', 'kade/idle'], ms: DRAPE.rounds * DRAPE.everyMs + 300, cast: (cue) => {
+      let gap = game.player.x;
+      for (let i = 0; i < DRAPE.rounds; i++) cue(i * DRAPE.everyMs, () => {
+        gap = nextGap(gap, DRAPE.stepPx, this.x, game.room.widthPx);
+        audio.sfx('tick');
+        curtain(game, { gap, half: DRAPE.half, floor, warnMs: DRAPE.warnMs, color: 0xb070ff });
+      });
+    } };
+  }
+
   private stroll(): void {
     if (this.phase === 3) return this.tremble();
     this.perform(() => {
@@ -78,7 +95,7 @@ export class Kade extends Boss {
       const go = Math.abs(dx) > WALK.nearPx && !this.edge;
       this.body.setVelocityX(go ? this.facing * WALK.speed : 0);
       this.loop(go ? 'kade/walk' : 'kade/idle');
-      if (this.time > 0) return;
+      if (this.time > 0 || this.unleash(() => this.stroll())) return;
       const turn = this.turn++;
       if (this.phase === 2 && turn % BUY.everyTurns === 0 && this.shop()) return;
       if (Math.abs(dx) < WALK.nearPx + 20) return this.cane();

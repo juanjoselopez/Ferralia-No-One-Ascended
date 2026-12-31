@@ -85,7 +85,7 @@ export class TitleScene extends Phaser.Scene {
 
   private items(): MenuItem[] {
     const items: MenuItem[] = [
-      { text: () => t('title.new'), select: () => this.menu?.askCompass(() => this.begin(true)) },
+      { text: () => t('title.new'), select: () => this.menu?.askHard((hard) => this.menu?.askCompass(() => this.begin(true, hard))) },
       { text: () => t('rush.title'), select: () => this.askRush() },
       { text: () => t('title.options'), select: () => this.menu?.openOptions() },
       { text: () => t('menu.controls'), select: () => this.menu?.openControls() },
@@ -108,8 +108,8 @@ export class TitleScene extends Phaser.Scene {
     ]);
   }
 
-  private begin(fresh: boolean): void {
-    if (fresh) { state.newGame(); state.data.bronya = this.secret; }
+  private begin(fresh: boolean, hard = false): void {
+    if (fresh) { state.newGame(); state.data.bronya = this.secret; state.data.hard = hard; }
     else state.load();
     const { menu } = this;
     this.menu = undefined;

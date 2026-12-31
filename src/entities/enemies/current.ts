@@ -170,7 +170,7 @@ const SHIFTER = { speed: 88, seePx: 230, nearPx: 52, warnMs: 380, slashMs: 260, 
 
 /** Existe mientras hay corriente. A oscuras no se lo puede tocar, y él tampoco. */
 export class Shifter extends Enemy {
-  protected override readonly timed = true;
+  override readonly timed = true;
   private mode: 'chase' | 'warn' | 'slash' | 'rest' = 'chase';
   private clock = 0;
 

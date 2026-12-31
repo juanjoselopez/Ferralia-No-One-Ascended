@@ -15,6 +15,7 @@ import { around } from '../../systems/hazards';
 import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 const HP = 156;
 /** Vida, de 0 a 1, con la que empieza cada etapa. */
@@ -27,6 +28,8 @@ const THISTLE = { ms: 9500, max: 5, growMs: 420 } as const;
 const DISC = { speed: 172, ms: 5200, backSpeed: 340, damage: 8 } as const;
 /** Soplidos que hacen falta, y descanso entre uno y otro. */
 const GUSTS = { needed: 3, restMs: 3200 } as const;
+/** Ataque final: aros de espinas que se abren desde él. Cada uno pasa por los huecos del anterior. */
+const CROWN = { rings: 5, everyMs: 640, count: 16, speed: 150, highPx: 34 } as const;
 const STAGGER_HITS = 5;
 /** Boss rush sin el Viento: lo que entra de cada golpe mientras está de pie. */
 const WEAR = 0.45;
@@ -88,10 +91,23 @@ export class Cardo extends Boss {
       const away = Math.abs(dx) > 150 ? 1 : Math.abs(dx) < 70 ? -1 : 0;
       this.walk(away * this.facing * 88);
       this.loop(this.body.velocity.x ? 'cardo/run' : 'cardo/idle');
-      if (this.time > 0) return;
+      if (this.time > 0 || this.unleash(() => this.stalk())) return;
       this.turn++;
       this.choose(Math.abs(dx));
     }, this.stage === 3 ? 760 : 980);
+  }
+
+  protected override finisher(): Finisher {
+    const { hazards } = this.game.combat;
+    return { name: 'ult.cardo', poses: ['cardo/wind', 'cardo/plant', 'cardo/stun'], ms: CROWN.rings * CROWN.everyMs + 500, gather: () => (this.guarding = false), spent: () => (this.stunnedNow = true), cast: (cue) => {
+      for (let ring = 0; ring < CROWN.rings; ring++) cue(ring * CROWN.everyMs, () => {
+        audio.sfx('burst');
+        for (let i = 0; i < CROWN.count; i++) {
+          const angle = ((i + (ring % 2) / 2) / CROWN.count) * Math.PI * 2;
+          hazards.thorn(this.x, this.y - CROWN.highPx, Math.cos(angle) * CROWN.speed, Math.sin(angle) * CROWN.speed);
+        }
+      });
+    } };
   }
 
   /** No cruza el vidrio mientras existe. */

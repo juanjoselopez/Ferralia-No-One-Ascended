@@ -13,6 +13,7 @@ import type { Socket } from '../../systems/shares';
 import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 const FLOOR = 19 * TILE;
 const CELL = { count: 8, from: 2 * TILE, w: 4.5 * TILE } as const;
@@ -32,6 +33,8 @@ const VOLLEY = { everyMs: 3300, warnMs: 520, count: 3, speed: 135 } as const;
 const OPEN_MS = 7600;
 const BEAM = { warnMs: 1200, liveMs: 380, halfPx: 26 } as const;
 const ROLL = { everyMs: 2600, reachPx: 26 } as const;
+/** Ataque final: dos espirales que giran al revés una de otra, y después el registro se cierra desde las puntas hacia el centro. */
+const SURE = { ms: 3400, everyMs: 190, arms: 2, turn: 0.31, speed: 128, closeMs: 3500, stepMs: 380 } as const;
 
 interface Beam {
   x: number;
@@ -90,7 +93,31 @@ export class Meridian extends Boss {
     this.shift = MOVE.everyMs * 0.6;
     this.beat = 1800;
     this.roll = 900;
+    this.idle();
+  }
+
+  private idle(): void {
     this.perform(() => undefined, 1e9, this.phase === 2 ? 'meridian/doubt' : 'meridian/calm');
+  }
+
+  protected override finisher(): Finisher {
+    return { name: 'ult.meridian', poses: ['meridian/calm', 'meridian/calm', 'meridian/doubt'], ms: SURE.closeMs + SURE.stepMs * 2 + BEAM.warnMs + BEAM.liveMs, cast: (cue) => {
+      for (let i = 0; i * SURE.everyMs < SURE.ms; i++) cue(i * SURE.everyMs, () => {
+        if (i % 3 === 0) audio.sfx('glint');
+        for (const way of [-1, 1]) for (let arm = 0; arm < SURE.arms; arm++) {
+          const angle = way * i * SURE.turn + (arm / SURE.arms) * Math.PI * 2;
+          bead(this.game, this.x, this.y - 28, Math.cos(angle) * SURE.speed, Math.sin(angle) * SURE.speed, { frame: 'fx/ember/0', lastMs: 3600, radius: 5 });
+        }
+      });
+      // Quedan los dos tramos del medio.
+      cue(SURE.closeMs, () => [0, 1, 2].forEach((k) => [k, CELL.count - 1 - k].forEach((cell) => this.foretell(cell, k * SURE.stepMs))));
+    } };
+  }
+
+  /** Se queda en el centro y no mueve ninguna carga: el suelo, mientras tanto, no quema. */
+  private hush(): void {
+    this.goal = { x: 320, y: HIGH };
+    this.burnt = 0;
   }
 
   private cellOf(x: number): number {
@@ -104,7 +131,8 @@ export class Meridian extends Boss {
     const alive = this.hp > 0 && !player.frozen;
     this.body.setVelocity(alive ? (this.goal.x - this.x) * 2.2 : 0, alive ? (this.goal.y - this.y) * 2.8 : 0);
     if (alive) {
-      if (this.phase === 0) this.certainty(dt);
+      if (this.ultimate.busy) this.hush();
+      else if (this.phase === 0) this.certainty(dt);
       else if (this.phase === 1) this.record(dt);
       else this.doubt(dt);
       this.fireBeams(dt);
@@ -122,6 +150,7 @@ export class Meridian extends Boss {
       if (this.exposed <= 0) this.recount();
       return;
     }
+    if (!this.next && this.aim <= 0 && this.unleash(() => this.idle())) return;
     this.gather();
     // Pasa abajo la mayor parte del tiempo: ahí se le llega con cualquier arma. Arriba, tira.
     this.cycle = (this.cycle + dt) % (ROAM.lowMs + ROAM.highMs);
@@ -240,6 +269,7 @@ export class Meridian extends Boss {
 
   private record(dt: number): void {
     this.goal = { x: 320 + Math.sin(this.game.time.now / 1500) * 190, y: this.beams.length ? HIGH : LOW };
+    if (!this.beams.length && this.unleash(() => this.idle())) return;
     this.beat -= dt;
     if (this.beat > 0) return;
     this.wave++;

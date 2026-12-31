@@ -7,6 +7,7 @@ import { Enemy, type Hit, type HitResult } from './enemy';
 import { BLAZE } from '../config/physics';
 import { haste, toughness } from './menace';
 import { tempo } from './tempo';
+import { type Finisher, Ultimate } from './ultimate';
 
 /** Lo que la barra de vida necesita saber de un jefe. */
 export interface BossView {
@@ -28,6 +29,7 @@ export abstract class Boss extends Enemy implements BossView {
   /** Se llama una sola vez, cuando la vida llega a cero. */
   onEnd?: () => void;
   protected time = 0;
+  protected readonly ultimate = new Ultimate(this.game, this);
   private readonly hurry = haste();
   private move?: Move;
   private ended = false;
@@ -48,9 +50,30 @@ export abstract class Boss extends Enemy implements BossView {
 
   /** Cambia de movimiento durante `ms`. El propio movimiento decide qué sigue al agotarse `time`. */
   protected perform(move: Move, ms: number, animation?: string): void {
+    if (this.ultimate.busy) this.ultimate.stop();
     this.move = move;
     this.time = ms;
     if (animation) this.loop(animation);
+  }
+
+  /** Su ataque final, si en este momento tiene uno. */
+  protected finisher(): Finisher | undefined {
+    return undefined;
+  }
+
+  /** Modo difícil: si ya le toca, suelta su ataque final y después sigue con `then`. Se pregunta al elegir cada ataque. */
+  protected unleash(then: () => void): boolean {
+    const finisher = this.ultimate.ready ? this.finisher() : undefined;
+    if (!finisher) return false;
+    this.perform((dt) => this.poise(dt), Infinity);
+    this.face(this.towardsPlayer());
+    this.ultimate.begin(finisher, then);
+    return true;
+  }
+
+  /** Qué hace el cuerpo durante el ataque final. */
+  protected poise(_dt: number): void {
+    this.body.setVelocityX(0);
   }
 
   override tick(dt: number): void {
@@ -62,6 +85,7 @@ export abstract class Boss extends Enemy implements BossView {
     // Solo se apuran las esperas y los avisos; un golpe en curso dura siempre lo mismo.
     const quick = dt * (pace > 1 ? pace * this.hurry : 1);
     this.time -= quick;
+    this.ultimate.tick(dt);
     this.act(quick);
   }
 
@@ -75,6 +99,7 @@ export abstract class Boss extends Enemy implements BossView {
     this.flash();
     if (this.hp === 0) {
       this.ended = true;
+      this.ultimate.stop();
       this.touchDamage = 0;
       this.body.setVelocityX(0);
       audio.sfx('kill');

@@ -2,7 +2,7 @@
 export const rush = {
   es: {
     'rush.title': 'Boss rush',
-    'rush.about': 'Un rival tras otro. Rook empieza sin habilidades.\nEliges a quién enfrentar según el premio que deja.\nLos 13 jefes finales vuelven en nivel 2 y nivel 3:\nal vencerlos a todos en nivel 3, ganas.\nSi Rook cae, la partida termina.',
+    'rush.about': 'Un rival tras otro. Rook empieza sin habilidades.\nEliges a quién enfrentar según el premio que deja.\nLos 13 jefes finales vuelven en nivel 2 y nivel 3.\nEl nivel 3 es difícil: suman su ataque final.\nAl vencerlos a todos en nivel 3, ganas.\nSi Rook cae, la partida termina.',
     'rush.continue': 'Continuar partida',
     'rush.new': 'Nueva partida',
     'rush.choose': 'Elige al próximo rival',
@@ -43,7 +43,7 @@ export const rush = {
   },
   en: {
     'rush.title': 'Boss rush',
-    'rush.about': 'One rival after another. Rook starts with no abilities.\nChoose who to face by the prize they leave.\nThe 13 final bosses return at level 2 and level 3:\nbeat them all at level 3 to win.\nIf Rook falls, the run is over.',
+    'rush.about': 'One rival after another. Rook starts with no abilities.\nChoose who to face by the prize they leave.\nThe 13 final bosses return at level 2 and level 3.\nLevel 3 is hard mode: they add their ultimate attack.\nBeat them all at level 3 to win.\nIf Rook falls, the run is over.',
     'rush.continue': 'Continue run',
     'rush.new': 'New run',
     'rush.choose': 'Choose the next rival',

@@ -10,10 +10,15 @@ import { ATLAS } from '../../core/assets';
 import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { drop } from '../../systems/finale';
 
 const BODY = { w: 66, h: 100, feet: 130 } as const;
 /** De frente, la barriga y las medallas aguantan casi todo. */
 const GUARD = 0.35;
+
+/** Ataque final: toda la flota tira, bala tras bala, a donde esté Rook. */
+const AT_WILL = { count: 12, everyMs: 270, warnMs: 760, half: 18 } as const;
 
 /** Lo que tienen en común sus tres tiempos: el cuerpo, la guardia de frente y el momento en que queda expuesto. */
 export abstract class Admiral extends Boss {
@@ -34,6 +39,14 @@ export abstract class Admiral extends Boss {
       this.dazed = false;
       next();
     }, ms, 'harrow/slide');
+  }
+
+  /** `onLand` recibe dónde cayó cada bala. */
+  protected barrage(onLand?: (x: number) => void): Finisher {
+    const { game, floor } = this;
+    return { name: 'ult.harrow', poses: ['harrow/warn', 'harrow/point', 'harrow/slide'], ms: AT_WILL.count * AT_WILL.everyMs + AT_WILL.warnMs, spent: () => (this.dazed = true), cast: (cue) => {
+      for (let i = 0; i < AT_WILL.count; i++) cue(i * AT_WILL.everyMs, () => drop(game, game.player.x, floor, { frame: 'fx/shell/0', warnMs: AT_WILL.warnMs, half: AT_WILL.half, turn: Math.PI / 2, ...(onLand && { onLand }) }));
+    } };
   }
 
   /** Cuánto de un golpe de frente le entra. */
@@ -86,13 +99,20 @@ export class HarrowDeck extends Admiral {
     this.walk();
   }
 
+  /** Como en cualquier salva, si la atrae hacia él, la recibe él. */
+  protected override finisher(): Finisher {
+    return this.barrage((x) => this.ultimate.busy && !this.dazed && this.backfire(x));
+  }
+
   private walk(): void {
+    this.dazed = false;
     this.perform(() => {
       const dx = this.game.player.x - this.x;
       this.face(dx);
       this.body.setVelocityX(Math.abs(dx) > WALK.nearPx ? this.facing * WALK.speed : 0);
       if (this.time > 0) return;
       this.body.setVelocityX(0);
+      if (this.unleash(() => this.walk())) return;
       const turn = this.turn++;
       const move = TURNS[turn % TURNS.length];
       if (move === 'broadside') return this.broadside();

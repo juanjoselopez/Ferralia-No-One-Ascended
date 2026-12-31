@@ -10,6 +10,8 @@ import type { GameScene } from '../../scenes/game';
 import { bead } from '../../systems/beads';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
+import { lanes } from '../../systems/finale';
 
 const HP = 380;
 const WALK = { speed: 50, ms: 940, nearPx: 70 } as const;
@@ -20,6 +22,9 @@ const LEDGER = { warnMs: 1500, hitMs: 420, everyMs: 1500, middle: 20 } as const;
 /** Lo de Rook, en otras manos. */
 const BORROWED = { shotWarnMs: 420, shots: 4, everyMs: 190, speed: 330, dashWarnMs: 380, dash: 420, dashMs: 420, poundWarnMs: 560, restMs: 420 } as const;
 const RIPOSTE = { factor: 1.5, ms: 1400 } as const;
+
+/** Ataque final: tacha la cubierta entera, renglón por medio, y después los que faltaban. */
+const CLOSING = { rounds: 4, everyMs: 900, warnMs: 950, stepPx: 72 } as const;
 
 const CHALK = 0xf0e8d8;
 
@@ -53,6 +58,17 @@ export class Auditor extends Boss {
 
   // ------------------------------------------------------------ turnos
 
+  protected override finisher(): Finisher {
+    const { game } = this;
+    return { name: 'ult.auditor', poses: ['auditor/gloves', 'auditor/trace', 'auditor/slam'], ms: (CLOSING.rounds - 1) * CLOSING.everyMs + CLOSING.warnMs + 260, gather: () => {
+      // Mientras cierra la cuenta no cobra por mitades.
+      this.wash.clear();
+      Object.assign(this.account, { clock: 0, warned: false });
+    }, spent: () => (this.open = true), cast: (cue) => {
+      for (let round = 0; round < CLOSING.rounds; round++) cue(round * CLOSING.everyMs, () => lanes(game, CLOSING.stepPx, round % 2 ? CLOSING.stepPx / 2 : 0).forEach((x) => this.line(x, CLOSING.warnMs)));
+    } };
+  }
+
   private walk(): void {
     this.open = false;
     this.perform((dt) => {
@@ -62,6 +78,7 @@ export class Auditor extends Boss {
       if (this.stage === 2) this.collect(dt);
       if (this.time > 0) return;
       this.body.setVelocityX(0);
+      if (this.unleash(() => this.walk())) return;
       const turn = this.turn++;
       if (Math.abs(dx) < WALK.nearPx + 12 && turn % 2) return this.touch();
       if (this.stage === 3) return [() => this.shoot(), () => this.rush(), () => this.pound()][turn % 3]?.();

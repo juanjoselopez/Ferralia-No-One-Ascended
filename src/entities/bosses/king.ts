@@ -7,12 +7,16 @@ import { audio } from '../../audio/engine';
 import { TILE, VIEW_W } from '../../config/display';
 import type { GameScene } from '../../scenes/game';
 import { PERSON_FEET } from '../actor';
+import { drop } from '../../systems/finale';
 import { Boss } from '../boss';
+import type { Finisher } from '../ultimate';
 
 const HP = 34;
 const WALL_X = [1.9 * TILE, VIEW_W - 1.9 * TILE] as const;
 const WALL_ROW = 10;
 const FLOOR_Y = 19 * TILE;
+/** Ataque final: medidores que caen, uno tras otro, donde Rook está parado. */
+const CHASE = { count: 11, everyMs: 280, warnMs: 680, half: 13 } as const;
 
 export class King extends Boss {
   readonly title = 'boss.rattigan2';
@@ -34,7 +38,15 @@ export class King extends Boss {
     return this.vigor < 0.5;
   }
 
+  protected override finisher(): Finisher {
+    const { game } = this;
+    return { name: 'ult.king', poses: ['rattigan/wind', 'rattigan/throw', 'rattigan/tired'], ms: CHASE.count * CHASE.everyMs + CHASE.warnMs, cast: (cue) => {
+      for (let i = 0; i < CHASE.count; i++) cue(i * CHASE.everyMs, () => drop(game, game.player.x, FLOOR_Y, { frame: 'fx/disc/0', warnMs: CHASE.warnMs, half: CHASE.half }));
+    } };
+  }
+
   private choose(): void {
+    if (this.unleash(() => this.choose())) return;
     this.turn++;
     this.body.setAllowGravity(true);
     this.face(this.towardsPlayer());

@@ -186,6 +186,9 @@ const fresh = async (on) => {
   for (let i = 0; i < 6 && (await menu()).chosen !== 'Nueva partida'; i++) await g.tap('ArrowDown');
   await g.tap('Enter');
   await g.wait(100);
+  // Primero, la dificultad: se queda en Normal.
+  await g.tap('Enter');
+  await g.wait(100);
   return menu();
 };
 const begun = async () => {

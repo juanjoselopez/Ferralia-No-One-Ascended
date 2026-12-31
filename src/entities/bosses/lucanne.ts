@@ -10,6 +10,7 @@ import { FoamStep } from '../../systems/mixture';
 import { Tide } from '../../systems/tide';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import type { Finisher } from '../ultimate';
 
 const HP = 226;
 const CUTS = [0.66, 0.33] as const;
@@ -25,6 +26,8 @@ const SCALES = { shut: 0.5, open: 1.7, ms: 6000 } as const;
 const RISE = { stopRow: 19, aheadPx: 92 } as const;
 /** Escalones de la subida: cada cuántas filas y en qué columnas, en orden. */
 const STEPS = { every: 4, columns: [14, 8, 15, 25, 32, 26] } as const;
+/** Ataque final: tres brazos de veneno que giran alrededor de ella. */
+const SPIRAL = { ms: 3600, everyMs: 120, arms: 3, turn: 0.23, speed: 145, highPx: 62 } as const;
 const COLUMN = 20 * TILE;
 const BREW: readonly (readonly Liquid[])[] = [['white', 'blue'], ['green'], ['blue', 'green'], ['white', 'green']];
 
@@ -79,13 +82,32 @@ export class Lucanne extends Boss {
 
   // ---------------------------------------------------------- muestra
 
+  protected override finisher(): Finisher {
+    const { hazards } = this.game.combat;
+    return { name: 'ult.lucanne', poses: ['lucanne/up', 'lucanne/spit', 'lucanne/idle'], ms: SPIRAL.ms + 300, cast: (cue) => {
+      const way = this.facing;
+      for (let i = 0; i * SPIRAL.everyMs < SPIRAL.ms; i++) cue(i * SPIRAL.everyMs, () => {
+        if (i % 4 === 0) audio.sfx('bubble');
+        for (let arm = 0; arm < SPIRAL.arms; arm++) {
+          const angle = -Math.PI / 2 + way * i * SPIRAL.turn + (arm / SPIRAL.arms) * Math.PI * 2;
+          hazards.spit(this.x, this.y - SPIRAL.highPx, Math.cos(angle) * SPIRAL.speed, Math.sin(angle) * SPIRAL.speed);
+        }
+      });
+    } };
+  }
+
+  protected override poise(dt: number): void {
+    if (this.stage > 1) this.hover(dt);
+    else super.poise(dt);
+  }
+
   private slide(): void {
     this.touchDamage = 1;
     this.perform(() => {
       const dx = this.game.player.x - this.x;
       this.face(dx);
       this.body.setVelocityX(Math.abs(dx) > SLIDE.nearPx ? this.facing * SLIDE.speed : 0);
-      if (this.time > 0) return;
+      if (this.time > 0 || this.unleash(() => this.slide())) return;
       const turn = this.turn++ % 3;
       if (turn === 0) return this.spit(() => this.slide());
       if (turn === 1) return this.sweep();
@@ -163,6 +185,7 @@ export class Lucanne extends Boss {
   }
 
   private brew(): void {
+    if (this.unleash(() => this.brew())) return;
     const turn = this.turn++;
     if (this.stage === 2 && turn % COIL.dropEvery === COIL.dropEvery - 1) return this.drop();
     if (this.stage === 3 && turn % 3 === 2) return this.rain();
