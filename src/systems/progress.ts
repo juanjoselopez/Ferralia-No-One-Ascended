@@ -9,7 +9,7 @@ import type { GameScene } from '../scenes/game';
 export function gainXp(game: GameScene, weapon: WeaponId, amount: number): void {
   if (!amount) return;
   const before = levelOf(weapon, state.data.xp[weapon]);
-  state.data.xp[weapon] += amount;
+  state.gain(weapon, amount);
   const after = levelOf(weapon, state.data.xp[weapon]);
   WEAPONS[weapon].skills.slice(before - 1, after - 1).forEach((skill, i) => {
     audio.sfx('ability');

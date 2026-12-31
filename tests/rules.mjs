@@ -217,6 +217,20 @@ const growth = await g.page.evaluate(() => {
 check(`experiencia por arma (${JSON.stringify(growth.xp)})`, growth.xp.gauntlet === 10 && growth.xp.wrench === 6);
 check('la caza de Lodos se cuenta sola', growth.hunted);
 
+// Un arma nueva empieza en el nivel 1, y el Guantelete no aprende la Carga rápida sin el Disparo cargado.
+const gated = await g.page.evaluate(() => {
+  const { state } = window.ferralia;
+  state.newGame();
+  state.data.xp.wrench = state.data.xp.gauntlet = 600;
+  state.learn('lance');
+  state.gain('gauntlet', 500);
+  const [lance, before] = [state.data.xp.lance, state.skill('quickcharge')];
+  state.learn('charge');
+  state.gain('gauntlet', 1);
+  return { lance, before, after: state.skill('quickcharge') };
+});
+check(`arma nueva desde cero y Carga rápida con su poder (${JSON.stringify(gated)})`, gated.lance === 0 && !gated.before && gated.after);
+
 // Estallido: el Disparo cargado también alcanza a quien está al lado del que recibe el golpe.
 const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
   const { game, state } = window.ferralia;
@@ -228,7 +242,7 @@ const blast = (xp) => g.page.evaluate((xp) => new Promise((resolve) => {
   scene.combat.shots.shootCharged(front.x - 50, front.body.center.y, 1, 0);
   setTimeout(() => resolve([front.hp, back.hp]), 700);
 }), xp);
-const [plain, burst] = [await blast(0), await blast(400)];
+const [plain, burst] = [await blast(0), await blast(1000)];
 check(`Estallido alcanza a quien está al lado (${plain} y ${burst})`, plain[0] < 40 && plain[1] === 40 && burst[1] < 40);
 
 // Nadie espera pegado a la puerta: al entrar a las Vías por la izquierda, el escorpión de ese lado no está; por la derecha, sí.
