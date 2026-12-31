@@ -8,6 +8,8 @@ const WAIT_MS = 4000;
 /** Cada quien espera un poco distinto: si no, toda la plaza menearía la cola a la vez. */
 const SPREAD_MS = 2500;
 const ROUNDS = 2;
+/** Un gesto con principio y fin, como sentarse a jugar, se hace una sola vez. */
+const LONG_FRAMES = 24;
 
 interface Rest { still: number; wait: number; x: number; y: number }
 
@@ -37,8 +39,9 @@ export class Afk {
     }
     if (action === 'idle') {
       rest.still += dt;
-      if (rest.still < rest.wait || !sprite.scene.anims.exists(`${who}/afk`)) return;
-      sprite.anims.play({ key: `${who}/afk`, repeat: ROUNDS - 1 });
+      const gesture = sprite.scene.anims.get(`${who}/afk`);
+      if (rest.still < rest.wait || !gesture) return;
+      sprite.anims.play({ key: gesture.key, repeat: gesture.frames.length > LONG_FRAMES ? 0 : ROUNDS - 1 });
     } else if (!sprite.anims.isPlaying) {
       sprite.anims.play(`${who}/idle`);
       this.rests.set(sprite, this.fresh(sprite));

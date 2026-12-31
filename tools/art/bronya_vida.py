@@ -137,31 +137,143 @@ def shut(a, eye):
     return out
 
 
-def console(a, dy, screen=None, press=False):
-    """Una consola de bolsillo en la mano que tiene adelante. `screen` son los colores de la pantalla."""
-    out = np.zeros((a.shape[0], 36, 4), dtype=a.dtype)
-    out[:, :a.shape[1]] = a
-    out[23:28, 28:33] = 0
-    left, top = 25, 19 + dy
-    ink, body, shade, off = (26, 23, 38), (232, 226, 236), (168, 158, 178), (52, 62, 84)
-    for y in range(7):
-        for x in range(10):
-            if (x in (0, 9)) and (y in (0, 6)):
-                continue
-            out[top + y, left + x] = (*(ink if x in (0, 9) or y in (0, 6) else shade if y == 5 else body), 255)
-    for y in range(3):
-        for x in range(5):
-            out[top + 1 + y, left + 2 + x] = (*(screen[y][x] if screen else off), 255)
-    out[top + 2, left + 8] = (*((255, 120, 110) if press else (190, 52, 62)), 255)
-    out[top + 4, left + 1 + press] = (*ink, 255)
-    if screen:
-        # La pantalla le alumbra la cara.
-        r, g, b, solid, total, _ = tones(out)
-        face = solid & (total > 600) & (r > b + 12)
-        face[:14] = face[19:] = False
-        out[face, 0] = (out[face, 0] * 0.86).astype('uint8')
-        out[face, 2] = np.minimum(255, out[face, 2] * 1.06).astype('uint8')
+def canvas(entry):
+    """El cuadro completo de 72x64, para pintar con las coordenadas del juego."""
+    piece, tx, ty, fw, fh = entry
+    out = np.zeros((fh, fw, 4), dtype='uint8')
+    out[ty:ty + piece.shape[0], tx:tx + piece.shape[1]] = piece[:fh - ty]
     return out
+
+
+def stamp(out, art, x, y, colors):
+    """Pinta un dibujo hecho con letras: cada letra es un color y el punto no pinta."""
+    for j, row in enumerate(art):
+        for i, key in enumerate(row):
+            if key != '.':
+                out[y + j, x + i] = (*colors[key], 255)
+
+
+def layer(out, a, mask, dx, dy):
+    ys, xs = np.where(mask & (a[:, :, 3] > 0))
+    out[ys + dy, xs + dx] = a[ys, xs]
+
+
+def tinge(out, box, color, amount):
+    """La luz de la pantalla sobre lo que tiene cerca, sin aclarar los contornos."""
+    x0, y0, x1, y1 = box
+    zone = out[y0:y1, x0:x1].astype(float)
+    lit = (zone[:, :, 3] > 0) & (zone[:, :, :3].sum(axis=2) > 330)
+    zone[lit, :3] += (np.array(color) - zone[lit, :3]) * amount
+    out[y0:y1, x0:x1] = zone.astype('uint8')
+
+
+INK, SLEEVE, SLEEVE_LIT, CUFF, CUFF_LIT = (22, 20, 30), (46, 43, 60), (84, 78, 102), (176, 170, 182), (246, 240, 246)
+FINGER, SHELL, SHELL_SHADE, BUTTON, PRESSED = (56, 48, 62), (226, 220, 232), (150, 141, 164), (176, 48, 58), (255, 128, 112)
+KEYS = {'k': INK, 's': SLEEVE, 'l': SLEEVE_LIT, 'c': CUFF, 'w': CUFF_LIT, 'f': FINGER, 'b': SHELL, 'd': SHELL_SHADE,
+        'r': BUTTON, 'R': PRESSED}
+CONSOLE = ['.kkkkkkkkk.',
+           'kbbbbbbbbbk',
+           'kbbbbbbbbrk',
+           'kkbbbbbbbbk',
+           'kdddddddddk',
+           '.kkkkkkkkk.']
+EYES = {  # Sobre las filas 41 a 43 y las columnas 34 a 38 del dibujo sentado.
+    'down': ['hooh.', 'hkkk.', '.wno.'],
+    'wide': ['hkkkh', 'hwnwo', '.wnwo'],
+    'shut': ['hooh.', 'hoooo', 'hkkko'],
+    'glad': ['hkkho', 'koook', 'ooooo'],
+}
+FACE = {'k': LASH, 'h': (172, 146, 146), 'o': (244, 214, 202), 'w': (236, 236, 244), 'n': (44, 82, 134), 'm': (176, 92, 92), 'M': (120, 52, 60)}
+
+
+class Seat:
+    """Bronya sentada en el suelo, por partes: cuerpo, cabeza y puntas de las coletas se mueven cada uno a su tiempo."""
+
+    def __init__(self, a):
+        rows, cols = np.ogrid[:64, :72]
+        side = (cols <= 27) | (cols >= 43)
+        self.a = a
+        self.head = (rows <= 45) | (side & (rows <= 48)) | ((rows == 46) & (cols >= 35) & (cols <= 39))
+        self.tips = side & (rows >= 41) & (rows <= 48)
+        self.body = a.copy()
+        self.body[self.head] = 0
+        # Los brazos se vuelven a dibujar: fuera la mano extendida y el guante apoyado.
+        self.body[51:57, 44:] = 0
+        self.body[57, 46:] = 0
+        self.body[51:57, 43, :3] = INK
+        self.body[53:58, 26:31] = 0
+        self.body[53:58, 31, :3] = INK
+        self.body[53:58, 31, 3] = 255
+
+    def pose(self, body, head=(0, 0), tips=None, eyes=None, mouth=None, lean=0):
+        out = np.zeros_like(self.a)
+        layer(out, body, np.ones((64, 72), bool), 0, 0)
+        if lean:
+            # El torso acompaña a la cabeza; las piernas y el asiento no.
+            trunk = body.copy()
+            out[46:52, 28:36] = 0
+            layer(out, trunk, np.pad(np.ones((6, 8), bool), ((46, 12), (28, 36))), lean, 0)
+        dx, dy = head
+        tx, ty = head if tips is None else tips
+        if dy < 0:
+            stamp(out, ['kook'] * -dy, 35 + dx, 47 + dy, {'k': INK, 'o': (150, 118, 116)})
+        low = np.roll(self.tips, -1, axis=0) | self.tips
+        layer(out, self.a, low, tx, ty)
+        layer(out, self.a, self.head & ~self.tips, dx, dy)
+        if eyes:
+            stamp(out, EYES[eyes], 34 + dx, 41 + dy, FACE)
+            far = {'down': 'hk', 'wide': 'kk', 'shut': 'hk', 'glad': 'kh'}[eyes]
+            stamp(out, list(far), 41 + dx, 42 + dy, FACE)
+        if mouth:
+            stamp(out, {'smile': ['..m', 'mm.'], 'oh': ['.M.', '.m.'], 'flat': ['.mm']}[mouth], 37 + dx, (44 if mouth != 'flat' else 45) + dy, FACE)
+        return out
+
+    def play(self, head=(0, 1), tips=None, hold=(0, 0), screen=None, thumb=0, eyes='down', mouth=None, lean=0):
+        """Juega: la consola descansa sobre las rodillas, entre las dos manos."""
+        out = self.pose(self.body, head, tips, eyes, mouth, lean)
+        x, y = 39 + hold[0], 48 + hold[1]
+        # El brazo de atrás asoma por debajo de la consola.
+        stamp(out, ['kssccw', '.ksscc', '..kkkk'], x + 4, y + 5, KEYS)
+        stamp(out, CONSOLE, x, y, KEYS)
+        for j in range(3):
+            for i in range(6):
+                out[y + 1 + j, x + 2 + i, :3] = screen[j][i] if screen else (44, 50, 72)
+        # Brazo de adelante: hombro, codo pegado al cuerpo y antebrazo hasta la consola.
+        elbow = 29 + lean
+        stamp(out, ['kllsk', 'klssk', 'klsssk', '.ksssk'], elbow - 1, 51, KEYS)
+        for step in range(x - 3 - elbow):
+            px = elbow + 2 + step
+            top = round(54 + (y + 3 - 54) * step / max(1, x - 4 - elbow))
+            stamp(out, ['k', 'l', 's', 'k'], px, top - 1, KEYS)
+        stamp(out, ['.kk', 'kww', 'kwc', 'kcc', '.kk'], x - 4, y + 1, KEYS)
+        # Dedos por debajo y pulgares sobre los botones.
+        stamp(out, ['ff', 'kf', 'kf', '.k'], x - 1, y + 2, KEYS)
+        stamp(out, ['f'], x + 1, y + (3 if thumb & 1 else 2), KEYS)
+        stamp(out, ['fk', 'fk', 'fk', 'k.'], x + 10, y + 2, KEYS)
+        stamp(out, ['R' if thumb & 2 else 'r'], x + 9, y + 2, KEYS)
+        stamp(out, ['f'], x + 9, y + (2 if thumb & 2 else 3), KEYS)
+        if screen:
+            glow = np.mean([c for row in screen for c in row], axis=0)
+            glow = 245 * (0.45 * glow / glow.max() + 0.55)
+            for i in range(5):
+                tinge(out, (36 + i + head[0], 43 + head[1], 37 + i + head[0], 47 + head[1]), glow, 0.07 * (i + 1))
+            tinge(out, (43, 43, 49, 48), glow, 0.3)
+        return out
+
+    def draw_out(self, stage, eyes='down'):
+        """Saca la consola del abrigo con la mano de adelante."""
+        body = self.pose(self.body, (0, stage), None, eyes)
+        out = np.zeros_like(body) if stage == 0 else body
+        x, y = ((25, 53), (31, 51))[stage]
+        stamp(out, CONSOLE, x, y, KEYS)
+        for j in range(3):
+            out[y + 1 + j, x + 2:x + 8, :3] = (44, 50, 72)
+        if stage == 0:
+            # Todavía sale de detrás del abrigo.
+            layer(out, body, np.ones((64, 72), bool), 0, 0)
+        stamp(out, ['kllsk', 'klssk', 'klssk', '.kssk'], 28, 50, KEYS)
+        stamp(out, ['kwwk', 'kwck', 'kffk', '.kk.'], (28, 29)[stage], (54, 53)[stage], KEYS)
+        return out
 
 
 def sway(a, shift):
@@ -183,14 +295,84 @@ def gel(a):
     return out
 
 
-N, C, W, Y, R = (24, 34, 66), (92, 226, 218), (240, 255, 250), (255, 214, 92), (240, 96, 104)
-GAME = [
-    [[N, N, N, N, R], [N, C, N, N, N], [C, C, C, C, C]],
-    [[N, N, N, R, N], [N, C, N, N, N], [C, C, C, C, C]],
-    [[N, C, N, N, N], [N, N, N, R, N], [C, C, C, C, C]],
-    [[N, N, N, N, Y], [N, N, C, N, N], [C, C, C, C, C]],
-]
-WIN = [[Y, W, Y, W, Y], [W, Y, W, Y, W], [Y, W, Y, W, Y]]
+N, C, G, W, Y, R = (24, 34, 66), (92, 226, 218), (70, 150, 176), (240, 255, 250), (255, 214, 92), (240, 96, 104)
+
+
+def game(ground, hero, foe=None, shot=None):
+    """Un juego de naves de seis por tres: ella abajo, lo que viene desde la derecha."""
+    rows = [[N] * 6 for _ in range(3)]
+    for i in range(6):
+        if (i + ground) % 3 == 0:
+            rows[2][i] = G
+    rows[hero][0] = rows[hero][1] = C
+    if shot is not None:
+        rows[hero][shot] = W
+    if foe:
+        rows[foe[1]][foe[0]] = R
+    return rows
+
+
+def plain(color):
+    return [[color] * 6 for _ in range(3)]
+
+
+BOOT = [plain((70, 84, 120)), [[N, W, W, W, W, N], [N, W, C, C, W, N], [N, W, W, W, W, N]]]
+LOST = [plain((226, 70, 80)), plain((120, 34, 52))]
+WIN = [[[Y, W, Y, W, Y, W], [W, Y, W, Y, W, Y], [Y, W, Y, W, Y, W]], [[W, Y, W, Y, W, Y], [Y, W, Y, W, Y, W], [W, Y, W, Y, W, Y]]]
+
+
+def gaming(whole):
+    """La espera entera, cuadro por cuadro: se sienta, saca la consola, juega, pierde, lo intenta otra vez, gana y la guarda."""
+    stand, crouch, sit = (canvas(whole[f'bronya/{name}/0']) for name in ('idle', 'kneel', 'sit'))
+    seat = Seat(sit)
+    crouch[:43] = 0
+    layer(crouch, sit, seat.head, 2, -4)
+    bend = lower(lower(stand, 55), 55)
+    rest = lambda **more: seat.play(**more)
+    down = [bend, crouch, crouch, sit, sit, seat.draw_out(0), seat.draw_out(0), seat.draw_out(1)]
+    start = [rest(), rest(thumb=2), rest(screen=BOOT[0]), rest(screen=BOOT[1]), rest(screen=BOOT[1]), rest(screen=BOOT[1], eyes='shut')]
+    first = [
+        rest(screen=game(0, 1), thumb=1),
+        rest(screen=game(1, 1, (5, 0)), thumb=0),
+        rest(screen=game(2, 0, (4, 0)), thumb=1, hold=(0, -1)),
+        rest(screen=game(0, 0, (4, 0), 2), thumb=2),
+        rest(screen=game(1, 0, None, 3), thumb=0),
+        rest(screen=game(2, 0, (5, 2)), thumb=1),
+        # Se inclina con la nave, como si eso ayudara.
+        rest(screen=game(0, 1, (4, 2)), thumb=1, head=(1, 1), tips=(0, 1), hold=(1, 0), lean=1),
+        rest(screen=game(1, 2, (3, 2)), thumb=1, head=(1, 2), tips=(1, 1), hold=(1, 1), lean=1),
+        rest(screen=game(2, 2, (2, 2)), thumb=2, head=(1, 2), tips=(1, 2), hold=(1, 1), lean=1),
+    ]
+    lost = [
+        rest(screen=LOST[0], head=(0, 0), tips=(1, 1), hold=(0, -1), eyes='wide', mouth='oh'),
+        rest(screen=LOST[1], head=(0, -1), tips=(0, 0), eyes='wide', mouth='oh'),
+        rest(screen=LOST[0], head=(0, 0), tips=(0, -1), eyes='wide', mouth='flat'),
+        rest(screen=LOST[1], head=(0, 1), tips=(0, 0), eyes='shut', mouth='flat'),
+        rest(screen=LOST[1], head=(0, 2), tips=(0, 1), eyes='shut', mouth='flat'),
+        rest(screen=BOOT[1], head=(0, 2), thumb=2, mouth='flat'),
+    ]
+    again = [
+        rest(screen=game(0, 1), thumb=1, head=(0, 2), tips=(0, 1)),
+        rest(screen=game(1, 1, (5, 1)), thumb=2, head=(0, 2)),
+        rest(screen=game(2, 1, (4, 1), 2), thumb=0, head=(0, 2)),
+        rest(screen=game(0, 1, (5, 0), 3), thumb=2, head=(0, 2), hold=(0, -1)),
+        rest(screen=game(1, 0, (5, 0), 2), thumb=3, head=(-1, 2), tips=(0, 2), hold=(-1, 0)),
+        rest(screen=game(2, 0, (4, 0), 3), thumb=1, head=(-1, 2), hold=(-1, 0)),
+        rest(screen=game(0, 0, None, 4), thumb=2, head=(0, 2), tips=(-1, 2)),
+        rest(screen=game(1, 1, (4, 1), 2), thumb=1, head=(0, 2)),
+        rest(screen=game(2, 1, (3, 1), 2), thumb=2, head=(0, 2), hold=(0, -1)),
+    ]
+    won = [
+        rest(screen=WIN[0], head=(0, 1), tips=(0, 2), hold=(0, -1), eyes='wide'),
+        rest(screen=WIN[1], head=(0, -1), tips=(0, 1), hold=(0, -2), eyes='glad', mouth='smile'),
+        rest(screen=WIN[0], head=(0, 0), tips=(0, -1), hold=(0, -1), eyes='glad', mouth='smile'),
+        rest(screen=WIN[1], head=(0, -1), tips=(0, 0), hold=(0, -2), eyes='glad', mouth='smile'),
+        rest(screen=WIN[0], head=(0, 0), tips=(0, -1), hold=(0, -1), eyes='glad', mouth='smile'),
+        rest(screen=WIN[1], head=(0, 0), eyes='glad', mouth='smile'),
+        rest(screen=WIN[0], head=(0, 0), eyes='glad', mouth='smile'),
+    ]
+    away = [rest(thumb=2), rest(), seat.draw_out(1), seat.draw_out(0), sit, sit, crouch, crouch, bend]
+    return [*down, *start, *first, *lost, *again, *won, *away]
 
 
 def animate(whole):
@@ -206,12 +388,8 @@ def animate(whole):
         whole[f'bronya/idle/{i}'] = [rest(base, (13, 16, 18), i), *place]
         whole[f'bronya/chained/idle/{i}'] = [rest(bound, (14, 19, 20), i), *hung]
         whole[f'bronya/nine/idle/{i}'] = [gel(whole[f'bronya/idle/{i}'][0]), *place]
-    closed = shut(base, (13, 16, 18))
-    steps = [console(base, 5), console(base, 2), console(base, 0)]
-    steps += [console(base, 0, GAME[g], press) for g, press in ((0, False), (1, True), (2, False), (0, True), (1, False), (3, True), (2, False), (0, True))]
-    steps += [console(base, -1, WIN), console(closed, -1, WIN, True), console(closed, 0, WIN), console(base, 2), console(base, 5)]
-    for i, a in enumerate(steps):
-        whole[f'bronya/afk/{i}'] = [lower(a, 40) if i in (5, 6, 7) else a, *place]
+    for i, a in enumerate(gaming(whole)):
+        whole[f'bronya/afk/{i}'] = [a, 0, 0, *FULL]
     bored = shut(bound, (14, 19, 20))
     for i, (a, shift) in enumerate(((bound, 0), (bound, -1), (bound, -2), (bored, -1), (bored, 0), (bound, -1), (bound, -2), (bound, -1))):
         whole[f'bronya/chained/afk/{i}'] = [sway(a, shift), *hung]

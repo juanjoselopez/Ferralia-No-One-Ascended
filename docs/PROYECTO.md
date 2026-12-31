@@ -621,8 +621,8 @@ La nueva lámina procede de los estudios visuales entregados al autor. Los
 207 cuadros del atlas original relacionados con Rook (83 propios, 18 lanza,
 18 martillo, 37 cadenas, 43 Muestra Nueve, 5 retratos y 3 escenas finales)
 tienen una entrada exacta; además se conserva la pose de puntería.
-En reposo respira y parpadea al ritmo de Rook, y tras un rato quieta saca una
-consola de bolsillo y juega. Sus coletas van en cuadros aparte (`coleta/…`) y
+En reposo respira y parpadea al ritmo de Rook, y tras un rato quieta se
+sienta, saca una consola del abrigo y juega una partida entera. Sus coletas van en cuadros aparte (`coleta/…`) y
 `src/entities/pigtails.ts` las atrasa hasta 3 píxeles al moverse. Todo eso lo pone
 `tools/art/bronya_vida.py`, que se corre después de `bronya_studies.py`.
 Los archivos de ejecución son `src/assets/bronya.webp`, `src/assets/bronya.json`
