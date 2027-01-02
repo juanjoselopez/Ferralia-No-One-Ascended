@@ -20,7 +20,7 @@ class Look:
     coat: str
     pants: str = "#4A4A3C"
     boots: str = "#5A3A2C"
-    slippers: bool = False   # calzado bajo, del color de boots: la pierna se ve hasta el tobillo
+    slippers: bool = False   # pantuflas abiertas, del color de boots: se ven el tobillo y el talón
     eye: str = "#2A1A20"
     ears: str = "pointy"        # pointy, long, round, horns, none
     ear_inner: str = "#E8A48C"
@@ -84,7 +84,8 @@ def draw_leg(c, look, hx, hy, angles, back):
     fy = min(fy, FLOOR - 2)
     c.part([cap(hx, hy, kx, ky, 3.2, 2.6), cap(kx, ky, fx, fy - 1, 2.6, 2.1)], look.pants, light=0)
     if look.slippers:
-        c.part([cap(fx, fy, fx + 2.6, fy + .5, 1.7, 1.4)], look.boots, light=0 if back else 1)
+        c.part([cap(fx - .2, fy, fx + 1, fy + .4, 1.7, 1.5)], look.pants, light=0 if back else 1)
+        c.part([cap(fx + 1.8, fy + .5, fx + 3, fy + .7, 1.6, 1.3)], look.boots, light=0 if back else 1)
         return
     c.part([cap(kx + (fx - kx) * .55, ky + (fy - ky) * .55, fx, fy, 2.2), cap(fx, fy, fx + 3, fy + .4, 2.0, 1.6)],
            look.boots, light=0 if back else 1)
@@ -577,7 +578,7 @@ LOOKS |= {
 }
 # Miri con la bata de Promedio: la misma, sin nada de lo suyo.
 LOOKS["stranger"] = Look("#2A3240", "#36404E", "#3A4A5C", pants="#20242E", boots="#1C2028", eye="#9AF0FF", ears="none", muzzle=2.4, hood=True, coat_len=14, trim="#6A8A9A")
-LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11, boots="#7C938A", slippers=True)
+LOOKS["gowned"] = replace(LOOKS["miri"], coat="#B8C4AC", trim="", satchel=False, coat_len=11, boots="#7C938A", slippers=True, pants=LOOKS["miri"].fur)
 
 
 # Quienes son más grandes que el resto.

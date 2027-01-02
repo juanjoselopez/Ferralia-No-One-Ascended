@@ -231,7 +231,7 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 ### 2027-01-02 · Miri en bata, con pantuflas
 
-Pedido del autor: con la bata de Promedio, Miri ya no lleva sus botas, sino pantuflas de hospital. Son de un verde gris algo más oscuro que la bata, con borde y suela crema. El cambio está en todas sus acciones (`gowned`) y en los dos acabados: `tools/art/hojas/codigo/miri.py` para el fino y `slippers` en `tools/art/people.py` para el clásico. Miri de calle conserva sus botas.
+Pedido del autor: con la bata de Promedio, Miri ya no lleva sus botas, sino pantuflas de hospital. Son de un verde gris algo más oscuro que la bata, con suela clara, y abiertas atrás. Tampoco lleva la malla oscura: se le ve el pelaje de las piernas, el tobillo y el talón. El cambio está en todas sus acciones (`gowned`) y en los dos acabados: `tools/art/hojas/codigo/miri.py` para el fino y `slippers` en `tools/art/people.py` para el clásico. Miri de calle conserva sus botas.
 
 ### 2027-01-02 · Catorce notas del autor sobre los capítulos 2 y 3
 

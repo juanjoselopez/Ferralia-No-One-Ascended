@@ -63,12 +63,13 @@ def miri(bob=0,lean=0,legs=None,arm=None,back=None,w=0,flare=0,face='smile',wind
         for (hip,kn),x,far in ((legs[1],37.6,True),(legs[0],35,False)):
             kx,ky,fx,fy,lo=leg(x,hip_,hip,kn,5,4.4); L.append((x,hip_,kx,ky,fx,min(fy,58.6 if down>4 else ground),max(-.9,min(.5,lo*.75)),far))
     for x,y,kx,ky,fx,fy,rot,far in L:
-        g=c.part(LEGS,cp((x,y,2.4),(kx,ky,2.2),(fx,fy-1,1.9)),base=2 if far else 3); c.on(LEGS,1 if far else 2,g,cp((x-1.6,y,1.1),(kx-1.5,ky,1.1),(fx-1.4,fy,1)))
+        PIEL=FUR if gown else LEGS   # con la bata no lleva malla: se le ve el pelaje
+        g=c.part(PIEL,cp((x,y,2.4),(kx,ky,2.2),(fx,fy-1,1.9)),base=2 if far else 3); c.on(PIEL,1 if far else 2,g,cp((x-1.6,y,1.1),(kx-1.5,ky,1.1),(fx-1.4,fy,1)))
         c.move(fx,fy,rot)
-        if gown:   # pantuflas de hospital: la malla baja hasta el tobillo y el paño solo cubre el pie, con borde y suela crema
-            a=c.part(LEGS,cp((0,-2,1.9),(-.2,1.2,1.7)),line=False,base=2 if far else 3); c.on(LEGS,1 if far else 2,a,cp((-1.6,-2,1),(-1.7,1.4,1)))
-            n=c.part(SLIP,[(-2.2,1),(1.4,1),(3.6,1.5),(4.8,2.5),(4.9,4.2),(-2.5,4.2)],base=2 if far else 3)
-            c.on(SLIP,1 if far else 2,n,[(-3,0),(-1,0),(-1,6),(-3,6)]); c.on(FUR,2 if far else 3,n,[(-3,3.3),(6,3.3),(6,6),(-3,6)]); c.on(FUR,2 if far else 3,n,[(-.6,.6),(1.8,.6),(1.8,1.8),(-.6,1.8)])
+        if gown:   # pantuflas de hospital, abiertas atrás: se ven el tobillo y el talón; el paño solo cubre la punta, sobre una suela clara
+            a=c.part(FUR,cp((0,-2,1.8),(-.3,1.2,1.5)),[(-1.9,.6),(1.2,.4),(3,2),(3,3.4),(-2.3,3.4),(-2.3,1.8)],line=False,base=2 if far else 3); c.on(FUR,1 if far else 2,a,cp((-1.6,-2,1),(-1.9,2.6,1)))
+            n=c.part(SLIP,[(1.1,1.4),(3.4,1.4),(4.8,2.4),(5,3.5),(1.1,3.5)],base=2 if far else 3); c.on(SLIP,3 if far else 4,n,[(1.5,1),(3.5,1),(3.5,2.2),(1.5,2.2)])
+            c.part(SLIP,[(-2.6,3.4),(5,3.4),(5,4.2),(-2.6,4.2)],line=False,base=3 if far else 4)
             c.move(); continue
         n=c.part(BOOT,[(-2.3,-2.6),(2.1,-2.6),(2.2,.6),(4.4,1.6),(5.2,2.8),(5.2,4.2),(-2.6,4.2)])
         c.on(BOOT,2,n,[(-3,-3),(-.8,-3),(-.8,2.8),(6,3.2),(6,6),(-3,6)]); c.on(BOOT,1,n,[(-3,3.4),(7,3.4),(7,6),(-3,6)]); c.on(BOOT,4,n,cp((1.8,1.4,.5),(3.4,2,.5)))
