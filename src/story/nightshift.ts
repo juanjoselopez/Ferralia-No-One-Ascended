@@ -5,8 +5,8 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
-import { walk } from './headcount';
 import { goIn } from './passing';
+import { walk } from './walking';
 
 /** La Linterna: se decide tomar el tren. Devuelve true si la escena ocurre ahora. */
 export function nightPlan(game: GameScene): boolean {
@@ -112,11 +112,7 @@ export function lightLeftOn(game: GameScene): boolean {
   audio.music('song');
   ui.letterbox(true);
   void game.wait(1600).then(async () => {
-    miri.play('miri/run');
-    await new Promise<void>((resolve) => {
-      game.tweens.add({ targets: miri, x: 47.4 * TILE, duration: 1400, onComplete: () => resolve() });
-    });
-    miri.play('miri/idle');
+    await walk(game, miri, 'miri', 47.4, 1400);
     await game.wait(500);
     await ui.talk('C5-12');
     await game.wait(2600);

@@ -10,6 +10,7 @@ import { reveal } from './endings';
 import type { Story } from './index';
 import { sawdust } from './stumps';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 const cinders = (game: GameScene): void => game.fx.motes(0xffa060, true, 7);
 
@@ -45,10 +46,7 @@ const roof: Story = (game) => {
     await game.talk('C4-ines-end');
     player.frozen = true;
     // Se va caminando. No corre.
-    ines.setFlipX(false).play({ key: 'ines/run', frameRate: 7 });
-    await new Promise<void>((resolve) => {
-      game.tweens.add({ targets: ines, x: 41 * TILE, duration: Math.max(1200, (41 * TILE - ines.x) * 11), onComplete: () => resolve() });
-    });
+    await walk(game, ines, 'ines', 41, Math.max(1200, (41 * TILE - ines.x) * 11));
     ines.destroy();
     player.frozen = false;
     audio.music('stumps');

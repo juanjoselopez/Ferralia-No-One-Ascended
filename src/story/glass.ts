@@ -57,7 +57,7 @@ const inn: Story = (game) => {
   if (reachInn(game)) return;
   startRiver(game);
   if (!state.has('C2-inn')) {
-    const people = [game.things.addPerson('sera', 63.5, 22), game.things.addPerson('dunia', 46, 22)];
+    const people = [game.things.addPerson('sera', 64.4, 22), game.things.addPerson('dunia', 46, 22)];
     game.when(68, () => void welcome(people));
   } else if (state.has('mantle.got') && !state.has('C2-back')) {
     void game.until(() => game.player.grounded && game.player.y > 20 * TILE).then(homecoming);
@@ -137,7 +137,7 @@ const camp: Story = (game) => {
 const pass: Story = (game) => {
   dust(game);
   if (state.has('caravan.dead')) return audio.music('glass');
-  const boss = addBoss(game, new Caravan(game, -140, 19 * TILE));
+  const boss = addBoss(game, new Caravan(game, 19 * TILE));
   void bossFight(game, { boss, flag: 'caravan.dead', subtitle: 'boss.caravan.sub', intro: 'C2-caravan', hint: 'hint.caravan', xp: BOSS_XP.minor, after: 'glass' }).then(() => game.talk('C2-caravan-end'));
 };
 

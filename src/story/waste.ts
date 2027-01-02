@@ -12,6 +12,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addMemory } from './devices';
 import type { Story } from './index';
+import { relay } from './relay';
 import { forceMemory } from './station';
 import { talkOnce, teach } from './undercity';
 
@@ -28,17 +29,6 @@ const rim: Story = (game) => {
 const field: Story = (game) => {
   dust(game);
   talkOnce(game, 12, 'C2-field');
-};
-
-const relay: Story = (game) => {
-  dust(game);
-  talkOnce(game, 10, 'C2-relay');
-  if (state.has('relay.open')) return;
-  void game.until(() => game.player.x > 71 * TILE && game.player.grounded).then(async () => {
-    game.optics?.settle('relay.open');
-    await game.wait(900);
-    if (game.miri) await game.talk('C2-relay-2');
-  });
 };
 
 const control: Story = (game) => {
@@ -131,7 +121,8 @@ const signal: Story = (game) => {
   grit(game);
   const husk = game.add.sprite(47 * TILE, 14.6 * TILE, ATLAS, 'broken/fly/0').setDepth(DEPTH.npc).setTint(0x8a9a98);
   if (state.can('recall')) return;
-  game.when(51, () => void learn());
+  // Arriba hay una repisa: la escena es con el Eco Roto de abajo, y solo empieza con Rook en ese suelo.
+  game.when(51, () => void learn(), 19);
 
   async function learn(): Promise<void> {
     const { player, ui, eco } = game;

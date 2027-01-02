@@ -98,7 +98,8 @@ def seanet():
     return c.outline().image()
 
 
-def hatch():
+def casklid():
+    """Tapa de madera que solo rompe un barril: nada que ver con las escotillas por las que se baja (wayfinding.py)."""
     c = Canvas(16, 16)
     c.part([box(0, 0, 16, 16)], "#8A6A54", shade=2)
     c.flat([poly((0, 4), (4, 0), (9, 0), (0, 9)), poly((16, 7), (16, 12), (12, 16), (7, 16))], GOLD)
@@ -261,7 +262,7 @@ def sunken_frames() -> dict:
     out = {f"prop/globe/{i}": globe(i) for i in range(2)} | {f"prop/timer/{i}": globe(i, 1) for i in range(2)} | {f"prop/buoy/{i}": globe(i, 2) for i in range(2)}
     out |= {f"prop/cask/{k}": cask(k) for k in range(2)}
     out |= {f"prop/lamppost/{part}": lamppost(part) for part in ("post", "cable", "foot")}
-    out |= {"prop/iris": iris(), "prop/irislip": irislip(), "prop/seanet": seanet(), "prop/hatch": hatch(), "prop/vault": vault(), "prop/hungsuit": wardrobe_suit(), "fx/visor/0": visor()}
+    out |= {"prop/iris": iris(), "prop/irislip": irislip(), "prop/seanet": seanet(), "prop/casklid": casklid(), "prop/vault": vault(), "prop/hungsuit": wardrobe_suit(), "fx/visor/0": visor()}
     out |= {f"prop/pad/{i}": pad(i == 1) for i in range(2)} | {f"prop/speaker/{i}": speaker(i) for i in range(3)} | {f"prop/antenna/{i}": antenna(i == 1) for i in range(2)}
     icons = {"suit": suit_icon, "fins": fins_icon, "spiral": spiral_icon, "cannon": cannon_icon, "drylight": drylight_icon, "classtag": nametag, "rescue": rescue_note, "crystal": crystal}
     out |= {f"item/{name}/0": icon() for name, icon in icons.items()}

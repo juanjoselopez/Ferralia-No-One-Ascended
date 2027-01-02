@@ -20,6 +20,7 @@ import { setDown } from './passing';
 import { release } from './stands';
 import { weather } from './tendido';
 import { talkOnce, teach } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 
@@ -165,8 +166,8 @@ const office: Story = (game) => {
     const from = miri ? miri.x / TILE : -1;
     miri?.destroy();
     delete game.miri;
-    const friend = things.addPerson('miri', from, FLOOR).play('miri/run');
-    game.tweens.add({ targets: friend, x: 33.4 * TILE, duration: 1900, onComplete: () => friend.play('miri/idle') });
+    const friend = things.addPerson('miri', from, FLOOR);
+    void walk(game, friend, 'miri', 33.4, 1900);
     await player.walkTo(27 * TILE);
     player.face(1);
     await game.wait(1200);

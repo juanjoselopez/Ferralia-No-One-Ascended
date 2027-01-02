@@ -15,6 +15,7 @@ import { reveal } from './endings';
 import { ambush } from './forge';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
+import { stride } from './walking';
 
 const facade: Story = (game) => {
   game.fx.motes(0xfff4d0, false, 6);
@@ -231,9 +232,8 @@ function addCage(game: GameScene, column: number, index: number): void {
     game.ui.toast('ui.freed', ` ${SAVED.filter((id) => state.has(id)).length}/${SAVED.length}`);
     // Corren más rápido que Rook, hasta perderse de vista.
     crew.forEach((person, i) => {
-      const run = `${person.texture.key === ATLAS ? person.frame.name.split('/')[0] : ''}/run`;
-      if (game.anims.exists(run)) person.play(run);
-      game.tweens.add({ targets: person, x: person.x + FLEE.px, duration: FLEE.ms, delay: i * 130, onComplete: () => person.destroy() });
+      const id = person.frame.name.split('/')[0] ?? '';
+      void game.wait(i * 130).then(() => stride(game, person, id, person.x + FLEE.px, FLEE.ms)).then(() => person.destroy());
     });
   } });
 }

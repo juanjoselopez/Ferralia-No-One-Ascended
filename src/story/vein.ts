@@ -10,6 +10,7 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
+import { stride } from './walking';
 
 const embers = (game: GameScene): void => game.fx.motes(0xe8b24c, true, 7);
 
@@ -101,10 +102,9 @@ async function warn(game: GameScene): Promise<void> {
   player.frozen = true;
   boss.play('basalto/idle').setFlipX(true);
   await game.wait(420);
-  boss.play('basalto/run').setFlipX(true);
   const safe = 15.4 * TILE;
   if (player.x > safe - 3 * TILE) void player.walkTo(11 * TILE);
-  game.tweens.add({ targets: boss, x: safe, duration: 620 });
+  void stride(game, boss, 'basalto', safe, 620);
   await game.wait(520);
   hanging = false;
   slab.setAngle(0);
@@ -121,8 +121,7 @@ async function warn(game: GameScene): Promise<void> {
   await game.talk('C6-basalto-end');
   await teach(game, 'hammer');
   player.frozen = true;
-  boss.play('basalto/run').setFlipX(true);
-  game.tweens.add({ targets: boss, x: -3 * TILE, duration: 2600 });
+  void stride(game, boss, 'basalto', -3 * TILE, 2600);
   await game.wait(1500);
   state.set('basalto.dead');
   state.healFully();

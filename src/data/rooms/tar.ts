@@ -19,7 +19,7 @@ export const TAR_ROOMS: RoomDef[] = [
     // El tren del turno deja a la gente en la orilla. Hacia el oeste solo hay vía.
     ...FIELD, id: 'p_halt', name: 'room.p_halt', width: 62, height: 23, map: [1, 6, 3, 1],
     solids: [[0, 19, 62, 4], [0, 0, 1, 19], [61, 0, 1, 15]],
-    props: [...row('nighttrain', 19, 11), ...row('sign', 19, 25), ...row('lamp/on', 19, 21, 43), ...row('rail', 19, 50, 54), ...row('drum', 19, 38, 39.4), ...row('barrel', 19, 47)],
+    props: [...row('nighttrain', 19, 11), ...row('lamp/on', 19, 21, 43), ...row('rail', 19, 50, 54), ...row('drum', 19, 38, 39.4), ...row('barrel', 19, 47)],
     beacon: { x: 32, y: 19, spawn: 'beacon' },
     exits: [{ rect: [10, 16, 2, 3], to: 'dock', spawn: 'train', door: true }, { rect: [61, 15, 1, 4], to: 'p_shore', spawn: 'left' }],
     spawns: { train: [14, 19], beacon: [32, 19], right: [58.5, 19] },

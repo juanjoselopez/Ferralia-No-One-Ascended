@@ -46,7 +46,7 @@ export const TANK_ROOMS: RoomDef[] = [
     enemies: [['tar', 36, 47], ['walker', 8, 38], ['burner', 24, 24], ['lamper', 34, 8]],
     pickups: [{ kind: 'gear', id: 'gear.pipes', x: 3, y: 9 }],
     examine: [{ x: 27, y: 20, talk: 'C5-nela' }],
-    hints: [{ x: 6, range: 6, text: 'hint.flare' }],
+    hints: [{ x: 6, range: 6, rows: [44, 58], text: 'hint.flare' }],
     exits: [{ rect: [0, 52, 1, 4], to: 'o_rows', spawn: 'right' }, { rect: [47, 8, 1, 4], to: 'o_valves', spawn: 'left' }],
     spawns: { bottom: [3, 56], top: [44.5, 12] },
   },

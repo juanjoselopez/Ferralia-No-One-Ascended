@@ -203,8 +203,8 @@ const chain = async (xp) => {
   }), xp);
 };
 check('nivel 1: un solo golpe', (await chain(0)) === 'slash');
-check('nivel 2: dos golpes', (await chain(8)) === 'slash slash2');
-check('nivel 4: tres golpes', (await chain(60)) === 'slash slash2 slash3');
+check('nivel 2: dos golpes', (await chain(10)) === 'slash slash2');
+check('nivel 4: tres golpes', (await chain(150)) === 'slash slash2 slash3');
 
 // Vencer enemigos da experiencia al arma que remata, y las misiones avanzan solas.
 await g.enter('market', 'left', { flags: ['P-07', 'alley.done', 'market.hacked', 'prologue.done', 'C1-moss', 'miri.base'] });

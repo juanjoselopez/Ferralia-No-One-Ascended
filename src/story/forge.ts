@@ -12,10 +12,10 @@ import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addShutter } from './devices';
 import { reveal } from './endings';
-import { walk } from './headcount';
 import type { Story } from './index';
 import { descend, goDown } from './passing';
 import { talkOnce, teach } from './undercity';
+import { walk } from './walking';
 
 /** Brasas en el aire; con la fábrica caída, solo ceniza y otra música. */
 export function embers(game: GameScene): void {

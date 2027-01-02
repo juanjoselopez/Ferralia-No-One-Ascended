@@ -143,6 +143,11 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2026-12-31 | Modo difícil opcional al empezar: misma vida y mismo daño, enemigos algo más rápidos e insistentes, una barrera de 0,3 s y un ataque final para cada jefe de capítulo. Es también el nivel 3 del boss rush | Pedido del autor: «desafiante, mas no injusto o injugable» |
 | 2026-12-31 | La barrera empieza cuando el enemigo recibe un golpe, el Disparo cargado la atraviesa y la dificultad no se cambia a mitad de partida | Propuesta de Claude, por confirmar |
 | 2026-12-31 | En el teléfono, la cruceta es una sola zona: el pulgar cambia de dirección deslizándose y cada dedo se sigue por separado | Pedido del autor: incomodaba saltar en movimiento y cambiar de dirección |
+| 2027-01-02 | En el modo difícil la barrera solo frena los disparos sin cargar: los golpes cuerpo a cuerpo siempre entran | Pedido del autor en sus notas |
+| 2027-01-02 | Los cuatro primeros niveles de las armas piden más experiencia; la Llave llega al 3 al vencer a GARM-7 y al 4, en el capítulo 1 | Pedido del autor: su Llave ya estaba en nivel 3 antes de GARM-7. Reemplaza la curva del 2026-12-31 |
+| 2027-01-02 | La Encrucijada pierde su Faro y el Campamento conserva el suyo | Pedido del autor: sobraba uno de los dos. Claude eligió cuál |
+| 2027-01-02 | En el Relevo, la compuerta se cierra, separa a Rook y a Miri, y se abre para siempre al cortar una pesa | El autor pidió darle una vuelta de tuerca; la idea es de Claude, por confirmar |
+| 2027-01-02 | El Senescal tiene un único sprite, el del capítulo 12 | Pedido del autor |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
 ### Por qué se llama Ferralia
@@ -220,6 +225,20 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2027-01-02 · Treinta y siete notas del autor sobre el prólogo y los capítulos 1 y 2
+
+- **Orientarse:** carteles que dicen qué hay hacia cada lado, una lupa sobre lo que se puede examinar, marcas sobre quien tiene una misión y escotillas que se ven abiertas o cerradas.
+- **Cuaderno:** el mapa se dibujó de nuevo, con la forma real de las salas, leyenda, destino y misiones secundarias. La Colección va por región; las Misiones, en pendientes y completadas.
+- **Avisos:** más chicos, y los de juntar o vencer dicen cuántos van. El registro de la partida es una tabla que se recorre. Cada estado que se suma lo dice sobre la cabeza de Rook.
+- **Escenas:** nadie se arrastra. Había dos causas: Miri perdía la animación mientras una escena la llevaba, y los demás se movían sin una de caminar. En el despacho se entra y se sale por los lados.
+- **Niveles de arma:** los cuatro primeros, más repartidos. Una partida guardada conserva su experiencia, pero puede bajar un nivel.
+- **El Relevo:** ahora separa a Rook y a Miri, y Rook abre el paso para los dos.
+- **Rompecaravanas:** después de atragantarse con una carga, ataca toda la arena antes de volver a mostrar la boca. Se esquiva sin habilidades.
+- **Arreglos:** escorpión y buitre con dibujo nuevo; arañas que ya no vuelan; el tren de la Estación; la Estancada, sin olas; consejos que salían a otra altura; la bomba unida a su tubería; las reglas que miden hasta el agua; la carga, pegada al Guantelete; los pilares, hasta el techo; y un Faro menos.
+- **Modo difícil:** la barrera ya no frena los golpes cuerpo a cuerpo.
+- **Sin validar por una persona:** el ritmo nuevo de los niveles y la dificultad del Rompecaravanas.
+- **Archivos principales:** `src/systems/signs.ts`, `beckon.ts`, `givers.ts` y `hatches.ts`; `src/ui/map/`; `src/story/walking.ts` y `relay.ts`; `src/data/regions.ts` y `signs.ts`; `tools/art/wayfinding.py` y `gauntlets.py`. **Pruebas:** `node tests/notebook.mjs` y `node tests/relay.mjs`. Cómo funciona: [DISENO_TECNICO.md](DISENO_TECNICO.md#carteles-marcas-y-avisos).
 
 ### 2026-12-31 · Modo difícil
 

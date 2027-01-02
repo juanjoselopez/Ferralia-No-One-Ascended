@@ -79,29 +79,29 @@ Objetos ocultos: **Engranajes Corazón** (cuatro suman un punto de vida), **Núc
 
 Inspirados en Mega Man Zero: el arma que remata a un enemigo gana la experiencia, y cada nivel desbloquea una técnica. Jefes, misiones y Núcleos Hacedores suman a todas las que Rook tenga. Cada Núcleo da 40 (`CORE_XP`), unos diez enemigos.
 
-Los tres primeros niveles se ganan rápido, cada uno algo más lento que el anterior; del cuarto en adelante el ritmo es más pausado. La curva se midió con las partidas guardadas del autor: quien explora casi todo gana más o menos una técnica por capítulo y completa la Llave y el Guantelete entre el 11 y el 12. Una técnica que mejora un poder no se alcanza sin él (`needs`): la Carga rápida espera al Disparo cargado, y el Rebote, a la Cadena de arco. Mientras tanto el arma se queda un punto antes de ese nivel. Las partidas anteriores conservan su experiencia, pero su nivel se calcula con la curva nueva.
+Los cuatro primeros niveles se reparten a lo largo de los primeros capítulos; del quinto en adelante el ritmo es más pausado. La curva se midió con las partidas guardadas del autor, que llegó a GARM-7 con 50 de experiencia en la Llave, terminó el capítulo 1 con 247 y la primera parte del 2 con 467. Con eso, a GARM-7 se llega con la Llave en nivel 2, el nivel 3 cae al vencerlo y el 4, en el capítulo 1. Quien explora casi todo gana más o menos una técnica por capítulo y completa la Llave y el Guantelete entre el 11 y el 12. Una técnica que mejora un poder no se alcanza sin él (`needs`): la Carga rápida espera al Disparo cargado, y el Rebote, a la Cadena de arco. Mientras tanto el arma se queda un punto antes de ese nivel. Las partidas anteriores conservan su experiencia, pero su nivel se calcula con la curva nueva.
 
 | Nivel | Llave de chatarra | Exp. | Guantelete | Exp. |
 | --- | --- | --- | --- | --- |
 | 1 | Golpe | 0 | Tres disparos | 0 |
-| 2 | Segundo golpe: X, X | 5 | Recarga rápida: cinco disparos | 15 |
-| 3 | Giro aéreo: X en el aire | 20 | Disparo perforante | 75 |
-| 4 | Remate: X, X, X. Doble daño, rompe guardias | 60 | Carga doble: uno de cada cuatro | 230 |
-| 5 | Estocada de Impulso: X durante el Impulso | 230 | Carga rápida: la mitad del tiempo | 620 |
-| 6 | Onda de choque del Remate | 430 | Estallido: el Disparo cargado hiere alrededor | 1000 |
-| 7 | Brazo firme: un punto más de daño por golpe | 750 | Disparo astilla: tres astillas al chocar | 1450 |
-| 8 | A la veta: el tercer golpe llega más lejos y pega más | 1150 | Trazadora: los disparos alumbran | 2000 |
-| 9 | Golpe a ciegas: tras un Destello, el primer golpe pega doble | 1600 | Doble eco: el Disparo cargado se repite | 2650 |
-| 10 | Golpe sordo: tras un rato en silencio, pega doble y no suena | 2150 | | |
+| 2 | Segundo golpe: X, X | 10 | Recarga rápida: cinco disparos | 25 |
+| 3 | Giro aéreo: X en el aire | 60 | Disparo perforante | 110 |
+| 4 | Remate: X, X, X. Doble daño, rompe guardias | 150 | Carga doble: uno de cada cuatro | 280 |
+| 5 | Estocada de Impulso: X durante el Impulso | 330 | Carga rápida: la mitad del tiempo | 620 |
+| 6 | Onda de choque del Remate | 600 | Estallido: el Disparo cargado hiere alrededor | 1000 |
+| 7 | Brazo firme: un punto más de daño por golpe | 920 | Disparo astilla: tres astillas al chocar | 1450 |
+| 8 | A la veta: el tercer golpe llega más lejos y pega más | 1300 | Trazadora: los disparos alumbran | 2000 |
+| 9 | Golpe a ciegas: tras un Destello, el primer golpe pega doble | 1750 | Doble eco: el Disparo cargado se repite | 2650 |
+| 10 | Golpe sordo: tras un rato en silencio, pega doble y no suena | 2280 | | |
 
 **Tres armas más.** La Lanza (capítulo 2), la Sierra (4) y el Martillo (6) son armas completas desde que la trama las entrega. Se cambian con Q y R, y cada una tiene su nivel. Todas empiezan en el nivel 1.
 
 | Nivel | Lanza de fuego | Exp. | Martillo sísmico | Exp. | Disco sierra | Exp. |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Estocada larga que prende fuego | 0 | Golpe lento que rompe guardias | 0 | Va, rebota y vuelve; C otra vez lo llama | 0 |
-| 2 | Barrido: segundo golpe y giro en el aire | 25 | Doble onda: cada golpe manda una onda a cada lado | 25 | Sostenido: mantener C lo deja girando ahí | 25 |
-| 3 | Avivar: el tercer golpe de fuego seguido estalla | 100 | Plantado: un golpe duele, pero no lo interrumpe | 100 | Dientes: corta más hondo y más de una vez | 100 |
-| 4 | Ensartar: X en el Impulso deja un camino de llamas | 280 | Campanazo: aturde | 280 | Gemelo: dos discos | 280 |
+| 2 | Barrido: segundo golpe y giro en el aire | 40 | Doble onda: cada golpe manda una onda a cada lado | 40 | Sostenido: mantener C lo deja girando ahí | 40 |
+| 3 | Avivar: el tercer golpe de fuego seguido estalla | 140 | Plantado: un golpe duele, pero no lo interrumpe | 140 | Dientes: corta más hondo y más de una vez | 140 |
+| 4 | Ensartar: X en el Impulso deja un camino de llamas | 350 | Campanazo: aturde | 350 | Gemelo: dos discos | 350 |
 | 5 | Reguero: la lanza arrojada deja fuego | 750 | Meteoro: la picada hunde el suelo | 750 | Rebote buscador | 750 |
 | 6 | Contagio: quien cae ardiendo prende a los de cerca | 1200 | Epicentro: abajo + X hace saltar piedras | 1200 | Órbita: al volver gira alrededor de Rook | 1200 |
 
@@ -338,11 +338,24 @@ Todo lo que suena pasa por `src/systems/noise.ts`: quién lo hizo, dónde y hast
 
 Seis páginas: **Estado** (vida, engranajes, niveles y totales), **Habilidades** (y los estados que Rook ya sufrió), **Armas** (niveles y técnicas; Enter la pone en la mano), **Colección** (reliquias, grabaciones y objetos), **Misiones** y **Mapa**. Todo sale de los registros de `src/data/`.
 
+- **Secciones que se pliegan** (`unfold`, en `src/ui/notebook/entries.ts`). La Colección va por región y las Misiones, en pendientes y completadas. Las regiones están en `src/data/regions.ts`: **un bioma nuevo se anota en la suya.** Cada pieza sabe sola de qué región es, por la sala donde está o por su capítulo; si no se puede deducir, lo dice ella con `region`.
+- **Mapa** (`src/ui/map/`). Cada sala se dibuja con su forma real, sacada de sus sólidos (`roomShape`). Se ve una región a la vez y se pasa de una a otra con arriba y abajo. Muestra a Rook, los Faros, los caminos sin explorar, quién tiene una misión y el siguiente paso de la misión elegida, con una leyenda debajo. El destino se ve siempre, aunque la brújula esté apagada.
+- **Registro de la partida** (`src/ui/logView.ts`): una tabla con el nombre de cada columna, que se recorre con arriba y abajo.
+
 **Habilidades** se abre directo con H. Agrupa por uso (moverse, pelear, Eco), muestra el botón de cada una y permite elegir con qué chip pelea Eco. Una habilidad nueva aparece sola al sumarla a `TOOLS`, en `src/data/abilities.ts`.
 
 ### Qué se ve mientras se juega
 
 Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en la mano cuando hay con qué cambiarlas, los estados con sus puntos y, por un momento, la experiencia que gana un arma. Cuando la luz del Foco hace efecto sobre algo, un aro se completa a su alrededor: sin aro, alumbrar ahí no sirve de nada. La lista de habilidades no va en pantalla: crecía con cada capítulo.
+
+### Carteles, marcas y avisos
+
+- **Carteles** (`src/data/signs.ts`, `src/systems/signs.ts`). Toda salida a pie que cruza a otra zona recibe uno solo, con el nombre de esa zona. Los que dicen algo más preciso se escriben en `SIGNS`. Al acercarse se lee qué hay hacia cada lado, y el dibujo sale de esas direcciones.
+- **Marcas** (`src/systems/beckon.ts`). Una lupa flota sobre lo que se puede examinar y aún no se miró; sobre quien ofrece, sigue o cierra una misión va otra marca, la misma que usa el mapa (`src/systems/givers.ts`). Un punto de examinar sin ningún objeto lleva `post: true`, que pone un hito.
+- **Escotillas** (`src/systems/hatches.ts`): se dibujan abiertas o cerradas según se pueda bajar o no.
+- **Textos breves:** `fx.rise(x, y, texto, color)` hace subir un texto con borde oscuro. Así se anuncia cada estado que se suma («+1 veneno»), con el color que tiene en `src/config/ailments.ts`.
+- **Avisos** (`src/ui/notices.ts`): los que cuentan algo llevan una clave, y el nuevo reemplaza al anterior en vez de apilarse. Las misiones de juntar o de vencer dicen cuántos van.
+- **Consejos por altura:** `rows` en un consejo lo limita a unas filas de la sala. Sin eso, aparece a cualquier altura de esa columna.
 
 ### Brújula de misiones
 
@@ -428,7 +441,7 @@ Todo capítulo tiene al menos dos subjefes antes de su jefe final. Reglas para t
 Se elige al empezar (`state.data.hard`) y no cambia vidas ni daños. `hard()`, en `src/entities/hard.ts`, dice si está activo: en la historia, por la partida; en el boss rush, por el nivel 3. Ahí están también sus números (`HARD`).
 
 - **Ritmo.** `sharpen()` acelera reloj y cuerpo (`pace`) y `tempo()` acorta las esperas (`wait`). Los enemigos que son parte de un acertijo (`timed`) y las salas que se juegan con Miri quedan como estaban. El modo asistido sigue aparte y devuelve las esperas a su largo original.
-- **Barrera.** Tras un golpe de Rook, `enemy.barrier` rechaza los siguientes durante 0,3 s. La atraviesa el Disparo cargado, y no frena explosiones ni derrumbes.
+- **Barrera.** Tras un golpe de Rook, `enemy.barrier` rechaza los disparos sin cargar durante 0,3 s. Los golpes cuerpo a cuerpo y el Disparo cargado siempre entran, y tampoco frena explosiones ni derrumbes.
 - **Ataque final** (`src/entities/ultimate.ts`). Un jefe lo declara en `finisher()`: nombre, poses, duración y `cast(cue)`, que reparte los golpes en el tiempo. Lo suelta con `if (this.unleash(…)) return;` donde elige su próximo ataque. Si no puede en una fase, `finisher()` devuelve `undefined`. Las piezas que comparten están en `src/systems/finale.ts`.
 - **Todo ataque final nuevo se esquiva sin habilidades.** `tests/hard.mjs` anota qué zona hiere en cada cuadro y busca un camino caminando y saltando.
 
@@ -507,6 +520,7 @@ src/
   dev/               Modo desarrollador: notas de prueba y repetición
   ui/                Cuadro de diálogo, menús, avisos y vida
     notebook/        Páginas del cuaderno
+    map/             Mapa: regiones, forma de cada sala, íconos y leyenda
   audio/             Motor de sonido, efectos (sfx) y música original (classic y themes)
     music/           Música nueva: acordes, estilos de acompañamiento, instrumentos y reproductor
       scores/        Partituras, un archivo por zona
@@ -539,6 +553,7 @@ docs/                Esta documentación
 - **Oscuridad:** `dark: true` es penumbra; `dark: 'dim'`, una cueva donde casi no se ve; `dark: 'deep'` no deja ver sin el Foco. La dibuja `src/systems/gloom.ts`, y toda luz (Foco, lámparas, chispas, disparos) se registra ahí.
 - **Quién está y quién no:** un vecino aparece con `requires`, se va con `until` y pasa un tiempo en otro lado con `away`. Lo decide `isPresent`, en `src/core/world.ts`.
 - **Entrar y salir de una escena:** con `src/story/passing.ts` (puerta, escotilla, sombra, bote) o caminando. Nadie se vuelve transparente ni aparece en su sitio.
+- **Caminar en una escena:** `walk(game, quién, id, columna, ms)` o `stride`, en `src/story/walking.ts`. Elige entre caminar y correr según la velocidad y ajusta el ritmo de las piernas a lo que avanza. **No se mueve a un personaje con `tweens` a mano:** queda quieto y parece que lo arrastran. Si usa el cuerpo de otro dibujo, se anota en `src/data/bodies.ts`. `tests/notebook.mjs` revisa que toda animación pedida exista.
 - **El final de una pelea:** `src/story/endings.ts`. Con `quiet`, la pantalla corta a negro y la escena que sigue empieza con `reveal(game)`. Con `stays`, sigue en el mismo lugar y sin corte.
 - **Un fondo nuevo:** se pinta en `tools/art/scenery/` y se genera con `npm run art -- fondos`. Si la historia lo cambia, la variante se declara en `FACES` (`src/core/world.ts`) y solo trae los planos distintos.
 - **Un objeto que cuelga** se declara en `HUNG` (`src/systems/rigging.ts`); uno que va clavado a la pared, en `HELD` (`tests/afloat.mjs`).
@@ -668,6 +683,8 @@ Cada uno tiene una prueba que falla si vuelve.
 | Una farola en un pozo angosto dejaba a Rook sin salida | El aire iba de pared a pared, y desde adentro no se podía nadar | `tests/airpockets.mjs` prueba cada sala con todo encendido |
 | Al bucear en un estanque viejo, Rook salía por abajo del mapa | Esos estanques nunca habían tenido fondo: antes se flotaba | El fondo de la sala es el fondo del agua (`swim.ts`) |
 | Un objeto tapaba a otro que estaba más cerca | Se elegía el primero de la lista | Se elige el más cercano (`interactions.ts`) |
+| Miri avanzaba quieta, como arrastrada, en las escenas | `tick` le devolvía la animación de reposo en cada cuadro mientras la escena la movía | Mientras una escena la lleva, `led` apaga su conducta |
+| Las arañas del techo volaban | Al aturdirlas perdían el techo y nada las devolvía | Un enemigo atado a un lugar guarda cuál es y vuelve a él |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
 | Rook quedaba para siempre debajo del suelo en el Silo | Caía por un hueco durante una escena, el borde del mundo lo frenaba y ese lugar se anotaba como firme | Bajo la sala nada es suelo (`trackGround`); `tests/rush.mjs argument` lo repite |
 

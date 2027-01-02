@@ -1693,9 +1693,25 @@ Nadie comparte especie, silueta ni ropa con otro personaje, salvo la familia. El
 
 **MIRI:** Hasta que se me canse el brazo. Así que no te detengas a mirar cosas.
 
+### C2-relay-shut · Una a cada lado
+
+*Rook cruza, la palanca se le suelta a Miri y la compuerta cae.*
+
+**MIRI:** ¡ROOK! ¡Se me soltó! ¡Esta cosa tira más que yo!
+
+**ROOK:** De este lado cuelga una pesa. Es lo que tira del espejo.
+
+**MIRI:** ¿Y qué esperas? ¡Córtala! No pienso quedarme a vivir aquí.
+
+### C2-relay-wait · No sin ella
+
+*Si Rook intenta irse con la compuerta cerrada.*
+
+**ROOK:** No me voy sin Miri. Hay que cortar esa pesa.
+
 ### C2-relay-2 · Del otro lado
 
-*La compuerta queda trabada. Miri llega volando, sin aliento.*
+*La pesa cae, el espejo queda quieto y la compuerta ya no se cierra. Miri llega corriendo, sin aliento.*
 
 **MIRI:** ¿Viste? Equipo.
 

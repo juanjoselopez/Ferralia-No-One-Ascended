@@ -30,7 +30,7 @@ export const LAB_ROOMS: RoomDef[] = [
     props: [...row('tubes', 38, 38, 48), ...row('workbench', 44, 46), ...row('jars', 44, 34), ...row('jars', 26, 50)],
     enemies: [['reagent', 40, 44], ['vial', 30, 26], ['reagent', 50, 26], ['vial', 34, 14]],
     pickups: [{ kind: 'gear', id: 'gear.bubbles', x: 4, y: 12 }],
-    hints: [{ x: 9, range: 4, text: 'hint.blue' }],
+    hints: [{ x: 9, range: 4, rows: [34, 46], text: 'hint.blue' }],
     exits: [{ rect: [0, 40, 1, 4], to: 'me_pipes', spawn: 'right' }, { rect: [55, 10, 1, 4], to: 'me_valves', spawn: 'left' }],
     spawns: { bottom: [3, 44], top: [52.5, 14] },
   },

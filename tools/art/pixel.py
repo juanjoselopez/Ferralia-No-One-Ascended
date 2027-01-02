@@ -214,6 +214,8 @@ class Canvas:
 
     def dot(self, x, y, color, w=1, h=1):
         x, y, w, h = (int(round(v * self.k)) for v in (x, y, w, h))
+        if x + w <= 0 or y + h <= 0:    # fuera del lienzo: con un fin negativo, numpy pintaría la fila entera
+            return
         self.px[max(y, 0):y + h, max(x, 0):x + w] = (*(rgb(color) if isinstance(color, str) else color), 255)
 
     def outline(self, color=OUTLINE):

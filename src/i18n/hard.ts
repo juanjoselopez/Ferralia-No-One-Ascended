@@ -2,7 +2,7 @@
 export const hard = {
   es: {
     'hard.ask': '¿Qué tan difícil?',
-    'hard.ask.note': 'En Difícil, los enemigos van más rápido\ny un golpe tras otro sin pausa no les entra.\nCada jefe de capítulo suma un ataque final.\nLa vida y el daño son los mismos.\nNo se puede cambiar después.',
+    'hard.ask.note': 'En Difícil, los enemigos van más rápido\ny los disparos seguidos no les entran.\nDe cerca, los golpes entran siempre.\nCada jefe de capítulo suma un ataque final.\nLa vida y el daño son los mismos.\nNo se puede cambiar después.',
     'hard.normal': 'Normal',
     'hard.hard': 'Difícil',
     'hard.badge': 'Difícil',
@@ -23,7 +23,7 @@ export const hard = {
   },
   en: {
     'hard.ask': 'How hard?',
-    'hard.ask.note': 'On Hard, enemies move and attack faster,\nand hits without a pause will not land.\nEvery chapter boss gains an ultimate attack.\nHealth and damage stay the same.\nThis cannot be changed later.',
+    'hard.ask.note': 'On Hard, enemies move and attack faster,\nand rapid shots do not land.\nUp close, every hit counts.\nEvery chapter boss gains an ultimate attack.\nHealth and damage stay the same.\nThis cannot be changed later.',
     'hard.normal': 'Normal',
     'hard.hard': 'Hard',
     'hard.badge': 'Hard',

@@ -8,11 +8,11 @@ import { BOSS_XP } from '../data/skills';
 import { type Decks, Hackett } from '../entities/bosses/hackett';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
-import { walk } from './headcount';
 import type { Story } from './index';
 import { intoShadow } from './passing';
 import { sawdust } from './stumps';
 import { talkOnce, teach } from './undercity';
+import { walk } from './walking';
 
 /** Columna y fila del alféizar por donde entra Miri. */
 const WINDOW = { x: 46.6, y: 7.4 } as const;
@@ -167,9 +167,8 @@ const cutting: Story = (game) => {
     await game.wait(1100);
     await player.walkTo((at + side * 3.6) * TILE);
     player.face(-side);
-    const miri = game.things.addPerson('miri', side < 0 ? -1 : 0, DECK.row).play('miri/run');
-    const near = (at + side * (side < 0 ? 5.9 : 1.9)) * TILE;
-    game.tweens.add({ targets: miri, x: side < 0 ? near : (at - 2.6) * TILE, duration: 1900, delay: 500, onComplete: () => miri.play('miri/idle') });
+    const miri = game.things.addPerson('miri', side < 0 ? -1 : 0, DECK.row);
+    void game.wait(500).then(() => walk(game, miri, 'miri', side < 0 ? at - 5.9 : at - 2.6, 1900));
     await game.wait(700);
     await game.talk('C4-hackett-end');
     await teach(game, 'hook');

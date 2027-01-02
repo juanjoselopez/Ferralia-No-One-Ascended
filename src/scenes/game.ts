@@ -59,6 +59,7 @@ import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
 import { adjust } from '../systems/gaze';
 import { Gloom, shadeOf } from '../systems/gloom';
+import { Hatches } from '../systems/hatches';
 import { Interactions } from '../systems/interactions';
 import { Lamp } from '../systems/lamp';
 import { Mines } from '../systems/mines';
@@ -73,6 +74,7 @@ import { RecallField } from '../systems/recall';
 import { addFlood, drawMud, type Flood } from '../systems/river';
 import { missingFor, renew, safeSpot, type Spot } from '../systems/rescue';
 import { Room } from '../systems/room';
+import { Signs } from '../systems/signs';
 import { leadsTo } from '../systems/route';
 import { Seismic } from '../systems/seismic';
 import { Spills } from '../systems/spills';
@@ -103,6 +105,8 @@ interface Zone {
   x: number;
   /** Hacia qué lado hay que cruzar la columna. */
   side: 1 | -1;
+  /** Si está, solo cuenta con Rook parado a esa altura: en la misma columna puede haber una repisa. */
+  y?: number;
   run: () => void;
 }
 
@@ -124,6 +128,8 @@ export class GameScene extends Phaser.Scene {
   fx!: Effects;
   combat!: Combat;
   things!: Interactions;
+  private signs!: Signs;
+  private hatches!: Hatches;
   /** Solo en salas a pleno sol. */
   sun?: Sun;
   /** Solo donde hay rayos y espejos. */
@@ -281,6 +287,8 @@ export class GameScene extends Phaser.Scene {
     if (def.light) this.optics = new Optics(this, def.light);
     if (def.sun) this.sun = new Sun(this);
     if (def.smoke) this.air = new Air(this, def.smoke);
+    this.signs = new Signs(this);
+    this.hatches = new Hatches(this);
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
     for (const [kind, ex, ey] of def.enemies ?? []) {
@@ -358,7 +366,9 @@ export class GameScene extends Phaser.Scene {
     this.gas.tick(dt);
     this.noise.tick(dt);
     this.seismic.tick(dt);
-    this.things.tick();
+    this.things.tick(dt);
+    this.signs.tick();
+    this.hatches.tick();
     this.sun?.tick(dt);
     this.optics?.tick(dt);
     this.molten?.tick(dt);
@@ -406,7 +416,7 @@ export class GameScene extends Phaser.Scene {
   adopt(enemy: Enemy): Enemy {
     this.combat.add(enemy);
     this.collide(enemy);
-    enemy.setCollideWorldBounds(true);
+    enemy.setCollideWorldBounds(enemy.bounded);
     this.barriers.forEach((barrier) => this.physics.add.collider(enemy, barrier));
     return enemy;
   }
@@ -481,7 +491,7 @@ export class GameScene extends Phaser.Scene {
 
   private checkZones(): void {
     if (this.player.frozen || this.player.walking) return;
-    const zone = this.zones.find((candidate) => (this.player.x - candidate.x) * candidate.side >= 0 && this.player.grounded);
+    const zone = this.zones.find(({ x, side, y }) => (this.player.x - x) * side >= 0 && this.player.grounded && (y === undefined || Math.abs(this.player.y - y) < TILE));
     if (!zone) return;
     this.zones.splice(this.zones.indexOf(zone), 1);
     zone.run();
@@ -581,10 +591,10 @@ export class GameScene extends Phaser.Scene {
     return true;
   }
 
-  /** Ejecuta algo cuando Rook cruza cierta columna, desde el lado por donde entró. */
-  when(column: number, run: () => void): void {
+  /** Ejecuta algo cuando Rook cruza cierta columna, desde el lado por donde entró. Con `row`, solo si está en el suelo de esa fila. */
+  when(column: number, run: () => void, row?: number): void {
     const spawn = this.room.def.spawns[this.arrival.spawn];
-    this.zones.push({ x: column * TILE, side: (spawn?.[0] ?? 0) > column ? -1 : 1, run });
+    this.zones.push({ ...(row !== undefined && { y: row * TILE }), x: column * TILE, side: (spawn?.[0] ?? 0) > column ? -1 : 1, run });
   }
 
   wait(ms: number): Promise<void> {

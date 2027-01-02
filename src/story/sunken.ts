@@ -18,7 +18,7 @@ export function buildSunken(game: GameScene): void {
   irises.forEach((def) => addGateway(game, def));
   vaults.filter(({ id }) => !state.has(id)).forEach((def) => addVault(game, def));
   nets.filter(({ id }) => !state.has(id)).forEach((def) => addLid(game, def, 'prop/seanet', 'spin', 'hint.spiral'));
-  const hatches = grounds.filter(({ id }) => !state.has(id)).map((def) => ({ def, open: addLid(game, def, 'prop/hatch', 'cask', 'hint.cask') }));
+  const hatches = grounds.filter(({ id }) => !state.has(id)).map((def) => ({ def, open: addLid(game, def, 'prop/casklid', 'cask', 'hint.cask') }));
   const plates = pads.map((def) => addPad(game, def));
   antennas.forEach((def) => addAntenna(game, def));
   // Los tambores van al final: así chocan también con lo que se acaba de poner.

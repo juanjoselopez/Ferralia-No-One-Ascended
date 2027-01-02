@@ -127,7 +127,7 @@ export class RushScene extends Phaser.Scene {
     } else if (input.pressed('pause')) this.pause();
     else if (input.pressed('tools') || input.pressed('notes') || input.pressed('map')) {
       audio.sfx('select');
-      this.notebook = new Notebook(this, input.pressed('notes') ? 'skills' : 'tools', '');
+      this.notebook = new Notebook(this, input.pressed('notes') ? 'skills' : 'tools', { room: '', x: 0, y: 0 });
     }
   }
 

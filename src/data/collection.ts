@@ -1,5 +1,6 @@
 /** Lo que se guarda en el cuaderno: objetos con historia, reliquias y grabaciones. */
 import type { TextKey } from '../i18n';
+import type { RegionId } from './regions';
 
 export interface CollectionDef {
   /** Identificador del objeto recogido o del suceso que lo registra. */
@@ -8,6 +9,8 @@ export interface CollectionDef {
   frame: string;
   name: TextKey;
   text: TextKey;
+  /** Región donde se consigue, solo si no se puede deducir de las salas (ver `regions.ts`). */
+  region?: RegionId;
 }
 
 const record = (id: string, name: TextKey, text: TextKey): CollectionDef => ({ id, kind: 'record', frame: 'item/note/0', name, text });
@@ -102,8 +105,8 @@ export const COLLECTION: readonly CollectionDef[] = [
   ...(['mark.1', 'mark.2', 'mark.3', 'mark.4', 'mark.5', 'mark.6'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/mark/0', name: id, text: `${id}.text` })),
   ...(['name.1', 'name.2'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/name/0', name: id, text: `${id}.text` })),
   ...(['part.1', 'part.2', 'part.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/part/0', name: id, text: `${id}.text` })),
-  { id: 'item.photo', kind: 'item', frame: 'item/photo/0', name: 'item.photo', text: 'item.photo.text' },
-  { id: 'item.ledger', kind: 'item', frame: 'item/ledger/0', name: 'item.ledger', text: 'item.ledger.text' },
+  { id: 'item.photo', region: 'river', kind: 'item', frame: 'item/photo/0', name: 'item.photo', text: 'item.photo.text' },
+  { id: 'item.ledger', region: 'river', kind: 'item', frame: 'item/ledger/0', name: 'item.ledger', text: 'item.ledger.text' },
   { id: 'C3-ramona-nela', kind: 'item', frame: 'item/mail/0', name: 'item.nela', text: 'item.nela.text' },
   { id: 'C4-envelope', kind: 'item', frame: 'item/mail/0', name: 'item.envelope', text: 'item.envelope.text' },
   ...(['card.1', 'card.2', 'card.3', 'card.4', 'card.5'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/card/0', name: id, text: `${id}.text` })),
@@ -112,7 +115,7 @@ export const COLLECTION: readonly CollectionDef[] = [
   ...(['plank.1', 'plank.2', 'plank.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/wood/0', name: 'plank.name', text: 'plank.text' })),
   { id: 'item.tone', kind: 'item', frame: 'item/tone/0', name: 'item.tone', text: 'item.tone.text' },
   { id: 'C4-list', kind: 'item', frame: 'item/ledger/0', name: 'item.list', text: 'item.list.text' },
-  { id: 'nodder.dead', kind: 'item', frame: 'item/valve/0', name: 'item.valve', text: 'item.valve.text' },
+  { id: 'nodder.dead', region: 'spill', kind: 'item', frame: 'item/valve/0', name: 'item.valve', text: 'item.valve.text' },
   { id: 'C5-leak-end', kind: 'item', frame: 'item/ledger/0', name: 'item.shift', text: 'item.shift.text' },
   ...(['tag.1', 'tag.2', 'tag.3', 'tag.4', 'tag.5', 'tag.6', 'tag.7', 'tag.8'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/tag/0', name: id, text: `${id}.text` })),
   ...(['crumb.1', 'crumb.2', 'crumb.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/crumb/0', name: 'crumb.name', text: 'crumb.text' })),
@@ -133,8 +136,8 @@ export const COLLECTION: readonly CollectionDef[] = [
   ...(['bottle.1', 'bottle.2', 'bottle.3', 'bottle.4', 'bottle.5', 'bottle.6'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/bottle/0', name: id, text: `${id}.text` })),
   ...(['drawing.1', 'drawing.2', 'drawing.3', 'drawing.4', 'drawing.5', 'drawing.6', 'drawing.7', 'drawing.8'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/drawing/0', name: 'drawing.name', text: 'drawing.text' })),
   ...(['stroke.1', 'stroke.2', 'stroke.3'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/order/0', name: 'stroke.name', text: 'stroke.text' })),
-  { id: 'item.names', kind: 'item', frame: 'item/notebook/0', name: 'item.names', text: 'item.names.text' },
-  { id: 'item.medal', kind: 'item', frame: 'item/medal/0', name: 'item.medal', text: 'item.medal.text' },
+  { id: 'item.names', region: 'coast', kind: 'item', frame: 'item/notebook/0', name: 'item.names', text: 'item.names.text' },
+  { id: 'item.medal', region: 'coast', kind: 'item', frame: 'item/medal/0', name: 'item.medal', text: 'item.medal.text' },
   { id: 'token.pail', kind: 'item', frame: 'item/pail/0', name: 'token.pail', text: 'token.pail.text' },
   { id: 'token.spoon', kind: 'item', frame: 'item/spoon/0', name: 'token.spoon', text: 'token.spoon.text' },
   { id: 'token.kite', kind: 'item', frame: 'item/kite/0', name: 'token.kite', text: 'token.kite.text' },
@@ -145,15 +148,15 @@ export const COLLECTION: readonly CollectionDef[] = [
   { id: 'item.oldhat', kind: 'item', frame: 'item/oldhat/0', name: 'item.oldhat', text: 'item.oldhat.text' },
   ...(['late.1', 'late.2', 'late.3', 'late.4', 'late.5', 'late.6'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/oldletter/0', name: id, text: `${id}.text` })),
   ...(['back.1', 'back.2', 'back.3', 'back.4', 'back.5', 'back.6'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/tag/0', name: id, text: `${id}.text` })),
-  { id: 'item.oldletters', kind: 'item', frame: 'item/mail/0', name: 'item.oldletters', text: 'item.oldletters.text' },
-  { id: 'item.celkey', kind: 'item', frame: 'item/celkey/0', name: 'item.celkey', text: 'item.celkey.text' },
+  { id: 'item.oldletters', region: 'debt', kind: 'item', frame: 'item/mail/0', name: 'item.oldletters', text: 'item.oldletters.text' },
+  { id: 'item.celkey', region: 'debt', kind: 'item', frame: 'item/celkey/0', name: 'item.celkey', text: 'item.celkey.text' },
   { id: 'C6-rocco-3', kind: 'item', frame: 'item/bolt/0', name: 'item.felted', text: 'item.felted.text' },
   ...(['tomas.1', 'tomas.2', 'tomas.3', 'tomas.4', 'tomas.5'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/rescue/0', name: id, text: `${id}.text` })),
   ...CLASS_TAGS.map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/classtag/0', name: id, text: 'item.classtag.text' })),
   { id: 'item.classphoto', kind: 'item', frame: 'item/photo/0', name: 'item.classphoto', text: 'item.classphoto.text' },
-  { id: 'nights.all', kind: 'item', frame: 'item/tone/0', name: 'item.nights', text: 'item.nights.text' },
+  { id: 'nights.all', region: 'sunken', kind: 'item', frame: 'item/tone/0', name: 'item.nights', text: 'item.nights.text' },
   { id: 'C11-diver-end', kind: 'item', frame: 'item/focus/0', name: 'item.rescuelight', text: 'item.rescuelight.text' },
-  { id: 'item.elia', kind: 'item', frame: 'item/oldletter/0', name: 'item.elia', text: 'item.elia.text' },
+  { id: 'item.elia', region: 'aurelia', kind: 'item', frame: 'item/oldletter/0', name: 'item.elia', text: 'item.elia.text' },
   { id: 'C12-counter', kind: 'item', frame: 'item/ledger/0', name: 'item.books12', text: 'item.books12.text' },
   { id: 'C12-perpetua-3', kind: 'item', frame: 'item/celkey/0', name: 'item.key12', text: 'item.key12.text' },
   ...(['envelope.1', 'envelope.2', 'envelope.3', 'envelope.4'] as const).map((id): CollectionDef => ({ id, kind: 'item', frame: 'item/oldletter/0', name: id, text: `C12-${id.replace('.', '-') as 'envelope-1' | 'envelope-2' | 'envelope-3' | 'envelope-4'}.${id === 'envelope.1' ? 2 : 1}` as TextKey })),

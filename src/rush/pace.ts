@@ -39,7 +39,7 @@ export function sharpen(enemy: Enemy): void {
     const { tick } = enemy;
     enemy.tick = (dt: number) => tick.call(enemy, dt * speed);
     enemy.anims.timeScale = speed;
-    hasten(enemy.body, speed);
+    for (const body of [enemy.body, ...enemy.towed]) hasten(body, speed);
   }
   if (!rush.on || !enemy.scripted) return;
   const { takeHit } = enemy;

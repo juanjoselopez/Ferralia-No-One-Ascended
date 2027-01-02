@@ -13,12 +13,12 @@ import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
 import { afterRiver, returnToPins } from './epilogue';
 import { loudPier } from './headcount';
-import { walk } from './headcount';
 import { furtherOn } from './launch';
 import { darkCart } from './marsh';
 import type { Story } from './index';
 import { mooredDredge } from './stumps';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 /** Con la bomba andando, los faroles alumbran de verdad. */
 export function streetlights(game: GameScene): void {

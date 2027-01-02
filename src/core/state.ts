@@ -15,6 +15,9 @@ const SAVE_VERSION = 1;
 export const GEARS_PER_LIFE = 4;
 export type PickupKind = 'gear' | 'relic' | 'item' | 'core';
 
+/** Lo que se lleva de algo que se cuenta, y lo que se pide. */
+export interface Tally { have: number; need: number }
+
 export interface Checkpoint {
   room: string;
   spawn: string;
@@ -193,11 +196,20 @@ class GameState {
    * «kill.tipo.n» para n enemigos vencidos, «count.prefijo.n» para n objetos de una serie y «can.poder» para lo aprendido.
    */
   done(fact: string): boolean {
-    const [form, name = '', amount] = fact.split('.');
-    if (form === 'kill') return (this.data.kills[name] ?? 0) >= Number(amount);
-    if (form === 'count') return this.data.pickups.filter((id) => id.startsWith(`${name}.`)).length >= Number(amount);
+    const [form, name = ''] = fact.split('.');
+    const tally = this.tally(fact);
+    if (tally) return tally.have >= tally.need;
     if (form === 'can') return this.can(name as Ability);
     return this.has(fact) || this.data.pickups.includes(fact);
+  }
+
+  /** Cuánto se lleva de un hecho que se cuenta: enemigos vencidos u objetos de una serie. */
+  tally(fact: string): Tally | undefined {
+    const [form, name = '', amount] = fact.split('.');
+    const need = Number(amount);
+    if (form === 'kill') return { have: this.data.kills[name] ?? 0, need };
+    if (form === 'count') return { have: this.data.pickups.filter((id) => id.startsWith(`${name}.`)).length, need };
+    return undefined;
   }
 
   skill(id: SkillId): boolean {

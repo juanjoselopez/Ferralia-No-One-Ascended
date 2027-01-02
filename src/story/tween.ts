@@ -4,9 +4,10 @@ import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { clear, release } from './stands';
+import { walk } from './walking';
 
 const FLOOR = 23;
 /** Dónde se sienta quien no tiene nombre en la historia. En la de Ofelia, sí. */

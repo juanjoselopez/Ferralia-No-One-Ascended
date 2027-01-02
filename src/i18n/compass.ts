@@ -19,7 +19,6 @@ export const compass = {
     'compass.rooms': 'salas',
     'compass.beacon': 'Usa el Faro hasta',
     'compass.onward': 'El camino sigue',
-    'map.goal': 'Objetivo',
   },
   en: {
     'opt.compass': 'Quest compass',
@@ -40,6 +39,5 @@ export const compass = {
     'compass.rooms': 'rooms',
     'compass.beacon': 'Take the Beacon to',
     'compass.onward': 'The road goes on',
-    'map.goal': 'Goal',
   },
 } as const;

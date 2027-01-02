@@ -7,8 +7,9 @@ import { ATLAS } from '../core/assets';
 import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { input } from '../systems/input';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
+import { walk } from './walking';
 
 /** Cuánto tarda el telón entre un cuadro y el siguiente. */
 const CUT_MS = 480;

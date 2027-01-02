@@ -35,7 +35,7 @@ export const STUMP_ROOMS: RoomDef[] = [
     water: [{ x: 0, w: 16, level: 20 }],
     platforms: [[6, 19, 10]],
     props: [
-      { frame: 'dredge/idle/0', x: 5, y: 21.4 }, ...row('sign', 19, 18), ...row('logpile', 19, 33), ...row('stump/0', 19, 42, 58), ...row('stump/1', 19, 50), ...row('axestump', 19, 66), ...row('crate', 19, 20.6), ...row('ribbon/0', 19, 61.5),
+      { frame: 'dredge/idle/0', x: 5, y: 21.4 }, ...row('logpile', 19, 33), ...row('stump/0', 19, 42, 58), ...row('stump/1', 19, 50), ...row('axestump', 19, 66), ...row('crate', 19, 20.6), ...row('ribbon/0', 19, 61.5),
     ],
     beacon: { x: 25, y: 19, spawn: 'beacon' },
     exits: [{ rect: [9, 16, 2, 3], to: 's_quay', spawn: 'pier', door: true }, { rect: [73, 15, 1, 4], to: 'l_stumps', spawn: 'left' }],
@@ -138,7 +138,7 @@ export const KNOT_ROOMS: RoomDef[] = [
     solids: [[0, 50, 48, 4], [0, 0, 1, 50], [47, 12, 1, 42], [47, 0, 1, 8], [2, 41, 14, 1], [30, 37, 16, 1], [2, 30, 12, 1], [32, 12, 16, 1]],
     platforms: [[20, 45, 5], [20, 34, 5], [16, 21, 6]],
     rings: [[23, 25], [31, 18], [26, 9]],
-    props: [...row('hut/2', 41, 8), ...row('hut/0', 37, 38), ...row('hut/1', 30, 7), ...row('ladder', 50, 9), ...row('clothesline', 32, 22), ...row('oillamp', 39.9, 33), ...row('oillamp', 32.9, 4), ...row('barrel', 50, 30), ...row('ribbon/1', 12, 44), ...row('sign', 12, 36)],
+    props: [...row('hut/2', 41, 8), ...row('hut/0', 37, 38), ...row('hut/1', 30, 7), ...row('ladder', 50, 9), ...row('clothesline', 32, 22), ...row('oillamp', 39.9, 33), ...row('oillamp', 32.9, 4), ...row('barrel', 50, 30), ...row('ribbon/1', 12, 44)],
     pickups: [{ kind: 'item', id: 'seed.3', x: 12, y: 30 }, { kind: 'gear', id: 'gear.lofts', x: 19, y: 21 }],
     exits: [{ rect: [8, 47, 2, 3], to: 'n_square', spawn: 'homes', door: true, by: 'down' }, { rect: [47, 8, 1, 4], to: 'b_edge', spawn: 'homes', requires: 'hackett.dead' }],
     spawns: { bottom: [9, 50], top: [44.5, 12] },

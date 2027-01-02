@@ -112,7 +112,7 @@ export const CORE_ROOMS: RoomDef[] = [
     props: [...row('coil12', 80, 14, 30), ...row('coil12', 41, 41), ...row('coil12', 31, 9)],
     enemies: [['scout', 24, 62], ['gilded', 34, 41], ['scout', 24, 44], ['scout', 26, 28], ['duster', 34, 20]],
     pickups: [{ kind: 'gear', id: 'gear.core', x: 8, y: 31 }],
-    hints: [{ x: 10, range: 8, text: 'hint.pack' }],
+    hints: [{ x: 10, range: 8, rows: [64, 82], text: 'hint.pack' }],
     exits: [{ rect: [0, 76, 1, 4], to: 'sv_office', spawn: 'right' }, { rect: [47, 8, 1, 4], to: 'nu_core', spawn: 'left' }],
     spawns: { left: [3, 80], right: [44.4, 12] },
   },

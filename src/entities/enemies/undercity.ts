@@ -46,9 +46,14 @@ export class Blob extends Enemy {
   }
 }
 
+/** Lo más rápido que una Araña vuelve a su columna. */
+const SWAY_PX_S = 60;
+
 /** Araña de tubería: espera en el techo y cae cuando alguien pasa debajo. */
 export class Crawler extends Enemy {
   private readonly top: number;
+  /** Columna de la que cuelga. Un golpe la corre; siempre vuelve. */
+  private readonly home: number;
   private readonly wire;
   private mode: 'wait' | 'warn' | 'fall' | 'stay' | 'climb' = 'wait';
   private time = 0;
@@ -56,6 +61,7 @@ export class Crawler extends Enemy {
   constructor(game: GameScene, x: number, y: number) {
     super(game, x, y, 'crawler/idle/0', { w: 26, h: 20, feet: 28 }, 4);
     this.top = y;
+    this.home = x;
     this.body.setAllowGravity(false);
     this.wire = game.add.graphics().setDepth(DEPTH.enemy - 1);
     this.once('destroy', () => this.wire.destroy());
@@ -75,10 +81,15 @@ export class Crawler extends Enemy {
   }
 
   private wait(px: number, py: number): void {
-    this.body.setVelocity(0, 0);
+    this.body.setVelocity(this.homeward(), 0);
     if (Math.abs(px - this.x) > 44 || py < this.y) return;
     audio.sfx('warn');
     this.set('warn', 320);
+  }
+
+  /** Velocidad para volver a su hilo. */
+  private homeward(): number {
+    return Math.max(-SWAY_PX_S, Math.min(SWAY_PX_S, (this.home - this.x) * 5));
   }
 
   private warn(): void {
@@ -100,7 +111,7 @@ export class Crawler extends Enemy {
   }
 
   private climb(): void {
-    this.body.setVelocityY(-85);
+    this.body.setVelocity(this.homeward(), -85);
     if (this.y <= this.top || this.time <= 0) this.set('wait', 0);
   }
 }

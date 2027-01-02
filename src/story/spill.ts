@@ -8,9 +8,9 @@ import { BOSS_XP } from '../data/skills';
 import { Nodder } from '../entities/bosses/nodder';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
-import { walk } from './headcount';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 /** Hollín que baja; con el Pozo cerrado, el aire queda limpio. */
 export const soot = (game: GameScene): void => {

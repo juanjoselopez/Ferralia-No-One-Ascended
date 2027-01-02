@@ -41,7 +41,7 @@ const TUNNELS: RoomDef[] = [
     ],
     enemies: [['blob', 9, 20], ['crawler', 21, 24.4], ['blob', 31, 29], ['blob', 26, 46]],
     pickups: [{ kind: 'gear', id: 'gear.gate', x: 6, y: 8 }],
-    hints: [{ x: 34, range: 4, text: 'hint.drop' }],
+    hints: [{ x: 34, range: 4, rows: [3, 14], text: 'hint.drop' }],
     exits: [{ rect: [33, 5, 2, 3], to: 'abyss', spawn: 'hatch', door: true, by: 'up' }, { rect: [0, 42, 1, 4], to: 'u_canal', spawn: 'right' }],
     spawns: { top: [34, 8], left: [3, 46] },
   },
@@ -71,7 +71,7 @@ const TUNNELS: RoomDef[] = [
     exits: [{ rect: [39, 15, 1, 4], to: 'u_camp', spawn: 'left' }, { rect: [0, 15, 1, 4], to: 'u_junction', spawn: 'right' }],
   },
   {
-    // Encrucijada: guarda, descansa y deja ver caminos que aún no se pueden tomar.
+    // Encrucijada: deja ver caminos que aún no se pueden tomar. El Faro más cercano está en el Campamento, una sala más allá.
     ...BASE, id: 'u_junction', name: 'room.u_junction', width: 60, height: 39, map: [29.5, 5, 2.5, 1],
     solids: [[0, 29, 60, 10], [0, 0, 60, 5], [0, 0, 2, 39], [58, 0, 2, 39], [2, 15, 11, 2], [2, 21, 14, 1], [47, 21, 11, 2], [47, 5, 1, 12]],
     hardrocks: [{ id: 'hard.junction', column: 11, floor: 21 }],
@@ -87,11 +87,11 @@ const TUNNELS: RoomDef[] = [
     ],
     enemies: [['blob', 24, 29], ['collector', 12, 29], ['crawler', 32, 7.6]],
     pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }, { kind: 'gear', id: 'gear.sump', x: 53, y: 36 }, { kind: 'core', id: 'core.junction', x: 54, y: 21 }, { kind: 'core', id: 'core.branch', x: 4.5, y: 21 }],
-    examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood' }],
-    beacon: { x: 53.5, y: 29, spawn: 'beacon' },
+    examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood', post: true }],
     hints: [{ x: 14, range: 6, text: 'hint.collector' }],
     // Por el fondo se llega a la Avenida. El túnel estuvo ahí desde siempre.
     exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_station', spawn: 'right' }, { rect: [59, 32, 1, 4], to: 'av_metro', spawn: 'right', requires: 'ch11.done' }],
+    // Aquí hubo un Faro. Su entrada se queda para las partidas guardadas ahí.
     spawns: { flooded: [56.5, 36], right: [56, 29], left: [3.5, 29], beacon: [53.5, 29] },
   },
   {

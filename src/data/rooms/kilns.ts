@@ -59,7 +59,7 @@ export const KILN_ROOMS: RoomDef[] = [
     props: [...row('kiln', 60, 38), ...row('rack', 45, 30), ...row('rack', 31, 5), ...row('oillamp', 48.9, 34), ...row('oillamp', 34.9, 8), ...row('oillamp', 23.9, 38)],
     enemies: [['soot', 34, 38], ['pruner', 12, 20], ['soot', 38, 15]],
     pickups: [{ kind: 'gear', id: 'gear.fans', x: 3, y: 17 }],
-    hints: [{ x: 14, range: 8, text: 'hint.fan', until: 'fans.low' }],
+    hints: [{ x: 14, range: 8, rows: [48, 62], text: 'hint.fan', until: 'fans.low' }],
     exits: [{ rect: [0, 56, 1, 4], to: 'k_racks', spawn: 'right' }, { rect: [45, 8, 1, 4], to: 'k_ash', spawn: 'left' }],
     spawns: { bottom: [3, 60], top: [42.5, 12] },
   },

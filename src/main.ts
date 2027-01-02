@@ -1,9 +1,13 @@
 /** Arranque: crea el juego, carga el arte y ajusta el lienzo a la ventana. */
+import { BIOMES } from './data/biomes';
+import { COLLECTION } from './data/collection';
 import { PASSES, TAUGHT } from './data/passes';
 import { QUESTS } from './data/quests';
 import { lastBeacon, safeSpot, walk } from './systems/rescue';
 import { placesOf, seek } from './systems/route';
+import { regionOf, regionOfItem, REGIONS } from './data/regions';
 import { ROOMS } from './data/rooms';
+import { SIGNS } from './data/signs';
 import * as Phaser from 'phaser';
 import { audio } from './audio/engine';
 import { perform, type Score } from './audio/music/arrange';
@@ -69,4 +73,4 @@ mountTouchControls();
 if (__NOTES__) mountDevMode(game);
 
 // Acceso para las pruebas automáticas: solo se activa con ?test en la dirección.
-if (params.has('test')) Object.assign(window, { ferralia: { game, state, rush, RIVALS, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, rescue: { PASSES, TAUGHT, lastBeacon, safeSpot, walk }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });
+if (params.has('test')) Object.assign(window, { ferralia: { game, state, rush, RIVALS, settings, applyArt, input, rooms: ROOMS, supportGrid, quests: QUESTS, route: { seek, placesOf }, guide: { biomes: BIOMES, regions: REGIONS, regionOf, regionOfItem, collection: COLLECTION, signs: SIGNS }, rescue: { PASSES, TAUGHT, lastBeacon, safeSpot, walk }, music: { audio, scores: SCORES, perform, render: (score: Score, rate?: number) => audio.render(score, undefined, rate) } } });

@@ -1,9 +1,13 @@
 /** Efectos visuales de corta vida: polvo, chispas, estelas y temblor. */
 import * as Phaser from 'phaser';
-import { DEPTH } from '../config/display';
+import { COLOR, DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { settings } from '../core/state';
 import type { Actor } from '../entities/actor';
+import { label } from '../ui/widgets';
+
+/** Cuánto sube un texto breve, cuánto dura y cuánto se aparta del borde de la pantalla. */
+const RISE = { px: 16, ms: 850, edgePx: 4 } as const;
 
 export class Effects {
   constructor(private readonly scene: Phaser.Scene) {}
@@ -25,6 +29,19 @@ export class Effects {
 
   boom(x: number, y: number, scale = 1): void {
     this.once('fx/boom', x, y, scale);
+  }
+
+  /** Un texto corto que sube y se va. El borde oscuro lo separa de cualquier fondo. */
+  rise(x: number, y: number, text: string, tint: number): void {
+    const { scene } = this;
+    const words = label(scene, 0, 0, text, tint);
+    const edge = ([[-1, 0], [1, 0], [0, -1], [0, 1]] as const).map(([dx, dy]) => label(scene, dx, dy, text, COLOR.ink));
+    // Junto a una pared no se corta con el borde de la pantalla.
+    const view = scene.cameras.main.worldView;
+    const left = Math.min(view.right - words.width - RISE.edgePx, Math.max(view.x + RISE.edgePx, x - words.width / 2));
+    const both = scene.add.container(Math.round(left), Math.round(y), [...edge, words]).setDepth(DEPTH.light + 1);
+    scene.tweens.add({ targets: both, y: both.y - RISE.px, duration: RISE.ms, ease: 'Quad.out' });
+    scene.tweens.add({ targets: both, alpha: 0, delay: RISE.ms * 0.65, duration: RISE.ms * 0.35, onComplete: () => both.destroy() });
   }
 
   /** Una gota que cae de alguien: sudor, agua o veneno. */

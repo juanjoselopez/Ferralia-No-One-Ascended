@@ -11,11 +11,12 @@ import type { GameScene, Passage } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { dropGate } from './devices';
 import type { Still } from './endings';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { goDown } from './passing';
 import { release } from './stands';
 import { teach } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 /** La parte alta de la cubierta cuando el barco baja. */

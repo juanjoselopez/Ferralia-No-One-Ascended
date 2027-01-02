@@ -1,10 +1,10 @@
 /** Cierre del capítulo 6: la cuenta en la boca del túnel, un pueblo que aprende a gritar y una seña que nadie explica. */
-import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { fromShadow } from './passing';
+import { walk } from './walking';
 
 const HOLE = 44;
 const FLOOR = 19;
@@ -28,15 +28,6 @@ export function closeUp(game: GameScene, column: number, floor: number, ms = 180
   if (!settings.calm) main.zoomTo(zoom, ms, 'Sine.easeInOut');
 }
 
-/** Alguien camina hasta una columna y se detiene. */
-export const walk = (game: GameScene, person: Phaser.GameObjects.Sprite, id: string, column: number, ms: number): Promise<void> => new Promise((resolve) => {
-  person.play(`${id}/run`).setFlipX(column * TILE < person.x);
-  game.tweens.add({ targets: person, x: column * TILE, duration: ms, onComplete: () => {
-    person.play(`${id}/idle`);
-    resolve();
-  } });
-});
-
 /** Los de Susurro salen uno por uno. Alguien sabe contar. Devuelve true si la escena ocurre ahora. */
 export function headcount(game: GameScene): boolean {
   if (!state.has('C6-bell-end') || state.has('C6-count-3')) return false;
@@ -50,10 +41,10 @@ export function headcount(game: GameScene): boolean {
   // Pasan corriendo hacia el oeste mientras Inés cuenta.
   const crowd = ['neighbor', 'traveler', 'rocco', 'neighbor', 'timo', 'traveler', 'vera'] as const;
   crowd.forEach((id, i) => void game.wait(i * 520).then(() => {
-    const person = things.addPerson(id, HOLE, FLOOR, true).play(`${id}/run`);
+    const person = things.addPerson(id, HOLE, FLOOR, true);
     const cloth = id === 'neighbor' || id === 'traveler' ? CLOTH[i % CLOTH.length] : undefined;
     void fromShadow(game, person, 420).then(() => cloth && person.active && person.setTint(cloth));
-    game.tweens.add({ targets: person, x: 12 * TILE, duration: 5200, onComplete: () => person.destroy() });
+    void walk(game, person, id, 12, 5200).then(() => person.destroy());
   }));
   void game.wait(3300).then(async () => {
     const { ui } = game;

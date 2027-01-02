@@ -12,6 +12,7 @@ import { around } from '../systems/hazards';
 import { input } from '../systems/input';
 import type { Story } from './index';
 import { intoShadow } from './passing';
+import { stride } from './walking';
 
 // -------------------------------------------------------------- la viga
 
@@ -210,8 +211,7 @@ async function free(game: GameScene, { girder, jack, front, crack, gloom }: Trap
   state.healFully();
   state.save({ room: 'ba_run', spawn: 'left' });
   game.ui.letterbox(false);
-  miri.play('miri/run').setFlipX(false);
-  game.tweens.add({ targets: miri, x: miri.x + 160, duration: 1100 });
+  void stride(game, miri, 'miri', miri.x + 160, 1100);
   game.travel({ room: 'ba_run', spawn: 'left', by: 'right' });
 }
 

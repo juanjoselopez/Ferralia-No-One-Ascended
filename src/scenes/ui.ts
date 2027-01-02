@@ -1,13 +1,13 @@
 /** Interfaz sobre el juego. Sigue activa aunque la sala cambie o esté en pausa. */
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
-import { COLOR, VIEW_H, VIEW_W } from '../config/display';
+import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { getRoom } from '../data/rooms';
 import { type SkillDef, type WeaponId, WEAPONS } from '../data/skills';
 import { listen } from '../core/listen';
 import { DEV_EVENT } from '../dev/event';
-import { state } from '../core/state';
+import { state, type Tally } from '../core/state';
 import type { RoomDef } from '../core/types';
 import type { BossView } from '../entities/boss';
 import { t, type TextKey } from '../i18n';
@@ -77,7 +77,7 @@ export class UiScene extends Phaser.Scene {
     const playing = this.scene.isActive('game');
     this.dialogue.tick(delta);
     const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || Boolean(this.death) || !playing;
-    this.hud.tick(delta, this.room, playing ? this.game_.player.x : -1e6, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined);
+    this.hud.tick(delta, this.room, playing ? this.game_.player : undefined, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined);
     this.barks.tick(delta, this.dialogue.open || Boolean(this.card) || Boolean(this.death) || !playing);
     if (this.death) {
       this.death.ready -= delta;
@@ -221,7 +221,7 @@ export class UiScene extends Phaser.Scene {
   private openNotebook(page: PageId): void {
     this.scene.pause('game');
     audio.sfx('select');
-    this.notebook = new Notebook(this, page, this.room?.id ?? 'dump');
+    this.notebook = new Notebook(this, page, { room: this.room?.id ?? 'dump', x: this.game_.player.x / TILE, y: this.game_.player.y / TILE });
   }
 
   private closeNotebook(): void {
@@ -271,8 +271,14 @@ export class UiScene extends Phaser.Scene {
   }
 
   /** Aviso breve en una esquina: misiones y objetivos. */
-  notice(heading: TextKey, body: TextKey): void {
-    this.hud.notices.push({ heading: t(heading), body: t(body), color: COLOR.teal });
+  /** `tally`: cuánto se lleva, si es algo que alguna misión pide de a varios. */
+  notice(heading: TextKey, body: TextKey, tally?: Tally): void {
+    this.hud.notices.push({ heading: t(heading), body: `${t(body)}${tally ? ` · ${tally.have}/${tally.need}` : ''}`, color: COLOR.teal });
+  }
+
+  /** Cuánto se lleva de lo que pide una misión. Los avisos de la misma cuenta se reemplazan. */
+  tally(quest: TextKey, { have, need }: Tally): void {
+    this.hud.notices.push({ heading: t(quest), body: `${have}/${need}`, color: COLOR.teal, key: quest });
   }
 
   levelUp(weapon: WeaponId, level: number, skill: SkillDef): void {

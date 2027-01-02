@@ -21,9 +21,16 @@ const SIDES = [5, 35] as const;
 /** Altura del rayo: se esquiva sobre las repisas. */
 const BEAM_PX = 56;
 const CHARGE_MS = 2100;
+/** Lo que queda abierto cuando le aciertan en la boca. */
+const CHOKED_MS = 2000;
 /** Sin las habilidades de su pelea: cuánto entra mientras junta el rayo, y cuánto queda abierto después de cada misil. */
 const SOFT = 0.5;
 const WINDED_MS = 1700;
+/**
+ * Furia: lo que hace al recuperar el aire, antes de volver a esconderse y a ofrecer la boca. Así no se lo atraganta una y otra vez.
+ * Olas por el suelo, que se saltan, y piedras con aviso alrededor de Rook: se esquiva entero sin habilidades.
+ */
+const FURY = { warnMs: 620, ms: 2100, waves: 2, waveMs: 760, rocks: 4, rockMs: 300, spreadPx: 84 } as const;
 
 export class Breaker extends Boss {
   readonly title = 'boss.breaker';
@@ -164,8 +171,40 @@ export class Breaker extends Boss {
     this.perform(() => {
       if (this.time > 0) return;
       this.open = false;
-      this.glide(1, 460, () => this.next());
-    }, 2200, 'breaker/lost');
+      this.rage();
+    }, CHOKED_MS, 'breaker/lost');
+  }
+
+  /** Se saca el golpe de encima con un ataque a toda la arena, y recién después vuelve bajo el suelo. */
+  private rage(): void {
+    audio.sfx('warn');
+    this.flash(160);
+    this.game.fx.shake(6, FURY.warnMs);
+    // Con la boca cerrada: abierta se confundiría con el rayo, que es cuando sí se le puede acertar.
+    this.perform(() => this.time <= 0 && this.fury(), FURY.warnMs, 'breaker/idle');
+  }
+
+  private fury(): void {
+    const { combat, fx, player, room } = this.game;
+    let waves = 0;
+    let rocks = 0;
+    audio.sfx('boom');
+    this.perform(() => {
+      const spent = FURY.ms - this.time;
+      if (waves < FURY.waves && spent >= waves * FURY.waveMs) {
+        waves++;
+        fx.shake(8, 220);
+        combat.hazards.wave(this.x + this.facing * 52, this.floor, this.facing);
+      }
+      if (rocks < FURY.rocks && spent >= rocks * FURY.rockMs) {
+        // La primera va a donde está Rook; las demás, a un lado y al otro, dejando lugar entre marca y marca.
+        const side = (rocks % 2 ? 1 : -1) * Math.ceil(rocks / 2);
+        const goal = player.x + side * FURY.spreadPx;
+        combat.hazards.missile(this.x, this.y - 100, Math.min(room.widthPx - 2 * TILE, Math.max(2 * TILE, goal)));
+        rocks++;
+      }
+      if (this.time <= 0) this.glide(1, 460, () => this.next());
+    }, FURY.ms, 'breaker/roar');
   }
 
   // --------------------------------------------------------- 3: la orden

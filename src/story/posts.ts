@@ -10,11 +10,12 @@ import { Reaper, type ReaperId } from '../entities/bosses/reaper';
 import { Follower } from '../entities/follower';
 import type { GameScene } from '../scenes/game';
 import { dropGate } from './devices';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { fromShadow } from './passing';
 import { clear, release } from './stands';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 

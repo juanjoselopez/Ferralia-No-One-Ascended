@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from arsenal import arsenal_frames
+import gauntlets
 from aurelia_props import aurelia_frames
 from cache import cached
 from creatures import creature_frames
@@ -36,6 +37,7 @@ from timber import timber_frames
 from verdin_props import verdin_frames
 from volt_props import voltage_frames
 from undercity import undercity_frames
+from wayfinding import wayfinding_frames
 from world import prop_frames, tileset
 
 HERE = Path(__file__).parent
@@ -43,7 +45,10 @@ OUT = HERE.parent.parent / "src" / "assets"
 ATLAS = 4096
 TALLEST = 8192   # Lo que admite casi cualquier placa de video
 DRAWN = (people_frames, creature_frames, emote_frames, undercity_frames, station_frames, glass_frames, mirror_frames, forge_frames, tide_frames, harbor_frames, prop_frames, portrait_frames,
-         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames)
+         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames, wayfinding_frames)
+
+# Nombres que ya se repetían: vale el último, y sobre ese se pintaron los decorados. No agregar más: un objeto nuevo lleva nombre propio.
+REDRAWN = {"prop/desk", "prop/cabin", "prop/bucket", "prop/throne", "fx/ping/0", "fx/target/0"}
 
 
 def all_frames(style: str) -> dict:
@@ -51,7 +56,11 @@ def all_frames(style: str) -> dict:
     Canvas.style = style
     frames = {}
     for draw in DRAWN:
-        frames |= cached(draw, style)
+        new = cached(draw, style)
+        # Dos dibujos con el mismo nombre se tapan en silencio: así la escotilla fue una tapa de madera durante semanas.
+        if twice := sorted((frames.keys() & new.keys()) - REDRAWN):
+            raise SystemExit(f"Nombres repetidos en el atlas: {', '.join(twice)}")
+        frames |= new
     frames |= rush_frames()
     return frames | painted_portraits(frames, style) | painted_cast(frames, style) | painted_props(frames, style)
 
@@ -129,6 +138,7 @@ def main():
     image, metrics = build_font(HERE / "jersey-10.ttf")
     save(image, "font.png")
     (OUT / "font.json").write_text(json.dumps(metrics, separators=(",", ":")))
+    gauntlets.main()
     print("atlas", sheet.size, len(data), "fotogramas")
 
 

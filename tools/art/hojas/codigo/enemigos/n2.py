@@ -50,7 +50,8 @@ def scorpion(step=0.0, tail=0.0, low=0):
     for k in range(4):
         x = 20 + k * 6; s = sin(step + k * 1.7) * 2.5
         c.part([cap(x, y, x - 4 + s, y + 3, 1.5, 1.2), cap(x - 4 + s, y + 3, x - 5 + s, 42, 1.2, .5)], D, light=0)
-    pts = [(16, y - 2)] + [(16 - 9 * cos(a) + tail * (6 + k * 8), y - 8 - k * 6 + tail * k * 1.4) for k, a in enumerate((.4, .3, -.4, -1.3))]
+    reach = (6, 8) if tail > 0 else (2, 3)   # al tomar impulso se recoge sobre el lomo: estirada hacia atrás se salía del lienzo
+    pts = [(16, y - 2)] + [(16 - 9 * cos(a) + tail * (reach[0] + k * reach[1]), y - 8 - k * 6 + tail * k * 1.4) for k, a in enumerate((.4, .3, -.4, -1.3))]
     for k, ((x1, y1), (x2, y2)) in enumerate(zip(pts, pts[1:])):
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2; c.part([cap(x1, y1, x2, y2, 3.2 - k * .3, 2.6 - k * .2)], G, shade=1); c.dot(mx - 1, my - 1, ramp(G)[5], 1, 2)
     tx, ty = pts[-1]
@@ -86,8 +87,9 @@ def roller(turn, opened=False):
 
 def vulture(flap, loot=False):
     c = Canvas(64, 48)
+    flap = min(flap, flap * .5)   # con las alas en alto no queda más lienzo: suben la mitad de lo que bajan
     for side, col in ((-1, "#4C3E66"), (1, "#6C5884")):
-        x = 31 + side * 4; tip = (x + side * 25, 18 - flap * 1.7); el = (x + side * 11, 10 - flap * .9)
+        x = 31 + side * 4; tip = (x + side * 24, 18 - flap * 1.7); el = (x + side * 11, 10 - flap * .9)
         feathers = [poly((x + side * (6 + k * 4), 17 - flap * (.4 + k * .22)), (x + side * (10 + k * 5.2), 32 - k * 2.4 - flap * (.5 + k * .28)), (x + side * (12 + k * 4.4), 15 - flap * (.6 + k * .24))) for k in range(4)]
         c.part([poly((x, 18), el, tip, (x + side * 20, 22 - flap * 1.2), (x + side * 8, 24 - flap * .4), (x, 27)), *feathers], ramp(col) and col, shade=2)
         w = c.part([loop((x, 18), el, (x + side * 18, 13 - flap * 1.3), (x + side * 11, 18 - flap * .8), (x + side * 2, 25), n=4)], "#8C76A2" if side > 0 else "#64527E", shade=2)

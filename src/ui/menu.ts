@@ -2,11 +2,11 @@
 import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, VIEW_H } from '../config/display';
-import { copyText, playlog } from '../core/playlog';
 import { applyArt } from '../core/assets';
 import { saveSettings, settings } from '../core/state';
 import { t } from '../i18n';
 import { input } from '../systems/input';
+import { LogView } from './logView';
 import { centered, LINE_HEIGHT, panel } from './widgets';
 
 /** Panel para las listas que no caben bajo el título. Lo cubre entero. */
@@ -32,6 +32,7 @@ export class Menu {
   private index = 0;
   private readonly layer: Phaser.GameObjects.Container;
   private note = '';
+  private log?: LogView | undefined;
 
   constructor(private readonly scene: Phaser.Scene, private readonly x: number, private readonly y: number, private readonly root: () => MenuItem[]) {
     this.layer = scene.add.container();
@@ -86,19 +87,15 @@ export class Menu {
     this.open([this.back()], `${t('controls.keyboard')}\n\n${t('controls.gamepad')}`);
   }
 
+  /** El registro ocupa la pantalla y manda mientras está abierto. */
   openLog(): void {
-    const report = playlog.report();
-    let copied = false;
-    this.open([
-      {
-        text: () => t(copied ? 'log.copied' : 'log.copy'),
-        select: () => {
-          copied = true;
-          void copyText(report);
-        },
-      },
-      this.back(),
-    ], report);
+    this.layer.removeAll(true);
+    this.log = new LogView(this.scene, this.layer, () => {
+      this.log?.destroy();
+      this.log = undefined;
+      audio.sfx('select');
+      this.open(this.root());
+    });
   }
 
   openOptions(): void {
@@ -162,6 +159,7 @@ export class Menu {
   }
 
   tick(): void {
+    if (this.log) return this.log.tick();
     const move = Number(input.nudged('down')) - Number(input.nudged('up'));
     const side = Number(input.pressed('right')) - Number(input.pressed('left'));
     const item = this.items[this.index];
@@ -180,7 +178,7 @@ export class Menu {
       audio.sfx('select');
       item.select();
       saveSettings();
-      if (this.layer.active) this.draw();
+      if (this.layer.active && !this.log) this.draw();
     }
   }
 

@@ -18,6 +18,13 @@ export interface PlayLog {
   swings: number;
 }
 
+export interface LogRow extends RoomLog {
+  name: string;
+}
+
+/** Minutos y segundos. */
+export const clock = (ms: number): string => `${Math.floor(ms / 60_000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+
 function current(room: string): RoomLog {
   const { rooms } = state.data.log;
   return (rooms[room] ??= { ms: 0, hits: 0, deaths: 0 });
@@ -31,26 +38,28 @@ export const playlog = {
   swing: (): void => void state.data.log.swings++,
 
   /** Tiempo total de juego. */
-  clock(): string {
-    const ms = Object.values(state.data.log.rooms).reduce((sum, room) => sum + room.ms, 0);
-    return `${Math.floor(ms / 60_000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
-  },
+  clock: (): string => clock(Object.values(state.data.log.rooms).reduce((sum, room) => sum + room.ms, 0)),
 
-  /** Resumen legible, una línea por sala visitada. */
-  report(): string {
-    const { rooms, shots, swings } = state.data.log;
-    const clock = (ms: number) => `${Math.floor(ms / 60_000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
-    const line = (name: string, { ms, hits, deaths }: RoomLog) => `${name}: ${clock(ms)} / ${hits} / ${deaths}`;
+  /** Una fila por sala visitada, en el orden del mundo, y la suma de todas. */
+  table(): { rows: LogRow[]; total: RoomLog } {
     const total: RoomLog = { ms: 0, hits: 0, deaths: 0 };
-    const lines = [...ROOMS.values()].flatMap((room) => {
-      const entry = rooms[room.id];
+    const rows = [...ROOMS.values()].flatMap((room): LogRow[] => {
+      const entry = state.data.log.rooms[room.id];
       if (!entry || !room.map[2]) return [];
       total.ms += entry.ms;
       total.hits += entry.hits;
       total.deaths += entry.deaths;
-      return [line(t(room.name), entry)];
+      return [{ name: t(room.name), ...entry }];
     });
-    return [t('log.head'), ...lines, line(t('log.total'), total), `${t('log.shots')}: ${shots} · ${t('log.swings')}: ${swings}`].join('\n');
+    return { rows, total };
+  },
+
+  /** Resumen para copiar, una línea por sala visitada. */
+  report(): string {
+    const { shots, swings } = state.data.log;
+    const { rows, total } = playlog.table();
+    const line = ({ name, ms, hits, deaths }: LogRow) => `${name}: ${clock(ms)} / ${hits} / ${deaths}`;
+    return [t('log.head'), ...rows.map(line), line({ name: t('log.total'), ...total }), `${t('log.shots')}: ${shots} · ${t('log.swings')}: ${swings}`].join('\n');
   },
 };
 

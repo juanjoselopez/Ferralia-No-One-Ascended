@@ -15,7 +15,7 @@ export const MIRROR_ROOMS: RoomDef[] = [
     solids: [[0, 19, 74, 4]],
     carve: [[3, 19, 4, 4]],
     awnings: [[16, 14, 7], [40, 14, 6], [60, 14, 6]],
-    props: [...row('panel', 19, 29, 36, 50, 57, 69), ...row('shards', 19, 47, 66), ...row('sign', 19, 9)],
+    props: [...row('panel', 19, 29, 36, 50, 57, 69), ...row('shards', 19, 47, 66)],
     enemies: [['mirrorer', 58, 19], ['moth', 46, 9], ['mirrorer', 38, 19]],
     beacon: { x: 20, y: 19, spawn: 'beacon' },
     exits: [{ rect: [3, 22, 4, 1], to: 'g_inn', spawn: 'north', by: 'down' }, { rect: [73, 0, 1, 19], to: 'g_field', spawn: 'left' }],
@@ -40,13 +40,13 @@ export const MIRROR_ROOMS: RoomDef[] = [
     spawns: { left: [3, 22], right: [101, 22] },
   },
   {
-    // La consola queda lejos de la puerta: alguien sostiene y alguien corre.
+    // La consola queda lejos de la puerta: alguien sostiene y alguien corre. Del otro lado, la pesa de `src/story/relay.ts`.
     ...BASE, theme: 'maker', id: 'g_relay', name: 'room.g_relay', width: 88, height: 23, map: [37, 2, 2.5, 1],
     solids: [[0, 19, 88, 4], [0, 0, 88, 4], [68, 0, 1, 15], [25, 17, 3, 2], [37, 16, 3, 3], [45, 17, 3, 2], [76, 11, 12, 2], [86, 4, 2, 7], [76, 4, 1, 3]],
     relays: [{ id: 'mirror.relay', column: 76, floor: 11, from: [82, 17.6], direction: -1 }],
     platforms: [[71, 15, 4]],
     pickups: [{ kind: 'core', id: 'core.relay', x: 83, y: 11 }],
-    hints: [{ x: 73, range: 3, text: 'hint.relay' }],
+    hints: [{ x: 78, range: 3, text: 'hint.relay' }],
     carve: [[57, 19, 4, 4]],
     spikes: [[57, 22, 4]],
     light: {
@@ -57,7 +57,7 @@ export const MIRROR_ROOMS: RoomDef[] = [
     },
     props: [...row('pillar', 19, 20, 44, 82), ...row('panel', 19, 76), ...row('crate', 19, 34)],
     enemies: [['moth', 52, 11], ['mirrorer', 79, 19]],
-    exits: [{ rect: [0, 0, 1, 19], to: 'g_field', spawn: 'right' }, { rect: [87, 0, 1, 19], to: 'g_tower', spawn: 'left' }],
+    exits: [{ rect: [0, 0, 1, 19], to: 'g_field', spawn: 'right' }, { rect: [87, 0, 1, 19], to: 'g_tower', spawn: 'left', requires: 'relay.open' }],
     spawns: { left: [3, 19], right: [85, 19] },
   },
   {
@@ -66,7 +66,7 @@ export const MIRROR_ROOMS: RoomDef[] = [
     solids: [[0, 56, 44, 4], [0, 0, 2, 52], [42, 14, 2, 42], [14, 42, 9, 2], [33, 33, 9, 2], [2, 26, 13, 2], [34, 14, 10, 2], [7, 12, 5, 2]],
     platforms: [[25, 39, 4], [30, 36, 4], [28, 30, 4], [20, 28, 5]],
     drafts: [[8, 56, 39], [23, 42, 8]],
-    props: [...row('panel', 56, 20, 30), ...row('shards', 56, 26), ...row('panel', 42, 18), ...row('pillar', 26, 12)],
+    props: [...row('panel', 56, 20, 30), ...row('shards', 56, 26), ...row('panel', 42, 18), ...row('brokenmirror', 26, 12)],
     enemies: [['helio', 38, 33], ['helio', 6, 26], ['moth', 28, 46], ['moth', 18, 18], ['mirrorer', 30, 56]],
     pickups: [{ kind: 'gear', id: 'gear.tower', x: 9.5, y: 12 }, { kind: 'item', id: 'item.mirror', x: 39, y: 56 }],
     exits: [{ rect: [0, 52, 1, 4], to: 'g_relay', spawn: 'right' }, { rect: [43, 0, 1, 14], to: 'g_control', spawn: 'left' }],

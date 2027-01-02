@@ -108,8 +108,6 @@ export class Combat {
     const hit: Hit = { damage, heavy: heavy === true, launch: launch === true, x: player.x, y: player.y - 20, kind: 'melee', weapon: weapon ?? 'wrench', fire: fire === true };
     for (const enemy of [...this.enemies]) {
       if (this.struck.has(enemy) || !enemy.active || !overlaps(rect, enemy.hitbox())) continue;
-      // El golpe sigue en el aire: si la barrera cae antes de que termine, entra.
-      if (enemy.barrier > 0) continue;
       this.struck.add(enemy);
       const { x, y } = enemy.middle;
       this.feedback(this.inflict(enemy, { ...hit, damage: damage * this.game.lamp.spendEdge() * (hushed ? NOISE.muffle : 1) }, stun), (x + player.x) / 2 + player.facing * 8, y);
@@ -127,11 +125,13 @@ export class Combat {
 
   /** Un golpe de Rook, con lo que suma su arma: aturdir o avivar el fuego hasta que estalle. */
   inflict(enemy: Enemy, hit: Hit, stun = 0): HitResult {
-    // Modo difícil: un golpe tras otro no entra. Un Disparo cargado atraviesa esto como atraviesa un blindaje.
-    if (enemy.barrier > 0 && !hit.charged) return 'ignored';
+    // Modo difícil: un disparo tras otro no entra. De cerca siempre se pega, y eso premia arriesgarse;
+    // el Disparo cargado la atraviesa como atraviesa un blindaje.
+    const ranged = hit.kind === 'shot' && !hit.charged;
+    if (ranged && enemy.barrier > 0) return 'ignored';
     const { hp } = enemy;
     const result = enemy.takeHit({ ...hit, venom: (hit.venom ?? 0) + this.dose(hit) });
-    if (enemy.hp < hp && hard()) enemy.barrier = HARD.barrierMs;
+    if (ranged && enemy.hp < hp && hard()) enemy.barrier = HARD.barrierMs;
     if (result !== 'hurt') return result;
     if (stun && enemy.active && !enemy.scripted) enemy.shock(stun);
     if (hit.fire && enemy.venom.on && state.skill('oven')) return this.cook(enemy), result;

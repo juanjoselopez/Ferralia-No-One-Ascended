@@ -70,7 +70,7 @@ export const STATION_ROOMS: RoomDef[] = [
     bridges: [{ id: 'station.bridge', column: 64, floor: 5, nodes: [[61.8, 17.4], [60.6, 9.6], [63.4, 2.4]] }],
     spikes: [[80, 22, 9], [18, 22, 11]],
     props: [
-      ...back('pillar', 19, 116, 94, 70, 38, 8), ...row('gauge', 19, 105, 66, 13), ...row('bench', 19, 110, 100, 95, 75, 61, 45, 35),
+      ...back('pillar', 19, 116, 94, 70, 38, 8), ...row('gauge/1', 19, 105), ...row('gauge/2', 19, 66), ...row('gauge/3', 19, 13), ...row('bench', 19, 110, 100, 95, 75, 61, 45, 35),
       ...row('mural/truth', 16.6, 50), ...row('drain', 13, 90, 78, 40, 28), ...row('barrel', 19, 92),
     ],
     enemies: [['rat', 98, 19], ['rat', 93, 19], ['bat', 84, 9], ['tallyman', 71, 19], ['rat', 60, 19], ['bat', 46, 9], ['collector', 38, 19], ['bat', 24, 9]],

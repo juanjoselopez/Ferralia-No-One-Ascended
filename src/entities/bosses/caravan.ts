@@ -10,6 +10,7 @@ import { ATLAS } from '../../core/assets';
 import type { Rect } from '../../core/types';
 import type { GameScene } from '../../scenes/game';
 import { Boss } from '../boss';
+import { hard } from '../hard';
 import type { Hit, HitResult } from '../enemy';
 
 const HP = 54;
@@ -19,6 +20,10 @@ const HOOK_GAP = 53;
 /** Altura del techo sobre el suelo. */
 const ROOF_PX = 58;
 const CROSS_SPEED = [195, 235] as const;
+/** Modo difícil: cuánto más rápido va por cada carro que le falta. Más liviana, más rápida. */
+const LIGHTER = 0.16;
+/** Donde espera en la presentación: la trompa asoma por el túnel de la izquierda y el resto queda afuera. */
+const LAIR_X = -14;
 const RAM_SPEED = 300;
 const OUTSIDE_PX = 90;
 const BRAKE_MS = 1800;
@@ -32,15 +37,20 @@ interface Car {
 export class Caravan extends Boss {
   readonly title = 'boss.caravan';
   readonly marks = [2 / 3, 1 / 3];
+  override readonly bounded = false;
   private readonly cars: Car[] = [];
   private readonly roof: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
   private brake = 0;
   private immune = 0;
   private thrown = 0;
 
-  constructor(game: GameScene, x: number, y: number) {
-    super(game, x, y, 'caravan/idle/0', { w: 92, h: 46, feet: 71 }, HP);
+  constructor(game: GameScene, y: number) {
+    super(game, LAIR_X, y, 'caravan/idle/0', { w: 92, h: 46, feet: 71 }, HP);
     this.touchDamage = 0;
+    // Está afuera de la sala: ni pesa ni choca, o caería al vacío antes de empezar.
+    this.body.setAllowGravity(false);
+    this.body.checkCollision.none = true;
+    this.face(1);
     // Pasa por detrás de los muros al entrar y al salir.
     this.setDepth(DEPTH.tiles - 2);
     this.roof = this.addRoof('prop/traincar', 60).setVisible(false);
@@ -53,7 +63,8 @@ export class Caravan extends Boss {
       this.roof.destroy();
       this.cars.forEach(({ image, hook }) => (image.destroy(), hook.destroy()));
     });
-    this.place(x);
+    this.towed.push(this.roof.body, ...this.cars.map(({ image }) => image.body));
+    this.place(LAIR_X);
     this.lightLast();
   }
 
@@ -90,15 +101,18 @@ export class Caravan extends Boss {
     this.game.combat.hazards.strike({ x: this.x + this.facing * 40 - 14, y: this.y - 34, w: 28, h: 34 }, this.x);
   }
 
+  /** En difícil, cada carro perdido la acelera. */
+  private get lightness(): number {
+    return hard() ? 1 + LIGHTER * (SPACING.length - this.cars.length) : 1;
+  }
+
   private get length(): number {
     return SPACING[this.cars.length - 1] ?? 0;
   }
 
   begin(): void {
-    this.setCollideWorldBounds(false);
-    this.body.setAllowGravity(false);
-    this.body.checkCollision.none = true;
-    this.arrive();
+    // La primera pasada sale de donde ya se la vio asomar.
+    this.announce();
   }
 
   protected override act(dt: number): void {
@@ -114,6 +128,12 @@ export class Caravan extends Boss {
     this.face(-this.facing);
     const { widthPx } = this.game.room;
     this.place(this.facing > 0 ? -OUTSIDE_PX : widthPx + OUTSIDE_PX);
+    this.announce();
+  }
+
+  /** Una luz en el borde y un temblor avisan por dónde cruza. */
+  private announce(): void {
+    const { widthPx } = this.game.room;
     this.drive(0);
     audio.sfx('warn');
     const glow = this.game.fx.glow(this.facing > 0 ? TILE : widthPx - TILE, this.y - 34, 1.8);
@@ -126,7 +146,7 @@ export class Caravan extends Boss {
   }
 
   private cross(): void {
-    this.drive(CROSS_SPEED[2 - this.cars.length] ?? CROSS_SPEED[1]);
+    this.drive((CROSS_SPEED[2 - this.cars.length] ?? CROSS_SPEED[1]) * this.lightness);
     const tail = this.x - this.facing * (this.length + 60);
     if (this.facing > 0 ? tail > this.game.room.widthPx : tail < 0) this.arrive();
   }
@@ -152,7 +172,7 @@ export class Caravan extends Boss {
 
   /** Termina de cruzar antes de volver como cabeza suelta. */
   private leave(): void {
-    this.drive(CROSS_SPEED[1]);
+    this.drive(CROSS_SPEED[1] * this.lightness);
     if (this.x > -OUTSIDE_PX && this.x < this.game.room.widthPx + OUTSIDE_PX) return;
     this.face(-this.facing);
     this.perform(() => {
@@ -181,7 +201,7 @@ export class Caravan extends Boss {
   }
 
   private ram(): void {
-    this.drive(RAM_SPEED + (1 - this.vigor) * 60);
+    this.drive((RAM_SPEED + (1 - this.vigor) * 60) * (1 + (this.lightness - 1) / 2));
     const edge = this.facing > 0 ? this.game.room.widthPx - 4.4 * TILE : 4.4 * TILE;
     if ((this.x - edge) * this.facing < 0) return;
     this.drive(0);

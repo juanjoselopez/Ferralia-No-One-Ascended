@@ -11,10 +11,11 @@ import { rush } from '../rush/run';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { addShutter, addSwitch } from './devices';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { dropIn } from './passing';
 import { release } from './stands';
+import { walk } from './walking';
 
 const GROUND = 22;
 const FLOOR = 19;

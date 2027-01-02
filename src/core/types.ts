@@ -110,6 +110,8 @@ export interface ExamineDef {
   x: number;
   y: number;
   talk: string;
+  /** No hay ningún objeto ahí: se pone un hito para que se vea de lejos. */
+  post?: boolean;
   after?: readonly LaterTalk[];
 }
 
@@ -555,6 +557,8 @@ export interface HintDef {
   x: number;
   /** Alcance horizontal en baldosas. */
   range: number;
+  /** Filas donde vale, de arriba a abajo. En una sala alta se pasa varias veces por la misma columna, y el consejo es de una sola. */
+  rows?: readonly [number, number];
   text: TextKey;
   /** Deja de mostrarse tras este suceso. */
   until?: string;

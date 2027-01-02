@@ -18,10 +18,11 @@ import { Verdict } from '../ui/verdict';
 import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
 import { reveal } from './endings';
-import { closeUp, stage, walk } from './headcount';
+import { closeUp, stage } from './headcount';
 import type { Story } from './index';
 import { release } from './stands';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 const put = (game: GameScene, frame: string, x: number, y = FLOOR, depth = 2): Phaser.GameObjects.Image => game.add.image(x * TILE, y * TILE + 1, ATLAS, `prop/${frame}`).setOrigin(0.5, 1).setDepth(DEPTH.prop + depth);

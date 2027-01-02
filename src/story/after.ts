@@ -6,9 +6,10 @@ import { ATLAS } from '../core/assets';
 import { saveSettings, settings, state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { startCredits } from './credits';
-import { closeUp, stage, walk } from './headcount';
+import { closeUp, stage } from './headcount';
 import type { Story } from './index';
 import { release } from './stands';
+import { walk } from './walking';
 
 const put = (game: GameScene, frame: string, x: number, y: number, depth = 2): Phaser.GameObjects.Image => game.add.image(x * TILE, y * TILE + 1, ATLAS, `prop/${frame}`).setOrigin(0.5, 1).setDepth(DEPTH.prop + depth);
 

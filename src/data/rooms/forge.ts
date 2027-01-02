@@ -12,7 +12,7 @@ const ENTRANCE: RoomDef[] = [
   {
     ...FORGE, id: 'f_gate', name: 'room.f_gate', width: 46, height: 23, map: [0, 5, 2, 1],
     solids: [[0, 19, 46, 4], [0, 0, 46, 9], [0, 9, 1, 6], [45, 9, 1, 6]],
-    props: [...row('sign', 19, 8), ...row('crate', 19, 33), ...row('barrel', 19, 36)],
+    props: [...row('crate', 19, 33), ...row('barrel', 19, 36)],
     exits: [{ rect: [0, 15, 1, 4], to: 'g_gate', spawn: 'right' }, { rect: [45, 15, 1, 4], to: 'f_yard', spawn: 'left' }],
     spawns: { left: [3, 19], right: [42.5, 19] },
   },

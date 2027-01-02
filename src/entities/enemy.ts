@@ -58,6 +58,10 @@ export abstract class Enemy extends Actor {
   }
   /** Qué estado puede dejar en Rook lo que hace. */
   element?: Element | undefined;
+  /** Choca con los bordes de la sala. Quien entra o sale de la pantalla por su cuenta, no. */
+  readonly bounded: boolean = true;
+  /** Cuerpos que arrastra consigo, como los carros de un tren: van siempre al mismo ritmo que el suyo. */
+  readonly towed: Phaser.Physics.Arcade.Body[] = [];
   /** Los jefes participan en cinemáticas y no se congelan con ellas. */
   readonly scripted: boolean = false;
   /** La Chispa de Eco le hace efecto. */
@@ -72,7 +76,7 @@ export abstract class Enemy extends Actor {
   readonly aquatic: boolean = false;
   /** Su reloj es parte de un acertijo: no se apura con el ritmo de las peleas. */
   readonly timed: boolean = false;
-  /** Modo difícil: lo que falta para que otro golpe de Rook le entre. */
+  /** Modo difícil: lo que falta para que le entre otro disparo. Los golpes de cerca no la miran. */
   barrier = 0;
   /** La cadena lo alcanza. A un jefe, solo si su pelea lo permite. */
   get graspable(): boolean {
@@ -125,7 +129,10 @@ export abstract class Enemy extends Actor {
   protected abstract act(dt: number): void;
 
   tick(dt: number): void {
+    const reeling = this.stunned > 0;
     this.stunned -= dt;
+    // Sin peso no hay roce que frene: el empujón de un golpe dura lo que dura el aturdimiento, no para siempre.
+    if (reeling && this.stunned <= 0 && !this.scripted && !this.body.allowGravity) this.body.setVelocity(0, 0);
     const burnt = this.burning.tick(dt) + this.venom.tick(dt);
     if (burnt) this.smolder(burnt);
     if (!this.active) return;

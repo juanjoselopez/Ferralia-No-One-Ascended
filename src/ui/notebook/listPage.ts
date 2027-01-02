@@ -34,10 +34,10 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     const active = first + i === index;
     if (active) g.fillStyle(0x4a3560).fillRect(LIST.x - 4, y, LIST.w + 8, LIST.row - 1);
     return [
-      fitted(scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame), 1).setAlpha(entry.dim ? 0.55 : 1),
+      ...(entry.frame ? [fitted(scene.add.image(LIST.x + 9, y + 10, ATLAS, entry.frame), 1).setAlpha(entry.dim ? 0.55 : 1)] : []),
       ...(entry.marked ? [scene.add.image(LIST.x + LIST.w - 8, y + 10, ATLAS, entry.marked)] : []),
       ...(entry.keys ? [rightLabel(scene, LIST.x + LIST.w, y, entry.keys)] : []),
-      label(scene, LIST.x + 24, y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
+      label(scene, LIST.x + (entry.frame ? 24 : 2), y, entry.title, active ? COLOR.gold : entry.dim ? COLOR.grey : (entry.tint ?? COLOR.cream)),
     ];
   });
   // Barra de posición cuando la lista no cabe entera.
@@ -45,11 +45,13 @@ export function drawList(scene: Phaser.Scene, entries: readonly Entry[], index: 
     const height = LIST.row * LIST.visible;
     g.fillStyle(COLOR.gold).fillRect(LIST.x + LIST.w + 9, LIST.y + (first / entries.length) * height, 3, (LIST.visible / entries.length) * height);
   }
+  // El encabezado de un apartado no tiene dibujo: su texto empieza en el borde.
+  const indent = chosen.frame ? 42 : 0;
   return [
     g, ...rows,
-    fitted(scene.add.image(DETAIL.x + 16, DETAIL.y + 18, ATLAS, chosen.frame), 2),
-    label(scene, DETAIL.x + 42, DETAIL.y - 2, chosen.title.trim(), COLOR.gold),
-    label(scene, DETAIL.x + 42, DETAIL.y + 18, chosen.heading, COLOR.teal),
+    ...(chosen.frame ? [fitted(scene.add.image(DETAIL.x + 16, DETAIL.y + 18, ATLAS, chosen.frame), 2)] : []),
+    label(scene, DETAIL.x + indent, DETAIL.y - 2, chosen.frame ? chosen.title.trim() : chosen.title.slice(2), COLOR.gold),
+    label(scene, DETAIL.x + indent, DETAIL.y + 18, chosen.heading, COLOR.teal),
     label(scene, DETAIL.x, DETAIL.y + 52, wrap(scene, chosen.body, DETAIL.w)),
     ...(chosen.pick ? [label(scene, FOOT.x, FOOT.y, t(chosen.pick.text), COLOR.teal)] : []),
   ];

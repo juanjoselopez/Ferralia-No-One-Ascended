@@ -11,6 +11,7 @@ import { nightshift } from './nightshift';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
+import { guide } from './guide';
 import { toolbox } from './toolbox';
 import { crisol } from './crisol';
 import { greenfall } from './greenfall';
@@ -54,6 +55,7 @@ export const en: Record<TextKey, string> = {
   ...chapter1.en,
   ...dev.en,
   ...compass.en,
+  ...guide.en,
   ...toolbox.en,
   ...notebook.en,
   ...undercity.en,

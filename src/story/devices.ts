@@ -172,7 +172,7 @@ export function addMemory(game: GameScene, column: number, row: number, talk: st
   game.add.image(x, y + 1, ATLAS, 'prop/terminal').setOrigin(0.5, 1).setDepth(DEPTH.prop + 5);
   game.fx.glow(x, y - 28, 0.4, true);
   game.things.add({
-    x, y, range: 24, label: 'ui.recall',
+    x, y, range: 24, label: 'ui.recall', tall: 52, mark: () => (state.has(talk) ? undefined : 'look'),
     run: async () => {
       audio.sfx('eco');
       state.set(talk);

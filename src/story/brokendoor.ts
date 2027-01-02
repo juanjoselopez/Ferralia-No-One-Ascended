@@ -4,8 +4,9 @@ import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
+import { walk } from './walking';
 
 const FLOOR = 19;
 const RADIO = 45;

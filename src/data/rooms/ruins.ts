@@ -70,7 +70,7 @@ export const RUIN_ROOMS: RoomDef[] = [
       { frame: 'prop/pillar', x: 7, y: 60, alpha: 0.5 }, { frame: 'prop/pillar', x: 33, y: 60, alpha: 0.5 },
       { frame: 'prop/mural/truth', x: 15, y: 39, alpha: 0.7 }, { frame: 'prop/ladder', x: 36.5, y: 9 }, { frame: 'prop/ladder', x: 36.5, y: 12 },
     ],
-    hints: [{ x: 6, range: 8, text: 'hint.climb' }],
+    hints: [{ x: 6, range: 8, rows: [46, 62], text: 'hint.climb' }],
     exits: [{ rect: [35, 9, 2, 3], to: 'dockfire', spawn: 'hatch', door: true, by: 'up' }, { rect: [0, 56, 1, 4], to: 'chamber', spawn: 'right' }],
     spawns: { left: [3, 60] },
   },
@@ -101,7 +101,8 @@ export const RUIN_ROOMS: RoomDef[] = [
   {
     id: 'study', name: 'room.study', theme: 'town', backdrop: 'roofs', music: 'none',
     width: 40, height: 23, map: [0, 0, 0, 0], ambient: 0x9088c0, cutscene: true,
-    solids: [[0, 19, 40, 4], [0, 0, 40, 4], [0, 0, 2, 19], [38, 0, 2, 19]],
+    // Las paredes terminan antes del piso: a cada lado hay un pasillo por donde se entra (`ending.ts`).
+    solids: [[0, 19, 40, 4], [0, 0, 40, 4], [0, 0, 2, 14], [38, 0, 2, 14]],
     props: [
       { frame: 'prop/window', x: 9, y: 16 }, { frame: 'prop/window', x: 20, y: 16 }, { frame: 'prop/window', x: 31, y: 16 },
       { frame: 'prop/desk', x: 14, y: 19 },

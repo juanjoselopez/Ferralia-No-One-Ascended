@@ -23,6 +23,8 @@ export const WASTE: Record<string, Step[]> = {
   ],
   'C2-field': [...say('eco', 'C2-field.1'), ...say('miri', 'C2-field.2')],
   'C2-relay': [...say('miri', 'C2-relay.1'), ...say('rook', 'C2-relay.2'), ...say('miri', 'C2-relay.3')],
+  'C2-relay-shut': [...say('miri', 'C2-relay-shut.1'), ...say('rook', 'C2-relay-shut.2'), ...say('miri', 'C2-relay-shut.3')],
+  'C2-relay-wait': [...say('rook', 'C2-relay-wait.1')],
   'C2-relay-2': [...say('miri', 'C2-relay-2.1'), ...say('rook', 'C2-relay-2.2'), ...say('miri', 'C2-relay-2.3')],
   'C2-control': [
     ...say('miri', 'C2-control.1'),

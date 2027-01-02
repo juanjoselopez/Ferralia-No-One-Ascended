@@ -9,7 +9,7 @@ import type { LightDef, PickupDef, SparkDoorDef, TileStrip } from '../core/types
 import { collectionEntry } from '../data/collection';
 import type { GameScene } from '../scenes/game';
 import { CORE_XP } from '../data/skills';
-import { gainXp } from '../systems/progress';
+import { gainXp, questTally } from '../systems/progress';
 import { addGate, addNode, addPane } from './devices';
 
 /** Experiencia de un núcleo Hacedor, para cada arma. */
@@ -25,7 +25,7 @@ export function buildFixtures(game: GameScene): void {
   // En La Linde lo que se hunde bajo los pies son nenúfares.
   const thin = game.room.def.theme === 'marsh' ? 'prop/lilypad' : 'prop/brittle';
   brittle.forEach((strip) => platformStrip(game, thin, strip).forEach((piece) => addBrittle(game, piece)));
-  if (light?.asked) addConsole(game, light.asked);
+  if (light?.asked) addConsole(game, light.asked, light.cells);
   rafts.forEach(([from, to, y]) => addRaft(game, from, to, y));
 }
 
@@ -71,17 +71,17 @@ function addBrittle(game: GameScene, plank: Plank): void {
 }
 
 /** Consola desde la que se le pide a Miri que gire un espejo lejano. */
-function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>): void {
+function addConsole(game: GameScene, asked: NonNullable<LightDef['asked']>, cells: LightDef['cells']): void {
   const [x, y] = [asked.x * TILE, asked.y * TILE];
   game.add.image(x, y + 1, ATLAS, 'prop/console').setOrigin(0.5, 1).setDepth(DEPTH.prop + 5);
   let busy = false;
-  game.things.add({ x, y, range: 26, label: game.miri ? 'ui.askMiri' : 'ui.use', run: () => {
-    if (busy) return;
+  // Cuando la compuerta ya no depende del espejo, la consola no tiene nada que hacer.
+  const ready = () => !busy && cells.some(({ id }) => !state.has(id));
+  game.things.add({ x, y, range: 26, label: game.miri ? 'ui.askMiri' : 'ui.use', ready, run: () => {
     busy = true;
     const { miri } = game;
-    if (miri) void miri.runTo(x).then(() => (miri.mode = 'lever'));
-    game.optics?.ask(asked.ms);
-    game.time.delayedCall(asked.ms, () => {
+    if (miri) void miri.runTo(x).then(() => (miri.mode = busy ? 'lever' : 'follow'));
+    void game.optics?.ask(asked.ms).then(() => {
       busy = false;
       if (miri) miri.mode = 'follow';
     });
@@ -117,7 +117,7 @@ export function addPickup(game: GameScene, def: PickupDef): void {
       await game.ui.showRelic(entry.text);
       game.player.frozen = false;
     } else if (entry) {
-      game.ui.notice('ui.found', entry.name);
+      game.ui.notice('ui.found', entry.name, questTally(def.id));
     } else if (extraLife) {
       state.healFully();
       game.player.frozen = true;

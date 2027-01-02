@@ -36,7 +36,7 @@ export const SALVIA_ROOMS: RoomDef[] = [
     water: [{ x: 24, w: 20, level: 23, needs: 'river.free' }],
     platforms: [[29, 22, 10], [56, 17, 6], [62, 13, 4]],
     props: [
-      ...row('boat/0', 25.8, 34), ...row('salvia/1', 22, 60), ...row('salvia/0', 22, 80), ...row('tap', 22, 51), ...row('lamp/off', 22, 10, 47, 72), ...row('crate', 22, 17, 19.6), ...row('barrel', 22, 87), ...row('sign', 22, 6), ...row('chalkmark', 21.2, 81.3),
+      ...row('boat/0', 25.8, 34), ...row('salvia/1', 22, 60), ...row('salvia/0', 22, 80), ...row('tap', 22, 51), ...row('lamp/off', 22, 10, 47, 72), ...row('crate', 22, 17, 19.6), ...row('barrel', 22, 87), ...row('chalkmark', 21.2, 81.3),
     ],
     npcs: [{ id: 'soldier', x: 53.5, y: 22, talk: 'C3-soldier-1', after: [{ when: ['C3-13'], talk: 'C3-soldier-2' }], faceLeft: true }, { id: 'corwen', x: 20, y: 22, talk: 'C3-corwen-1', requires: 'C3-13' }],
     enemies: [['soldier', 78, 22]],

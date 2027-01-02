@@ -4,7 +4,7 @@ import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
-import type { RoomDef } from '../core/types';
+import type { HintDef, RoomDef } from '../core/types';
 import { earned, MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
@@ -22,6 +22,13 @@ const BOSS_X = VIEW_W - BOSS_W - 14;
 const NUTS = { bigMax: 14, perRow: 18, step: 13 } as const;
 /** Fila bajo la vida: el chip de Eco y, por un momento, el arma que gana experiencia. */
 const ROW = { x: 20, y: 39, gap: 34, xpMs: 2600 } as const;
+
+/** Dónde está Rook, en px. */
+interface Spot { x: number; y: number }
+
+/** El consejo vale aquí y ahora: por columna, por altura si la pide, y por lo que Rook ya hizo. */
+const applies = ({ x, range, rows, until, needs }: HintDef, rook: Spot): boolean =>
+  !(until && state.has(until)) && (!needs || state.done(needs)) && Math.abs(x * TILE - rook.x) < range * TILE && (!rows || (rook.y > rows[0] * TILE && rook.y <= (rows[1] + 1) * TILE));
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
@@ -98,7 +105,7 @@ export class Hud {
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 140, hold: 910, yoyo: true, onComplete: () => text.destroy() });
   }
 
-  tick(dt: number, room: RoomDef | undefined, playerX: number, hidden: boolean, heat?: number): void {
+  tick(dt: number, room: RoomDef | undefined, rook: Spot | undefined, hidden: boolean, heat?: number): void {
     this.bars.clear();
     this.notices.tick(dt, hidden);
     this.guide.tick(hidden || Boolean(this.boss));
@@ -119,7 +126,7 @@ export class Hud {
       if (this.forced.left <= 0) delete this.forced;
     }
     // Las pistas de la historia hablan de puertas y caminos: en el boss rush no hay ninguno.
-    const near = rush.on ? undefined : room?.hints?.find((hint) => !(hint.until && state.has(hint.until)) && (!hint.needs || state.done(hint.needs)) && Math.abs(hint.x * TILE - playerX) < hint.range * TILE);
+    const near = rush.on || !rook ? undefined : room?.hints?.find((hint) => applies(hint, rook));
     if (this.warning) return this.show(hidden ? '' : this.warning.text);
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text), this.forced?.extra);
   }

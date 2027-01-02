@@ -6,6 +6,7 @@ import { CRAMP } from '../config/voltage';
 import { DEPTH } from '../config/display';
 import { ATLAS } from '../core/assets';
 import { settings, state } from '../core/state';
+import { t } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import type { Sound } from './noise';
 
@@ -23,6 +24,8 @@ export interface Affliction {
 }
 
 const SPARKS_MS = 240;
+/** A qué altura de los pies sale el aviso de cada estado que se suma. */
+const ABOVE_HEAD_PX = 76;
 
 export class Ailments {
   private readonly flame: Phaser.GameObjects.Sprite;
@@ -54,6 +57,7 @@ export class Ailments {
     now.count++;
     now.gap = rule.gapMs * (settings.assist ? 1.8 : 1);
     now.fade = rule.fadeMs;
+    this.tell(kind, rule.color);
     if (now.count < this.enough(kind)) return;
     now.count = 0;
     now.left = rule.lastMs;
@@ -63,6 +67,12 @@ export class Ailments {
     if (kind === 'cramp') this.lock();
     if (this.game.once(`ail.${kind}`)) this.game.ui.hint(`hint.ail.${kind}`, 8000);
     else this.game.ui.toast(`ail.${kind}`);
+  }
+
+  /** «+1 veneno» sobre la cabeza de Rook: sin esto, quien juega no se entera de que algo se está juntando. */
+  private tell(kind: Ailment, color: number): void {
+    const { player, fx } = this.game;
+    fx.rise(player.x, player.y - ABOVE_HEAD_PX, `+1 ${t(`ail.${kind}`).toLowerCase()}`, color);
   }
 
   /** Cuántos hacen falta para que haga efecto. */

@@ -47,11 +47,18 @@ export class Optics {
   private beams: Rect[] = [];
   /** Tras girar un espejo, el rayo tarda en calentarse. */
   private warm: number = BEAM.warmMs;
+  /** Suelta el espejo que Miri sostiene ahora. */
+  private release?: (() => void) | undefined;
 
   constructor(private readonly game: GameScene, private readonly def: LightDef) {
     this.paint = game.add.graphics().setDepth(DEPTH.fx - 1);
     for (const [x, y] of def.emitters) game.add.image(x * TILE, y * TILE, ATLAS, 'prop/emitter').setDepth(DEPTH.prop + 6);
-    this.mirrors = def.mirrors.map(([x, y, tilt], i) => this.addMirror(x * TILE, y * TILE, tilt, def.asked?.mirror === i));
+    // Resuelta la celda que dependía de Miri, su espejo ya quedó girado para siempre.
+    const fixed = def.cells.some(({ id, hold }) => hold && state.has(id));
+    this.mirrors = def.mirrors.map(([x, y, tilt], i) => {
+      const distant = def.asked?.mirror === i;
+      return this.addMirror(x * TILE, y * TILE, distant && fixed ? (-tilt as Tilt) : tilt, distant);
+    });
     this.cells = def.cells.map((cell) => this.addCell(cell));
   }
 
@@ -99,16 +106,43 @@ export class Optics {
     this.game.tweens.add({ targets: mirror.image, angle: mirror.tilt * -45, duration: 160 });
   }
 
-  /** Miri gira su espejo y lo sostiene un rato. */
-  ask(ms: number): void {
-    const mirror = this.mirrors[this.def.asked?.mirror ?? -1];
-    if (!mirror) return;
+  /** Miri gira su espejo y lo sostiene un rato. La promesa se cumple cuando lo suelta. */
+  ask(ms: number): Promise<void> {
+    const mirror = this.distant;
+    if (!mirror || this.release) return Promise.resolve();
     this.turn(mirror);
-    this.game.time.delayedCall(ms, () => this.turn(mirror));
+    return new Promise((resolve) => {
+      this.release = () => {
+        this.release = undefined;
+        timer.remove();
+        resolve();
+      };
+      const timer = this.game.time.delayedCall(ms, () => this.letGo());
+    });
+  }
+
+  /** A Miri se le suelta antes de tiempo: el espejo vuelve a su sitio. */
+  letGo(): void {
+    const mirror = this.distant;
+    if (!mirror || !this.release) return;
+    this.turn(mirror);
+    this.release();
+  }
+
+  /** El espejo lejano queda girado para siempre, y con él la celda que alumbra. */
+  fix(id: string): void {
+    const mirror = this.distant;
+    if (mirror && !this.release) this.turn(mirror);
+    this.release?.();
+    this.settle(id);
+  }
+
+  private get distant(): Mirror | undefined {
+    return this.mirrors[this.def.asked?.mirror ?? -1];
   }
 
   /** Da por resuelta una celda para siempre. */
-  settle(id: string): void {
+  private settle(id: string): void {
     state.set(id);
     state.keep();
   }

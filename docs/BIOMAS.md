@@ -69,7 +69,7 @@ Vertedero ─ Tragadero ─ Plaza ─ Tejados ─ Callejón ─ Mercado ─ Faro
 | Dos núcleos y una foto | Conducto alto, Fachada de la Torre, Cámara Hacedora | Cañón Hacedor *(capítulo 11)* |
 | Dos engranajes y cuatro núcleos | Los lugares donde una luz quedó encendida para nadie | Reparto *(capítulo 12)* |
 
-Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca en dorado las salidas sin explorar.
+Cuatro engranajes suman un punto de vida. El mapa cuenta los secretos de cada bioma y marca con una flecha las salidas sin explorar.
 
 ### Red de Faros *(desde el capítulo 3)*
 
@@ -150,6 +150,8 @@ Al empezar el capítulo 3, Eco contesta a la señal de los Faros. Desde entonces
 ### Campo de Espejos *(al norte del Parador, con Miri)*
 
 `Borde ─ Campo ─ Relevo ─ Torre solar ─ Control ─ La lente ─ Condensador` y se cae de vuelta al Parador.
+
+En el **Relevo**, Miri sostiene una palanca para que Rook cruce. Cuando pasa, la palanca se le suelta y la compuerta los separa: Rook tiene que cortar la pesa que tira del espejo para que ella pueda seguir y el camino quede abierto.
 
 **La luz.** Un emisor lanza un rayo, los espejos lo doblan en ángulo recto y una celda iluminada abre su compuerta. Se golpea un espejo para girarlo. El rayo hiere y el Impulso lo atraviesa. Se declara con `light` en la sala; la lógica está en `src/systems/optics.ts`.
 

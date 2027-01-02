@@ -49,7 +49,7 @@ export const WOODS_ROOMS: RoomDef[] = [
     props: [...row('fern', 60, 30), ...row('fern', 47, 38), ...row('fern', 35, 4), ...row('fern', 23, 38), ...row('ribbon/1', 60, 7), ...row('ribbon/1', 23, 34)],
     enemies: [['bramble', 35, 47], ['spore', 10, 28], ['logworm', 8, 35], ['bramble', 33, 23]],
     pickups: [{ kind: 'item', id: 'seed.4', x: 3.6, y: 16 }],
-    hints: [{ x: 14, range: 6, text: 'hint.cap' }],
+    hints: [{ x: 14, range: 6, rows: [48, 62], text: 'hint.cap' }],
     exits: [{ rect: [0, 56, 1, 4], to: 'b_canopy', spawn: 'right' }, { rect: [41, 8, 1, 4], to: 'b_names', spawn: 'left' }],
     spawns: { bottom: [3, 60], top: [38.5, 12] },
   },

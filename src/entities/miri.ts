@@ -74,6 +74,8 @@ export class Miri extends Actor {
   /** Enemigos ya evaluados: hasta cuándo los ignora, o 0 si los vio venir. */
   private readonly noticed = new Map<Enemy, number>();
   private leaping = false;
+  /** La lleva una escena: su propia conducta no puede cambiarle la animación, o se vería quieta mientras avanza. */
+  private led = false;
   private recover = 0;
   private trying = false;
   /** Va corriendo detrás de Rook. */
@@ -90,7 +92,7 @@ export class Miri extends Actor {
   }
 
   tick(dt: number): void {
-    if (this.leaping) return;
+    if (this.leaping || this.led) return;
     if (this.posed) {
       this.body.setVelocityX(0);
       return this.loop(this.look(this.posed));
@@ -345,10 +347,14 @@ export class Miri extends Actor {
     this.face(x - this.x);
     const ms = (Math.abs(x - this.x) / speed) * 1000;
     this.recover = 0;
+    this.led = true;
+    this.loop(this.look('run'));
     await new Promise<void>((resolve) => {
-      this.scene.tweens.add({ targets: this, x, duration: ms, onUpdate: () => this.loop(this.look('run')), onComplete: () => resolve() });
+      this.scene.tweens.add({ targets: this, x, duration: ms, onComplete: () => resolve() });
     });
+    this.led = false;
     this.body.reset(x, this.y);
+    this.loop(this.look('idle'));
   }
 
   hurt(): void {

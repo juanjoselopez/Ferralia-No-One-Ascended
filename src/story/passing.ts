@@ -151,8 +151,10 @@ export function setDown<T extends Phaser.GameObjects.Image>(game: GameScene, thi
 /** Levanta una escotilla y baja escalón por escalón: el suelo lo va tapando de los pies a la cabeza. */
 export async function goDown(game: GameScene, figure: Figure): Promise<void> {
   const { x, y } = figure;
-  const hole = game.add.rectangle(x, y - 1, HATCH.width, 3, SHADE).setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
-  const lid = game.add.rectangle(x - HATCH.width / 2, y, HATCH.width, 4, LEAF.frame).setStrokeStyle(1, LEAF.rim).setOrigin(0, 1).setDepth(DEPTH.npc - 1);
+  // Si la sala ya tiene una escotilla ahí, se usa esa: dibujar otra encima mostraría dos hojas.
+  const real = game.room.hatches.some((hatch) => Math.abs(hatch.x - x) < HATCH.width / 2);
+  const hole = game.add.rectangle(x, y - 1, HATCH.width, 3, SHADE).setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1).setVisible(!real);
+  const lid = game.add.rectangle(x - HATCH.width / 2, y, HATCH.width, 4, LEAF.frame).setStrokeStyle(1, LEAF.rim).setOrigin(0, 1).setDepth(DEPTH.npc - 1).setVisible(!real);
   audio.sfx('creak');
   await tween(game, { targets: lid, angle: -104, duration: HATCH.liftMs, ease: 'Quad.out' });
   const deep = Math.max(HATCH.deep, figure.displayHeight * HATCH.share);

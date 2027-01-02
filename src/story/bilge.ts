@@ -9,11 +9,12 @@ import { RETURNED } from '../data/seizures';
 import { Agua } from '../entities/bosses/agua';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { addKeeper, giveBack, KEEPERS, powerShelf, tellName, visitKeeper } from './keepsakes';
 import { release } from './stands';
 import { talkOnce, teach } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 

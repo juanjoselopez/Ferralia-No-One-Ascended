@@ -427,6 +427,20 @@ def run(arm=None, elbow=.9):
     return frames
 
 
+def walk():
+    """Paso tranquilo, erguido: para quien no corre nunca."""
+    frames = []
+    for p in cycle(8):
+        front, back = sin(p), sin(p + pi)
+        bend = lambda q: .12 + .5 * max(0, cos(q))
+        frames.append(Pose(
+            bob=-.7 * abs(sin(p)) + .5, lean=.1,
+            legs=((front * .5, bend(p)), (back * .5, bend(p + pi))),
+            arm=.1 - front * .4, elbow=.35, back_arm=front * .4,
+            tail=.2 * sin(p), flare=.8 + .4 * sin(2 * p)))
+    return frames
+
+
 JUMP = [Pose(bob=-1, lean=.2, legs=((.9, 1.3), (-.35, .5)), arm=-.6, elbow=.8, tail=1.2, flare=.4, ears=.3)]
 FALL = [Pose(bob=-1, legs=((.45, .7), (-.6, .4)), arm=1.9, elbow=.4, back_arm=-1.6, tail=-1, flare=2.6, ears=-.6)]
 DASH = [Pose(bob=2, lean=1.5, legs=((-.9, .3), (-1.3, .4)), arm=1.5, elbow=.1, back_arm=-1.4, tail=.8, flare=4, glow=True, ears=1.2)]
@@ -729,6 +743,8 @@ def people_frames(bronya_only=False) -> dict:
     for name, moves in ledger_sets().items():
         sets[name] = {"idle": idle(), **sets.get(name, {}), **moves}
     sets["stranger"] = {"idle": idle(), "run": run()}
+    sets["moss"] = {**sets.get("moss", {"idle": idle()}), "run": run()}
+    sets["aldric"] = {"idle": idle(), "walk": walk()}
     sets["ines"]["sit"] = patients["gowned"]["sit"]
     sets["tallyman"]["sit"] = patients["gowned"]["sit"]
     sets["pip"] = {**sets.get("pip", {"idle": idle()}), "run": run(), "read": noon_sets()["nela"]["read"]}
@@ -736,7 +752,9 @@ def people_frames(bronya_only=False) -> dict:
     sets["gowned"] = {**sets["miri"], **patients["gowned"]}
     sets["rook"]["sit"] = patients["gowned"]["sit"]
     for name in LOOKS:
-        sets.setdefault(name, {"idle": idle()})
+        # El Senescal usa siempre la lámina de su pelea (src/data/bodies.ts). Su ficha queda por el retrato antiguo.
+        if name != "varro":
+            sets.setdefault(name, {"idle": idle()})
     out = armed_frames()
     for name, animations in sets.items():
         for anim, poses in animations.items():

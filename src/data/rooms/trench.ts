@@ -139,7 +139,7 @@ const WELL: RoomDef[] = [
     // El nodo está al fondo de su propia bóveda: solo lo alcanza una Chispa con la Celda mayor.
     carve: [[72, 7, 16, 4]], sparkDoors: [{ id: 'gate.vault', column: 72, floor: 11, node: [86, 7.8] }],
     panes: [{ id: 'crisol.gate', column: 73, floor: 19 }],
-    props: [...row('pump', 19, 15), ...row('pipe', 18, 22, 28, 34), ...row('shards', 19, 6, 52, 64), ...row('ladder', 19, 47), ...row('hatch', 19, 47), ...row('cairn', 19, 56)],
+    props: [...row('pump', 19, 17.3), ...row('pipe', 18.7, 22, 28, 34), ...row('shards', 19, 6, 52, 64), ...row('ladder', 19, 47), ...row('cairn', 19, 56)],
     beacon: { x: 41, y: 19, spawn: 'beacon' },
     pickups: [{ kind: 'relic', id: 'relic.7', x: 10, y: 19 }, { kind: 'core', id: 'core.gate', x: 84, y: 11 }],
     exits: [

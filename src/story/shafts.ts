@@ -12,6 +12,7 @@ import { grit as dust, lodger } from './cut';
 import { reveal } from './endings';
 import type { Story } from './index';
 import { talkOnce, teach } from './undercity';
+import { stride } from './walking';
 
 const mouth: Story = (game) => {
   dust(game);
@@ -65,7 +66,7 @@ async function gift(game: GameScene, bucket: Phaser.GameObjects.Image): Promise<
   const dressed = lodger(game, 31, 19);
   audio.sfx('clank');
   await game.wait(900);
-  game.tweens.add({ targets: dressed, x: 42 * TILE, duration: 2600, ease: 'Sine.in' });
+  void stride(game, dressed, 'heap', 42 * TILE, 2600);
   await game.wait(1500);
   state.set('heap.dead');
   state.keep();

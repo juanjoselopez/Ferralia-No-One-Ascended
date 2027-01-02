@@ -12,10 +12,11 @@ import type { GameScene } from '../scenes/game';
 import { gainXp } from '../systems/progress';
 import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { release } from './stands';
 import { talkOnce, teach } from './undercity';
+import { walk } from './walking';
 
 const put = (game: GameScene, frame: string, x: number, y: number, depth = 2): Phaser.GameObjects.Image => game.add.image(x * TILE, y * TILE + 1, ATLAS, `prop/${frame}`).setOrigin(0.5, 1).setDepth(DEPTH.prop + depth);
 

@@ -203,11 +203,12 @@ if (!only) {
         tick.call(combat, dt);
       };
       const hit = (extra = {}) => { const before = foe.hp; combat.inflict(foe, { damage: 2, x: 0, y: 0, kind: 'melee', weapon: 'wrench', ...extra }); return before - foe.hp; };
-      const out = { first: hit(), second: hit(), charged: hit({ kind: 'shot', charged: true }) };
+      const shot = { kind: 'shot', weapon: 'gauntlet' };
+      const out = { near: hit() + hit(), first: hit(shot), second: hit(shot), charged: hit({ ...shot, charged: true }), close: hit() };
       const at = game.loop.time;
       await new Promise((resolve) => { const wait = () => (foe.barrier > 0 && game.loop.time - at < 2000 ? requestAnimationFrame(wait) : resolve()); wait(); });
       const ms = game.loop.time - at;
-      const again = hit();
+      const again = hit(shot);
       // Los golpes lo aturden un momento: se mide cuando ya volvió a caminar.
       for (let i = 0; i < 120; i++) {
         if (i === 30) Object.assign(ran, { clock: 0, body: 0, game: 0, due: 0 });
@@ -218,8 +219,9 @@ if (!only) {
     }, hard);
   };
   const [easy, hard] = [await trial(false), await trial(true)];
-  check(`en Normal entran dos golpes seguidos ${JSON.stringify(easy)}`, easy.first === 2 && easy.second === 2);
-  check(`en Difícil el segundo no entra, el cargado sí, y a los 0,3 s vuelve a entrar ${JSON.stringify(hard)}`, hard.first === 2 && hard.second === 0 && hard.charged === 2 && hard.again === 2 && hard.ms > 200 && hard.ms < 900);
+  check(`en Normal entra todo seguido ${JSON.stringify(easy)}`, easy.near === 4 && easy.first === 2 && easy.second === 2);
+  check(`en Difícil los golpes de cerca entran siempre ${JSON.stringify(hard)}`, hard.near === 4 && hard.close === 2);
+  check('en Difícil el segundo disparo no entra, el cargado sí, y a los 0,3 s vuelve a entrar', hard.first === 2 && hard.second === 0 && hard.charged === 2 && hard.again === 2 && hard.ms > 200 && hard.ms < 900);
   const [clock, body] = [hard.clock / easy.clock, hard.body / easy.body];
   check(`en Difícil caminan un 12 % más rápido (${body.toFixed(2)}) y esperan menos entre ataques (${clock.toFixed(2)})`, Math.abs(body - 1.12) < 0.05 && Math.abs(clock - 1.4) < 0.05);
 }

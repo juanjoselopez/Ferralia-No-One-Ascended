@@ -3,8 +3,9 @@ import { AILMENTS } from '../../config/ailments';
 import { COLOR } from '../../config/display';
 import { CHIPS, saveSettings, settings, state } from '../../core/state';
 import { ABILITY_TEXT, TOOLS, type ToolGroup } from '../../data/abilities';
-import { COLLECTION } from '../../data/collection';
+import { COLLECTION, type CollectionDef } from '../../data/collection';
 import { QUESTS, type QuestDef, type QuestStep } from '../../data/quests';
+import { REGIONS, regionOf, regionOfItem } from '../../data/regions';
 import { getRoom } from '../../data/rooms';
 import { earned, levelOf, MELEE, RANGED, WEAPONS, type WeaponId } from '../../data/skills';
 import { t, type TextKey } from '../../i18n';
@@ -13,7 +14,8 @@ import { questStatus, questStep } from '../../systems/progress';
 import { followedQuest, placesOf } from '../../systems/route';
 
 export interface Entry {
-  frame: string;
+  /** Sin dibujo, la fila es el encabezado de un apartado. */
+  frame?: string;
   title: string;
   /** Rótulo pequeño sobre el detalle. */
   heading: string;
@@ -27,6 +29,30 @@ export interface Entry {
   marked?: string;
   /** Qué hace el botón de confirmar, y cómo se anuncia. */
   pick?: { text: TextKey; run: () => void };
+}
+
+/** Parte de una lista larga que se abre y se cierra. */
+export interface Section {
+  id: string;
+  title: string;
+  /** Cuenta que se lee a la derecha del encabezado, aunque esté cerrado. */
+  count: string;
+  /** Lo que se lee al elegir el encabezado. */
+  about: string;
+  /** Cómo empieza la primera vez que se ve. */
+  open: boolean;
+  entries: readonly Entry[];
+}
+
+/** Arma las filas: cada encabezado y, si está abierto, lo que contiene. `folds` recuerda lo que se abrió o cerró a mano. */
+export function unfold(sections: readonly Section[], folds: Map<string, boolean>): Entry[] {
+  return sections.flatMap(({ id, title, count, about, open, entries }): Entry[] => {
+    const shown = folds.get(id) ?? open;
+    return [
+      { title: `${shown ? '▾' : '▸'} ${title}`, heading: count, body: about, keys: count, tint: COLOR.teal, pick: { text: 'notebook.unfold', run: () => folds.set(id, !shown) } },
+      ...(shown ? entries : []),
+    ];
+  });
 }
 
 /** Niveles de las armas que Rook tiene. Elegir una la pone en su mano. */
@@ -86,13 +112,21 @@ export function toolEntries(): Entry[] {
   return [...tools, ...ailmentEntries()];
 }
 
-export function collectionEntries(): Entry[] {
-  const heading = { relic: 'ui.relic', record: 'who.record', item: 'ui.found' } as const;
-  return COLLECTION.map((item) => {
-    const found = state.done(item.id);
-    return found
-      ? { frame: item.frame, title: t(item.name), heading: t(heading[item.kind]), body: t(item.text) }
-      : { frame: 'item/lock/0', title: '? ? ?', heading: t('notebook.locked'), body: '', dim: true };
+const KIND = { relic: 'ui.relic', record: 'who.record', item: 'ui.found' } as const;
+
+const collected = (item: CollectionDef): Entry => state.done(item.id)
+  ? { frame: item.frame, title: t(item.name), heading: t(KIND[item.kind]), body: t(item.text) }
+  : { frame: 'item/lock/0', title: '? ? ?', heading: t('notebook.locked'), body: '', dim: true };
+
+/** La colección por regiones. Empieza abierta la de ahora; las que no se conocen no se anuncian. */
+export function collectionSections(room: string): Section[] {
+  const here = regionOf(room);
+  return REGIONS.flatMap((region): Section[] => {
+    const items = COLLECTION.filter((item) => regionOfItem(item) === region);
+    const found = items.filter(({ id }) => state.done(id)).length;
+    const visited = region === here || state.data.visited.some((id) => regionOf(id) === region);
+    if (!items.length || !(visited || found)) return [];
+    return [{ id: region.id, title: t(region.name), count: `${found}/${items.length}`, about: t('notebook.sorted'), open: region === here, entries: items.map(collected) }];
   });
 }
 
@@ -117,8 +151,8 @@ const placeOf = (step: QuestStep): string => (step.done.startsWith('count.') ? p
 function questEntry(quest: QuestDef): Entry {
   const done = questStatus(quest) === 'done';
   const step = questStep(quest);
-  const kill = step && /^kill\.(\w+)\.(\d+)$/.exec(step.done);
-  const count = kill ? ` (${state.data.kills[kill[1] ?? ''] ?? 0}/${kill[2]})` : '';
+  const tally = step && state.tally(step.done);
+  const count = tally ? ` (${tally.have}/${tally.need})` : '';
   const past = quest.steps.filter((item) => item !== step && state.done(item.done)).map((item) => `· ${t(item.text)}`);
   const now = step && !done ? [`▸ ${t(step.text)}${count}`, `${t('quest.where')}: ${t(getRoom(placeOf(step)).name)}`] : [];
   return {
@@ -130,8 +164,12 @@ function questEntry(quest: QuestDef): Entry {
   };
 }
 
-/** Primero lo pendiente; lo cumplido queda al final. */
-export function questEntries(): Entry[] {
-  const known = QUESTS.filter((quest) => questStatus(quest) !== 'hidden');
-  return [...known.filter((quest) => questStatus(quest) === 'active'), ...known.filter((quest) => questStatus(quest) === 'done')].map(questEntry);
+/** Lo pendiente a la vista; lo cumplido, cerrado. Dentro de lo pendiente, primero la historia principal. */
+export function questSections(): Section[] {
+  const part = (id: string, title: TextKey, status: 'active' | 'done', open: boolean): Section[] => {
+    const quests = QUESTS.filter((quest) => questStatus(quest) === status);
+    const entries = [...quests.filter(({ kind }) => kind === 'main'), ...quests.filter(({ kind }) => kind === 'side')].map(questEntry);
+    return entries.length ? [{ id, title: t(title), count: String(entries.length), about: '', open, entries }] : [];
+  };
+  return [...part('pending', 'notebook.pending', 'active', true), ...part('completed', 'notebook.completed', 'done', false)];
 }

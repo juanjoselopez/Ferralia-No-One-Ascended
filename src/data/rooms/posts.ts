@@ -10,7 +10,7 @@ export const POST_ROOMS: RoomDef[] = [
     // Se sale de la Linterna por una escotilla. El pueblo queda del otro lado de la loma.
     ...ROAD, id: 'po_first', name: 'room.po_first', width: 96, height: 23, map: [4.5, 3, 1.4, 1],
     solids: [[0, 19, 96, 4], [0, 0, 1, 19], [34, 17, 26, 2], [40, 15, 14, 2]],
-    props: [...row('signpost', 19, 9), ...row('heap/1', 19, 70), ...row('hatchplate', 19, 4)],
+    props: [...row('heap/1', 19, 70), ...row('hatchplate', 19, 4)],
     enemies: [['bat', 50, 9]],
     examine: [{ x: 9, y: 19, talk: 'C10-signpost' }],
     exits: [{ rect: [3, 16, 2, 3], to: 'lantern', spawn: 'road', door: true, by: 'down', requires: 'ch10.done' }, { rect: [95, 15, 1, 4], to: 'po_slope', spawn: 'left' }],

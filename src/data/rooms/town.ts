@@ -40,7 +40,7 @@ export const TOWN_ROOMS: RoomDef[] = [
       { frame: 'prop/heap/1', x: 64, y: 19 }, { frame: 'prop/pole', x: 50, y: 9.5 },
     ],
     enemies: [['rat', 18, 19], ['rat', 27, 19], ['rat', 32, 19], ['rat', 47, 19]],
-    examine: [{ x: 26, y: 19, talk: 'P-02-ledge' }],
+    examine: [{ x: 26, y: 19, talk: 'P-02-ledge', post: true }],
     hints: [{ x: 11, range: 6, text: 'hint.attack' }, { x: 50, range: 5, text: 'hint.up' }],
     exits: [{ rect: [0, 11, 1, 8], to: 'dump', spawn: 'right' }, { rect: [67, 11, 1, 8], to: 'plaza', spawn: 'left' }],
     spawns: { left: [2.5, 19], right: [65, 19] },
@@ -55,7 +55,7 @@ export const TOWN_ROOMS: RoomDef[] = [
       { frame: 'prop/house/0', x: 5, y: 19 }, { frame: 'prop/house/2', x: 24, y: 19 }, { frame: 'prop/door', x: 24, y: 19 },
       { frame: 'prop/house/1', x: 34, y: 19 }, { frame: 'prop/fountain', x: 45, y: 19 }, { frame: 'prop/stall', x: 55, y: 19 },
       { frame: 'prop/crate', x: 62, y: 19 }, { frame: 'prop/house/0', x: 85, y: 19, flip: true }, { frame: 'prop/barrel', x: 66, y: 19 },
-      { frame: 'prop/screen/off', x: 73, y: 19 }, { frame: 'prop/signpost', x: 92.6, y: 17 },
+      { frame: 'prop/screen/off', x: 73, y: 19 },
     ],
     lanterns: [[1, 20, 9, 7], [20, 42, 8, 8], [42, 64, 7, 8], [80, 99, 8, 7]],
     npcs: [

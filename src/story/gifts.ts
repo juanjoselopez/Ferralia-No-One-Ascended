@@ -15,7 +15,7 @@ function place(game: GameScene, { cannon, frame, x, y, talk, hang = false }: Gif
   // Lo colgado se mira desde el suelo. Mientras nadie lo vio, va antes que lo que ya hubiera ahí; después, cede el lugar.
   const { things } = game;
   const flag = `gift.${cannon}`;
-  const spot: Interaction = { x: x * TILE, y: (hang ? 28 : y) * TILE, range: 26, label: 'ui.look', run: async () => {
+  const spot: Interaction = { x: x * TILE, y: (hang ? 28 : y) * TILE, range: 26, label: 'ui.look', mark: () => (state.has(flag) ? undefined : 'look'), run: async () => {
     await game.talk(talk);
     if (!game.once(flag)) return;
     things.remove(spot);

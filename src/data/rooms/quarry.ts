@@ -57,7 +57,7 @@ export const PIT_EDGE_ROOMS: RoomDef[] = [
     props: [...row('sign/silence', 12, 16), ...row('oreheap', 22, 55), ...row('timberframe', 33, 5), ...row('oreheap', 44, 36), ...row('timberframe', 62, 46), ...row('cart', 54, 14)],
     enemies: [['prospector', 50, 22], ['mole', 13, 33], ['mole', 49, 44], ['bat', 30, 52]],
     pickups: [{ kind: 'item', id: 'hinge.1', x: 4, y: 54 }, { kind: 'gear', id: 'gear.terrace', x: 13, y: 26 }],
-    hints: [{ x: 19, range: 4, text: 'hint.soft' }],
+    hints: [{ x: 19, range: 4, rows: [8, 26], text: 'hint.soft' }],
     exits: [{ rect: [0, 8, 1, 4], to: 'j_carts', spawn: 'right' }, { rect: [59, 58, 1, 4], to: 'j_crane', spawn: 'left' }],
     spawns: { top: [3, 12], bottom: [56.5, 62] },
   },

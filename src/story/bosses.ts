@@ -46,7 +46,7 @@ export interface BossFight {
 export function addBoss<T extends Boss>(game: GameScene, boss: T): T {
   game.combat.add(boss);
   game.collide(boss);
-  boss.setCollideWorldBounds(true);
+  boss.setCollideWorldBounds(boss.bounded);
   return boss;
 }
 

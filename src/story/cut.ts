@@ -8,6 +8,7 @@ import type { GameScene } from '../scenes/game';
 import type { Hittable } from '../systems/combat';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 /** Polvo de piedra en el aire. */
 export const grit = (game: GameScene, count = 6): void => game.fx.motes(0xd8c4a0, false, count);
@@ -27,8 +28,8 @@ export function breach(game: GameScene): boolean {
     fx.shake(4, 1500);
     for (let i = 0; i < 9; i++) fx.puff((36 + i * 2) * TILE, (3 + (i % 3)) * TILE, 0.9);
     await game.wait(1700);
-    const moss = game.things.addPerson('moss', 69, 19, true).play('moss/run');
-    game.tweens.add({ targets: moss, x: 50.4 * TILE, delay: 5200, duration: 2100, onComplete: () => moss.play('moss/idle') });
+    const moss = game.things.addPerson('moss', 69, 19, true);
+    void game.wait(5200).then(() => walk(game, moss, 'moss', 50.4, 2100));
     await ui.talk('C6-01');
     state.set('C6-01');
     state.healFully();
@@ -59,9 +60,8 @@ export function campHole(game: GameScene): void {
   ui.letterbox(true);
   void game.wait(1200).then(async () => {
     await ui.talk('C6-02');
-    miri.play('miri/run');
-    game.tweens.add({ targets: miri, x: HOLE * TILE, duration: 1500, onComplete: () => miri.destroy() });
-    await game.wait(1500);
+    await walk(game, miri, 'miri', HOLE, 1500);
+    miri.destroy();
     state.set('C6-02');
     state.save({ room: 'u_camp', spawn: 'hole' });
     ui.letterbox(false);
@@ -129,11 +129,7 @@ const square: Story = (game) => {
       await miri.runTo(player.x - 30);
       miri.face(1);
     }
-    for (const person of [timo, vera]) game.tweens.add({ targets: person, x: `-=${5 * TILE}`, duration: 1300 });
-    timo.play('timo/run');
-    vera.play('vera/run');
-    await game.wait(1350);
-    timo.play('timo/idle');
+    await Promise.all([walk(game, timo, 'timo', 48, 1300), walk(game, vera, 'vera', 53, 1300)]);
     vera.play('vera/sign');
     await ui.talk('C6-04');
     state.set('C6-04');

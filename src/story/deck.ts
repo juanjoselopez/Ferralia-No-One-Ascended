@@ -10,11 +10,12 @@ import { Auditor } from '../entities/bosses/auditor';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
 import { dropGate } from './devices';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { climbAboard, fromShadow } from './passing';
 import { release } from './stands';
 import { talkOnce } from './undercity';
+import { walk } from './walking';
 
 const FLOOR = 19;
 

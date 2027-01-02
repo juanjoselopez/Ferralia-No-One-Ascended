@@ -6,11 +6,12 @@ import { ATLAS } from '../core/assets';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
-import { stage, walk } from './headcount';
+import { stage } from './headcount';
 import type { Story } from './index';
 import { launchStories } from './launch';
 import { comeOut, intoShadow } from './passing';
 import { blankWall, unseen } from './welders';
+import { walk } from './walking';
 
 const FLOOR = 19;
 

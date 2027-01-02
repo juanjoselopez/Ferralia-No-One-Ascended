@@ -25,23 +25,25 @@ interface AilmentRule {
   immuneMs: number;
   /** Cada cuánto quita vida, cuántas veces y hasta dónde puede bajarla. */
   bite?: { everyMs: number; times: number; floor: number };
+  /** Color con que se anuncia cada uno que se suma. Claro, porque va sobre un borde oscuro. */
+  color: number;
 }
 
 export const AILMENT_RULES: Record<Ailment, AilmentRule> = {
   /** Rápida, pero nunca acaba con Rook. */
-  burn: { stacks: 3, gapMs: 900, fadeMs: 6500, lastMs: 5400, immuneMs: 6000, bite: { everyMs: 1700, times: 3, floor: 1 } },
+  burn: { color: 0xff9a4a, stacks: 3, gapMs: 900, fadeMs: 6500, lastMs: 5400, immuneMs: 6000, bite: { everyMs: 1700, times: 3, floor: 1 } },
   /** Lento y con menos mordidas, pero sí puede ser el final. */
-  poison: { stacks: 3, gapMs: 900, fadeMs: 9000, lastMs: 11_500, immuneMs: 7000, bite: { everyMs: 5400, times: 2, floor: 0 } },
+  poison: { color: 0xa8f060, stacks: 3, gapMs: 900, fadeMs: 9000, lastMs: 11_500, immuneMs: 7000, bite: { everyMs: 5400, times: 2, floor: 0 } },
   /** El golpe siguiente quita uno más. */
-  wet: { stacks: 3, gapMs: 2200, fadeMs: 6000, lastMs: 9000, immuneMs: 8000 },
+  wet: { color: 0x7ad0ff, stacks: 3, gapMs: 2200, fadeMs: 6000, lastMs: 9000, immuneMs: 8000 },
   /** El golpe siguiente manda a volar. */
-  fear: { stacks: 5, gapMs: 3600, fadeMs: 1500, lastMs: 14_000, immuneMs: 9000 },
+  fear: { color: 0xc8a0f8, stacks: 5, gapMs: 3600, fadeMs: 1500, lastMs: 14_000, immuneMs: 9000 },
   /** Se cruzan izquierda y derecha, igual que con las esporas. */
-  daze: { stacks: 4, gapMs: 900, fadeMs: 5000, lastMs: 2400, immuneMs: 8000 },
+  daze: { color: 0xffe070, stacks: 4, gapMs: 900, fadeMs: 5000, lastMs: 2400, immuneMs: 8000 },
   /** El cuerpo se traba un instante. La ropa mojada lo adelanta. */
-  cramp: { stacks: 3, gapMs: 900, fadeMs: 5200, lastMs: 700, immuneMs: 6000 },
+  cramp: { color: 0xfff4a0, stacks: 3, gapMs: 900, fadeMs: 5200, lastMs: 700, immuneMs: 6000 },
   /** Remaches encima: Rook pesa. Salta menos y cae más rápido, pero nada lo mueve de donde está. */
-  ballast: { stacks: 3, gapMs: 260, fadeMs: 6500, lastMs: 6500, immuneMs: 5000 },
+  ballast: { color: 0xd0d4e0, stacks: 3, gapMs: 260, fadeMs: 6500, lastMs: 6500, immuneMs: 5000 },
 };
 
 /** Lo que el golpe de más quita con la ropa mojada, y el envión de quien está asustado. */

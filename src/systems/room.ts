@@ -4,6 +4,8 @@ import { DEPTH, TILE, VIEW_H } from '../config/display';
 import { ATLAS, TILES } from '../core/assets';
 import { listen } from '../core/listen';
 import type { RoomDef, Theme, TileRect } from '../core/types';
+import { HATCH } from '../config/props';
+import { pillarTop } from './pillars';
 import { ambientOf, foulWater, propLook } from '../core/world';
 import { Backdrop } from './backdrop';
 import type { Effects } from './effects';
@@ -46,6 +48,9 @@ export class Room {
   readonly backdrop: Backdrop;
   private readonly layers: Phaser.Tilemaps.TilemapLayer[] = [];
   private readonly decor: Phaser.GameObjects.Image[] = [];
+  /** Escotillas del suelo; `Hatches` las abre y las cierra. */
+  readonly hatches: Phaser.GameObjects.Image[] = [];
+  private tone = 0xffffff;
   private readonly solid: boolean[][];
   private readonly platform = new Set<string>();
   private readonly spikes = new Set<string>();
@@ -155,11 +160,18 @@ export class Room {
     const paint = (part: number): void => {
       const { r, g, b } = Phaser.Display.Color.Interpolate.ColorWithColor(white, goal, DYE_STEPS, part);
       const tint = Phaser.Display.Color.GetColor(r, g, b);
+      this.tone = tint;
       this.layers.forEach((layer) => layer.forEachTile((tile) => { tile.tint = tint; }));
       this.decor.forEach((image) => image.setTint(tint));
     };
     if (!ms) return paint(DYE_STEPS);
     for (let part = 1; part <= DYE_STEPS; part++) this.scene.time.delayedCall((ms * part) / DYE_STEPS, () => paint(part));
+  }
+
+  /** Suma a la sala un objeto fijo que otro sistema puso, para que tome la luz del lugar como los demás. */
+  decorate(image: Phaser.GameObjects.Image): void {
+    this.decor.push(image);
+    if (this.tone !== 0xffffff) image.setTint(this.tone);
   }
 
   private drawProps(): void {
@@ -170,8 +182,11 @@ export class Room {
         .setOrigin(0.5, 1)
         .setFlipX(prop.flip ?? false)
         .setDepth(prop.front ? DEPTH.front : DEPTH.prop - (far ? 1 : 0));
-      if (far) image.setTint(distant(prop.alpha ?? 1));
-      else this.decor.push(image);
+      if (prop.frame === HATCH) this.hatches.push(image);
+      for (const part of [image, ...pillarTop(this.scene, this, image)]) {
+        if (far) part.setTint(distant(prop.alpha ?? 1));
+        else this.decor.push(part);
+      }
     }
   }
 
