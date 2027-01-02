@@ -9,7 +9,7 @@ import { GEARS_PER_LIFE, state } from '../../core/state';
 import type { RoomDef } from '../../core/types';
 import { biomeOf, secretsOf } from '../../data/biomes';
 import { getRoom, ROOMS } from '../../data/rooms';
-import { t } from '../../i18n';
+import { t, type TextKey } from '../../i18n';
 import { marksIn } from '../../systems/givers';
 import { currentGoal, seek } from '../../systems/route';
 import { centered, label } from '../widgets';
@@ -21,6 +21,9 @@ export { knownSheets, sheetIndex } from './sheet';
 
 /** Dónde está Rook: la sala y su lugar en ella, en baldosas. */
 export interface Spot { room: string; x: number; y: number }
+
+/** Lo que se está eligiendo sobre el mapa, al viajar. */
+interface Choice { pick: RoomDef | undefined; note: TextKey | undefined }
 
 type Parts = Phaser.GameObjects.GameObject[];
 
@@ -35,7 +38,7 @@ const ICON_STEP = 9;
 const TURN: Record<Side, number> = { right: 0, down: 90, left: 180, up: 270 };
 const BLINK = { to: 0.45, ms: 620 } as const;
 
-export function drawMap(scene: Phaser.Scene, spot: Spot, sheets: readonly Sheet[], page: number): Parts {
+export function drawMap(scene: Phaser.Scene, spot: Spot, sheets: readonly Sheet[], page: number, choice?: Choice): Parts {
   const sheet = sheets[page];
   if (!sheet) return [];
   const g = scene.add.graphics();
@@ -50,7 +53,7 @@ export function drawMap(scene: Phaser.Scene, spot: Spot, sheets: readonly Sheet[
   g.fillStyle(COLOR.gold, 0.35).fillRect(32, RULE_Y, VIEW_W - 64, 1);
   return [
     g, ...ways.map((way) => arrow(scene, way)), ...icons, ...drawRook(scene, spot, sheet), ...drawHead(scene, g, sheet, sheets.length, page),
-    ...drawGoal(scene, spot, sheet), ...drawPlace(scene, spot.room), ...drawLegend(scene),
+    ...drawGoal(scene, spot, sheet), ...(choice ? drawChoice(scene, sheet, choice) : drawPlace(scene, spot.room)), ...drawLegend(scene),
   ];
 }
 
@@ -115,6 +118,20 @@ function drawGoal(scene: Phaser.Scene, spot: Spot, sheet: Sheet): Parts {
   const pin = scene.add.image(Math.round(box.x + box.w / 2), box.y - 4, ATLAS, MAP_ICON.goal);
   scene.tweens.add({ targets: pin, y: pin.y - 3, duration: BLINK.ms, yoyo: true, repeat: -1 });
   return [...parts, pin];
+}
+
+/** El Faro elegido late con un marco, y debajo del mapa se lee dónde queda. */
+function drawChoice(scene: Phaser.Scene, sheet: Sheet, { pick, note }: Choice): Parts {
+  const biome = pick && biomeOf(pick.id);
+  const name = pick && biome ? `${t(pick.name)} · ${t(biome.name)}` : '';
+  const text = centered(scene, VIEW_W / 2, PLACE_Y, [name, note ? t(note) : ''].filter(Boolean).join(' · '), COLOR.teal);
+  if (!pick) return [text];
+  const { x, y, w, h } = sheet.boxOf(pick);
+  const ring = scene.add.graphics().lineStyle(2, COLOR.cream).strokeRect(x - 3, y - 3, w + 6, h + 6);
+  const light = scene.add.image(Math.round(x + w / 2), y - 6, ATLAS, MAP_ICON.beacon).setOrigin(0.5, 1).setScale(2);
+  scene.tweens.add({ targets: ring, alpha: BLINK.to, duration: BLINK.ms, yoyo: true, repeat: -1 });
+  scene.tweens.add({ targets: light, y: light.y - 3, duration: BLINK.ms, yoyo: true, repeat: -1 });
+  return [text, ring, light];
 }
 
 function drawPlace(scene: Phaser.Scene, current: string): Parts {

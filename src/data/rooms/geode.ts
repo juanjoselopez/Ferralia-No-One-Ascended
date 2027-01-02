@@ -55,7 +55,7 @@ export const GEODE_ROOMS: RoomDef[] = [
     choirs: [{ id: 'choir.echo', column: 80, floor: 14, notes: [0, 1, 2] }],
     enemies: [['echobat', 26, 14], ['echobat', 42, 12], ['echobat', 58, 10], ['echobat', 72, 22], ['mole', 56, 28], ['prospector', 84, 28]],
     pickups: [{ kind: 'item', id: 'item.shard', x: 92, y: 14 }],
-    hints: [{ x: 73, range: 5, text: 'hint.choir', until: 'choir.echo' }],
+    hints: [{ x: 73, range: 5, rows: [5, 14], text: 'hint.choir', until: 'choir.echo' }],
     props: [...row('crystalbed/0', 28, 12, 70), ...row('crystalbed/1', 28, 48, 90)],
     exits: [{ rect: [0, 24, 1, 4], to: 'i_dark', spawn: 'right' }, { rect: [97, 24, 1, 4], to: 'i_song', spawn: 'left' }],
     spawns: { left: [3, 28], right: [94.5, 28] },

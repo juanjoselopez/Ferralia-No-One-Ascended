@@ -28,7 +28,7 @@ export const HOTHOUSE_ROOMS: RoomDef[] = [
     props: [...row('bigpot/0', 54, 20, 40), ...row('bigpot/1', 46, 26), ...row('bigpot/0', 38, 43), ...row('bigpot/1', 31, 12), ...row('bigpot/0', 23, 44), ...row('glassrib', 14, 34)],
     enemies: [['vine', 30, 46], ['twin', 40, 38], ['twin', 45, 38], ['vine', 20, 31], ['sprayer', 38, 23], ['vine', 28, 14]],
     pickups: [{ kind: 'item', id: 'sleeve.3', x: 46.5, y: 23, talk: 'C7-gown' }],
-    hints: [{ x: 34, range: 5, text: 'hint.twin' }],
+    hints: [{ x: 34, range: 5, rows: [33, 46], text: 'hint.twin' }],
     exits: [{ rect: [0, 50, 1, 4], to: 'in_door', spawn: 'right' }, { rect: [49, 10, 1, 4], to: 'in_twins', spawn: 'left' }],
     spawns: { bottom: [3, 54], top: [46.5, 14] },
   },

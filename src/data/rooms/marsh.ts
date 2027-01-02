@@ -46,7 +46,7 @@ export const VERGE_ROOMS: RoomDef[] = [
     props: [...row('eyeflower/0', 24, 9, 50), ...row('eyeflower/s', 21, 33, 97), ...row('eyeflower/s', 18, 57), ...row('compost', 24, 85), ...near('eyeflower/s', 24.4, 19, 74)],
     enemies: [['vine', 15, 24], ['vine', 29, 21], ['sprayer', 66, 18], ['vial', 51, 24], ['vine', 94, 21]],
     pickups: [{ kind: 'item', id: 'sleeve.1', x: 88, y: 11, talk: 'C7-gown' }],
-    hints: [{ x: 11, range: 4, text: 'hint.vine' }, { x: 56, range: 4, text: 'hint.sprayer' }],
+    hints: [{ x: 11, range: 4, text: 'hint.vine' }, { x: 56, range: 4, rows: [14, 24], text: 'hint.sprayer' }],
     exits: [{ rect: [0, 20, 1, 4], to: 'li_lake', spawn: 'right' }, { rect: [111, 20, 1, 4], to: 'li_gate', spawn: 'left' }],
     spawns: { left: [3, 24], right: [108.5, 24] },
   },

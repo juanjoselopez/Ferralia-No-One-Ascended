@@ -69,6 +69,7 @@ export class Basin {
 
   private addWheel(x: number, y: number): Phaser.GameObjects.Image {
     this.game.combat.hittables.push({ rect: { x: x - 16, y: y - 16, w: 32, h: 32 }, onHit: () => this.turn() });
+    this.game.things.addCrank(x, y, () => this.turn(), () => !this.moving);
     return this.game.add.image(x, y, ATLAS, 'prop/sluicewheel').setDepth(DEPTH.prop + 5);
   }
 

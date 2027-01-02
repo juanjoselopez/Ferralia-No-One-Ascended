@@ -34,7 +34,7 @@ function addHanger(game: GameScene, { x, y, push, ms = HANGER.ms }: HangerDef): 
   const pinwheel = game.add.sprite(home, y * TILE, ATLAS, 'prop/pinwheel/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3).play('prop/pinwheel');
   let away = 0;
   let spin: number = PINWHEEL.idle;
-  const conductor = { x: home, y: y * TILE, ready: () => state.can('wind'), energize: () => {
+  const conductor = { x: home, y: y * TILE, chip: 'wind' as const, ready: () => state.can('wind'), energize: () => {
     const { facing } = game.player;
     // A favor la empuja; en contra la trae de vuelta.
     away = facing === Math.sign(push) ? ms : 0;
@@ -69,7 +69,7 @@ function addTurbine(game: GameScene, { id, x, y, gate: [column, floor] }: Trigge
   const gate = addGate(game, column, floor);
   let pace: number = state.has(id) ? FAN.fast / 3 : FAN.slow;
   if (state.has(id)) gate.open();
-  else game.eco?.conductors.push({ x: fan.x, y: fan.y, ready: () => state.can('wind') && !state.has(id), energize: () => {
+  else game.eco?.conductors.push({ x: fan.x, y: fan.y, chip: 'wind', ready: () => state.can('wind') && !state.has(id), energize: () => {
     state.set(id);
     state.keep();
     pace = FAN.fast;

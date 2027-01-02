@@ -80,6 +80,7 @@ const dredgeRoom: Story = (game) => {
   const { flood } = game;
   if (flood) flood.held = true;
   const boss = addBoss(game, new Dredge(game, Dredge.start(game.room.widthPx), 19 * TILE));
+  if (flood) flood.raft = () => boss.refuge;
   boss.onFlood = () => {
     flood?.call();
     game.ui.hint('hint.dredge.flood', 3600);

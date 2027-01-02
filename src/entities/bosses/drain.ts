@@ -13,10 +13,16 @@ import { geyser } from '../../systems/geyser';
 import type { Basin } from '../../systems/basin';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import { tougher } from '../hard';
+import type { Finisher } from '../ultimate';
 
 const HP = 90;
 const JAM_MS = 4600;
 const PULL = { calm: 62, angry: 92 } as const;
+/** En Difícil tira más fuerte, ataca casi sin pausa y cada ataque trae más. */
+const TOUGH = { pull: 1.25, lurkMs: 650, spewMs: 250, geyserMs: 330, extra: 2 } as const;
+/** Ataque final: los chorros barren el pozo de una orilla a la otra y vuelven por los huecos. */
+const FLUSH = { stepPx: 62, everyMs: 210, warnMs: 760, backMs: 700 } as const;
 /** Radio del remolino donde muerde. */
 const BITE_PX = 40;
 const BARREL = { everyMs: 3600, max: 3, drift: 16, shove: 175, columns: [10.5, 29.5] } as const;
@@ -77,7 +83,7 @@ export class Drain extends Boss {
     if (this.jammed || player.wade.medium !== 'water') return;
     const gap = this.x - player.x;
     const near = 1 - Math.min(1, Math.abs(gap) / 260) * 0.45;
-    player.wind += Math.sign(gap) * (this.angry ? PULL.angry : PULL.calm) * near;
+    player.wind += Math.sign(gap) * (this.angry ? PULL.angry : PULL.calm) * near * tougher<number>(1, TOUGH.pull);
     if (Math.abs(gap) > BITE_PX) return;
     if (!combat.hazards.strike({ x: this.x - BITE_PX, y: this.basin.surface - 10, w: BITE_PX * 2, h: 60 }, this.x)) return;
     // El propio mordisco lo escupe hacia una orilla.
@@ -138,28 +144,47 @@ export class Drain extends Boss {
     this.body.reset(this.x, y);
   }
 
+  /** «Cuarenta años de una vez»: barre de orilla a orilla, y de vuelta por donde no había pasado. */
+  protected override finisher(): Finisher {
+    const { game } = this;
+    const { stepPx, everyMs, warnMs, backMs } = FLUSH;
+    const spots: number[] = [];
+    for (let x = 2.5 * TILE; x < game.room.widthPx - 2 * TILE; x += stepPx) spots.push(x);
+    // Empieza por la orilla más lejana a Rook: hay tiempo de verlo venir.
+    if (game.player.x < this.x) spots.reverse();
+    const sweep = spots.length * everyMs;
+    const top = (x: number): number => (this.basin.covers(x) ? this.basin.surface : this.basin.surface - 3);
+    return { name: 'ult.drain', poses: ['drain/open', 'drain/shut', 'drain/shut'], ms: sweep * 2 + backMs + warnMs + 500, cast: (cue) => {
+      spots.forEach((x, i) => cue(i * everyMs, () => geyser(game, x, top(x), warnMs)));
+      [...spots].reverse().forEach((x, i) => cue(sweep + backMs + i * everyMs, () => geyser(game, x - stepPx / 2, top(x), warnMs)));
+    } };
+  }
+
   private lurk(): void {
     this.jammed = false;
+    if (this.unleash(() => this.lurk())) return;
+    const ms = tougher<number>(1100, TOUGH.lurkMs);
     const from = this.y;
     this.perform(() => {
-      const past = 1100 - this.time;
+      const past = ms - this.time;
       this.moveTo(from + (this.deep - from) * Math.min(1, past / 300));
       if (this.time > 0) return;
       this.turn++;
       if (this.turn % 3 === 0) this.tide();
       else if (this.turn % 2) this.geysers();
       else this.spew();
-    }, 1100, 'drain/shut');
+    }, ms, 'drain/shut');
   }
 
   /** Escupe lo que tragó. */
   private spew(): void {
     let shots = 0;
-    const most = this.angry ? 4 : 3;
+    const most = (this.angry ? 4 : 3) + tougher<number>(0, TOUGH.extra);
+    const everyMs = tougher<number>(340, TOUGH.spewMs);
     audio.sfx('warn');
     this.perform(() => {
       const past = 2200 - this.time;
-      if (past > 520 + shots * 340 && shots < most) {
+      if (past > 520 + shots * everyMs && shots < most) {
         shots++;
         audio.sfx('shoot');
         const { player, combat } = this.game;
@@ -171,16 +196,17 @@ export class Drain extends Boss {
 
   /** Chorros que suben bajo Rook, uno tras otro. */
   private geysers(): void {
-    const count = this.angry ? 4 : 3;
+    const count = (this.angry ? 4 : 3) + tougher<number>(0, TOUGH.extra);
+    const everyMs = tougher<number>(420, TOUGH.geyserMs);
     let burst = 0;
     this.perform(() => {
-      const past = 700 + count * 420 - this.time;
-      if (past > burst * 420 && burst < count) {
+      const past = 700 + count * everyMs - this.time;
+      if (past > burst * everyMs && burst < count) {
         burst++;
         geyser(this.game, this.game.player.x, this.basin.surface, 620);
       }
       if (this.time <= 0) this.lurk();
-    }, 700 + count * 420);
+    }, 700 + count * everyMs);
   }
 
   /** Se traga el agua de golpe: el nivel baja y vuelve. */

@@ -80,7 +80,7 @@ const FURNACES: RoomDef[] = [
     props: [...row('furnace', 19, 7), ...row('pipe', 19, 35, 76), ...row('mold', 19, 103)],
     enemies: [['slag', 35, 19], ['slag', 76, 19]],
     pickups: [{ kind: 'gear', id: 'gear.valves', x: 98, y: 27 }],
-    hints: [{ x: 11, range: 5, text: 'hint.valve', until: 'crisol.fallen' }],
+    hints: [{ x: 11, range: 5, rows: [10, 19], text: 'hint.valve', until: 'crisol.fallen' }],
     exits: [{ rect: [0, 15, 1, 4], to: 'f_first', spawn: 'right' }, { rect: [109, 15, 1, 4], to: 'f_bellows', spawn: 'left' }],
     spawns: { left: [3, 19], right: [106.5, 19] },
   },

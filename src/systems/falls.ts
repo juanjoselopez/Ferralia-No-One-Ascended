@@ -21,7 +21,7 @@ export class Fall {
   constructor(private readonly game: GameScene, [x, top, floor]: FallDef) {
     [this.x, this.top, this.floor] = [x * TILE, top * TILE, floor * TILE];
     const { player } = game;
-    const at = { x: this.x, y: 0, energize: () => this.touch(), ready: () => state.can('frost') };
+    const at = { x: this.x, y: 0, energize: () => this.touch(), ready: () => state.can('frost'), chip: 'frost' as const };
     Object.defineProperty(at, 'y', { get: () => Math.min(this.floor - 20, Math.max(this.top, player.y - 24)) });
     game.eco?.conductors.push(at);
   }

@@ -29,7 +29,7 @@ function addThicket(game: GameScene, { id, column, floor }: LatchDef): void {
   } };
   game.combat.hittables.push(target);
   // Con el chip de Brasa, la Chispa también alcanza.
-  game.eco?.conductors.push({ x, y: y - HEIGHT / 2, ready: () => state.can('ember') && !state.has(id), energize: burn });
+  game.eco?.conductors.push({ x, y: y - HEIGHT / 2, chip: 'ember', ready: () => state.can('ember') && !state.has(id), energize: burn });
 
   function burn(): void {
     if (state.has(id)) return;

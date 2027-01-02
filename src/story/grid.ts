@@ -230,7 +230,7 @@ function addStormCircuit(game: GameScene, { id, column, floor, nodes }: CircuitD
   const [first] = images;
   if (!first) return;
   let used = false;
-  game.eco?.conductors.push({ x: first.x, y: first.y, ready: () => state.can('storm') && !used, energize: () => {
+  game.eco?.conductors.push({ x: first.x, y: first.y, chip: 'storm', ready: () => state.can('storm') && !used, energize: () => {
     used = true;
     images.forEach((image, i) => game.time.delayedCall(i * 170, () => {
       const before = images[i - 1];

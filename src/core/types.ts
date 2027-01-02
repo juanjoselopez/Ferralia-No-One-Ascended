@@ -564,6 +564,8 @@ export interface HintDef {
   until?: string;
   /** Solo se muestra a quien ya tiene lo que el consejo pide, como `can.arc`. */
   needs?: string;
+  /** Solo mientras Rook lleva algo en las manos, como el balde. */
+  carrying?: true;
 }
 
 export interface RoomDef {

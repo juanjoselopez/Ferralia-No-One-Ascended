@@ -38,6 +38,7 @@ export class Pool {
   private addValve(x: number, y: number): void {
     this.valve = this.game.add.image(x, y, ATLAS, 'prop/valve/0').setDepth(DEPTH.prop + 5);
     this.game.combat.hittables.push({ rect: { x: x - 15, y: y - 15, w: 30, h: 30 }, onHit: () => this.cool() });
+    this.game.things.addCrank(x, y, () => this.cool(), () => this.solid !== Infinity);
   }
 
   /** Lo vuelve suelo. Si ya estaba frío, renueva el tiempo. */

@@ -77,6 +77,11 @@ export class Dredge extends Boss {
     return Math.abs(player.x - this.x) < DECK_W / 2 + 8 && player.y < this.y - DECK_PX + 14;
   }
 
+  /** El medio de la cubierta: a dónde se vuelve si la crecida alcanza a Rook. */
+  get refuge(): { x: number; y: number } {
+    return { x: this.x, y: this.y - DECK_PX };
+  }
+
   begin(): void {
     this.crawl();
   }
@@ -174,7 +179,8 @@ export class Dredge extends Boss {
     this.perform(() => {
       const gap = middle - this.x;
       this.body.setVelocityX(Math.abs(gap) > 6 && this.time > SURGE_MS - 2600 ? Math.sign(gap) * 70 : 0);
-      if (this.time <= 0) this.crawl();
+      // En difícil su reloj va más rápido que el agua: no se mueve hasta que baja, o dejaría a Rook sin dónde pararse.
+      if (this.time <= 0 && !this.game.flood?.running) this.crawl();
     }, SURGE_MS, 'dredge/idle');
   }
 

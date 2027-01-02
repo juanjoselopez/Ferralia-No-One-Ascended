@@ -1,5 +1,6 @@
 /**
- * Lo que llama a acercarse: una lupa que flota sobre lo que todavía no se miró, y una marca sobre quien tiene una misión.
+ * Lo que llama a acercarse: una lupa que flota sobre lo que todavía no se miró, una marca sobre quien tiene una misión
+ * y una flecha en círculo sobre lo que gira, para no confundirlo con los engranajes que solo adornan.
  * Cada cosa con la que se puede interactuar dice su marca con `mark`; aquí solo se dibuja.
  */
 import type * as Phaser from 'phaser';
@@ -9,7 +10,7 @@ import type { GameScene } from '../scenes/game';
 import type { QuestMark } from './givers';
 import type { Interaction } from './interactions';
 
-export type Mark = QuestMark | 'look';
+export type Mark = QuestMark | 'look' | 'turn';
 
 /** Vaivén, en px y ms por vuelta. */
 const SWAY = { px: 2.5, ms: 1500 } as const;

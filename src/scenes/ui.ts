@@ -20,17 +20,20 @@ import { DialogueBox } from '../ui/dialogueBox';
 import type { Bearing } from '../ui/guideLabel';
 import { Hud } from '../ui/hud';
 import { Menu, type MenuItem } from '../ui/menu';
+import type { Spot } from '../ui/map';
 import { Notebook, type PageId } from '../ui/notebook';
-import { openTravel } from '../ui/travel';
+import { TravelMap } from '../ui/travel';
 import { bigTitle, centered, panel, wrap } from '../ui/widgets';
 import type { GameScene, Passage } from './game';
 
 const BAR_H = 34;
+/** Recuadro de un Faro: descansar, viajar o volver. */
+const BEACON_BOX = { y: 104, w: 240, h: 128 } as const;
 export class UiScene extends Phaser.Scene {
   private dialogue!: DialogueBox;
   private hud!: Hud;
   private room?: RoomDef;
-  private menu?: { menu: Menu; layer: Phaser.GameObjects.Container } | undefined;
+  private menu?: { menu: Pick<Menu, 'tick' | 'destroy'>; layer?: Phaser.GameObjects.Container } | undefined;
   private shade?: Phaser.GameObjects.Rectangle;
   private subtitle?: Phaser.GameObjects.BitmapText;
   private notebook?: Notebook | undefined;
@@ -77,7 +80,7 @@ export class UiScene extends Phaser.Scene {
     const playing = this.scene.isActive('game');
     this.dialogue.tick(delta);
     const hidden = this.dialogue.open || this.cinematic || Boolean(this.card) || Boolean(this.death) || !playing;
-    this.hud.tick(delta, this.room, playing ? this.game_.player : undefined, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined);
+    this.hud.tick(delta, this.room, playing ? this.game_.player : undefined, hidden, playing ? (this.game_.sun?.heat ?? this.game_.air?.choke) : undefined, playing ? this.game_.eco?.suited : undefined);
     this.barks.tick(delta, this.dialogue.open || Boolean(this.card) || Boolean(this.death) || !playing);
     if (this.death) {
       this.death.ready -= delta;
@@ -146,20 +149,37 @@ export class UiScene extends Phaser.Scene {
     this.menu = { menu, layer };
   }
 
-  /** Elige un Faro al que viajar. */
+  /** Junto a un Faro: descansar o viajar. */
+  openBeacon(rest: () => void): void {
+    if (this.menu) return;
+    this.scene.pause('game');
+    audio.sfx('select');
+    const g = this.add.graphics().fillStyle(0x0d0a18, 0.5).fillRect(0, 0, VIEW_W, VIEW_H);
+    panel(g, VIEW_W / 2 - BEACON_BOX.w / 2, BEACON_BOX.y, BEACON_BOX.w, BEACON_BOX.h);
+    const menu = new Menu(this, VIEW_W / 2, BEACON_BOX.y + 42, () => [
+      { text: () => t('ui.rest'), select: () => (this.closeMenu(), rest()) },
+      { text: () => t('ui.travel'), select: () => (this.closeMenu(), this.openTravel()) },
+      { text: () => t('menu.back'), select: () => this.closeMenu() },
+    ]);
+    menu.setDepth(81);
+    this.menu = { menu, layer: this.add.container(0, 0, [g, centered(this, VIEW_W / 2, BEACON_BOX.y + 12, t('ui.beacon'), COLOR.gold)]).setDepth(80) };
+  }
+
+  /** Elige en el mapa el Faro al que viajar. */
   openTravel(): void {
     if (this.menu) return;
     this.scene.pause('game');
     audio.sfx('select');
-    this.menu = openTravel(this, this.room?.id ?? '', ({ id, beacon }) => {
+    const menu = new TravelMap(this, this.spot, ({ id, beacon }) => {
       this.closeMenu();
       this.game_.travel({ room: id, spawn: beacon?.spawn ?? 'beacon', by: 'fade' });
-    }, () => this.closeMenu(), this.game_.compass.guide?.travel);
+    }, this.game_.compass.guide?.travel);
+    this.menu = { menu };
   }
 
   private closeMenu(): void {
     this.menu?.menu.destroy();
-    this.menu?.layer.destroy();
+    this.menu?.layer?.destroy();
     this.menu = undefined;
     this.scene.resume('game');
   }
@@ -218,10 +238,15 @@ export class UiScene extends Phaser.Scene {
     if (room) this.room = room;
   }
 
+  /** Dónde está Rook, para el mapa. */
+  private get spot(): Spot {
+    return { room: this.room?.id ?? 'dump', x: this.game_.player.x / TILE, y: this.game_.player.y / TILE };
+  }
+
   private openNotebook(page: PageId): void {
     this.scene.pause('game');
     audio.sfx('select');
-    this.notebook = new Notebook(this, page, { room: this.room?.id ?? 'dump', x: this.game_.player.x / TILE, y: this.game_.player.y / TILE });
+    this.notebook = new Notebook(this, page, this.spot);
   }
 
   private closeNotebook(): void {

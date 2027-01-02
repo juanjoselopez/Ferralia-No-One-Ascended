@@ -66,7 +66,7 @@ function hangWeight(game: GameScene, down: boolean): Promise<void> {
   rope.fillStyle(0x1a1228).fillRect(x - 2, top, 3, length + 2).fillStyle(0xc8b890).fillRect(x - 1, top, 1, length + 2);
   return new Promise((resolve) => {
     const { hittables } = game.combat;
-    const target = { rect: { x: x - 14, y: hang - 34, w: 28, h: 40 }, onHit: () => {
+    const target = { rect: { x: x - 24, y: hang - 34, w: 48, h: 40 }, onHit: () => {
       // Un arma larga llega a pasar la compuerta: desde el otro lado no vale.
       if (game.player.x < (PAST - 1) * TILE) return;
       hittables.splice(hittables.indexOf(target), 1);

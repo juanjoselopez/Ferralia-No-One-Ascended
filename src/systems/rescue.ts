@@ -22,6 +22,10 @@ export const missingFor = (spot: Spot): Ability | undefined => {
   return pass && lacking(pass);
 };
 
+/** El poder que pide la entrada a un lugar que no es la sala de un jefe, se tenga o no. */
+export const askedBy = ({ room, spawn }: Spot): Ability | undefined =>
+  PASSES.find((pass) => pass.room === room && !pass.fight && (!pass.spawns || pass.spawns.includes(spawn)))?.asks.at(-1);
+
 const lacking = ({ asks }: PassDef): Ability | undefined => asks.find((ability) => !state.knows(ability));
 
 /** El poder sin el cual no se puede vencer al jefe de esta sala, si falta. */

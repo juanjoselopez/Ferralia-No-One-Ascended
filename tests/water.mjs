@@ -137,11 +137,11 @@ await g.page.evaluate(() => {
 });
 await g.wait(200);
 await g.shot('faros');
-await g.tap('ArrowDown');
+const chosen = await g.page.evaluate(() => window.ferralia.game.scene.getScene('ui').menu.menu.pick.room.id);
 await g.tap('Enter');
-await g.wait(1600);
+await g.wait(2000);
 const landed = (await g.info()).room;
-check(`el viaje entre Faros llega (${landed})`, ['u_camp', 'plaza'].includes(landed));
+check(`el viaje entre Faros llega (${landed})`, landed === chosen && landed !== 'g_inn');
 
 // Cada cuatro engranajes suman un corazón: no puede sobrar ninguno en todo el mundo.
 const gears = await g.page.evaluate(() => [...window.ferralia.rooms.values()].flatMap(({ pickups = [] }) => pickups).filter(({ kind }) => kind === 'gear').length);

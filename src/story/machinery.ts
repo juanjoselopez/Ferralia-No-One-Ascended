@@ -126,6 +126,6 @@ export function addSeal(game: GameScene, id: string, column: number, floor: numb
       game.fx.puff(x, y - 20, 1.6);
     } });
   };
-  game.eco?.conductors.push({ x, y: y - 24, energize: burn });
+  game.eco?.conductors.push({ x, y: y - 24, chip: 'ember', energize: burn });
   game.combat.hittables.push({ rect: { x: x - 10, y: y - 64, w: 20, h: 64 }, onHit: (charged?: boolean) => (charged ? burn() : audio.sfx('clank')) });
 }

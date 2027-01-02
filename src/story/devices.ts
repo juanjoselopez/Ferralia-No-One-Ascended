@@ -55,13 +55,13 @@ export interface Shutter {
   set(open: boolean, now?: boolean): void;
 }
 
-/** Compuerta que sube y baja cuantas veces haga falta. */
-export function addShutter(game: GameScene, column: number, floorRow: number): Shutter {
+/** Compuerta que sube y baja cuantas veces haga falta. `stops` dice cuándo frena a Rook, si no es siempre. */
+export function addShutter(game: GameScene, column: number, floorRow: number, stops?: () => boolean): Shutter {
   const x = (column + 0.5) * TILE;
   const y = (floorRow - 2) * TILE;
   const door = game.physics.add.staticImage(x, y, ATLAS, 'prop/gate').setDepth(DEPTH.prop + 5);
   door.body.setSize(TILE, 4 * TILE);
-  game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image);
+  game.addBarrier(door as unknown as Phaser.Physics.Arcade.Image, stops);
   return {
     set: (open, now = false) => {
       door.body.enable = !open;

@@ -346,7 +346,7 @@ Seis páginas: **Estado** (vida, engranajes, niveles y totales), **Habilidades**
 
 ### Qué se ve mientras se juega
 
-Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en la mano cuando hay con qué cambiarlas, los estados con sus puntos y, por un momento, la experiencia que gana un arma. Cuando la luz del Foco hace efecto sobre algo, un aro se completa a su alrededor: sin aro, alumbrar ahí no sirve de nada. La lista de habilidades no va en pantalla: crecía con cada capítulo.
+Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en la mano cuando hay con qué cambiarlas (cada cosa, con la tecla que la cambia), los estados con sus puntos y, por un momento, la experiencia que gana un arma. Cuando la luz del Foco hace efecto sobre algo, un aro se completa a su alrededor: sin aro, alumbrar ahí no sirve de nada. La lista de habilidades no va en pantalla: crecía con cada capítulo.
 
 ### Carteles, marcas y avisos
 
@@ -355,7 +355,13 @@ Solo lo que cambia: la vida, el chip de Eco cuando hay más de uno, las armas en
 - **Escotillas** (`src/systems/hatches.ts`): se dibujan abiertas o cerradas según se pueda bajar o no.
 - **Textos breves:** `fx.rise(x, y, texto, color)` hace subir un texto con borde oscuro. Así se anuncia cada estado que se suma («+1 veneno»), con el color que tiene en `src/config/ailments.ts`.
 - **Avisos** (`src/ui/notices.ts`): los que cuentan algo llevan una clave, y el nuevo reemplaza al anterior en vez de apilarse. Las misiones de juntar o de vencer dicen cuántos van.
-- **Consejos por altura:** `rows` en un consejo lo limita a unas filas de la sala. Sin eso, aparece a cualquier altura de esa columna.
+- **Consejos por altura:** `rows` en un consejo lo limita a unas filas de la sala. En una sala alta con varios pisos en la misma columna es obligatorio: `tests/signals.mjs` lo exige. Con `carrying`, sale solo mientras Rook lleva algo en las manos (`src/core/carry.ts`).
+- **Lo que gira** (`things.addCrank`, en `src/systems/interactions.ts`): ruedas y válvulas llevan una flecha en círculo y se mueven a golpes o con el botón de usar. Los engranajes del fondo son decorado. **Una rueda roja que no gira no se pone de adorno.**
+- **Compuertas de salida** (`src/systems/exitGates.ts`). Toda salida a pie que pide un poder, o que la historia aún no abre, queda tapada por una compuerta con el ícono de lo que falta. Sale sola de `requires`, `until` y `src/data/passes.ts`. La primera vez que Rook vuelve con el poder, se abre delante suyo (`way.<sala>.<destino>`).
+
+### Faros
+
+Con la red encendida y otro Faro conocido, un Faro ofrece descansar o viajar. Viajar abre el mapa del cuaderno (`src/ui/travel.ts` sobre `drawMap`), con los mismos íconos y la misma leyenda: izquierda y derecha pasan de Faro en Faro, aunque estén en otra región; arriba y abajo cambian de región, tenga Faros o no. Empieza en el más cercano al objetivo si la brújula está encendida. Adónde se puede ir lo dice `src/systems/network.ts`.
 
 ### Brújula de misiones
 
@@ -442,7 +448,8 @@ Se elige al empezar (`state.data.hard`) y no cambia vidas ni daños. `hard()`, e
 
 - **Ritmo.** `sharpen()` acelera reloj y cuerpo (`pace`) y `tempo()` acorta las esperas (`wait`). Los enemigos que son parte de un acertijo (`timed`) y las salas que se juegan con Miri quedan como estaban. El modo asistido sigue aparte y devuelve las esperas a su largo original.
 - **Barrera.** Tras un golpe de Rook, `enemy.barrier` rechaza los disparos sin cargar durante 0,3 s. Los golpes cuerpo a cuerpo y el Disparo cargado siempre entran, y tampoco frena explosiones ni derrumbes.
-- **Ataque final** (`src/entities/ultimate.ts`). Un jefe lo declara en `finisher()`: nombre, poses, duración y `cast(cue)`, que reparte los golpes en el tiempo. Lo suelta con `if (this.unleash(…)) return;` donde elige su próximo ataque. Si no puede en una fase, `finisher()` devuelve `undefined`. Las piezas que comparten están en `src/systems/finale.ts`.
+- **Ataque final** (`src/entities/ultimate.ts`). Un jefe lo declara en `finisher()`: nombre, poses, duración y `cast(cue)`, que reparte los golpes en el tiempo. Lo suelta con `if (this.unleash(…)) return;` donde elige su próximo ataque. La primera vez sale a los 7 s o al bajar del 65 % de la vida, lo que llegue antes (`EARLY`): así nadie termina la pelea sin verlo. Si no puede en una fase, `finisher()` devuelve `undefined`. También lo tienen Brakk, Inés y el Desagüe. Las piezas que comparten están en `src/systems/finale.ts`.
+- **Jefes** (`HARD_BOSS` y `tougher()`). Esperan y avisan menos, y quedan expuestos menos tiempo. Cada uno puede sumar lo suyo con `tougher(normal, difícil)`: Brakk golpea dos veces, Inés tira una andanada más, el Desagüe aspira más. En la huida de Crisol el fuego acelera si Rook le saca ventaja.
 - **Todo ataque final nuevo se esquiva sin habilidades.** `tests/hard.mjs` anota qué zona hiere en cada cuadro y busca un camino caminando y saltando.
 
 ### Boss rush
@@ -513,6 +520,7 @@ src/
                      ruido: noise; onda de las Cargas: seismic; disparos: shots;
                      estados: ailments; llamas de la Lanza: embers; petróleo: tarfire;
                      camino de Miri: airway; electricidad: pulse, storm, volts, polarity y phase; peso: cargo, surge y tilt; plataformas que bajan: riding;
+                     lo que orienta: signs, beckon, hatches y exitGates; red de Faros: network;
                      fondos: backdrop y gaze; apoyos: supports y rigging)
   story/             Qué ocurre en cada sala
   rush/              Boss rush: partida, rivales, premios, niveles y Miri
@@ -644,6 +652,7 @@ Usa `localStorage`, con número de versión para poder migrar partidas antiguas.
 - **Documentación:** `npm run docs` compara guion y misiones con los textos del juego, y avisa si dos textos comparten clave.
 - **Automáticas:** `tests/run.mjs` juega del prólogo al capítulo 10; con `--desde=sala` y `--hasta=sala` recorre un tramo, con `--brujula` compara el camino con el que ella propone, con `--saltos=archivo` anota lo que aparece o desaparece de golpe, con `--pelicula=carpeta` guarda cuadros de las escenas, y sus caminos están en `tests/routes.mjs`. `tests/secrets.mjs` confirma qué habilidad abre cada secreto (acepta una lista para probar solo algunos), `tests/heights.mjs` hace lo mismo con los que piden Garfio, Viento, Disco, Foco, Taladro, Celda mayor, Resonancia, Cargas, Martillo, Sello, Guardia, Impulso de fase, Tormenta, Cadena, Carrera o Riel, `tests/afloat.mjs` comprueba que ninguna plataforma ni objeto quede en el aire, `tests/reach.mjs` revisa sala por sala, sin jugarlas, que ninguna salida quede tapada por un muro y que todo objeto tenga camino, `tests/quests.mjs` completa las secundarias, `tests/compass.mjs` comprueba que la brújula sepa llevar a cada paso de cada misión, `tests/water.mjs` revisa agua, hielo, crecidas y Faros, `tests/music.mjs` toca los temas y busca notas que chocan, volúmenes disparejos, saturación y cambios que se quedan sonando, `tests/saves.mjs` confirma que los guardados de versiones anteriores siguen donde corresponde (con un número prueba desde ese capítulo), `tests/verdin.mjs` prueba los tres líquidos, sus mezclas, el Sello, la Guardia y las técnicas del capítulo 7, `tests/volt.mjs` el pulso, las llaves, los poderes, las técnicas y los encargos del 8, `tests/hull.mjs` las grúas, el envión, las torretas, la marejada, los poderes y los encargos del 9, `tests/ledger.mjs` lo que se quita y vuelve, la cadena, el Canje, las balanzas, la tiza y los encargos del 10, `tests/foes.mjs` prueba a cada enemigo contra cada ataque, púas y agua, `tests/notes.mjs` y `tests/playnotes.mjs` repiten lo que el autor anotó jugando (la segunda revisa además, en los datos de todas las salas, que ninguna puerta deje un hueco por arriba y que toda bajada se vea), y `tests/rules.mjs` vigila que no vuelvan fallas ya corregidas.
 - **Boss rush:** `node tests/rush.mjs` simula 300 partidas para revisar las reglas y pelea contra los 56 rivales sin ninguna habilidad, en tiempo acelerado. Acepta una lista y un nivel (`cardo,varga 3`) y `--miri`.
+- **Señales:** `node tests/signals.mjs` revisa que las puertas se alcancen de pie, que cada consejo diga en qué piso vale, que el agua no pase sus orillas, las compuertas de salida, las marcas de lo que gira, la vuelta a la cubierta de la Draga y el viaje entre Faros.
 - **Modo difícil:** `node tests/hard.mjs` prueba la pregunta, el guardado, la barrera, el ritmo y que cada ataque final se pueda esquivar. Acepta una lista (`cardo,varga`).
 - **Humanas:** sensación de control, dificultad y emoción. Las decide una persona jugando.
 - **Naturalidad:** leer cada línea en voz alta. Español latinoamericano neutro, frases completas y sin adivinanzas: si una línea necesita pensarse dos veces, se reescribe. «Llave» es la de chatarra; el agua sale de tuberías o llaves de agua. Eco siempre trata de usted.
@@ -683,6 +692,8 @@ Cada uno tiene una prueba que falla si vuelve.
 | Una farola en un pozo angosto dejaba a Rook sin salida | El aire iba de pared a pared, y desde adentro no se podía nadar | `tests/airpockets.mjs` prueba cada sala con todo encendido |
 | Al bucear en un estanque viejo, Rook salía por abajo del mapa | Esos estanques nunca habían tenido fondo: antes se flotaba | El fondo de la sala es el fondo del agua (`swim.ts`) |
 | Un objeto tapaba a otro que estaba más cerca | Se elegía el primero de la lista | Se elige el más cercano (`interactions.ts`) |
+| En la Draga, Rook caía al agua una y otra vez | La crecida anotaba la cubierta como lugar firme, y al moverse el barco quedaba aire. En difícil, además, la Draga arrancaba antes de que bajara el agua | Lo firme es el suelo de la sala; donde lo seco se mueve, se vuelve a donde esté ahora (`flood.raft`) |
+| No se podía salir del remolcador | La puerta estaba dibujada en el techo, once filas más arriba que el piso | Una puerta va a la altura de quien está de pie; `tests/signals.mjs` lo exige |
 | Miri avanzaba quieta, como arrastrada, en las escenas | `tick` le devolvía la animación de reposo en cada cuadro mientras la escena la movía | Mientras una escena la lleva, `led` apaga su conducta |
 | Las arañas del techo volaban | Al aturdirlas perdían el techo y nada las devolvía | Un enemigo atado a un lugar guarda cuál es y vuelve a él |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |

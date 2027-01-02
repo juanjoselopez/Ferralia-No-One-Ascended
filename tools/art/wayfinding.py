@@ -129,6 +129,19 @@ GLYPHS = {
 ......#gG#.
 .......#gG#
 ........##.""",
+    # Flecha en círculo: esto gira si se golpea. Distingue las ruedas de verdad de los engranajes del fondo.
+    "ui/mark/turn/0": """
+...#####.##.
+..#ttttt#t#.
+.#tt###ttt#.
+#tt#..#ttt#.
+#t#..#tttt#.
+#t#...#####.
+#t#......##.
+#tt#....#tt#
+.#tt####tt#.
+..#tttttt#..
+...######...""",
     # Exclamación dorada: tiene una misión que dar.
     "ui/mark/offer/0": """
 .#####.

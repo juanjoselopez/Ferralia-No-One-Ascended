@@ -88,7 +88,7 @@ const TUNNELS: RoomDef[] = [
     enemies: [['blob', 24, 29], ['collector', 12, 29], ['crawler', 32, 7.6]],
     pickups: [{ kind: 'gear', id: 'gear.junction', x: 6, y: 15 }, { kind: 'gear', id: 'gear.sump', x: 53, y: 36 }, { kind: 'core', id: 'core.junction', x: 54, y: 21 }, { kind: 'core', id: 'core.branch', x: 4.5, y: 21 }],
     examine: [{ x: 49.6, y: 29, talk: 'C1-02-flood', post: true }],
-    hints: [{ x: 14, range: 6, text: 'hint.collector' }],
+    hints: [{ x: 14, range: 6, rows: [21, 29], text: 'hint.collector' }],
     // Por el fondo se llega a la Avenida. El túnel estuvo ahí desde siempre.
     exits: [{ rect: [59, 25, 1, 4], to: 'u_sump', spawn: 'left' }, { rect: [0, 25, 1, 4], to: 'u_station', spawn: 'right' }, { rect: [59, 32, 1, 4], to: 'av_metro', spawn: 'right', requires: 'ch11.done' }],
     // Aquí hubo un Faro. Su entrada se queda para las partidas guardadas ahí.
@@ -136,7 +136,7 @@ const TUNNELS: RoomDef[] = [
     enemies: [['meter', 34, 13], ['collector', 18, 20], ['collector', 32, 32], ['blob', 40, 32], ['meter', 8, 32]],
     pickups: [{ kind: 'gear', id: 'gear.works', x: 3.6, y: 20 }],
     examine: [{ x: 12, y: 20, talk: 'C1-04-valves' }],
-    hints: [{ x: 27, range: 5, text: 'hint.spark' }],
+    hints: [{ x: 27, range: 5, rows: [12, 32], text: 'hint.spark' }],
     exits: [{ rect: [49, 9, 1, 4], to: 'u_shrine', spawn: 'left' }, { rect: [0, 28, 1, 4], to: 'u_vault', spawn: 'right' }],
     spawns: { right: [45.5, 13], left: [4, 32] },
   },
@@ -162,7 +162,7 @@ const TUNNELS: RoomDef[] = [
     ],
     enemies: [['crawler', 18, 13.4]],
     pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }, { kind: 'core', id: 'core.sealed', x: 26, y: 9 }],
-    hints: [{ x: 14, range: 7, text: 'hint.grip' }],
+    hints: [{ x: 14, range: 7, rows: [40, 56], text: 'hint.grip' }],
     exits: [
       { rect: [29, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },
       { rect: [18, 6, 2, 3], to: 'well', spawn: 'shaft', door: true, by: 'up' },

@@ -3,17 +3,19 @@ import type * as Phaser from 'phaser';
 import { COLOR, TILE, VIEW_H, VIEW_W } from '../config/display';
 import { SUN } from '../config/physics';
 import { ATLAS } from '../core/assets';
-import { state } from '../core/state';
+import { carrying } from '../core/carry';
+import { type Chip, state } from '../core/state';
 import type { HintDef, RoomDef } from '../core/types';
 import { earned, MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
 import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
 import { rush } from '../rush/run';
+import { input } from '../systems/input';
 import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
-import { bigTitle, centered, panel, wrap } from './widgets';
+import { bigTitle, centered, label, panel, wrap } from './widgets';
 
 /** La barra del jefe queda a la derecha de la vida. */
 const BOSS_W = 350;
@@ -21,18 +23,24 @@ const BOSS_X = VIEW_W - BOSS_W - 14;
 /** Desde cuántos puntos de vida las tuercas se achican, para no llegar a la barra del jefe. */
 const NUTS = { bigMax: 14, perRow: 18, step: 13 } as const;
 /** Fila bajo la vida: el chip de Eco y, por un momento, el arma que gana experiencia. */
-const ROW = { x: 20, y: 39, gap: 34, xpMs: 2600 } as const;
+const ROW = { x: 20, y: 39, gap: 34, keyDx: 13, xpMs: 2600 } as const;
+
+/** Lo que ocupa una tecla escrita junto a su ícono, y el aire que la separa del siguiente, en px. */
+const KEY_PAD = 14;
 
 /** Dónde está Rook, en px. */
 interface Spot { x: number; y: number }
 
 /** El consejo vale aquí y ahora: por columna, por altura si la pide, y por lo que Rook ya hizo. */
-const applies = ({ x, range, rows, until, needs }: HintDef, rook: Spot): boolean =>
-  !(until && state.has(until)) && (!needs || state.done(needs)) && Math.abs(x * TILE - rook.x) < range * TILE && (!rows || (rook.y > rows[0] * TILE && rook.y <= (rows[1] + 1) * TILE));
+const applies = ({ x, range, rows, until, needs, carrying: hands }: HintDef, rook: Spot, laden: boolean): boolean =>
+  (!hands || laden) && !(until && state.has(until)) && (!needs || state.done(needs)) && Math.abs(x * TILE - rook.x) < range * TILE && (!rows || (rook.y > rows[0] * TILE && rook.y <= (rows[1] + 1) * TILE));
 
 export class Hud {
   private readonly bars: Phaser.GameObjects.Graphics;
   private readonly hintBack: Phaser.GameObjects.Graphics;
+  private readonly chipKey: Phaser.GameObjects.BitmapText;
+  /** Mano de golpear y mano de disparar. */
+  private readonly handKeys: readonly Phaser.GameObjects.BitmapText[];
   private hintText?: Phaser.GameObjects.BitmapText;
   private bossName?: Phaser.GameObjects.BitmapText;
   private boss: BossView | null = null;
@@ -57,8 +65,23 @@ export class Hud {
     this.ailments = new AilmentRow(scene);
     this.chip = scene.add.image(ROW.x, ROW.y, ATLAS, 'item/spark/0').setDepth(10);
     this.weapons = (Object.keys(WEAPONS) as WeaponId[]).map((id) => ({ id, icon: scene.add.image(0, ROW.y, ATLAS, WEAPONS[id].frame).setDepth(10), xp: state.data.xp[id], left: 0 }));
+    this.chipKey = this.addKey();
+    this.handKeys = [this.addKey(), this.addKey()];
     this.bars = scene.add.graphics().setDepth(10);
     this.hintBack = scene.add.graphics().setDepth(10);
+  }
+
+  /** La tecla que cambia lo que muestra el ícono de al lado. */
+  private addKey(): Phaser.GameObjects.BitmapText {
+    return label(this.scene, 0, ROW.y - 11, '', COLOR.cream).setDropShadow(1, 1, COLOR.ink, 1).setDepth(10);
+  }
+
+  /** Escribe una tecla a la derecha de un ícono y devuelve cuánto avanza la fila. */
+  private writeKey(text: Phaser.GameObjects.BitmapText, key: TextKey, x: number, visible: boolean): number {
+    text.setVisible(visible);
+    if (!visible) return ROW.gap;
+    text.setText(t(key)).setX(x + ROW.keyDx);
+    return Math.max(ROW.gap, ROW.keyDx + text.width + KEY_PAD);
   }
 
   trackBoss(boss: BossView | null): void {
@@ -105,12 +128,12 @@ export class Hud {
     this.scene.tweens.add({ targets: text, alpha: 1, duration: 140, hold: 910, yoyo: true, onComplete: () => text.destroy() });
   }
 
-  tick(dt: number, room: RoomDef | undefined, rook: Spot | undefined, hidden: boolean, heat?: number): void {
+  tick(dt: number, room: RoomDef | undefined, rook: Spot | undefined, hidden: boolean, heat?: number, suited?: Chip): void {
     this.bars.clear();
     this.notices.tick(dt, hidden);
     this.guide.tick(hidden || Boolean(this.boss));
     this.bossName?.setVisible(!hidden);
-    this.drawRow(dt, hidden);
+    this.drawRow(dt, hidden, suited);
     // Bajo la barra de calor, si la hay.
     this.ailments.draw(hidden, heat === undefined ? ROW.y + 24 : ROW.y + 40);
     if (!hidden) {
@@ -126,29 +149,38 @@ export class Hud {
       if (this.forced.left <= 0) delete this.forced;
     }
     // Las pistas de la historia hablan de puertas y caminos: en el boss rush no hay ninguno.
-    const near = rush.on || !rook ? undefined : room?.hints?.find((hint) => applies(hint, rook));
+    const near = rush.on || !rook ? undefined : room?.hints?.find((hint) => applies(hint, rook, carrying(this.scene)));
     if (this.warning) return this.show(hidden ? '' : this.warning.text);
     this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text), this.forced?.extra);
   }
 
   /** Solo lo que cambia mientras se juega. Las habilidades tienen su página en el cuaderno. */
-  private drawRow(dt: number, hidden: boolean): void {
+  private drawRow(dt: number, hidden: boolean, suited: Chip | undefined): void {
     const { chip } = state;
     const choice = !hidden && !state.guest && state.chips.length > 1 && chip !== undefined;
     this.chip.setVisible(choice);
-    if (choice) this.chip.setFrame(`item/${chip}/0`);
-    let x: number = ROW.x + (choice ? ROW.gap : 0);
+    let x: number = ROW.x;
+    if (choice) {
+      // Cerca del agua o de una raíz, Eco usa el chip que sirve: el ícono lo adelanta para que nada pase sin aviso.
+      this.chip.setFrame(`item/${suited ?? chip}/0`);
+      if (suited && suited !== chip) this.bars.lineStyle(1, COLOR.teal, 0.9).strokeRoundedRect(ROW.x - 11, ROW.y - 11, 22, 22, 4);
+    }
+    const step = this.writeKey(this.chipKey, `keys.chip.${input.device}`, ROW.x, choice);
+    if (choice) x += step;
     // Lo que lleva en la mano se muestra cuando hay con qué cambiarlo.
-    const picks = [MELEE, RANGED].filter((hand) => hand.filter((id) => state.owns(id)).length > 1).map((hand) => hand.find((id) => id === state.melee || id === state.ranged));
+    const hands = [MELEE, RANGED].map((hand) => (hand.filter((id) => state.owns(id)).length > 1 ? hand.find((id) => id === state.melee || id === state.ranged) : undefined));
+    this.handKeys.forEach((key) => key.setVisible(false));
     for (const weapon of this.weapons) {
       const xp = state.data.xp[weapon.id];
       if (xp !== weapon.xp) Object.assign(weapon, { xp, left: xp > weapon.xp ? ROW.xpMs : 0 });
       if (!hidden) weapon.left -= dt;
-      const visible = !hidden && !state.guest && (weapon.left > 0 || picks.includes(weapon.id));
+      const hand = hands.indexOf(weapon.id);
+      const visible = !hidden && !state.guest && (weapon.left > 0 || hand >= 0);
       weapon.icon.setVisible(visible).setX(x);
       if (!visible) continue;
       if (weapon.left > 0) this.drawXp(weapon.id, x);
-      x += ROW.gap;
+      const key = this.handKeys[hand];
+      x += key ? this.writeKey(key, `keys.${hand ? 'gun' : 'arm'}.${input.device}`, x, true) : ROW.gap;
     }
   }
 

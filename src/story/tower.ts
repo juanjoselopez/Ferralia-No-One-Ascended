@@ -8,6 +8,7 @@ import { state } from '../core/state';
 import { COLD_FLAG } from '../core/world';
 import type { TileRect } from '../core/types';
 import { BOSS_XP } from '../data/skills';
+import { tougher } from '../entities/hard';
 import { Ossia, PERCHES } from '../entities/bosses/ossia';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
@@ -161,6 +162,8 @@ function squeeze(game: GameScene, boss: Ossia): () => void {
 // --------------------------------------------------------------- escape
 
 const FRONT = { speed: 92, startPx: -90, waitMs: 1800, retreatPx: 170 } as const;
+/** En Difícil sale antes, avanza más rápido y, si Rook le saca ventaja, acelera hasta volver a pisarle los talones. */
+const FRONT_HARD = { speed: 118, startPx: -40, waitMs: 700, retreatPx: 120, leadPx: 210, rush: 1.5 } as const;
 const CAGES = [40, 86, 126] as const;
 const CAGE_HITS = 2;
 export const SAVED = ['saved.1', 'saved.2', 'saved.3'] as const;
@@ -174,8 +177,9 @@ const escape: Story = (game) => {
   CAGES.forEach((column, i) => addCage(game, column, i));
   const wall = game.add.rectangle(0, 0, 10, game.room.heightPx, 0xb8381c, 0.85).setOrigin(1, 0).setDepth(DEPTH.fx);
   const flames = [0, 1, 2].map((i) => game.add.sprite(0, 19 * TILE + 2, ATLAS, 'fx/fire/0').setOrigin(0.5, 1).setDepth(DEPTH.fx).setScale(1, 1.7).play({ key: 'fx/fire', startFrame: i % 2 }));
-  let front: number = FRONT.startPx;
-  let wait: number = FRONT.waitMs;
+  const fire = tougher<typeof FRONT | typeof FRONT_HARD>(FRONT, FRONT_HARD);
+  let front: number = fire.startPx;
+  let wait: number = fire.waitMs;
   let quake = 0;
   listen(game, 'update', () => {
     const { player, fx, room } = game;
@@ -183,13 +187,14 @@ const escape: Story = (game) => {
     if (!player.frozen) {
       wait -= delta;
       quake -= delta;
-      if (wait < 0) front += (FRONT.speed * delta) / 1000;
+      const late = 'leadPx' in fire && player.x - front > fire.leadPx ? fire.rush : 1;
+      if (wait < 0) front += (fire.speed * late * delta) / 1000;
       if (quake < 0) {
         quake = 900 + Math.random() * 900;
         fx.shake(4, 300);
         fx.puff(player.x + (Math.random() - 0.3) * 300, room.heightPx * 0.3, 1.4);
       }
-      if (player.x < front + 14 && player.hurt(1, front - 40, false, 'fire')) front = player.x - FRONT.retreatPx;
+      if (player.x < front + 14 && player.hurt(1, front - 40, false, 'fire')) front = player.x - fire.retreatPx;
     }
     wall.setPosition(front, 0).setDisplaySize(Math.max(1, front + 200), room.heightPx);
     flames.forEach((flame, i) => (flame.x = front - 4 - i * 14));

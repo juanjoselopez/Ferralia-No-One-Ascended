@@ -3,6 +3,7 @@
  * `capture` la toma y `restore` vuelve a armar esa situación.
  */
 import * as Phaser from 'phaser';
+import { carry, carrying } from '../core/carry';
 import { settings, state } from '../core/state';
 import type { EnemyKind } from '../core/types';
 import type { GameScene, Arrival } from '../scenes/game';
@@ -89,7 +90,7 @@ export function capture(game: Phaser.Game): Snapshot {
     basins: scene.water?.basins.map((basin) => peek(basin, BASIN)) ?? [],
     falls: scene.water?.falls.map((fall) => peek(fall, ['left'])) ?? [],
     ...(scene.flood && { flood: peek(scene.flood, FLOOD) }),
-    bucket: game.registry.get('bucket') === true,
+    bucket: carrying(game),
     rafts: scene.rafts.map((raft) => [round(raft.x), round(raft.y)]),
     mirrors: optics?.tilts ?? [],
     ...(said && { dialogue: said }),
@@ -126,7 +127,7 @@ function placeWorld(scene: GameScene, shot: Snapshot): void {
   scene.water?.basins.forEach((basin, i) => basin.resume(shot.basins?.[i] ?? {}));
   scene.water?.falls.forEach((fall, i) => fall.resume(shot.falls?.[i] ?? {}));
   if (shot.flood) scene.flood?.resume(shot.flood);
-  scene.registry.set('bucket', shot.bucket);
+  carry(scene, shot.bucket);
   scene.rafts.forEach((raft, i) => {
     const at = shot.rafts[i];
     if (at) raft.body?.reset(...at);

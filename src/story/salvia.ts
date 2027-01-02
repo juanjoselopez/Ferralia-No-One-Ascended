@@ -3,6 +3,7 @@ import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { carry, carrying } from '../core/carry';
 import { listen } from '../core/listen';
 import { state } from '../core/state';
 import { LIGHT_FLAG } from '../core/world';
@@ -34,19 +35,15 @@ const HOUSES = [
   { id: 'bucket.2', talk: 'C3-house-2', x: 12.9, y: 30 },
   { id: 'bucket.3', talk: 'C3-house-3', x: 11.9, y: 14 },
 ] as const;
-/** El modo desarrollador guarda este mismo dato. */
-const CARRY = 'bucket';
-
 const delivered = (): boolean => HOUSES.every(({ id }) => state.has(id));
 
 /** El balde viaja sobre la cabeza y se derrama con cualquier brusquedad. */
 function carryBucket(game: GameScene): void {
   const { player } = game;
   const image = game.add.image(0, 0, ATLAS, 'prop/bucket').setOrigin(0.5, 1).setDepth(DEPTH.player + 2).setVisible(false);
-  const carrying = () => game.registry.get(CARRY) === true;
   const spill = () => {
-    if (!carrying()) return;
-    game.registry.set(CARRY, false);
+    if (!carrying(game)) return;
+    carry(game, false);
     audio.sfx('splash');
     game.fx.puff(player.x, player.y - 40, 1.4);
     game.ui.toast('ui.spilled');
@@ -54,7 +51,7 @@ function carryBucket(game: GameScene): void {
   player.onHurt = spill;
   listen(game, 'postupdate', () => {
     if (player.dashing || player.roll.active) spill();
-    image.setVisible(carrying()).setPosition(Math.round(player.x), Math.round(player.y - 34));
+    image.setVisible(carrying(game)).setPosition(Math.round(player.x), Math.round(player.y - 34));
   });
 }
 
@@ -62,8 +59,8 @@ function carryBucket(game: GameScene): void {
 function bucketStand(game: GameScene): void {
   if (delivered()) return;
   game.things.add({ x: 42.4 * TILE, y: 22 * TILE, range: 14, label: 'ui.take', run: () => {
-    if (!state.has('C3-celia-1') || game.registry.get(CARRY)) return;
-    game.registry.set(CARRY, true);
+    if (!state.has('C3-celia-1') || carrying(game)) return;
+    carry(game, true);
     audio.sfx('pickup');
     game.ui.toast('ui.bucket');
     game.ui.hint('hint.bucket', 6000);
@@ -73,9 +70,9 @@ function bucketStand(game: GameScene): void {
 function door(game: GameScene, { id, talk, x, y }: (typeof HOUSES)[number]): void {
   if (state.has(id)) return;
   const spot = game.things.add({ x: x * TILE, y: y * TILE, range: 18, label: 'ui.deliver', run: async () => {
-    if (!game.registry.get(CARRY)) return game.ui.toast('ui.needbucket');
+    if (!carrying(game)) return game.ui.toast('ui.needbucket');
     game.things.remove(spot);
-    game.registry.set(CARRY, false);
+    carry(game, false);
     state.set(id);
     if (delivered()) state.set('buckets.all');
     await game.talk(talk);

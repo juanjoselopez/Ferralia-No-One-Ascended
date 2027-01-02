@@ -227,7 +227,7 @@ if (!only) {
 }
 
 await g.page.evaluate(() => window.ferralia.game.loop.stop());
-const ids = ['garm', 'rattigan', 'king', 'ossia', 'corwen', 'cardo', 'varga', 'basalto', 'lucanne', 'kade', 'harrow', 'auditor', 'argument', 'meridian'];
+const ids = ['garm', 'brakk', 'drain', 'ines', 'rattigan', 'king', 'ossia', 'corwen', 'cardo', 'varga', 'basalto', 'lucanne', 'kade', 'harrow', 'auditor', 'argument', 'meridian'];
 for (const id of ids.filter((one) => !only || only.includes(one))) {
   const chase = CHASERS.includes(id);
   const take = await g.page.evaluate(record, { id, chase });

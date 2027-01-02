@@ -38,13 +38,27 @@ export class Water {
     return this.basins.find((basin) => !basin.empty && basin.holds(x, y));
   }
 
-  /** Congela un trozo de superficie delante de Rook. Devuelve false si no hay agua cerca. */
-  freeze(): boolean {
-    const { player, fx } = this.game;
+  /** El agua que la Escarcha alcanzaría desde donde está Rook. */
+  private ahead(): { x: number; basin: Basin } | undefined {
+    const { player } = this.game;
     const reach = [40, 64, 16, -16].map((dx) => player.x + player.facing * dx);
     const near = (basin: Basin) => !basin.empty && basin.surface > player.y - 70 && basin.surface < player.y + 90;
-    const spot = reach.map((x) => ({ x, basin: this.basins.find((item) => item.covers(x) && near(item)) })).find(({ basin }) => basin);
-    if (!spot?.basin) return false;
+    for (const x of reach) {
+      const basin = this.basins.find((item) => item.covers(x) && near(item));
+      if (basin) return { x, basin };
+    }
+    return undefined;
+  }
+
+  get canFreeze(): boolean {
+    return this.ahead() !== undefined;
+  }
+
+  /** Congela un trozo de superficie delante de Rook. Devuelve false si no hay agua cerca. */
+  freeze(): boolean {
+    const spot = this.ahead();
+    if (!spot) return false;
+    const { fx } = this.game;
     const { basin } = spot;
     const { x, w } = basin.def;
     const column = Math.min(x + w - 3, Math.max(x, Math.round(spot.x / TILE - 1.5)));

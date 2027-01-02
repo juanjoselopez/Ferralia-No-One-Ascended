@@ -5,7 +5,7 @@ import { state } from '../core/state';
 import { RIVER_FLAG } from '../core/world';
 import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
-import { NETWORK } from '../ui/travel';
+import { NETWORK } from '../systems/network';
 
 /** Escena sin control: detiene a Rook, habla y sigue. */
 async function scene(game: GameScene, talk: string, before = 700): Promise<void> {

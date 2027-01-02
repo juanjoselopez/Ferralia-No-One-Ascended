@@ -2,6 +2,7 @@
 import type * as Phaser from 'phaser';
 import { DEPTH, TILE } from '../config/display';
 import { ATLAS } from '../core/assets';
+import { carrying } from '../core/carry';
 import { settings } from '../core/state';
 import type { Enemy } from '../entities/enemy';
 import type { GameScene } from '../scenes/game';
@@ -20,8 +21,6 @@ const NEAR_PX = { x: 56, y: 44 } as const;
 /** Altura de la marca sobre el punto señalado. */
 const PIN_PX = 44;
 const BOB = { px: 3, ms: 260 } as const;
-/** Registro donde la escena de los baldes anota si Rook lleva uno. */
-const CARRY = 'bucket';
 
 export class Compass {
   /** Última indicación; el menú de los Faros la usa para recomendar uno. */
@@ -66,8 +65,8 @@ export class Compass {
     delete this.guide;
     delete this.prey;
     if (!settings.compass) return;
-    const { player, room, combat, registry } = this.game;
-    const from = { room: room.def.id, x: player.x / TILE, y: player.y / TILE, carrying: registry.get(CARRY) === true };
+    const { player, room, combat } = this.game;
+    const from = { room: room.def.id, x: player.x / TILE, y: player.y / TILE, carrying: carrying(this.game) };
     // Si lo que falta es vencer a alguien, se busca primero a quien sigue en pie en esta sala.
     const [form, kind] = currentGoal()?.fact.split('.') ?? [];
     if (form === 'kill') {

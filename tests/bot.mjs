@@ -147,12 +147,13 @@ export function installBot({ immortal, routes: ROUTES }) {
       walk(0);
       return pulse('interact', 20);
     }
-    if (mode === 'golpea' && player.grounded && Math.abs(dx) < 8 && Math.abs(up) < 4) {
+    if (mode === 'golpea' && player.grounded && Math.abs(dx) < 12 && Math.abs(up) < 4) {
       walk(0);
       const shut = game.scene.getScene('game').barriers.filter((item) => item.body?.enable).length;
       if (!follow.waited) follow.shut = shut;
       follow.waited = (follow.waited ?? 0) + 1;
-      if (follow.waited > 26 && (shut < follow.shut || follow.waited > 200)) return next();
+      // Con un suceso anotado, insiste hasta que ocurra.
+      if (follow.waited > 26 && (flag ? state.has(flag) : shut < follow.shut || follow.waited > 200)) return next();
       return pulse('attack', 12);
     }
     const { rafts, molten } = game.scene.getScene('game');

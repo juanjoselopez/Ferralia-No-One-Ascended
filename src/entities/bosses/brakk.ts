@@ -6,12 +6,19 @@ import { audio } from '../../audio/engine';
 import { TILE } from '../../config/display';
 import { BOSS_TELEGRAPH_MS } from '../../config/physics';
 import type { GameScene } from '../../scenes/game';
+import { drop, lanes, tremor } from '../../systems/finale';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import { tougher } from '../hard';
+import type { Finisher } from '../ultimate';
 
 const HP = 86;
 /** Cuánto espera a que Rook se dé vuelta. */
 const PATIENCE_MS = 1300;
+/** En Difícil espera menos, se levanta antes, encadena martillazos y pide la carga más seguido. */
+const TOUGH = { patienceMs: 450, tiredMs: 1300, callEvery: 3 } as const;
+/** Ataque final: el suelo tiembla entre tandas de metal que cae, cada una corrida medio paso. */
+const SHIFT_END = { rounds: 4, everyMs: 980, stepPx: 92, warnMs: 820, half: 20, tremorMs: 480 } as const;
 
 export class Brakk extends Boss {
   readonly title = 'boss.brakk';
@@ -32,7 +39,20 @@ export class Brakk extends Boss {
     this.approach();
   }
 
+  /** «Fin del turno»: la carga cae por tandas y, entre una y otra, un martillazo hace saltar todo el suelo. */
+  protected override finisher(): Finisher {
+    const { game } = this;
+    const { rounds, everyMs, stepPx, warnMs, half, tremorMs } = SHIFT_END;
+    return { name: 'ult.brakk', poses: ['brakk/wind', 'brakk/slam', 'brakk/tired'], ms: rounds * everyMs + warnMs + 300, cast: (cue) => {
+      for (let round = 0; round < rounds; round++) {
+        cue(round * everyMs, () => lanes(game, stepPx, round % 2 ? stepPx / 2 : 0).forEach((x) => drop(game, x, this.y, { frame: 'fx/slab/0', warnMs, half })));
+        if (round % 2) cue(round * everyMs + tremorMs, () => tremor(game, this.y, warnMs));
+      }
+    } };
+  }
+
   private approach(): void {
+    if (this.unleash(() => this.approach())) return;
     this.guarded = true;
     this.waited = 0;
     this.perform(() => {
@@ -43,7 +63,7 @@ export class Brakk extends Boss {
       this.loop(this.body.velocity.x ? 'brakk/run' : 'brakk/idle');
       if (this.time > 0) return;
       // De espaldas no se golpea a nadie.
-      if (player.facing === this.facing && this.waited < PATIENCE_MS) {
+      if (player.facing === this.facing && this.waited < tougher<number>(PATIENCE_MS, TOUGH.patienceMs)) {
         this.waited += 40;
         this.body.setVelocityX(0);
         this.loop('brakk/idle');
@@ -52,23 +72,27 @@ export class Brakk extends Boss {
       this.turn++;
       this.guarded = false;
       this.body.setVelocityX(0);
-      if (this.halved && this.turn % 4 === 0) this.call();
+      if (this.turn % tougher<number>(4, TOUGH.callEvery) === 0 && (this.halved || tougher(false, true))) this.call();
       else if (distance > 170 || this.turn % 3 === 0) this.charge();
       else if (this.turn % 3 === 1) this.slam();
       else this.leap();
     }, this.halved ? 620 : 860);
   }
 
-  private slam(): void {
+  /** `again`: detrás de este viene otro. */
+  private slam(again = tougher(false, true)): void {
     audio.sfx('warn');
+    this.face(this.towardsPlayer());
     this.perform(() => {
       if (this.time > 0) return;
       this.body.setVelocityX(this.facing * 130);
       this.pound(46);
       this.perform(() => {
         this.body.setVelocityX(0);
-        if (this.time <= 0) this.approach();
-      }, 820, 'brakk/slam');
+        if (this.time > 0) return;
+        if (again) this.slam(false);
+        else this.approach();
+      }, again ? 420 : 820, 'brakk/slam');
     }, BOSS_TELEGRAPH_MS + 60, 'brakk/wind');
   }
 
@@ -98,7 +122,7 @@ export class Brakk extends Boss {
         this.body.setVelocityX(0);
         this.game.fx.shake(9, 260);
         audio.sfx('boom');
-        this.perform(() => this.time <= 0 && this.approach(), wall ? 1900 : 700, 'brakk/tired');
+        this.perform(() => this.time <= 0 && this.approach(), wall ? tougher<number>(1900, TOUGH.tiredMs) : 700, 'brakk/tired');
       }, 1700, 'brakk/charge');
     }, BOSS_TELEGRAPH_MS + 100, 'brakk/wind');
   }

@@ -86,7 +86,7 @@ export const PIT_ROOMS: RoomDef[] = [
     floors: [{ id: 'mouth.1', strip: [26, 12, 6] }, { id: 'mouth.2', strip: [38, 21, 6] }, { id: 'mouth.3', strip: [12, 30, 6] }],
     props: [...row('drum', 12, 10, 46), ...row('pipe', 21, 14), ...row('filecabinet', 30, 40), ...row('sign/drill', 12, 21), ...row('lamp/on', 40, 44)],
     enemies: [['walker', 16, 21], ['torch', 40, 28], ['tar', 34, 40]],
-    hints: [{ x: 24, range: 6, text: 'hint.drill', until: 'mouth.1' }],
+    hints: [{ x: 24, range: 6, rows: [4, 12], text: 'hint.drill', until: 'mouth.1' }],
     beacon: { x: 7, y: 12, spawn: 'beacon' },
     exits: [{ rect: [0, 8, 1, 4], to: 'q_office', spawn: 'right' }, { rect: [55, 36, 1, 4], to: 'z_offices', spawn: 'top' }],
     spawns: { left: [3, 12], beacon: [7, 12], bottom: [52.5, 40] },

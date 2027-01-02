@@ -10,7 +10,10 @@ import type { GameScene } from '../scenes/game';
 import type { Enemy } from './enemy';
 import { hard } from './hard';
 
-const TIMES = { first: 9000, again: 18000, gather: 1200, rest: 1700, ring: 220 } as const;
+const TIMES = { first: 7000, again: 14000, gather: 1200, rest: 1700, ring: 220 } as const;
+
+/** Con esta parte de la vida suelta el primero aunque no le haya llegado la hora: quien pega mucho también lo ve. */
+const EARLY = 0.65;
 
 /** Programa algo para `ms` después de soltarlo. */
 export type Cue = (ms: number, run: () => void) => void;
@@ -33,25 +36,27 @@ type Part = 'gather' | 'cast' | 'rest';
 export class Ultimate {
   private wait: number = TIMES.first;
   private clock = 0;
+  private used = false;
   private ring = 0;
   private part: Part = 'gather';
   private now?: { finisher: Finisher; then: () => void } | undefined;
   private cues: { at: number; run: () => void }[] = [];
   private shade?: Phaser.GameObjects.Rectangle | undefined;
 
-  constructor(private readonly game: GameScene, private readonly boss: Enemy) {}
+  constructor(private readonly game: GameScene, private readonly boss: Enemy & { hp: number; readonly maxHp: number }) {}
 
   get busy(): boolean {
     return this.now !== undefined;
   }
 
   get ready(): boolean {
-    return hard() && !this.busy && this.wait <= 0;
+    return hard() && !this.busy && (this.wait <= 0 || (!this.used && this.boss.hp <= this.boss.maxHp * EARLY));
   }
 
   begin(finisher: Finisher, then: () => void): void {
     const { game, boss } = this;
     this.now = { finisher, then };
+    this.used = true;
     this.wait = TIMES.again;
     this.clock = this.ring = 0;
     this.part = 'gather';

@@ -31,6 +31,8 @@ export interface Conductor {
   energize(): void;
   /** Si falta el chip que necesita, la Chispa busca otra cosa. */
   ready?(): boolean;
+  /** El chip que Eco usa con esto, tenga Rook el que tenga para pelear. */
+  chip?: Chip;
 }
 
 /** Cada cuánto avisa lo que se puede usar con la Chispa, y desde qué distancia. */
@@ -138,6 +140,28 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.emotes.react(this.uneasy ? 'fear' : 'worry');
   }
 
+  /** Lo que la Chispa tocaría ahora mismo, si hay algo al alcance. */
+  private get node(): Conductor | undefined {
+    const { player } = this.game;
+    const near = ({ x, y }: { x: number; y: number }) => Math.hypot(x - player.x, y - (player.y - 24));
+    // Con la Celda mayor alcanza nodos lejanos.
+    const reach = state.can('cell') ? CELL.sparkPx : SPARK_RANGE_PX;
+    return this.conductors.filter((item) => near(item) < reach && (item.ready?.() ?? true)).sort((a, b) => near(a) - near(b))[0];
+  }
+
+  /** Sin nadie encima, el agua va primero. */
+  private get wantsIce(): boolean {
+    const { player, combat } = this.game;
+    return state.can('frost') && !combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX * 0.6)?.conductive;
+  }
+
+  /** El chip que usaría la Chispa en este momento: el elegido para pelear, o el que pida lo que hay cerca. Lo muestra el ícono de la pantalla. */
+  get suited(): Chip | undefined {
+    const { node } = this;
+    if (node) return node.chip ?? state.chip;
+    return this.wantsIce && this.game.water?.canFreeze ? 'frost' : state.chip;
+  }
+
   spark(): void {
     if (this.cooldown > 0) return;
     this.cooldown = SPARK_COOLDOWN_MS;
@@ -145,10 +169,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
     this.game.time.delayedCall(260, () => this.active && this.play('eco/idle'));
     audio.sfx('spark');
     const { player, combat } = this.game;
-    const near = ({ x, y }: { x: number; y: number }) => Math.hypot(x - player.x, y - (player.y - 24));
-    // Con la Celda mayor alcanza nodos lejanos.
-    const reach = state.can('cell') ? CELL.sparkPx : SPARK_RANGE_PX;
-    const node = this.conductors.filter((item) => near(item) < reach && (item.ready?.() ?? true)).sort((a, b) => near(a) - near(b))[0];
+    const { node } = this;
     if (node) {
       this.bolt(node.x, node.y);
       node.energize();
@@ -158,9 +179,7 @@ export class Eco extends Phaser.GameObjects.Sprite {
     if (state.can('wind') && this.game.air?.clear(player.x, player.y)) return this.gust();
     // Una puerta de tiza no aguanta una ráfaga.
     if (state.can('wind') && this.game.wipes.some((wipe) => wipe({ x: player.x + (player.facing > 0 ? 0 : -90), y: player.y - 50, w: 90, h: 50 }))) return this.gust();
-    const close = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX * 0.6);
-    // Sin nadie encima, el agua va primero.
-    if (state.can('frost') && !close?.conductive && this.game.water?.freeze()) return;
+    if (this.wantsIce && this.game.water?.freeze()) return;
     const enemy = combat.nearestEnemy(player.x, player.y - 20, SPARK_RANGE_PX);
     // Sin nadie a quien descargarse, la Chispa cae al petróleo.
     if (!enemy && this.game.tarfire?.spark(player.x + player.facing * 40, player.y, 60)) return this.game.fx.spark(player.x + player.facing * 40, player.y);

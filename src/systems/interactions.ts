@@ -13,7 +13,7 @@ import { t, type TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { PERSON_FEET, PERSON_HEIGHT } from '../entities/actor';
 import { input } from './input';
-import { NETWORK, reachable } from '../ui/travel';
+import { canTravel } from './network';
 import { Beckon, type Mark } from './beckon';
 import { markOf, nextTalk } from './givers';
 import { leadsTo } from './route';
@@ -39,6 +39,8 @@ const RANGE_PX = 22;
 const MARK_PX = 40;
 const MARK_MAX_PX = 84;
 const HEAD_GAP_PX = 6;
+/** Del eje de una rueda a su marca. */
+const CRANK_PX = 20;
 /** Parte del cuadro de un personaje que ocupa su cuerpo, de los pies a las orejas. */
 const HEAD = 0.82;
 /** Lejos de cualquier sala: lo que está ahí no se ofrece. */
@@ -105,6 +107,15 @@ export class Interactions {
   }
 
   /** Algo que se mira. Lleva una lupa hasta que se leyó lo que dice ahora, y un hito si ahí no hay nada que ver. */
+  /**
+   * Una rueda o una válvula en (x, y): lleva la marca de lo que gira y, de pie junto a ella, también se mueve con el botón de usar.
+   * Golpearla sigue siendo cosa de quien la puso.
+   */
+  addCrank(x: number, y: number, run: () => void, ready: () => boolean = () => true): void {
+    const floor = this.game.room.supportBelow(x, y);
+    this.add({ x, y: floor, range: RANGE_PX, label: 'ui.turn', tall: floor - y + CRANK_PX, mark: () => 'turn', ready, run });
+  }
+
   private addSpot(spot: ExamineDef): void {
     const [x, y] = [spot.x * TILE, spot.y * TILE];
     if (spot.post) this.game.room.decorate(this.game.add.image(x, y + 1, ATLAS, LOOKPOST).setOrigin(0.5, 1).setDepth(DEPTH.prop));
@@ -145,22 +156,18 @@ export class Interactions {
     const image = this.game.add.image(x, y + 1, ATLAS, here() ? 'prop/beacon/on' : 'prop/beacon/off').setOrigin(0.5, 1).setDepth(DEPTH.prop + 4);
     this.beaconGlow = this.game.fx.glow(x, y - 56, 1, true).setVisible(here());
     const { id } = this.game.room.def;
-    // Quien ya descansó aquí y no necesita nada, puede viajar.
-    const rested = () => here() && state.data.hp === state.data.maxHp && state.has(NETWORK) && reachable(id).length > 0;
-    this.add({
-      x, y, range: 24, get label(): TextKey { return rested() ? 'ui.travel' : 'ui.rest'; },
-      run: () => {
-        if (rested()) return this.game.ui.openTravel();
-        state.healFully();
-        const saved = state.save({ room: id, spawn });
-        image.setFrame('prop/beacon/on');
-        this.beaconGlow?.setVisible(true);
-        this.game.player.pose('rook/kneel');
-        this.game.fx.whiteout(160);
-        audio.sfx('save');
-        this.game.ui.toast(saved ? 'ui.saved' : 'ui.unsaved');
-      },
-    });
+    const rest = (): void => {
+      state.healFully();
+      const saved = state.save({ room: id, spawn });
+      image.setFrame('prop/beacon/on');
+      this.beaconGlow?.setVisible(true);
+      this.game.player.pose('rook/kneel');
+      this.game.fx.whiteout(160);
+      audio.sfx('save');
+      this.game.ui.toast(saved ? 'ui.saved' : 'ui.unsaved');
+    };
+    // Sin otro Faro conocido no hay nada que elegir.
+    this.add({ x, y, range: 24, get label(): TextKey { return canTravel(id) ? 'ui.beacon.use' : 'ui.rest'; }, run: () => (canTravel(id) ? this.game.ui.openBeacon(rest) : rest()) });
   }
 
   tick(dt: number): void {

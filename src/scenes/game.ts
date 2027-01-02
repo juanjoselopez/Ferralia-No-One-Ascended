@@ -59,6 +59,7 @@ import { input } from '../systems/input';
 import { Gas } from '../systems/gas';
 import { adjust } from '../systems/gaze';
 import { Gloom, shadeOf } from '../systems/gloom';
+import { ExitGates } from '../systems/exitGates';
 import { Hatches } from '../systems/hatches';
 import { Interactions } from '../systems/interactions';
 import { Lamp } from '../systems/lamp';
@@ -75,7 +76,7 @@ import { addFlood, drawMud, type Flood } from '../systems/river';
 import { missingFor, renew, safeSpot, type Spot } from '../systems/rescue';
 import { Room } from '../systems/room';
 import { Signs } from '../systems/signs';
-import { leadsTo } from '../systems/route';
+import { isOpen, leadsTo } from '../systems/route';
 import { Seismic } from '../systems/seismic';
 import { Spills } from '../systems/spills';
 import { Storm } from '../systems/storm';
@@ -130,6 +131,7 @@ export class GameScene extends Phaser.Scene {
   things!: Interactions;
   private signs!: Signs;
   private hatches!: Hatches;
+  private exitGates!: ExitGates;
   /** Solo en salas a pleno sol. */
   sun?: Sun;
   /** Solo donde hay rayos y espejos. */
@@ -289,6 +291,7 @@ export class GameScene extends Phaser.Scene {
     if (def.smoke) this.air = new Air(this, def.smoke);
     this.signs = new Signs(this);
     this.hatches = new Hatches(this);
+    this.exitGates = new ExitGates(this, (missing) => this.bar(missing));
     this.things = new Interactions(this);
     this.quests = new QuestTracker(this);
     for (const [kind, ex, ey] of def.enemies ?? []) {
@@ -369,6 +372,7 @@ export class GameScene extends Phaser.Scene {
     this.things.tick(dt);
     this.signs.tick();
     this.hatches.tick();
+    this.exitGates.tick();
     this.sun?.tick(dt);
     this.optics?.tick(dt);
     this.molten?.tick(dt);
@@ -439,9 +443,11 @@ export class GameScene extends Phaser.Scene {
     else this.addMiri(column > 3 ? column - 1.2 : column + 1.2, row);
   }
 
-  addBarrier(barrier: Phaser.Physics.Arcade.Image): void {
+  /** `stops` dice cuándo frena a Rook: una salida no frena a quien la cruza en una escena. */
+  addBarrier(barrier: Phaser.Physics.Arcade.Image, stops?: () => boolean): void {
     this.barriers.push(barrier);
-    this.physics.add.collider([this.player, ...this.combat.enemies], barrier);
+    this.physics.add.collider(this.player, barrier, undefined, stops);
+    this.physics.add.collider([...this.combat.enemies], barrier);
   }
 
   isFirmGround(x: number, y: number): boolean {
@@ -606,11 +612,6 @@ export class GameScene extends Phaser.Scene {
   until(done: () => boolean): Promise<void> {
     return new Promise((resolve) => this.watchers.push({ done, resolve }));
   }
-}
-
-/** Una salida puede depender de algo que aún no ocurre. */
-export function isOpen({ requires, until }: ExitDef): boolean {
-  return (!requires || state.has(requires)) && !(until && state.has(until));
 }
 
 function tileRect({ rect: [x, y, w, h] }: ExitDef): Rect {

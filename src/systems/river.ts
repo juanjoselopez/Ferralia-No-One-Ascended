@@ -37,6 +37,9 @@ export function drawMud(game: GameScene): void {
   });
 }
 
+/** Hasta aquí puede separarse el piso de los pies, en px, para que el lugar cuente como firme y no como una cubierta que se va. */
+const FIRM_PX = 4;
+
 export class Flood {
   private clock: number;
   private surface: number;
@@ -54,6 +57,9 @@ export class Flood {
 
   /** Mientras está detenido no corre el reloj; lo usa la primera sirena, que se explica sola. */
   held = false;
+
+  /** Donde lo seco se mueve, como la cubierta de la Draga: a dónde vuelve quien cae al agua, allí donde esté en ese momento. */
+  raft?: () => { x: number; y: number };
 
   /** Empieza la sirena en este instante. */
   call(): void {
@@ -112,11 +118,13 @@ export class Flood {
       audio.sfx('boom');
       fx.shake(5, 900);
     }
-    if (player.grounded && player.y <= this.high + 2 && room.supportBelow(player.x, player.y - 2) < room.heightPx) Object.assign(this.refuge, { x: player.x, y: player.y });
+    // Solo cuenta el piso de la sala: guardar el sitio donde estuvo algo que se mueve devolvía a Rook al aire, y otra vez al agua, sin fin.
+    if (player.grounded && player.y <= this.high + 2 && room.supportBelow(player.x, player.y - 2) - player.y <= FIRM_PX) Object.assign(this.refuge, { x: player.x, y: player.y });
     if (!this.running || player.y - 6 < this.surface) return;
     player.hurt(1, player.x + 1, false, 'water');
-    player.safe.x = this.refuge.x;
-    player.safe.y = this.refuge.y;
+    const dry = this.raft?.() ?? this.refuge;
+    player.safe.x = dry.x;
+    player.safe.y = dry.y;
     player.returnToSafety();
   }
 

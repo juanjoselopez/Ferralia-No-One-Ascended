@@ -6,7 +6,7 @@ import type { BodyBox } from './actor';
 import { Enemy, type Hit, type HitResult } from './enemy';
 import { BLAZE } from '../config/physics';
 import { haste, toughness } from './menace';
-import { tempo } from './tempo';
+import { pressure, tempo } from './tempo';
 import { type Finisher, Ultimate } from './ultimate';
 
 /** Lo que la barra de vida necesita saber de un jefe. */
@@ -81,9 +81,10 @@ export abstract class Boss extends Enemy implements BossView {
       this.body.setVelocityX(0);
       return;
     }
-    const pace = tempo(this.anims.currentAnim?.key);
+    const pose = this.anims.currentAnim?.key;
+    const pace = tempo(pose);
     // Solo se apuran las esperas y los avisos; un golpe en curso dura siempre lo mismo.
-    const quick = dt * (pace > 1 ? pace * this.hurry : 1);
+    const quick = dt * (pace > 1 ? pace * this.hurry : 1) * pressure(pose);
     this.time -= quick;
     this.ultimate.tick(dt);
     this.act(quick);

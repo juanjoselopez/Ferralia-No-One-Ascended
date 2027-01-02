@@ -153,7 +153,7 @@ function addHatch(game: GameScene, x: number, y: number, w: number, wx: number, 
   });
   const image = game.add.image(wx, wy, ATLAS, 'prop/sluicewheel').setScale(1.3).setDepth(DEPTH.prop + 5);
   let done = false;
-  game.combat.hittables.push({ rect: { x: wx - 22, y: wy - 22, w: 44, h: 46 }, onHit: () => {
+  const open = (): void => {
     if (done) return;
     done = true;
     audio.sfx('gate');
@@ -164,7 +164,9 @@ function addHatch(game: GameScene, x: number, y: number, w: number, wx: number, 
       plate.body.enable = false;
       game.tweens.add({ targets: plate, x: plate.x + (i ? 1 : -1) * 3 * TILE, alpha: 0, duration: 420 });
     });
-  } });
+  };
+  game.combat.hittables.push({ rect: { x: wx - 22, y: wy - 22, w: 44, h: 46 }, onHit: open });
+  game.things.addCrank(wx, wy, open, () => !done);
 }
 
 export const crestStories: Record<string, Story> = { h_walk: walk, h_ledger: wind, h_hall: hall, h_wall: wall };

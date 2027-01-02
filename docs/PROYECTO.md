@@ -147,6 +147,9 @@ Son inspiración de género y sensación, no material para copiar. Todos los per
 | 2027-01-02 | Los cuatro primeros niveles de las armas piden más experiencia; la Llave llega al 3 al vencer a GARM-7 y al 4, en el capítulo 1 | Pedido del autor: su Llave ya estaba en nivel 3 antes de GARM-7. Reemplaza la curva del 2026-12-31 |
 | 2027-01-02 | La Encrucijada pierde su Faro y el Campamento conserva el suyo | Pedido del autor: sobraba uno de los dos. Claude eligió cuál |
 | 2027-01-02 | En el Relevo, la compuerta se cierra, separa a Rook y a Miri, y se abre para siempre al cortar una pesa | El autor pidió darle una vuelta de tuerca; la idea es de Claude, por confirmar |
+| 2027-01-02 | Lo que falta para seguir se ve: una compuerta con el ícono del poder, nunca una pared invisible | Pedido del autor |
+| 2027-01-02 | En un Faro se elige entre descansar y viajar, y el viaje se hace sobre el mapa | Pedido del autor: nadie se aprende rápido los nombres de las ciudades. Reemplaza la lista |
+| 2027-01-02 | En difícil, Brakk, Inés y el Desagüe también tienen ataque final, y todos los jefes presionan más | El autor los sintió muy fáciles. Los ataques son de Claude, por confirmar |
 | 2027-01-02 | El Senescal tiene un único sprite, el del capítulo 12 | Pedido del autor |
 | 2026-12-23 | Disparo cargado en el capítulo 2; chips elementales desde el 3 | Propuesta, según la trama |
 
@@ -225,6 +228,16 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 ## Registro de cambios
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
+
+### 2027-01-02 · Catorce notas del autor sobre los capítulos 2 y 3
+
+- **Salidas:** las que piden un poder o esperan a la historia se cierran con una compuerta que muestra qué falta, y se abre delante de Rook cuando vuelve con él.
+- **Faros:** menú para descansar o viajar. El viaje se elige en el mapa, de Faro en Faro, con las misiones y lo que falta explorar a la vista.
+- **Modo difícil:** los jefes avisan y descansan menos. Brakk («Fin del turno»), Inés («Tasación total») y el Desagüe («Cuarenta años de una vez») estrenan ataque final, que sale antes de que la pelea llegue a la mitad. El fuego de la huida de Crisol acelera si se queda atrás. Inés deja menos tiempo libre también en normal.
+- **Errores:** el remolcador no tenía salida; en la Draga se caía al agua sin fin; los consejos salían lejos de lo suyo; el del balde salía sin balde; en las Esclusas internas el agua subía por encima del piso.
+- **Se entiende mejor:** marca sobre las ruedas que giran, y ya no hay ruedas rojas de adorno; junto al chip y a las armas está la tecla que los cambia, y el ícono del chip adelanta cuál usará Eco.
+- **Sin validar por una persona:** la dificultad nueva de esos jefes y de la huida.
+- **Archivos principales:** `src/systems/exitGates.ts` y `network.ts`; `src/ui/travel.ts`; `src/entities/hard.ts` y `ultimate.ts`; `src/entities/bosses/brakk.ts`, `ines.ts` y `drain.ts`. **Prueba:** `node tests/signals.mjs`. Cómo funciona: [DISENO_TECNICO.md](DISENO_TECNICO.md#faros).
 
 ### 2027-01-02 · Treinta y siete notas del autor sobre el prólogo y los capítulos 1 y 2
 

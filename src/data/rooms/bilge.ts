@@ -45,7 +45,7 @@ export const BILGE_ROOMS: RoomDef[] = [
     props: [...row('barrel', 18, 6), ...row('chalkmark', 15, 12), ...row('crate', 12, 90)],
     enemies: [['lamprey', 32, 28], ['lamprey', 70, 28]],
     pickups: [{ kind: 'gear', id: 'gear.blackwater', x: 50, y: 6 }, { kind: 'item', id: 'late.2', x: 68, y: 8, talk: 'C10-late' }],
-    hints: [{ x: 14, range: 4, text: 'hint.wash', until: 'C10-wash' }, { x: 50, range: 7, text: 'hint.wheelshot', until: 'water.dead' }],
+    hints: [{ x: 14, range: 4, rows: [8, 18], text: 'hint.wash', until: 'C10-wash' }, { x: 50, range: 7, rows: [6, 19], text: 'hint.wheelshot', until: 'water.dead' }],
     exits: [{ rect: [0, 14, 1, 4], to: 'bi_row', spawn: 'right' }, { rect: [99, 8, 1, 4], to: 'bi_tanks', spawn: 'left' }],
     spawns: { left: [3, 18], right: [96.5, 12] },
   },

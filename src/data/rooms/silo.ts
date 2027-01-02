@@ -18,7 +18,7 @@ export const SILO_ROOMS: RoomDef[] = [
     enemies: [['porter', 14, 62], ['wire', 40, 70], ['porter', 40, 44], ['diver', 46, 60], ['porter', 14, 26], ['signal', 30, 14]],
     antennas: [{ id: 'night.10', x: 47, y: 15 }],
     pickups: [{ kind: 'gear', id: 'gear.warhead', x: 5, y: 42 }, { kind: 'item', id: 'tag11.23', x: 50, y: 60 }, { kind: 'item', id: 'tag11.24', x: 4, y: 24 }],
-    hints: [{ x: 28, range: 9, text: 'hint.spiral', until: 'net.shaft.1' }],
+    hints: [{ x: 28, range: 9, rows: [56, 78], text: 'hint.spiral', until: 'net.shaft.1' }],
     exits: [{ rect: [0, 74, 1, 4], to: 're_cerberus', spawn: 'right' }, { rect: [55, 11, 1, 4], to: 'si_inventory', spawn: 'left' }],
     spawns: { top: [3, 78], left: [3, 78], right: [52.8, 15] },
   },

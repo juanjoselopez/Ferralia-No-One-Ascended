@@ -5,7 +5,7 @@ import { GOALS, type Place, THREADS } from '../data/goals';
 import { type QuestDef, QUESTS } from '../data/quests';
 import { getRoom, ROOMS } from '../data/rooms';
 import { isPresent, lingers } from '../core/world';
-import { NETWORK } from '../ui/travel';
+import { NETWORK } from './network';
 import { questStatus, questStep } from './progress';
 
 /** Dónde está quien busca, en baldosas. */
@@ -75,6 +75,11 @@ function placesInRooms(fact: string): Place[] {
 export function placesOf(fact: string, { carrying = false, cleared }: Partial<Seeker> = {}): Place[] {
   const listed = GOALS[fact]?.filter((place) => !(place.until && state.done(place.until)) && (!place.needs || state.done(place.needs)) && (place.carrying ?? carrying) === carrying);
   return (listed ?? placesInRooms(fact)).filter(({ room }) => room !== cleared);
+}
+
+/** Una salida puede depender de algo que aún no ocurre. */
+export function isOpen({ requires, until }: ExitDef): boolean {
+  return (!requires || state.has(requires)) && !(until && state.has(until));
 }
 
 /** Sala a la que de verdad lleva una salida: algunas cambian con la historia. */

@@ -202,17 +202,14 @@ if (only !== 'encargos') {
       s.ui.openTravel();
     });
     await g.wait(300);
-    return g.page.evaluate(() => {
-      const ui = window.ferralia.game.scene.getScene('ui');
-      return ui.children.list.flatMap((child) => (child.list ?? [child]).map((item) => item.text ?? '')).join(' ');
-    });
+    return g.page.evaluate(() => window.ferralia.game.scene.getScene('ui').menu.menu.stops.map(({ room }) => room.id).join(' '));
   };
   const aboard = await travelTexts('en_hall');
-  check('a bordo, los Faros solo llevan a otros Faros del barco', aboard.length > 0 && !/Linterna|Puerto Salvia/.test(aboard), aboard.slice(0, 200));
+  check('a bordo, los Faros solo llevan a otros Faros del barco', aboard.length > 0 && !/lantern|s_square/.test(aboard), aboard.slice(0, 200));
   const after = await travelTexts('fo_lock', { plus: ['ch10.done', 'C11-01', 'C11-eco'] });
-  check('en la esclusa todavía no se puede volver: nadie sabe que Rook está con vida', !/Linterna|Puerto Salvia/.test(after), after.slice(0, 200));
+  check('en la esclusa todavía no se puede volver: nadie sabe que Rook está con vida', !/lantern|s_square/.test(after), after.slice(0, 200));
   const back = await travelTexts('fo_lock', { plus: ['ch10.done', 'C11-01', 'C11-eco', 'ch11.done'] });
-  check('después del capítulo 11, el Faro lleva a cualquier lugar', /Linterna|Puerto Salvia/.test(back), back.slice(0, 200));
+  check('después del capítulo 11, el Faro lleva a cualquier lugar', /lantern|s_square/.test(back), back.slice(0, 200));
 }
 if (only === 'poderes') {
   if (g.errors.length) console.error(g.errors.slice(0, 5));

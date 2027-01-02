@@ -9,17 +9,24 @@ import { DEPTH, TILE } from '../../config/display';
 import { ATLAS } from '../../core/assets';
 import { state } from '../../core/state';
 import type { GameScene } from '../../scenes/game';
+import { curtain } from '../../systems/finale';
 import { Boss } from '../boss';
 import type { Conductor } from '../eco';
 import type { Hit, HitResult } from '../enemy';
+import { tougher } from '../hard';
+import type { Finisher } from '../ultimate';
 
 const HP = { first: 88, again: 112 } as const;
 /** Cinco franjas que cubren todo el suelo, de borde a borde. */
 const ZONES = 5;
 const ZONE_W = (38 * TILE) / ZONES;
 const ZONE_H = 6.4 * TILE;
-const COUNT = { writeMs: 300, thinkMs: 900, everyMs: 470, blastMs: 320 } as const;
-const STAB = { warnMs: 520, ms: 300, speed: 430 } as const;
+const COUNT = { writeMs: 300, thinkMs: 740, everyMs: 430, blastMs: 320 } as const;
+const STAB = { warnMs: 470, ms: 300, speed: 430 } as const;
+/** En Difícil cuenta y se recupera más rápido, da una estocada más y suma una andanada de hojas. */
+const TOUGH = { count: { writeMs: 190, thinkMs: 520, everyMs: 360, blastMs: 320 }, warnMs: 400, stalk: 0.6, rest: 0.65, volleyMs: 380 } as const;
+/** Ataque final: todo el suelo estalla salvo una franja, y cada vez es otra. */
+const APPRAISAL = { rounds: 5, firstMs: 1250, everyMs: 1150, warnMs: 1000 } as const;
 /** Techos donde se sube: centro y fila. También los usa la sala. */
 export const LEDGES = [[9, 15], [20, 12], [31, 15]] as const;
 
@@ -42,8 +49,27 @@ export class Ines extends Boss {
     this.stalk();
   }
 
+  private get pace(): (typeof COUNT) | (typeof TOUGH)['count'] {
+    return tougher<(typeof COUNT) | (typeof TOUGH)['count']>(COUNT, TOUGH.count);
+  }
+
+  /** «Tasación total»: solo una franja vale algo, y siempre es vecina de la anterior. */
+  protected override finisher(): Finisher {
+    const { game } = this;
+    const { rounds, firstMs, everyMs, warnMs } = APPRAISAL;
+    return { name: 'ult.ines', poses: ['ines/write', 'ines/throw', 'ines/tired'], ms: firstMs + rounds * everyMs + warnMs, cast: (cue) => {
+      let safe = Math.max(0, Math.min(ZONES - 1, Math.floor((game.player.x - TILE) / ZONE_W)));
+      for (let round = 0; round < rounds; round++) cue(round * everyMs, () => {
+        const ways = [-1, 1].filter((way) => safe + way >= 0 && safe + way < ZONES);
+        safe += Phaser.Utils.Array.GetRandom(ways) ?? 0;
+        curtain(game, { gap: TILE + (safe + 0.5) * ZONE_W, half: ZONE_W / 2 - 6, floor: this.floor, warnMs: round ? warnMs : firstMs, color: 0xe8e0d0 });
+      });
+    } };
+  }
+
   /** Mantiene la distancia justa para contar. */
   private stalk(): void {
+    if (this.unleash(() => this.stalk())) return;
     this.body.setAllowGravity(true);
     this.perform(() => {
       const dx = this.game.player.x - this.x;
@@ -58,8 +84,8 @@ export class Ines extends Boss {
       const step = this.turn % 4;
       if (step === 1) this.count();
       else if (step === 3) this.vault();
-      else this.aim(this.halved ? 2 : 1);
-    }, this.halved ? 560 : 900);
+      else this.aim((this.halved ? 2 : 1) + tougher(0, 1));
+    }, (this.halved ? 520 : 760) * tougher<number>(1, TOUGH.stalk));
   }
 
   /** Escribe uno, dos, tres, cuatro, cinco. Después, en ese orden, estallan. */
@@ -81,13 +107,16 @@ export class Ines extends Boss {
       chalk.forEach((spot) => game.eco?.conductors.splice(game.eco.conductors.indexOf(spot), 1));
     };
     this.once('destroy', clear);
-    const writing = COUNT.writeMs * ZONES;
-    const total = writing + COUNT.thinkMs + COUNT.everyMs * ZONES + 500;
+    const { writeMs, thinkMs, everyMs } = this.pace;
+    const writing = writeMs * ZONES;
+    const total = writing + thinkMs + everyMs * ZONES + 500;
+    // Desde la mitad de su vida, y siempre en Difícil, no se queda mirando cómo estallan.
+    let thrown = !tougher(this.halved, true);
     this.perform(() => {
       const past = total - this.time;
       this.face(this.towardsPlayer());
       signs.forEach((item, n) => {
-        if (!item.shown && past > n * COUNT.writeMs) {
+        if (!item.shown && past > n * writeMs) {
           item.shown = true;
           item.sign.setVisible(true);
           item.area.setVisible(true);
@@ -96,16 +125,20 @@ export class Ines extends Boss {
           // A media vida hay que acordarse.
           if (this.halved) game.tweens.add({ targets: item.sign, alpha: 0, delay: 620, duration: 260 });
         }
-        if (!item.blown && past > writing + COUNT.thinkMs + (this.again ? ZONES - 1 - n : n) * COUNT.everyMs) {
+        if (!item.blown && past > writing + thinkMs + (this.again ? ZONES - 1 - n : n) * everyMs) {
           item.blown = true;
           item.sign.setVisible(false);
           this.blast(item.x, item.area);
         }
       });
+      if (!thrown && past > writing + thinkMs + everyMs * 2.5) {
+        thrown = true;
+        this.sheets();
+      }
       if (this.time > 0) return;
       clear();
       this.off('destroy', clear);
-      this.rest(this.halved ? 750 : 1050);
+      this.rest(this.halved ? 700 : 900);
     }, total, 'ines/write');
   }
 
@@ -142,7 +175,7 @@ export class Ines extends Boss {
     this.face(this.towardsPlayer());
     audio.sfx('warn');
     this.game.fx.spark(this.x, this.y - 36);
-    this.perform(() => this.time <= 0 && this.stab(thrusts), this.halved ? STAB.warnMs * 0.82 : STAB.warnMs, 'ines/wind');
+    this.perform(() => this.time <= 0 && this.stab(thrusts), tougher<number>(STAB.warnMs, TOUGH.warnMs) * (this.halved ? 0.82 : 1), 'ines/wind');
   }
 
   /** La vara de medir también sirve para esto. */
@@ -173,18 +206,19 @@ export class Ines extends Boss {
     this.perform(() => {
       const k = Math.min(1, 1 - this.time / 520);
       this.body.reset(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 50);
-      if (this.time <= 0) this.scatter(this.halved ? 3 : 2);
+      if (this.time <= 0) this.scatter((this.halved ? 3 : 2) + tougher(0, 1));
     }, 520, 'ines/jump');
   }
 
   private scatter(volleys: number): void {
     let thrown = 0;
-    const total = 420 + volleys * 520;
+    const everyMs = tougher<number>(520, TOUGH.volleyMs);
+    const total = 420 + volleys * everyMs;
     audio.sfx('warn');
     this.perform(() => {
       this.face(this.towardsPlayer());
       const past = total - this.time;
-      if (past > 420 + thrown * 520 && thrown < volleys) {
+      if (past > 420 + thrown * everyMs && thrown < volleys) {
         thrown++;
         this.sheets();
       }
@@ -210,7 +244,7 @@ export class Ines extends Boss {
     this.perform(() => {
       this.body.setVelocityX(0);
       if (this.time <= 0 && this.grounded) this.stalk();
-    }, ms, 'ines/tired');
+    }, ms * tougher<number>(1, TOUGH.rest), 'ines/tired');
   }
 
   override shock(): void {
