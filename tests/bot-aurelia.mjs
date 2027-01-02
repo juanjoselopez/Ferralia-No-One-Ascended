@@ -74,16 +74,16 @@ export function installAurelia({ choice = 'dawn' } = {}) {
       if (stand(it, scene.shares.sockets[goal[3]].x) && Math.abs(up) < 24) hand(it);
       else rest(it);
     },
-    /** Con la mochila: salta dos veces y mantiene. [columna, fila, 'vuela']. */
-    vuela(it) {
+    /** Con la mochila: salta dos veces y mantiene. [columna, fila, 'asciende']. */
+    asciende(it) {
       const { player, dx, up, walk, press, frame, next, follow, route, goal } = it;
       if (player.grounded && Math.abs(dx) < 20 && Math.abs(up) < 5) return next();
       if (player.grounded && up < -40) {
         const back = route.slice(0, follow.step).findLastIndex(([, row]) => Math.abs(row * T - player.y) < 5);
         if (back >= 0) return void Object.assign(follow, { step: back, waited: 0 });
       }
-      // «vuela» sube derecho y recién arriba se corre; «cruza» va en diagonal.
-      walk(Math.abs(dx) > 5 && (goal[2] === 'cruza' || up < 2) ? Math.sign(dx) : 0);
+      // «asciende» sube derecho y recién arriba se corre; «surca» va en diagonal.
+      walk(Math.abs(dx) > 5 && (goal[2] === 'surca' || up < 2) ? Math.sign(dx) : 0);
       if (player.grounded) return press('jump', frame % 8 < 6);
       const { velocity } = player.body;
       press('jump', velocity.y < -30 || (player.airJumpUsed ? up > -10 : frame % 4 < 2));
@@ -105,7 +105,7 @@ export function installAurelia({ choice = 'dawn' } = {}) {
     },
   });
 
-  window.botModes.cruza = window.botModes.vuela;
+  window.botModes.surca = window.botModes.asciende;
 
   // --------------------------------------------------------------- jefes
 

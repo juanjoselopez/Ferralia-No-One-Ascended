@@ -86,7 +86,7 @@ const CASES = [
   ['gear.canopy.glass', 'in_canopy', 'right', [76, 18], [[76, 18], [62, 8, 'gancho', [1]]], 'hook'],
   ['sleeve.4', 'in_tray', 'right', [72, 22], [[72, 22], [68.5, 17, 'sube'], [72, 12, 'sube'], [86, 12]]],
   ['gear.bubbles', 'me_bubbles', 'top', [5, 26], [[5, 26], [8, 22, 'sube'], [10.5, 18, 'sube'], [14, 15, 'sube'], [8, 12, 'sube'], [4, 12]]],
-  ['core.valves', 'me_valves', 'left', [54, 30], [[52, 30], [54, 30, 'llave'], [76, 30, 'espera', 'rust.valves'], [84, 30]]],
+  ['core.valves', 'me_valves', 'left', [54, 30], [[52, 30], [54, 30, 'llave'], [76, 30, 'aguarda', 'rust.valves'], [84, 30]]],
   ['item.order', 'me_store', 'door', [32, 19], [[32, 19], [36, 15, 'sube'], [42, 12, 'sube'], [53, 12]]],
   ['gear.rain', 'me_rain', 'right', [51, 18], [[51, 18], [54, 14, 'sube'], [60, 10, 'sube'], [65, 10]]],
   ['sleeve.6', 'ca_desk', 'left', [46, 22], [[46, 22], [50, 17, 'sube'], [56, 12, 'sube'], [65, 12]]],

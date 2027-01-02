@@ -25,7 +25,18 @@ export function installMill() {
     press('dash', state.can('dash') && player.airJumpUsed && Math.abs(dx) > 70 && player.body.velocity.y > 20 && frame % 4 < 2);
   }
 
-  window.botModes = {
+  /**
+   * Todos los capítulos suman sus modos al mismo objeto. Un nombre repetido pisaba al del capítulo anterior
+   * y dejaba al bot trabado muy lejos de ahí; ahora se avisa al instalarlo.
+   */
+  window.botModes = new Proxy({}, {
+    set(modes, name, run) {
+      if (name in modes) throw new Error(`El bot ya tiene un modo «${String(name)}»: elige otro nombre`);
+      modes[name] = run;
+      return true;
+    },
+  });
+  Object.assign(window.botModes, {
     /** Se columpia de las argollas nombradas y aterriza en [columna, fila]. */
     gancho(it) {
       const { player, room, follow, goal, walk, press, next, frame, dx, up } = it;
@@ -271,7 +282,7 @@ export function installMill() {
       walk(0);
       follow.throw = 1;
     },
-  };
+  });
 
   /** La cabaña tiene tres salidas: qué toca según lo ya vivido. */
   window.botErrand = (id) => {

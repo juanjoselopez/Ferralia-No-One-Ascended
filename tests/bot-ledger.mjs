@@ -94,8 +94,8 @@ export function installLedger() {
       press('jump', player.grounded ? blocked(it, Math.sign(dx)) && frame % 8 < 6 : player.body.velocity.y < 0);
     },
 
-    /** Dispara hacia arriba a una rueda: [columna, fila, 'dispara', estanque, nivel]. */
-    dispara(it) {
+    /** Dispara hacia arriba a una rueda: [columna, fila, 'apunta', estanque, nivel]. */
+    apunta(it) {
       const { goal, scene, press, pulse, next } = it;
       if (Math.abs(scene.water.basins[goal[3]].goal - goal[4] * T) < 3) return press('up', false), press('shoot', false), next();
       if (stand(it, goal[0] * T)) press('up', true), pulse('shoot', 24);

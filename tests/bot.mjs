@@ -609,9 +609,26 @@ export function installBot({ immortal, routes: ROUTES }) {
     else press('jump', !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0);
   }
 
+  /** El Desagüe: espera en la repisa más cercana a que un barril lo atasque, y baja al agua a golpearlo. */
+  function unclog({ player, room }, boss) {
+    ['jump', 'attack', 'shoot', 'dash', 'up', 'down', 'left', 'right', 'spark'].forEach((action) => press(action, false));
+    const dx = boss.x - player.x;
+    if (boss.jammed) {
+      if (Math.abs(dx) > 30 || Math.sign(dx) !== player.facing) walk(Math.sign(dx));
+      if (player.wade.afloat) press('jump', frame % 14 < 8);
+      return pulse('attack', 17);
+    }
+    const ledges = room.def.platforms.map(([x, y, w]) => ({ x: (x + w / 2) * 16, y: y * 16 }));
+    const ledge = ledges.sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    const gap = ledge.x - player.x;
+    if (Math.abs(gap) > 8) walk(Math.sign(gap));
+    if (player.y > ledge.y + 4) press('jump', player.grounded || player.wade.afloat ? frame % 14 < 8 : !player.airJumpUsed && player.body.velocity.y > -30 ? frame % 4 < 2 : player.body.velocity.y < 0);
+  }
+
   function fight(scene, boss) {
     const { player, room } = scene;
     if (window.botFights?.({ scene, player, room, frame, walk, press, pulse }, boss)) return;
+    if (boss.whirl) return unclog(scene, boss);
     if (boss.wheels) return open(scene, boss);
     if (boss.coolers) return cool(scene, boss);
     if (boss.onStage) return audit(scene, boss);

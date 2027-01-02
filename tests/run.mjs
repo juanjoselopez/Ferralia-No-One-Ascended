@@ -53,6 +53,8 @@ mkdirSync('/tmp/shots', { recursive: true });
 const g = await openGame();
 const from = process.argv.find((arg) => arg.startsWith('--desde='))?.slice(8);
 if (from && ORDER.indexOf(from) > ORDER.indexOf('u_nest')) DONE.abilities.push('dive');
+/** El agarre lo deja Rattigan: sin él, de la sala que sigue no se sale. */
+if (from === 'u_climb') DONE.abilities.push('grip');
 /** El capítulo 10 tiene su propio estado: lo que le quitaron y lo que recuperó en cada sala. */
 const TENTH = LEDGER_ORDER.includes(from);
 const NINTH = /^(va|gr|di|so|cu|al)_/.test(from ?? '');

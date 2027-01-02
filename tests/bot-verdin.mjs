@@ -50,8 +50,8 @@ export function installVerdin() {
       if (stand(it, goal[0] * T - 16, 1)) pulse('attack', 40);
     },
 
-    /** Espera lo que haga falta a que algo se abra: [columna, fila, 'espera', suceso]. */
-    espera(it) {
+    /** Espera lo que haga falta a que algo se abra: [columna, fila, 'aguarda', suceso]. */
+    aguarda(it) {
       if (state.has(it.goal[3])) return it.next();
       if (!brawl(it)) stand(it, it.goal[0] * T);
     },
