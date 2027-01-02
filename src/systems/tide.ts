@@ -5,6 +5,7 @@ import { DEPTH, TILE } from '../config/display';
 import { LIQUID_TINT, TIDE } from '../config/liquids';
 import { settings } from '../core/state';
 import type { GameScene } from '../scenes/game';
+import { overrun } from './pursuit';
 
 export class Tide {
   /** Altura de la superficie, en px de la sala. */
@@ -12,8 +13,8 @@ export class Tide {
   private burn = 0;
   private readonly image: Phaser.GameObjects.Graphics;
 
-  /** `from` y `top` son alturas en px: dónde empieza y dónde se detiene. */
-  constructor(private readonly game: GameScene, private readonly from: number, private readonly top: number) {
+  /** `from` y `top` son alturas en px: dónde empieza y dónde se detiene. `chase`: se huye de ella, y alcanzar a Rook cuesta como en toda huida; en la pelea de un jefe, no. */
+  constructor(private readonly game: GameScene, private readonly from: number, private readonly top: number, private readonly chase = true) {
     this.level = from;
     this.image = game.add.graphics().setDepth(DEPTH.front - 1);
   }
@@ -35,7 +36,9 @@ export class Tide {
     const { player, spills } = this.game;
     this.burn = TIDE.burnMs;
     spills.touch();
-    player.hurt(1, player.x + player.facing, false, 'poison');
+    const ahead = player.x + player.facing;
+    if (this.chase) overrun(player, ahead, 'poison');
+    else player.hurt(1, ahead, false, 'poison');
     player.leap(TIDE.push);
     audio.sfx('splash');
   }

@@ -89,7 +89,9 @@ export const LANCE = { ms: 560, showMs: 260, damage: 7, speed: 620, flightMs: 42
 export const WATER = { floatPx: 24, afloatPx: 36, lift: 7, rise: 150, sink: 130, accel: 1700, swimFactor: 0.82, dashFactor: 0.5, levelSpeed: 74 } as const;
 
 /** Barro: cuánto frena, cuánto hunde quieto y en marcha (px por segundo), y hasta dónde se aguanta. */
-export const MUD = { factor: 0.55, still: 30, moving: 9, deepPx: 26 } as const;
+export const MUD = { factor: 0.55, still: 38, moving: 12, deepPx: 26 } as const;
+/** En Difícil traga más rápido: caminando se aguanta cerca de segundo y medio antes de tener que saltar. */
+export const MUD_HARD = { still: 56, moving: 19 } as const;
 
 /** Crecidas: aviso de la sirena y duración de cada tramo. */
 export const FLOOD = { warnMs: 4200, riseMs: 620, stayMs: 2600, fallMs: 1300 } as const;

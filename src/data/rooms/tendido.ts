@@ -16,7 +16,7 @@ export const LINE_ROOMS: RoomDef[] = [
     beacon: { x: 13, y: 22, spawn: 'beacon' },
     enemies: [['bat', 34, 12]],
     hints: [{ x: 19.5, range: 3, text: 'hint.cable' }],
-    exits: [{ rect: [5, 19, 3, 3], to: 'roofs', spawn: 'cabin', door: true, requires: 'C8-02' }, { rect: [71, 18, 1, 4], to: 'te_lines', spawn: 'left' }],
+    exits: [{ rect: [5, 19, 3, 3], to: 'roofs', spawn: 'cabin', door: true, by: 'down', requires: 'C8-02' }, { rect: [71, 18, 1, 4], to: 'te_lines', spawn: 'left' }],
     spawns: { cabin: [7, 22], beacon: [13, 22], right: [68.5, 22] },
   },
   {

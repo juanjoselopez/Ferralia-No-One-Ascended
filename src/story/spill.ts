@@ -1,13 +1,15 @@
 /** La Mancha y Candil: el Cabeceador, y la noche en que un pueblo ve las estrellas. */
-import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
 import { state } from '../core/state';
 import { PIT_FLAG } from '../core/world';
 import { BOSS_XP } from '../data/skills';
 import { Nodder } from '../entities/bosses/nodder';
+import { tougher } from '../entities/hard';
+import type { TextKey } from '../i18n';
 import type { GameScene } from '../scenes/game';
 import { addBoss, bossFight } from './bosses';
+import { EternalFlame } from './eternalFlame';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
 import { walk } from './walking';
@@ -59,15 +61,13 @@ const nod: Story = (game) => {
   if (state.has('nodder.dead')) return;
   void (async () => {
     const boss = addBoss(game, new Nodder(game, 27 * TILE, 19 * TILE));
-    await bossFight(game, { boss, flag: 'nodder.dead', subtitle: 'boss.nodder.sub', intro: 'C5-nod', hint: 'hint.nodder', xp: BOSS_XP.minor, after: 'tar' });
+    await bossFight(game, { boss, flag: 'nodder.dead', subtitle: 'boss.nodder.sub', intro: 'C5-nod', hint: tougher<TextKey>('hint.nodder', 'hint.nodder.hard'), xp: BOSS_XP.minor, after: 'tar' });
     if (game.once('C5-nod-end')) await game.talk('C5-nod-end');
     game.ui.notice('ui.found', 'item.valve');
   })();
 };
 
 // ----------------------------------------------------------------- Candil
-
-const ETERNAL_COLUMN = 52;
 
 const pier: Story = (game) => {
   if (state.has(PIT_FLAG)) {
@@ -76,8 +76,8 @@ const pier: Story = (game) => {
     return;
   }
   game.fx.motes(0xffc070, true, 8);
-  game.fx.glow(ETERNAL_COLUMN * TILE, 12 * TILE, 4.5);
-  if (state.has('C5-exit-2')) return burnOut(game);
+  const flame = new EternalFlame(game);
+  if (state.has('C5-exit-2')) return burnOut(game, flame);
   if (state.has('C5-04')) return;
   const miri = game.things.addPerson('miri', 16, 19, true);
   game.things.addPerson('candida', 24, 19, true);
@@ -106,16 +106,14 @@ function gather(game: GameScene): void {
 }
 
 /** Sin el Pozo, la llama vive de lo que quedó en las tuberías. */
-function burnOut(game: GameScene): void {
+function burnOut(game: GameScene, flame: EternalFlame): void {
   gather(game);
   audio.music('song');
-  const flame = game.children.list.find((child): child is Phaser.GameObjects.Image => 'frame' in child && (child as Phaser.GameObjects.Image).frame?.name === 'prop/eternal');
   void game.wait(1500).then(async () => {
     await game.ui.talk('C5-10');
-    if (flame) game.tweens.add({ targets: flame, scaleY: 0.35, alpha: 0.7, duration: 4200, ease: 'Sine.inOut' });
-    await game.wait(4300);
-    audio.sfx('lanternOff');
     audio.music('none');
+    await flame.goOut();
+    await game.wait(700);
     await game.ui.closeCurtain('fade');
     await game.wait(1400);
     state.set(PIT_FLAG);

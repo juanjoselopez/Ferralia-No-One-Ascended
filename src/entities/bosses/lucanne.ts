@@ -276,7 +276,7 @@ export class Lucanne extends Boss {
   private ascend(): void {
     const { game, floor } = this;
     game.spills.clear();
-    this.tide = new Tide(game, floor + 14, RISE.stopRow * TILE);
+    this.tide = new Tide(game, floor + 14, RISE.stopRow * TILE, false);
     this.touchDamage = 1;
     if (!this.steps.length) {
       const rows = Math.floor((floor / TILE - 5 - 15) / STEPS.every);

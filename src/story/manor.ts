@@ -9,8 +9,10 @@ import { BOSS_XP } from '../data/skills';
 import { Cardo, type Stage } from '../entities/bosses/cardo';
 import type { GameScene } from '../scenes/game';
 import type { Hittable } from '../systems/combat';
+import { overrun } from '../systems/pursuit';
 import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
+import { placeSprout } from './sprout';
 import type { Story } from './index';
 import { setDown } from './passing';
 import { sawdust } from './stumps';
@@ -170,7 +172,7 @@ const run: Story = (game) => {
     });
     if (wait < 0 && Math.random() < dt / 140) game.fx.puff(front + 10, 19 * TILE, 1.4);
     if (wait < 0 && Math.random() < dt / 900) game.fx.shake(3, 200);
-    if (player.x < front + 20 && player.hurt(1, front - 40, false)) front = player.x - AVALANCHE.retreatPx;
+    if (player.x < front + 20 && overrun(player, front - 40)) front = player.x - AVALANCHE.retreatPx;
   });
   void game.wait(700).then(async () => {
     if (!state.has('C4-run')) {
@@ -240,9 +242,9 @@ function addWedge(game: GameScene): void {
   }
 }
 
-/** El brote se queda en la mesa desde esa noche, pase lo que pase después en la sala. */
-export function sproutOnTable(game: GameScene): void {
-  if (state.has('C4-end')) game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
+/** El brote se queda sobre la radio desde esa noche, pase lo que pase después en la sala. */
+export function sproutOnRadio(game: GameScene): void {
+  if (state.has('C4-end')) placeSprout(game);
 }
 
 /** La Linterna, de noche: un tarro con un brote. Devuelve true si la escena ocurre ahora. */
@@ -251,7 +253,8 @@ export function jarSprout(game: GameScene): boolean {
   if (state.has('C4-end')) return false;
   const { player, ui } = game;
   player.frozen = true;
-  player.body.reset(44 * TILE, 19 * TILE);
+  // Deja la radio a la vista: ahí va a quedar el brote.
+  player.body.reset(42.4 * TILE, 19 * TILE);
   player.face(1);
   const miri = game.things.addPerson('miri', 47.5, 19, true);
   game.things.addPerson('barnaby', 38, 17, true);
@@ -259,7 +262,7 @@ export function jarSprout(game: GameScene): boolean {
   void game.wait(1300).then(async () => {
     ui.letterbox(true);
     await ui.talk('C4-end');
-    setDown(game, game.add.image(43.6 * TILE, 19 * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6));
+    setDown(game, placeSprout(game));
     miri.setFlipX(true);
     await game.wait(1600);
     state.set('C4-end');

@@ -1,6 +1,6 @@
 /**
  * Barón Cardo. 1: embiste, y siembra cardos; frena en seco antes de tocar el vidrio y queda abierto.
- * 2: lanza discos que rebotan; un golpe a tiempo se los devuelve.
+ * 2: lanza sierras que rebotan; un golpe a tiempo se las devuelve. Cómo vuelan está en `cardoSaws.ts`.
  * 3: sin cúpula, defiende el árbol con el cuerpo. No se lo vence a golpes: hay que dejar entrar el viento.
  */
 import type { Element } from '../../config/ailments';
@@ -11,11 +11,12 @@ import { ATLAS } from '../../core/assets';
 import { state } from '../../core/state';
 import type { GameScene } from '../../scenes/game';
 import type { Hittable } from '../../systems/combat';
-import { around } from '../../systems/hazards';
 import { lacking } from '../../rush/run';
 import { Boss } from '../boss';
 import type { Hit, HitResult } from '../enemy';
+import { hard, tougher } from '../hard';
 import type { Finisher } from '../ultimate';
+import { EASY, Saws, TOUGH, type Volley } from './cardoSaws';
 
 const HP = 156;
 /** Vida, de 0 a 1, con la que empieza cada etapa. */
@@ -25,7 +26,14 @@ export const GLASS = { left: 13.4 * TILE, right: 26.6 * TILE } as const;
 const CHARGE = { warnMs: 640, speed: 330, maxMs: 1500, stunMs: 1500 } as const;
 const LUNGE = { warnMs: 520, ms: 260, speed: 300, reachPx: 56 } as const;
 const THISTLE = { ms: 9500, max: 5, growMs: 420 } as const;
-const DISC = { speed: 172, ms: 5200, backSpeed: 340, damage: 8 } as const;
+/** Sierras: aviso, cuánto queda abierto después de tirarlas y al recibir una de vuelta. */
+const HURL = { warnMs: 600, openMs: 900, backMs: 1100 } as const;
+/** En Difícil da menos respiro entre ataques, y con varias sierras sueltas prefiere embestir. */
+const HURL_HARD = { warnMs: 600, openMs: 520, backMs: 800 } as const;
+const MOST_SAWS = 4;
+/** Cuánto camina antes de elegir: en las dos primeras etapas y en la última. */
+const STALK = { ms: 980, lastMs: 760 } as const;
+const STALK_HARD = { ms: 640, lastMs: 520 } as const;
 /** Soplidos que hacen falta, y descanso entre uno y otro. */
 const GUSTS = { needed: 3, restMs: 3200 } as const;
 /** Ataque final: aros de espinas que se abren desde él. Cada uno pasa por los huecos del anterior. */
@@ -51,12 +59,15 @@ export class Cardo extends Boss {
   private gusts = 0;
   private gustRest = 0;
   private bruises = 0;
+  private volleys = 0;
+  private readonly saws: Saws;
   private readonly floor: number;
 
   constructor(game: GameScene, x: number, y: number, private stage: Stage) {
     super(game, x, y, 'cardo/idle/0', { w: 26, h: 56, feet: 80 }, HP);
     this.hp = Math.round(HP * START[stage]);
     this.floor = y;
+    this.saws = new Saws(game, this, y);
     this.loop('cardo/idle');
     game.eco?.conductors.push({ x: 20 * TILE, y: y - 70, ready: () => this.stage === 3 && this.active && this.gustRest <= 0 && this.hp > 0 && state.can('wind'), energize: () => this.gust() });
     this.once('destroy', () => this.thistles.splice(0).forEach((thistle) => this.uproot(thistle)));
@@ -94,7 +105,7 @@ export class Cardo extends Boss {
       if (this.time > 0 || this.unleash(() => this.stalk())) return;
       this.turn++;
       this.choose(Math.abs(dx));
-    }, this.stage === 3 ? 760 : 980);
+    }, this.stage === 3 ? tougher<number>(STALK.lastMs, STALK_HARD.lastMs) : tougher<number>(STALK.ms, STALK_HARD.ms));
   }
 
   protected override finisher(): Finisher {
@@ -125,11 +136,11 @@ export class Cardo extends Boss {
       else if (distance < 80) this.lunge(1);
       else this.wind();
     } else if (this.stage === 2) {
-      if (pick % 2) this.hurl(pick === 3 ? 2 : 1);
+      if (pick % 2 && this.saws.loose < MOST_SAWS) this.hurl(pick === 3 ? EASY.two : EASY.one);
       else if (distance < 90) this.lunge(2);
       else this.wind();
     } else if (distance < 90) this.lunge(2);
-    else if (pick === 2) this.hurl(1);
+    else if (pick === 2 || (hard() && pick === 0)) this.hurl(EASY.one);
     else this.wind();
   }
 
@@ -228,62 +239,32 @@ export class Cardo extends Boss {
     thistle.sprite.destroy();
   }
 
-  private hurl(count: number): void {
+  /** Tira una tanda de sierras. En Difícil alterna las suyas, sin importar cuál le pidan. */
+  private hurl(easy: Volley): void {
+    const { warnMs, openMs } = tougher<Record<'warnMs' | 'openMs', number>>(HURL, HURL_HARD);
+    const volley = tougher<Volley>(easy, TOUGH[this.volleys++ % TOUGH.length] ?? easy);
     this.body.setVelocityX(0);
     this.face(this.towardsPlayer());
     this.guarding = false;
     audio.sfx('warn');
     this.perform(() => {
       if (this.time > 0) return;
-      for (let i = 0; i < count; i++) this.disc(this.facing, i ? -1.1 : -0.55);
-      audio.sfx('missile');
-      this.daze(900);
-    }, 600, 'cardo/throw');
+      const lastMs = Math.max(...volley.map(({ ms }) => ms));
+      let thrown = 0;
+      this.perform(() => {
+        for (let next = volley[thrown]; next && next.ms <= lastMs - this.time; next = volley[++thrown]) {
+          this.face(this.towardsPlayer());
+          this.saws.toss(this.facing, next);
+          audio.sfx('missile');
+        }
+        if (this.time <= 0) this.daze(openMs);
+      }, lastMs, 'cardo/throw');
+    }, warnMs, 'cardo/throw');
   }
 
-  /** Rebota por la sala. Golpeado con la llave, vuelve a su dueño. */
-  private disc(way: number, slope: number): void {
-    const { game } = this;
-    const sprite = game.add.sprite(this.x + way * 20, this.y - 46, ATLAS, 'fx/sawdisc/0').setDepth(DEPTH.fx).play('fx/sawdisc').setScale(1.4).setTint(0xe0b0ff);
-    const norm = Math.hypot(1, slope);
-    let [vx, vy] = [(way / norm) * DISC.speed, (slope / norm) * DISC.speed];
-    let left: number = DISC.ms;
-    let returned = false;
-    const target: Hittable = { rect: around(sprite.x, sprite.y, 14), onHit: () => {
-      if (returned) return;
-      returned = true;
-      sprite.clearTint();
-      audio.sfx('clank');
-      game.combat.hitStop(70);
-    } };
-    game.combat.hittables.push(target);
-    sprite.once('destroy', () => {
-      const { hittables } = game.combat;
-      if (hittables.includes(target)) hittables.splice(hittables.indexOf(target), 1);
-    });
-    game.combat.hazards.list.push({ sprite, tick: (dt) => {
-      left -= dt;
-      if (returned && this.active) {
-        const [dx, dy] = [this.x - sprite.x, this.y - 30 - sprite.y];
-        const far = Math.hypot(dx, dy) || 1;
-        [vx, vy] = [(dx / far) * DISC.backSpeed, (dy / far) * DISC.backSpeed];
-        if (far < 24) {
-          this.takeHit({ damage: DISC.damage, x: sprite.x, y: sprite.y, kind: 'shot', heavy: true });
-          game.fx.boom(sprite.x, sprite.y, 1);
-          if (this.hp > 0) this.daze(1100);
-          return false;
-        }
-      }
-      sprite.x += (vx * dt) / 1000;
-      sprite.y += (vy * dt) / 1000;
-      if (!returned) {
-        if (sprite.x < 1.8 * TILE || sprite.x > 38.2 * TILE) vx = Math.abs(vx) * (sprite.x < 20 * TILE ? 1 : -1);
-        if (sprite.y < 3 * TILE || sprite.y > this.floor - 12) vy = Math.abs(vy) * (sprite.y < 8 * TILE ? 1 : -1);
-        game.combat.hazards.strike(around(sprite.x, sprite.y, 10), sprite.x - vx);
-      }
-      target.rect = around(sprite.x, sprite.y, 16);
-      return left > 0;
-    } });
+  /** Le devolvieron una sierra. */
+  onReturn(): void {
+    if (this.hp > 0) this.daze(tougher<number>(HURL.backMs, HURL_HARD.backMs));
   }
 
   /** Eco sopla junto al árbol: la cúpula cede un poco más. */

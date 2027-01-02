@@ -229,6 +229,20 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2027-01-02 · Cardo, el Cabeceador, las huidas y la llama de Candil
+
+- **Pedido:** ocho notas del autor, jugando los capítulos 4 y 5 en Difícil.
+- **Casas altas y La orilla verde:** se bajaba por una escalera y se volvía por una puerta lateral. Ahora se vuelve subiendo por la misma escalera. Lo mismo con el teleférico del Tendido y la caseta del lago.
+- **Las chapas:** la enredadera estaba en medio de la sala y se saltaba. Ahora tapa la salida entera.
+- **Cardo, en Difícil:** tira tandas de tres sierras. Unas ruedan por el suelo; las que vuelan se clavan en la pared, tiemblan y salen otra vez hacia Rook. Descansa menos.
+- **El Cabeceador, en Difícil:** su gas envenena y avanza hacia Rook, él sabe encenderlo, sus picotazos apuntan adonde Rook va y siempre levantan una ola. Estrena ataque final, «El campo respira».
+- **Huidas:** lo que persigue a Rook quita la mitad de la vida total, en todas las dificultades: la oficina de Crisol, la presa, la última corta, el derrumbe de la veta, la Torre de Lucanne y la subida del capítulo 11. Las crecidas del Cauce quedaron igual: ahí se espera en un refugio, no se huye.
+- **Barro, petróleo y grano:** hunden un tercio más rápido. En Difícil, el doble que antes.
+- **La Linterna:** el brote de Miri va sobre la radio, en todas sus escenas.
+- **Candil:** la llama es una animación con chispas y luz que respira. La noche en que se apaga se ahoga, intenta volver varias veces y queda humo.
+- **Jugador automático:** se trababa en Los anillos porque cuatro instrucciones de capítulos distintos se llamaban igual y la última pisaba a las otras. Ahora un nombre repetido falla al empezar. También aprendió a vencer al Desagüe.
+- **Archivos principales:** `src/systems/pursuit.ts`, `src/entities/bosses/cardoSaws.ts`, `src/entities/bosses/nodder.ts`, `src/story/eternalFlame.ts`, `tools/art/eternalflame.py` y `src/story/sprout.ts`. **Pruebas:** `node tests/hard.mjs cardo,nodder` y `node tests/rules.mjs`.
+
 ### 2027-01-02 · El viaje en la Draga, Miri en el agua y la salida hacia Rattigan
 
 - **Pedido:** tres notas del autor. La salida del conducto hacia Rattigan se veía cortada, como un precipicio; el viaje en la Draga no se leía como un viaje en barco; y Miri se hundía donde Rook flota. También pidió que el Impulso empuje menos en el agua.

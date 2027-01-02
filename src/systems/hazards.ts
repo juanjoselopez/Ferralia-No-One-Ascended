@@ -237,6 +237,13 @@ export class Hazards {
     this.list.push(this.arc('fx/chalk/0', x, y, tx, ty, 0.75, () => undefined));
   }
 
+  /** Chispa en arco: no pega casi nada, pero enciende el gas donde cae. */
+  ember(x: number, y: number, tx: number, ty: number): void {
+    const ember = this.arc('fx/flame/0', x, y, tx, ty, 0.6, () => undefined, false);
+    ember.sprite.play('fx/flame');
+    this.list.push({ ...ember, fire: true });
+  }
+
   /** Frasco en arco: donde se rompe, derrama. */
   flask(liquid: Liquid, x: number, y: number, tx: number, ty: number, seconds = 0.8): void {
     const flask = this.arc(`fx/flask/${liquid}`, x, y, tx, ty, seconds, (lx, ly) => {

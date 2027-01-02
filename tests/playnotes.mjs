@@ -30,7 +30,8 @@ const data = await g.page.evaluate(() => {
   return { open, blind, twins };
 });
 check('ninguna puerta deja un hueco por arriba', !data.open.length, data.open.join(', '));
-check('toda bajada y subida se ve', data.blind.every((name) => name.startsWith('r_wreck')), data.blind.join(', '));
+// En el pecio y en la última parada del Tendido, la escotilla y la cabina las dibuja su escena.
+check('toda bajada y subida se ve', data.blind.every((name) => /^(r_wreck|te_dock)/.test(name)), data.blind.join(', '));
 check('los molinetes que se usan no aparecen como adorno', !data.twins.length, data.twins.join(', '));
 
 // ------------------------------------------------------ entrar corriendo

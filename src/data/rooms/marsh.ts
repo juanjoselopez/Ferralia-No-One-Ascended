@@ -71,7 +71,7 @@ export const VERGE_ROOMS: RoomDef[] = [
     props: [...row('door', 19, 6), ...row('ledgerdesk', 19, 14), ...row('files', 19, 20), ...row('jars', 19, 32)],
     enemies: [['reagent', 30, 19]],
     pickups: [{ kind: 'relic', id: 'relic.22', x: 37, y: 12 }],
-    exits: [{ rect: [5, 16, 2, 3], to: 'li_lake', spawn: 'hut', door: true, by: 'up' }],
+    exits: [{ rect: [5, 16, 2, 3], to: 'li_lake', spawn: 'hut', door: true }],
     spawns: { door: [6, 19] },
   },
 ];

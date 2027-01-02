@@ -340,7 +340,7 @@ Casa Cardo    Azotea ─ Vestíbulo ─ Sala de maderas ─ Escalera de caoba �
 
 **Subjefa: Inés, otra vez.** Cuenta hacia atrás y las marcas estallan al revés. El Viento borra la tiza.
 
-**Jefe: Barón Cardo, tres fases.** 1: embiste, pero frena en seco antes de tocar el vidrio. 2: lanza discos que rebotan; un golpe a tiempo se los devuelve. 3: con la cúpula rota ya no se lo vence a golpes: hay que hacer soplar a Eco junto al árbol tres veces. **Da el Disco sierra:** C durante el Impulso.
+**Jefe: Barón Cardo, tres fases.** 1: embiste, pero frena en seco antes de tocar el vidrio. 2: lanza discos que rebotan; un golpe a tiempo se los devuelve. En Difícil salen de a tres: unos ruedan por el suelo y otros se clavan en la pared y vuelven a apuntar. 3: con la cúpula rota ya no se lo vence a golpes: hay que hacer soplar a Eco junto al árbol tres veces. **Da el Disco sierra:** C durante el Impulso.
 
 **La última corta.** Río abajo sobre un tronco, con una avalancha detrás. Se saltan las sierras, se pasa sobre los muros con el Garfio y al final el Disco corta la soga del acopio.
 
@@ -386,7 +386,7 @@ El Pozo          Oficina ─ Boca del Pozo ─ Oficinas enterradas ─ Capas ─
 | Quemador | Cuelga de las torres y sopla fuego en línea | El Viento le devuelve la llama |
 | Ausentes | Ver [el Ala Cerrada](#el-ala-cerrada-área-de-terror) | Alumbrar a tiempo |
 
-**Subjefe: el Cabeceador.** Una bomba suelta. Cada picotazo abre un escape de gas: se lo atrae hasta uno abierto y se dispara de lejos.
+**Subjefe: el Cabeceador.** Una bomba suelta. Cada picotazo abre un escape de gas: se lo atrae hasta uno abierto y se dispara de lejos. En Difícil ese gas envenena, sigue a Rook y el Cabeceador sabe encenderlo.
 
 **Subjefe: el Goteo.** Con tres lámparas encendidas va por la más lejana a Rook; alumbrado de cerca se encoge y muestra el núcleo. A media vida le tapa el ojo a Eco y se pelea de oído: siempre gotea del lado por el que va a salir.
 

@@ -112,7 +112,7 @@ def stilt_house(kind):
 
 
 def eternal(on=True):
-    """La llama de Candil: una antorcha del tamaño de una casa. Apagada, solo queda la chimenea."""
+    """La torre de la llama de Candil, del tamaño de una casa. Encendida, la boca está al rojo; el fuego se anima aparte, en eternalflame.py."""
     c = Canvas(150, 250)
     for dx in (-34, 34):
         c.part([cap(75 + dx, 250, 75 + dx * .3, 128, 4, 3)], RUST, shade=2)
@@ -122,13 +122,7 @@ def eternal(on=True):
     c.part([box(66, 118, 84, 250)], "#5E5668", shade=5)
     c.part([poly((56, 128), (52, 112), (98, 112), (94, 128))], "#7A7288", shade=3)
     c.rivets([(60, 120), (75, 121), (90, 120)], "#7A7288")
-    if on:
-        c.outline()
-        c.flat([poly((54, 114), (38, 76), (50, 84), (42, 44), (60, 64), (68, 8), (84, 54), (104, 30), (100, 72), (114, 66), (98, 114))], EMBER)
-        c.flat([poly((60, 114), (52, 82), (62, 78), (66, 40), (80, 66), (92, 56), (92, 88), (92, 114))], FLAME)
-        c.flat([poly((68, 114), (64, 92), (74, 64), (84, 90), (84, 114))], HOT)
-        return c.image()
-    c.flat([ell(75, 112, 20, 2.4)], "#1E1824")
+    c.flat([ell(75, 112, 20, 2.4)], HOT if on else "#1E1824")
     return c.outline().image()
 
 

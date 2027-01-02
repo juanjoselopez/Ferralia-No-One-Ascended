@@ -19,10 +19,14 @@ export interface Cloud {
   left: number;
   puffs: { image: Phaser.GameObjects.Image; x: number; y: number; phase: number }[];
   gone?: boolean;
+  /** Gas de Difícil: avanza hacia Rook a estos px por segundo, y respirarlo envenena. */
+  hunts?: number;
 }
 
 const PUFF_AREA = 1100;
 const DENSE = 0.5;
+/** Tinte del que envenena: más verde que el del petróleo. */
+const TOXIC = 0xb8e86a;
 /** Separación con que el fuego salta de una nube a otra. */
 const JUMP_PX = 26;
 const grown = ({ x, y, w, h }: Rect, by: number): Rect => ({ x: x - by, y: y - by, w: w + by * 2, h: h + by * 2 });
@@ -86,9 +90,22 @@ export class Gas {
     this.ignite(grown(rect, JUMP_PX), true);
   }
 
+  /** Se arrastra hacia Rook y lo envenena si se queda adentro. */
+  private hunt(cloud: Cloud, speed: number, dt: number): void {
+    const { player, room, ailments } = this.game;
+    const { rect } = cloud;
+    const gap = player.x - (rect.x + rect.w / 2);
+    const step = Math.sign(gap) * Math.min(Math.abs(gap), (speed * dt) / 1000);
+    const x = Math.max(TILE, Math.min(room.widthPx - TILE - rect.w, rect.x + step));
+    for (const puff of cloud.puffs) puff.x += x - rect.x;
+    rect.x = x;
+    if (cloud.full >= 0.5 && overlaps(rect, player.hitbox())) ailments.add('poison');
+  }
+
   tick(dt: number): void {
     const { combat, time } = this.game;
     for (const cloud of this.clouds) {
+      if (cloud.hunts && !cloud.gone) this.hunt(cloud, cloud.hunts, dt);
       if (cloud.fuse > 0) {
         cloud.fuse -= dt;
         if (cloud.fuse <= 0) this.explode(cloud);
@@ -99,6 +116,7 @@ export class Gas {
       }
       const goal = cloud.gone ? 0 : DENSE * cloud.full * Math.min(1, cloud.left / 900);
       for (const { image, x, y, phase } of cloud.puffs) {
+        if (cloud.hunts) image.setTint(TOXIC);
         image.setPosition(x + Math.sin(time.now / 1100 + phase) * 7, y + Math.cos(time.now / 900 + phase) * 4);
         image.alpha += (goal - image.alpha) * Math.min(1, dt / 160);
       }

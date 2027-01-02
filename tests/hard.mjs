@@ -165,8 +165,11 @@ if (!only) {
     const asked = await menu();
     await g.shot('hard-ask');
     if (hard) await g.tap('ArrowDown');
-    await g.tap('Enter');
-    await g.tap('Enter');
+    // Dificultad, modo asistido y consejos: cada pregunta se acepta como viene.
+    for (let i = 0; i < 3; i++) {
+      await g.tap('Enter');
+      await g.wait(200);
+    }
     await g.page.waitForFunction(() => window.ferralia.game.scene.isActive('game'), null, { timeout: 20_000 });
     return asked;
   };
@@ -227,7 +230,7 @@ if (!only) {
 }
 
 await g.page.evaluate(() => window.ferralia.game.loop.stop());
-const ids = ['garm', 'brakk', 'drain', 'ines', 'rattigan', 'king', 'ossia', 'corwen', 'cardo', 'varga', 'basalto', 'lucanne', 'kade', 'harrow', 'auditor', 'argument', 'meridian'];
+const ids = ['garm', 'brakk', 'drain', 'ines', 'rattigan', 'king', 'ossia', 'corwen', 'cardo', 'nodder', 'varga', 'basalto', 'lucanne', 'kade', 'harrow', 'auditor', 'argument', 'meridian'];
 for (const id of ids.filter((one) => !only || only.includes(one))) {
   const chase = CHASERS.includes(id);
   const take = await g.page.evaluate(record, { id, chase });
@@ -240,6 +243,61 @@ for (const id of ids.filter((one) => !only || only.includes(one))) {
     const still = take.frames.some((rects) => rects.some(([x, y, w, h]) => take.start.x - 7 < x + w && take.start.x + 7 > x && y < take.floor && y + h > take.floor - 34));
     check(`${id}: se esquiva caminando y saltando (${seconds} s, piso ${take.floor}, pies ${take.feet.map(Math.round)}, x ${Math.round(take.start.x)})${ok ? '' : ` sin salida a los ${at} s`}${still ? '' : ', y quieto no pega'}`, ok && !take.after);
   }
+}
+/** Corre en la página. Hace que Cardo tire una tanda de sierras y anota las zonas que hieren hasta que se gastan. */
+async function volley(which) {
+  const { game, rush, RIVALS } = window.ferralia;
+  const { room, spawn } = RIVALS.find((rival) => rival.id === 'cardo');
+  rush.start(false);
+  const offer = { rival: 'cardo', level: 3, reward: { kind: 'heart' } };
+  rush.data.offers = [offer];
+  rush.engage(offer, false);
+  for (const key of ['title', 'credits', 'game', 'ui', 'rush']) game.scene.stop(key);
+  game.scene.start('ui');
+  game.scene.start('game', { room, spawn: spawn ?? 'left', by: 'fade' });
+  let clock = window.__clock ?? game.loop.time;
+  Date.now = () => Math.round(1.8e12 + clock);
+  const scene = () => game.scene.getScene('game');
+  const step = async () => {
+    clock += 1000 / 60;
+    game.headlessStep(clock, 1000 / 60);
+    scene().cameras?.main?.preRender();
+    await null;
+  };
+  const boss = () => scene().combat?.enemies.find((enemy) => enemy.scripted);
+  for (let i = 0; i < 1200 && (!rush.opened || !boss() || scene().player.frozen); i++) await step();
+  const foe = boss();
+  const { player, combat } = scene();
+  foe.ultimate.wait = Infinity;
+  foe.ultimate.used = true;
+  foe.stage = 2;
+  foe.volleys = which;
+  player.body.reset(foe.x + (foe.x > 320 ? -190 : 190), 304);
+  player.hurt = () => false;
+  const frames = [];
+  let now = [];
+  combat.hazards.strike = (rect) => (now.push([rect.x, rect.y, rect.w, rect.h]), false);
+  const start = { x: player.x, y: player.y };
+  foe.hurl([]);
+  for (let i = 0; i < 480; i++) {
+    now = [];
+    // Solo importan las sierras: después de tirarlas se queda donde está.
+    if (foe.saws.loose && i > 110) foe.perform(() => undefined, Infinity);
+    await step();
+    frames.push(now);
+  }
+  window.__clock = clock;
+  const width = scene().room.widthPx;
+  rush.leave();
+  game.scene.start('title');
+  await step();
+  return { start, frames, width, floor: 304 };
+}
+
+if (!only || only.includes('cardo')) for (const which of [0, 1]) {
+  const take = await g.page.evaluate(volley, which);
+  const { ok, at } = escape(take);
+  check(`cardo: la tanda de sierras ${which + 1} se esquiva caminando y saltando${ok ? '' : `, sin salida a los ${at} s`}`, ok && take.frames.some((rects) => rects.length >= 2));
 }
 check(`sin errores del navegador ${g.errors.slice(0, 3).join(' | ')}`, !g.errors.length);
 await g.browser.close();

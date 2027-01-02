@@ -10,6 +10,7 @@ import { HOVER_PX } from '../entities/eco';
 import { Gloom } from '../systems/gloom';
 import { around } from '../systems/hazards';
 import { input } from '../systems/input';
+import { overrun } from '../systems/pursuit';
 import type { Story } from './index';
 import { intoShadow } from './passing';
 import { stride } from './walking';
@@ -326,7 +327,7 @@ class Slide {
       this.haze = 170;
       dust(game, this.front + 26 + Math.random() * 20, game.room.floorBelow(Math.max(20, this.front + 30), player.y - 30), 0.9 + Math.random() * 0.8);
     }
-    if (player.x < this.front + 16 && player.hurt(1, this.front - 40, false)) this.front = player.x - SLIDE.retreatPx;
+    if (player.x < this.front + 16 && overrun(player, this.front - 40)) this.front = player.x - SLIDE.retreatPx;
     this.draw(delta);
   }
 

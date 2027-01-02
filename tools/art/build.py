@@ -31,6 +31,7 @@ from refinery_props import refinery_frames
 from rush import rush_frames
 from scenery import ORDER, backdrops, tone
 from ship import ship_frames
+from eternalflame import flame_frames
 from stations import station_frames
 from sunken_props import sunken_frames
 from tide import tide_frames
@@ -46,7 +47,7 @@ OUT = HERE.parent.parent / "src" / "assets"
 ATLAS = 4096
 TALLEST = 8192   # Lo que admite casi cualquier placa de video
 DRAWN = (people_frames, creature_frames, emote_frames, undercity_frames, station_frames, glass_frames, mirror_frames, forge_frames, tide_frames, harbor_frames, prop_frames, portrait_frames,
-         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames, wayfinding_frames, ship_frames)
+         interface_frames, timber_frames, grove_frames, refinery_frames, quarry_frames, verdin_frames, voltage_frames, hull_frames, ledger_frames, sunken_frames, aurelia_frames, arsenal_frames, wayfinding_frames, ship_frames, flame_frames)
 
 # Nombres que ya se repetían: vale el último, y sobre ese se pintaron los decorados. No agregar más: un objeto nuevo lleva nombre propio.
 REDRAWN = {"prop/desk", "prop/cabin", "prop/bucket", "prop/throne", "fx/ping/0", "fx/target/0"}

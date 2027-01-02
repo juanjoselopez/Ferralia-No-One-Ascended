@@ -6,6 +6,7 @@ import { ATLAS } from '../core/assets';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { goIn } from './passing';
+import { SPROUT } from './sprout';
 import { walk } from './walking';
 
 /** La Linterna: se decide tomar el tren. Devuelve true si la escena ocurre ahora. */
@@ -102,12 +103,11 @@ export function lightLeftOn(game: GameScene): boolean {
   player.setVisible(false);
   game.things.npcs.forEach((npc) => npc.destroy());
   game.eco?.setVisible(false);
-  const sprout = { x: 43.6 * TILE, y: 19 * TILE - 34 };
   const eco = game.add.sprite(41.2 * TILE, 19 * TILE - 54, ATLAS, 'eco/idle/0').setDepth(DEPTH.player + 1).play('eco/idle');
   game.tweens.add({ targets: eco, y: eco.y - 5, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   const night = game.add.rectangle(0, 0, game.room.widthPx, game.room.heightPx, 0x080a1c, 0.56).setOrigin(0).setDepth(DEPTH.front + 1);
   const beam = game.add.graphics().setDepth(DEPTH.front + 2);
-  for (const [spread, alpha] of [[24, 0.1], [15, 0.12], [7, 0.14]] as const) beam.fillStyle(0xe0f4ff, alpha).fillTriangle(eco.x + 6, eco.y + 2, sprout.x + 12, sprout.y - spread, sprout.x + 12, sprout.y + spread);
+  for (const [spread, alpha] of [[24, 0.1], [15, 0.12], [7, 0.14]] as const) beam.fillStyle(0xe0f4ff, alpha).fillTriangle(eco.x + 6, eco.y + 2, SPROUT.x + 12, SPROUT.y - spread, SPROUT.x + 12, SPROUT.y + spread);
   const miri = game.things.addPerson('miri', 52, 19, true);
   audio.music('song');
   ui.letterbox(true);

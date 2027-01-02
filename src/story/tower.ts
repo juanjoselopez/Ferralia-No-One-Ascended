@@ -11,6 +11,7 @@ import { BOSS_XP } from '../data/skills';
 import { tougher } from '../entities/hard';
 import { Ossia, PERCHES } from '../entities/bosses/ossia';
 import type { GameScene } from '../scenes/game';
+import { overrun } from '../systems/pursuit';
 import { addBoss, bossFight } from './bosses';
 import { reveal } from './endings';
 import { ambush } from './forge';
@@ -194,7 +195,7 @@ const escape: Story = (game) => {
         fx.shake(4, 300);
         fx.puff(player.x + (Math.random() - 0.3) * 300, room.heightPx * 0.3, 1.4);
       }
-      if (player.x < front + 14 && player.hurt(1, front - 40, false, 'fire')) front = player.x - fire.retreatPx;
+      if (player.x < front + 14 && overrun(player, front - 40, 'fire')) front = player.x - fire.retreatPx;
     }
     wall.setPosition(front, 0).setDisplaySize(Math.max(1, front + 200), room.heightPx);
     flames.forEach((flame, i) => (flame.x = front - 4 - i * 14));

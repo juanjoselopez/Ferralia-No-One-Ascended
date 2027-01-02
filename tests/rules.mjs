@@ -181,6 +181,62 @@ check(`sin callejones ${world.shut}`, !world.shut.length);
 // En el Ala Cerrada se baja al Fondo y se sale por la escalera del Patio; del Pozo se sube por La salida.
 check(`se puede volver por donde se llegó (${world.oneWay.join(', ')})`, world.oneWay.every((path) => /dock|shaft|g_focus|f_escape|s_tower|c_ducts|a_back|a_leak|z_exit|up_run|^fu_base|^ve_hall|^hu_hedge|^lb_index|^ck_china|^sn_board|^mr_|^f[ab]_|^nu_core|^os_hall/.test(path)));
 
+// Quien baja por un lado vuelve subiendo por el mismo lado: la salida junto a la que se aparece es la inversa de la que se tomó.
+// El caño del Reparto dobla bajo el suelo: se cae por él y se sale caminando por su boca.
+const turned = await g.page.evaluate(() => {
+  const REACH = 6;
+  const OPPOSITE = { up: 'down', down: 'up' };
+  const rooms = [...window.ferralia.rooms.values()];
+  return rooms.flatMap((room) => room.exits.flatMap(({ to, spawn, by }) => {
+    const there = window.ferralia.rooms.get(to);
+    const [x, y] = there.spawns[spawn];
+    const beside = there.exits.filter((back) => back.to === room.id && Math.hypot(back.rect[0] + back.rect[2] / 2 - x, back.rect[1] + back.rect[3] - y) < REACH);
+    return beside.length && !beside.some((back) => back.by === OPPOSITE[by]) ? [`${room.id} → ${to}`] : [];
+  }));
+});
+check(`se vuelve por el mismo lado por el que se llegó (${turned.join(', ')})`, turned.every((path) => /re_square → av_metro|av_metro → re_square/.test(path)));
+
+// Una enredadera tapa su paso entero: arriba tiene pared, y no alcanza con saltarla.
+const leaps = await g.page.evaluate(() => [...window.ferralia.rooms.values()].flatMap((room) => (room.thickets ?? []).filter(({ column, floor }) => {
+  const top = floor - 5;
+  return ![column, column + 1].some((x) => room.solids.some(([left, up, w, h]) => x >= left && x < left + w && top >= up && top < up + h));
+}).map(({ id }) => id)));
+check(`ninguna enredadera se salta por arriba (${leaps.join(', ')})`, !leaps.length);
+
+// En toda huida, lo que persigue a Rook le quita la mitad de la vida total cuando lo alcanza.
+for (const [room, spawn, ...flags] of [['f_escape', 'left', 'C2-13'], ['ba_run', 'left'], ['h_wall', 'bottom', 'C3-wall'], ['up_run', 'start']]) {
+  await g.enter(room, spawn, { flags: ['prologue.done', ...flags], hp: 5 });
+  const left = await g.page.evaluate(async () => {
+    const { game, state, input } = window.ferralia;
+    const begun = performance.now();
+    for (let n = 0; performance.now() - begun < 15_000 && state.data.hp === state.data.maxHp; n++) {
+      input.touch('interact', Boolean(game.scene.getScene('game').player?.frozen) && n % 12 < 6);
+      await new Promise(requestAnimationFrame);
+    }
+    input.touch('interact', false);
+    return [state.data.maxHp, state.data.hp];
+  });
+  check(`${room}: quedarse atrás cuesta media vida (${left.join(' → ')})`, left[1] === left[0] - Math.ceil(left[0] / 2));
+}
+
+// El petróleo traga a quien camina sin saltar, y en Difícil más rápido. Siempre deja tiempo de saltar.
+const swallow = async (hard) => {
+  await g.enter('p_shore', 'left', { flags: ['prologue.done'], hp: 5 });
+  return g.page.evaluate(async (hard) => {
+    const { game, state, input } = window.ferralia;
+    state.data.hard = hard;
+    const { player } = game.scene.getScene('game');
+    player.body.reset(17 * 16, 19 * 16);
+    input.touch('right', true);
+    const begun = game.loop.time;
+    while (game.loop.time - begun < 6000 && state.data.hp === state.data.maxHp) await new Promise(requestAnimationFrame);
+    input.touch('right', false);
+    return Math.round(game.loop.time - begun);
+  }, hard);
+};
+const [calm, fierce] = [await swallow(false), await swallow(true)];
+check(`el petróleo hunde a los ${calm} ms en Normal y a los ${fierce} ms en Difícil`, calm > 1700 && calm < 2600 && fierce > 1000 && fierce < calm * 0.75);
+
 // La llave gana técnicas con la experiencia y encadena solo lo que ya aprendió.
 const chain = async (xp) => {
   await g.enter('watch', 'beacon', { flags: ['P-08'] });

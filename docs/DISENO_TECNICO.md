@@ -437,6 +437,8 @@ Los del Subsuelo y los biomas siguientes están en [BIOMAS.md](BIOMAS.md).
 | Quiebre | Rompe el suelo | Conseguir el Impulso y volver |
 | 3. Furia | Barrido de fuego; doble embestida | Atravesar el fuego con el Impulso |
 
+**Huidas.** Lo que persigue a Rook quita la mitad de la vida total, redondeada hacia arriba. Toda huida nueva lo cobra con `overrun()`, de `src/systems/pursuit.ts`, y después retrocede, para que un alcance no sean dos.
+
 **Peligros del lugar.** Las púas, el vacío y el agua honda también matan a los enemigos que caminan. Quien nada (`aquatic`) o vuela no se ahoga.
 
 **Ritmo.** Las esperas y los avisos corren un poco más rápido que el reloj del juego (`src/entities/tempo.ts`); los golpes en curso, no.
@@ -450,7 +452,8 @@ Se elige al empezar (`state.data.hard`) y no cambia vidas ni daños. `hard()`, e
 - **Ritmo.** `sharpen()` acelera reloj y cuerpo (`pace`) y `tempo()` acorta las esperas (`wait`). Los enemigos que son parte de un acertijo (`timed`) y las salas que se juegan con Miri quedan como estaban. El modo asistido sigue aparte y devuelve las esperas a su largo original.
 - **Barrera.** Tras un golpe de Rook, `enemy.barrier` rechaza los disparos sin cargar durante 0,3 s. Los golpes cuerpo a cuerpo y el Disparo cargado siempre entran, y tampoco frena explosiones ni derrumbes.
 - **Ataque final** (`src/entities/ultimate.ts`). Un jefe lo declara en `finisher()`: nombre, poses, duración y `cast(cue)`, que reparte los golpes en el tiempo. Lo suelta con `if (this.unleash(…)) return;` donde elige su próximo ataque. La primera vez sale a los 7 s o al bajar del 65 % de la vida, lo que llegue antes (`EARLY`): así nadie termina la pelea sin verlo. Si no puede en una fase, `finisher()` devuelve `undefined`. También lo tienen Brakk, Inés y el Desagüe. Las piezas que comparten están en `src/systems/finale.ts`.
-- **Jefes** (`HARD_BOSS` y `tougher()`). Esperan y avisan menos, y quedan expuestos menos tiempo. Cada uno puede sumar lo suyo con `tougher(normal, difícil)`: Brakk golpea dos veces, Inés tira una andanada más, el Desagüe aspira más. En la huida de Crisol el fuego acelera si Rook le saca ventaja.
+- **Jefes** (`HARD_BOSS` y `tougher()`). Esperan y avisan menos, y quedan expuestos menos tiempo. Cada uno puede sumar lo suyo con `tougher(normal, difícil)`: Brakk golpea dos veces, Inés tira una andanada más, el Desagüe aspira más. En la huida de Crisol el fuego acelera si Rook le saca ventaja. Cardo alterna tandas de sierras (`TOUGH`, en `cardoSaws.ts`): agregar una es agregar una lista de tiempos e inclinaciones. El gas del Cabeceador avanza y envenena (`hunts`, en `src/systems/gas.ts`) y él lo enciende con `hazards.ember()`; también tiene ataque final.
+- **Lo que hunde** usa `MUD_HARD` en lugar de `MUD` (`src/config/physics.ts`): caminando se aguanta cerca de un segundo y medio antes de tener que saltar.
 - **Todo ataque final nuevo se esquiva sin habilidades.** `tests/hard.mjs` anota qué zona hiere en cada cuadro y busca un camino caminando y saltando.
 
 ### Boss rush
@@ -677,6 +680,9 @@ Cada uno tiene una prueba que falla si vuelve.
 | --- | --- | --- |
 | `Cannot read properties of undefined (reading 'center')` al usar la Chispa con el chip de Brasa | La descarga acababa con el enemigo y, en la línea siguiente, el código pedía su `body`. Phaser lo borra al destruirlo | Después de golpear a alguien, preguntar `enemy.active`. Desde afuera se usa `enemy.middle`, nunca `body.center`. Lo vigila `tests/foes.mjs`: todos los enemigos contra todos los ataques |
 | Rook parpadeaba al bajar en un contrapeso | La plataforma bajaba más rápido que la gravedad de un cuadro, y Rook quedaba en el aire cada dos cuadros | Lo que baja con alguien encima usa `src/systems/riding.ts` |
+| Se bajaba por una escalera y se volvía por una puerta lateral | Cada sala declaraba su salida sin mirar la otra | La salida junto a la que se aparece es la inversa de la que se tomó: `by: 'down'` pide `by: 'up'` |
+| Una enredadera se pasaba de un salto | Estaba al aire libre | Toda enredadera va bajo una pared, a cuatro baldosas del piso |
+| El jugador automático se trababa en una sala que antes pasaba | Dos capítulos le enseñaban una instrucción con el mismo nombre, y la última pisaba a la primera | `window.botModes` rechaza un nombre repetido |
 | Miri saltaba sin parar bajo una repisa | Iba en línea recta hacia Rook | Busca camino por el aire (`src/systems/airway.ts`) |
 | El Garfio salía como Impulso | Se exigía arriba y Shift en el mismo cuadro | La orden se guarda 190 ms, en cualquier orden |
 | Dos misiones se llamaban `clock`: una pisaba el nombre y los objetivos de la otra | Los identificadores se escriben a mano | `tests/rules.mjs` revisa que ninguna misión repita identificador y `npm run docs`, que ningún texto repita clave |

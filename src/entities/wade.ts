@@ -1,11 +1,12 @@
 /** Lo que cambia al moverse en agua limpia, donde Rook flota, y en barro, donde se hunde. */
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
-import { MUD, ROOK, WATER } from '../config/physics';
+import { MUD, MUD_HARD, ROOK, WATER } from '../config/physics';
 import type { GameScene } from '../scenes/game';
 import { buoy } from '../systems/buoyancy';
 import { input } from '../systems/input';
 import { approach } from './actor';
+import { tougher } from './hard';
 import type { Player } from './player';
 
 export class Wade {
@@ -65,8 +66,9 @@ export class Wade {
     this.afloat = true;
     if (rook.body.velocity.y < 0) return rook.body.setAllowGravity(true) && undefined;
     const walking = input.down('left') !== input.down('right');
+    const pull = tougher<Record<'still' | 'moving', number>>(MUD, MUD_HARD);
     rook.body.setAllowGravity(false);
-    rook.body.setVelocityY(approach(Math.min(rook.body.velocity.y, 90), walking ? MUD.moving : MUD.still, (900 * dt) / 1000));
+    rook.body.setVelocityY(approach(Math.min(rook.body.velocity.y, 90), walking ? pull.moving : pull.still, (900 * dt) / 1000));
     if (rook.y - top * TILE < MUD.deepPx) return;
     rook.hurt(1, rook.x + 1, false);
     rook.returnToSafety();

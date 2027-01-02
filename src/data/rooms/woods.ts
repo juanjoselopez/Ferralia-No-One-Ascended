@@ -57,14 +57,15 @@ export const WOODS_ROOMS: RoomDef[] = [
     // Las filas: siempre la misma distancia. El árbol nueve de la fila tres espera.
     ...WOODS, id: 'b_names', name: 'room.b_names', width: 114, height: 23, map: [9.5, 2, 4, 1],
     solids: [[0, 19, 114, 4], ...ends(114, 19)],
-    props: [...row('trunk/2', 19, 20, 29, 38, 47, 56, 65, 74, 83, 92, 101), ...back('trunk/0', 19, 24.5, 33.5, 42.5, 51.5, 60.5, 69.5, 78.5, 87.5, 96.5), ...crown(3, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104), ...row('fern', 19, 8, 107), ...row('ribbon/1', 19, 111), ...row('leaves', 19, 49, 87)],
+    props: [...row('trunk/2', 19, 20, 29, 38, 47, 56, 65, 74, 83, 92, 101), ...back('trunk/0', 19, 24.5, 33.5, 42.5, 51.5, 60.5, 69.5, 78.5, 87.5, 96.5), ...crown(3, 14, 24, 34, 44, 54, 64, 74, 84, 94, 104), ...row('fern', 19, 8, 107), ...row('ribbon/1', 19, 105), ...row('leaves', 19, 49, 87)],
     beacon: { x: 11, y: 19, spawn: 'beacon' },
     recalls: [{ x: 60.5, y: 19, talk: 'C4-memory-1' }],
-    thickets: [{ id: 'thicket.names', column: 104, floor: 19 }],
-    hints: [{ x: 99, range: 6, text: 'hint.thicket', until: 'thicket.names' }],
+    // Justo bajo el muro del final: tapa la salida entera. En medio de la sala se pasaba por arriba de un salto.
+    thickets: [{ id: 'thicket.names', column: 112, floor: 19 }],
+    hints: [{ x: 108, range: 6, text: 'hint.thicket', until: 'thicket.names' }],
     examine: [{ x: 92, y: 19, talk: 'C4-tomas-0', after: [{ when: ['roots.dead'], talk: 'C4-tomas' }] }],
     exits: [{ rect: [0, 15, 1, 4], to: 'b_hollow', spawn: 'top' }, { rect: [113, 15, 1, 4], to: 'b_spores', spawn: 'left' }],
-    spawns: { left: [3, 19], right: [110.5, 19], beacon: [11, 19] },
+    spawns: { left: [3, 19], right: [110, 19], beacon: [11, 19] },
   },
   {
     ...WOODS, id: 'b_spores', name: 'room.b_spores', width: 112, height: 30, map: [13.5, 2, 4, 1],

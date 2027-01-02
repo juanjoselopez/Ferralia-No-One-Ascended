@@ -39,6 +39,8 @@ const RANGE_PX = 22;
 const MARK_PX = 40;
 const MARK_MAX_PX = 84;
 const HEAD_GAP_PX = 6;
+/** Aire entre el aviso y el borde de la pantalla. */
+const PROMPT_MARGIN_PX = 6;
 /** Del eje de una rueda a su marca. */
 const CRANK_PX = 20;
 /** Parte del cuadro de un personaje que ocupa su cuerpo, de los pies a las orejas. */
@@ -179,7 +181,11 @@ export class Interactions {
     this.prompt.setVisible(Boolean(near));
     this.beckon.tick(dt, near);
     if (!near) return;
-    this.prompt.setText(near.extra ? `${t(near.label)} · ${t(near.extra)}` : t(near.label)).setPosition(Math.round(near.x), Math.round(player.y - 56));
+    this.prompt.setText(near.extra ? `${t(near.label)} · ${t(near.extra)}` : t(near.label));
+    // Junto al borde de la sala, un nombre largo se corre hacia adentro en vez de cortarse.
+    const { left, right } = this.game.cameras.main.worldView;
+    const half = this.prompt.width / 2 + PROMPT_MARGIN_PX;
+    this.prompt.setPosition(Math.round(Math.max(left + half, Math.min(right - half, near.x))), Math.round(player.y - 56));
     if (input.pressed('interact')) void near.run();
   }
 }

@@ -10,6 +10,7 @@ import { BOSS_XP } from '../data/skills';
 import { Corwen } from '../entities/bosses/corwen';
 import { Keeper } from '../entities/bosses/keeper';
 import type { GameScene } from '../scenes/game';
+import { overrun } from '../systems/pursuit';
 import { addBoss, bossFight } from './bosses';
 import type { Gate } from './devices';
 import { reveal } from './endings';
@@ -105,7 +106,7 @@ const wall: Story = (game) => {
       fx.puff(player.x + (Math.random() - 0.5) * 320, player.y - 150, 1.4);
     }
     if (player.y - 8 < top) return;
-    if (player.hurt(1, player.x, false, 'water')) top = player.y + TORRENT.retreatPx;
+    if (overrun(player, player.x, 'water')) top = player.y + TORRENT.retreatPx;
     if (state.data.hp > 0) player.leap(470);
   });
   listen(game, 'prerender', () => {

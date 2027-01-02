@@ -6,6 +6,7 @@ import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { stage } from './headcount';
 import type { Story } from './index';
+import { placeSprout } from './sprout';
 import { walk } from './walking';
 
 const FLOOR = 19;
@@ -22,7 +23,7 @@ function wreck(game: GameScene): void {
   put(game, 'strewn/1', 29, 17, 5);
   put(game, 'crate', 60, FLOOR, 3);
   // El brote sigue en pie.
-  game.add.image(43.6 * TILE, FLOOR * TILE - 26, ATLAS, 'prop/potsprout').setOrigin(0.5, 1).setDepth(DEPTH.prop + 6);
+  placeSprout(game);
   game.add.image(52.6 * TILE, 15.2 * TILE, ATLAS, 'prop/chalkmark').setDepth(DEPTH.prop + 2);
 }
 

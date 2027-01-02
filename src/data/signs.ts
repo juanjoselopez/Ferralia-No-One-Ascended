@@ -34,7 +34,7 @@ export const SIGNS: Readonly<Record<string, readonly SignDef[]>> = {
   w_glass: [{ x: 46.6, y: 22, left: 'room.w_intake', right: 'room.w_levels' }],
   d_gate: [{ x: 26, y: 22, left: 'biome.gallery', right: 'room.d_street' }],
   l_landing: [{ x: 18, y: 19, left: 'biome.salvia', right: 'room.l_stumps' }],
-  n_homes: [{ x: 36, y: 12, right: 'biome.woods', down: 'room.n_square' }],
+  n_homes: [{ x: 36, y: 12, up: 'biome.woods', down: 'room.n_square' }],
   m_gate: [{ x: 6, y: 19, left: 'biome.knot', right: 'room.m_belts' }],
   p_halt: [{ x: 25, y: 19, left: 'biome.cogsend', right: 'room.p_shore' }],
   po_first: [{ x: 9, y: 19, left: 'room.lantern', right: 'room.po_slope' }],

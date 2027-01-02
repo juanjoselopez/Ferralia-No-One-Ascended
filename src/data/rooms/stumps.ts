@@ -134,14 +134,14 @@ export const KNOT_ROOMS: RoomDef[] = [
     spawns: { left: [3, 22], right: [104.5, 22], beacon: [32, 22], homes: [77, 22] },
   },
   {
-    // Casas colgadas del borde del tocón. Con el Garfio se llega hasta el bosque.
+    // Casas colgadas del borde del tocón. Con el Garfio se llega hasta la escalera del bosque: se sube por donde se baja.
     ...TOWN, id: 'n_homes', name: 'room.n_homes', width: 48, height: 54, map: [23, 2, 1.5, 2],
-    solids: [[0, 50, 48, 4], [0, 0, 1, 50], [47, 12, 1, 42], [47, 0, 1, 8], [2, 41, 14, 1], [30, 37, 16, 1], [2, 30, 12, 1], [32, 12, 16, 1]],
+    solids: [[0, 50, 48, 4], [0, 0, 1, 50], [47, 0, 1, 54], [2, 41, 14, 1], [30, 37, 16, 1], [2, 30, 12, 1], [32, 12, 16, 1]],
     platforms: [[20, 45, 5], [20, 34, 5], [16, 21, 6]],
     rings: [[23, 25], [31, 18], [26, 9]],
-    props: [...row('hut/2', 41, 8), ...row('hut/0', 37, 38), ...row('hut/1', 30, 7), ...row('ladder', 50, 9), ...row('clothesline', 32, 22), ...row('oillamp', 39.9, 33), ...row('oillamp', 32.9, 4), ...row('barrel', 50, 30), ...row('ribbon/1', 12, 44)],
+    props: [...row('hut/2', 41, 8), ...row('hut/0', 37, 38), ...row('hut/1', 30, 7), ...row('ladder', 50, 9), ...row('clothesline', 32, 22), ...row('oillamp', 39.9, 33), ...row('oillamp', 32.9, 4), ...row('barrel', 50, 30), ...row('ribbon/1', 12, 40), ...row('ladder', 12, 44), ...row('ladder', 6, 44), { frame: 'prop/canopy', x: 43, y: 3.4, front: true }],
     pickups: [{ kind: 'item', id: 'seed.3', x: 12, y: 30 }, { kind: 'gear', id: 'gear.lofts', x: 19, y: 21 }],
-    exits: [{ rect: [8, 47, 2, 3], to: 'n_square', spawn: 'homes', door: true, by: 'down' }, { rect: [47, 8, 1, 4], to: 'b_edge', spawn: 'homes', requires: 'hackett.dead' }],
-    spawns: { bottom: [9, 50], top: [44.5, 12] },
+    exits: [{ rect: [8, 47, 2, 3], to: 'n_square', spawn: 'homes', door: true, by: 'down' }, { rect: [43, 9, 2, 3], to: 'b_edge', spawn: 'homes', door: true, by: 'up', requires: 'hackett.dead' }],
+    spawns: { bottom: [9, 50], top: [44, 12] },
   },
 ];

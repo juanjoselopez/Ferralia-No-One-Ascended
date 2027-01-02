@@ -6,10 +6,11 @@ import { listen } from '../core/listen';
 import { state } from '../core/state';
 import type { GameScene } from '../scenes/game';
 import { label } from '../ui/widgets';
+import { overrun } from '../systems/pursuit';
 import type { Story } from './index';
 
 /** El agua no perdona, pero espera: nunca queda tan lejos que no se la oiga. */
-const FLOOD = { waitMs: 2600, speed: 58, rush: 150, farPx: 250, nearPx: 90, ease: 0.62, backPx: 120, toss: 520, harm: 1, shieldMs: 1300 } as const;
+const FLOOD = { waitMs: 2600, speed: 58, rush: 150, farPx: 250, nearPx: 90, ease: 0.62, backPx: 120, toss: 520, shieldMs: 1300 } as const;
 const HOUSE = { from: 168, to: 10, step: 4, aheadPx: 210, w: 13, h: 19, columns: [2.6, 6, 9.4, 33.2, 36.6, 40] } as const;
 /** Los dos edificios entre los que se sube, en columnas; en el medio se ve la ciudad. */
 const WALLS = [[1, 11.6], [32, 11]] as const;
@@ -113,7 +114,7 @@ class Torrent {
 
   private bite(): void {
     const { player, fx } = this.game;
-    player.hurt(FLOOD.harm, player.x, false);
+    overrun(player, player.x);
     player.leap(FLOOD.toss);
     player.shield(FLOOD.shieldMs);
     fx.bubbles(player.x, player.y - 8, 14);
