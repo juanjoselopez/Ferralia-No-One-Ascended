@@ -77,6 +77,8 @@ export class Miri extends Actor {
   /** La lleva una escena: su propia conducta no puede cambiarle la animación, o se vería quieta mientras avanza. */
   private led = false;
   private recover = 0;
+  /** Dónde se apoya Rook, o dónde se apoyó por última vez: ahí lo alcanza. */
+  private readonly stand: Point = { x: 0, y: 0 };
   private trying = false;
   /** Va corriendo detrás de Rook. */
   private pacing = false;
@@ -84,6 +86,7 @@ export class Miri extends Actor {
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'miri/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
     this.setDepth(DEPTH.miri);
+    Object.assign(this.stand, { x: game.player.safe.x, y: game.player.safe.y });
   }
 
   /** Animación con la ropa que lleva hoy. */
@@ -100,14 +103,23 @@ export class Miri extends Actor {
     this.recover -= dt;
     if (this.recover > 0) return this.loop(this.look('scared'));
     if (this.mode === 'follow') return this.follow(dt);
-    if (this.flying) this.land(this.game.room.supportBelow(this.x, this.y - 4));
+    if (this.flying) this.land(this.game.footing.supportBelow(this.x, this.y - 4));
     this.body.setVelocityX(0);
     this.loop({ stay: this.look('idle'), hack: this.look('hack'), lever: this.look('lever') }[this.mode]);
   }
 
+  /** Anota el suelo de Rook. Una pieza que sostiene vale tanto como una baldosa, aunque él no volvería ahí tras una caída. */
+  private watch(): void {
+    const { player: rook, footing } = this.game;
+    if (!rook.grounded) return;
+    Object.assign(this.stand, footing.under(rook) ? { x: rook.x, y: rook.y } : { x: rook.safe.x, y: rook.safe.y });
+  }
+
   private follow(dt: number): void {
+    this.watch();
     if (this.flying) return this.fly(dt);
-    if (!this.grounded) return this.airborne(dt);
+    // Sobre algo que se mueve, los pies a veces pierden el contacto un cuadro.
+    if (!this.game.footing.steady(this) && !this.grounded) return this.airborne(dt);
     if (this.dodging && this.body.velocity.y >= 0) {
       this.dodging = false;
       this.safeUntil = this.scene.time.now + 200;
@@ -174,7 +186,7 @@ export class Miri extends Actor {
   }
 
   private overVoid(x: number): boolean {
-    return this.game.room.supportBelow(x, this.y - 4) >= this.game.room.heightPx;
+    return this.game.footing.supportBelow(x, this.y - 4) >= this.game.room.heightPx;
   }
 
   /**
@@ -184,8 +196,8 @@ export class Miri extends Actor {
   private followX(): number {
     const rook = this.game.player;
     const behind = Math.min(this.game.room.widthPx - EDGE_PX, Math.max(EDGE_PX, rook.x - rook.facing * (this.rear ? REAR_GAP : FOLLOW_GAP)));
-    const firm = (x: number) => Math.abs(this.game.room.supportBelow(x, rook.safe.y - 4) - rook.safe.y) < 8;
-    return firm(behind) && firm(behind - 8) && firm(behind + 8) ? behind : rook.safe.x;
+    const firm = (x: number) => Math.abs(this.game.footing.supportBelow(x, this.stand.y - 4) - this.stand.y) < 8;
+    return firm(behind) && firm(behind - 8) && firm(behind + 8) ? behind : this.stand.x;
   }
 
   /** Enemigo que está por alcanzarla. */
@@ -219,8 +231,8 @@ export class Miri extends Actor {
 
   private fly(dt: number): void {
     this.flight += dt;
-    const { room, player: rook } = this.game;
-    const goal = { x: this.followX(), y: Math.min(rook.y, rook.safe.y) - FLY_ABOVE_PX };
+    const { room, footing, player: rook } = this.game;
+    const goal = { x: this.followX(), y: Math.min(rook.y, this.stand.y) - FLY_ABOVE_PX };
     this.think -= dt;
     if (this.think <= 0) {
       this.think = THINK_MS;
@@ -242,8 +254,8 @@ export class Miri extends Actor {
     this.loop(this.look('flyidle'));
 
     // Apenas hay suelo útil debajo, apaga la mochila y cae.
-    const support = room.supportBelow(this.x, this.y - 2);
-    const level = support - rook.safe.y;
+    const support = footing.supportBelow(this.x, this.y - 2);
+    const level = support - this.stand.y;
     const useful = support < room.heightPx && support - this.y < DROP_PX && level < 24 && level > -LEVEL_PX;
     // Bajarse lejos de Rook, aunque sea a la misma altura, puede ser quedar del otro lado de un muro.
     const together = this.path.length > 0 || this.clearTo(goal);
@@ -343,7 +355,7 @@ export class Miri extends Actor {
   /** Camina hasta un punto durante una cinemática. */
   async runTo(x: number, speed = RUN_SPEED): Promise<void> {
     this.mode = 'stay';
-    if (!this.grounded || this.flying) return this.leapTo(x, this.game.room.supportBelow(x, this.y - 4));
+    if (!this.grounded || this.flying) return this.leapTo(x, this.game.footing.supportBelow(x, this.y - 4));
     this.face(x - this.x);
     const ms = (Math.abs(x - this.x) / speed) * 1000;
     this.recover = 0;

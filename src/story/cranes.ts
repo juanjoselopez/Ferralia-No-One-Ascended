@@ -37,6 +37,7 @@ class Crane {
     this.piece = game.physics.add.image(x, y, ATLAS, `prop/container/${w}x${h}`).setOrigin(0).setDepth(DEPTH.tiles + 2);
     this.piece.body.setAllowGravity(false).setImmovable(true).setSize(w * TILE, h * TILE).setOffset(0, 0);
     game.physics.add.collider([game.player, ...game.combat.enemies], this.piece, undefined, (actor) => actor !== game.player || !game.player.dropping || !this.moving);
+    game.footing.add(this.piece);
     game.barriers.push(this.piece as unknown as Phaser.Physics.Arcade.Image);
     this.rope = game.add.graphics().setDepth(DEPTH.prop + 2);
     this.head = game.add.image(x, rail * TILE, ATLAS, 'prop/cranehead').setDepth(DEPTH.prop + 3);

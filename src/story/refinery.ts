@@ -42,7 +42,7 @@ function addPump(game: GameScene, { x, top, travel, floor, ms = PUMP.ms, offset 
   head.body.setAllowGravity(false).setImmovable(true).setSize(PUMP.headW, 10).setOffset((head.width - PUMP.headW) / 2, 3);
   head.body.checkCollision.down = head.body.checkCollision.left = head.body.checkCollision.right = false;
   game.rafts.push(head);
-  game.physics.add.collider(game.player, head, undefined, () => !game.player.dropping && game.player.body.velocity.y >= head.body.velocity.y - 1);
+  game.footing.addLedge(head, () => game.player.body.velocity.y >= head.body.velocity.y - 1);
   const riding = new Riding(game, head, head.width / 2 + 5);
   const rod = game.add.graphics().setDepth(DEPTH.prop + 1);
   let clock = offset * ms;

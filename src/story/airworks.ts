@@ -29,7 +29,7 @@ function addHanger(game: GameScene, { x, y, push, ms = HANGER.ms }: HangerDef): 
   pan.body.setAllowGravity(false).setImmovable(true).setSize(pan.width - 4, 10).setOffset(2, 0);
   pan.body.checkCollision.down = pan.body.checkCollision.left = pan.body.checkCollision.right = false;
   game.rafts.push(pan);
-  game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= -1);
+  game.footing.addLedge(pan, () => game.player.body.velocity.y >= -1);
   const rope = game.add.graphics().setDepth(DEPTH.prop + 1);
   const pinwheel = game.add.sprite(home, y * TILE, ATLAS, 'prop/pinwheel/0').setOrigin(0.5, 1).setDepth(DEPTH.prop + 3).play('prop/pinwheel');
   let away = 0;

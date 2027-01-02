@@ -22,7 +22,7 @@ function deckOf(game: GameScene, x: number, y: number, frame: string, w: number,
   const deck = game.physics.add.image(x, y, ATLAS, frame).setDepth(DEPTH.tiles + 2);
   deck.body.setAllowGravity(false).setImmovable(true).setSize(w, 8).setOffset((deck.width - w) / 2, top);
   deck.body.checkCollision.down = deck.body.checkCollision.left = deck.body.checkCollision.right = false;
-  game.physics.add.collider(game.player, deck, undefined, () => !game.player.dropping && game.player.body.velocity.y >= deck.body.velocity.y - 1);
+  game.footing.addLedge(deck, () => game.player.body.velocity.y >= deck.body.velocity.y - 1);
   return deck;
 }
 

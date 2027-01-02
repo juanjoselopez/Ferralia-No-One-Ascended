@@ -250,7 +250,7 @@ function addWeights(game: GameScene, { a, b, travel }: WeightDef): void {
     pan.body.setAllowGravity(false).setImmovable(true).setSize(pan.width - 4, 10).setOffset(2, 0);
     pan.body.checkCollision.down = pan.body.checkCollision.left = pan.body.checkCollision.right = false;
     game.rafts.push(pan);
-    game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= pan.body.velocity.y - 1);
+    game.footing.addLedge(pan, () => game.player.body.velocity.y >= pan.body.velocity.y - 1);
     return { pan, sign, rest: y * TILE, riding: new Riding(game, pan, pan.width / 2 + 5) };
   });
   const top = Math.min(a[1], b[1]) * TILE - limit - WEIGHT.topPx;

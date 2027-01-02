@@ -90,7 +90,7 @@ function addSwing(game: GameScene, { x, y, length, degrees, ms, offset = 0, size
   deck.body.setAllowGravity(false).setImmovable(true).setSize(w * TILE - 2, 10).setOffset(1, 0);
   deck.body.checkCollision.down = deck.body.checkCollision.left = deck.body.checkCollision.right = false;
   game.rafts.push(deck);
-  game.physics.add.collider(game.player, deck, undefined, () => !game.player.dropping && game.player.body.velocity.y >= Math.min(0, deck.body.velocity.y) - 1);
+  game.footing.addLedge(deck, () => game.player.body.velocity.y >= Math.min(0, deck.body.velocity.y) - 1);
   const riding = new Riding(game, deck, (w * TILE) / 2 + 4);
   const rope = game.add.graphics().setDepth(DEPTH.prop + 2);
   listen(game, 'update', () => {

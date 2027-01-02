@@ -180,7 +180,7 @@ function addCart(game: GameScene, { from, to, y, speed = CART.speed }: CartDef):
   cart.body.checkCollision.down = cart.body.checkCollision.left = cart.body.checkCollision.right = false;
   game.rafts.push(cart);
   const { player } = game;
-  game.physics.add.collider(player, cart, undefined, () => player.body.velocity.y >= 0 && !player.dropping);
+  game.footing.addLedge(cart, () => player.body.velocity.y >= 0);
   let idle = 0;
   let squeal = 0;
   listen(game, 'update', () => {

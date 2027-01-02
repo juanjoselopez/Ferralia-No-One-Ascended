@@ -79,7 +79,7 @@ function addScale(game: GameScene, { id, a, b, load = [0, 0], travel = 1.6, colu
     const plate = game.physics.add.image(x * TILE, y * TILE, ATLAS, 'prop/plate').setOrigin(0.5, 0).setDepth(DEPTH.prop + 4);
     plate.body.setAllowGravity(false).setImmovable(true).setSize(SCALE.plateW * TILE - 2, 8).setOffset(1, 0);
     plate.body.checkCollision.down = plate.body.checkCollision.left = plate.body.checkCollision.right = false;
-    game.physics.add.collider(game.player, plate, undefined, () => !game.player.dropping && game.player.body.velocity.y >= Math.min(0, plate.body.velocity.y) - 1);
+    game.footing.addLedge(plate, () => game.player.body.velocity.y >= Math.min(0, plate.body.velocity.y) - 1);
     game.rafts.push(plate);
     return { plate, x: x * TILE, home: y * TILE, riding: new Riding(game, plate, half + 2) };
   });

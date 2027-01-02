@@ -189,7 +189,7 @@ export abstract class Enemy extends Actor {
     const ice = this.game.physics.add.staticImage(x + width / 2, y + height / 2, ATLAS, 'fx/iceblock/0').setDepth(DEPTH.enemy + 1).setAlpha(0.75);
     ice.setDisplaySize(width + 12, height + 8).refreshBody();
     ice.body.checkCollision.down = ice.body.checkCollision.left = ice.body.checkCollision.right = false;
-    this.game.physics.add.collider(this.game.player, ice, undefined, () => !this.game.player.dropping);
+    this.game.footing.addLedge(ice);
     this.ice = ice;
   }
 

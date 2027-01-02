@@ -148,7 +148,7 @@ const run: Story = (game) => {
   log.body.setAllowGravity(false).setImmovable(true).setSize(70, 12).setOffset(1, 2);
   log.body.checkCollision.down = log.body.checkCollision.left = log.body.checkCollision.right = false;
   game.rafts.push(log);
-  game.physics.add.collider(player, log, undefined, () => player.body.velocity.y >= -1 && !player.dropping);
+  game.footing.addLedge(log, () => player.body.velocity.y >= -1);
   let riding = false;
   let front: number = AVALANCHE.startPx;
   let wait: number = AVALANCHE.waitMs;

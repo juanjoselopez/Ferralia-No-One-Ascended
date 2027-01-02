@@ -152,7 +152,7 @@ export function addLightPlatforms(game: GameScene, strips: readonly TileStrip[])
     piece.body.checkCollision.down = false;
     piece.body.checkCollision.left = false;
     piece.body.checkCollision.right = false;
-    game.physics.add.collider(game.player, piece);
+    game.footing.addLedge(piece);
     return piece;
   });
   const set = (on: boolean) => {

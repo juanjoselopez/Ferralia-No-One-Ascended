@@ -91,7 +91,7 @@ function hangDecks(game: GameScene): Decks {
     const image = game.physics.add.image(x, y, ATLAS, 'prop/hangdeck').setOrigin(0.5, 0).setDepth(DEPTH.tiles + 1);
     image.body.setAllowGravity(false).setImmovable(true).setSize(DECK.width * TILE, 12).setOffset(0, 1);
     image.body.checkCollision.down = image.body.checkCollision.left = image.body.checkCollision.right = false;
-    game.physics.add.collider(game.player, image, undefined, () => game.player.body.velocity.y >= image.body.velocity.y - 1);
+    game.footing.addLedge(image, () => game.player.body.velocity.y >= image.body.velocity.y - 1);
     return { image, x, clock: 0 };
   });
   type Plank = (typeof planks)[number];

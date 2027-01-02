@@ -56,6 +56,7 @@ import { loseDuel } from '../rush/duel';
 import { rush } from '../rush/run';
 import { Embers } from '../systems/embers';
 import { input } from '../systems/input';
+import { Footing } from '../systems/footing';
 import { Gas } from '../systems/gas';
 import { adjust } from '../systems/gaze';
 import { Gloom, shadeOf } from '../systems/gloom';
@@ -188,11 +189,14 @@ export class GameScene extends Phaser.Scene {
   storm?: Storm;
   /** Solo donde hay imanes. */
   polarity?: Polarity;
+  /** Suelos que no son baldosas: sostienen a Rook y a quien va con él. */
+  footing!: Footing;
   recall!: RecallField;
   compass!: Compass;
   private afk!: Afk;
-  /** Compuertas cerradas: frenan a todos, no solo a Rook. */
+  /** Lo que se mueve bajo los pies. */
   readonly rafts: Phaser.Physics.Arcade.Image[] = [];
+  /** Compuertas cerradas: frenan a todos, no solo a Rook. */
   readonly barriers: Phaser.Physics.Arcade.Image[] = [];
   /** Impide salir de la sala durante peleas y escenas. */
   locked = false;
@@ -273,6 +277,7 @@ export class GameScene extends Phaser.Scene {
     this.player = new Player(this, x * TILE, y * TILE);
     addVisor(this, this.player);
     this.physics.world.setBounds(0, -200, this.room.widthPx, this.room.heightPx + 400);
+    this.footing = new Footing(this);
     this.player.setCollideWorldBounds(true);
     this.collide(this.player);
 
@@ -428,6 +433,7 @@ export class GameScene extends Phaser.Scene {
   addMiri(x: number, y: number, arriving = false): Miri {
     const miri = new Miri(this, x * TILE, y * TILE);
     this.collide(miri);
+    this.footing.bear(miri);
     this.miri = miri;
     if (arriving) miri.walkIn(x * TILE);
     return miri;
@@ -446,6 +452,7 @@ export class GameScene extends Phaser.Scene {
   /** `stops` dice cuándo frena a Rook: una salida no frena a quien la cruza en una escena. */
   addBarrier(barrier: Phaser.Physics.Arcade.Image, stops?: () => boolean): void {
     this.barriers.push(barrier);
+    this.footing.add(barrier);
     this.physics.add.collider(this.player, barrier, undefined, stops);
     this.physics.add.collider([...this.combat.enemies], barrier);
   }

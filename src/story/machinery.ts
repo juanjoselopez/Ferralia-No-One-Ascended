@@ -40,7 +40,7 @@ function addChain(game: GameScene, { from, to, gap, speed }: ChainDef, sense: ()
     pan.body.setAllowGravity(false).setImmovable(true).setSize(50, 10).setOffset(1, PAN_PX);
     pan.body.checkCollision.down = pan.body.checkCollision.left = pan.body.checkCollision.right = false;
     game.rafts.push(pan);
-    game.physics.add.collider(game.player, pan, undefined, () => !game.player.dropping && game.player.body.velocity.y >= pan.body.velocity.y - 1);
+    game.footing.addLedge(pan, () => game.player.body.velocity.y >= pan.body.velocity.y - 1);
     const riding = new Riding(game, pan, 30, PAN_PX);
     listen(game, 'update', () => {
       const pace = speed * sense();

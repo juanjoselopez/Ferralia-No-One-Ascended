@@ -36,7 +36,7 @@ export function platformStrip(game: GameScene, frame: string, [x, y, w]: TileStr
   return Array.from({ length: Math.round(w / 3) }, (_, i) => {
     const plank = game.physics.add.staticImage((x + i * 3) * TILE, y * TILE - 1, ATLAS, frame).setOrigin(0).setDepth(DEPTH.tiles + 1).refreshBody();
     plank.body.checkCollision.down = plank.body.checkCollision.left = plank.body.checkCollision.right = false;
-    game.physics.add.collider(game.player, plank, undefined, () => !game.player.dropping);
+    game.footing.addLedge(plank);
     return plank;
   });
 }
@@ -194,7 +194,7 @@ function addRaft(game: GameScene, from: number, to: number, y: number): void {
   raft.body.checkCollision.down = raft.body.checkCollision.left = raft.body.checkCollision.right = false;
   raft.setVelocityX(RAFT_SPEED);
   game.rafts.push(raft);
-  game.physics.add.collider(game.player, raft, undefined, () => game.player.body.velocity.y >= 0 && !game.player.dropping);
+  game.footing.addLedge(raft, () => game.player.body.velocity.y >= 0);
   listen(game, 'update', () => {
     if (raft.x > to * TILE) raft.setVelocityX(-RAFT_SPEED);
     else if (raft.x < from * TILE) raft.setVelocityX(RAFT_SPEED);

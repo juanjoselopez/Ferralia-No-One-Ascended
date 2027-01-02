@@ -233,6 +233,12 @@ Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivo
 
 Pedido del autor: con la bata de Promedio, Miri ya no lleva sus botas, sino pantuflas de hospital. Son de un verde gris algo más oscuro que la bata, con suela clara, y abiertas atrás. Tampoco lleva la malla oscura: se le ve el pelaje de las piernas, el tobillo y el talón. El cambio está en todas sus acciones (`gowned`) y en los dos acabados: `tools/art/hojas/codigo/miri.py` para el fino y `slippers` en `tools/art/people.py` para el clásico. Miri de calle conserva sus botas.
 
+### 2027-01-02 · Miri pisa los mismos suelos que Rook
+
+- **Pedido:** nota del autor. Al volver a la Plaza con Miri, ella atravesaba la losa rota y caía; pidió corregir también los suelos parecidos.
+- **Resultado:** todo lo que sostiene a Rook sin ser baldosa (losas, tapas, puentes de tronco, hielo, peldaños, nenúfares, balsas, vagonetas, bombas, grúas) sostiene también a Miri, en todas las salas. Ahora ella sube con Rook a lo que se mueve; antes lo esperaba en la orilla o lo seguía volando.
+- **Archivos principales:** `src/systems/footing.ts` y `src/entities/miri.ts`. **Prueba:** `node tests/footing.mjs`.
+
 ### 2027-01-02 · Catorce notas del autor sobre los capítulos 2 y 3
 
 - **Salidas:** las que piden un poder o esperan a la historia se cierran con una compuerta que muestra qué falta, y se abre delante de Rook cuando vuelve con él.
