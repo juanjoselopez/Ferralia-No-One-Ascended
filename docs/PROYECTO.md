@@ -229,6 +229,10 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2027-01-02 · Miri en bata, con pantuflas
+
+Pedido del autor: con la bata de Promedio, Miri ya no lleva sus botas, sino pantuflas de hospital. Son de un verde gris algo más oscuro que la bata, con borde y suela crema. El cambio está en todas sus acciones (`gowned`) y en los dos acabados: `tools/art/hojas/codigo/miri.py` para el fino y `slippers` en `tools/art/people.py` para el clásico. Miri de calle conserva sus botas.
+
 ### 2027-01-02 · Catorce notas del autor sobre los capítulos 2 y 3
 
 - **Salidas:** las que piden un poder o esperan a la historia se cierran con una compuerta que muestra qué falta, y se abre delante de Rook cuando vuelve con él.

@@ -7,6 +7,7 @@ GOWN=R('#2C3440','#4C5C5C','#74887C','#A2B49C','#C8D4BC','#E8EEDC')
 RED=R('#2A0E26','#4A1434','#6E1E3C','#962C48','#BE4A58','#E07C74')
 CREAM_=hx('#FFFFFF')
 LEGS=R('#1A1226','#281C30','#3A2A38','#4E3A44','#6A5054','#846A66')
+SLIP=R('#26303A','#44565A','#5E7570','#7C938A','#A2B49C','#F4DEBC')
 SKIN=R('#8A4A50','#C87A78','#E89A90','#F4B4A4','#FFD0C0','#FFFFFF')
 def lock(c,pts,sh=True):
     q=smooth(pts,8); m=c.part(HAIR,('c',q))
@@ -63,7 +64,13 @@ def miri(bob=0,lean=0,legs=None,arm=None,back=None,w=0,flare=0,face='smile',wind
             kx,ky,fx,fy,lo=leg(x,hip_,hip,kn,5,4.4); L.append((x,hip_,kx,ky,fx,min(fy,58.6 if down>4 else ground),max(-.9,min(.5,lo*.75)),far))
     for x,y,kx,ky,fx,fy,rot,far in L:
         g=c.part(LEGS,cp((x,y,2.4),(kx,ky,2.2),(fx,fy-1,1.9)),base=2 if far else 3); c.on(LEGS,1 if far else 2,g,cp((x-1.6,y,1.1),(kx-1.5,ky,1.1),(fx-1.4,fy,1)))
-        c.move(fx,fy,rot); n=c.part(BOOT,[(-2.3,-2.6),(2.1,-2.6),(2.2,.6),(4.4,1.6),(5.2,2.8),(5.2,4.2),(-2.6,4.2)])
+        c.move(fx,fy,rot)
+        if gown:   # pantuflas de hospital: la malla baja hasta el tobillo y el paño solo cubre el pie, con borde y suela crema
+            a=c.part(LEGS,cp((0,-2,1.9),(-.2,1.2,1.7)),line=False,base=2 if far else 3); c.on(LEGS,1 if far else 2,a,cp((-1.6,-2,1),(-1.7,1.4,1)))
+            n=c.part(SLIP,[(-2.2,1),(1.4,1),(3.6,1.5),(4.8,2.5),(4.9,4.2),(-2.5,4.2)],base=2 if far else 3)
+            c.on(SLIP,1 if far else 2,n,[(-3,0),(-1,0),(-1,6),(-3,6)]); c.on(FUR,2 if far else 3,n,[(-3,3.3),(6,3.3),(6,6),(-3,6)]); c.on(FUR,2 if far else 3,n,[(-.6,.6),(1.8,.6),(1.8,1.8),(-.6,1.8)])
+            c.move(); continue
+        n=c.part(BOOT,[(-2.3,-2.6),(2.1,-2.6),(2.2,.6),(4.4,1.6),(5.2,2.8),(5.2,4.2),(-2.6,4.2)])
         c.on(BOOT,2,n,[(-3,-3),(-.8,-3),(-.8,2.8),(6,3.2),(6,6),(-3,6)]); c.on(BOOT,1,n,[(-3,3.4),(7,3.4),(7,6),(-3,6)]); c.on(BOOT,4,n,cp((1.8,1.4,.5),(3.4,2,.5)))
         k=c.part(BOOT,[(-2.8,-3.8),(2.6,-3.8),(2.6,-2),(-2.8,-2)]); c.on(BOOT,4,k,[(-.6,-3.8),(4,-3.8),(4,-2.8),(-.6,-2.8)]); c.move()
         if far:
