@@ -44,8 +44,8 @@ async function blocked() {
   await page.waitForTimeout(1500);
   check('se salta con una tecla y no elige nada en el menú', await phase() === 'gone' && await scenes() === 'title', await scenes());
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/title.png` });
-  // Nueva partida, dificultad y brújula.
-  for (let i = 0; i < 3; i++) {
+  // Nueva partida, dificultad, brújula y consejos.
+  for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Enter', { delay: 80 });
     await page.waitForTimeout(200);
   }

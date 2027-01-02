@@ -14,6 +14,7 @@ import { nightshift } from './nightshift';
 import { notebook } from './notebook';
 import { undercity } from './undercity';
 import { compass } from './compass';
+import { tips } from './tips';
 import { guide } from './guide';
 import { toolbox } from './toolbox';
 import { crisol } from './crisol';
@@ -56,6 +57,7 @@ export const es = {
   ...chapter1.es,
   ...dev.es,
   ...compass.es,
+  ...tips.es,
   ...guide.es,
   ...toolbox.es,
   ...notebook.es,

@@ -192,6 +192,9 @@ const fresh = async (on) => {
   return menu();
 };
 const begun = async () => {
+  // Después de la brújula se pregunta por los consejos: se queda con lo elegido.
+  await g.wait(100);
+  await g.tap('Enter');
   await g.page.waitForFunction(() => window.ferralia.game.scene.isActive('game'), null, { timeout: 20_000 });
   return g.page.evaluate(() => ({ on: window.ferralia.settings.compass, saved: Object.values(localStorage).some((text) => text.includes('"compass":true')) }));
 };

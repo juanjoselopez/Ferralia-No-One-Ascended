@@ -72,6 +72,8 @@ interface SaveData {
   dials: Record<string, number>;
   /** Cómo se veía cada lugar la última vez que Rook estuvo ahí: si cambió, lo ve cambiar. */
   sights: Record<string, string>;
+  /** Consejos que ya se leyeron, para quien quiere verlos una sola vez. */
+  tips?: string[];
   log: PlayLog;
 }
 
@@ -91,9 +93,14 @@ function freshSave(): SaveData {
     bond: 20,
     dials: {},
     sights: {},
+    tips: [],
     log: { rooms: {}, shots: 0, swings: 0 },
   };
 }
+
+/** Cuántos consejos se muestran, en el orden en que se ofrecen. */
+export const HINT_MODES = ['always', 'once', 'never'] as const;
+export type HintMode = (typeof HINT_MODES)[number];
 
 export interface Settings {
   lang: 'es' | 'en';
@@ -113,6 +120,7 @@ export interface Settings {
   seen: readonly ('rust' | 'dawn')[];
   /** Brújula de misiones: una flecha hacia el objetivo. */
   compass: boolean;
+  hints: HintMode;
 }
 
 /** El almacenamiento puede fallar (modo privado, archivo local): el juego sigue sin él. */
@@ -362,6 +370,7 @@ export const settings: Settings = {
   classicMusic: false,
   soft: false,
   compass: false,
+  hints: 'always',
   seen: [],
   ...read<Partial<Settings>>(SETTINGS_KEY),
 };

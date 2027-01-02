@@ -229,6 +229,13 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2027-01-02 · Los consejos se eligen: siempre, una vez o ninguno
+
+- **Pedido:** nota del autor. Poder elegir, en Opciones y al empezar, si los consejos de abajo salen siempre, una sola vez o nunca; avisar que el juego tiene muchas habilidades y recomendar dejarlos a quien juega por primera vez.
+- **Resultado:** «Nueva partida» pregunta por la dificultad, la brújula y los consejos. Empieza en «Siempre», como hasta ahora.
+- **Decidido por Claude:** en «Ninguno» se sigue diciendo qué habilidad falta y por qué una salida está cerrada, para que nadie quede atascado. «Una sola vez» cuenta por partida, y pasar corriendo no gasta el consejo.
+- **Archivos principales:** `src/ui/tips.ts`, `src/ui/menu.ts` y `src/i18n/tips.ts`. **Prueba:** `node tests/tips.mjs`.
+
 ### 2027-01-02 · Miri en bata, con pantuflas
 
 Pedido del autor: con la bata de Promedio, Miri ya no lleva sus botas, sino pantuflas de hospital. Son de un verde gris algo más oscuro que la bata, con suela clara, y abiertas atrás. Tampoco lleva la malla oscura: se le ve el pelaje de las piernas, el tobillo y el talón. El cambio está en todas sus acciones (`gowned`) y en los dos acabados: `tools/art/hojas/codigo/miri.py` para el fino y `slippers` en `tools/art/people.py` para el clásico. Miri de calle conserva sus botas.

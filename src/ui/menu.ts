@@ -3,7 +3,7 @@ import * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { COLOR, VIEW_H } from '../config/display';
 import { applyArt } from '../core/assets';
-import { saveSettings, settings } from '../core/state';
+import { HINT_MODES, type HintMode, saveSettings, settings } from '../core/state';
 import { t } from '../i18n';
 import { input } from '../systems/input';
 import { LogView } from './logView';
@@ -78,6 +78,18 @@ export class Menu {
     ], `${t('compass.ask')}\n\n${t('compass.ask.note')}`, settings.compass ? 0 : 1);
   }
 
+  /** Antes de una partida nueva: cuántos consejos. Empieza en lo que ya estaba elegido. */
+  askHints(start: () => void): void {
+    const choose = (mode: HintMode): MenuItem => ({
+      text: () => `${t(`hints.${mode}`)}${mode === 'always' ? ` (${t('hints.best')})` : ''}`,
+      select: () => {
+        settings.hints = mode;
+        start();
+      },
+    });
+    this.open([...HINT_MODES.map(choose), this.back()], `${t('hints.ask')}\n\n${t('hints.ask.note')}`, HINT_MODES.indexOf(settings.hints));
+  }
+
   /** Unas pocas opciones bajo un texto, con la de volver al final. */
   ask(note: string, items: MenuItem[]): void {
     this.open([...items, this.back()], note);
@@ -106,6 +118,9 @@ export class Menu {
     const toggle = (key: 'calm' | 'assist' | 'compass' | 'soft') => () => {
       settings[key] = !settings[key];
     };
+    const turnHints = (direction = 1) => {
+      settings.hints = HINT_MODES[(HINT_MODES.indexOf(settings.hints) + direction + HINT_MODES.length) % HINT_MODES.length] ?? 'always';
+    };
     const swapLang = () => {
       settings.lang = settings.lang === 'es' ? 'en' : 'es';
     };
@@ -126,6 +141,7 @@ export class Menu {
       { text: () => `« ${t('opt.sfx')}: ${bar(settings.sfx)} »`, adjust: volume('sfx') },
       { text: () => `${t('opt.art')}: ${t(settings.classicArt ? 'opt.art.classic' : 'opt.art.fine')}`, select: swapArt, adjust: swapArt },
       { text: () => `${t('opt.compass')}: ${yes(settings.compass)}`, select: toggle('compass'), adjust: toggle('compass') },
+      { text: () => `« ${t('opt.hints')}: ${t(`hints.${settings.hints}`)} »`, select: () => turnHints(), adjust: turnHints },
       { text: () => `${t('opt.calm')}: ${yes(settings.calm)}`, select: toggle('calm'), adjust: toggle('calm') },
       { text: () => `${t('opt.soft')}: ${yes(settings.soft)}`, select: toggle('soft'), adjust: toggle('soft') },
       { text: () => `${t('opt.assist')}: ${yes(settings.assist)}`, select: toggle('assist'), adjust: toggle('assist') },

@@ -8,13 +8,14 @@ import { type Chip, state } from '../core/state';
 import type { HintDef, RoomDef } from '../core/types';
 import { earned, MELEE, RANGED, WEAPONS, type WeaponId } from '../data/skills';
 import type { BossView } from '../entities/boss';
-import { ABILITY_TEXT, HINT_NEEDS } from '../data/abilities';
+import { ABILITY_TEXT } from '../data/abilities';
 import { t, type TextKey } from '../i18n';
 import { rush } from '../rush/run';
 import { input } from '../systems/input';
 import { AilmentRow } from './ailmentRow';
 import { type Bearing, GuideLabel } from './guideLabel';
 import { Notices } from './notices';
+import { lackingFor, Tips } from './tips';
 import { bigTitle, centered, label, panel, wrap } from './widgets';
 
 /** La barra del jefe queda a la derecha de la vida. */
@@ -52,6 +53,7 @@ export class Hud {
   /** Aviso de que falta un poder contra el jefe. Tapa los demás, que esperan. */
   private warning?: { text: string; left: number };
   private current = '';
+  private readonly tips = new Tips();
 
   readonly notices: Notices;
   private readonly guide: GuideLabel;
@@ -150,8 +152,9 @@ export class Hud {
     }
     // Las pistas de la historia hablan de puertas y caminos: en el boss rush no hay ninguno.
     const near = rush.on || !rook ? undefined : room?.hints?.find((hint) => applies(hint, rook, carrying(this.scene)));
-    if (this.warning) return this.show(hidden ? '' : this.warning.text);
-    this.showHint(hidden ? undefined : (this.forced?.text ?? near?.text), this.forced?.extra);
+    if (hidden || this.warning) return this.show(hidden ? '' : (this.warning?.text ?? ''));
+    const key = this.tips.choose(this.forced?.text, near?.text, dt);
+    this.showHint(key, key === this.forced?.text ? this.forced?.extra : '');
   }
 
   /** Solo lo que cambia mientras se juega. Las habilidades tienen su página en el cuaderno. */
@@ -258,8 +261,8 @@ export class Hud {
   }
 
   private showHint(key: TextKey | undefined, extra = ''): void {
-    const needs = key && HINT_NEEDS[key];
-    const text = !key ? '' : needs && !state.can(needs) ? `${t('hint.need')}: ${t(ABILITY_TEXT[needs].name)}` : t(key) + extra;
+    const needs = key && lackingFor(key);
+    const text = !key ? '' : needs ? `${t('hint.need')}: ${t(ABILITY_TEXT[needs].name)}` : t(key) + extra;
     this.show(text);
   }
 

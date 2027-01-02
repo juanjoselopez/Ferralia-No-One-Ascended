@@ -85,7 +85,7 @@ export class TitleScene extends Phaser.Scene {
 
   private items(): MenuItem[] {
     const items: MenuItem[] = [
-      { text: () => t('title.new'), select: () => this.menu?.askHard((hard) => this.menu?.askCompass(() => this.begin(true, hard))) },
+      { text: () => t('title.new'), select: () => this.menu?.askHard((hard) => this.menu?.askCompass(() => this.menu?.askHints(() => this.begin(true, hard)))) },
       { text: () => t('rush.title'), select: () => this.askRush() },
       { text: () => t('title.options'), select: () => this.menu?.openOptions() },
       { text: () => t('menu.controls'), select: () => this.menu?.openControls() },
