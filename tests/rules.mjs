@@ -409,6 +409,10 @@ const silent = async (noisy) => {
 check('la puerta de silencio se abre si nadie hace ruido', await silent(false));
 check('la puerta de silencio no se abre con ruido', !(await silent(true)));
 
+// Una sala más angosta que la pantalla deja el vacío a la vista al lado de la salida: parece un precipicio.
+const narrow = await g.page.evaluate(() => [...window.ferralia.rooms.values()].filter(({ width, height }) => width < 40 || height * 16 < 360).map(({ id }) => id));
+check(`ninguna sala es más chica que la pantalla ${narrow}`, !narrow.length);
+
 // Los dos acabados de los dibujos se cambian en plena partida y comparten cada cuadro.
 const art = await g.page.evaluate(() => {
   const { game, settings, applyArt } = window.ferralia;

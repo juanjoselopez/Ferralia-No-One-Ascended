@@ -341,6 +341,7 @@ export class Player extends Actor {
       this.handleEco(dt);
     } else if (this.dashing) {
       if (input.pressed('shoot') && state.can('disc') && this.game.disc.throw(this.x + this.facing * 14, this.y - 20, this.facing)) this.gauntlet.raise();
+      if (this.wade.dashSpeed < Math.abs(this.body.velocity.x)) this.body.setVelocityX(this.facing * this.wade.dashSpeed);
       // La estocada alarga el Impulso lo que dura el golpe.
       this.dashTime = this.wrench.tickDash() || this.dashTime;
     } else {
@@ -564,7 +565,7 @@ export class Player extends Actor {
     this.dashCooldown = ROOK.dashCooldownMs;
     this.airDashUsed = !this.grounded;
     this.wrench.cancel();
-    this.body.setAllowGravity(false).setVelocity(this.facing * ROOK.dashSpeed, 0);
+    this.body.setAllowGravity(false).setVelocity(this.facing * this.wade.dashSpeed, 0);
     audio.sfx('dash');
   }
 

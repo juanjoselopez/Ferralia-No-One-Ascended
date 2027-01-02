@@ -3999,7 +3999,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 
 ### C4-02 · Un olor
 
-*De noche, en la cubierta de la Draga. El lago está quieto. A lo lejos no se ve ninguna luz.*
+*De noche. La Draga suena la bocina, se aparta del muelle de Puerto Salvia y las casas con luz quedan atrás. Gira la rueda de palas, echa humo la chimenea y pasan tocones por el agua. Rook y Miri van en la cubierta. Adelante no se ve ninguna luz.*
 
 **MIRI:** Va contenta. ¿No la oyes?
 
@@ -4020,7 +4020,7 @@ Ya está en el juego. *Miri entra con Rook hasta las marcas de su madre.*
 - ▸ «Mañana lo buscamos.»
   - **MIRI:** Mañana, entonces.
 
-*Miri apoya la cabeza en el hombro de Rook. La Draga sigue sola, río arriba.*
+*Miri se arrima a Rook. La Draga sigue sola, río arriba. Al amanecer entra al muelle de Tala Mayor con los dos a bordo.*
 
 ### C4-03 · Es del año pasado
 

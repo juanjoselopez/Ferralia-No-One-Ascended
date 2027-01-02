@@ -150,9 +150,10 @@ const TUNNELS: RoomDef[] = [
   },
   {
     // Conducto vertical: enseña el Agarre y une el Subsuelo con la plaza y la Linterna.
-    ...BASE, id: 'u_climb', name: 'room.u_climb', width: 30, height: 60, map: [9, 4, 1.5, 2],
-    solids: [[0, 0, 8, 60], [22, 0, 8, 60], [0, 56, 30, 4], [0, 0, 30, 5], [13, 40, 3, 12], [15, 9, 7, 2], [12, 18, 2, 12]],
-    carve: [[22, 52, 8, 4], [0, 36, 8, 4], [1, 20, 7, 4], [22, 5, 6, 4]],
+    // Mide lo mismo que la pantalla: más angosta, a la derecha se veía el vacío donde tenía que seguir el pasillo.
+    ...BASE, id: 'u_climb', name: 'room.u_climb', width: 40, height: 60, map: [9, 4, 1.5, 2],
+    solids: [[0, 0, 8, 60], [22, 0, 18, 60], [0, 56, 40, 4], [0, 0, 40, 5], [13, 40, 3, 12], [15, 9, 7, 2], [12, 18, 2, 12]],
+    carve: [[22, 52, 18, 4], [0, 36, 8, 4], [1, 20, 7, 4], [22, 5, 6, 4]],
     vaults: [{ id: 'vault.climb', column: 22, floor: 9 }],
     platforms: [[8, 40, 5], [8, 24, 3]],
     marks: [{ id: 'mark.climb', column: 7, floor: 24 }],
@@ -164,10 +165,10 @@ const TUNNELS: RoomDef[] = [
     pickups: [{ kind: 'gear', id: 'gear.climb', x: 13, y: 18 }, { kind: 'core', id: 'core.climb', x: 3, y: 24 }, { kind: 'core', id: 'core.sealed', x: 26, y: 9 }],
     hints: [{ x: 14, range: 7, rows: [40, 56], text: 'hint.grip' }],
     exits: [
-      { rect: [29, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },
+      { rect: [39, 52, 1, 4], to: 'u_throne', spawn: 'left' }, { rect: [0, 36, 1, 4], to: 'lantern', spawn: 'right' },
       { rect: [18, 6, 2, 3], to: 'well', spawn: 'shaft', door: true, by: 'up' },
     ],
-    spawns: { bottom: [26.5, 56], lantern: [3, 40], top: [19, 9] },
+    spawns: { bottom: [36.5, 56], lantern: [3, 40], top: [19, 9] },
   },
   {
     // Refugio y centro del mapa. La salida oeste lleva al Yermo (capítulo 2).

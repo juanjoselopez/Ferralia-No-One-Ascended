@@ -65,6 +65,11 @@ export class Footing {
     return Math.min(this.game.room.supportBelow(x, y), ...this.bodies(x).filter(({ top }) => top >= y).map(({ top }) => top));
   }
 
+  /** Dónde termina quien cae por ahí: el primer suelo, o flotando si antes hay agua limpia. */
+  restBelow(x: number, y: number): number {
+    return Math.min(this.supportBelow(x, y), this.game.water?.floatLine(x, y) ?? Infinity);
+  }
+
   /** Lo que ahora mismo puede sostener a alguien en esa columna. */
   private bodies(x: number): Body[] {
     return this.floors.filter(({ active, body }) => active && body?.enable).map(({ body }) => body as Body).filter(({ left, right, checkCollision }) => checkCollision.up && x >= left && x <= right);

@@ -535,9 +535,11 @@ export class GameScene extends Phaser.Scene {
   travel(arrival: Arrival): void {
     if (this.leaving) return;
     this.leaving = true;
-    const { becomes } = getRoom(arrival.room);
+    const { becomes, prelude } = getRoom(arrival.room);
     if (becomes && state.has(becomes.flag)) arrival = { ...arrival, room: becomes.room };
     const by = arrival.by ?? 'fade';
+    const before = prelude && !state.has(prelude.until) ? prelude : undefined;
+    if (before) arrival = { room: before.room, spawn: before.spawn };
     this.player.frozen = true;
     if (by === 'left' || by === 'right') this.player.walkOut(by === 'right' ? 1 : -1);
     if (by === 'door' || by === 'up' || (by === 'down' && this.player.grounded)) {
@@ -546,7 +548,9 @@ export class GameScene extends Phaser.Scene {
     }
     // El fondo de la próxima sala se lee mientras se cierra el telón.
     const ready = stock(this.textures, neededFor(getRoom(arrival.room).backdrop));
-    void Promise.all([this.ui.closeCurtain(by), ready]).then(() => this.scene.restart({ ...arrival, by, from: this.room.def.id }));
+    void Promise.all([this.ui.closeCurtain(by), ready])
+      .then(() => before && this.ui.interlude(getRoom(before.room).name, before.when))
+      .then(() => this.scene.restart({ ...arrival, by: before ? 'fade' : by, from: this.room.def.id }));
   }
 
   onDeath(): void {

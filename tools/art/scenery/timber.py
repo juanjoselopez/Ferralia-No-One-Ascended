@@ -252,7 +252,7 @@ def manor():
 
 
 def deck():
-    """La plataforma más alta del Aserradero, de noche: abajo, la tala; lejos, el único bosque que queda."""
+    """El lago de noche, visto desde la cubierta de la Draga. Las capas corren mientras navega: por eso no hay nada en ellas que sea del barco."""
     sky = Sky([(0, "#080E2A"), (120, "#152450"), (220, "#2C447C"), (300, "#5470A4")])
     sky.stars(150, 230, "#E4ECFF", 7).band(.3, 80, 50, "#7888D0", .3).clouds(90, 250, "#8098C8", "#34508A", "#122050", .42, 5, 4.4, 135, (-6, -5), .24, .8)
     sky.moon(110, 76, 22, "#F6F4E4", "#8CA4DC")
@@ -265,16 +265,16 @@ def deck():
     mid = Plane("#A8BCEC", "#060A20", -1)
     hills(mid, 138, 288, 22, "#1E2E58", 3, 0, None, .4, .4)
     stump_field(mid, 139, 300, 40, "#1C2A4E", "#5A70A0", 22, 20)
+    # A ras del agua: juncos y tocones ahogados. Son lo que más rápido pasa, y lo que más dice que el barco avanza.
     near = Plane("#8CA0D4", "#04071A", -1)
-    near.part(rect(0, 322, W, 38), "#1A2240", lambda u, v: .1 - .4 * v, planks(9, .1, 9), rim=.5)
-    for x in range(20, W, 100):
-        near.part(rect(x, 274, 5, 50), "#1A2240", .1, planks(5, .1, 13, True), rim=.2)
-    for y in (280, 300):
-        near.part(rect(0, y, W, 4), "#1A2240", .12, planks(4, .08, 6), rim=.24)
-    for x in (120, 420):
-        near.part(rect(x + 0, 246, 7, 11), "#FFD890", .2, rim=.3)
-        near.part(line([(x + 3, 257), (x + 3, 274)], .8), "#1A2240", .1)
-        near.glow(x + 3, 252, 54, "#FFC870", .5, solid=True)
+    near.part(rect(0, 300, W, 60), "#1C2C5C", lambda u, v: .1 - .3 * v)
+    for x, w in ((36, 46), (182, 30), (356, 54), (398, 26), (566, 40)):
+        stump(near, x, 312, w, w * .55, "#16203F", "#4A5E92", -.02)
+    for x, n in ((92, 11), (254, 16), (300, 8), (486, 14), (618, 9)):
+        for k in range(n):
+            lean = rng.uniform(-5, 7)
+            foot = x + rng.uniform(-18, 18)
+            near.part(line([(foot, 312), (foot + lean, 312 - rng.uniform(18, 44))], .9), "#1A2850", rng.uniform(-.05, .12))
     return {"sky": sky.plane(), "far": far, "mid": mid, "near": near}
 
 

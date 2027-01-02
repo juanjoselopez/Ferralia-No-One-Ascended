@@ -85,8 +85,8 @@ export const EMBER = { damage: 3 } as const;
 /** Lanza de fuego: cuánto se mantiene el golpe, daño y alcance. */
 export const LANCE = { ms: 560, showMs: 260, damage: 7, speed: 620, flightMs: 420 } as const;
 
-/** Agua limpia: cuánto se hunden los pies al flotar, fuerza con que sube y freno al nadar. */
-export const WATER = { floatPx: 24, afloatPx: 36, lift: 7, rise: 150, sink: 130, accel: 1700, swimFactor: 0.82, levelSpeed: 74 } as const;
+/** Agua limpia: cuánto se hunden los pies al flotar, fuerza con que sube, y qué parte conservan el nado y el Impulso de Rook. */
+export const WATER = { floatPx: 24, afloatPx: 36, lift: 7, rise: 150, sink: 130, accel: 1700, swimFactor: 0.82, dashFactor: 0.5, levelSpeed: 74 } as const;
 
 /** Barro: cuánto frena, cuánto hunde quieto y en marcha (px por segundo), y hasta dónde se aguanta. */
 export const MUD = { factor: 0.55, still: 30, moving: 9, deepPx: 26 } as const;

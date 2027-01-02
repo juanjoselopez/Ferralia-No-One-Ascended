@@ -49,6 +49,34 @@ check(`Rook flota en el agua (fila ${float.y.toFixed(1)})`, float.afloat && !flo
 const out = await act(null, [['jump', 1, 40], ['left', 1, 90]], 100);
 check(`y sale de un salto (fila ${out.y.toFixed(1)})`, out.y <= 20.1);
 
+// El Impulso en el agua llega menos lejos que en seco.
+const dashed = async (at) => {
+  await act(at, [], 90);
+  const from = (await g.info()).x / 16;
+  return (await act(null, [['dash', 1, 4]], 14)).x - from;
+};
+const [onLand, damp] = [await dashed([10, 20]), await dashed([28, 23])];
+check(`el Impulso empuja menos en el agua (${Math.abs(damp).toFixed(1)} de ${Math.abs(onLand).toFixed(1)} baldosas)`, Math.abs(damp) > 1 && Math.abs(damp) < Math.abs(onLand) * 0.75);
+
+// Miri también flota, nada detrás de Rook y sale con él. También contra la corriente del canal de troncos.
+const pals = () => g.page.evaluate(() => {
+  const { player, miri } = window.ferralia.game.scene.getScene('game');
+  return { rook: [player.x / 16, player.y / 16], miri: [miri.x / 16, miri.y / 16], look: miri.anims.currentAnim.key };
+});
+const BOTH = ['prologue.done', 'garm.dead', 'C1-plaza', 'alley.done', 'C4-02'];
+for (const [room, x, y] of [['w_intake', 29, 22], ['l_flume', 40, 22], ['gr_pool', 30, 21]]) {
+  await g.enter(room, 'left', { flags: BOTH, abilities: ALL });
+  await g.wait(900);
+  await g.skipTalk();
+  await act([x, y], [['right', 1, 170]], 170);
+  const { rook, miri, look } = await pals();
+  check(`${room}: Miri flota a la altura de Rook (filas ${miri[1].toFixed(1)} y ${rook[1].toFixed(1)}) y nada con él`, Math.abs(miri[1] - rook[1]) < 0.6 && Math.abs(miri[0] - rook[0]) < 6 && look === 'miri/swim');
+}
+await act(null, [['right', 1, 420], ['jump', 200, 230], ['jump', 260, 290], ['jump', 320, 350], ['jump', 380, 410]], 420);
+await g.wait(1500);
+const landfall = await pals();
+check(`y sale del agua con él (filas ${landfall.miri[1].toFixed(1)} y ${landfall.rook[1].toFixed(1)})`, landfall.rook[1] < 20 && Math.abs(landfall.miri[1] - landfall.rook[1]) < 0.5);
+
 // Compuertas: cerradas mientras haya agua; la rueda la baja y abren.
 await enter('c_locks', 'left');
 const shut = await act([29, 34], [['right', 1, 160]], 170);

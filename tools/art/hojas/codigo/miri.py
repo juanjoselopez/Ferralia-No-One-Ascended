@@ -154,6 +154,8 @@ def frames(gown=False):
     o['miri/jump/0']=miri(bob=-2,lean=.2,legs=((.95,1.3),(-.35,.5)),arm=(-.6,.6),back=(1,.7),wind=.05,lift=2,flare=-.3)
     o['miri/fall/0']=miri(bob=-2,legs=((.5,.8),(-.5,.4)),arm=(-1.2,-.3),back=(1.6,.3),wind=.8,lift=-4,flare=1.6)
     for i,(b,j) in enumerate(((0,3),(1,6),(0,2),(-1,5))): o[f'miri/flyidle/{i}']=miri(bob=-5+b,lean=.5,legs=((.55,1.0),(.15,.8)),arm=(.5,.5),back=(1.2,.4),w=(0,1,0,-1)[i],wind=.4+.05*b,flare=-.4,lift=-1,jet=j)
+    # Nado: el mismo braceo de Rook, con las patas al aire, el pelo y la cola flotando.
+    for i,(b,a,l) in enumerate(((0,2.1,.0),(0,1.55,.45),(-1,.8,.75),(-.6,1.3,.4))): o[f'miri/swim/{i}']=miri(bob=b,lean=.8,legs=((.5-l,.35),(-.75+l,.55+l*.9)),arm=(a,.15),back=(a+.35,.2),w=l,wind=.5+.1*l,flare=1.2,lift=3)
     # Espera: lame la patita dos veces, se la pasa por la cara dos veces y queda contenta.
     G=[((44,36.8),'lick',1),((43.8,35.8),'blink',1),((44,36.8),'lick',1),((43.8,35.8),'blink',1),((43.8,35.8),'blink',1),((37.4,26.4),'blink',2),((40.6,32.8),'blink',2),((37.4,26.4),'blink',2),((40.6,32.8),'blink',2),((44,36.8),'lick',1),(None,'happy',0),(None,'happy',0)]
     for i,(h,f,n) in enumerate(G): t=i/12*2*pi; o[f'miri/afk/{i}']=miri(hand=h,face=f,nod=n,w=sin(t),tw=sin(2*t)*.8,bob=1 if i in(1,3,6,8,11) else 0)

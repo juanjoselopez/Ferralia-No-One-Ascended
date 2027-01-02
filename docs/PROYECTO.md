@@ -229,6 +229,15 @@ Transcripción sin corregir. **No se edita:** es el registro de origen de la obr
 
 Lo más nuevo va arriba. Cada entrada dice qué cambió, por qué y qué archivos tocó.
 
+### 2027-01-02 · El viaje en la Draga, Miri en el agua y la salida hacia Rattigan
+
+- **Pedido:** tres notas del autor. La salida del conducto hacia Rattigan se veía cortada, como un precipicio; el viaje en la Draga no se leía como un viaje en barco; y Miri se hundía donde Rook flota. También pidió que el Impulso empuje menos en el agua.
+- **Salida hacia Rattigan:** `u_climb` era la única sala más angosta que la pantalla. Ahora la pared y el pasillo llegan hasta el borde.
+- **Viaje (C4-02):** la Draga se dibuja entera, a la escala de Rook. Zarpa del muelle de Puerto Salvia, y el pueblo, el bosque y los tocones corren hacia atrás mientras conversan, con rueda de palas, espuma, humo y motor. Al amanecer entra al muelle de la Tala con los dos a bordo, y bajan. El diálogo no cambió.
+- **Agua:** Miri flota y nada detrás de Rook en toda agua limpia, con dibujos de nado propios, también en bata. El Impulso empuja la mitad.
+- **Para otras escenas:** `prelude` en una sala hace que la primera vez se pase antes por otra, con un cartel del momento; `backdrop.sail()` hace correr todos los planos del fondo.
+- **Archivos principales:** `src/story/voyage.ts`, `tools/art/ship.py`, `src/systems/buoyancy.ts`, `src/entities/miri.ts` y `src/entities/wade.ts`. **Pruebas:** `node tests/water.mjs` y `node tests/rules.mjs`.
+
 ### 2027-01-02 · Los consejos se eligen: siempre, una vez o ninguno
 
 - **Pedido:** nota del autor. Poder elegir, en Opciones y al empezar, si los consejos de abajo salen siempre, una sola vez o nunca; avisar que el juego tiene muchas habilidades y recomendar dejarlos a quien juega por primera vez.

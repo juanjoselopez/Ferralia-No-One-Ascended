@@ -24,6 +24,8 @@ export class Backdrop {
   aging = 0;
   readonly agingWait = AGE_WAIT_MS;
   private readonly drift = { x: 0, y: 0, speed: 0 };
+  /** Lo que navegó el barco que lleva la cámara: corren todos los planos, cada uno a su paso. */
+  private readonly voyage = { way: 0, speed: 0 };
 
   constructor(private readonly scene: Phaser.Scene, private id: BackdropId, private readonly travelY: number) {
     const looks = looksOf(id);
@@ -71,6 +73,11 @@ export class Backdrop {
     this.scene.tweens.add({ targets: this.drift, y: -climb, duration: rampMs * 6, ease: 'Sine.inOut' });
   }
 
+  /** La cámara va en un barco: el paisaje entero corre hacia atrás, lo cercano más rápido. En px por segundo; llega de a poco. */
+  sail(speed: number, rampMs: number): void {
+    this.scene.tweens.add({ targets: this.voyage, speed, duration: rampMs, ease: 'Sine.inOut' });
+  }
+
   /** Tiñe todas las capas de a poco: algo se enciende o se apaga afuera. */
   shade(color: number, ms: number): void {
     const from = Phaser.Display.Color.ValueToColor(this.sheets[0]?.parts[0]?.tintTopLeft ?? 0xffffff);
@@ -106,12 +113,13 @@ export class Backdrop {
 
   private follow(): void {
     const camera = this.scene.cameras.main;
-    const { drift } = this;
+    const { drift, voyage } = this;
     drift.x += (drift.speed * this.scene.game.loop.delta) / 1000;
+    voyage.way += (voyage.speed * this.scene.game.loop.delta) / 1000;
     for (const { look: { factor }, parts: [sheet, top] } of this.sheets) {
       if (!factor || !sheet) continue;
       const outside = factor === PLANES[1];
-      sheet.tilePositionX = Math.round(camera.scrollX * factor + (outside ? drift.x : 0));
+      sheet.tilePositionX = Math.round((camera.scrollX + voyage.way) * factor + (outside ? drift.x : 0));
       sheet.y = Math.round((this.travelY - camera.scrollY) * factor * LIFT + (outside ? drift.y : 0));
       top?.setPosition(0, sheet.y).setScale(1, Math.max(0, sheet.y)).setTilePosition(sheet.tilePositionX, 0);
     }

@@ -1,8 +1,9 @@
 /** Lo que cambia al moverse en agua limpia, donde Rook flota, y en barro, donde se hunde. */
 import { audio } from '../audio/engine';
 import { TILE } from '../config/display';
-import { MUD, WATER } from '../config/physics';
+import { MUD, ROOK, WATER } from '../config/physics';
 import type { GameScene } from '../scenes/game';
+import { buoy } from '../systems/buoyancy';
 import { input } from '../systems/input';
 import { approach } from './actor';
 import type { Player } from './player';
@@ -17,6 +18,12 @@ export class Wade {
   /** Parte de la velocidad normal que conserva. */
   get factor(): number {
     return this.medium === 'water' ? WATER.swimFactor : this.medium === 'mud' ? MUD.factor : 1;
+  }
+
+  /** Velocidad del Impulso. El agua lo frena, también si Rook entra en ella a medio Impulso. */
+  get dashSpeed(): number {
+    const { x, y } = this.rook;
+    return ROOK.dashSpeed * (this.game.water?.at(x, y - 6) ? WATER.dashFactor : 1);
   }
 
   tick(dt: number): void {
@@ -43,11 +50,7 @@ export class Wade {
     this.afloat = depth < WATER.afloatPx;
     rook.wind += flow;
     if (this.afloat) rook.airDashUsed = rook.airJumpUsed = false;
-    rook.body.setAllowGravity(false);
-    // Al saltar, el agua no frena la subida.
-    if (rook.body.velocity.y < -WATER.rise) return;
-    const goal = Math.max(-WATER.rise, Math.min(WATER.sink, (WATER.floatPx - depth) * WATER.lift));
-    rook.body.setVelocityY(approach(rook.body.velocity.y, goal, (WATER.accel * dt) / 1000));
+    buoy(rook, surface, dt);
   }
 
   private inMud(): boolean {

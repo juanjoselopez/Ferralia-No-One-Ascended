@@ -777,6 +777,8 @@ export interface RoomDef {
   cutscene?: boolean;
   /** Tras un suceso, entrar aquí lleva a otra sala con los mismos puntos de llegada. */
   becomes?: { flag: string; room: string };
+  /** Hasta ese suceso, quien viene hacia aquí pasa antes por otra sala: el viaje se ve entero. `when` es el cartel con el momento. */
+  prelude?: { until: string; room: string; spawn: string; when: TextKey };
   exits: readonly ExitDef[];
   spawns: Readonly<Record<string, readonly [x: number, y: number]>>;
   /** Tinte ambiental sobre el escenario, para salas nocturnas. */

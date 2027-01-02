@@ -3,13 +3,17 @@
  * La mochila propulsora es su último recurso: solo la enciende para no caer al vacío
  * o para llegar a un lugar que no alcanza saltando, y la apaga apenas tiene suelo.
  * En vuelo no va en línea recta: sigue un camino que rodea muros y repisas (systems/airway.ts).
+ * En agua limpia flota y nada detrás de Rook (systems/buoyancy.ts).
  */
 import { audio } from '../audio/engine';
 import { DEPTH } from '../config/display';
+import { WATER } from '../config/physics';
 import { miriLook } from '../core/world';
 import type { GameScene } from '../scenes/game';
 import { airway, type Point } from '../systems/airway';
-import { Actor, PERSON_FEET } from './actor';
+import type { Basin } from '../systems/basin';
+import { buoy } from '../systems/buoyancy';
+import { Actor, approach, PERSON_FEET } from './actor';
 import type { Enemy } from './enemy';
 
 const FOLLOW_GAP = 34;
@@ -18,6 +22,10 @@ const REAR_GAP = 62;
 const EDGE_PX = 16;
 const RUN_SPEED = 168;
 const JUMP_SPEED = 375;
+/** Nado: velocidad sobre la corriente, cuánto corrige según la distancia, y con qué fuerza. */
+const SWIM = { speed: 190, pull: 4, accel: 900 } as const;
+/** Cuánto más arriba tiene que estar Rook, ya en seco, para que ella salga del agua de un salto, y a qué distancia lo intenta. */
+const CLIMB_OUT = { upPx: 12, nearPx: 70 } as const;
 const FLY_SPEED = 300;
 /** Qué tan rápido corrige el rumbo en vuelo: más alto, más brusco. */
 const FLY_STEER = 8;
@@ -82,6 +90,8 @@ export class Miri extends Actor {
   private trying = false;
   /** Va corriendo detrás de Rook. */
   private pacing = false;
+  /** El agua donde flota, si está en una. */
+  private pool: Basin | undefined;
 
   constructor(private readonly game: GameScene, x: number, y: number) {
     super(game, x, y, 'miri/idle/0', { w: 14, h: 34, feet: PERSON_FEET });
@@ -96,6 +106,7 @@ export class Miri extends Actor {
 
   tick(dt: number): void {
     if (this.leaping || this.led) return;
+    this.soak(dt);
     if (this.posed) {
       this.body.setVelocityX(0);
       return this.loop(this.look(this.posed));
@@ -103,21 +114,24 @@ export class Miri extends Actor {
     this.recover -= dt;
     if (this.recover > 0) return this.loop(this.look('scared'));
     if (this.mode === 'follow') return this.follow(dt);
-    if (this.flying) this.land(this.game.footing.supportBelow(this.x, this.y - 4));
+    if (this.flying) this.land(this.game.footing.restBelow(this.x, this.y - 4));
     this.body.setVelocityX(0);
+    if (this.pool && this.mode === 'stay') return this.loop(this.look('swim'));
     this.loop({ stay: this.look('idle'), hack: this.look('hack'), lever: this.look('lever') }[this.mode]);
   }
 
   /** Anota el suelo de Rook. Una pieza que sostiene vale tanto como una baldosa, aunque él no volvería ahí tras una caída. */
   private watch(): void {
     const { player: rook, footing } = this.game;
-    if (!rook.grounded) return;
-    Object.assign(this.stand, footing.under(rook) ? { x: rook.x, y: rook.y } : { x: rook.safe.x, y: rook.safe.y });
+    if (rook.wade.medium === 'water') Object.assign(this.stand, { x: rook.x, y: footing.restBelow(rook.x, rook.y - 4) });
+    else if (!rook.grounded) return;
+    else Object.assign(this.stand, footing.under(rook) ? { x: rook.x, y: rook.y } : { x: rook.safe.x, y: rook.safe.y });
   }
 
   private follow(dt: number): void {
     this.watch();
     if (this.flying) return this.fly(dt);
+    if (this.pool) return this.swim(this.pool, dt);
     // Sobre algo que se mueve, los pies a veces pierden el contacto un cuadro.
     if (!this.game.footing.steady(this) && !this.grounded) return this.airborne(dt);
     if (this.dodging && this.body.velocity.y >= 0) {
@@ -153,6 +167,40 @@ export class Miri extends Actor {
     this.loop(moving ? this.look('run') : this.look('idle'));
   }
 
+  /** En el agua flota. De pie donde da fondo, camina como en seco. */
+  private soak(dt: number): void {
+    const was = this.pool;
+    const basin = this.flying ? undefined : this.game.water?.at(this.x, this.y - 6);
+    this.pool = basin && this.grounded && this.y - basin.surface <= WATER.floatPx ? undefined : basin;
+    if (this.pool) buoy(this, this.pool.surface, dt);
+    else if (was && !this.flying) this.body.setAllowGravity(true);
+    if (!was && this.pool) {
+      audio.sfx('splash');
+      this.game.fx.puff(this.x, this.y - 8, 1);
+    }
+  }
+
+  /** Nada detrás de Rook: la corriente la lleva igual que a él. Para salir, salta; si no llega, usa la mochila. */
+  private swim({ def: { flow = 0 } }: Basin, dt: number): void {
+    const rook = this.game.player;
+    const threat = this.threat();
+    if (this.body.velocity.y >= 0) this.dodging = false;
+    if (threat && !this.dodging) return this.hopOver(threat);
+    const dx = this.followX() - this.x;
+    const wet = rook.wade.medium === 'water';
+    const out = !wet && this.y - this.stand.y > CLIMB_OUT.upPx;
+    const wall = Math.abs(dx) > 8 && (dx > 0 ? this.body.blocked.right : this.body.blocked.left);
+    this.trying = wall || (out && Math.abs(dx) < CLIMB_OUT.nearPx);
+    this.stuck = this.trying ? this.stuck + dt : 0;
+    if (this.stuck > STUCK_MS || Math.abs(rook.x - this.x) > LEASH_PX) return this.takeOff();
+    if (this.trying && this.body.velocity.y > -WATER.rise) this.body.setVelocityY(-JUMP_SPEED);
+    const wish = dx * SWIM.pull + (wet ? rook.body.velocity.x : 0);
+    const goal = Math.max(flow - SWIM.speed, Math.min(flow + SWIM.speed, wish));
+    this.body.setVelocityX(approach(this.body.velocity.x, goal, (SWIM.accel * dt) / 1000));
+    this.face(Math.abs(dx) > 20 ? dx : rook.x - this.x);
+    this.loop(this.look('swim'));
+  }
+
   /** En pleno salto: conserva el impulso y solo enciende la mochila si abajo no hay nada. */
   private airborne(dt: number): void {
     // Los saltos contra una pared también cuentan como intento: si no, saltaría para siempre.
@@ -186,7 +234,7 @@ export class Miri extends Actor {
   }
 
   private overVoid(x: number): boolean {
-    return this.game.footing.supportBelow(x, this.y - 4) >= this.game.room.heightPx;
+    return this.game.footing.restBelow(x, this.y - 4) >= this.game.room.heightPx;
   }
 
   /**
@@ -196,7 +244,7 @@ export class Miri extends Actor {
   private followX(): number {
     const rook = this.game.player;
     const behind = Math.min(this.game.room.widthPx - EDGE_PX, Math.max(EDGE_PX, rook.x - rook.facing * (this.rear ? REAR_GAP : FOLLOW_GAP)));
-    const firm = (x: number) => Math.abs(this.game.footing.supportBelow(x, this.stand.y - 4) - this.stand.y) < 8;
+    const firm = (x: number) => Math.abs(this.game.footing.restBelow(x, this.stand.y - 4) - this.stand.y) < 8;
     return firm(behind) && firm(behind - 8) && firm(behind + 8) ? behind : this.stand.x;
   }
 
@@ -254,7 +302,7 @@ export class Miri extends Actor {
     this.loop(this.look('flyidle'));
 
     // Apenas hay suelo útil debajo, apaga la mochila y cae.
-    const support = footing.supportBelow(this.x, this.y - 2);
+    const support = footing.restBelow(this.x, this.y - 2);
     const level = support - this.stand.y;
     const useful = support < room.heightPx && support - this.y < DROP_PX && level < 24 && level > -LEVEL_PX;
     // Bajarse lejos de Rook, aunque sea a la misma altura, puede ser quedar del otro lado de un muro.
@@ -355,7 +403,7 @@ export class Miri extends Actor {
   /** Camina hasta un punto durante una cinemática. */
   async runTo(x: number, speed = RUN_SPEED): Promise<void> {
     this.mode = 'stay';
-    if (!this.grounded || this.flying) return this.leapTo(x, this.game.footing.supportBelow(x, this.y - 4));
+    if (!this.grounded || this.flying) return this.leapTo(x, this.game.footing.restBelow(x, this.y - 4));
     this.face(x - this.x);
     const ms = (Math.abs(x - this.x) / speed) * 1000;
     this.recover = 0;

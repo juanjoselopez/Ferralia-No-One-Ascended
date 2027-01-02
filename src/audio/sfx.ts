@@ -194,6 +194,8 @@ const SOUNDS = {
     { wave: 'triangle', from: 494, to: 466, time: 1.3, gain: 0.2 },
     { wave: 'noise', from: 700, to: 500, time: 1.2, gain: 0.16 },
   ],
+  /** El motor de la Draga, un golpe por vuelta. Suena seguido: por eso es tan bajo. */
+  chug: [{ wave: 'noise', from: 190, to: 70, time: 0.13, gain: 0.3 }, { wave: 'sine', from: 92, to: 54, time: 0.16, gain: 0.22 }],
   jet: [{ wave: 'noise', from: 300, to: 1100, time: 0.28, gain: 0.22 }],
   lanternOff: [{ wave: 'sine', from: 420, to: 180, time: 0.25, gain: 0.12 }],
   /** Veta Hueca: casi todo son avisos, porque aquí sonar tiene consecuencias. */

@@ -23,14 +23,15 @@ const PEOPLE: NpcDef[] = [
 export const STUMP_ROOMS: RoomDef[] = [
   {
     ...FIELD, id: 'l_deck', name: 'room.l_deck', theme: 'timber', backdrop: 'deck', music: 'miri', width: 40, height: 23, map: [0, 0, 0, 0], cutscene: true,
-    solids: [[7, 17, 26, 2]],
-    water: [{ x: 0, w: 40, level: 18.6 }],
-    props: [...row('cabin', 17, 12), ...row('lamp/on', 17, 30), ...row('barrel', 17, 27.4), ...row('crate', 17, 17.4)],
+    // El barco y todo lo que se mueve lo pone story/voyage.ts: aquí solo está el lago.
+    solids: [],
+    water: [{ x: 0, w: 40, level: 18.6, flow: -150 }],
     exits: [], spawns: { start: [22, 17] },
   },
   {
     // El viaje termina en un muelle de carga. Desde aquí se vuelve a Puerto Salvia.
     ...FIELD, id: 'l_landing', name: 'room.l_landing', width: 74, height: 23, map: [1, 6, 3, 1],
+    prelude: { until: 'C4-02', room: 'l_deck', spawn: 'start', when: 'time.night' },
     solids: [[16, 19, 58, 4], [0, 22, 16, 1], [73, 0, 1, 15]],
     water: [{ x: 0, w: 16, level: 20 }],
     platforms: [[6, 19, 10]],

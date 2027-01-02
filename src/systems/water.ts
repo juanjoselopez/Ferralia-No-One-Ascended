@@ -2,7 +2,7 @@
 import type * as Phaser from 'phaser';
 import { audio } from '../audio/engine';
 import { DEPTH, TILE } from '../config/display';
-import { FROST } from '../config/physics';
+import { FROST, WATER } from '../config/physics';
 import { state } from '../core/state';
 import type { FallDef, WaterDef } from '../core/types';
 import type { GameScene } from '../scenes/game';
@@ -36,6 +36,12 @@ export class Water {
   /** Estanque que cubre un punto, si el punto está bajo la superficie. */
   at(x: number, y: number): Basin | undefined {
     return this.basins.find((basin) => !basin.empty && basin.holds(x, y));
+  }
+
+  /** A qué altura quedan los pies de quien cae al agua en esa columna. Sin agua debajo del punto, infinito. */
+  floatLine(x: number, y: number): number {
+    const lines = this.basins.filter((basin) => !basin.empty && basin.holds(x, basin.surface + 2)).map(({ surface }) => surface + WATER.floatPx);
+    return Math.min(Infinity, ...lines.filter((line) => line >= y || this.at(x, y)?.surface === line - WATER.floatPx));
   }
 
   /** El agua que la Escarcha alcanzaría desde donde está Rook. */

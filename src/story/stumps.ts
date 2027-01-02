@@ -10,6 +10,11 @@ import { addBoss, bossFight } from './bosses';
 import { ambush } from './forge';
 import type { Story } from './index';
 import { talkOnce } from './undercity';
+import { dock, Voyage } from './voyage';
+import { stride } from './walking';
+
+/** Cuánto se arrima Miri al terminar la charla en la cubierta. */
+const LEAN_PX = 14;
 
 /** Aserrín en el aire; con el Aserradero caído, semillas. */
 export const sawdust = (game: GameScene): void => game.fx.motes(state.has('mill.fallen') ? 0xc8e890 : 0xe8c890, false, 6);
@@ -35,7 +40,7 @@ export function packedBag(game: GameScene): boolean {
   return true;
 }
 
-/** De noche, río arriba. */
+/** De noche, río arriba: la Draga deja Puerto Salvia, y la charla es en plena marcha. */
 const deck: Story = (game) => {
   const { player, ui } = game;
   game.fx.motes(0xc8d8f8, false, 4);
@@ -44,27 +49,27 @@ const deck: Story = (game) => {
   player.face(1);
   player.pose('rook/idle');
   const miri = game.things.addPerson('miri', 24.5, 17, true);
+  const voyage = new Voyage(game, [player, miri]);
   ui.letterbox(true);
-  void game.wait(1600).then(async () => {
+  void voyage.castOff().then(async () => {
     await ui.talk('C4-02');
     state.set('C4-02');
-    miri.x -= 22;
-    await game.wait(1800);
-    game.travel({ room: 'l_landing', spawn: 'pier', by: 'fade' });
+    await stride(game, miri, 'miri', miri.x - LEAN_PX, 420);
+    miri.play('miri/idle');
+    await game.wait(2400);
     ui.letterbox(false);
+    await ui.interlude('room.l_landing', 'time.dawn');
+    game.travel({ room: 'l_landing', spawn: 'pier', by: 'fade' });
   });
 };
 
 const landing: Story = (game) => {
   sawdust(game);
-  // Quien sube por primera vez hace el viaje entero.
-  if (!state.has('C4-02')) {
-    game.player.frozen = true;
-    return void game.wait(50).then(() => game.travel({ room: 'l_deck', spawn: 'start', by: 'fade' }));
-  }
+  // El viaje va antes (`prelude` de la sala). Aquí solo se llega sin él desde el modo desarrollador.
+  if (!state.has('C4-02')) return void game.wait(50).then(() => game.again());
   if (state.has('C4-03')) return;
   state.save({ room: 'l_landing', spawn: 'pier' });
-  void game.wait(800).then(async () => {
+  void dock(game).then(async () => {
     state.set('C4-03');
     await game.talk('C4-03');
   });

@@ -163,7 +163,7 @@ Con un chip puesto, el Disparo cargado toma ese elemento. Con dos o más, se eli
 | Rodada | Abajo + Impulso, en el suelo | Pasa por huecos de una baldosa | Esquiva por debajo; el golpe siguiente pega más |
 | Minas de marea | Abajo + C | Se hunden en el agua y abren muros agrietados y enredaderas | Hasta tres. Ruedan hacia el enemigo cercano y rompen corazas; un disparo las hace estallar antes |
 
-**Agua limpia.** Rook flota: puede saltar desde la superficie y no se sumerge. El equipo de buceo es del Archivo Hundido. **Agua sucia y barro** se comportan distinto: una hiere, el otro frena y hunde.
+**Agua limpia.** Rook flota: puede saltar desde la superficie y no se sumerge. Miri también flota, nada detrás de Rook y sale de un salto: los dos usan la misma cuenta (`buoy`, en `src/systems/buoyancy.ts`), y `game.footing.restBelow()` dice dónde termina quien cae, sea suelo o agua. El Impulso empuja ahí la mitad (`WATER.dashFactor`); las Aletas, más adelante, conservan su propio impulso. El equipo de buceo es del Archivo Hundido. **Agua sucia y barro** se comportan distinto: una hiere, el otro frena y hunde.
 
 ### Movimientos del capítulo 4
 
@@ -698,6 +698,8 @@ Cada uno tiene una prueba que falla si vuelve.
 | En la Draga, Rook caía al agua una y otra vez | La crecida anotaba la cubierta como lugar firme, y al moverse el barco quedaba aire. En difícil, además, la Draga arrancaba antes de que bajara el agua | Lo firme es el suelo de la sala; donde lo seco se mueve, se vuelve a donde esté ahora (`flood.raft`) |
 | No se podía salir del remolcador | La puerta estaba dibujada en el techo, once filas más arriba que el piso | Una puerta va a la altura de quien está de pie; `tests/signals.mjs` lo exige |
 | Miri atravesaba la losa rota de la Plaza y caía al hueco | Cada suelo que no es baldosa pedía su choque con Rook por su cuenta, y nadie lo pedía para Miri. Además, ella no lo contaba como suelo al elegir dónde pararse | Un suelo nuevo se anota con `game.footing.addLedge()` o `game.addBarrier()` (`src/systems/footing.ts`), que lo hacen valer para los dos; nunca `collider(game.player, …)`. Lo vigila `tests/footing.mjs` |
+| Miri caminaba por el fondo de los estanques mientras Rook flotaba | El agua limpia solo existía para Rook | Lo que el agua le hace a Rook vive fuera de `player.ts` y vale para quien camina con él. Lo vigila `tests/water.mjs` |
+| La salida hacia Rattigan parecía dar al vacío | La sala medía 30 columnas y la pantalla muestra 40: a la derecha se veía el fondo pelado | Ninguna sala mide menos de 40 columnas por 22,5 filas. Lo vigila `tests/rules.mjs` |
 | Miri avanzaba quieta, como arrastrada, en las escenas | `tick` le devolvía la animación de reposo en cada cuadro mientras la escena la movía | Mientras una escena la lleva, `led` apaga su conducta |
 | Las arañas del techo volaban | Al aturdirlas perdían el techo y nada las devolvía | Un enemigo atado a un lugar guarda cuál es y vuelve a él |
 | Las poses de las escenas no se veían | `tick` volvía a poner la de reposo en el cuadro siguiente | `pose()` se recuerda mientras Rook esté detenido |
